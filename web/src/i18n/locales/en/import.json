@@ -18,8 +18,8 @@
       "note": "Every game from your account"
     },
     "file": {
-      "name": "PGN file",
-      "note": "Files or pasted games, as many as you like"
+      "name": "PGN file or JDM archive",
+      "note": "Open files or paste a game"
     }
   },
   "account": {
@@ -36,9 +36,27 @@
     "botsNote": "Games against chess.com bots are not in the public API, so they are not imported."
   },
   "file": {
-    "drop": "Drop PGN files here, or",
+    "oneArchive": "Open one indexed JDM archive at a time.",
+    "tooLarge": "Choose fewer games. Previews allow up to 20 MB of compressed JDM and 30 MB of game text including formatting. Use the Torre command line for larger files.",
+    "secure": "Open Torre over HTTPS or on localhost to read compact, dense or indexed JDM archives.",
+    "timeout": "This archive took too long to open. Try a smaller file or use the Torre command line.",
+    "portable": "Read games sends the selected files to your Torre server for preview. Choose which games to save in the next step.",
+    "reading": "Reading game {{done}} of {{total}}…",
+    "working": "Reading games…",
+    "emptyArchive": "This archive contains no games.",
+    "invalidArchive": "Could not read this JDM archive. Check the file and try again.",
+    "cannotRead": "Could not open the selected file.",
+    "pick": "Choose games from {{name}}",
+    "member": "PGN file",
+    "number": "Game number (1–{{max}})",
+    "local": "The archive stays on this device. Only games you add go to the import preview when you select Read games.",
+    "add": "Add game to list",
+    "addMember": "Add selected PGN",
+    "addAll": "Add whole archive",
+    "close": "Close archive",
+    "drop": "Drop PGN or JDM files here, or",
     "browse": "choose files",
-    "kinds": ".pgn files with any number of games",
+    "kinds": "Open portable, compact or dense JDM files, or pick games from an indexed archive.",
     "remove": "Remove {{name}}",
     "paste": "Or paste games",
     "pasteLabel": "PGN game notation",

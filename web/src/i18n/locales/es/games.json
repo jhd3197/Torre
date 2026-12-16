@@ -5,7 +5,7 @@
  "index": {
   "loading": "Cargando tus partidas…",
   "emptyTitle": "Aún no tienes partidas guardadas",
-  "emptyBody": "Importa tus partidas de chess.com, Lichess o un archivo PGN, o juega contra Stockfish.",
+  "emptyBody": "Importa tus partidas de Chess.com, Lichess o archivos PGN o JDM, o juega contra Stockfish.",
   "play": "Jugar una partida"
  },
  "game": {
@@ -39,6 +39,7 @@
   "exportTitleAnalyzed": "Descarga esta partida con evaluaciones de Stockfish y juicios de las jugadas",
   "exportTitlePlain": "Descarga esta partida (aún no analizada)",
   "exportPgn": "Exportar PGN",
+  "exportJdm": "Exportar JDM",
   "exportTorre": "Exportar datos",
   "exportTorreTitle": "Descarga jugadas, tiempos y análisis guardado en un archivo .torre.json",
   "reviewing": "Revisando tu partida",
@@ -103,6 +104,23 @@
   "reviewCount": "{{done}} / {{total}} jugadas"
  },
  "library": {
+  "manage": "Toda tu biblioteca",
+  "includes": "Partidas importadas y guardadas contra bots, excepto Chess960. Elige PGN para compartir jugadas o JDM para comprimir la colección.",
+  "import": "Importar PGN o JDM",
+  "compact": "Compactar biblioteca",
+  "confirmNote": "Torre solo reescribirá los archivos de partidas si ahorra espacio. Los análisis se guardan por separado. Las versiones anteriores necesitan el formato original. Para restaurarlo, ejecuta",
+  "confirm": "Compactar ahora",
+  "cancel": "Cancelar",
+  "preparing": "Preparando descarga…",
+  "compacting": "Compactando tu biblioteca…",
+  "saved_one": "Ahorraste {{saved}} en {{count}} partida. El espacio ocupado pasó de {{before}} a {{after}}.",
+  "saved_other": "Ahorraste {{saved}} en {{count}} partidas. El espacio ocupado pasó de {{before}} a {{after}}.",
+  "already": "Torre ya no puede reducir más el tamaño de tu biblioteca.",
+  "empty": "Aún no hay partidas guardadas para compactar.",
+  "downloadSaved": "Descarga JDM lista ({{size}}). Ahorraste {{saved}} en comparación con PGN.",
+  "downloaded": "Descarga {{type}} lista ({{size}}).",
+  "useCli": "Esta colección supera el límite de importación web. Usa la línea de comandos de Torre para importarla.",
+  "failed": "No se pudo completar la operación. Comprueba tu conexión a Torre y vuelve a intentarlo.",
   "label": "Partidas guardadas",
   "title": "Partidas guardadas",
   "searchPlaceholder": "Buscar un oponente…",

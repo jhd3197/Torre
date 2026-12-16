@@ -73,7 +73,7 @@ Each move counts once under `grade`. Standard grades include `brilliant`, `great
 
 - Tactical moves can be `tricky`, `devious`, `double-edged`, `speculative` or `clinical`.
 - Positional moves can be `prophylactic`, `suffocating`, `patient` or `novel`.
-  Novel compares the exact move order with the installed master PGNs at review time.
+  Novel compares the exact move order with [installed master games](MASTER_STORAGE.md) at review time.
   A different order can reach a known position.
 - Defensive moves can be `clutch`, `resilient` or `resourceful`.
 - Errors can be `greedy`, `timid`, `hasty`, `tunnel-visioned` or `slip`.

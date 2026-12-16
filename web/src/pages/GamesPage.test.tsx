@@ -52,6 +52,7 @@ test('archive offers a portable game-data download alongside PGN, under More', a
   fireEvent.click(await screen.findByRole('button', { name: 'More' }));
   expect(screen.getByRole('menuitem', { name: 'Export game data' })).toHaveAttribute('href', 'api/games/190/export');
   expect(screen.getByRole('menuitem', { name: 'Export PGN' })).toHaveAttribute('href', 'api/games/190/pgn');
+  expect(screen.getByRole('menuitem', { name: 'Export JDM' })).toHaveAttribute('href', 'api/games/190/jdm');
 });
 
 function serve(id: number, detail = game(id)) {

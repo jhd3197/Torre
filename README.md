@@ -107,7 +107,11 @@ Paste this game into **Import**. In the replay, select **6...Bxd1** and open **E
 
 Torre's master collection inspired [**JDM · Just Decode Moves**](https://github.com/jhd3197/JDM). In a test with 109,145 game records across 46 PGN files, JDM reduced **76.00 MB to 3.64 MB** and recovered every original byte. The **4.19 MB** indexed version lets you retrieve just one scoresheet.
 
-Use the [JDM command line](https://github.com/jhd3197/JDM#quick-start) to extract a PGN and import it into Torre. [See the comparison with gzip, Zstandard and XZ](https://github.com/jhd3197/JDM#jdm-vs-pgn-and-general-compression).
+**Import** accepts PGN and JDM. Open an indexed archive to pick one game, a PGN file or the entire collection. In **Games**, download a single annotated game or export your whole standard library, including games against bots.
+
+Choose **Compact library** to reduce the space used on this device or account. Torre verifies the records before replacing a file and shows how many bytes you saved. On the same 46 master files, Torre's portable storage used **17.71 MB** with a separate archive per player. The dense and indexed figures above come from the standalone codec on the combined collection.
+
+[Import, export and restore games](docs/JDM.md) · [Master game storage](docs/MASTER_STORAGE.md) · [Compare JDM with gzip, Zstandard and XZ](https://github.com/jhd3197/JDM#jdm-vs-pgn-and-general-compression)
 
 <details>
 <summary><strong>Why the name Torre?</strong></summary>
@@ -482,7 +486,9 @@ run `python -m torre` from the project folder on Windows, macOS, or Linux.
 
 | Command | What it does |
 | --- | --- |
-| `import FILE [--username NAME] [--dry-run]` | Import PGN games, skipping duplicates. Repeat `--username` for multiple names; omit it to use accounts and aliases saved in the app. An explicit name overrides saved names for this import. |
+| `import FILE [--username NAME] [--dry-run]` | Import PGN or JDM, skipping duplicates. Repeat `--username` for multiple names or omit it to use saved accounts and aliases. |
+| `export FILE [--compact]` | Write imported and saved standard bot games to a new `.pgn` or `.jdm` file. See [JDM options](docs/JDM.md). |
+| `compact [--dry-run] [--restore]` | Measure space savings, compact existing game records or restore plain JSONL for older versions. |
 | `analyze [--limit N] [--depth 12] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, then mine personal puzzles. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
 | `report [--output FILE]` | Write the existing mistakes report to `report.md` in the selected data folder, or to the specified file. |
 | `coach [--ask] [--lang en\|es] [--model MODEL] [--force]` | Print the local coaching brief as JSON. `--ask` uses the configured AI model and shared advice cache; `--model` and `--force` require `--ask`. |

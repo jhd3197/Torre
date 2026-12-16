@@ -31,6 +31,8 @@ import chess.pgn
 from torre.analysis import analyze
 from torre.server import jobs
 from torre import jsonio
+from torre.games import library_storage
+from torre.games import scoresheets
 from torre.games.chesscom_common import build_pgn, real_date
 from torre import net
 
@@ -317,6 +319,11 @@ def read_file(name, text, my_names):
 
 def pgn_players(text):
     """How often each player name appears in a PGN text, most frequent first."""
+    # A Torre bot scoresheet already tells us which side was human. Only ask about
+    # other players when the same download also contains imported games.
+    if '[TorrePlayer ' in text:
+        text = '\n'.join(game for game in re.split(r'(?m)(?=^\[Event )', text)
+                         if not (game.startswith('[Event "Torre bot game"]') and '[TorrePlayer ' in game))
     names = re.findall(r'^\[(?:White|Black) "([^"]*)"\]', text, re.M)
     counts = {}
     for name in names:
@@ -336,8 +343,15 @@ def pgn_games(text, my_names):
         index += 1
         headers = game.headers
         try:
+            names = my_names
             site = headers.get('Site', '') + ' ' + headers.get('Link', '')
-            if found := CHESSCOM_GAME.search(site):
+            player = headers.get('TorrePlayer')
+            if (headers.get('Event') == 'Torre bot game' and headers.get('Site') == 'Torre'
+                    and player in ('White', 'Black') and headers.get(player) == 'You'
+                    and re.fullmatch('[0-9a-f]{24}', headers.get('TorreGame', ''))):
+                gid, kind, url = 'bot-' + headers['TorreGame'], 'pgn', None
+                names = {'you'}
+            elif found := CHESSCOM_GAME.search(site):
                 gid, kind, url = found.group(2), found.group(1), f'https://www.chess.com/game/{found.group(1)}/{found.group(2)}'
             elif found := LICHESS_GAME.search(site):
                 gid, kind, url = f'li-{found.group(1)}', 'live', f'https://lichess.org/{found.group(1)}'
@@ -345,7 +359,7 @@ def pgn_games(text, my_names):
                 digest = hashlib.sha1('|'.join([headers.get('White', ''), headers.get('Black', ''), headers.get('Date', ''),
                                                 ' '.join(m.uci() for m in game.mainline_moves())]).encode(), usedforsecurity=False).hexdigest()
                 gid, kind, url = f'pgn-{digest[:12]}', 'pgn', None
-            records.append(game_record(game, my_names, id=gid, type=kind, url=url, clocks=True))
+            records.append(game_record(game, names, id=gid, type=kind, url=url, annotations=True))
         except ValueError as exc:
             failed.append(failure(f'#{index}', headers.get('White'), headers.get('Black'), exc))
     return records, failed
@@ -395,8 +409,8 @@ def to_record(pgn_text, my_names, **fields):
     return game_record(game, my_names, **fields)
 
 
-def game_record(game, my_names, *, id, type, url=None, accuracy=None, end_time=None, clocks=False):
-    """`clocks` keeps each move's [%clk] (and drops every other comment and NAG) for move-time analysis."""
+def game_record(game, my_names, *, id, type, url=None, accuracy=None, end_time=None, clocks=False, annotations=False):
+    """Keep user-file annotations. Provider imports can retain clocks without provider analysis."""
     if game.errors:
         raise ValueError(move_error(game.errors[0]))
     headers = game.headers
@@ -415,7 +429,7 @@ def game_record(game, my_names, *, id, type, url=None, accuracy=None, end_time=N
     mine, theirs = ('White', 'Black') if color == 'white' else ('Black', 'White')
     result = RESULTS.get(headers.get('Result'))
     rating = lambda side: int(headers[f'{side}Elo']) if headers.get(f'{side}Elo', '').isdigit() else None
-    if clocks:
+    if clocks and not annotations:
         game.comment = ''
         for node in game.mainline():
             clock, emt = node.clock(), node.emt()
@@ -424,7 +438,7 @@ def game_record(game, my_names, *, id, type, url=None, accuracy=None, end_time=N
                 node.set_emt(emt)
             if clock is not None:
                 node.set_clock(clock)
-    exporter = chess.pgn.StringExporter(headers=True, variations=False, comments=clocks)
+    exporter = chess.pgn.StringExporter(headers=True, variations=annotations, comments=clocks or annotations)
     return {
         'id': id,
         'type': type,
@@ -453,7 +467,12 @@ def summary(record, existing):
 
 
 def existing_ids(games_file):
-    return {r['id'] for r in jsonio.read_jsonl(games_file) if isinstance(r, dict) and 'id' in r}
+    have = {r['id'] for r in jsonio.read_jsonl(games_file) if isinstance(r, dict) and 'id' in r}
+    # Reopening your own library export should not count the same games twice in Stats.
+    if Path(games_file).name == 'games.jsonl':
+        have.update('bot-' + scoresheets.bot_key(r['id']) for r in jsonio.read_jsonl(Path(games_file).with_name('played.jsonl'))
+                    if isinstance(r, dict) and r.get('id'))
+    return have
 
 
 def append(records, games_file):
@@ -463,7 +482,7 @@ def append(records, games_file):
 
 
 def _append_new(records, games_file):
-    with FILE_LOCK:
+    with FILE_LOCK, library_storage.writer(Path(games_file).parent):
         have = existing_ids(games_file)
         fresh = []
         for record in records:
@@ -471,9 +490,9 @@ def _append_new(records, games_file):
                 have.add(record['id'])
                 fresh.append(record)
         if fresh:
-            Path(games_file).parent.mkdir(parents=True, exist_ok=True)
-            with Path(games_file).open('a', encoding='utf-8') as out:
-                out.writelines(json.dumps(r) + '\n' for r in fresh)
+            data = library_storage.encode(fresh)
+            with Path(games_file).open('ab') as out:
+                out.write(data)
     return fresh
 
 
@@ -482,11 +501,17 @@ def migrate_ids(data_dir):
     stored with their number before every id became a string), so readers compare ids as they are."""
     for name, lock in (('games.jsonl', FILE_LOCK), ('analysis.jsonl', analyze.ANALYSIS_LOCK)):
         path = Path(data_dir) / name
-        with lock:
+        if not path.exists():
+            continue
+        with lock, library_storage.writer(data_dir):
             rows = [r for r in jsonio.read_jsonl(path) if isinstance(r, dict)]
             if all(isinstance(r['id'], str) for r in rows if 'id' in r):
                 continue
-            jsonio.write_atomic(path, ''.join(json.dumps({**r, 'id': str(r['id'])} if 'id' in r else r) + '\n' for r in rows))
+            updated = [{**r, 'id': str(r['id'])} if 'id' in r else r for r in rows]
+            if name == 'games.jsonl':
+                jsonio.write_bytes(path, library_storage.encode(updated))
+            else:
+                jsonio.write_atomic(path, ''.join(json.dumps(r) + '\n' for r in updated))
 
 
 # --- the job the import page drives ---------------------------------------------------

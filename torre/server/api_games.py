@@ -1,5 +1,6 @@
 """Routes for the game archive: listing and opening games, downloads, importing, the background
 analysis, Insights and Stats, and the first-run setup."""
+import base64
 import contextlib
 import hashlib
 import io
@@ -21,7 +22,8 @@ from torre.analysis import engine_service
 from torre.analysis import limits
 from torre.analysis import game_export
 from torre.analysis import game_rating
-from torre.games import importer
+from torre.games import importer, jdm, scoresheets
+from torre.games.jdm_portable import MAX_FILES
 from torre.server import jobs
 from torre import jsonio
 from torre.analysis import pgn_export
@@ -40,6 +42,8 @@ SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_r
 RESULTS = {1: 'win', .5: 'draw', 0: 'loss'}
 FIRST_PAGE = 6
 MAX_PAGE = 100
+MAX_JDM_BYTES = 20_000_000  # Leave space for base64 under the studio's 30 MB JSON body limit.
+MAX_PGN_BYTES = 30_000_000  # Cumulative across all files, after archive decompression.
 
 
 def _result(game):
@@ -155,13 +159,41 @@ def game_download(req):
                          disposition=f'attachment; filename="{game_export.filename(report)}"')
 
 
-@ROUTES.get('/api/games/(?P<rest>.*)/pgn')
+def _scoresheet_download(data, name, compressed, *, library=False):
+    size = len(data)
+    content_type = 'application/x-chess-pgn; charset=utf-8'
+    if compressed:
+        data = jdm.pack_library(data) if library else jdm.pack_pgn(data, name)
+        name = name.removesuffix('.pgn') + '.jdm'
+        content_type = 'application/x-chess-jdm'
+    response = Response.file(data, content_type, disposition=f'attachment; filename="{name}"')
+    response.headers.append(('X-Torre-Pgn-Bytes', str(size)))
+    return response
+
+
+@ROUTES.get('/api/library/export.pgn', '/api/library/export.jdm')
+def library_export(req):
+    """Back up all saved standard games, independent of pagination or search filters."""
+    data, _ = scoresheets.library_pgn(appdata.DATA_DIR)
+    return _scoresheet_download(data, 'games.pgn', req.path.endswith('.jdm'), library=True)
+
+
+@ROUTES.post('/api/library/compact')
+def library_compact(req):
+    from torre.games import library_storage
+    try:
+        return library_storage.compact(appdata.DATA_DIR)
+    except ValueError as exc:
+        raise BadRequest('The library could not be compacted. Check your game files.') from exc
+
+
+@ROUTES.get('/api/games/(?P<rest>.*)/pgn', '/api/games/(?P<rest>.*)/jdm')
 def game_pgn(req):
     game_id = req.path.split('/')[-2]
     game = _game(game_id)
     text = pgn_export.annotated_pgn(game['pgn'], appdata.analysis_record(game_id))
     name = pgn_export.filename(chess.pgn.read_game(io.StringIO(text)).headers)
-    return Response.file(text.encode(), 'application/x-chess-pgn; charset=utf-8', disposition=f'attachment; filename="{name}"')
+    return _scoresheet_download(text.encode(), name, req.path.endswith('/jdm'))
 
 
 @ROUTES.get('/api/games/(?P<rest>.*)')
@@ -348,32 +380,78 @@ def import_fetch(req):
     return import_view(IMPORT_JOB.status(), req.lang)
 
 
+def _import_files(files):
+    """Validate the entire batch before changing aliases or replacing a previous preview."""
+    choose = 'Choose a PGN or JDM file or paste a game.'
+    if not isinstance(files, list) or not files:
+        raise importer.ImportProblem(choose)
+    remaining, compressed, members = MAX_PGN_BYTES, MAX_JDM_BYTES, MAX_FILES
+    for item in files:
+        if not isinstance(item, dict) or ('text' in item) == ('jdm' in item):
+            raise importer.ImportProblem(choose)
+        if 'text' in item:
+            text = item['text']
+            if not isinstance(text, str):
+                raise importer.ImportProblem(choose)
+            remaining -= len(text.encode('utf-8'))
+            if remaining < 0:
+                raise importer.ImportProblem('Import at most 30 MB of game text at a time.')
+            yield str(item.get('name') or 'file'), text, False
+            continue
+        encoded = item['jdm']
+        if not isinstance(encoded, str) or not encoded:
+            raise importer.ImportProblem('Invalid or damaged JDM archive.')
+        if len(encoded) > 4 * ((compressed + 2) // 3):
+            raise importer.ImportProblem('Import at most 20 MB of JDM files at a time.')
+        try:
+            data = base64.b64decode(encoded, validate=True)
+        except ValueError:
+            raise importer.ImportProblem('Invalid or damaged JDM archive.') from None
+        compressed -= len(data)
+        if compressed < 0:
+            raise importer.ImportProblem('Import at most 20 MB of JDM files at a time.')
+        # Tiny or empty PGNs still carry a filename and a table entry per member.
+        decoded = jdm.read_archive(data, remaining)
+        members -= len(decoded)
+        if members < 0:
+            raise importer.ImportProblem('JDM archive is too large.')
+        for name, raw in decoded.items():
+            remaining -= len(raw)
+            if remaining < 0:
+                raise importer.ImportProblem('Import at most 30 MB of game text at a time.')
+            yield name, jdm._pgn_text(raw), True
+
+
 @ROUTES.post('/api/import/files')
 def import_files(req):
     """Parse uploaded files into the import preview, or ask which player you are."""
-    payload = req.payload
-    files = payload.get('files')
-    if not isinstance(files, list) or not files or not all(isinstance(f, dict) and isinstance(f.get('text'), str) for f in files):
-        raise importer.ImportProblem('Choose a PGN file or paste a game.')
     if IMPORT_JOB.busy():
         raise jobs.JobBusy(IMPORT_JOB.busy_message)
-    me = payload.get('me')
-    if isinstance(me, str) and me.strip():
-        appdata.remember_alias(me.strip())
+    files = list(_import_files(req.payload.get('files')))
+    me = req.payload.get('me')
+    alias = me.strip() if isinstance(me, str) else ''
     names = appdata.my_names()
-    pgn_text = '\n'.join(f['text'] for f in files if not f['text'].lstrip().startswith('{'))
+    if alias:
+        names.add(alias.lower())
+    pgn_text = '\n'.join(text for _, text, archive in files if archive or not text.lstrip().startswith('{'))
     players = importer.pgn_players(pgn_text)
     if players and not any(name.lower() in names for name, _ in players):
         status = {**IMPORT_JOB.status(), 'phase': 'choose', 'players': [{'name': n, 'games': c} for n, c in players[:12]]}
         return import_view(status, req.lang)
     records, failed = [], []
-    for f in files:
-        found, broken = importer.read_file(str(f.get('name') or 'file'), f['text'], names)
+    for name, text, archive in files:
+        if archive:
+            found, broken = importer.pgn_games(text, names)
+            broken = [{**f, 'where': f"{name} {f['where']}"} for f in broken]
+        else:
+            found, broken = importer.read_file(name, text, names)
         records += found
         failed += broken
     if not records and not failed:
         raise importer.ImportProblem('No games were found in this file.')
     IMPORT_JOB.load(records, failed, _archive()[0], source='file')
+    if alias and records:
+        appdata.remember_alias(alias)
     return import_view(IMPORT_JOB.status(), req.lang)
 
 

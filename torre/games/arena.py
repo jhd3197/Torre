@@ -137,12 +137,7 @@ def opening_pool(plies=BOOK_PLIES, min_games=BOOK_MIN_GAMES):
     """Every line of `plies` moves the legends' games reached at least min_games times, commonest
     first: {id, moves (UCI), san, eco, name, games}. A scan of every master PGN (seconds), cached
     until a file changes."""
-    paths, seen = [], set()
-    for folder in masters._folders():
-        for path in sorted(folder.glob('*.pgn')) if folder.is_dir() else []:
-            if path.stem not in seen:
-                seen.add(path.stem)
-                paths.append(path)
+    paths = list(masters.collections())
     signature = tuple((str(p), p.stat().st_mtime_ns) for p in paths)
     with _pool_lock:
         cached = _pool_cache.get((plies, min_games))
@@ -150,7 +145,11 @@ def opening_pool(plies=BOOK_PLIES, min_games=BOOK_MIN_GAMES):
             return cached[1]
     lines, ecos = Counter(), {}
     for path in paths:
-        for headers, movetext in masters._games(path.read_text(encoding='utf-8', errors='replace')):
+        try:
+            pgn = masters.read_pgn(path)
+        except masters.MasterError:
+            continue
+        for headers, movetext in masters._games(pgn):
             text = masters._VARIATION.sub(' ', masters._COMMENT.sub(' ', movetext[:400]))
             tokens = tuple(masters._NOISE.sub(' ', text).split()[:plies])
             if len(tokens) == plies:

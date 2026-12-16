@@ -1,16 +1,19 @@
-// /import — bring games into the library from chess.com, Lichess or PGN files.
+// /import — bring games into the library from chess.com, Lichess, PGN or JDM.
 // The server fetches or reads them into a preview (api/import/*); nothing is
 // saved until you pick the games to keep. Then they are analysed like the rest.
 import '../styles/_import.scss';
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { usePoll } from '../hooks/usePoll';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
+import { combineFiles, decodeScoresheet, MAX_REQUEST, openJdm, readFiles, readMembers, type PickedFile } from '../lib/jdm';
+import type { Archive } from '#jdm-reader';
 import { IMPORT_ART } from '../lib/art';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { GameLinkForm } from '../components/GameLinkForm';
+import { LibraryTools } from '../components/LibraryTools';
 import type { Color } from '../types';
 
 type Source = 'chesscom' | 'lichess' | 'file';
@@ -26,7 +29,6 @@ export interface ImportStatus {
   source: Source | null; username: string | null; done: number; total: number; label: string | null; error: string | null;
   games: Candidate[]; failed: Failure[]; addedIds?: string[]; added: number; duplicates: number; players?: { name: string; games: number }[];
 }
-interface PickedFile { name: string; text: string }
 
 const SOURCES: { key: Source; art: string }[] = [
   { key: 'chesscom', art: 'art/topics/as-white.webp' },
@@ -47,7 +49,9 @@ export function rangeStart(range: Range, today = new Date()): string | null {
 export function ImportPage() {
   const { t } = useTranslation('import');
   const [status, setStatus] = useState<ImportStatus | null>(null);
-  const [source, setSource] = useState<Source>('chesscom');
+  const [params] = useSearchParams();
+  const openFiles = params.get('source') === 'file';
+  const [source, setSource] = useState<Source>(openFiles ? 'file' : 'chesscom');
   const [error, setError] = useState('');
   const { schedule, cancel, signal } = usePoll();
 
@@ -62,17 +66,20 @@ export function ImportPage() {
     try {
       const next = await api<ImportStatus>('api/import/status', undefined, live);
       if (live.aborted) return;
+      // Returning from Games to choose another file must not reopen the previous import's summary.
+      if (openFiles && (next.phase === 'done' || next.phase === 'error')) return;
       setStatus(next);
       if (next.source) setSource(next.source);
       if (next.phase === 'fetching') schedule(refresh, IMPORT_POLL_MS);
     } catch (e) {
       if (!live.aborted) setError((e as Error).message);
     }
-  }, [cancel, schedule, signal]);
+  }, [cancel, schedule, signal, openFiles]);
   useEffect(() => { void refresh(); }, [refresh]);
 
   /** Run a request that answers with the job's status. */
   async function act(path: string, body: unknown = {}) {
+    cancel();
     setError('');
     try {
       const next = await api<ImportStatus>(path, body);
@@ -111,6 +118,7 @@ export function ImportPage() {
                   {(error || (phase === 'error' && status?.error)) && <p className="import-error" role="alert">{error || status?.error}</p>}
                   {phase === 'cancelled' && !error && <p className="import-hint">{t('fetching.cancelled')}</p>}
                 </div>
+                {source === 'file' && phase !== 'choose' && <LibraryTools showImport={false} />}
               </>
             )}
     </section>
@@ -171,11 +179,63 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
   const [me, setMe] = useState('');
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const [archive, setArchive] = useState<Archive | null>(null);
+  const [archiveName, setArchiveName] = useState('');
+  const [member, setMember] = useState('');
+  const [number, setNumber] = useState('1');
+  const [fileError, setFileError] = useState('');
+  const [progress, setProgress] = useState('');
+  const reading = useRef<AbortController | null>(null);
+  const maxGame = archive?.files.find(f => f.name === member)?.count;
+  useEffect(() => () => { reading.current?.abort(); archive?.close(); }, [archive]);
 
   async function add(list: FileList | null) {
-    if (!list) return;
-    const read = await Promise.all([...list].map(async file => ({ name: file.name, text: await file.text() })));
-    setFiles(current => [...current.filter(f => !read.some(r => r.name === f.name)), ...read]);
+    if (!list || busy) return;
+    const picked = [...list];
+    setFileError('');
+    setBusy(true);
+    try {
+      const { picked: read, indexed } = await readFiles(picked);
+      const combined = combineFiles(files, read);
+      if (indexed) {
+        if (!globalThis.crypto?.subtle) { setFileError(t('file.secure')); return; }
+        const opened = await openJdm(indexed);
+        const first = opened.files.find(f => f.count);
+        if (!first) { opened.close(); setFileError(t('file.emptyArchive')); return; }
+        setArchive(opened);
+        setArchiveName(indexed.name);
+        setMember(first.name);
+        setNumber('1');
+      }
+      setFiles(combined);
+    } catch (error) {
+      const reason = (error as Error).message;
+      if (error instanceof RangeError) setFileError(t('file.tooLarge'));
+      else if (reason === 'oneArchive' || reason === 'secure' || reason === 'timeout') setFileError(t(`file.${reason}`));
+      else setFileError(t(picked.some(f => /\.jdm$/i.test(f.name)) ? 'file.invalidArchive' : 'file.cannotRead'));
+    } finally { setBusy(false); }
+  }
+
+  const validGame = Number.isInteger(+number) && +number >= 1 && +number <= (maxGame ?? 0);
+  async function pick(selection: 'game' | 'member' | 'all') {
+    if (!archive || busy || (selection === 'game' && !validGame)) return;
+    const controller = new AbortController();
+    reading.current = controller;
+    setBusy(true);
+    setFileError('');
+    try {
+      const added = selection === 'game'
+        ? [{ name: `${member} #${+number}.pgn`, text: decodeScoresheet(await archive.get(member, +number)) }]
+        : await readMembers(archive, selection === 'member' ? member : null, controller.signal,
+          (done, total) => setProgress(t('file.reading', { done, total })));
+      if (!controller.signal.aborted) setFiles(combineFiles(files, added));
+    } catch (error) {
+      if (!controller.signal.aborted) setFileError(t(error instanceof RangeError ? 'file.tooLarge' : 'file.invalidArchive'));
+    } finally {
+      reading.current = null;
+      setProgress('');
+      setBusy(false);
+    }
   }
   function drop(event: DragEvent) {
     event.preventDefault();
@@ -186,8 +246,12 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
   const payload = () => [...files, ...(paste.trim() ? [{ name: 'pasted.pgn', text: paste }] : [])];
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
+    const body = { files: payload(), ...(choose && me ? { me } : {}) };
+    if (new Blob([JSON.stringify(body)]).size > MAX_REQUEST) { setFileError(t('file.tooLarge')); return; }
+    setFileError('');
     setBusy(true);
-    await act('api/import/files', { files: payload(), ...(choose && me ? { me } : {}) });
+    await act('api/import/files', body);
     setBusy(false);
   }
 
@@ -203,27 +267,55 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
             </button>
           ))}
         </div>
+        {fileError && <p className="import-error" role="alert">{fileError}</p>}
         <button className="button primary" type="submit" disabled={busy || !me}>{t('choose.continue')}</button>
       </form>
     );
   }
 
   return (
-    <form className="import-form" onSubmit={submit}>
+    <form className="import-form import-local" onSubmit={submit} noValidate>
       <div className={`import-drop${dragging ? ' dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)} onDrop={drop}>
         <img src={IMPORT_ART} alt="" width="48" height="48" />
-        <p>{t('file.drop')} <button type="button" className="text-button" onClick={() => input.current?.click()}>{t('file.browse')}</button></p>
+        <p>{t('file.drop')} <button type="button" disabled={busy} className="text-button" onClick={() => input.current?.click()}>{t('file.browse')}</button></p>
         <small>{t('file.kinds')}</small>
-        <input ref={input} type="file" multiple accept=".pgn,.json,.txt" hidden aria-label={t('file.browse')}
+        <input ref={input} type="file" multiple accept=".pgn,.jdm,.json,.txt" hidden aria-label={t('file.browse')}
           onChange={e => { void add(e.target.files); e.target.value = ''; }} />
       </div>
+      {fileError && <p className="import-error" role="alert">{fileError}</p>}
+      {archive && (
+        <fieldset className="import-field import-selection" disabled={busy}>
+          <legend>{t('file.pick', { name: archiveName })}</legend>
+          <label className="import-field">
+            <span>{t('file.member')}</span>
+            <select value={member} onChange={e => { setMember(e.target.value); setNumber('1'); }}>
+              {archive.files.filter(f => f.count).map(f => <option key={f.name} value={f.name}>{f.name} ({f.count})</option>)}
+            </select>
+          </label>
+          <label className="import-field">
+            <span>{t('file.number', { max: maxGame })}</span>
+            <input type="number" min={1} max={maxGame} value={number} onChange={e => setNumber(e.target.value)} />
+          </label>
+          <p className="import-hint">{t('file.local')}</p>
+          <div className="import-ranges">
+            <button type="button" onClick={() => pick('game')} disabled={!validGame}>{t('file.add')}</button>
+            {archive.files.length > 1 && <button type="button" onClick={() => pick('member')}>{t('file.addMember')}</button>}
+            <button type="button" onClick={() => pick('all')}>{t('file.addAll')}</button>
+            <button type="button" onClick={() => setArchive(null)}>{t('file.close')}</button>
+          </div>
+        </fieldset>
+      )}
+      {progress && <p className="import-hint"><span role="status">{progress}</span>{' '}
+        <button type="button" className="text-button" onClick={() => reading.current?.abort()}>{t('fetching.cancel')}</button>
+      </p>}
+      {files.some(f => 'jdm' in f) && <p className="import-hint">{t('file.portable')}</p>}
       {files.length > 0 && (
         <ul className="import-files">
           {files.map(f => (
             <li key={f.name}>
               <span>{f.name}</span>
-              <button type="button" className="icon-button" aria-label={t('file.remove', { name: f.name })}
+              <button type="button" className="icon-button" disabled={busy} aria-label={t('file.remove', { name: f.name })}
                 onClick={() => setFiles(current => current.filter(x => x.name !== f.name))}>×</button>
             </li>
           ))}
@@ -234,7 +326,7 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
         <textarea value={paste} onChange={e => setPaste(e.target.value)} aria-label={t('file.pasteLabel')}
           placeholder={'[White "You"]\n[Black "Opponent"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *'} />
       </label>
-      <button className="button primary" type="submit" disabled={busy || payload().length === 0}>{t('file.read')}</button>
+      <button className="button primary" type="submit" disabled={busy || payload().length === 0}>{busy && !progress ? t('file.working') : t('file.read')}</button>
     </form>
   );
 }

@@ -8,6 +8,14 @@ the GitHub release's notes.
 
 ### Added
 
+- **Import and export PGN or JDM from Games.** Download one annotated game or
+  your whole standard chess library, including games against bots. Open an
+  indexed JDM archive to pick a game or a collection before importing.
+- **Save space without losing your games.** New batches of imported games and
+  new master collections compress automatically when smaller. Choose
+  **Compact library** to shrink existing records. Run `torre compact --restore`
+  before opening a compacted library with an older version of Torre.
+
 - **Find the only way to avoid mate next turn.** Newly mined personal puzzles
   can replay a missed defense from your games and show the reply to a mistake.
 
