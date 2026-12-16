@@ -160,11 +160,12 @@ export function MoveBrowser({ data, days }: { data: InsightsData; days: number |
     <ol className="coach-moves-legend">
       {list.map(({ key, name, count }) => {
         const percent = count / total * 100;
+        const share = percent < 0.1 ? '<0.1%' : percent.toFixed(1) + '%';
         return <li key={key}>
-          <button type="button" aria-haspopup="dialog" onClick={() => choose(key)}>
+          <button type="button" aria-haspopup="dialog" aria-label={`${name} ${formatNumber(count)}, ${share}`} onClick={() => choose(key)}>
             <img src={gradeIcon(key)} width="26" height="26" alt="" />
             <span>{name}</span><b>{formatNumber(count)}</b>
-            <small>{percent < 0.1 ? '<0.1' : percent.toFixed(1)}%</small><i aria-hidden="true">›</i>
+            <small>{share}</small><i aria-hidden="true">›</i>
           </button>
         </li>;
       })}

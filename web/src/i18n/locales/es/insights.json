@@ -37,6 +37,8 @@
   "mistakesNote_other": "{{count}} imprecisiones"
  },
  "form": {
+  "previous": "Partida anterior",
+  "next": "Partida siguiente",
   "title": "Desempeño en el tiempo",
   "accuracy": "Precisión",
   "cpl": "Pérdida de centipawn",

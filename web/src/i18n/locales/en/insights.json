@@ -37,6 +37,8 @@
     "mistakesNote_other": "{{count}} inaccuracies"
   },
   "form": {
+    "previous": "Previous game",
+    "next": "Next game",
     "title": "Form over time",
     "accuracy": "Accuracy",
     "cpl": "Centipawn loss",
