@@ -83,6 +83,7 @@ export function PhoneLobby({ collections, rating, hasSaved }: { collections: Bot
         <input id="bot-search" type="search" placeholder={t('phone.search')} aria-label={t('phone.search')} value={query} onChange={e => setQuery(e.target.value)} />
       </label>
       <div className="phone-chips" role="group" aria-label={t('phone.collections')}>
+        <Link className="phone-pill" to="/play/960">Chess960</Link>
         {[{ id: 'all', title: t('phone.all') } as Pick['collection'], ...chips].map(c => (
           <button key={c.id} type="button" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>
             {c.kind === 'season' && c.status === 'live' && <i className="live-dot" />}

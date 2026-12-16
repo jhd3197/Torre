@@ -35,6 +35,7 @@ function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
 export const preloadPages = () => Promise.all(pageLoaders.map(load => load()));
 
 const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
+const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
 const AwardsPage = page(() => import('./pages/AwardsPage'), 'AwardsPage');
 const BotsHomePage = page(() => import('./pages/BotsHomePage'), 'BotsHomePage');
 const BotCollectionPage = page(() => import('./pages/BotCollectionPage'), 'BotCollectionPage');
@@ -89,6 +90,7 @@ export const routes: RouteObject[] = [{
     { index: true, element: <HomeEntry />, handle: bare('Home') },
     { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
     { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
+    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
     { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
     { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },
     { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(handle('Games', ['import']), false) },
