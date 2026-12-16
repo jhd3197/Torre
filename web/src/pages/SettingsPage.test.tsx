@@ -168,6 +168,10 @@ test('Analysis: the helpers the boards read, the depth and the number of lines',
   renderAt('/settings/analysis');
   fireEvent.click(await screen.findByRole('switch', { name: /Best-move arrow/ }));
   expect(localStorage.getItem('chess-jd-best-arrow')).toBe('0');
+  const badges = switchNamed(/Review badges/);
+  expect(badges).toBeChecked();
+  fireEvent.click(badges);
+  expect(localStorage.getItem('chess-jd-review-badges')).toBe('0');
   fireEvent.click(choice('Analysis depth', 'Deep'));
   expect(localStorage.getItem('chess-jd-analysis-depth')).toBe('deep');
   fireEvent.click(choice('Engine lines', '1'));

@@ -1003,6 +1003,37 @@ $replay: 'body[data-mode="replay"]';
 #{$replay} .summary-block summary {
   cursor: pointer;
 }
+.badge-help {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+.badge-help:hover,
+.badge-help:focus-visible {
+  outline: 2px solid $green-600;
+  outline-offset: 3px;
+}
+.badge-definition {
+  text-align: center;
+
+  h2 { margin-top: 8px; }
+  p { color: $sage-700; line-height: 1.5; }
+  section {
+    padding-top: 16px;
+    margin: 16px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+}
+
 .grade-chips {
   display: flex;
   flex-wrap: wrap;

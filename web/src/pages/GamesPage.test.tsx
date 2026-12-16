@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { boardAfter, fakeServer, renderAt, START } from '../test/harness';
+import { reviewBadges } from '../lib/settings';
 import { SCORING_VERSION } from '../lib/grades';
 import type { GameDetail, Grade } from '../types';
 
@@ -279,6 +280,29 @@ test('stepping onto a blunder shows its verdict, the better move, and a badge on
   fireEvent.click(screen.getByRole('button', { name: /Show the position before it/ }));
   await waitFor(() => expect(screen.queryByText('2. Nf3 is a blunder', { exact: false })).toBeNull());
 }, 15000);
+
+test('a contextual badge reaches the board and verdict while the mistake remains reviewable', async () => {
+  const detail = game(812);
+  detail.analysis!.moves![1] = { ...detail.analysis!.moves![1], class: 'mistake', badge: 'hasty' };
+  serve(812, detail);
+  renderAt('/games/812/3');
+  expect(await screen.findByText('2. Nf3 is hasty', { exact: false })).toBeVisible();
+  expect(document.querySelector('[data-square="f3"] .grade-mark')).toHaveAttribute('src', 'badges/hasty.svg');
+  expect(document.querySelector('.move-verdict')).toHaveClass('grade-mistake');
+  fireEvent.click(screen.getByRole('button', { name: 'Summary' }));
+  expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-hasty')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-devious')).toBeNull();
+  fireEvent.click(within(document.querySelector<HTMLElement>('.grade-chips')!).getByRole('button', { name: 'Explain Hasty' }));
+  const definition = await screen.findByRole('dialog');
+  expect(definition).toHaveTextContent('Precipitada');
+  fireEvent.click(within(definition).getByRole('button', { name: 'Close' }));
+  act(() => reviewBadges.set(false));
+  expect(await screen.findByText('1 Mistake')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-hasty')).toBeNull();
+  act(() => reviewBadges.set(true));
+  expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
+});
 
 test('a game reviewed before opens without the play-through, already graded', async () => {
   const detail = unseen(132, 'e2e4', 'e7e5', 'd1h5');

@@ -8,7 +8,7 @@ import type { Grade } from '../lib/grades';
 
 /** A White-POV score per ply (0 = the start), null where the review has none yet. */
 export type EvalPoint = { cp: number | null; mate: number | null } | null;
-export interface EvalMark { ply: number; grade: Grade; white: boolean; yours: boolean }
+export interface EvalMark { ply: number; grade: Grade; severity?: Grade | null; white: boolean; yours: boolean }
 
 const SLIPS: Grade[] = ['inaccuracy', 'miss', 'mistake', 'blunder'];
 const CAP = 5; // pawns: the graph's top and bottom
@@ -76,7 +76,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
   const ticks = Array.from({ length: Math.floor(moves / step) + 1 }, (_, i) => Math.max(1, i * step))
     .map(move => ({ move, ply: move * 2 - 1 - first }))
     .filter(tick => tick.ply >= 0 && tick.ply <= total);
-  const slips = marks.filter(mark => SLIPS.includes(mark.grade));
+  const slips = marks.filter(mark => SLIPS.includes(mark.severity ?? mark.grade));
 
   return (
     <>
@@ -87,7 +87,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
           <line x1="0" x2={total} y1="50" y2="50" />
         </svg>
         {slips.filter(mark => mark.yours).map(mark => (
-          <i key={mark.ply} className={`eval-dot dot-${mark.grade}`} style={{ left: x(mark.ply), top: top(values[mark.ply]) }} />
+          <i key={mark.ply} className={`eval-dot dot-${mark.severity ?? mark.grade}`} style={{ left: x(mark.ply), top: top(values[mark.ply]) }} />
         ))}
         {bookExit != null && bookExit <= total && <b className="eval-book" style={{ left: x(bookExit) }} />}
         <b className="eval-cursor" style={{ left: x(cursor) }} />
@@ -117,7 +117,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
                 <b className="eval-cursor" style={{ left: x(cursor) }} />
                 {hover != null && <b className="eval-hover" style={{ left: x(hover) }} />}
                 {slips.map(mark => (
-                  <i key={mark.ply} className={`eval-dot dot-${mark.grade}${mark.white ? '' : ' by-black'}`}
+                  <i key={mark.ply} className={`eval-dot dot-${mark.severity ?? mark.grade}${mark.white ? '' : ' by-black'}`}
                     style={{ left: x(mark.ply), top: top(values[mark.ply]) }} title={`${moveName(mark.ply)} · ${t(`game.gradeTable.${mark.grade}`)}`} />
                 ))}
               </div>

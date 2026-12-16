@@ -142,7 +142,7 @@ class MoveGradeTests(unittest.TestCase):
         self.assertEqual(scoring.grade(result), 'blunder')
         self.assertEqual(scoring.grade({'great': True, 'best': True}), 'great')
         self.assertEqual(scoring.grade({'brilliant': True, 'great': True, 'book': True}), 'brilliant')
-        self.assertEqual(len(set(scoring.GRADES)), 11)
+        self.assertEqual(len(set(scoring.GRADES)), 28)
 
     def test_great_requires_a_meaningful_alternative_for_both_colors(self):
         white = chess.Board('4k3/8/8/8/8/8/8/R3K3 w Q - 0 30')

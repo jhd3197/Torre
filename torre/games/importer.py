@@ -418,7 +418,10 @@ def game_record(game, my_names, *, id, type, url=None, accuracy=None, end_time=N
     if clocks:
         game.comment = ''
         for node in game.mainline():
-            clock, node.comment, node.starting_comment, node.nags = node.clock(), '', '', set()
+            clock, emt = node.clock(), node.emt()
+            node.comment, node.starting_comment, node.nags = '', '', set()
+            if emt is not None:
+                node.set_emt(emt)
             if clock is not None:
                 node.set_clock(clock)
     exporter = chess.pgn.StringExporter(headers=True, variations=False, comments=clocks)

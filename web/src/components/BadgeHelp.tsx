@@ -1,0 +1,36 @@
+import { useId, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
+import { gradeIcon, isBadge, type Grade } from '../lib/grades';
+import { Dialog } from './Dialog';
+
+/** A local translation, without changing the language of the rest of the game. */
+export function BadgeHelp({ grade, children }: { grade: Grade; children: ReactNode }) {
+  const { t, i18n } = useTranslation('board');
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (!isBadge(grade)) return <>{children}</>;
+  const other = i18n.language.startsWith('es') ? 'en' : 'es';
+  const name = t(`games:game.gradeTable.${grade}`);
+  const label = t('badgeHelp', { grade: name });
+  return (
+    <>
+      <button type="button" className="badge-help" title={label} aria-label={label} aria-haspopup="dialog"
+        onClick={() => setOpen(true)}>{children}</button>
+      {open && createPortal(
+        <Dialog id={id} open onClose={() => setOpen(false)}>
+          <div className="badge-definition">
+            <img src={gradeIcon(grade)} width="64" height="64" alt="" />
+            <h2>{name}</h2>
+            <p>{t(`grades.${grade}.message`)}</p>
+            <section lang={other}>
+              <h3>{t(`games:game.gradeTable.${grade}`, { lng: other })}</h3>
+              <p>{t(`grades.${grade}.message`, { lng: other })}</p>
+            </section>
+            <button type="button" className="button primary" onClick={() => setOpen(false)}>{t('badgeClose')}</button>
+          </div>
+        </Dialog>, document.body,
+      )}
+    </>
+  );
+}

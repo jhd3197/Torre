@@ -370,18 +370,13 @@ def judge(engine, board):
     """White's score for the eval bar ({cp, mate}) and the judge's best move, or None once the game is over."""
     if engine is None or board.is_game_over(claim_draw=True):
         return None
-    infos = engine.analyse(board, JUDGE_LIMIT, multipv=2)
-    info = infos[0]
-    score, pv = info['score'].white(), info.get('pv') or []
-    runner = infos[1]['score'].white() if len(infos) > 1 else None
-    return {'cp': score.score(), 'mate': score.mate(), 'best': pv[0].uci() if pv else None,
-            'alternative': [runner.score(), runner.mate()] if runner is not None else None}
+    return scoring.engine_verdict(engine.analyse(board, JUDGE_LIMIT, multipv=2))
 
 
 GRADES = scoring.GRADES
 
 
-def grade_move(board, move, before, after, earlier=None):
+def grade_move(board, move, before, after, earlier=None, *, novel=False):
     """Shared move flags from the judge, including exact terminal outcomes. `earlier` is the
     judge's verdict before the opponent's last move (for a miss)."""
     if before is None:
@@ -390,7 +385,7 @@ def grade_move(board, move, before, after, earlier=None):
         following = board.copy()
         following.push(move)
         after = scoring.verdict(following, None)
-    return scoring.classify(board, move, before, after, earlier)
+    return scoring.classify(board, move, before, after, earlier, novel=novel)
 
 
 def grade_name(grade):
@@ -466,7 +461,8 @@ class ArenaJob(jobs.BackgroundJob):
             'players': [p.describe() for p in sides], 'phase': 'preparing',
             'settings': {'games': games, 'movetime': movetime, 'openings': openings, 'pace': pace, 'sprt': sprt, 'seed': seed,
                          'costCap': cost_cap, 'startMoves': start_moves},
-            'cost': [0.0, 0.0], 'capped': False, 'score': [0.0, 0.0], 'wdl': [0, 0, 0], 'grades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)], 'games': [], 'current': None, 'error': None, 'stopped': False,
+            'cost': [0.0, 0.0], 'capped': False, 'score': [0.0, 0.0], 'wdl': [0, 0, 0], 'grades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)],
+            'standardGrades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)], 'games': [], 'current': None, 'error': None, 'stopped': False,
             'early': False, 'sprt': sprt_status((0, 0, 0), sprt) if sprt else None}},
             sides, games, movetime, openings, pace, sprt, seed, start_moves)
         return self.status()
@@ -566,6 +562,8 @@ class ArenaJob(jobs.BackgroundJob):
                    'judge': judge(judge_engine, board)}
         self._update(current=current)
         # The judge's verdict on the position to move, carried from one move to the next to grade each one.
+        from torre.analysis import novelty
+        check_master_line = judge_engine is not None and board.root().fen() == chess.STARTING_FEN
         verdict, before = current['judge'], None
         grades = [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)]
         result, termination = None, None
@@ -594,7 +592,10 @@ class ArenaJob(jobs.BackgroundJob):
             played_from = board.copy()
             board.push(move)
             earlier, before, verdict = before, verdict, judge(judge_engine, board)
-            grade = grade_move(played_from, move, before, verdict, earlier)
+            departure = novelty.first_departure([m['san'] for m in moves]) if check_master_line else None
+            if departure is not None:
+                check_master_line = False
+            grade = grade_move(played_from, move, before, verdict, earlier, novel=departure == len(moves))
             if grade:
                 note['grade'] = grade
                 if grade_name(grade):
@@ -625,6 +626,9 @@ class ArenaJob(jobs.BackgroundJob):
                                    'opening': opening_id, **extra, 'plies': len(moves), 'moves': [m['uci'] for m in moves],
                                    'book': self._book_counts(notes, order), 'grades': grades,
                                    **self._ai_record(notes)})
+            for ply, played in enumerate(notes):
+                if played.get('grade'):
+                    match['standardGrades'][order[ply % 2]][scoring.grade(played['grade'], badges=False)] += 1
             for player in (0, 1):
                 for name, count in grades[player].items():
                     match['grades'][player][name] += count
@@ -671,7 +675,7 @@ class ArenaJob(jobs.BackgroundJob):
 
     def _save(self, match):
         path = Path(self.data_dir) / 'arena.jsonl'
-        record = {k: match.get(k) for k in ('id', 'date', 'players', 'settings', 'score', 'wdl', 'grades', 'games', 'elo_diff', 'stopped', 'early', 'sprt', 'cost', 'capped')}
+        record = {k: match.get(k) for k in ('id', 'date', 'players', 'settings', 'score', 'wdl', 'grades', 'standardGrades', 'games', 'elo_diff', 'stopped', 'early', 'sprt', 'cost', 'capped')}
         record['games_played'] = len(match['games'])
         with path.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(record) + '\n')

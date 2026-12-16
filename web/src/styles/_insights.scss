@@ -782,6 +782,11 @@
 
 /* Your moves: every analyzed move by grade, one bar for the mix, then a tile per grade. */
 $quality: (brilliant: $mist-600, great: $blue-600, best: $green-600, excellent: $green-400, good: $sage-300,
+  devious: #8336aa, tricky: #7753cd, double-edged: #ab4081, speculative: #bb533a,
+  clinical: #167c91, prophylactic: #307c69, suffocating: #437c43, patient: #79802b,
+  novel: #ae7822, clutch: #2867b7, resilient: #3477a0, resourceful: #4d5ead,
+  greedy: #c56327, timid: #b36a38, hasty: #d05230, tunnel-visioned: #b04442,
+  slip: #bb8224,
   book: $wheat-700, forced: $sage-400, inaccuracy: $gold-400, miss: $plum-600, mistake: $orange-500, blunder: $red-600);
 .quality-bar {
   display: flex;
@@ -815,6 +820,7 @@ $quality: (brilliant: $mist-600, great: $blue-600, best: $green-600, excellent: 
   grid-area: icon;
 }
 .quality-tile span {
+  overflow-wrap: anywhere;
   grid-area: label;
   font: 600 #{$fs-sm} $font-sans;
   color: $sage-700;

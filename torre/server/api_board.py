@@ -230,7 +230,8 @@ def review(req):
 
 def reviewed(payload):
     """The engine's result (and the move's grade) for plies from..to of a line, saved results first."""
-    board_view.position(payload)
+    from torre.analysis import novelty
+    full = board_view.position(payload)
     cached_only = bool(payload.get('cachedOnly'))
     engine_id = str(payload.get('engineId') or 'stockfish')
     moves = board_view.moves_of(payload)
@@ -241,6 +242,7 @@ def reviewed(payload):
     board = board_view.position({**payload, 'moves': moves[:start]})
     # Saved results come back at once; with cachedOnly, positions never reviewed are
     # left out instead of being sent to the engine.
+    novel = novelty.novel_ply(full.root(), full.move_stack)
     plies, new = [], {}
     eval_key = engine_service.eval_key
     with engine_service.EVALS_LOCK:
@@ -277,7 +279,7 @@ def reviewed(payload):
                     two_back.pop()
                     earlier = scoring.verdict(two_back, saved(two_back))
                 graded = scoring.classify(previous, last, scoring.verdict(previous, saved(previous)),
-                                          scoring.verdict(board, result), earlier)
+                                          scoring.verdict(board, result), earlier, novel=ply == novel)
             plies.append({'ply': ply, 'state': board_view.state(board), **result, 'grade': graded})
         engine_service.save_evals(new)
     return plies

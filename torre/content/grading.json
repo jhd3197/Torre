@@ -16,6 +16,7 @@
   "clock": {
     "about": "Time trouble (game_stats.py, the review's clock chart): under this share of the starting clock or these seconds before a move. Rushed: an error played this fast.",
     "trouble": { "fraction": 0.1, "seconds": 30 },
+    "hastySeconds": 2,
     "rushed": { "fraction": 0.03, "seconds": 5 }
   },
   "phaseGrades": {

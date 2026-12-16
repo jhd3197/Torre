@@ -399,6 +399,8 @@ export const openingFamily = (name: string) => name.split(/[:,]/)[0].trim();
 export function thinkTimes(moves: Move[], timeControl?: string): (number | null)[] {
   const [base, increment] = (timeControl ?? '').split('+').map(Number);
   return moves.map((move, i) => {
+    if (move.elapsed != null) return move.elapsed;
+    if (!timeControl || !/^\d+(?:\+\d+)?$/.test(timeControl)) return null;
     const left = move.clock, before = i >= 2 ? moves[i - 2].clock : Number.isFinite(base) && base > 0 ? base : undefined;
     if (left == null || before == null) return null;
     const spent = before - left + (Number.isFinite(increment) ? increment : 0);

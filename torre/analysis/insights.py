@@ -193,6 +193,7 @@ def build_data(data_dir):
     # Every analyzed move of yours by grade, brilliant to blunder (scoring.grade).
     grade_counts = Counter(scoring.grade(m) for r in analyzed for m in r.get("moves") or [])
     grades = {name: grade_counts.get(name, 0) for name in scoring.GRADES}
+    standard_grades = Counter(scoring.grade(m, badges=False) for r in analyzed for m in r.get("moves") or [])
     grade_coverage = {'current': sum(len(r.get('moves') or []) for r in analyzed
                                     if r.get('scoring_version') == analyze.SCORING_VERSION),
                       'total': sum(grade_counts.values())}
@@ -382,7 +383,7 @@ def build_data(data_dir):
         "user": account_name(data_dir),
         "coverage": {"analyzed": n_an, "total": n_all},
         "games": n_all, "wins": wins, "draws": draws, "losses": losses,
-        "moves": tot_moves, "avgCpl": avg_cpl, "avgAcc": avg_acc, "grades": grades, "gradeCoverage": grade_coverage,
+        "moves": tot_moves, "avgCpl": avg_cpl, "avgAcc": avg_acc, "grades": grades, "standardGrades": standard_grades, "gradeCoverage": grade_coverage,
         "totalBlunders": tot_bl, "mistakes": tot_mi, "inaccuracies": tot_in,
         "blPerGame": round(tot_bl / n_an, 2) if n_an else None,
         "series": series, "phases": phases, "opponents": opponents,

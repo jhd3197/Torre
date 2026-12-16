@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { cachedBoard, reviewedResult } from '../../hooks/useChess';
 import { Mascot, type MascotPose } from '../Reward';
+import { BadgeHelp } from '../BadgeHelp';
 import { CursorRook } from '../CursorRook';
 import { api } from '../../lib/api';
 import { GRADE_INFO, gradeIcon, gradeOf } from '../../lib/grades';
@@ -70,7 +71,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   const { t } = useTranslation('board');
   const grade = gradeOf(judged);
   const info = GRADE_INFO[grade];
-  const slipped = grade === 'inaccuracy' || grade === 'mistake' || grade === 'blunder';
+  const slipped = !!judged.class;
   const [bestSan, setBestSan] = useState<string | null>(null);
 
   const ply = startPly(initialFen) + cursor - 1;
@@ -84,7 +85,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   const rank = picks.findIndex(line => line.uci[0] === played?.uci);
   const better = rank >= 0 ? rank : after ? picks.filter(line => forMover(line, moverWhite) > forMover(after, moverWhite)).length : picks.length;
   const why = whyItWorks(t, {
-    grade, picks, moverWhite, played,
+    grade, picks, moverWhite, played, judged,
     before: cachedBoard(initialFen, moves, cursor - 1), after: cachedBoard(initialFen, moves, cursor),
     previous: cursor > 1 ? moves[cursor - 2] : undefined, earlier: cursor > 1 ? cachedBoard(initialFen, moves, cursor - 2) : undefined,
   });
@@ -101,12 +102,17 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   }, [initialFen, moves, cursor, bestUci, slipped, picks.length]);
 
   return (
-    <div className={`move-verdict grade-${grade}`} role="status" aria-live="polite">
+    <div className={`move-verdict grade-${grade}${judged.badge && judged.class ? ` grade-${judged.class}` : ''}`} role="status" aria-live="polite">
       <div className="verdict-head">
-        <img key={`${grade}-${cursor}`} src={gradeIcon(grade)} alt="" width="36" height="36" />
+        <BadgeHelp key={`${grade}-${cursor}`} grade={grade}>
+          <img src={gradeIcon(grade)} alt="" width="36" height="36" />
+        </BadgeHelp>
         <div>
           <strong>{t('verdict.is', { number, san: judged.san, grade: info.label })}</strong>
           <p>{why ?? info.message}</p>
+          {judged.novel && grade !== 'novel' && (
+            <p><BadgeHelp grade="novel"><img src={gradeIcon('novel')} alt="" width="16" height="16" /></BadgeHelp> {GRADE_INFO.novel.message}</p>
+          )}
           {(picks.length > 0 || slipped) && (
             <p className="verdict-better">
               {picks.length > 0

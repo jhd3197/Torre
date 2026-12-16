@@ -17,7 +17,7 @@ export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
   voice: ['voice.speaks', 'voice.coach', 'voice.speed', 'voice.volume', 'voice.dip', 'voice.captions', 'voice.rooky', 'voice.review', 'voice.quiet', 'voice.chatter',
     ['voice.heading', 'voice.note']],
   learning: ['learning.hard', 'learning.help', 'learning.autoNext', 'learning.ratings', 'learning.blindfold', 'learning.playBlindfold'],
-  analysis: ['analysis.background', 'analysis.auto', 'analysis.depth', 'analysis.lines', 'analysis.evalBar', 'analysis.best', 'analysis.next', 'analysis.control'],
+  analysis: ['analysis.background', 'analysis.auto', 'analysis.badges', 'analysis.depth', 'analysis.lines', 'analysis.evalBar', 'analysis.best', 'analysis.next', 'analysis.control'],
   ai: [['ai.prompture', null], 'ai.default', 'ai.feature.coach', 'ai.feature.explain', 'ai.providers'],
   engines: [],
   accessibility: ['accessibility.size', 'accessibility.motion', 'accessibility.contrast', 'accessibility.palette', 'accessibility.announce', 'accessibility.typed'],

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" color="#7753cd">
+  <title>Tricky</title>
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".27"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#210e17" stop-opacity=".13"/>
+    </linearGradient>
+    <g id="mark" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 25Q24 22 28 22H36Q39 22 39 25L37 52Q37 55 34 55H29Q26 55 26 52ZM44 36Q45 21 61 21Q77 21 77 35Q77 43 68 48Q63 51 63 56H51Q50 47 58 42Q68 35 63 32Q56 28 55 37Z"/><circle cx="31" cy="67" r="7"/><circle cx="57" cy="67" r="7"/>
+    </g>
+  </defs>
+  <circle cx="48" cy="49" r="45" fill="currentColor"/>
+  <circle cx="48" cy="49" r="45" opacity=".2"/>
+  <circle cx="48" cy="46" r="45" fill="currentColor"/>
+  <circle cx="48" cy="46" r="45" fill="url(#light)"/>
+  <circle cx="48" cy="46" r="42" stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"/>
+  <use href="#mark" y="1" fill="#25151b" stroke="#25151b" opacity=".38"/>
+  <use href="#mark" y="-2" fill="#fff1db" stroke="#fff1db"/>
+</svg>

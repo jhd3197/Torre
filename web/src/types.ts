@@ -18,7 +18,7 @@ export interface BoardState {
 }
 
 /** `clock`: the mover's seconds left after the move, when the game recorded clocks (PGN [%clk]). */
-export interface Move { uci: string; san: string; clock?: number }
+export interface Move { uci: string; san: string; clock?: number; elapsed?: number }
 
 /** A line of play: a start position and the moves played from it. */
 export interface Line { initialFen: string; moves: Move[] }
@@ -26,9 +26,20 @@ export interface Line { initialFen: string; moves: Move[] }
 export interface EngineLine { cp: number; mate: number | null; moves: string[]; uci: string[]; depth?: number }
 export interface EngineResult { lines: EngineLine[]; best: string | null; grade?: MoveGrade | null }
 
-export type Grade = 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book' | 'forced'
+export const BADGES = [
+  'devious', 'tricky', 'double-edged', 'speculative', 'clinical', 'prophylactic', 'suffocating', 'patient', 'novel',
+  'clutch', 'resilient', 'resourceful', 'greedy', 'timid', 'hasty', 'tunnel-visioned', 'slip',
+] as const;
+export type Badge = typeof BADGES[number];
+export type Grade = Badge | 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book' | 'forced'
   | 'inaccuracy' | 'miss' | 'mistake' | 'blunder';
 export interface MoveGrade {
+  badge?: Badge;
+  /** A forcing response. Timing belongs to the actual game, never the position cache. */
+  tactical_reply?: string;
+  trap?: { bait: string; defense: string };
+  mobility?: { before: number; after: number };
+  novel?: boolean;
   class: Judgment | null;
   best: boolean;
   brilliant: boolean;
@@ -271,6 +282,7 @@ export interface InsightsData {
   avgAcc: number | null; avgCpl: number | null; blPerGame: number | null;
   /** Every analyzed move of yours by grade (scoring.grade); older servers send none. */
   grades?: Partial<Record<Grade, number>>;
+  standardGrades?: Partial<Record<Grade, number>>;
   gradeCoverage?: { current: number; total: number };
   totalBlunders: number; mistakes: number; inaccuracies: number;
   coverage: { analyzed: number; total: number };
@@ -625,6 +637,7 @@ export interface ArenaMatch {
   score: [number, number];
   /** Graded moves per player across the match (matches saved before grading have none). */
   grades?: [ArenaTally, ArenaTally];
+  standardGrades?: [ArenaTally, ArenaTally];
   games: ArenaGame[];
   current: {
     number: number;
