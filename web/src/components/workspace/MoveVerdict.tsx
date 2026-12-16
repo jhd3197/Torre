@@ -106,6 +106,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   if (bait && played) comparison.push({ label: t('reviewLine.bait'), line: {
     ...bait, moves: [played.san, ...bait.moves], uci: [played.uci, ...bait.uci],
   } });
+  const outcomes = new Set(comparison.flatMap(({ line }) => line ? [describeEval(line)] : []));
   const better = rank >= 0 ? rank : after ? picks.filter(line => forMover(line, moverWhite) > forMover(after, moverWhite)).length : picks.length;
   const why = whyItWorks(t, {
     grade, picks, moverWhite, played, judged,
@@ -174,9 +175,10 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
                 ))}
               </div>
               <b>{moverLabel(line, moverWhite)}</b>
-              <small>{describeEval(line)}</small>
+              {outcomes.size > 1 && <small>{describeEval(line)}</small>}
             </div>
           ))}
+          {outcomes.size === 1 && <small>{[...outcomes][0]}</small>}
           {!alternatives.length && <p>{t(judged.forced ? 'verdict.why.forced'
             : search.status === 'pending' ? 'reviewLine.loading' : 'reviewLine.unavailable')}</p>}
           {!judged.forced && <button type="button" className="text-button" onClick={() => onExploreLine([])}>

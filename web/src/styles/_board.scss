@@ -32,10 +32,15 @@
     position: absolute;
     max-width: none;
   }
-  // The Staunton renders have narrow bases and a substantial transparent gutter.
+  // Keep the original proportions, including the artist's common baseline.
+  &:is(.pieces-staunton, .pieces-clay, .pieces-classic) .square img:not(.grade-mark) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
   &.pieces-staunton .square img:not(.grade-mark) {
-    width: 120%;
-    height: 95%;
+    width: 92%;
+    height: 92%;
   }
   .coordinate {
     font-weight: 700;

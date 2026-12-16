@@ -1,6 +1,7 @@
 // The game's evaluation over time, from the review: a strip in the panel that opens into a larger
 // graph along the bottom of the window. White's share is the light area; your slips are dots on
 // the line. Clicking either jumps the board to that move.
+import { createPortal } from 'react-dom';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { scoreLabel, startPly } from '../lib/format';
@@ -92,7 +93,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
         {bookExit != null && bookExit <= total && <b className="eval-book" style={{ left: x(bookExit) }} />}
         <b className="eval-cursor" style={{ left: x(cursor) }} />
       </button>
-      {open && (
+      {open && createPortal(
         <section className="eval-sheet" aria-label={t('graph.title')}>
           <div className="eval-sheet-head">
             <h2>{t('graph.title')}</h2>
@@ -126,7 +127,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
               </div>
             </div>
           </div>
-        </section>
+        </section>, document.body
       )}
     </>
   );

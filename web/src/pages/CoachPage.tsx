@@ -30,7 +30,7 @@ const CENTERS = [
 export function CoachPage({ mode = 'plan' }: { mode?: Mode }) {
   const { t } = useTranslation('coach');
   useEffect(() => { document.body.dataset.page = 'coach'; }, []);
-  return <section className="coach-hub" aria-label={t('hub.label')}>
+  return <section className="coach-hub" data-view={mode} aria-label={t('hub.label')}>
     {mode === 'plan' ? <CoachPlan /> : <>
       <CoachHead mode={mode} />
       {mode === 'progress' ? <InsightsPage basePath="/coach/progress" />

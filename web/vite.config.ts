@@ -17,6 +17,11 @@ const shipLocales: Plugin = {
   name: 'torre-ship-locales',
   apply: 'build',
   closeBundle() {
+    for (const ext of ['js', 'wasm']) {
+      cpSync(resolve(__dirname, 'node_modules/stockfish/bin/stockfish-19-lite-single.' + ext),
+        resolve(__dirname, '../torre/ui/assets/stockfish-lite-v1900200.' + ext));
+    }
+    cpSync(resolve(__dirname, 'node_modules/stockfish/Copying.txt'), resolve(__dirname, '../torre/ui/assets/stockfish-license.txt'));
     cpSync(resolve(__dirname, 'src/i18n/locales'), resolve(__dirname, '../torre/ui/locales'), { recursive: true });
   },
 };

@@ -45,7 +45,8 @@ describe('Coach stats', () => {
     const read = await screen.findByRole('region', { name: "Rooky's read on your stats" });
     expect(within(read).getByText('Your weakest phase: Opening')).toBeInTheDocument();
     expect(within(read).getByText('Your errors peak at moves 6-10.')).toBeInTheDocument();
-    expect(read.querySelector('.cursor-rook')).not.toBeNull();
+    expect(within(read).getAllByRole('listitem')).toHaveLength(3);
+    expect(document.querySelectorAll('.coach-moves-legend li')).toHaveLength(3);
     expect(screen.getByText('82.3%')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Your moves' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Your blind spots' })).toBeInTheDocument();

@@ -254,6 +254,11 @@
     "clear": "Clear"
   },
   "analysis": {
+    "queue_one": "{{count}} game pending",
+    "queue_other": "{{count}} games pending",
+    "batch_one": "Analyze 1 game",
+    "batch_other": "Analyze next {{count}}",
+    "hosted": "The server reuses saved analysis. Start the next batch when you’re ready.",
     "running": "Analyzing your games",
     "progress": "{{done}} of {{total}}",
     "versus": "vs {{opponent}}",

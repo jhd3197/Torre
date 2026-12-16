@@ -380,7 +380,8 @@ function Summary({ status, onMore }: { status: ImportStatus; onMore: () => void 
       <div className="import-footer">
         {status.added > 0 && engineAvailable && (
           <button type="button" className="button primary" disabled={analysis?.running} onClick={analyze}>
-            {analysis?.running ? t('done.running') : t('done.analyze')}
+            {analysis?.running ? t('done.running') : analysis?.batchLimit
+              ? t('board:analysis.batch', { count: Math.min(analysis.batchLimit, analysis.remaining ?? status.added) }) : t('done.analyze')}
           </button>
         )}
         <Link className="button" to="/games">{t('done.open')}</Link>

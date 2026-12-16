@@ -153,7 +153,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const installedEngines = engines.filter(engine => engine.installed);
   const chosenEngine = analysisEngine.use();
   const engineId = engines.length && !installedEngines.some(engine => engine.id === chosenEngine) ? 'stockfish' : chosenEngine;
-  const engine = useEngine(initialFen, shown, analysisMode && autoAnalysis && engineAvailable && !!board && !finished, 250, engineId, depth);
+  const engine = useEngine(initialFen, shown, analysisMode && autoAnalysis && engineAvailable && !!board && !finished && !loading, 250, engineId, depth);
   const topLine = engine.result?.lines[0] ?? null;
   const [squareInfo, setSquareInfo] = useState<string | null>(null);
   // A review splits the panel into tabs; Explore keeps the engine beside its line, Play has no tabs.

@@ -60,6 +60,10 @@ def endgame_defender():
 def engine_lines(engine, board, seconds, multipv=3):
     """The engine's top lines from `board` (three, or as many as its profile's MultiPV), scored for White."""
     infos = engine.analyse(board, chess.engine.Limit(time=seconds), multipv=multipv)
+    return format_lines(board, infos)
+
+
+def format_lines(board, infos):
     lines = []
     for info in infos:
         variation = board.copy()
@@ -70,7 +74,7 @@ def engine_lines(engine, board, seconds, multipv=3):
             variation.push(move)
         score = info['score'].white()
         lines.append({'cp': score.score(mate_score=10000), 'mate': score.mate(), 'moves': sans, 'uci': [m.uci() for m in pv[:7]], 'depth': info.get('depth')})
-    return {'lines': lines, 'best': lines[0]['uci'][0] if lines else None}
+    return {'lines': lines, 'best': lines[0]['uci'][0] if lines and lines[0]['uci'] else None}
 
 
 # A lesson move other than the listed one counts as just as good when Stockfish scores it within
@@ -263,7 +267,9 @@ _evals = None  # (data folder, {position key: {'lines': [...], 'best': uci}}), f
 
 def eval_key(board):
     """A position independent of how it was reached (move counters left out)."""
-    return ' '.join(board.fen().split()[:4])
+    from torre.analysis import review_cache
+    prefix = '' if review_cache.VERSION == 1 else f'v{review_cache.VERSION}:'
+    return prefix + ' '.join(board.fen().split()[:4])
 
 
 def saved_evals():

@@ -198,6 +198,8 @@
   "analysis": {
     "title": "Analysis",
     "auto": "Analyze positions automatically",
+    "device": "Analyze live positions on this device",
+    "deviceNote": "Use one browser thread for Stockfish when available. Full game reviews are saved on the server.",
     "badges": "Review badges",
     "badgesNote": "Show extra labels like Tricky and Clutch. Turn off to see standard grades on this device.",
     "autoNote": "Stockfish evaluates each position in Games and Explore.",

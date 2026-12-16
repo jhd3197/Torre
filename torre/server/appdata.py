@@ -56,9 +56,9 @@ def game_record(game_id):
 
 
 def analysis_record(game_id, scoring_version=None):
-    """The game's first analysis record (of `scoring_version` when given), or None."""
+    """The game's latest analysis record (of `scoring_version` when given), or None."""
     found = jsonio.cached(DATA_DIR / 'analysis.jsonl', _by_id).get(game_id, [])
-    return next((a for a in found if scoring_version is None or a.get('scoring_version') == scoring_version), None)
+    return next((a for a in reversed(found) if scoring_version is None or a.get('scoring_version') == scoring_version), None)
 
 
 def stamps(*names):

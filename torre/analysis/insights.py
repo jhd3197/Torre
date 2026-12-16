@@ -194,8 +194,8 @@ def build_data(data_dir):
     grade_counts = Counter(scoring.grade(m) for r in analyzed for m in r.get("moves") or [])
     grades = {name: grade_counts.get(name, 0) for name in scoring.GRADES}
     standard_grades = Counter(scoring.grade(m, badges=False) for r in analyzed for m in r.get("moves") or [])
-    grade_coverage = {'current': sum(len(r.get('moves') or []) for r in analyzed
-                                    if r.get('scoring_version') == analyze.SCORING_VERSION),
+    grade_coverage = {'current': sum(len(analysis[g['id']].get('moves') or []) for g in games
+                                    if g['id'] in analysis and analyze.current(analysis[g['id']], g)),
                       'total': sum(grade_counts.values())}
 
     analyzed_sorted = sorted(analyzed, key=lambda r: r.get("date") or "")

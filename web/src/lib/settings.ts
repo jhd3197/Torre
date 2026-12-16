@@ -166,6 +166,7 @@ export const typedMoves = createFlag('chess-jd-typed-moves', false);
 
 /** Workspace analysis helpers, shared by Settings and every mounted board. */
 export const reviewBadges = createFlag('chess-jd-review-badges', true);
+export const browserEngine = createFlag('chess-jd-browser-engine', location.hostname === 'torre.sh');
 export const autoAnalysis = createFlag('chess-jd-auto-analysis', true);
 export const bestArrow = createFlag('chess-jd-best-arrow', true);
 export const squareControl = createFlag('chess-jd-square-control', true);
