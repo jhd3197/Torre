@@ -8,6 +8,8 @@ the GitHub release's notes.
 
 ### Added
 
+- **See the bot's reply sooner.** The move and resulting board arrive together.
+
 - **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.
   Move the king onto its rook to castle. Save and resume games, review moves, or exchange PGNs.
 

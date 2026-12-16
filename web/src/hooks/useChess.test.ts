@@ -6,6 +6,18 @@ import { cachedBoard, fetchPosition, playMove, usePosition } from './useChess';
 const e4 = { uci: 'e2e4', san: 'e4' };
 const e5 = { uci: 'e7e5', san: 'e5' };
 
+test('an engine reply with a complete confirmed position skips the redundant move request', async () => {
+  const server = fakeServer();
+  const fen = START.replace('0 1', '0 5');
+  const next = { ...boardAfter([e4.uci, e5.uci]), ...e5 };
+  expect(await playMove(fen, [e4], e5.uci, undefined, next)).toEqual(next);
+  expect(await fetchPosition(fen, [e4.uci, e5.uci])).toEqual(next);
+  expect(server.calls).toEqual([]);
+  server.on('api/move', () => next);
+  await playMove(fen, [e4], e5.uci, undefined, { ...next, uci:'a1a2' });
+  expect(server.calls.map(c => c.path)).toEqual(['api/move']);
+});
+
 test('player moves, bot replies and takebacks render the right board immediately without extra requests', async () => {
   const server = fakeServer();
   server.on('api/move', body => ({

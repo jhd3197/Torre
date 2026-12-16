@@ -123,7 +123,7 @@ export async function reviewPlies(initialFen: string, moves: Move[], from: numbe
  *  was a deliberate random slip. `phaseElo` sets a rating per phase instead of `elo`. */
 export const botMove = (initialFen: string, moves: Move[], level: number, signal?: AbortSignal, elo?: number, engineId?: string, modelId?: string, masterId?: string, nodes?: number, phaseElo?: PhaseElo,
   extra: BotMoveExtra = {}) =>
-  api<BotReply>('api/engine', { initialFen, moves: moves.map(m => m.uci), play: true, level,
+  api<BotReply>('api/engine', { initialFen, moves: moves.map(m => m.uci), play: true, includeState: true, level,
     ...(elo ? { elo } : {}), ...(engineId ? { engineId } : {}), ...(modelId ? { modelId } : {}), ...(masterId ? { masterId } : {}), ...(nodes ? { nodes } : {}),
     ...(phaseElo ? { phaseElo } : {}), ...(extra.read ? { read: true } : {}), ...(extra.style ? { style: extra.style } : {}) }, signal);
 
@@ -131,7 +131,8 @@ export const botMove = (initialFen: string, moves: Move[], level: number, signal
  *  `style`, the character's quirk (data/botQuirks.ts). */
 export interface BotMoveExtra { read?: boolean; style?: BotStyle }
 /** `before`/`after`: with `read`, the bot's centipawns for the position it was left and after its move. */
-export interface BotReply { best: string | null; book?: BookHit; phase?: Phase; elo?: number; slip?: boolean; before?: number; after?: number }
+type Played = BoardState & { san: string; uci: string };
+export interface BotReply { best: string | null; played?: Played; book?: BookHit; phase?: Phase; elo?: number; slip?: boolean; before?: number; after?: number }
 
 /** A move the coach talks about: the piece that plays it and the tactics it carries (motifs.py tags). */
 export interface CoachMove { uci: string; san: string; piece: string; motifs: string[] }
@@ -144,9 +145,11 @@ export const coachCheck = (initialFen: string, moves: Move[], move: string) =>
   api<MoveJudgement & { best: { uci: string; san: string } | null }>('api/coach/check', { initialFen, moves: moves.map(m => m.uci), move });
 
 /** Validate and play a move on the server; returns the new state and its SAN. */
-export async function playMove(initialFen: string, moves: Move[], uci: string, signal?: AbortSignal) {
+export async function playMove(initialFen: string, moves: Move[], uci: string, signal?: AbortSignal, reply?: Played) {
   const line = moves.map(m => m.uci);
-  const played = await api<BoardState & { san: string; uci: string }>('api/move', { initialFen, moves: line, move: uci }, signal);
+  const played = reply?.uci === uci && reply.san && reply.fen && reply.turn && reply.pieces &&
+    Array.isArray(reply.legal) && reply.plans && reply.control
+    ? reply : await api<Played>('api/move', { initialFen, moves: line, move: uci }, signal);
   // A full move response already has the next position. Leave partial responses to api/position.
   if (!signal?.aborted && played?.uci === uci && played.fen && played.turn && played.pieces &&
       Array.isArray(played.legal) && played.plans && played.control) {

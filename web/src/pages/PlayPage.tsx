@@ -174,9 +174,10 @@ export function PlayPage() {
         const reply = await botMove(game.initialFen, game.moves, game.level, controller.signal, game.elo, game.engineId, game.modelId,
           game.masterId, game.nodes, game.phaseElo, { read: talks, style });
         const { best, book } = reply;
-        if (!best) return;
+        if (!best || controller.signal.aborted) return;
         if (game.masterId) setBookNote(book ?? null);
-        const played = await playMove(game.initialFen, game.moves, best, controller.signal);
+        const played = await playMove(game.initialFen, game.moves, best, controller.signal, reply.played);
+        if (controller.signal.aborted) return;
         // The bot's own record of the move, for the after-game card: its phase, rating and any slip.
         const note = { ply: game.moves.length + 1, slip: !!reply.slip, ...(reply.phase ? { phase: reply.phase } : {}), ...(reply.elo ? { elo: reply.elo } : {}),
           ...(Number.isFinite(reply.before) && Number.isFinite(reply.after) ? { before: reply.before, after: reply.after } : {}) };
