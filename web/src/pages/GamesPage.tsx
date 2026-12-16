@@ -131,6 +131,7 @@ export function GamePage() {
   const { game, error } = useGame(id);
   const [flipped, setFlipped] = useState<boolean | null>(null);
   const phone = usePhone();
+  const [focus, setFocus] = useState<{ id: string; ply: number; group: number[] } | null>(null);
 
   useEffect(() => { lastVisited.games = location.pathname; }, [location.pathname]);
   useEffect(() => setFlipped(null), [id]);
@@ -195,6 +196,17 @@ export function GamePage() {
   const whiteFirst = sideToMove(game.initialFen) === 'white';
   const byWhite = (ply: number) => (ply % 2 === 1) === whiteFirst;
   const yours = (ply: number) => !record?.user_color || byWhite(ply) === (record.user_color === 'white');
+  function jumpTo(ply: number, group: number[]) {
+    setFocus({ id, ply, group });
+    go(ply);
+  }
+  function reviewGrade(grade: Grade, column?: number) {
+    const group = [...judgments.values()]
+      .filter(m => gradeOf(m) === grade && (column == null || yours(m.ply) === (column === 0)))
+      .map(m => m.ply).sort((a, b) => a - b);
+    if (group.length) jumpTo(group.find(p => p > cursor) ?? group[0], group);
+  }
+  const focused = focus?.id === id && focus.ply === cursor ? focus : null;
   const tally = (mine: boolean) => [...judgments.values()].filter(m => yours(m.ply) === mine).reduce((c, m) => {
     c[gradeOf(m)]++;
     return c;
@@ -334,6 +346,15 @@ export function GamePage() {
           black: { name: blackName, detail: [game.headers.BlackElo, t('game.blackPieces')].filter(Boolean).join(' · ') },
         }}
         movable="turn" onMove={uci => navigate(explore([uci]))}
+        reviewFocus={focused}
+        onReviewNext={focused && focused.group.length > 1 ? () => {
+          const { group } = focused;
+          jumpTo(group[(group.indexOf(cursor) + 1) % group.length], group);
+        } : undefined}
+        onExploreLine={line => navigate(explorePath({
+          fen: game.initialFen, moves: [...game.moves.slice(0, cursor - 1).map(m => m.uci), ...line],
+          base: cursor - 1, from: here, flipped: isFlipped,
+        }))}
         verdictNote={celebration}
         verdictAction={record && sharer.hosted && cursor > 0 && !celebration ? (
           <ShareButton sharer={sharer} className="icon-button verdict-share" id="share-move" request={shareMove(cursor)}
@@ -359,7 +380,7 @@ export function GamePage() {
               { name: oppName, accuracy: analysis?.opp_accuracy ?? null, you: false, rating: game.rating?.opp },
             ] : []} />
           )}
-          {counts && !reviewing && <GradeChips counts={counts} title={record?.user_color ? t('summary.yourMoves') : t('summary.allMoves')} />}
+          {counts && !reviewing && <GradeChips onGrade={grade => reviewGrade(grade, 0)} counts={counts} title={record?.user_color ? t('summary.yourMoves') : t('summary.allMoves')} />}
           {!reviewing && <WorthALook moments={moments} cursor={cursor} onGo={go} note={t('game.keyMomentsNote')} />}
           {!reviewing && thinkTimes && <ClockNumbers moves={game.moves} thinkTimes={thinkTimes} startClock={startClock} initialFen={game.initialFen}
             names={{ white: whiteName, black: blackName }} />}
@@ -394,7 +415,7 @@ export function GamePage() {
           {counts && !reviewing && record?.user_color && (
             <details className="summary-block grade-compare">
               <summary>{t('summary.compare', { name: oppName })}</summary>
-              <GradeTable columns={[
+              <GradeTable onGrade={reviewGrade} columns={[
                 { name: userName, accuracy: analysis?.accuracy ?? record.user_accuracy ?? null, counts },
                 { name: oppName, accuracy: analysis?.opp_accuracy ?? null, counts: tally(false) },
               ]} />

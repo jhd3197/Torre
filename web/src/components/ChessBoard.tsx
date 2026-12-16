@@ -38,7 +38,7 @@ export interface ChessBoardProps {
   evalBar?: ReactNode;
   onHoverSquare?: (square: string) => void;
   /** The review's grade for the move that landed on a square, shown as a badge on it. */
-  gradeMark?: { square: string; grade: Grade } | null;
+  gradeMark?: { square: string; grade: Grade; onReview?: () => void } | null;
   /** A square to flash red, such as where a demo move just captured. */
   flash?: string | null;
   /** Blindfold: draw the squares only; moves still work by clicking squares. */
@@ -262,7 +262,10 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
                 style={tint && tint.kind !== 'neutral' ? { ['--heat-alpha' as string]: String(0.23 + tint.strength * 0.08) } : undefined}>
                 {piece && <img src={pieceSrc(piece, pieceSet)} alt="" draggable={false} />}
                 {gradeMark?.square === square && (
-                  <img key={`${gradeMark.grade}-${board.fen}`} className={`grade-mark grade-${gradeMark.grade}`} src={gradeIcon(gradeMark.grade)} alt="" draggable={false} />
+                  <img key={`${gradeMark.grade}-${board.fen}`} className={`grade-mark grade-${gradeMark.grade}`} src={gradeIcon(gradeMark.grade)} alt="" draggable={false}
+                    style={gradeMark.onReview ? { pointerEvents: 'auto', cursor: 'pointer' } : undefined}
+                    onPointerDown={event => event.stopPropagation()}
+                    onClick={event => { event.stopPropagation(); gradeMark.onReview?.(); }} />
                 )}
                 {showCoordinates && i % 8 === 0 && <span className="coordinate rank">{square[1]}</span>}
                 {showCoordinates && i >= 56 && <span className="coordinate file">{square[0]}</span>}

@@ -1,4 +1,18 @@
 {
+ "reviewLine": {
+  "jump": "Ver jugadas de tipo {{grade}}",
+  "player": "Ver jugadas de {{name}} de tipo {{grade}}",
+  "white": "Variantes · Evaluación de blancas",
+  "black": "Variantes · Evaluación de negras",
+  "next": "Siguiente · {{grade}}",
+  "played": "Jugada",
+  "bait": "Trampa",
+  "instead": "Opción",
+  "open": "Explorar hasta {{san}}",
+  "loading": "Buscando otra jugada…",
+  "unavailable": "No hay otra variante disponible para esta posición.",
+  "try": "Probar otra jugada"
+ },
  "badgeHelp": "Explicar {{grade}}",
  "badgeClose": "Cerrar",
  "grades": {

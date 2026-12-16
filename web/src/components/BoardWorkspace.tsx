@@ -23,6 +23,12 @@ import { gradeOf } from '../lib/grades';
 import { useGameData, useToast } from '../state/AppData';
 import type { AnalyzedMove, BoardState, Color, LessonMark, Move } from '../types';
 
+function focusVerdict() {
+  const verdict = document.querySelector<HTMLElement>('.move-verdict');
+  verdict?.focus({ preventScroll: true });
+  verdict?.scrollIntoView?.({ block: 'nearest' });
+}
+
 export type WorkspaceMode = 'replay' | 'explore' | 'play';
 type PanelTab = 'moves' | 'engine' | 'summary';
 
@@ -61,6 +67,9 @@ export interface BoardWorkspaceProps {
   /** Beside and under the review's verdict on the current move (the game page's share and celebration). */
   verdictAction?: ReactNode;
   verdictNote?: ReactNode;
+  reviewFocus?: { ply: number; group: number[] } | null;
+  onReviewNext?: () => void;
+  onExploreLine?: (line: string[]) => void;
   /** While set (the opening review running), the panel shows this in place of the verdict, moves and the rest. */
   loading?: ReactNode;
   boardFooter?: ReactNode;
@@ -189,6 +198,22 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
 
   // Stepping through a reviewed game, the coach says what each move was; playing it through, only the highlights.
   const [playing, setPlaying] = useState(false);
+  const [inspected, setInspected] = useState<number | null>(null);
+  function showVerdict() {
+    setInspected(cursor);
+    setPlaying(false);
+    setPreview(null);
+    setTab('moves');
+    requestAnimationFrame(focusVerdict);
+  }
+  useEffect(() => {
+    if (props.reviewFocus) {
+      setPlaying(false);
+      setPreview(null);
+      setTab('moves');
+      requestAnimationFrame(focusVerdict);
+    }
+  }, [props.reviewFocus]);
   const voice = useReviewVoice({
     brief: playing,
     enabled: mode === 'replay' && !busy && !loading, initialFen, moves, cursor, judgments, engineId, opening, thinkTimes, longThink, startClock, result: board?.result || resultText,
@@ -248,7 +273,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const lead = (color: Color) => material == null ? undefined : (color === 'white' ? material : -material) > 0 ? `+${Math.abs(material)}` : null;
   // In a reviewed game, the move just played gets its grade on the board and a verdict in the panel.
   const judged = mode === 'replay' && cursor > 0 ? judgments?.get(cursor) : undefined;
-  const gradeMark = judged && moves[cursor - 1] ? { square: moves[cursor - 1].uci.slice(2, 4), grade: gradeOf(judged) } : null;
+  const gradeMark = judged && moves[cursor - 1] ? { square: moves[cursor - 1].uci.slice(2, 4), grade: gradeOf(judged), onReview: showVerdict } : null;
   const status = busy ? (busyText ?? t('status.thinking'))
     : board?.result ? `${board.termination} · ${board.result}`
     : board ? `${t(`status.${board.turn}ToMove`)}${board.check ? ` · ${t('status.check')}` : ''}${mode === 'explore' ? ` · ${t('status.exploration')}` : ''}` : t('status.loading');
@@ -276,6 +301,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
       evalBar={analysisMode && showEvalBar ? <EvalBar board={board} line={autoAnalysis ? topLine : null} flipped={flipped} /> : undefined} />
   );
   const verdict = judged && !busy ? <MoveVerdict initialFen={initialFen} moves={moves} cursor={cursor} judged={judged}
+    onExploreLine={props.onExploreLine} focused={!!props.reviewFocus || inspected === cursor} onReviewNext={props.onReviewNext}
     bestUci={bestMoves?.[cursor - 1]} engineId={engineId} onPreview={setPreview} onGo={ply => { setPlaying(false); onGo(ply); }}
     voice={{ on: voice.on, onToggle: voice.toggle }} you={you} action={verdictAction} note={verdictNote} />
     : mode === 'replay' && !!judgments?.size && (cursor === 0

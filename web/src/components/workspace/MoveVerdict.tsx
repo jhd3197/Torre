@@ -3,13 +3,15 @@
 // shows the position before the move with that row's move drawn on it.
 import { useEffect, useState, type ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { cachedBoard, reviewedResult } from '../../hooks/useChess';
+import { cachedBoard, reviewedResult, useEngine } from '../../hooks/useChess';
+import { useGameData } from '../../state/AppData';
+import { autoAnalysis } from '../../lib/settings';
 import { Mascot, type MascotPose } from '../Reward';
 import { BadgeHelp } from '../BadgeHelp';
 import { CursorRook } from '../CursorRook';
 import { api } from '../../lib/api';
-import { GRADE_INFO, gradeIcon, gradeOf } from '../../lib/grades';
-import { scoreLabel, startPly } from '../../lib/format';
+import { GRADE_INFO, gradeIcon, gradeOf, isBadge } from '../../lib/grades';
+import { describeEval, scoreLabel, startPly } from '../../lib/format';
 import { whyItWorks } from '../../lib/whyItWorks';
 import type { AnalyzedMove, Color, EngineLine, Move } from '../../types';
 
@@ -47,7 +49,7 @@ const forMover = (line: EngineLine, white: boolean) =>
 const moverLabel = (line: EngineLine, white: boolean) =>
   scoreLabel(white ? line : { ...line, cp: -line.cp, mate: line.mate == null ? null : -line.mate });
 
-export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note }: {
+export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note, onExploreLine, focused, onReviewNext }: {
   initialFen: string;
   moves: Move[];
   cursor: number;
@@ -67,6 +69,9 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   action?: ReactNode;
   /** A line under the grade (the game page's celebration of a brilliant move). */
   note?: ReactNode;
+  focused?: boolean;
+  onExploreLine?: (line: string[]) => void;
+  onReviewNext?: () => void;
 }) {
   const { t } = useTranslation('board');
   const grade = gradeOf(judged);
@@ -80,9 +85,27 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   const playedLabel = !you || (you === 'white') === moverWhite ? t('verdict.you') : t('verdict.played');
   const played = moves[cursor - 1];
   // The review's top lines before the move, and its score after it, ranked for the side that moved.
-  const picks = reviewedResult(initialFen, moves, cursor - 1, engineId)?.lines.slice(0, 3) ?? [];
-  const after = reviewedResult(initialFen, moves, cursor, engineId)?.lines[0];
+  const compare = !!onExploreLine && (focused || isBadge(grade));
+  const { engineAvailable } = useGameData();
+  const auto = autoAnalysis.use();
+  const previous = reviewedResult(initialFen, moves, cursor - 1, engineId);
+  const search = useEngine(initialFen, moves.slice(0, cursor - 1), compare && !previous && auto && engineAvailable, 150, engineId);
+  const picks = (previous ?? search.result)?.lines.slice(0, 3) ?? [];
+  const replies = reviewedResult(initialFen, moves, cursor, engineId)?.lines ?? [];
+  const after = replies[0];
   const rank = picks.findIndex(line => line.uci[0] === played?.uci);
+  const actual = picks[rank] ?? (after && {
+    ...after, moves: [played.san, ...after.moves], uci: [played.uci, ...after.uci],
+  });
+  const alternatives = picks.filter(line => line.uci[0] && line.uci[0] !== played?.uci);
+  const bait = judged.trap && replies.find(line => line.moves[0] === judged.trap?.bait);
+  const comparison = [
+    { label: t('reviewLine.played'), line: actual },
+    ...alternatives.slice(0, bait ? 1 : 2).map(line => ({ label: t('reviewLine.instead'), line })),
+  ];
+  if (bait && played) comparison.push({ label: t('reviewLine.bait'), line: {
+    ...bait, moves: [played.san, ...bait.moves], uci: [played.uci, ...bait.uci],
+  } });
   const better = rank >= 0 ? rank : after ? picks.filter(line => forMover(line, moverWhite) > forMover(after, moverWhite)).length : picks.length;
   const why = whyItWorks(t, {
     grade, picks, moverWhite, played, judged,
@@ -102,7 +125,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   }, [initialFen, moves, cursor, bestUci, slipped, picks.length]);
 
   return (
-    <div className={`move-verdict grade-${grade}${judged.badge && judged.class ? ` grade-${judged.class}` : ''}`} role="status" aria-live="polite">
+    <div tabIndex={-1} data-comparing={compare || undefined} className={`move-verdict grade-${grade}${judged.badge && judged.class ? ` grade-${judged.class}` : ''}`} role="status" aria-live="polite">
       <div className="verdict-head">
         <BadgeHelp key={`${grade}-${cursor}`} grade={grade}>
           <img src={gradeIcon(grade)} alt="" width="36" height="36" />
@@ -132,7 +155,35 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
         {action}
       </div>
       {note}
-      <ol className="verdict-picks" onMouseLeave={() => onPreview?.(null)}>
+      {compare && played && onExploreLine ? (
+        <div className="review-lines">
+          <div className="review-lines__head">
+            <span>{t(moverWhite ? 'reviewLine.white' : 'reviewLine.black')}</span>
+            {onReviewNext && <button type="button" className="text-button" onClick={onReviewNext}>
+              {t('reviewLine.next', { grade: t(`games:game.gradeTable.${grade}`) })} ›
+            </button>}
+          </div>
+          {comparison.map(({ line, label }) => line && (
+            <div className="review-lines__row" key={line.uci.join('-')}>
+              <span>{label}</span>
+              <div>
+                {line.moves.slice(0, 4).map((san, j) => (
+                  <button type="button" key={j} title={t('reviewLine.open', { san })}
+                    aria-label={t('reviewLine.open', { san: line.moves.slice(0, j + 1).join(' ') })}
+                    onClick={() => onExploreLine(line.uci.slice(0, j + 1))}>{san}</button>
+                ))}
+              </div>
+              <b>{moverLabel(line, moverWhite)}</b>
+              <small>{describeEval(line)}</small>
+            </div>
+          ))}
+          {!alternatives.length && <p>{t(judged.forced ? 'verdict.why.forced'
+            : search.status === 'pending' ? 'reviewLine.loading' : 'reviewLine.unavailable')}</p>}
+          {!judged.forced && <button type="button" className="text-button" onClick={() => onExploreLine([])}>
+            {t('reviewLine.try')} →
+          </button>}
+        </div>
+      ) : <ol className="verdict-picks" onMouseLeave={() => onPreview?.(null)}>
         {picks.map((line, i) => (
           <li key={line.uci[0]}>
             <button type="button" className={i === rank ? 'played' : undefined} title={t('verdict.previewTitle')}
@@ -150,7 +201,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           </li>
         )}
         {blanks(ROWS - picks.length - (rank < 0 && played ? 1 : 0))}
-      </ol>
+      </ol>}
     </div>
   );
 }

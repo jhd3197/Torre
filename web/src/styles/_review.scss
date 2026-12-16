@@ -1022,6 +1022,56 @@ $replay: 'body[data-mode="replay"]';
   outline: 2px solid $green-600;
   outline-offset: 3px;
 }
+#{$analysis} .move-verdict[data-comparing] .verdict-head {
+  align-items: flex-start;
+  gap: 8px;
+  strong, p:not(.verdict-better) {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+  }
+}
+.review-lines {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: $fs-sm;
+  color: $sage-700;
+  font-variant-numeric: tabular-nums;
+
+  &__head, &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  &__head { flex-wrap: wrap; }
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(6ch, auto) 1fr auto;
+    row-gap: 0;
+    small { grid-column: 2 / -1; font-size: $fs-sm; }
+  }
+  &__row > div {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    button {
+      padding: 5px;
+      min-height: 32px;
+      font-weight: 750;
+      border-radius: 6px;
+      color: $lobby-ink;
+      background: $white;
+      border: 1px solid $lobby-line-strong;
+      cursor: pointer;
+      &:is(:hover, :focus-visible) { border-color: $green-600; color: $green-600; }
+    }
+  }
+  &__row b { color: $lobby-ink; }
+  > button { justify-self: start; min-height: 32px; }
+}
 .badge-definition {
   text-align: center;
 

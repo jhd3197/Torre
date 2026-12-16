@@ -293,15 +293,53 @@ test('a contextual badge reaches the board and verdict while the mistake remains
   expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
   expect(document.querySelector('.grade-table .move-hasty')).toBeInTheDocument();
   expect(document.querySelector('.grade-table .move-devious')).toBeNull();
-  fireEvent.click(within(document.querySelector<HTMLElement>('.grade-chips')!).getByRole('button', { name: 'Explain Hasty' }));
+  fireEvent.click(within(document.querySelector<HTMLElement>('.grade-chips')!).getByRole('button', { name: 'Review Hasty moves' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Moves' })).toHaveAttribute('aria-pressed', 'true'));
+  expect(screen.getByText(/Try your own move/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Explain Hasty' }));
   const definition = await screen.findByRole('dialog');
   expect(definition).toHaveTextContent('Precipitada');
   fireEvent.click(within(definition).getByRole('button', { name: 'Close' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Summary' }));
   act(() => reviewBadges.set(false));
   expect(await screen.findByText('1 Mistake')).toBeInTheDocument();
   expect(document.querySelector('.grade-table .move-hasty')).toBeNull();
   act(() => reviewBadges.set(true));
   expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
+});
+
+test('a repeated badge visits both moves and branches from before the selected move', async () => {
+  const detail = unseen(813, 'd2d4', 'd7d5', 'c2c4', 'c7c6');
+  detail.analysis!.moves = [1, 3].map(ply => ({
+    ply, san: ply === 1 ? 'd4' : 'c4', class: null, best: true, brilliant: false, accuracy: 100,
+    badge: 'tricky', trap: { bait: 'dxc4', defense: 'e6' },
+  }));
+  const server = serve(813, detail);
+  const picks = [
+    { cp: 40, mate: null, moves: ['c4', 'e6'], uci: ['c2c4', 'e7e6'] },
+    { cp: 12, mate: null, moves: ['Nf3', 'Nf6'], uci: ['g1f3', 'g8f6'] },
+  ];
+  server.on('api/review', body => {
+    const moves = body?.moves as string[];
+    return { plies: Array.from({ length: 5 }, (_, ply) => ({
+      ply, state: boardAfter(moves.slice(0, ply)), best: ply === 2 ? 'c2c4' : 'd2d4',
+      lines: ply === 2 ? picks : [{ cp: 25, mate: null, moves: ['d4'], uci: ['d2d4'] }],
+    })) };
+  });
+  const { location } = renderAt('/games/813');
+  fireEvent.click((await screen.findByText('2 Tricky')).closest('button')!);
+  await waitFor(() => expect(location().pathname).toBe('/games/813/1'));
+  fireEvent.click(await screen.findByRole('button', { name: /Next Tricky/ }));
+  await waitFor(() => expect(location().pathname).toBe('/games/813/3'));
+  expect(await screen.findByText(/dxc4.*e6/)).toBeVisible();
+  expect(screen.getByText('+0.12')).toBeVisible();
+  expect(within(document.querySelector<HTMLElement>('.review-lines')!).getByText('Roughly even')).toBeVisible();
+  fireEvent.click(screen.getByTitle('Explore through Nf6'));
+  await waitFor(() => expect(location().pathname).toBe('/explore'));
+  const params = new URLSearchParams(location().search);
+  expect(params.get('moves')).toBe('d2d4,d7d5,g1f3,g8f6');
+  expect(params.get('base')).toBe('2');
+  expect(params.get('from')).toBe('/games/813/3');
 });
 
 test('a game reviewed before opens without the play-through, already graded', async () => {

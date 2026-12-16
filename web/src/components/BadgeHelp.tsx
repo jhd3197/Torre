@@ -5,13 +5,18 @@ import { gradeIcon, isBadge, type Grade } from '../lib/grades';
 import { Dialog } from './Dialog';
 
 /** A local translation, without changing the language of the rest of the game. */
-export function BadgeHelp({ grade, children }: { grade: Grade; children: ReactNode }) {
+export function BadgeHelp({ grade, children, onReview }: { grade: Grade; children: ReactNode; onReview?: (grade: Grade) => void }) {
   const { t, i18n } = useTranslation('board');
   const [open, setOpen] = useState(false);
   const id = useId();
-  if (!isBadge(grade)) return <>{children}</>;
   const other = i18n.language.startsWith('es') ? 'en' : 'es';
   const name = t(`games:game.gradeTable.${grade}`);
+  if (onReview) {
+    const jump = t('reviewLine.jump', { grade: name });
+    return <button type="button" className="badge-help" title={jump} aria-label={jump}
+      onClick={() => onReview(grade)}>{children}</button>;
+  }
+  if (!isBadge(grade)) return <>{children}</>;
   const label = t('badgeHelp', { grade: name });
   return (
     <>

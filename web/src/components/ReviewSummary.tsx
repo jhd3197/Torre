@@ -51,7 +51,7 @@ export function AccuracyCards({ cards }: { cards: AccuracyCard[] }) {
 }
 
 /** Your moves by grade, as chips; only the grades that came up. */
-export function GradeChips({ counts, title }: { counts: Record<Grade, number>; title: string }) {
+export function GradeChips({ counts, title, onGrade }: { counts: Record<Grade, number>; title: string; onGrade?: (grade: Grade) => void }) {
   const { t } = useTranslation('games');
   const shown = GRADES.filter(grade => counts[grade] > 0);
   if (!shown.length) return null;
@@ -61,7 +61,7 @@ export function GradeChips({ counts, title }: { counts: Record<Grade, number>; t
       <ul className="grade-chips">
         {shown.map(grade => (
           <li key={grade} className={`move-${grade}`}>
-            <BadgeHelp grade={grade}>
+            <BadgeHelp grade={grade} onReview={onGrade}>
               <img src={gradeIcon(grade)} alt="" width="20" height="20" />
               {t('summary.chip', { count: counts[grade], grade: t(`game.gradeTable.${grade}`) })}
             </BadgeHelp>

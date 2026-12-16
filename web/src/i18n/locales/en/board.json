@@ -1,4 +1,18 @@
 {
+  "reviewLine": {
+    "jump": "Review {{grade}} moves",
+    "player": "Review {{grade}} moves by {{name}}",
+    "white": "Engine lines · White’s score",
+    "black": "Engine lines · Black’s score",
+    "next": "Next {{grade}}",
+    "played": "Played",
+    "bait": "Trap",
+    "instead": "Instead",
+    "open": "Explore through {{san}}",
+    "loading": "Looking for another move…",
+    "unavailable": "No alternative line available for this position.",
+    "try": "Try your own move"
+  },
   "badgeHelp": "Explain {{grade}}",
   "badgeClose": "Close",
   "grades": {
