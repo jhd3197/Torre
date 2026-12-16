@@ -16,7 +16,6 @@ the whole pipeline (analysis, then puzzles mined from the new analyses) behind
 Usage: .venv/Scripts/python analyze.py [--depth 12] [--limit N]  (the same as torre analyze)
 """
 
-import io
 import json
 import logging
 import sys
@@ -25,7 +24,6 @@ from pathlib import Path
 
 import chess
 import chess.engine
-import chess.pgn
 
 from torre.analysis import scoring
 from torre.analysis import engines
@@ -37,7 +35,8 @@ ANALYSIS_FILE = Path("data/analysis.jsonl")
 
 # v3: shared eight-grade classification, opening provenance and runner-up evaluations.
 # v4: excellent, miss and forced.
-SCORING_VERSION = 4
+# v5: contextual move badges.
+SCORING_VERSION = 5
 EVAL_CAP = 1500
 DEFAULT_DEPTH = 12
 MATED_CP = 100_000  # stored cp for a checkmated side (White POV sign)
@@ -46,27 +45,13 @@ ANALYSIS_LOCK = threading.Lock()
 log = logging.getLogger(__name__)
 
 
-def evaluate(engine, board: chess.Board, depth: int, alternatives=None):
-    """White-POV [cp, mate] for `board`, plus the engine's best move (uci)."""
+def evaluate(engine, board: chess.Board, depth: int):
+    """White-POV verdict plus the short variations needed to explain a move."""
     if board.is_checkmate():
-        if alternatives is not None:
-            alternatives.append(None)
-        return [-MATED_CP if board.turn == chess.WHITE else MATED_CP, None], None
+        return {'cp': -MATED_CP if board.turn else MATED_CP, 'mate': None, 'best': None}
     if board.is_stalemate() or board.is_insufficient_material():
-        if alternatives is not None:
-            alternatives.append(None)
-        return [0, None], None
-    infos = engine.analyse(board, chess.engine.Limit(depth=depth), multipv=2)
-    info = infos[0]
-    if alternatives is not None:
-        runner = infos[1]['score'].white() if len(infos) > 1 else None
-        alternatives.append([runner.score(), runner.mate()] if runner is not None else None)
-    score = info["score"].white()
-    pv = info.get("pv") or []
-    best = pv[0].uci() if pv else None
-    if score.is_mate():
-        return [None, score.mate()], best
-    return [score.score(), None], best
+        return {'cp': 0, 'mate': None, 'best': None}
+    return scoring.engine_verdict(engine.analyse(board, chess.engine.Limit(depth=depth), multipv=2))
 
 
 def legacy_cp(ev, pov: chess.Color) -> int:
@@ -95,36 +80,38 @@ def judge_ply(board: chess.Board, move: chess.Move, before, after):
 
 
 def analyze_game(engine, rec: dict, depth: int) -> dict:
-    game = chess.pgn.read_game(io.StringIO(rec["pgn"]))
-    user_color = chess.WHITE if rec["user_color"] == "white" else chess.BLACK
-    standard_start = game.board().fen() == chess.STARTING_FEN
+    from torre.analysis import game_stats, novelty
+    from torre.analysis.game_moves import parse_game
 
-    # Evaluate the start position and the position after every ply.
-    moves = list(game.mainline_moves())
-    board = game.board()
-    evals, best_moves, alternatives = [], [], []
+    parsed = parse_game(rec)
+    if parsed is None:
+        raise ValueError("Cannot analyze an invalid game.")
+    user_color = chess.WHITE if rec["user_color"] == "white" else chess.BLACK
+    board, moves = parsed["board"].copy(), parsed["moves"]
+    standard_start = board.fen() == chess.STARTING_FEN
+    times = game_stats.move_times(parsed, rec)
+    novel = novelty.novel_ply(board, moves)
+    verdicts = []
     for mv in moves:
-        ev, best = evaluate(engine, board, depth, alternatives)
-        evals.append(ev)
-        best_moves.append(best)
+        verdicts.append(evaluate(engine, board, depth))
         board.push(mv)
-    final_ev, _ = evaluate(engine, board, depth)
-    evals.append(final_ev)
+    verdicts.append(evaluate(engine, board, depth))
+    evals = [[v['cp'], v['mate']] for v in verdicts]
+    best_moves = [v['best'] for v in verdicts[:-1]]
+    alternatives = [v.get('alternative') for v in verdicts[:-1]]
 
     win = [scoring.win_pct(*ev) for ev in evals]
     acc_timeline = [scoring.win_pct(scoring.STANDARD_START_CP)] + win[1:] if standard_start else win
-    accuracy = scoring.game_accuracy(acc_timeline, white_starts=game.board().turn == chess.WHITE)
+    accuracy = scoring.game_accuracy(acc_timeline, white_starts=parsed["board"].turn == chess.WHITE)
 
     user_moves, all_grades = [], []
-    board = game.board()
+    board = parsed["board"]
     phase = None
     for i, mv in enumerate(moves):
         mover = board.turn
         phase = phases.position_phase(board, phase)
-        graded = scoring.classify(board, mv,
-            {'cp': evals[i][0], 'mate': evals[i][1], 'best': best_moves[i], 'alternative': alternatives[i]},
-            {'cp': evals[i + 1][0], 'mate': evals[i + 1][1]},
-            {'cp': evals[i - 1][0], 'mate': evals[i - 1][1]} if i > 0 else None)
+        graded = scoring.classify(board, mv, verdicts[i], verdicts[i + 1], verdicts[i - 1] if i else None,
+                                  elapsed=times[i]['elapsed_s'], novel=novel == i + 1)
         all_grades.append(graded)
         if mover == user_color:
             win_before, win_after, cls, brilliant = judge_ply(board, mv, evals[i], evals[i + 1])
@@ -185,8 +172,7 @@ def analyze_game(engine, rec: dict, depth: int) -> dict:
         },
         "worst_moves": worst,
         "key_moments": scoring.key_moments(user_moves),
-        "moves": [{k: m[k] for k in ("ply", "san", "class", "best", "brilliant", "great", "book",
-                                         "excellent", "miss", "forced", "accuracy")} for m in user_moves],
+        "moves": [{"ply": m["ply"], "san": m["san"], **all_grades[m["ply"] - 1]} for m in user_moves],
         "evals": evals,
         "best_moves": best_moves,
     }

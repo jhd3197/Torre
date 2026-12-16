@@ -8,7 +8,7 @@ import { language, LANGUAGE_NAMES, LANGUAGES } from '../i18n';
 import {
   ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
-  settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
+  reviewBadges, settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
 import { AnalysisEngineChoice, EngineSettings } from '../components/EngineSettings';
 import { Flag } from '../components/Flag';
@@ -197,6 +197,7 @@ function AnalysisSection() {
       <Switch id={anchorId('analysis.background')} label={t('analysis.background')} note={t('analysis.backgroundNote')} checked={analysis?.auto ?? true}
         onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />
       <FlagSwitch setting={autoAnalysis} text="analysis.auto" />
+      <FlagSwitch setting={reviewBadges} text="analysis.badges" />
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />
       <ChoiceRow setting={engineLines} values={ENGINE_LINES} text="analysis.lines" group="analysis.lineCounts" />

@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { GRADES, gradeIcon } from '../lib/grades';
+import { reviewBadges } from '../lib/settings';
+import { GRADES, isBadge, gradeIcon } from '../lib/grades';
 import type { TFunction } from 'i18next';
 import { AnalysisBanner } from '../components/AnalysisBanner';
 import { GameStats } from '../components/GameStats';
@@ -72,6 +73,7 @@ export function InsightsPage({ basePath = '/insights' }: { basePath?: string }) 
 }
 
 function Overview({ data }: { data: InsightsData }) {
+  const grades = reviewBadges.use() ? data.grades : data.standardGrades ?? data.grades;
   const { t } = useTranslation('insights');
   const rate = data.games ? Math.round(100 * data.wins / data.games) : 0;
   const metrics: [string, unknown, string][] = [
@@ -86,7 +88,7 @@ function Overview({ data }: { data: InsightsData }) {
   return (
     <>
       <div className="insight-metrics">{metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{fmt(value)}</strong><small>{note}</small></div>)}</div>
-      {data.grades && <MoveQuality grades={data.grades} coverage={data.gradeCoverage} />}
+      {grades && <MoveQuality grades={grades} coverage={data.gradeCoverage} />}
       <div className="insight-section">
         <div className="insight-section-heading"><h2><SectionArt src={INSIGHT_ART.form} />{t('form.title')}</h2><span className="chart-legend"><i />{t('form.accuracy')} <i className="gold" />{t('form.cpl')}</span></div>
         {data.series.length ? <FormChart data={data} /> : <Empty text={t('form.empty')} />}
@@ -130,7 +132,7 @@ function MoveQuality({ grades, coverage }: { grades: NonNullable<InsightsData['g
         {QUALITY.map(key => grades[key] ? <i key={key} className={`q-${key}`} style={{ width: `${share(key)}%` }} /> : null)}
       </div>
       <div className="quality-grid">
-        {QUALITY.map(key => (
+        {QUALITY.filter(key => !isBadge(key) || grades[key]).map(key => (
           <div key={key} className={`quality-tile q-${key}`} title={t(`board:grades.${key}.message`)}>
             <img src={gradeIcon(key)} alt="" width="24" height="24" />
             <span>{t(`quality.${key}`)}</span>

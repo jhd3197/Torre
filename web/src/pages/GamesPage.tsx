@@ -19,7 +19,7 @@ import { cachedBoard, isReviewed, reviewedEvals, reviewedResult, reviewPlies } f
 import { sideToMove, startPly } from '../lib/format';
 import { longThink, recapLines, storyLine, storyOf, swingOf, thinkTimes as clockTimes, type Outcome } from '../lib/commentary';
 import { emptyGrades, GRADE_INFO, gradeLine, gradeOf, SCORING_VERSION, type Grade } from '../lib/grades';
-import { analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
+import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
 import { api } from '../lib/api';
 import { explorePath, gamePath, mistakesPath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
@@ -146,18 +146,23 @@ export function GamePage() {
   // The in-page review's evaluations: they grade a game with no saved analysis, and draw the graph.
   const evals = useMemo(() => (game ? reviewedEvals(game.initialFen, game.moves, analysisEngine.get()) : []),
     [game, reviewing, saved, cursor]); // eslint-disable-line react-hooks/exhaustive-deps -- the cache fills as the review runs
+  const thinkTimes = useMemo(() => (game ? clockTimes(game.moves, game.headers.TimeControl) : undefined), [game]);
   // Every move is graded, both sides', so the verdict is there on each step; the summary keeps them apart.
-  const judgments = useMemo(() => {
+  const showBadges = reviewBadges.use();
+  const reviewedMoves = useMemo(() => {
     if (!game) return new Map<number, AnalyzedMove>();
     const grades = analysis?.move_grades;
     if (grades?.length === game.moves.length) {
       return new Map<number, AnalyzedMove>(grades.map((grade, i) => [i + 1, { ...grade, ply: i + 1, san: game.moves[i].san }]));
     }
     if (analysis) return new Map<number, AnalyzedMove>((analysis.moves ?? []).map(m => [m.ply, m]));
-    return gradeLine(game.moves, evals, sideToMove(game.initialFen) === 'white');
-  }, [analysis, game, evals]);
+    return gradeLine(game.moves, evals, sideToMove(game.initialFen) === 'white', undefined, thinkTimes);
+  }, [analysis, game, evals, thinkTimes]);
+  // Keep both the engine cache and the archived review intact when switching views.
+  const judgments = useMemo(() => showBadges ? reviewedMoves : new Map(
+    [...reviewedMoves].map(([ply, move]) => [ply, { ...move, badge: undefined, novel: false }]),
+  ), [reviewedMoves, showBadges]);
   const bestMoves = analysis?.best_moves ?? evals.map(e => e?.best ?? null);
-  const thinkTimes = useMemo(() => (game ? clockTimes(game.moves, game.headers.TimeControl) : undefined), [game]);
   const opening = useMemo(() => (game?.opening ? { ply: game.opening.ply, name: game.opening.name } : null), [game]);
   const gameId = String(game?.record?.id ?? id);
   const copyPgn = useCallback(async () => {
@@ -194,6 +199,7 @@ export function GamePage() {
     c[gradeOf(m)]++;
     return c;
   }, emptyGrades());
+  const errors = [...judgments.values()].filter(m => yours(m.ply) && (m.class || m.miss));
   const counts = judgments.size ? tally(true) : undefined;
   const userName = (userColor === 'white' ? game.headers.White : game.headers.Black) || t(`game.${userColor}`);
   const oppColor: Color = userColor === 'white' ? 'black' : 'white';
@@ -208,14 +214,15 @@ export function GamePage() {
     if (seconds == null || !yours(i + 1) || (longestThink && longestThink.seconds >= seconds)) return;
     const grade = judgments.get(i + 1);
     longestThink = { seconds, move: Math.floor((startPly(game.initialFen) + i) / 2) + 1,
-      good: !grade || !['miss', 'mistake', 'blunder'].includes(gradeOf(grade)) };
+      good: !grade || (!grade.miss && grade.class !== 'mistake' && grade.class !== 'blunder') };
   });
   // The game's story in one line, offline: one blunder, back and forth, in control, a close finish.
   const winnerSide = game.headers.Result === '1-0' ? 'white' : game.headers.Result === '0-1' ? 'black' : game.headers.Result === '1/2-1/2' ? 'draw' : null;
   const story = storyOf(analysis?.evals ?? evals, winnerSide);
   const storyText = story ? storyLine(story, record?.user_color ? outcome : null, String(record?.id ?? game.headers.Date ?? '')) : null;
   const recap = reviewing || !counts ? [] : recapLines({
-    outcome, counts, longestThink, longThink: longThink(game.headers.TimeControl), story: storyText,
+    outcome, counts: { ...counts, mistake: errors.filter(m => m.class === 'mistake' && !m.miss).length },
+    longestThink, longThink: longThink(game.headers.TimeControl), story: storyText,
     swing: outcome && record?.user_color ? swingOf(analysis?.evals ?? evals, userColor, outcome, game.initialFen) : null,
     accuracy: analysis?.accuracy ?? record?.user_accuracy ?? null,
     rating: game.rating ? { you: game.rating.user, opp: game.rating.opp } : null,
@@ -225,9 +232,9 @@ export function GamePage() {
   const points: EvalPoint[] = analysis?.evals?.length === total + 1
     ? analysis.evals.map(([cp, mate]) => (cp == null && mate == null ? null : { cp, mate }))
     : evals.map(e => (e ? { cp: e.cp, mate: e.mate } : null));
-  const marks: EvalMark[] = [...judgments.values()].map(m => ({ ply: m.ply, grade: gradeOf(m), white: byWhite(m.ply), yours: yours(m.ply) }));
+  const marks: EvalMark[] = [...judgments.values()].map(m => ({ ply: m.ply, grade: gradeOf(m), severity: m.miss ? 'miss' : m.class, white: byWhite(m.ply), yours: yours(m.ply) }));
   // The clock chart: each move's grade, and the starting clock from the time control.
-  const gradeByPly = new Map(marks.map(mark => [mark.ply, mark.grade]));
+  const gradeByPly = new Map(marks.map(mark => [mark.ply, mark.severity ?? mark.grade]));
   const startClock = Number(game.headers.TimeControl?.split('+')[0]) || null;
 
   // Worth another look: the saved key moments, or your slips from the review, each opening the position before.
@@ -238,13 +245,13 @@ export function GamePage() {
   };
   const moments: Moment[] = analysis?.key_moments?.length
     ? analysis.key_moments.map(moment => {
-      const grade = (moment.brilliant ? 'brilliant' : moment.miss ? 'miss' : moment.class ?? 'good') as Grade;
+      const grade = ((showBadges ? moment.badge : undefined) ?? (moment.brilliant ? 'brilliant' : moment.miss ? 'miss' : moment.class ?? 'good')) as Grade;
       const swing = moment.win_before != null && moment.win_after != null
         ? t('game.keyMomentSwing', { before: Math.round(moment.win_before), after: Math.round(moment.win_after) }) : '';
       return { ply: moment.ply, target: moment.ply - 1, grade, title: t('game.keyMomentMove', { move: moment.move_number, san: moment.san }),
         detail: [t(`game.gradeTable.${grade}`), swing].filter(Boolean).join(' · ') };
     })
-    : [...judgments.values()].filter(m => yours(m.ply) && ['inaccuracy', 'miss', 'mistake', 'blunder'].includes(gradeOf(m))).slice(0, 6).map(m => {
+    : errors.slice(0, 6).map(m => {
       const grade = gradeOf(m), better = betterSan(m.ply);
       return { ply: m.ply, target: m.ply - 1, grade, title: t('game.keyMomentMove', { move: moveNumber(m.ply), san: m.san }),
         detail: [t(`game.gradeTable.${grade}`), better && t('summary.betterWas', { san: better })].filter(Boolean).join(' · ') };
@@ -273,7 +280,7 @@ export function GamePage() {
   const more = (
     <MoreMenu label={t('game.more')}>
       <Link role="menuitem" id="explore-position" to={explore()}>{t('game.explorePosition')}</Link>
-      {record && analysis && counts && counts.mistake + counts.blunder > 0 && (
+      {record && analysis && counts && errors.some(m => m.class === 'mistake' || m.class === 'blunder') && (
         <Link role="menuitem" id="learn-mistakes" to={mistakesPath(record.id)} title={t('trainer:entry.buttonTitle')}>{t('trainer:entry.button')}</Link>
       )}
       {record && phone && sharer.hosted && <button type="button" role="menuitem" disabled={sharer.busy} onClick={() => void sharer.share(shareGameRequest())}>{t('common:share.game')}</button>}

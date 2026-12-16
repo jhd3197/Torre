@@ -11,7 +11,8 @@ import { OpponentFace } from './CoachHome';
 import { CursorRook } from './CursorRook';
 import { Segments } from './Segments';
 import { api } from '../lib/api';
-import { GRADES, gradeIcon } from '../lib/grades';
+import { reviewBadges } from '../lib/settings';
+import { GRADES, isBadge, gradeIcon } from '../lib/grades';
 import { PUZZLE_WEAK, puzzlePath } from '../lib/routes';
 import { FormChart } from '../pages/InsightsPage';
 import type { GameStatsData, InsightsData, SeriesPoint, StatsWdl } from '../types';
@@ -54,6 +55,7 @@ function inRange(series: SeriesPoint[], range: Range) {
 }
 
 export function CoachStats({ data }: { data: InsightsData }) {
+  const grades = reviewBadges.use() ? data.grades : data.standardGrades ?? data.grades;
   const { t } = useTranslation('coach');
   const ti = useTranslation('insights').t;
   const stats = useGameStats();
@@ -100,7 +102,7 @@ export function CoachStats({ data }: { data: InsightsData }) {
         <div key={label} className="coach-kpi"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
       ))}</div>
 
-      {data.grades && <Moves grades={data.grades} coverage={data.gradeCoverage} />}
+      {grades && <Moves grades={grades} coverage={data.gradeCoverage} />}
 
       <section className="coach-stat-card" aria-labelledby="coach-form-title">
         <div className="coach-stat-head"><h2 id="coach-form-title">{ti('form.title')}</h2>
@@ -157,7 +159,7 @@ function Moves({ grades, coverage }: { grades: NonNullable<InsightsData['grades'
       <div className="quality-bar" aria-hidden="true">
         {GRADES.map(key => grades[key] ? <i key={key} className={`q-${key}`} style={{ width: `${share(key)}%` }} /> : null)}
       </div>
-      <ul className="coach-moves-legend">{GRADES.map(key => (
+      <ul className="coach-moves-legend">{GRADES.filter(key => !isBadge(key) || grades[key]).map(key => (
         <li key={key} title={ti(`board:grades.${key}.message`)}>
           <img src={gradeIcon(key)} alt="" width="20" height="20" />
           {ti(`quality.${key}`)}

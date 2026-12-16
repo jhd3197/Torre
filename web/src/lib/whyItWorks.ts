@@ -4,10 +4,11 @@
 import type { TFunction } from 'i18next';
 import { hangsAt, sacrificeOf } from './commentary';
 import { winPct, WIN_CEILING_CP } from './grades';
-import type { BoardState, EngineLine, Grade, Move } from '../types';
+import type { BoardState, EngineLine, Grade, Move, MoveGrade } from '../types';
 
 export interface WorksContext {
   grade: Grade;
+  judged?: Pick<MoveGrade, 'trap' | 'mobility' | 'tactical_reply'>;
   /** The review's top lines in the position before the move, best first. */
   picks: EngineLine[];
   moverWhite: boolean;
@@ -28,9 +29,16 @@ function moverWin(line: EngineLine, white: boolean) {
 
 /** The reason for a great, brilliant, miss, forced or excellent move, or null when there is none to give. */
 export function whyItWorks(t: TFunction<'board'>, ctx: WorksContext): string | null {
-  const { grade, picks, moverWhite, played, before, after } = ctx;
+  const { grade, picks, moverWhite, played, before, after, judged } = ctx;
   const piece = (name: string) => t(`pieces.${name}`);
   switch (grade) {
+    case 'devious':
+    case 'tricky':
+      return judged?.trap ? t('verdict.why.trap', judged.trap) : null;
+    case 'suffocating':
+      return judged?.mobility ? t('verdict.why.mobility', judged.mobility) : null;
+    case 'hasty':
+      return judged?.tactical_reply ? t('verdict.why.hasty', { reply: judged.tactical_reply }) : null;
     case 'great': {
       if (picks.length < 2) return null;
       const n = Math.round(moverWin(picks[0], moverWhite) - moverWin(picks[1], moverWhite));

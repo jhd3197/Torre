@@ -16,7 +16,8 @@ import { ArenaLadder } from '../components/ArenaLadder';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
 import { explorePath } from '../lib/routes';
-import { GRADES, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
+import { reviewBadges } from '../lib/settings';
+import { GRADES, isBadge, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
 import { useEngines } from '../state/AppData';
 import { eloForNodes, NODE_LEVELS } from '../lib/nodeStrength';
 import type { AnalyzedMove, ArenaAiEffort, ArenaAiModel, ArenaAiProvider, ArenaGame, ArenaPlayer, ArenaTally, BoardState, EngineLine, ArenaMatch, ArenaMoveNote, ArenaPlayerSpec, ArenaSettings, ArenaStatus, ArenaSummary, EngineInfo, MasterInfo } from '../types';
@@ -573,18 +574,19 @@ const TALLY = GRADES;
 /** Each player's graded moves side by side, with the grade icons; `extra` adds the game in play. */
 function Tally({ match, extra, rows }: { match: ArenaMatch; extra?: [ArenaTally, ArenaTally]; rows?: ReactNode }) {
   const { t } = useTranslation('arena');
-  const totals = match.grades ?? extra;
+  const grades = reviewBadges.use() ? match.grades : match.standardGrades ?? match.grades;
+  const totals = grades ?? extra;
   if (!totals && !rows) return null;
   const sum = (player: 0 | 1, key: keyof ArenaTally) => {
-    if ((match.grades && match.grades[player][key] == null) || (!match.grades && match.games.length)) return null;
-    return (match.grades?.[player][key] ?? 0) + (extra?.[player][key] ?? 0);
+    if ((grades && grades[player][key] == null) || (!grades && match.games.length)) return null;
+    return (grades?.[player][key] ?? 0) + (extra?.[player][key] ?? 0);
   };
   return (
     <table className="arena-tally" aria-label={t('tally.label')}>
       <thead><tr><th /><th>{match.players[0].name}</th><th>{match.players[1].name}</th></tr></thead>
       <tbody>
         {rows}
-        {totals && TALLY.map(key => (
+        {totals && TALLY.filter(key => !isBadge(key) || sum(0, key) || sum(1, key)).map(key => (
           <tr key={key} className={`move-${key}`}>
             <th title={t(`board:grades.${key}.message`)}><img src={gradeIcon(key)} alt="" width="18" height="18" />{t(`tally.${key}`)}</th>
             {([0, 1] as const).map(player => <td key={player} className={sum(player, key) === 0 ? 'zero' : undefined}>{sum(player, key) ?? '–'}</td>)}
@@ -596,12 +598,12 @@ function Tally({ match, extra, rows }: { match: ArenaMatch; extra?: [ArenaTally,
 }
 
 /** The live game's graded moves so far, per player, to add to the finished games' tally. */
-function liveTally(current: NonNullable<ArenaMatch['current']>): [ArenaTally, ArenaTally] {
+function liveTally(current: NonNullable<ArenaMatch['current']>, showBadges: boolean): [ArenaTally, ArenaTally] {
   const tally = [emptyGrades(), emptyGrades()];
   current.notes.forEach((note, ply) => {
     const grade = note.grade;
     if (!grade) return;
-    const name = gradeOf({ ...grade, accuracy: grade.accuracy ?? 0, ply, san: '' });
+    const name = gradeOf({ ...grade, badge: showBadges ? grade.badge : undefined, accuracy: grade.accuracy ?? 0, ply, san: '' });
     const mover = ply % 2 === 0 ? current.white : (1 - current.white) as 0 | 1;
     if (name) tally[mover][name]++;
   });
@@ -643,9 +645,10 @@ function MatchView({ match, running, onStop, onClose }: { match: ArenaMatch; run
   const spent = match.cost && match.cost[0] + match.cost[1] > 0 ? match.cost : null;
   const lastMover = current ? (current.moves.length % 2 === 1 ? current.white : (1 - current.white) as 0 | 1) : null;
   // The judge's grades as the move list's judgments, so the list marks best moves, brilliancies and slips.
+  const showBadges = reviewBadges.use();
   const judgments = useMemo(() => new Map<number, AnalyzedMove>((current?.notes ?? []).flatMap((note, ply) => note.grade
-    ? [[ply + 1, { ...note.grade, ply: ply + 1, san: current!.moves[ply].san, accuracy: note.grade.accuracy ?? 0 }] as const]
-    : [])), [current]);
+    ? [[ply + 1, { ...note.grade, badge: showBadges ? note.grade.badge : undefined, ply: ply + 1, san: current!.moves[ply].san, accuracy: note.grade.accuracy ?? 0 }] as const]
+    : [])), [current, showBadges]);
   const seat = (player: 0 | 1): ReactNode => {
     const info = match.players[player];
     const color = current ? (current.white === player ? 'white' : 'black') : null;
@@ -706,7 +709,7 @@ function MatchView({ match, running, onStop, onClose }: { match: ArenaMatch; run
             )}
             <div className="moves-heading"><span>{t('moves')}</span></div>
             <MoveList initialFen={START_FEN} moves={current.moves} cursor={current.moves.length} onSelect={() => {}} judgments={judgments} />
-            <Tally match={match} extra={liveTally(current)} />
+            <Tally match={match} extra={liveTally(current, showBadges)} />
           </>
         )}
         <GamesTable match={match} />

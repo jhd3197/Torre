@@ -1,6 +1,7 @@
 // The top of a game review's Summary tab: how the game ended, both sides' accuracy, your moves by
 // grade, and the moves worth another look, each jumping the board there.
 import { useTranslation } from 'react-i18next';
+import { BadgeHelp } from './BadgeHelp';
 import { GRADES, gradeIcon, type Grade } from '../lib/grades';
 import type { Outcome } from '../lib/commentary';
 
@@ -60,8 +61,10 @@ export function GradeChips({ counts, title }: { counts: Record<Grade, number>; t
       <ul className="grade-chips">
         {shown.map(grade => (
           <li key={grade} className={`move-${grade}`}>
-            <img src={gradeIcon(grade)} alt="" width="20" height="20" />
-            {t('summary.chip', { count: counts[grade], grade: t(`game.gradeTable.${grade}`) })}
+            <BadgeHelp grade={grade}>
+              <img src={gradeIcon(grade)} alt="" width="20" height="20" />
+              {t('summary.chip', { count: counts[grade], grade: t(`game.gradeTable.${grade}`) })}
+            </BadgeHelp>
           </li>
         ))}
       </ul>

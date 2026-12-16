@@ -97,6 +97,23 @@
  "quality": {
   "title": "Tus jugadas",
   "note": "{{moves}} jugadas analizadas",
+  "devious": "Astuta",
+  "tricky": "Tramposa",
+  "double-edged": "De doble filo",
+  "speculative": "Especulativa",
+  "clinical": "Precisa",
+  "prophylactic": "Profiláctica",
+  "suffocating": "Asfixiante",
+  "patient": "Paciente",
+  "novel": "Novedad",
+  "clutch": "Salvadora",
+  "resilient": "Tenaz",
+  "resourceful": "Ingeniosa",
+  "greedy": "Codiciosa",
+  "timid": "Tímida",
+  "hasty": "Precipitada",
+  "tunnel-visioned": "Visión de túnel",
+  "slip": "Desliz",
   "brilliant": "Brillantes",
   "best": "Mejores",
   "good": "Buenas",
@@ -108,6 +125,6 @@
   "excellent": "Excelentes",
   "miss": "Ocasiones perdidas",
   "forced": "Forzadas",
-  "updating": "Calificaciones actualizadas: {{current}} de {{total}} jugadas. Los conteos de grandes jugadas y de libro están incompletos hasta volver a analizar las partidas anteriores."
+  "updating": "Calificaciones actualizadas: {{current}} de {{total}} jugadas. Los recuentos de insignias se actualizarán al analizar de nuevo las partidas anteriores."
  }
 }

@@ -198,6 +198,8 @@
   "analysis": {
     "title": "Analysis",
     "auto": "Analyze positions automatically",
+    "badges": "Review badges",
+    "badgesNote": "Show extra labels like Tricky and Clutch. Turn off to see standard grades on this device.",
     "autoNote": "Stockfish evaluates each position in Games and Explore.",
     "depth": "Analysis depth",
     "depthNote": "How long the engine thinks about each position. Deep is slower and stronger.",

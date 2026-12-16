@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" color="#ae7822">
+  <title>Novel</title>
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".27"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#210e17" stop-opacity=".13"/>
+    </linearGradient>
+    <g id="mark" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 20Q47 43 69 48Q47 52 44 75Q40 52 19 48Q40 43 44 20ZM68 19L71 28L80 31L71 34L68 43L65 34L56 31L65 28Z"/>
+    </g>
+  </defs>
+  <circle cx="48" cy="49" r="45" fill="currentColor"/>
+  <circle cx="48" cy="49" r="45" opacity=".2"/>
+  <circle cx="48" cy="46" r="45" fill="currentColor"/>
+  <circle cx="48" cy="46" r="45" fill="url(#light)"/>
+  <circle cx="48" cy="46" r="42" stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"/>
+  <use href="#mark" y="1" fill="#25151b" stroke="#25151b" opacity=".38"/>
+  <use href="#mark" y="-2" fill="#fff1db" stroke="#fff1db"/>
+</svg>

@@ -75,14 +75,14 @@ export function useReviewVoice({ enabled, initialFen, moves, cursor, judgments, 
     const mate = top?.mate != null && top.mate * sign > 0 ? top.mate * sign : null;
     const kept = played.san.includes('#') || top?.uci[0] === played.uci || (next?.mate != null && next.mate * sign > 0);
     return {
-      san: played.san, grade: gradeOf(judged!), capture: captureOf(before!, after!, played.uci),
+      san: played.san, grade: judged!.miss ? 'miss' : judged!.class ?? gradeOf(judged!), capture: captureOf(before!, after!, played.uci),
       theme: themeOf(played.san, played.uci, before!, after!, moves[cursor - 2], startPly(initialFen) + cursor, moves[cursor - 3]),
       sacrifice: sacrificeOf(before!, after!, played.uci),
       repetition: repetitions(initialFen, moves, cursor, after!),
       hangs: hangsOf(before!, after!, played.uci),
       evalEvent: top && next ? evalEventOf(top, next, sign > 0, reviewedResult(initialFen, moves, cursor - 2, engineId)?.lines[0]) : null,
       moverWhite: sign > 0,
-      answersSlip: !!previous && COSTLY.includes(gradeOf(previous)),
+      answersSlip: !!previous && COSTLY.includes(previous.class ?? gradeOf(previous)),
       // The first capture is worth a word only after eight quiet moves each.
       firstCapture: played.san.includes('x') && cursor > FIRST_CAPTURE_PLY && !moves.slice(0, cursor - 1).some(m => m.san.includes('x')),
       result: cursor === moves.length ? result : null,

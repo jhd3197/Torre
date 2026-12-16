@@ -171,6 +171,8 @@ def parse_pgn(pgn):
     for node in game.mainline():
         move, clock = node.move, node.clock()
         moves.append({'uci': move.uci(), 'san': board.san(move), **({'clock': round(clock, 1)} if clock is not None else {})})
+        if node.emt() is not None:
+            moves[-1]['elapsed'] = node.emt()
         board.push(move)
     if not moves and not pgn.lstrip().startswith('['):
         raise ValueError('No chess moves were found. Paste PGN headers and move notation.')

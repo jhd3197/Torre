@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" color="#8336aa">
+  <title>Devious</title>
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".27"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#210e17" stop-opacity=".13"/>
+    </linearGradient>
+    <g id="mark" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 24Q27 28 34 25Q48 18 62 25Q69 28 75 24L71 49Q67 62 56 61L48 57L40 61Q29 62 25 49ZM29 37Q32 51 44 47Q42 39 29 37M67 37Q54 39 52 47Q64 51 67 37" fill-rule="evenodd"/>
+    </g>
+  </defs>
+  <circle cx="48" cy="49" r="45" fill="currentColor"/>
+  <circle cx="48" cy="49" r="45" opacity=".2"/>
+  <circle cx="48" cy="46" r="45" fill="currentColor"/>
+  <circle cx="48" cy="46" r="45" fill="url(#light)"/>
+  <circle cx="48" cy="46" r="42" stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"/>
+  <use href="#mark" y="1" fill="#25151b" stroke="#25151b" opacity=".38"/>
+  <use href="#mark" y="-2" fill="#fff1db" stroke="#fff1db"/>
+</svg>

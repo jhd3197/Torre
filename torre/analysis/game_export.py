@@ -23,6 +23,7 @@ def game_report(pgn, analysis=None, *, record=None, timings=None):
         raise ValueError('Could not export this game: invalid PGN or starting position.')
     board = game.board()
     initial_fen = board.fen()
+    timeline = (analysis or {}).get('move_grades') or []
     nodes = list(game.mainline())
     analysis = analysis or {}
     evals = analysis.get('evals') or []
@@ -85,7 +86,8 @@ def game_report(pgn, analysis=None, *, record=None, timings=None):
             before, after = evals[ply - 1], evals[ply]
             win_before, win_after, judgment, brilliant = analyze.judge_ply(board, move, before, after)
             best = best_moves[ply - 1] if ply <= len(best_moves) else None
-            graded = scoring.classify(board, move,
+            # Preserve the actual review's evidence, including clocks and engine lines.
+            graded = timeline[ply - 1] if len(timeline) == len(nodes) and timeline[ply - 1] else scoring.classify(board, move,
                 {'cp': before[0], 'mate': before[1], 'best': best,
                  'alternative': alternatives[ply - 1] if ply <= len(alternatives) else None},
                 {'cp': after[0], 'mate': after[1]},

@@ -97,6 +97,23 @@
   "quality": {
     "title": "Your moves",
     "note": "{{moves}} analyzed moves",
+    "devious": "Devious",
+    "tricky": "Tricky",
+    "double-edged": "Double-Edged",
+    "speculative": "Speculative",
+    "clinical": "Clinical",
+    "prophylactic": "Prophylactic",
+    "suffocating": "Suffocating",
+    "patient": "Patient",
+    "novel": "Novel",
+    "clutch": "Clutch",
+    "resilient": "Resilient",
+    "resourceful": "Resourceful",
+    "greedy": "Greedy",
+    "timid": "Timid",
+    "hasty": "Hasty",
+    "tunnel-visioned": "Tunnel-Visioned",
+    "slip": "Slip",
     "brilliant": "Brilliant",
     "best": "Best",
     "good": "Good",
@@ -108,6 +125,6 @@
     "excellent": "Excellent",
     "miss": "Misses",
     "forced": "Forced",
-    "updating": "Updated ratings: {{current}} of {{total}} moves. Great and Book counts are incomplete until older games are reanalysed."
+    "updating": "Updated ratings: {{current}} of {{total}} moves. Badge counts will update as older games are reviewed."
   }
 }

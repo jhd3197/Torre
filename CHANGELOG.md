@@ -6,6 +6,14 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **See why a move stood out with 17 new review badges.** Spot traps, quiet defenses and
+  rushed mistakes on the board and in the move list. Hasty needs recorded move times.
+  Novel marks a departure from the move orders in your downloaded master games.
+  Tap a badge for its meaning in English and Spanish. Turn off Review badges under
+  Settings → Analysis to see standard grades.
+
 ## 0.5.7 - 2026-10-14
 
 ### Added

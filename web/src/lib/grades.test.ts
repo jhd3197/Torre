@@ -1,3 +1,4 @@
+import { BADGES } from '../types';
 import { GRADES, GRADE_INFO, emptyGrades, gradeIcon, gradeLine, gradeOf, judge, marked } from './grades';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -22,7 +23,7 @@ test('a good move is the quiet default; the rest get a mark', () => {
 
 test('every grade has artwork and translated copy in both languages', async () => {
   const { default: i18n } = await import('../i18n');
-  expect(GRADES).toHaveLength(11);
+  expect(GRADES).toHaveLength(28);
   for (const grade of GRADES) {
     expect(existsSync(resolve('public', gradeIcon(grade)))).toBe(true);
     for (const lng of ['en', 'es']) {
@@ -38,13 +39,25 @@ test('server grades survive the browser review and count exclusively', () => {
   const flags = [
     { brilliant: true, best: true }, { great: true, best: true }, { best: true }, {},
     { book: true, best: true }, { class: 'inaccuracy' }, { class: 'mistake' }, { class: 'blunder', book: true },
-    { excellent: true }, { forced: true }, { class: 'inaccuracy', miss: true },
+    { excellent: true }, { forced: true }, { class: 'inaccuracy', miss: true }, ...BADGES.map(badge => ({ badge })),
   ];
   const evaluations = [{ cp: 0, mate: null, best: null }, ...flags.map(f => ({ cp: 0, mate: null, best: null, grade: move(f) }))];
   const line = flags.map(() => ({ uci: 'a2a3', san: 'a3' }));
   const counts = emptyGrades();
   for (const m of gradeLine(line, evaluations, true).values()) counts[gradeOf(m)]++;
-  expect(Object.values(counts)).toEqual(Array(11).fill(1));
+  expect(Object.values(counts)).toEqual(Array(GRADES.length).fill(1));
+});
+
+test('clock evidence belongs to this game, even when two games share an engine result', () => {
+  const moves = [{ uci: 'e1e2', san: 'Ke2' }];
+  const before = { cp: 0, mate: null, best: 'a2b4' };
+  const after = { ...before, cp: -120, grade: move({ class: 'mistake', tactical_reply: 'Rxa2' }) };
+  const name = (time: number | null) => gradeOf(gradeLine(moves, [before, after], true, undefined, [time]).get(1)!);
+  expect(name(2)).toBe('hasty');
+  expect(name(2.1)).toBe('mistake');
+  expect(name(null)).toBe('mistake');
+  expect(gradeOf(move({ badge: 'greedy', class: 'mistake' }))).toBe('greedy');
+  expect(gradeOf(move({ badge: 'greedy', class: 'blunder' }))).toBe('blunder');
 });
 
 test('review evaluations are judged with the Lichess thresholds, from the mover’s side', () => {
