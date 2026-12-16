@@ -1,4 +1,5 @@
 // /games/:id/:ply — replay a saved (or imported) game with automatic engine analysis.
+import '../styles/_import.scss';
 import { PhaseTable } from '../components/BotReport';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -98,9 +99,9 @@ function useReview(id: string, game: GameDetail | null) {
 /** /games — the saved games, each opening its review. */
 export function GamesIndex() {
   const { t } = useTranslation('games');
-  const { games, gamesLoaded } = useGameData();
+  const { games, gamesLoaded, gamesError } = useGameData();
   if (!gamesLoaded) return <p className="page-status" role="status">{t('index.loading')}</p>;
-  if (games.length) return <GameLibrary />;
+  if (games.length || gamesError) return <GameLibrary />;
   return (
     <div className="page-empty">
       <h2>{t('index.emptyTitle')}</h2>

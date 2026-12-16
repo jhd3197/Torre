@@ -43,11 +43,11 @@ interface PanelProps {
 export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: PanelProps) {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
-  const { games, engineAvailable } = useGameData();
+  const { archive, engineAvailable } = useGameData();
   const { loaded, installed: installedIds } = useEngines();
   // undefined while the registry loads, so Stockfish keeps its old always-playable behavior.
   const installed = loaded ? installedIds : undefined;
-  const rating = Number(games.find(g => g.user_rating)?.user_rating) || null;
+  const rating = Number(archive.rated[0]?.user_rating) || null;
   const [color, setColor] = useState<Side>('White');
   const [byPhase, setByPhase] = useState(false);
   const [phaseElo, setPhaseElo] = useState<PhaseElo | null>(null);
@@ -174,12 +174,12 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
 export function BotTraining({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('play');
   const navigate = useNavigate();
-  const { games } = useGameData();
+  const { archive } = useGameData();
   return (
     <aside id="bot-setup" className="bot-panel bot-training" aria-label={t('lobby.trainBot')}>
       <div className="bot-panel-title"><strong>{t('lobby.trainBot')}</strong><button type="button" className="bots-button" onClick={onClose}>{t('lobby.close')}</button></div>
       <p>{t('lobby.trainingIntro')}</p>
-      <div className="bot-training-source"><Trans t={t} i18nKey="lobby.trainingSource" count={games.length} components={{ strong: <strong /> }} /></div>
+      <div className="bot-training-source"><Trans t={t} i18nKey="lobby.trainingSource" count={archive.total} components={{ strong: <strong /> }} /></div>
       <p>{t('lobby.trainingNote')}</p>
       <button type="button" className="bots-button solid" disabled>{t('lobby.trainingNotConnected')}</button>
       <button type="button" className="bots-button" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.playStockfishInstead')}</button>

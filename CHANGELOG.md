@@ -8,6 +8,9 @@ the GitHub release's notes.
 
 ### Added
 
+- **Open your game library without waiting for the full archive to download.**
+  Filters and summary counts still cover all your games.
+
 - **See the bot's reply sooner.** The move and resulting board arrive together.
 
 - **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.

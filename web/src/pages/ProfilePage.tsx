@@ -1,5 +1,6 @@
 // /profile — the player at a glance: name, level and streak, the ratings, the record and openings
 // from the archive, awards, recent games and the opponents met most, then doorways to the rest.
+import '../styles/_profile.scss';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -63,7 +64,7 @@ function useAwards() {
 export function ProfilePage() {
   const { t } = useTranslation('profile');
   const profile = useProfile();
-  const { games, gamesLoaded } = useGameData();
+  const { games, archive, gamesLoaded } = useGameData();
   const { insights } = useInsights();
   const puzzles = usePuzzles();
   const awards = useAwards();
@@ -81,12 +82,12 @@ export function ProfilePage() {
         {initials && <span className="profile-avatar" aria-hidden="true">{initials}</span>}
         <div className="profile-who">
           <h1>{name || t('title')}</h1>
-          {gamesLoaded && <p>{games.length ? t('archive', { count: games.length, value: formatNumber(games.length) }) : t('archiveEmpty')}</p>}
+          {gamesLoaded && <p>{archive.total ? t('archive', { count: archive.total, value: formatNumber(archive.total) }) : t('archiveEmpty')}</p>}
         </div>
         <LevelCard profile={profile} />
       </header>
 
-      <Ratings games={games} insights={insights} puzzles={puzzles} awards={awards} />
+      <Ratings games={archive.rated} insights={insights} puzzles={puzzles} awards={awards} />
 
       {gamesLoaded && !games.length ? (
         <section className="profile-panel profile-empty" aria-labelledby="profile-empty-title">
@@ -99,7 +100,7 @@ export function ProfilePage() {
         </section>
       ) : games.length > 0 && (
         <div className="profile-pair">
-          <Record games={games} />
+          <Record />
           {insights && insights.openings.length > 0 && <Openings insights={insights} />}
         </div>
       )}
@@ -245,12 +246,12 @@ function Panel({ id, title, link, className = '', children }: {
 }
 
 /** Wins, draws and losses across the archive, and the last 20 games as a strip (oldest first). */
-function Record({ games }: { games: GameSummary[] }) {
+function Record() {
   const { t } = useTranslation('profile');
-  const scored = games.filter(g => resultOf(g.user_result));
-  const counts = { win: 0, draw: 0, loss: 0 };
-  for (const g of scored) counts[resultOf(g.user_result)!]++;
-  const form = scored.slice(0, 20).reverse();
+  const { archive } = useGameData();
+  const counts = archive.counts;
+  const scored = counts.win + counts.draw + counts.loss;
+  const form = [...archive.form].reverse();
   const results: Result[] = ['win', 'draw', 'loss'];
   return (
     <Panel id="profile-record-title" title={t('record.title')} link={{ to: '/coach/progress', label: t('record.all') }}>
@@ -262,7 +263,7 @@ function Record({ games }: { games: GameSummary[] }) {
           <div key={r} className={`profile-record-cell is-${r}`}>
             <span>{t(`record.${r}`)}</span>
             <strong>{formatNumber(counts[r])}</strong>
-            <small>{percent(counts[r], scored.length)}%</small>
+            <small>{percent(counts[r], scored)}%</small>
           </div>
         ))}
       </div>

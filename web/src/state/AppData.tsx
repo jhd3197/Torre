@@ -8,6 +8,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import i18n from 'i18next';
 import { api } from '../lib/api';
+import { firstPage, overviewOf, type GamePage } from '../lib/gameLibrary';
 import { splashDone, splashStep } from '../lib/splash';
 import { usePoll } from '../hooks/usePoll';
 import type { AnalysisStatus, EngineInfo, GameSummary, InsightsData } from '../types';
@@ -16,7 +17,9 @@ import type { AnalysisStatus, EngineInfo, GameSummary, InsightsData } from '../t
 const ANALYSIS_POLL_MS = 1500;
 
 export interface GameData {
+  /** Newest games for Home and the first library page. Whole-archive figures live in archive. */
   games: GameSummary[];
+  archive: ReturnType<typeof overviewOf>;
   gamesLoaded: boolean;
   gamesError: string | null;
   engineAvailable: boolean;
@@ -105,10 +108,13 @@ export function useEngines() {
 }
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [games, setGames] = useState<GameSummary[]>([]);
+  const [page, setPage] = useState<GamePage>({ games: [], engine: true });
+  const games = page.games;
+  const archive = useMemo(() => overviewOf(page), [page]);
+  const libraryRequest = useRef<AbortController | null>(null);
   const [gamesLoaded, setGamesLoaded] = useState(false);
   const [gamesError, setGamesError] = useState<string | null>(null);
-  const [engineAvailable, setEngineAvailable] = useState(true);
+  const engineAvailable = page.engine;
   const [engines, setEngines] = useState<EngineInfo[]>([]);
   const [enginesLoaded, setEnginesLoaded] = useState(false);
   const [insights, setInsights] = useState<InsightsData | null | undefined>(undefined);
@@ -125,15 +131,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const reloadGames = useCallback(async () => {
+    libraryRequest.current?.abort();
+    const request = new AbortController();
+    libraryRequest.current = request;
     try {
-      const data = await api<{ games: GameSummary[]; engine: boolean }>('api/games');
-      setGames(data.games);
-      setEngineAvailable(data.engine);
+      const data = await firstPage(request.signal);
+      if (request.signal.aborted) return;
+      if (!Array.isArray(data?.games)) throw new Error(i18n.t('games:library.loadError'));
+      setPage(data);
       setGamesError(null);
     } catch (error) {
-      setGamesError((error as Error).message);
+      if (!request.signal.aborted) setGamesError((error as Error).message);
     } finally {
-      setGamesLoaded(true);
+      if (!request.signal.aborted) setGamesLoaded(true);
     }
   }, []);
 
@@ -197,6 +207,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     // Give the current screen's requests priority over the background analysis poll.
     const analysisTimer = setTimeout(refreshAnalysis, 300);
     return () => {
+      libraryRequest.current?.abort();
       clearTimeout(analysisTimer);
       clearTimeout(toastTimer.current);
     };
@@ -209,9 +220,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [gamesLoaded]);
 
   const gameData = useMemo<GameData>(() => ({
-    games, gamesLoaded, gamesError, engineAvailable, engines, enginesLoaded, refreshEngines: loadEngines, reloadGames,
+    games, archive, gamesLoaded, gamesError, engineAvailable, engines, enginesLoaded, refreshEngines: loadEngines, reloadGames,
     insights, insightsError, loadInsights,
-  }), [games, gamesLoaded, gamesError, engineAvailable, engines, enginesLoaded, loadEngines, reloadGames, insights, insightsError, loadInsights]);
+  }), [games, archive, gamesLoaded, gamesError, engineAvailable, engines, enginesLoaded, loadEngines, reloadGames, insights, insightsError, loadInsights]);
 
   const analysisData = useMemo<AnalysisData>(() => ({
     analysis, startAnalysis, stopAnalysis, refreshAnalysis, setAutoAnalysis,
