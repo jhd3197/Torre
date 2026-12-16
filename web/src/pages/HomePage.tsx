@@ -1,6 +1,7 @@
 // / — a router, not a dashboard: resume a game in progress, the next story
 // node as the hero, quick practice islands, this week's streak and the journey
 // so far, in a little clay world (art/prompts/home.md) scattered around them.
+import '../styles/_home.scss';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';

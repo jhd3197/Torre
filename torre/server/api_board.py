@@ -151,6 +151,18 @@ def coach_check(req):
         return engine_service.coach_check(pooled, board, played)
 
 
+def _reply(board, best, payload, **details):
+    """Attach the validated position for clients that want to display the reply immediately."""
+    result = {'best': best.uci(), 'lines': [], **details}
+    if payload.get('includeState'):
+        if best not in board.legal_moves:
+            raise Unavailable('The engine returned an illegal move.')
+        san = board.san(best)
+        board.push(best)
+        result['played'] = {**board_view.state(board), 'san': san, 'uci': best.uci()}
+    return result
+
+
 @ROUTES.post('/api/engine')
 def engine(req):
     payload = req.payload
@@ -170,14 +182,14 @@ def engine(req):
         # A legend answers from their own games while the position is one they reached.
         hit = masters.book_move(masters.book(str(payload['masterId'])), board)
         if hit:
-            return {'best': hit['move'].uci(), 'lines': [],
-                    'book': {'count': hit['count'], 'total': hit['total'], 'game': hit['game']}}
+            return _reply(board, hit['move'], payload,
+                          book={'count': hit['count'], 'total': hit['total'], 'game': hit['game']})
     if payload.get('play'):
         if model is not None:
             # Pooled per engine+model: Lc0 loads the net once, not per move.
             with engine_service.player(engine_id, model['id']) as pooled:
                 best = engine_service.bot_move(pooled, board, model=model)
-            return {'best': best.uci(), 'lines': []}
+            return _reply(board, best, payload)
         # A node/depth cap gives a smoother strength curve than Skill Level.
         nodes, depth = engines.node_limits(payload)
         # A strength per phase ("phaseElo": {opening, middlegame, endgame}) replaces the one rating
@@ -209,9 +221,9 @@ def engine(req):
             # A character bot talks during the game: "read" asks for its view around the move
             # (Stockfish only, a shallow look; see move_reading).
             reading = engine_service.move_reading(pooled, board, best) if payload.get('read') and engine_id == 'stockfish' else {}
-        return {'best': best.uci(), 'lines': [], 'phase': phase, 'slip': slipped, **reading,
-                **({'styled': True} if styled else {}),
-                **({'elo': _number({'elo': elo}, 'elo')} if elo is not None else {})}
+        return _reply(board, best, payload, phase=phase, slip=slipped, **reading,
+                      **({'styled': True} if styled else {}),
+                      **({'elo': _number({'elo': elo}, 'elo')} if elo is not None else {}))
     # Analysis with a model searches by time like any engine: the
     # model's go_override (one node) is for playing, not for lines.
     depth = str(payload.get('depth') or 'normal')

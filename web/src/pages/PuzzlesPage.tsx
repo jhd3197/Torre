@@ -1,4 +1,5 @@
 // /puzzles — rated puzzles by theme from the Lichess database (puzzles.py), with every miss tracked, plus the unrated Streak and Storm runs.
+import '../styles/_puzzles.scss';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -613,7 +614,11 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
         )}
 
         {!finished && <>
-          {wrong && <p className="lesson-verdict missed"><Trans t={t} i18nKey="solver.wrong" values={{ move: wrong }} components={{ strong: <strong /> }} /></p>}
+          {wrong && <p className="lesson-verdict missed">
+            {puzzle.defense?.mates[wrong]
+              ? t('solver.defenseWrong', { move: wrong, reply: puzzle.defense.mates[wrong] })
+              : <Trans t={t} i18nKey="solver.wrong" values={{ move: wrong }} components={{ strong: <strong /> }} />}
+          </p>}
           {alsoGood && <p className="lesson-verdict"><Trans t={t} i18nKey="solver.alsoGood" values={{ move: alsoGood }} components={{ strong: <strong /> }} /></p>}
           {showHint && expected && <p className="lesson-hint with-mascot"><Mascot pose="idea" size={44} /><span><Trans t={t} i18nKey="solver.hint" components={{ strong: <strong /> }} /></span></p>}
           {showMove && expected && <p className="lesson-hint"><Trans t={t} i18nKey="solver.showMove" values={{ move: expected.san }} components={{ strong: <strong /> }} /></p>}
@@ -632,6 +637,9 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
             <Mascot pose={clean ? 'check' : misses.length >= 3 ? 'dizzy' : 'thinking'} size={64} className="verdict-mascot" />
             <strong>{clean ? t('solver.solved') : partial ? t('solver.partial') : t('solver.missed')}</strong>{' '}
             {clean ? (puzzle.mate ? t('solver.checkmate') : t('solver.wholeLine')) : missText(t, misses, hinted, revealed, partial)}
+            {puzzle.defense && <p>{t('solver.defenseResult', {
+              played: puzzle.defense.played, reply: puzzle.defense.mates[puzzle.defense.played],
+            })}</p>}
             {result?.score != null && <p className="puzzle-rating-change puzzle-score">{scoreText(t, result)}</p>}
             {result && ratings && (
               <p className="puzzle-rating-change">
@@ -684,6 +692,7 @@ function fenAfterSetup(puzzle: Puzzle) {
 
 /** What the solver is after, said up front: mate in so many moves, a lasting advantage, or saving the game. */
 export function puzzleGoal(t: TFunction<'puzzles'>, puzzle: Puzzle) {
+  if (puzzle.defense) return t('solver.goalDefense');
   if (puzzle.mate) return t('solver.goalMate', { count: Math.ceil(puzzle.moves.length / 2) });
   if (puzzle.themes.some(theme => theme.slug === 'equality')) return t('solver.goalHold');
   return t('solver.goalWin');

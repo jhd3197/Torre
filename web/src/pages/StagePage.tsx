@@ -13,6 +13,7 @@
 //                                                 the recorder lays them on the soundtrack (scripts/sfx_track.py)
 //
 // Opening /stage?fen=…&side=black shows a position without the recorder.
+import '../styles/_stage.scss';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { START_FEN } from '../lib/format';

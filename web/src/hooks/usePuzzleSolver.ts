@@ -81,7 +81,8 @@ export function usePuzzleSolver(puzzle: Puzzle, { onSolve, onMiss, endOnMiss = f
       if (after.termination === 'checkmate') return accept({ uci, san: after.san }, true);
       // A move Stockfish rates as good as the puzzle's is never a miss: on the last move it solves
       // the puzzle, mid-line the reader is asked for the puzzle's move (its replies follow that one).
-      const judged = await judgeMove(puzzle.fen, played, uci, expected.uci).catch(() => null);
+      // In a defensive retry every alternative allows a proven mate on the next turn.
+      const judged = puzzle.defense ? null : await judgeMove(puzzle.fen, played, uci, expected.uci).catch(() => null);
       if (judged?.verdict === 'good') {
         if (final) return accept({ uci, san: after.san }, true);
         setAlsoGood(after.san);

@@ -8,6 +8,22 @@ the GitHub release's notes.
 
 ### Added
 
+- **Find the only way to avoid mate next turn.** Newly mined personal puzzles
+  can replay a missed defense from your games and show the reply to a mistake.
+
+- **Open your game library without waiting for the full archive to download.**
+  Filters and summary counts still cover all your games.
+
+- **See the bot's reply sooner.** The move and resulting board arrive together.
+
+- **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.
+  Move the king onto its rook to castle. Save and resume games, review moves, or exchange PGNs.
+
+- **Install Torre with a maskable icon.** The app loads extra screen styles as you visit them.
+
+- **Find the games behind a badge.** In Coach → Stats, sort your moves by frequency or name.
+  Select a grade to replay each example, compare what happened with Stockfish’s saved
+  suggestions, and open the full review at that move.
 - **Revisit a game without running the engine again.** Torre saves a game's lines and
   move counts together. When the grading rules change, it can score those lines again.
   On torre.sh, live analysis in Explore runs on your device when supported. Coach

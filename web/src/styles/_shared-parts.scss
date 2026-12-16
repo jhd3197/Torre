@@ -1,0 +1,75 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The streak icon appears on Home, Profile, Story and completed lessons.
+.flame {
+  color: $sage-300;
+}
+.flame.lit {
+  color: $orange-500;
+}
+
+/* Legends in the bot lobby and in Play. */
+.legend-record {
+  display: flex;
+  flex-direction: column;
+}
+.legend-openings {
+  margin: 8px 0 0;
+  font-size: $fs-sm;
+  color: $sage-600;
+}
+.legend-openings b {
+  font: 600 #{$fs-sm} $font-mono;
+  color: $sage-900;
+}
+.legend-book-note {
+  margin: 0;
+  padding: 10px 22px;
+  font-size: $fs-sm;
+  line-height: 1.45;
+  color: $steel-700;
+  background: $neutral-50;
+  border-bottom: 1px solid var(--line);
+}
+.legend-book-note.out {
+  color: $sage-600;
+  background: $neutral-50;
+}
+
+// The teacher and Play use the same speech bubble.
+.coach-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 96px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 48px 14px 16px;
+  border-radius: 6px 20px 20px 20px;
+  background: $white;
+  border: 1.5px solid $lobby-line;
+  font-size: $fs-lg;
+  line-height: 1.5;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  .teacher-listen {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    border: 1.5px solid $lobby-line;
+  }
+}
+@include down(md) {
+  .coach-bubble {
+    min-height: 42px;
+    padding: 11px 44px 11px 14px;
+    border-radius: 6px 18px 18px 18px;
+    font-size: $fs-md;
+    line-height: 1.45;
+  }
+}

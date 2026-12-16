@@ -1,0 +1,107 @@
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { fakeServer, renderAt } from '../test/harness';
+
+const games = Array.from({ length: 6 }, (_, index) => ({
+  id: index, opponent: 'Recent ' + index, user_result: 1, date: '2026.10.01',
+}));
+const page = {
+  engine: true, games, total: 42, matched: 42, revision: 'v1',
+  overview: {
+    counts: { win: 21, draw: 11, loss: 10 }, form: games,
+    rated: [{ id: 31, date: '2026.09.01', user_rating: 1750 }],
+  },
+};
+const cards = () => screen.queryAllByRole('link', { name: /Replay game against/ });
+const more = () => screen.getByRole('button', { name: 'Show more games' });
+const search = () => screen.getByLabelText('Search games by opponent');
+
+test('the first six games arrive once, then Show more requests only the next twelve', async () => {
+  const server = fakeServer();
+  const archiveCalls = () => server.calls.filter(c => c.path === 'api/games');
+  server.on('api/games', body => {
+    if (body?.offset == null) return page;
+    const next = Array.from({ length: 12 }, (_, i) => ({ id: 6 + i, opponent: 'Later ' + i, date: '2026.01.01' }));
+    return { ...page, games: next };
+  });
+  renderAt('/games');
+  expect(await screen.findByText('42 games in your collection')).toBeVisible();
+  expect(cards()).toHaveLength(6);
+  expect(archiveCalls().map(c => c.body)).toEqual([{ limit: 6 }]);
+  fireEvent.click(more());
+  await waitFor(() => expect(cards()).toHaveLength(18));
+  expect(archiveCalls()[1].body).toEqual({ offset: 6, limit: 12, q: '', result: 'all' });
+});
+
+test('opponent and result search sees beyond the first page and ignores late responses', async () => {
+  const server = fakeServer();
+  let release: (page: unknown) => void = () => {};
+  server.on('api/games', body => {
+    if (body?.offset == null) return page;
+    if (body.q === 'slow') return new Promise(resolve => { release = resolve; });
+    return { ...page, matched: 1, games: [{ id: 'found', opponent: 'Rook & Pawn', user_result: 0, date: '2026.01.01' }] };
+  });
+  renderAt('/games');
+  await screen.findByText('42 games in your collection');
+  fireEvent.change(search(), { target: { value: 'slow' } });
+  await waitFor(() => expect(server.calls.some(c => c.body?.q === 'slow')).toBe(true));
+  fireEvent.change(search(), { target: { value: 'Rook & Pawn' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Losses' }));
+  expect(await screen.findByText('1 game in your collection')).toBeVisible();
+  expect(cards()[0]).toHaveAttribute('href', '/games/found');
+  expect(server.calls.some(c => c.body?.q === 'rook & pawn' && c.body?.result === 'loss')).toBe(true);
+  await act(async () => { release(page); });
+  expect(cards()[0]).toHaveAttribute('href', '/games/found');
+  expect(document.querySelector('#game-count')).toHaveTextContent('42');
+});
+
+test('a failed page can be retried without discarding visible games', async () => {
+  const server = fakeServer();
+  let attempt = 0;
+  server.on('api/games', body => {
+    if (body?.offset == null) return page;
+    if (attempt++ === 0) throw new Error('offline');
+    return { ...page, matched: 7, games: [{ id: 9, opponent: 'Retried' }] };
+  });
+  renderAt('/games');
+  await screen.findByText('42 games in your collection');
+  fireEvent.click(more());
+  const retry = await screen.findByRole('button', { name: 'Retry' });
+  expect(cards()).toHaveLength(6);
+  fireEvent.click(retry);
+  await waitFor(() => expect(cards()).toHaveLength(7));
+});
+
+test('a changed archive revision reloads page one instead of mixing snapshots', async () => {
+  const server = fakeServer();
+  let changed = false;
+  server.on('api/games', body => {
+    if (body?.offset != null) changed = true;
+    if (!changed) return page;
+    return { ...page, revision: 'v2', games: [{ id: 'fresh', opponent: 'Fresh' }, ...games.slice(1)] };
+  });
+  renderAt('/games');
+  await screen.findByText('42 games in your collection');
+  fireEvent.click(more());
+  await waitFor(() => expect(cards()[0]).toHaveAttribute('href', '/games/fresh'));
+  expect(cards()).toHaveLength(6);
+});
+
+test('old complete responses keep local filtering and require no further calls', async () => {
+  const server = fakeServer();
+  server.on('api/games', () => ({ games: [...games, { id: 10, opponent: 'Classic', user_result: 0 }], engine: true }));
+  renderAt('/games');
+  await screen.findByText('7 games in your collection');
+  fireEvent.click(screen.getByRole('button', { name: 'Losses' }));
+  expect(cards()).toHaveLength(1);
+  expect(cards()[0]).toHaveAttribute('href', '/games/10');
+  expect(server.calls.filter(c => c.path === 'api/games')).toHaveLength(1);
+});
+
+test('profile totals and ratings cover the archive, not just the latest six', async () => {
+  const server = fakeServer();
+  server.on('api/games', () => page);
+  renderAt('/profile');
+  expect(await screen.findByText('42 games in your archive')).toBeVisible();
+  expect(screen.getByText('Wins').parentElement).toHaveTextContent('Wins2150%');
+  expect(screen.getByRole('link', { name: /Play rating\s*1,750/ })).toBeVisible();
+});

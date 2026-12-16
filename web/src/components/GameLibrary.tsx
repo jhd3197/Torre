@@ -1,41 +1,86 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gamePath } from '../lib/routes';
+import { api } from '../lib/api';
+import { FIRST_PAGE, resultOf, type GameFilter, type GamePage } from '../lib/gameLibrary';
 import { useGameData } from '../state/AppData';
+import type { GameSummary } from '../types';
 
-type Filter = 'all' | 'win' | 'loss' | 'draw';
+const MORE = 12;
+const EMPTY: GameSummary[] = [];
+
+interface Results {
+  source: GameSummary[];
+  query: string;
+  filter: GameFilter;
+  rows: GameSummary[];
+  matched?: number;
+  failed?: boolean;
+}
 
 /** Searchable list of archived games. */
 export function GameLibrary({ activeId }: { activeId?: string }) {
   const { t } = useTranslation('games');
-  const { games, gamesError, reloadGames } = useGameData();
+  const { games, archive, gamesError, reloadGames } = useGameData();
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<Filter>('all');
-  const [limit, setLimit] = useState(6);
+  const [filter, setFilter] = useState<GameFilter>('all');
+  const [limit, setLimit] = useState(FIRST_PAGE);
+  const [results, setResults] = useState<Results | null>(null);
   const query = search.trim().toLowerCase();
-  const filtered = games.filter(g => (g.opponent ?? '').toLowerCase().includes(query) && (filter === 'all'
-    || (filter === 'win' && g.user_result === 1) || (filter === 'loss' && g.user_result === 0) || (filter === 'draw' && g.user_result === 0.5)));
+  const complete = games.length >= archive.total;
+  const current = results?.source === games && results.query === query && results.filter === filter ? results : null;
+  const rows = complete
+    ? games.filter(g => (g.opponent ?? '').toLowerCase().includes(query) && (filter === 'all' || resultOf(g) === filter))
+    : current?.rows ?? (query || filter !== 'all' ? EMPTY : games);
+  const matched = complete ? rows.length : current?.matched ??
+    (query ? undefined : filter === 'all' ? archive.total : archive.counts[filter]);
+  const loading = !complete && !current?.failed && !gamesError &&
+    (matched === undefined || rows.length < Math.min(limit, matched));
+
+  useEffect(() => {
+    if (!loading) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const params = { offset: rows.length, limit: Math.min(MORE, limit - rows.length), q: query, result: filter };
+    const timer = setTimeout(async () => {
+      try {
+        const data = await api<GamePage>('api/games', params, signal);
+        if (signal.aborted) return;
+        if (data.revision !== archive.revision) {
+          // An import shifted the offsets. Refresh the snapshot before appending any rows.
+          setLimit(FIRST_PAGE);
+          await reloadGames();
+          return;
+        }
+        if (data.matched == null || (!data.games.length && rows.length < data.matched)) throw new Error();
+        setResults({ source: games, query, filter, rows: [...rows, ...data.games], matched: data.matched });
+      } catch {
+        if (!signal.aborted) setResults({ source: games, query, filter, rows, matched, failed: true });
+      }
+    }, query && !rows.length ? 180 : 0);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [loading, query, filter, rows, limit, archive.revision, games, matched, reloadGames]);
 
   return (
     <section className="library-section" aria-label={t('library.label')}>
       <div className="library-heading">
-        <h2>{t('library.title')} <span id="game-count">{games.length}</span></h2>
+        <h2>{t('library.title')} <span id="game-count">{archive.total}</span></h2>
         <label className="search"><span>⌕</span><input id="search" placeholder={t('library.searchPlaceholder')} aria-label={t('library.searchLabel')}
-          value={search} onChange={e => { setSearch(e.target.value); setLimit(6); }} /></label>
+          value={search} onChange={e => { setSearch(e.target.value); setLimit(FIRST_PAGE); }} /></label>
       </div>
       <div className="library-filters">
-        {(['all', 'win', 'loss', 'draw'] as Filter[]).map(key => (
+        {(['all', 'win', 'loss', 'draw'] as GameFilter[]).map(key => (
           <button key={key} type="button" className={filter === key ? 'active' : ''} aria-pressed={filter === key}
-            onClick={() => { setFilter(key); setLimit(6); }}>{t(`library.filters.${key}`)}</button>
+            onClick={() => { setFilter(key); setLimit(FIRST_PAGE); }}>{t(`library.filters.${key}`)}</button>
         ))}
-        <span id="library-summary">{t('library.summary', { count: filtered.length })}</span>
+        <span id="library-summary" aria-live="polite">{matched !== undefined && t('library.summary', { count: matched })}</span>
       </div>
       {gamesError
         ? <p className="empty-moves">{t('library.loadError')} <button type="button" className="text-button" onClick={reloadGames}>{t('library.retry')}</button></p>
         : (
-          <div id="game-cards" className="game-cards">
-            {filtered.length ? filtered.slice(0, limit).map(g => {
+          <div id="game-cards" className="game-cards" aria-busy={loading}>
+            {rows.length ? rows.slice(0, limit).map(g => {
               const result = g.user_result === 1 ? 'win' : g.user_result === 0 ? 'loss' : 'draw';
               return (
                 <Link key={g.id} to={gamePath(g.id)} className={`game-card${String(activeId) === String(g.id) ? ' active' : ''}`}
@@ -48,10 +93,15 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
                   <div className="card-bottom"><span>{g.user_color === 'white' ? t('library.asWhite') : t('library.asBlack')} · {t('library.moves', { count: Math.ceil((g.plies || 0) / 2) })}</span></div>
                 </Link>
               );
-            }) : <p className="empty-moves">{t('library.noMatch')}</p>}
+            }) : matched === 0 && <p className="empty-moves">{t('library.noMatch')}</p>}
           </div>
         )}
-      {filtered.length > limit && <button id="load-more" type="button" className="text-button" onClick={() => setLimit(limit + 12)}>{t('library.showMore')}</button>}
+      {loading && <p className="empty-moves" role="status">{t('index.loading')}</p>}
+      {!gamesError && current?.failed && <p className="empty-moves" role="alert">{t('library.loadError')}{' '}
+        <button type="button" className="text-button" onClick={() => setResults({ ...current, failed: false })}>{t('library.retry')}</button>
+      </p>}
+      {!gamesError && !loading && !current?.failed && matched !== undefined && matched > limit &&
+        <button id="load-more" type="button" className="text-button" onClick={() => setLimit(limit + MORE)}>{t('library.showMore')}</button>}
     </section>
   );
 }

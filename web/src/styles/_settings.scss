@@ -1,6 +1,7 @@
 // Settings: one section per page (general, board, sound, coach and voice, learning, analysis,
 // engines, accessibility, data), picked from the index. The Engines rows live in _engines.scss.
 @use "sass:map";
+@use "sass:list";
 @use "tokens" as *;
 @use "mixins" as *;
 
@@ -442,10 +443,10 @@ $board-swatches: (
 );
 @each $theme, $colours in $board-swatches {
   .settings-board-swatch.board-#{$theme} i {
-    background: nth($colours, 1);
+    background: list.nth($colours, 1);
   }
   .settings-board-swatch.board-#{$theme} i.dark {
-    background: nth($colours, 2);
+    background: list.nth($colours, 2);
   }
 }
 

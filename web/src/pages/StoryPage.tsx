@@ -1,6 +1,8 @@
 // /story — the campaign map: seven chapters, each a winding path of its lessons
 // followed by a puzzle gauntlet and a boss game. Locks are hard inside Story.
 // Also home to the focus-mode route wrappers (gate, entry, gauntlet, boss).
+import '../styles/_story.scss';
+import '../styles/_lesson-screen.scss';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';

@@ -113,6 +113,21 @@ describe('Puzzles', () => {
     expect(server.calls.some(c => c.path === 'api/puzzles/next?theme=fork')).toBe(true);
   });
 
+  test('a private defense explains the refutation and skips engine comparisons', async () => {
+    const server = serve();
+    server.on('api/puzzles/abc12', () => ({
+      ...PUZZLE, moves: PUZZLE.moves.slice(0, 1), defense: { played: 'd5', mates: { d5: 'Qh5#' } },
+    }));
+    renderAt('/puzzles/fork/abc12');
+    await shows('White pawn on e4');
+    expect(await screen.findByText(/only move that prevents checkmate/)).toBeInTheDocument();
+    await move('d7', 'd5');
+    expect(await screen.findByText(/d5 allows Qh5#/)).toBeInTheDocument();
+    expect(server.calls.some(c => c.path === 'api/judge')).toBe(false);
+    await move('e7', 'e5');
+    expect(await screen.findByText(/In your game, d5 allowed Qh5#/)).toBeInTheDocument();
+  });
+
   test('the opponent moves first; a wrong move is tracked and the solve gets partial credit', async () => {
     const server = serve();
     const { location } = renderAt('/puzzles/fork/abc12');

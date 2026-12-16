@@ -1,9 +1,11 @@
 """Routes for the game archive: listing and opening games, downloads, importing, the background
 analysis, Insights and Stats, and the first-run setup."""
 import contextlib
+import hashlib
 import io
 import json
 import logging
+from datetime import date
 
 import chess
 import chess.pgn
@@ -35,13 +37,100 @@ MINE_EVERY = 10  # games analyzed between two mining passes
 # the board's own engines are busy), leaving the rest for them and the browser.
 BACKGROUND_THREADS = max(1, limits.total_threads() // 2)
 SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type')
+RESULTS = {1: 'win', .5: 'draw', 0: 'loss'}
+FIRST_PAGE = 6
+MAX_PAGE = 100
+
+
+def _result(game):
+    score = game.get('user_result')
+    return RESULTS.get(score) if type(score) in (float, int) else None
+
+
+def _game_day(game):
+    try:
+        return date.fromisoformat(str(game.get('date')).replace('.', '-')).toordinal()
+    except ValueError:
+        return None
+
+
+def _library_snapshot(path):
+    """Sort references once per archive revision. Only the visible games need full summaries."""
+    revision = jsonio.stamp(path)
+    records = sorted(appdata.records('games.jsonl'), key=lambda g: g.get('date') or '', reverse=True)
+    counts = dict.fromkeys(RESULTS.values(), 0)
+    form, rated = [], []
+    newest = None
+    for game in records:
+        result = _result(game)
+        if result:
+            counts[result] += 1
+            if len(form) < 20:
+                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result')})
+        if len(rated) < 2:
+            try:
+                rating = int(game.get('user_rating') or 0)
+            except (ValueError, TypeError, OverflowError):
+                continue
+            if rating > 0:
+                # The profile compares the newest rating to the first one over 30 days older.
+                day = _game_day(game)
+                if not rated:
+                    newest = day
+                if not rated or (day and newest and day < newest - 30):
+                    rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
+    token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if revision else '0'
+    return records, {'counts': counts, 'form': form, 'rated': rated}, token
+
+
+def _page_arg(params, key, default, minimum, maximum=None):
+    raw = params.get(key, default)
+    try:
+        if type(raw) is int or (isinstance(raw, str) and raw.isdecimal()):
+            value = int(raw)
+            if value >= minimum and (maximum is None or value <= maximum):
+                return value
+    except ValueError:
+        pass
+    raise BadRequest('Invalid game library page.')
 
 
 @ROUTES.get('/api/games')
+@ROUTES.post('/api/games')
 def games(req):
-    summaries = [{k: g.get(k) for k in SUMMARY_FIELDS} for g in appdata.records('games.jsonl')]
-    summaries.sort(key=lambda g: g.get('date') or '', reverse=True)
-    return {'games': summaries, 'engine': engine_service.ENGINE_PATH.exists()}
+    """Plain GET keeps the complete legacy listing. The app posts page and filter parameters."""
+    params = req.payload if req.method == 'POST' else {key: req.arg(key) for key in req.query}
+    offset = _page_arg(params, 'offset', 0, 0)
+    limit = _page_arg(params, 'limit', FIRST_PAGE, 1, MAX_PAGE)
+    if not isinstance(params.get('q', ''), str):
+        raise BadRequest('Invalid opponent search.')
+    query = params.get('q', '').strip().casefold()
+    result = params.get('result', 'all')
+    if result not in ('all', 'win', 'loss', 'draw'):
+        raise BadRequest('Invalid game result filter.')
+    records, overview, revision = jsonio.cached(appdata.DATA_DIR / 'games.jsonl', _library_snapshot)
+    engine = engine_service.ENGINE_PATH.exists()
+    if req.method == 'GET' and not params:
+        return {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in records], 'engine': engine}
+    if query or result != 'all':
+        page = []
+        matched = 0
+        for game in records:
+            if result != 'all' and _result(game) != result:
+                continue
+            if query and query not in (game.get('opponent') or '').casefold():
+                continue
+            if offset <= matched < offset + limit:
+                page.append(game)
+            matched += 1
+    else:
+        page = records[offset:offset + limit]
+        matched = len(records)
+    data = {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in page], 'engine': engine,
+            'total': len(records), 'matched': matched, 'revision': revision}
+    if not offset and not query and result == 'all':
+        data['overview'] = overview
+    return data
 
 
 def _game(game_id):
@@ -104,6 +193,19 @@ def _phase_card(detail, game, analysis):
 @ROUTES.get('/api/insights')
 def insights(req):
     return appdata.current_insights()
+
+
+@ROUTES.get('/api/insights/moves')
+def move_examples(req):
+    from torre.analysis import move_examples as examples, scoring
+    grade = req.arg('grade')
+    if grade and grade not in scoring.GRADES:
+        raise BadRequest('Unknown move grade.')
+    days = req.arg('days', '0')
+    if days not in ('0', '30', '183'):
+        raise BadRequest('Invalid date range.')
+    offset = _page_arg({'offset': req.arg('offset', '0')}, 'offset', 0, 0)
+    return examples.page(appdata.DATA_DIR, grade, int(days), req.arg('standard') != '1', offset)
 
 
 @ROUTES.get('/api/stats')

@@ -5,7 +5,11 @@ export type Color = 'white' | 'black';
 
 export interface SquareControl { white: string[]; black: string[] }
 
+export interface Castle { uci: string; kingTo: string; rookTo: string }
+
 export interface BoardState {
+  variant?: 'chess960';
+  castles?: Castle[];
   fen: string;
   turn: Color;
   pieces: Record<string, string>;
@@ -484,6 +488,7 @@ export interface Puzzle {
   /** The solution: the solver's moves and the replies, alternating, solver first and last. */
   moves: Move[];
   rating: number; mate: boolean; themes: { slug: string; title: string }[]; game: string | null;
+  defense?: { played: string; mates: Record<string, string> };
   progress: { attempts: number; solved: number; first: 'solved' | 'missed'; last: 'solved' | 'missed'; last_at: string; best_seconds?: number } | null;
 }
 
