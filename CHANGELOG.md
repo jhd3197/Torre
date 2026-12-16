@@ -8,6 +8,9 @@ the GitHub release's notes.
 
 ### Added
 
+- **Find the only way to avoid mate next turn.** Newly mined personal puzzles
+  can replay a missed defense from your games and show the reply to a mistake.
+
 - **Open your game library without waiting for the full archive to download.**
   Filters and summary counts still cover all your games.
 
