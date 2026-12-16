@@ -143,7 +143,8 @@ export function GamePage() {
   const { game, error } = useGame(id);
   const [flipped, setFlipped] = useState<boolean | null>(null);
   const phone = usePhone();
-  const [focus, setFocus] = useState<{ id: string; ply: number; group: number[] } | null>(null);
+  const [focus, setFocus] = useState<{ id: string; ply: number; group: number[] } | null>(() =>
+    location.state?.fromCoach && ply ? { id, ply: Number(ply), group: [Number(ply)] } : null);
 
   useEffect(() => { lastVisited.games = location.pathname; }, [location.pathname]);
   useEffect(() => setFlipped(null), [id]);

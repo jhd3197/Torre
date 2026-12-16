@@ -21,6 +21,9 @@ the GitHub release's notes.
 
 - **Install Torre with a maskable icon.** The app loads extra screen styles as you visit them.
 
+- **Find the games behind a badge.** In Coach → Stats, sort your moves by frequency or name.
+  Select a grade to replay each example, compare what happened with Stockfish’s saved
+  suggestions, and open the full review at that move.
 - **Revisit a game without running the engine again.** Torre saves a game's lines and
   move counts together. When the grading rules change, it can score those lines again.
   On torre.sh, live analysis in Explore runs on your device when supported. Coach

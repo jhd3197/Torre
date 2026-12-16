@@ -5,13 +5,12 @@
 // older layout of the same data.
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BlindSpots } from './BlindSpots';
 import { OpponentFace } from './CoachHome';
 import { Segments } from './Segments';
 import { api } from '../lib/api';
-import { reviewBadges } from '../lib/settings';
-import { GRADES, gradeIcon } from '../lib/grades';
+import { MoveBrowser } from './MoveBrowser';
 import { PUZZLE_WEAK, puzzlePath } from '../lib/routes';
 import { FormChart } from '../pages/InsightsPage';
 import type { GameStatsData, InsightsData, SeriesPoint, StatsWdl } from '../types';
@@ -54,11 +53,12 @@ function inRange(series: SeriesPoint[], range: Range) {
 }
 
 export function CoachStats({ data }: { data: InsightsData }) {
-  const grades = reviewBadges.use() ? data.grades : data.standardGrades ?? data.grades;
   const { t } = useTranslation('coach');
   const ti = useTranslation('insights').t;
   const stats = useGameStats();
-  const [range, setRange] = useState<Range>('all');
+  const [params] = useSearchParams();
+  const [range, setRange] = useState<Range>(() =>
+    RANGES.find(value => String(RANGE_DAYS[value]) === params.get('days')) ?? 'all');
   const series = inRange(data.series, range);
 
   // The headline figures: all of your games, or the analyzed ones in the chosen range.
@@ -99,8 +99,8 @@ export function CoachStats({ data }: { data: InsightsData }) {
         <div key={label} className="coach-kpi"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
       ))}</div>
 
+      <MoveBrowser data={data} days={RANGE_DAYS[range]} />
       {stats && range === 'all' && <RookyRead stats={stats} />}
-      {range === 'all' && grades && <Moves grades={grades} coverage={data.gradeCoverage} />}
 
       <section className="coach-stat-card" aria-labelledby="coach-form-title">
         <div className="coach-stat-head"><h2 id="coach-form-title">{ti('form.title')}</h2>
@@ -139,31 +139,6 @@ function RookyRead({ stats }: { stats: GameStatsData }) {
         <h2 id="coach-read-title">{t('stats.read.title')}</h2>
         <ul>{notes.map(note => <li key={note.head}><strong>{note.head}</strong>{note.text && <span>{note.text}</span>}</li>)}</ul>
       </div>
-    </section>
-  );
-}
-
-function Moves({ grades, coverage }: { grades: NonNullable<InsightsData['grades']>; coverage?: InsightsData['gradeCoverage'] }) {
-  const ti = useTranslation('insights').t;
-  const total = GRADES.reduce((sum, key) => sum + (grades[key] ?? 0), 0);
-  if (!total) return null;
-  const share = (key: typeof GRADES[number]) => (grades[key] ?? 0) / total * 100;
-  return (
-    <section className="coach-moves" aria-labelledby="coach-moves-title">
-      <div className="coach-stat-head"><h2 id="coach-moves-title">{ti('quality.title')}</h2><span>{ti('quality.note', { moves: total.toLocaleString() })}</span></div>
-      {coverage && coverage.current < coverage.total && <p className="coach-stat-empty">
-        {ti('quality.updating', { current: coverage.current.toLocaleString(), total: coverage.total.toLocaleString() })}</p>}
-      <div className="quality-bar" aria-hidden="true">
-        {GRADES.map(key => grades[key] ? <i key={key} className={`q-${key}`} style={{ width: `${share(key)}%` }} /> : null)}
-      </div>
-      <ul className="coach-moves-legend">{GRADES.filter(key => grades[key]).map(key => (
-        <li key={key} title={ti(`board:grades.${key}.message`)}>
-          <img src={gradeIcon(key)} alt="" width="20" height="20" />
-          {ti(`quality.${key}`)}
-          <b>{(grades[key] ?? 0).toLocaleString()}</b>
-          <small>{share(key) < 0.1 && grades[key] ? '<0.1' : share(key).toFixed(1)}%</small>
-        </li>
-      ))}</ul>
     </section>
   );
 }

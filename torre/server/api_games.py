@@ -195,6 +195,19 @@ def insights(req):
     return appdata.current_insights()
 
 
+@ROUTES.get('/api/insights/moves')
+def move_examples(req):
+    from torre.analysis import move_examples as examples, scoring
+    grade = req.arg('grade')
+    if grade and grade not in scoring.GRADES:
+        raise BadRequest('Unknown move grade.')
+    days = req.arg('days', '0')
+    if days not in ('0', '30', '183'):
+        raise BadRequest('Invalid date range.')
+    offset = _page_arg({'offset': req.arg('offset', '0')}, 'offset', 0, 0)
+    return examples.page(appdata.DATA_DIR, grade, int(days), req.arg('standard') != '1', offset)
+
+
 @ROUTES.get('/api/stats')
 def stats(req):
     return appdata.current_stats()

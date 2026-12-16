@@ -67,6 +67,40 @@ describe('Coach stats', () => {
     expect(screen.getAllByText('Analyzed games in this range').length).toBeGreaterThan(0);
   });
 
+  test('orders by frequency, filters badges and opens the exact move with separate game and engine replies', async () => {
+    const server = fakeServer();
+    const position = (san: string, uci: string) => ({ fen: '8/8/8/8/8/8/8/8', san, uci });
+    const example = { id: 'first', ply: 9, number: 5, color: 'white', san: 'Nxd4', opponent: 'Rival', date: '2026.09.04',
+      reason: 'check', piece: 'pawn', before: position('', ''), played: position('Nxd4', 'f3d4'), actual: position('d5', 'd7d5'),
+      reply: position('Qa5+', 'd8a5'), best: position('a3', 'a2a3') };
+    server.on('api/insights', () => ({ ...INSIGHTS, grades: { speculative: 3, greedy: 56, good: 700 } }));
+    server.on(/^api\/insights\/moves/, (_, url) => ({
+      total: 56, offset: 0, limit: 5, examples: [example, { ...example, id: 'other', opponent: 'Other player' }],
+      counts: { greedy: 56 }, url,
+    }));
+    const { location } = renderAt('/coach/progress');
+    const rows = within((await screen.findByRole('heading', { name: 'Your moves' })).closest('section')!);
+    const first = () => rows.getAllByRole('button', { name: /Good|Greedy|Speculative/ })[0];
+    expect(first()).toHaveTextContent('Good');
+    fireEvent.change(rows.getByRole('combobox'), { target: { value: 'rare' } });
+    expect(first()).toHaveTextContent('Speculative');
+    fireEvent.click(rows.getByRole('button', { name: 'Badges only' }));
+    expect(rows.queryByRole('button', { name: /Good/ })).toBeNull();
+    fireEvent.click(rows.getByRole('button', { name: /Greedy/ }));
+    const modal = within(await screen.findByRole('dialog', { name: 'Greedy' }));
+    expect(await modal.findByText(/took their pawn on d4/)).toHaveTextContent('Qa5+');
+    expect(modal.getByRole('button', { name: 'They played d5' })).toBeInTheDocument();
+    const reply = modal.getByRole('button', { name: 'Best reply Qa5+' });
+    fireEvent.click(reply);
+    expect(reply).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(modal.getByText('Other player'));
+    expect(modal.getByRole('link')).toHaveAttribute('href', '/games/other/9');
+    expect(location().search).toContain('example=1');
+    fireEvent.click(modal.getByRole('button', { name: 'More games' }));
+    expect(location().search).toContain('offset=5');
+    expect(server.calls.some(call => call.path === 'api/engine' || call.path === 'api/review')).toBe(false);
+  });
+
   test('/insights keeps its own overview', async () => {
     const server = fakeServer();
     server.on('api/insights', () => INSIGHTS);
