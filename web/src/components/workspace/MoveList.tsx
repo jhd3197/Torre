@@ -39,8 +39,17 @@ export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
 
   useEffect(() => {
     const list = listRef.current, active = list?.querySelector<HTMLElement>('.current');
-    if (list && active) list.scrollTop = active.offsetTop - list.offsetTop - list.clientHeight / 2;
-    else if (list && cursor === 0) list.scrollTop = 0;
+    if (!list) return;
+    const panel = list.closest<HTMLElement>('.panel-moves');
+    const scroll = panel && getComputedStyle(panel).overflowY === 'auto' ? panel : list;
+    // Keep the verdict visible when stepping from the top. Inside the list,
+    // follow the current move without scrolling the board or the document.
+    if (scroll === panel && scroll.scrollTop < list.offsetTop - panel.offsetTop - 12) {
+      scroll.scrollTop = 0;
+    } else if (active) {
+      const dy = active.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      if (dy < 0 || dy + active.offsetHeight > scroll.clientHeight) scroll.scrollTop += dy - scroll.clientHeight / 2;
+    } else if (!cursor) scroll.scrollTop = 0;
   }, [cursor]);
 
   return (

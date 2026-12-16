@@ -782,7 +782,14 @@ $replay: 'body[data-mode="replay"]';
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 0 0 14px;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.review-head :is(h1, p) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .review-head h1 {
   margin: 0;
@@ -796,7 +803,17 @@ $replay: 'body[data-mode="replay"]';
 }
 
 #{$replay} {
-  // The heading above the board takes the place of the workspace's own row.
+  .topbar-lead {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 16px;
+    .board-back { flex: none; }
+    h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
+  }
+  .topbar { height: 60px; margin: 0 0 8px; gap: 14px; }
+  .header-actions { flex: none; }
+  .review-head p { font-size: $fs-xs; }
   .workspace {
     grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 40px + 26px)) minmax(340px, 460px);
     gap: 24px;

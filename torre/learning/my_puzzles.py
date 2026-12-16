@@ -275,7 +275,7 @@ def _jsonl(path):
 
 
 def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engine=None, depth=DEPTH,
-        rebuild=False, progress=None, engine_path=None, threads=4):
+        rebuild=False, progress=None, engine_path=None, threads=4, limit=None):
     """Mine every analyzed game not mined yet into the pack; returns (pack, games mined now).
 
     `engine` is an open UCI engine (when None, Stockfish at `engine_path` is started with
@@ -289,6 +289,8 @@ def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engi
     games = {r.get('id'): r for r in _jsonl(games_file)}
     todo = [(games[a['id']], a) for a in _jsonl(analysis_file)
             if a.get('scoring_version') == analyze.SCORING_VERSION and a.get('id') in games and a['id'] not in done]
+    if limit is not None:
+        todo = todo[:limit]
     if not todo:
         if rebuild:
             save_pack(pack_file, pack)

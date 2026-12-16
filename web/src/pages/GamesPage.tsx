@@ -23,7 +23,7 @@ import { emptyGrades, GRADE_INFO, gradeLine, gradeOf, SCORING_VERSION, type Grad
 import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
 import { api } from '../lib/api';
 import { explorePath, gamePath, mistakesPath } from '../lib/routes';
-import { useGameData, useToast } from '../state/AppData';
+import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { lastVisited } from '../state/lastVisited';
 import { usePhone } from '../hooks/usePhone';
 import { useShare } from '../hooks/useShare';
@@ -59,7 +59,8 @@ const REVIEW_BATCH = 6; // plies per request: one engine start, ~1 s of searchin
  */
 function useReview(id: string, game: GameDetail | null) {
   const { t } = useTranslation('games');
-  const { engineAvailable } = useGameData();
+  const { engineAvailable, loadInsights } = useGameData();
+  const { refreshAnalysis } = useAnalysis();
   const toast = useToast();
   const autoAnalysis = autoAnalysisSetting.use();
   const [reviewing, setReviewing] = useState<string | null>(null); // the game under review
@@ -71,7 +72,7 @@ function useReview(id: string, game: GameDetail | null) {
   useEffect(() => {
     if (!game || !engineAvailable || !autoAnalysis) return;
     const { initialFen, moves } = game, total = moves.length, engineId = analysisEngine.get();
-    if (isReviewed(initialFen, moves, 0, total, engineId)) return;
+    if (game.analysis && isReviewed(initialFen, moves, 0, total, engineId)) return;
     const controller = new AbortController();
     const finish = () => { controller.abort(); setReviewing(null); setSaved(n => n + 1); };
     live.current.stop = finish;
@@ -79,11 +80,21 @@ function useReview(id: string, game: GameDetail | null) {
     setDone(0);
     (async () => {
       // A game reviewed before comes back from the server at once.
-      await reviewPlies(initialFen, moves, 0, total, controller.signal, true, engineId).catch(() => {});
+      let persisted = await reviewPlies(initialFen, moves, 0, total, controller.signal, true, engineId, id).catch(() => false);
       for (let from = 0; from <= total && !controller.signal.aborted; from += REVIEW_BATCH) {
         const to = Math.min(total, from + REVIEW_BATCH - 1);
-        if (!isReviewed(initialFen, moves, from, to, engineId)) await reviewPlies(initialFen, moves, from, to, controller.signal, false, engineId);
+        if (!isReviewed(initialFen, moves, from, to, engineId)) {
+          persisted = await reviewPlies(initialFen, moves, from, to, controller.signal, false, engineId, id) || persisted;
+        } else if (to === total && !persisted && !game.analysis && engineId === 'stockfish') {
+          // The last position may already be saved while a gap earlier in the game was just filled.
+          persisted = await reviewPlies(initialFen, moves, total, total, controller.signal, true, engineId, id);
+        }
         if (!controller.signal.aborted) setDone(to);
+      }
+      if (persisted) {
+        gameCache.delete(id);
+        void refreshAnalysis();
+        loadInsights(true);
       }
     })().then(() => { if (!controller.signal.aborted) finish(); }, error => {
       if (controller.signal.aborted) return;
@@ -91,7 +102,7 @@ function useReview(id: string, game: GameDetail | null) {
       finish();
     });
     return () => { controller.abort(); setReviewing(null); };
-  }, [id, game, engineAvailable, autoAnalysis]);
+  }, [id, game, engineAvailable, autoAnalysis, loadInsights, refreshAnalysis]);
 
   return { reviewing: reviewing === id, saved, done, skip: () => live.current.stop() };
 }
@@ -312,7 +323,13 @@ export function GamePage() {
   return (
     <>
       {/* The top bar carries this page's controls: back to the games, flip, copy, and the rest under More. */}
-      <TopbarSlot slot="lead"><Link className="board-back" id="all-games" to="/games">‹ {t('game.allGames')}</Link></TopbarSlot>
+      <TopbarSlot slot="lead">
+        <Link className="board-back" id="all-games" to="/games">‹ {t('game.allGames')}</Link>
+        {!phone && <div className="review-head">
+          <h1 title={title}>{title}</h1>
+          {meta.length > 0 && <p id="session-subtitle" title={meta.join(' · ')}>{meta.join(' · ')}</p>}
+        </div>}
+      </TopbarSlot>
       <TopbarSlot slot="tools">
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
           onClick={() => setFlipped(!isFlipped)}>⇅</button>
@@ -321,10 +338,6 @@ export function GamePage() {
           : <button className="button" id="copy-pgn" type="button" onClick={() => void copyPgn()}>{t('game.copyPgn')}</button>)}
         {more}
       </TopbarSlot>
-      {!phone && <header className="review-head">
-        <h1>{title}</h1>
-        {meta.length > 0 && <p id="session-subtitle">{meta.join(' · ')}</p>}
-      </header>}
       <BoardWorkspace mode="replay" initialFen={game.initialFen} moves={game.moves} cursor={cursor} onGo={go}
         phoneHead={{ title, sub: meta.join(' · ') || undefined, back: '/games', tools: more }}
         loading={reviewing ? (

@@ -441,6 +441,53 @@
 .coach-hub .insights {
   max-width: none;
 }
+.coach-hub[data-view="progress"] {
+  --page-top: 14px;
+  .coach-head { margin-bottom: 8px; }
+  .coach-head-main {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    h1 { order: -1; font-size: $fs-2xl; }
+    p { margin-left: auto; font-size: $fs-sm; }
+  }
+  .insights-toolbar { margin-bottom: 12px; }
+  .insights-toolbar nav a { padding-block: 8px; }
+  .analysis-runner { margin-block: 10px; padding: 10px 14px; }
+  .coach-stats { gap: 18px; }
+  .coach-stats-range > span { display: none; }
+  .coach-stats-range button { padding: 5px 12px; }
+  .coach-kpis {
+    gap: 0;
+    border-block: 1px solid var(--line);
+    padding: 12px 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    row-gap: 14px;
+  }
+  .coach-kpi {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 12px;
+    border-left: 1px solid var(--line);
+    &:first-child { border: 0; }
+    strong { font-size: $fs-3xl; }
+  }
+  .coach-moves { gap: 6px; }
+  .coach-moves .quality-bar { height: 9px; }
+  .coach-moves-legend { gap: 6px 16px; }
+  .coach-moves-legend li { font-size: $fs-sm; }
+  .coach-moves-legend b { font: inherit; font-variant-numeric: tabular-nums; }
+  .coach-stat-card { border-radius: 12px; box-shadow: none; }
+  @include down(md) {
+    .coach-head-main p { margin-left: 0; }
+    .coach-kpis { grid-template-columns: repeat(2, 1fr); }
+    .coach-kpi:nth-child(odd) { border: 0; }
+  }
+}
 .coach-stats {
   display: flex;
   flex-direction: column;
@@ -494,63 +541,22 @@
   font: 900 #{$fs-xs} $font-sans;
 }
 
-// Rooky's read: a few lines off the numbers, on the green panel.
 .coach-read {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 22px;
-  border-radius: 24px;
-  background: $lobby-green;
-  color: $white;
-  > div {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  h2 {
-    font: 900 #{$fs-sm} $font-sans;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: $sage-50;
-  }
+  color: $lobby-ink;
+  padding: 0 14px;
+  border-left: 3px solid $lobby-green;
+  h2 { font: 800 #{$fs-sm} $font-sans; color: $lobby-muted; }
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 8px;
-    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 10px 24px;
+    margin: 6px 0 0;
     padding: 0;
     list-style: none;
   }
-  li {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    background: $white;
-    color: $lobby-ink;
-  }
-  li strong {
-    font: 900 #{$fs-base} $font-sans;
-  }
-  li span {
-    color: $sage-700;
-    font-size: $fs-sm;
-    line-height: 1.4;
-  }
-}
-.coach-read-figure {
-  flex: none;
-  display: grid;
-  place-items: end center;
-  width: 92px;
-  height: 92px;
-  border-radius: 22px;
-  background: $white;
-  overflow: hidden;
+  li { display: grid; gap: 3px; align-content: start; }
+  li strong { font: 800 #{$fs-md}/1.35 $font-sans; }
+  li span { font-size: $fs-sm; color: $sage-700; }
 }
 
 // Headline figures.

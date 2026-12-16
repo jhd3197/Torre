@@ -8,7 +8,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { language, LANGUAGE_NAMES, LANGUAGES } from '../i18n';
 import {
-  ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
+  ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, browserEngine, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
   reviewBadges, settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
@@ -196,9 +196,11 @@ function AnalysisSection() {
   const { t } = useTranslation('settings');
   return (
     <>
-      <Switch id={anchorId('analysis.background')} label={t('analysis.background')} note={t('analysis.backgroundNote')} checked={analysis?.auto ?? true}
-        onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />
+      {!analysis?.batchLimit && <Switch id={anchorId('analysis.background')} label={t('analysis.background')} note={t('analysis.backgroundNote')} checked={analysis?.auto ?? true}
+        onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />}
       <FlagSwitch setting={autoAnalysis} text="analysis.auto" />
+      <FlagSwitch setting={browserEngine} text="analysis.device" />
+      <small><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noreferrer">Stockfish.js 19.0.2</a> · <a href="assets/stockfish-license.txt" target="_blank" rel="noreferrer">GPL v3</a></small>
       <FlagSwitch setting={reviewBadges} text="analysis.badges" />
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />

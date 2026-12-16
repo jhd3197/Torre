@@ -8,11 +8,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { BlindSpots } from './BlindSpots';
 import { OpponentFace } from './CoachHome';
-import { CursorRook } from './CursorRook';
 import { Segments } from './Segments';
 import { api } from '../lib/api';
 import { reviewBadges } from '../lib/settings';
-import { GRADES, isBadge, gradeIcon } from '../lib/grades';
+import { GRADES, gradeIcon } from '../lib/grades';
 import { PUZZLE_WEAK, puzzlePath } from '../lib/routes';
 import { FormChart } from '../pages/InsightsPage';
 import type { GameStatsData, InsightsData, SeriesPoint, StatsWdl } from '../types';
@@ -96,13 +95,12 @@ export function CoachStats({ data }: { data: InsightsData }) {
         </Segments>
       </div>
 
-      {stats && <RookyRead stats={stats} />}
-
       <div className="coach-kpis">{kpis.map(([label, value, note]) => (
         <div key={label} className="coach-kpi"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
       ))}</div>
 
-      {grades && <Moves grades={grades} coverage={data.gradeCoverage} />}
+      {stats && range === 'all' && <RookyRead stats={stats} />}
+      {range === 'all' && grades && <Moves grades={grades} coverage={data.gradeCoverage} />}
 
       <section className="coach-stat-card" aria-labelledby="coach-form-title">
         <div className="coach-stat-head"><h2 id="coach-form-title">{ti('form.title')}</h2>
@@ -137,7 +135,6 @@ function RookyRead({ stats }: { stats: GameStatsData }) {
   if (!notes.length) return null;
   return (
     <section className="coach-read" aria-labelledby="coach-read-title">
-      <span className="coach-read-figure"><CursorRook size={92} /></span>
       <div>
         <h2 id="coach-read-title">{t('stats.read.title')}</h2>
         <ul>{notes.map(note => <li key={note.head}><strong>{note.head}</strong>{note.text && <span>{note.text}</span>}</li>)}</ul>
@@ -159,7 +156,7 @@ function Moves({ grades, coverage }: { grades: NonNullable<InsightsData['grades'
       <div className="quality-bar" aria-hidden="true">
         {GRADES.map(key => grades[key] ? <i key={key} className={`q-${key}`} style={{ width: `${share(key)}%` }} /> : null)}
       </div>
-      <ul className="coach-moves-legend">{GRADES.filter(key => !isBadge(key) || grades[key]).map(key => (
+      <ul className="coach-moves-legend">{GRADES.filter(key => grades[key]).map(key => (
         <li key={key} title={ti(`board:grades.${key}.message`)}>
           <img src={gradeIcon(key)} alt="" width="20" height="20" />
           {ti(`quality.${key}`)}

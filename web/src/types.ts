@@ -198,6 +198,7 @@ export interface EngineInstallStatus {
 }
 
 export interface AnalysisStatus {
+  batchLimit?: number;
   running: boolean;
   total: number;
   done: number;

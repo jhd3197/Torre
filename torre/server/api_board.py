@@ -9,7 +9,7 @@ import chess.svg
 
 from torre.learning import achievements
 from torre.server import appdata
-from torre.analysis import board_view
+from torre.analysis import board_view, analyze, review_cache
 from torre.analysis import bot_report
 from torre.analysis import bot_style
 from torre.analysis import engine_service
@@ -237,7 +237,64 @@ def engine(req):
 def review(req):
     # A batch of consecutive plies with one engine process, so opening a
     # game can analyze it front to back and later stepping is instant.
-    return {'plies': reviewed(req.payload)}
+    payload = req.payload
+    plies = reviewed(payload)
+    saved = False
+    if (payload.get('gameId') and payload.get('engineId', 'stockfish') == 'stockfish'
+            and plies and plies[-1]['ply'] == len(payload.get('moves', []))):
+        saved = _save_review(payload)
+    return {'plies': plies, 'saved': saved}
+
+
+def _save_review(payload):
+    """Only persist server evidence for a complete, matching game in this player's archive."""
+    from torre.analysis.game_moves import parse_game
+
+    game = appdata.game_record(str(payload['gameId']))
+    if not game or game.get('user_color') not in ('black', 'white'):
+        return False
+    old = appdata.analysis_record(game['id'])
+    if old and analyze.current(old, game):
+        return False
+    parsed = parse_game(game)
+    if not parsed:
+        return False
+    board, moves = parsed['board'], parsed['moves']
+    full = board_view.position(payload)
+    key = review_cache.game_key(board, moves)
+    if review_cache.game_key(full.root(), full.move_stack) != key:
+        return False
+    profile = f'depth-{analyze.DEFAULT_DEPTH}-pv2'
+    positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
+    if positions is None:
+        profile = 'review-150ms'
+        positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
+    if positions is None:
+        positions = []
+        with engine_service.EVALS_LOCK:
+            known = engine_service.saved_evals()
+            for i in range(len(moves) + 1):
+                if i:
+                    board.push(moves[i - 1])
+                pos = engine_service.eval_key(board)
+                result = known.get('stockfish:' + pos) or known.get(pos)
+                if board.outcome(claim_draw=True):
+                    result = {'lines': [], 'best': None}
+                elif not result or not result['lines']:
+                    return False
+                positions.append(result)
+        review_cache.save(appdata.DATA_DIR, key, profile, positions)
+    row = analyze.analyze_game(None, game, analyze.DEFAULT_DEPTH, positions=positions, profile=profile)
+    path = appdata.DATA_DIR / 'analysis.jsonl'
+    with analyze.ANALYSIS_LOCK:
+        old = analyze.latest(path).get(game['id'])
+        if old and analyze.current(old, game):
+            return False
+        with path.open('a', encoding='utf8') as output:
+            output.write(json.dumps(row) + '\n')
+    if old:
+        analyze.compact(path)
+    return True
 
 
 def reviewed(payload):
@@ -250,17 +307,28 @@ def reviewed(payload):
     # Check the request before the engine, so a bad request says what is wrong with it.
     start = max(0, _number(payload, 'from', 0))
     stop = min(len(moves), _number(payload, 'to', start))
+    if not cached_only and stop - start + 1 > 6:
+        from torre.ai import keys
+        if keys.hosted():
+            raise BadRequest('Request at most six positions per search.')
     _installed_entry(engine_id, cached_only)
     board = board_view.position({**payload, 'moves': moves[:start]})
     # Saved results come back at once; with cachedOnly, positions never reviewed are
     # left out instead of being sent to the engine.
     novel = novelty.novel_ply(full.root(), full.move_stack)
     plies, new = [], {}
+    archived = None
+    if engine_id == 'stockfish' and cached_only:
+        key = review_cache.game_key(full.root(), full.move_stack)
+        archived = (review_cache.load(appdata.DATA_DIR, key, f'depth-{analyze.DEFAULT_DEPTH}-pv2', len(moves) + 1)
+                    or review_cache.load(appdata.DATA_DIR, key, 'review-150ms', len(moves) + 1))
     eval_key = engine_service.eval_key
     with engine_service.EVALS_LOCK:
         known = engine_service.saved_evals()
 
         def saved(position):
+            if archived:
+                return archived[len(position.move_stack)]
             found = known.get(f'{engine_id}:{eval_key(position)}')
             return known.get(eval_key(position)) if found is None and engine_id == 'stockfish' else found
 
@@ -270,6 +338,8 @@ def reviewed(payload):
             key = f'{engine_id}:{eval_key(board)}'
             if board.outcome(claim_draw=True):
                 result = {'lines': [], 'best': None}
+            elif archived:
+                result = archived[ply]
             elif key in known:
                 result = known[key]
             elif engine_id == 'stockfish' and eval_key(board) in known:

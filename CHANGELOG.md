@@ -16,6 +16,14 @@ the GitHub release's notes.
 - **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.
   Move the king onto its rook to castle. Save and resume games, review moves, or exchange PGNs.
 
+- **Install Torre with a maskable icon.** The app loads extra screen styles as you visit them.
+
+- **Revisit a game without running the engine again.** Torre saves a game's lines and
+  move counts together. When the grading rules change, it can score those lines again.
+  On torre.sh, live analysis in Explore runs on your device when supported. Coach
+  handles up to five games at a time. You can change the device setting in Analysis.
+- **Keep the whole board in view.** Game details now share the review toolbar.
+  Pieces keep their proportions, and Coach puts the numbers above the commentary.
 - **See why a move stood out with 17 new review badges.** Spot traps, quiet defenses and
   rushed mistakes on the board and in the move list. Hasty needs recorded move times.
   Novel marks a departure from the move orders in your downloaded master games.

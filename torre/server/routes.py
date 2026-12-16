@@ -11,7 +11,7 @@ sentence, which is also the key translations.message() looks up for the reader's
 import re
 
 # Content types of the files the studio serves (the built interface, voice packs).
-MEDIA_TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+MEDIA_TYPES = {'.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
                '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
                '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json',
                '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4',

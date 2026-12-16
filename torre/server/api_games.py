@@ -11,6 +11,7 @@ import chess.pgn
 
 import torre
 from torre.analysis import analyze
+from torre.ai import keys
 from torre.server import appdata
 from torre.analysis import board_view
 from torre.analysis import bot_report
@@ -29,6 +30,7 @@ from torre.server.routes import BadRequest, NotFound, Response, Routes
 
 ROUTES = Routes()
 IMPORT_JOB = importer.JOB
+HOSTED_BATCH = 5
 MINE_EVERY = 10  # games analyzed between two mining passes
 # The background analysis asks for half the cores (the engine budget may give it fewer while
 # the board's own engines are busy), leaving the rest for them and the browser.
@@ -165,6 +167,8 @@ def game_detail(req):
     game_id = req.path.rsplit('/', 1)[-1]
     game = _game(game_id)
     analysis = appdata.analysis_record(game_id)
+    if analysis and not analyze.current(analysis, game):
+        analysis = None
     detail = board_view.with_clocks(board_view.parse_pgn(game['pgn']), game)
     card = _phase_card(detail, game, analysis)
     return {**detail, 'record': game, 'analysis': analysis, 'phases': card and card['phases'],
@@ -236,12 +240,19 @@ class AnalysisJob(jobs.BackgroundJob):
             games, _, outdated = analyze.pending(*_archive())
             state.update(remaining=len(games), outdated=outdated)
         state['engine'] = engine_service.ENGINE_PATH.exists()
+        if keys.hosted():
+            state['batchLimit'] = HOSTED_BATCH
         return state
 
     def start(self):
         if not engine_service.ENGINE_PATH.exists():
             raise ValueError('Stockfish is not installed.')
         games, _, _ = analyze.pending(*_archive())
+        if keys.hosted():
+            # The bound is enforced here even for old clients or direct API requests.
+            games = games[:HOSTED_BATCH]
+        if not games:
+            return
         self.launch({'running': True, 'total': len(games), 'done': 0, 'failed': 0, 'current': None, 'error': None}, games)
         self.stopped_by_user = False
 
@@ -251,7 +262,8 @@ class AnalysisJob(jobs.BackgroundJob):
 
     def work(self, games):
         analyze.analyze_archive(games, engine_service.ENGINE_PATH, *_archive(), puzzles.MINE_FILE,
-                                threads=BACKGROUND_THREADS, batch=MINE_EVERY, progress=self._progress,
+                                threads=1 if keys.hosted() else BACKGROUND_THREADS, batch=MINE_EVERY, progress=self._progress,
+                                mine_limit=HOSTED_BATCH if keys.hosted() else None,
                                 on_mine=self._mined, should_stop=lambda: self.stopping)
 
     def finished(self):

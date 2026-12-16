@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import type { BoardState, BookHit, EngineResult, Move } from '../types';
 import type { Phase, PhaseElo } from '../lib/storage';
-import type { AnalysisDepth } from '../lib/settings';
+import { browserEngine, type AnalysisDepth } from '../lib/settings';
 import type { BotStyle } from '../data/botQuirks';
 
 const positionCache = new Map<string, BoardState>();
@@ -70,6 +70,7 @@ export type EngineStatus = 'off' | 'pending' | 'ready' | 'error';
  */
 export function useEngine(initialFen: string, moves: Move[], enabled: boolean, delay = 250, engineId = 'stockfish', depth: AnalysisDepth = 'normal') {
   const line = joinMoves(moves);
+  const local = browserEngine.use() && engineId === 'stockfish' && typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined';
   // Lines from a quick or deep search are kept apart; the normal search shares the review's cache.
   const key = engineKeyOf(engineId, initialFen, splitMoves(line)) + (depth === 'normal' ? '' : `|${depth}`);
   const [state, setState] = useState<{ key: string; result: EngineResult | null; status: EngineStatus; error?: string }>(
@@ -77,17 +78,34 @@ export function useEngine(initialFen: string, moves: Move[], enabled: boolean, d
 
   useEffect(() => {
     if (!enabled) { setState({ key, result: null, status: 'off' }); return; }
-    const cached = engineCache.get(key);
+    const liveKey = key + (local ? '|browser' : '|live');
+    const cached = engineCache.get(key) ?? engineCache.get(liveKey);
     if (cached) { setState({ key, result: cached, status: 'ready' }); return; }
     setState({ key, result: null, status: 'pending' });
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      api<EngineResult>('api/engine', { initialFen, moves: splitMoves(line), engineId, ...(depth === 'normal' ? {} : { depth }) }, controller.signal)
-        .then(result => { remember(engineCache, key, result); setState({ key, result, status: 'ready' }); })
+      const search = async () => {
+        if (local) {
+          try {
+            const { browserLines } = await import('../lib/browserEngine');
+            return await browserLines(initialFen, splitMoves(line), depth, controller.signal);
+          } catch {
+            // A device may block WebAssembly or fail to load the worker.
+            if (controller.signal.aborted) throw controller.signal.reason;
+          }
+        }
+        return api<EngineResult>('api/engine', { initialFen, moves: splitMoves(line), engineId, ...(depth === 'normal' ? {} : { depth }) }, controller.signal);
+      };
+      search()
+        .then(result => {
+          if (controller.signal.aborted) return;
+          remember(engineCache, liveKey, result);
+          setState({ key, result, status: 'ready' });
+        })
         .catch(error => { if (!controller.signal.aborted) setState({ key, result: null, status: 'error', error: (error as Error).message }); });
     }, delay);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [key, initialFen, line, engineId, enabled, delay, depth]);
+  }, [key, initialFen, line, engineId, enabled, delay, depth, local]);
 
   // Never show lines computed for a different position.
   return state.key === key ? state : { key, result: null, status: enabled ? 'pending' as const : 'off' as const };
@@ -105,15 +123,16 @@ export function isReviewed(initialFen: string, moves: Move[], from: number, to: 
 
 /** Analyze plies `from`..`to` in one request and cache them, so stepping there needs no server call.
  *  With `cachedOnly`, only positions the server has saved from an earlier review come back. */
-export async function reviewPlies(initialFen: string, moves: Move[], from: number, to: number, signal?: AbortSignal, cachedOnly = false, engineId = 'stockfish') {
+export async function reviewPlies(initialFen: string, moves: Move[], from: number, to: number, signal?: AbortSignal, cachedOnly = false, engineId = 'stockfish', gameId?: string) {
   const ucis = moves.map(m => m.uci);
-  const { plies } = await api<{ plies: (EngineResult & { ply: number; state: BoardState })[] }>(
-    'api/review', { initialFen, moves: ucis, from, to, engineId, ...(cachedOnly ? { cachedOnly } : {}) }, signal);
+  const { plies, saved } = await api<{ saved?: boolean; plies: (EngineResult & { ply: number; state: BoardState })[] }>(
+    'api/review', { initialFen, moves: ucis, from, to, engineId, gameId, ...(cachedOnly ? { cachedOnly } : {}) }, signal);
   for (const { ply, state, lines, best, grade } of plies) {
     const key = keyOf(initialFen, ucis.slice(0, ply));
     remember(positionCache, key, state);
     remember(engineCache, engineKeyOf(engineId, initialFen, ucis.slice(0, ply)), { lines, best, grade });
   }
+  return saved;
 }
 
 /** Ask an engine to play a move: Stockfish at a skill level (0–20), a bot at `elo`,
