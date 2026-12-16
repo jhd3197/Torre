@@ -157,8 +157,8 @@ export function CoachHome({ coach }: { coach: CoachState }) {
                 {skills.length > 0 && <span className="rooky-game-skills">{skills.map(s => <span key={s} className="rooky-chip is-skill">{s}</span>)}</span>}
                 <div className="rooky-game-actions">
                   <Link className="text-button" to={gamePath(game.game)}>{t('games.review')}</Link>
-                  <Link className={`button ${game.completed ? '' : 'primary'}`} to={lessonPath(game.slug)}>
-                    {game.completed ? `✓ ${t('games.done')}` : t('games.open')}
+                  <Link className={`button ${game.completed ? '' : 'primary'}`} to={lessonPath(game.slug, !game.completed && game.step > 0 ? game.step : undefined)}>
+                    {game.completed ? `✓ ${t('games.done')}` : game.step > 0 ? t('coach:resumeFrom', { step: game.step + 1 }) : t('games.open')}
                   </Link>
                 </div>
               </li>;

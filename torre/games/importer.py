@@ -458,6 +458,11 @@ def existing_ids(games_file):
 
 def append(records, games_file):
     """Add `records` to the library, skipping games it already has: (added, duplicates)."""
+    fresh = _append_new(records, games_file)
+    return len(fresh), len(records) - len(fresh)
+
+
+def _append_new(records, games_file):
     with FILE_LOCK:
         have = existing_ids(games_file)
         fresh = []
@@ -469,7 +474,7 @@ def append(records, games_file):
             Path(games_file).parent.mkdir(parents=True, exist_ok=True)
             with Path(games_file).open('a', encoding='utf-8') as out:
                 out.writelines(json.dumps(r) + '\n' for r in fresh)
-    return len(fresh), len(records) - len(fresh)
+    return fresh
 
 
 def migrate_ids(data_dir):
@@ -561,8 +566,9 @@ class ImportJob(jobs.BackgroundJob):
             if self.state['phase'] != 'ready':
                 raise ImportProblem('There is nothing to import. Fetch or open games first.')
             chosen = [self.candidates[i] for i in map(str, ids) if i in self.candidates]
-        added, duplicates = append(chosen, games_file)
-        self.update(phase='done', added=added, duplicates=duplicates)
+        fresh = _append_new(chosen, games_file)
+        self.update(phase='done', added=len(fresh), duplicates=len(chosen) - len(fresh),
+                    addedIds=[game['id'] for game in fresh[:5]])
         return self.status()
 
     def cancel(self):

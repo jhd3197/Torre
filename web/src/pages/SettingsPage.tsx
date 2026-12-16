@@ -12,6 +12,7 @@ import {
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
   reviewBadges, settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
+import { gradeIcon, type Grade } from '../lib/grades';
 import { AnalysisEngineChoice, EngineSettings } from '../components/EngineSettings';
 import { Flag } from '../components/Flag';
 import { useAnalysis, useToast } from '../state/AppData';
@@ -192,6 +193,8 @@ function LearningSection() {
 
 function AnalysisSection() {
   const { analysis, setAutoAnalysis } = useAnalysis();
+  const { t: grades } = useTranslation('insights');
+  const examples: Grade[] = reviewBadges.use() ? ['tricky', 'clutch', 'greedy'] : ['best', 'good', 'mistake'];
   const toast = useToast();
   const { t } = useTranslation('settings');
   return (
@@ -202,6 +205,12 @@ function AnalysisSection() {
       <FlagSwitch setting={browserEngine} text="analysis.device" />
       <small><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noreferrer">Stockfish.js 19.0.2</a> · <a href="assets/stockfish-license.txt" target="_blank" rel="noreferrer">GPL v3</a></small>
       <FlagSwitch setting={reviewBadges} text="analysis.badges" />
+      <div className="settings-grade-preview" aria-live="polite">
+        {examples.map(grade => <Link key={grade} to={`/coach/progress?grade=${grade}`}>
+          <img src={gradeIcon(grade)} alt="" width="22" height="22" />{grades(`quality.${grade}`)}
+        </Link>)}
+        <Link className="text-button" to="/coach/progress">{t('analysis.viewGrades')} →</Link>
+      </div>
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />
       <ChoiceRow setting={engineLines} values={ENGINE_LINES} text="analysis.lines" group="analysis.lineCounts" />

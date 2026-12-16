@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import '../styles/_practice-browser.scss';
 import { TrainModes } from '../components/TrainModes';
 import { TodayPlan, useTodayPlan } from '../components/TodayPlan';
 import { ExplainMove } from '../components/CoachExplain';
@@ -10,7 +11,7 @@ import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
 import { displayDate, relativeTime } from '../lib/format';
-import { explorePath, gamePath, lessonPath } from '../lib/routes';
+import { explorePath, gamePath, lessonPath, puzzlePath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import type { DrillAnswer, DrillDeck } from '../types';
 
@@ -108,7 +109,8 @@ export function TrainPage() {
               {fromLesson
                 ? card.lesson && <Link className="text-button" to={lessonPath(card.lesson)}>{t('actions.lesson')}</Link>
                 : <Link className="text-button" to={gamePath(answer.game_id, Math.max(0, answer.ply - 1))}>{t('actions.replay')}</Link>}
-              <Link className="text-button" to={explorePath({ fen: card.fen, from: '/train' })}>{t('actions.explore')}</Link>
+              {!fromLesson && answer.played && <Link className="text-button" to={gamePath(answer.game_id, answer.ply)} state={{ fromCoach: true }}>{t('reviewMove', { move: answer.played })}</Link>}
+              <Link className="text-button" to={explorePath({ fen: card.fen, from: lessonsOnly ? '/train?only=lessons' : '/train' })}>{t('actions.explore')}</Link>
             </div>
           </>}
           {counts}
@@ -125,6 +127,8 @@ export function TrainPage() {
           : <Link className="text-button" to="/train?only=lessons">{t('modes.lessonsOnly')}</Link>}
         <Link className="text-button" to="/openings">{t('modes.openings')}</Link>
         <Link className="text-button" to="/endgames">{t('modes.endgames')}</Link>
+        {today && today.mine.fresh > 0 && <Link className="text-button" to={puzzlePath('from-your-games')}>{t('personal', { total: today.mine.fresh })}</Link>}
+        <Link className="text-button" to={puzzlePath()}>{t('byTheme')}</Link>
       </nav>
       {content}
       {today && <TodayPlan plan={today} here />}

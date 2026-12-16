@@ -98,6 +98,7 @@
     "import_other": "Importar {{count}} partidas"
   },
   "done": {
+  "review": "Revisar partida contra {{name}}",
     "added_one": "{{count}} partida añadida a tu biblioteca",
     "added_other": "{{count}} partidas añadidas a tu biblioteca",
     "duplicates_one": "{{count}} ya estaba allí.",

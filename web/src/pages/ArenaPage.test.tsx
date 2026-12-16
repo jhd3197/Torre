@@ -52,6 +52,18 @@ test('the rail opens the Arena, and its old address still leads there', async ()
   expect(screen.getByRole('link', { name: 'Engines' })).toHaveAttribute('href', '/settings/engines');
 });
 
+test('reopening a recent result keeps its replay return path without starting a match', async () => {
+  const server = fakeServer();
+  const match = { ...liveMatch(), phase: 'done', current: null, games_played: 1, elo_diff: null };
+  server.on('api/arena', () => ({ running: false, match: null, recent: [match] }));
+  server.on('api/arena/matches/m1', () => match);
+  renderAt('/arena?match=m1');
+  const replay = await screen.findByRole('link', { name: 'Replay' });
+  expect(new URL(replay.getAttribute('href')!, 'https://local.test').searchParams.get('from')).toBe('/arena?match=m1');
+  expect(screen.getByRole('button', { name: 'Rematch' })).toBeDisabled();
+  expect(server.calls.some(c => c.path === 'api/arena/start')).toBe(false);
+});
+
 test('historical five-grade totals do not invent zeroes for new categories', async () => {
   const match = { ...liveMatch(), current: null, phase: 'finished',
     grades: [{ brilliant: 1, best: 4, inaccuracy: 2, mistake: 0, blunder: 0 },

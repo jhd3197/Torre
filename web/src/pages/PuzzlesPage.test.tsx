@@ -163,6 +163,11 @@ describe('Puzzles', () => {
     await move('b8', 'c6');
     expect(await screen.findByText('The solution')).toBeInTheDocument();
     await shows('Black knight on c6');
+    const review = screen.getByRole('group', { name: /review the line/ });
+    fireEvent.keyDown(review, { key: 'ArrowLeft' });
+    expect(await shows('Black knight on b8')).toBeInTheDocument();
+    fireEvent.keyDown(review, { key: 'ArrowRight' });
+    expect(await shows('Black knight on c6')).toBeInTheDocument();
     // Back one ply: Nc6 is taken back, the knight is home again.
     fireEvent.click(screen.getByRole('button', { name: /Back$/ }));
     expect(await shows('Black knight on b8')).toBeInTheDocument();
@@ -344,4 +349,16 @@ describe('Puzzles', () => {
     expect(cleanMoment(solve)).toBe('great');
     expect(cleanMoment({ ...solve, clean: false })).toBeNull();
   });
+});
+
+test('personal puzzle practice links to untried positions and theme filters persist in the URL', async () => {
+  const server = serve();
+  server.on('api/puzzles', () => catalog({ themes: [...catalog().themes,
+    theme({ slug: 'from-your-games', title: 'From your games', count: 9, attempted: 4, missed: 1 }),
+  ] }));
+  const { location } = renderAt('/puzzles');
+  expect(await screen.findByRole('link', { name: /From your games.*5 untried/ })).toHaveAttribute('href', '/puzzles/from-your-games');
+  fireEvent.click(screen.getByRole('button', { name: 'Started' }));
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'fork' } });
+  expect(location().search).toBe('?status=started&search=fork');
 });

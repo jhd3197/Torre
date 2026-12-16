@@ -9,11 +9,12 @@ import type { BotCollection } from '../../data/collections';
 import { api } from '../../lib/api';
 import { START_FEN } from '../../lib/format';
 import { loadStars } from '../../lib/stars';
-import { LEVELS, PHASE_ELO_RANGE, PHASES, savePlay, type PhaseElo } from '../../lib/storage';
+import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, savePlay, type PhaseElo } from '../../lib/storage';
 import { useEngines, useGameData } from '../../state/AppData';
 import type { MasterInfo } from '../../types';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
+import { BotHistory } from './BotHistory';
 import { daysUntil } from './EventClock';
 
 type Side = 'White' | 'Black' | 'Random';
@@ -53,6 +54,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
   const [phaseElo, setPhaseElo] = useState<PhaseElo | null>(null);
   useEffect(() => setPhaseElo(null), [bot.id]);
 
+  const unfinished = resumablePlay();
   const playableBot = isPlayable(bot, installed);
   const playable = !lock && playableBot && (bot.engineId && bot.engineId !== 'stockfish' ? true : engineAvailable);
   const elo = bot.coach ? coachRating(rating) : bot.elo;
@@ -119,16 +121,17 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
             <label className="bot-field-label">{t('lobby.engineStrength')}</label>
             <Segments className="bots-segments bot-levels">{LEVELS.map(l => <Pill key={l} active={level === l} onClick={() => onLevel(l)}>{l}</Pill>)}</Segments>
           </>}
-          <label className="bot-field-label">{t('lobby.timeControl')}</label>
-          <Segments>{['10+0', '5+0', '25+10', '∞'].map(time => (
-            <Pill key={time} active={time === '∞'} disabled={time !== '∞'} title={time === '∞' ? undefined : t('lobby.timedNotConnected')}>{time}</Pill>
-          ))}</Segments>
+          <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>
           <Segments>{(['White', 'Black', 'Random'] as Side[]).map(side => <Pill key={side} active={color === side} onClick={() => setColor(side)}>{t(`lobby.sides.${side}`)}</Pill>)}</Segments>
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
           {!playable && <p className="bot-preview-note">{playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
+          {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
+            {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')} →</button>
+          </div>}
           <button type="button" className="bots-button solid bot-start" disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</button>
           {!playableBot && <button type="button" className="bot-stockfish-link" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.chooseStockfish')}</button>}
+          {playableBot && <BotHistory key={bot.id} id={bot.id} name={bot.name} />}
           <details className="bot-more">
             <summary>{t('bots.panel.more')}</summary>
             <p className="bot-desc">{bot.desc}</p>

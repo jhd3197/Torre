@@ -449,6 +449,21 @@ class ServerTests(unittest.TestCase):
         saved = self.post("/api/review", {"moves": moves, "from": 0, "to": 2, "cachedOnly": True})["plies"]
         self.assertEqual([(p["ply"], p["best"]) for p in saved], [(p["ply"], p["best"]) for p in fresh])
 
+    def test_played_history_is_scoped_to_bot_and_paginated(self):
+        import json
+        from urllib.error import HTTPError
+        game = {"moves": ["f2f3", "e7e5", "g2g4", "d8h4"], "playerColor": "black", "result": "0-1"}
+        for i in range(7):
+            self.post("/api/played", dict(game, botId="history-a" if i != 3 else "history-b", gameId=f"history-{i}"))
+        url = "/api/played/history?bot=history-a"
+        page = json.loads(self.get(url)[1])
+        self.assertEqual(page["total"], 6)
+        self.assertEqual([g["id"] for g in page["games"]], [f"history-{i}" for i in (6, 5, 4, 2, 1)])
+        last, = json.loads(self.get(url + "&offset=5")[1])["games"]
+        self.assertEqual((last["id"], last["user_color"], last["moves"]), ("history-0", "black", game["moves"]))
+        with self.assertRaises(HTTPError):
+            self.get(url + "&offset=-1")
+
     def test_played_games_feed_the_awards(self):
         import json
         game = {"gameId": "test-fools-mate", "initialFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",

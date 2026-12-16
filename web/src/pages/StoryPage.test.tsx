@@ -1,6 +1,7 @@
 // The story map: chapter banners, hard locks, node links; and the boss focus screen.
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt, type FakeServer } from '../test/harness';
+import { savePlay } from '../lib/storage';
 import { recordStars } from '../lib/stars';
 import { STORY_CHAPTERS } from '../data/story';
 import type { LessonCard } from '../types';
@@ -35,6 +36,26 @@ describe('StoryPage', () => {
     // Chapter 2's section announces itself as locked; its nodes are not links.
     const locked = screen.getByLabelText('Chapter 2, locked');
     expect(within(locked).queryByRole('link')).toBeNull();
+  });
+
+  test('jump focuses the current node and a saved lesson opens at the next unfinished step', async () => {
+    lessonsServer([{ ...card('the-rook', 'basics'), step: 1 }]);
+    renderAt('/story');
+    fireEvent.click(await screen.findByRole('button', { name: /Jump to the next activity/ }));
+    expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-rook/2');
+    expect(document.activeElement).toHaveTextContent('Step 2 of 3');
+  });
+
+  test('the gauntlet can retry loading without leaving the chapter', async () => {
+    const server = lessonsServer([]);
+    server.on(/^api\/puzzles\/next/, () => { throw new Error('offline'); });
+    renderAt('/story/gauntlet/' + STORY_CHAPTERS[0].id);
+    expect(await screen.findByText('offline')).toBeInTheDocument();
+    const requests = () => server.calls.filter(c => c.path.startsWith('api/puzzles/next')).length;
+    const first = requests();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(await screen.findByText('offline')).toBeInTheDocument();
+    expect(requests()).toBe(first + 1);
   });
 
   test('beating a chapter boss unlocks the next chapter', async () => {
@@ -197,6 +218,13 @@ describe('Story focus mode', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Leave' }));
     await act(async () => {});
     expect(view.location().pathname).toBe('/story');
+  });
+
+  test('a game in progress offers a resume action against the same boss', async () => {
+    fakeServer();
+    savePlay({ initialFen: '', moves: [], playerColor: 'white', level: 4, result: null, botId: STORY_CHAPTERS[0].bossBotId });
+    renderAt('/story/boss/' + STORY_CHAPTERS[0].id);
+    expect(await screen.findByRole('button', { name: /Resume against/ })).toBeInTheDocument();
   });
 
   test('a beaten boss shows the earned stars and offers to fight again', async () => {

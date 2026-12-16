@@ -1004,6 +1004,22 @@ $themes: (
   font-weight: 800;
   color: $lobby-muted;
 }
+.bot-history {
+  font-size: $fs-sm;
+  > summary { min-height: 36px; }
+  > a, > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+  > a:hover { color: var(--green); text-decoration: underline; }
+  b { white-space: nowrap; }
+  > div button { width: 44px; height: 44px; }
+}
 .bot-desc {
   font-size: $fs-md;
   line-height: 1.5;

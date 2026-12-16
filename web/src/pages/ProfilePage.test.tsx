@@ -1,6 +1,6 @@
 // /profile — the header (name, level, XP, streak), the rating tiles, the archive panels, awards
 // and the doorway cards.
-import { act, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
 
 const PROFILE = { xp: 240, level: 3, xpIntoLevel: 40, xpForLevel: 300, streak: { count: 4, doneToday: false, goal: 30, xpToday: 12 } };
@@ -56,10 +56,16 @@ describe('Profile', () => {
 
   test('rating tiles come from the archive, puzzles, insights and awards', async () => {
     fullServer();
-    renderAt('/profile');
+    const { location } = renderAt('/profile');
     await act(async () => {});
     const tiles = within(screen.getByRole('navigation', { name: 'Your numbers' }));
-    expect(tiles.getByRole('link', { name: /Play rating\s*1,642\s*↑ 58 in 30 days/ })).toHaveAttribute('href', '/play/bots');
+    const play = tiles.getByRole('link', { name: /Play rating\s*1,642\s*↑ 58 in 30 days/ });
+    fireEvent.click(play);
+    await act(async () => {});
+    expect(location().search).toBe('?rating=play');
+    const history = within(screen.getByRole('region', { name: 'Rating history' }));
+    expect(history.getByRole('link', { name: /Replay 2026 \/ 10/ })).toHaveAttribute('href', '/games/g3');
+    expect(history.getByRole('link', { name: /Replay 2026 \/ 08/ })).toHaveAttribute('href', '/games/g1');
     expect(tiles.getByRole('link', { name: /Puzzle rating\s*1,773\s*↑ 73 over 3 rated puzzles/ })).toHaveAttribute('href', '/puzzles');
     expect(tiles.getByRole('link', { name: /Accuracy\s*82\.3%\s*Across 2 analyzed games/ })).toHaveAttribute('href', '/coach/progress');
     expect(tiles.getByRole('link', { name: /Awards\s*1 \/ 2\s*Next: First win/ })).toHaveAttribute('href', '/awards');

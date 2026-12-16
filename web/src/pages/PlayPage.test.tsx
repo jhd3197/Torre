@@ -44,6 +44,23 @@ test('before your first move you can leave the game, and it does not count', asy
   expect(server.calls.some(c => c.path === 'api/played')).toBe(false);
 });
 
+test('opponent history loads on demand and preserves side, moves and a return link', async () => {
+  const server = fakeServer();
+  const game = { id: 'prior', date: '2026.05.21', user_color: 'black', result: '0-1', initialFen: START, moves: ['e2e4', 'e7e5'] };
+  server.on('api/played/history?bot=granny-rose&offset=0', () => ({ games: [game], total: 1 }));
+  renderAt('/play/bots/always?bot=granny-rose');
+  const history = await screen.findByText('Your games with Granny Rose');
+  expect(server.calls.some(c => c.path.includes('played/history'))).toBe(false);
+  fireEvent.click(history);
+  const replay = await screen.findByRole('link', { name: /2026 .*Black pieces/ });
+  const url = new URL(replay.getAttribute('href')!, 'https://local.test');
+  expect(url.pathname).toBe('/explore');
+  expect(url.searchParams.get('from')).toBe('/play/bots/always?bot=granny-rose');
+  expect(url.searchParams.get('moves')).toBe('e2e4,e7e5');
+  expect(url.searchParams.get('side')).toBe('black');
+  expect(server.calls.some(c => c.path === 'api/engine')).toBe(false);
+});
+
 test('a character bot is playable and plays at its rating', async () => {
   const server = serveMoves();
   server.on('api/engine', () => ({ best: 'e2e4', lines: [] }));

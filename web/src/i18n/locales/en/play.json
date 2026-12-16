@@ -63,6 +63,16 @@
     "eventCrest": "You earned the {{title}} crest!"
   },
   "lobby": {
+    "history": "Your games with {{name}}",
+    "emptyHistory": "No finished games with this bot yet.",
+    "loadingHistory": "Loading games…",
+    "retryHistory": "Try loading games again",
+    "previousGames": "Newer games",
+    "olderGames": "Older games",
+    "finished": "Last result",
+    "playing": "Resume game",
+    "replace": "Starting a new game replaces the unfinished game on this device.",
+    "untimed": "No clock",
     "label": "Choose a chess bot",
     "title": "Bots",
     "rosterCount": "{{total}} bots · {{shown}} shown · {{stars}} ★ earned",
@@ -149,6 +159,9 @@
   },
   "explore": {
     "back": {
+      "arena": "Back to Arena ↩",
+      "bots": "Back to bots ↩",
+      "coach": "Back to Coach ↩",
       "play": "Back to game ↩",
       "games": "Back to replay ↩",
       "train": "Back to training ↩",

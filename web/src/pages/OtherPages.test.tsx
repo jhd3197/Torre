@@ -143,6 +143,36 @@ describe('Insights', () => {
     expect(server.calls.some(call => ['api/engine', 'api/review', 'api/analysis/start'].includes(call.path))).toBe(false);
   });
 
+  test('blunders opens the move itself and offers a separate attempt on the original board', async () => {
+    const move = { id: 'A', ply: 5, fen: START, san: 'Nd4', cpl: 200, move_number: 3, date: '2026.01.01', opp: 'Rival' };
+    fakeServer().on('api/insights', () => insights({ worstBlunders: [
+      move, { ...move, id: 'B', cpl: 160, date: '2026.02.01' },
+    ] }));
+    renderAt('/coach/progress/blunders');
+    const links = () => screen.getAllByRole('link', { name: 'Review played move' });
+    const sort = await screen.findByRole('combobox', { name: 'Sort mistakes' });
+    expect(links()[0]).toHaveAttribute('href', '/games/A/5');
+    fireEvent.change(sort, { target: { value: 'recent' } });
+    expect(links()[0]).toHaveAttribute('href', '/games/B/5');
+    const tryIt = screen.getAllByRole('link', { name: 'Try another move' })[0];
+    expect(new URL(tryIt.getAttribute('href')!, 'https://example.org').searchParams.get('from')).toBe('/coach/progress/blunders?sort=recent');
+  });
+
+  test('an opening keeps its rank and selected side through exploration', async () => {
+    const opening = { eco: 'B01', name: 'Scandinavian', games: 8, color: 'white', winrate: 75,
+      w: 6, d: 0, l: 2, fen: START, line: 'e4 d5', acpl: 42, analyzed: 8, recent: [] };
+    fakeServer().on('api/insights', () => insights({ openings: [
+      opening, { ...opening, name: 'Italian', eco: 'C50', games: 4, winrate: 25, color: 'black' },
+    ] }));
+    const { location } = renderAt('/insights/openings');
+    fireEvent.change(await screen.findByRole('combobox', { name: 'Sort openings' }), { target: { value: 'weak' } });
+    const first = document.querySelector('summary')!;
+    expect(first).toHaveTextContent('Italian');
+    fireEvent.click(first);
+    expect(first.parentElement).toHaveAttribute('open');
+    expect(location().search).toContain('opening=C50-black');
+  });
+
   test('each section has its own URL', async () => {
     const server = fakeServer();
     server.on('api/insights', () => insights({

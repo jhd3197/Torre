@@ -196,6 +196,7 @@
     "playBlindfoldNote": "Games against bots show the squares only, until the game ends."
   },
   "analysis": {
+    "viewGrades": "See these labels in your games",
     "title": "Analysis",
     "auto": "Analyze positions automatically",
     "device": "Analyze live positions on this device",

@@ -1,4 +1,6 @@
 {
+ "personalFresh": "{{total}} sin intentar · {{missed}} fallidos",
+ "reviewKeys": "Usa ← y → para repasar la línea",
  "page": {
   "label": "Problemas"
  },

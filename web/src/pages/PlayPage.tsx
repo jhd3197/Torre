@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { STORY_CHAPTERS } from '../data/story';
 import { primeMoveSound } from '../hooks/useSounds';
 import { usePhone } from '../hooks/usePhone';
 import { TopbarSlot, MoreMenu } from '../components/TopbarSlot';
@@ -461,6 +462,8 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
   share?: ReactNode;
 }) {
   const { t } = useTranslation('play');
+  const { t: story } = useTranslation('story');
+  const isBoss = !game.event && !game.coached && STORY_CHAPTERS.some(c => c.bossBotId === game.botId);
   const outcome = outcomeFor(result, game.playerColor);
   const goals = starGoals(result, game.playerColor, yourMoveCount(game));
   const stars = starCount(goals);
@@ -510,6 +513,7 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
         )}
         <div className="result-actions">
           <button type="button" className="button primary" onClick={onRematch}>{t('result.rematch')}</button>
+          {isBoss && <Link className="button" to="/story" onClick={onClose}>{story('page.return')}</Link>}
           <Link className="button" to={reviewTo} onClick={onClose}>{t('result.review')}</Link>
           <button type="button" className="button" onClick={onCopyPgn}>{t('game.copyPgn')}</button>
           {share}

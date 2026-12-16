@@ -1,4 +1,11 @@
 {
+  "playedMove": "En la partida",
+  "beforeMove": "Antes",
+  "bestMove": "Mejor jugada",
+  "jump": "Ir al error",
+  "resumeGuess": "Continuar {{white}} – {{black}} · jugada {{number}}",
+  "tryMove": "Tu intento",
+  "response": "Respuesta",
   "entry": {
     "button": "Aprende de tus errores",
     "buttonTitle": "Repite esta partida y busca una jugada mejor en cada uno de tus errores",

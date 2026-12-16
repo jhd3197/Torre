@@ -1,4 +1,6 @@
 {
+  "remaining": "{{value}} more for {{tier}}",
+  "completeTier": "All tiers earned",
   "families": {
     "milestones": "Milestones",
     "tactics": "Tactics",

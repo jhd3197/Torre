@@ -1,4 +1,7 @@
 {
+  "resumeFrom": "Continuar desde el paso {{step}}",
+  "resumeLesson": "Continuar {{title}} · paso {{step}} de {{total}}",
+  "inProgress": "Todas las lecciones en curso",
   "strengths": "Lo que funciona",
   "focus": "Enfócate en",
   "drill": {

@@ -73,6 +73,11 @@ describe('Lessons', () => {
     expect(screen.getByRole('link', { name: 'Follow the Story instead' })).toHaveAttribute('href', '/story');
     expect(screen.getByText('Completed ✓')).toBeInTheDocument();
     expect(screen.queryByText('START')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'In progress' }));
+    expect(screen.getByRole('link', { name: /Lucena/ })).toHaveAttribute('href', '/lessons/lucena/2');
+    expect(screen.queryByRole('heading', { name: 'Opposition' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'other lesson' } });
+    expect(screen.getByText('No matching lessons.')).toBeInTheDocument();
   });
 
   test('opening a lesson shows the get-ready screen, whose start resumes with the coach on', async () => {

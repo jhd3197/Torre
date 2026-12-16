@@ -1,6 +1,7 @@
 {
  "label": "Qué hacer ahora mismo",
  "hero": {
+  "resumeStep": "Continuar en el paso {{step}} de {{total}}",
   "label": "Continúa tu camino",
   "failedTitle": "El mapa de la historia no está disponible.",
   "failedText": "Tu progreso está a salvo. Intenta abrir el mapa directamente.",

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Dialog } from './Dialog';
-import { MiniBoard } from './MiniBoard';
+import { ExampleBoard, positionLabel, type Position } from './ExampleBoard';
 import { api } from '../lib/api';
 import { GRADES, gradeIcon, isBadge } from '../lib/grades';
 import { gamePath } from '../lib/routes';
@@ -10,9 +10,9 @@ import { displayDate, formatNumber } from '../lib/format';
 import { reviewBadges } from '../lib/settings';
 import type { Grade, InsightsData } from '../types';
 
-type Position = { fen: string; san?: string; uci?: string };
 type Step = 'before' | 'played' | 'actual' | 'reply' | 'best';
 type Example = {
+  timeline?: Position[];
   id: string; date: string; opponent: string; color: 'white' | 'black'; ply: number; number?: number;
   san: string; taken?: boolean; piece?: 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen'; reason?: 'offer' | 'check' | 'exposed' | 'recapture' | 'development';
 } & Partial<Record<Step, Position | null>>;
@@ -35,15 +35,20 @@ function useExamples(path: string, archive: InsightsData) {
 
 const notation = (item: Example) => item.number ? `${item.number}${item.color === 'white' ? '.' : '…'} ${item.san}` : item.san;
 
-function PositionReview({ item }: { item: Example }) {
+function PositionReview({ item, grade }: { item: Example; grade: Grade }) {
   const { t } = useTranslation('insights');
-  const [step, setStep] = useState<Step>('played');
-  const position = item[step];
+  const location = useLocation();
+  const [step, setStep] = useState<Step | number>('played');
+  const position = typeof step === 'number' ? item.timeline?.[step] : item[step];
+  const cursor = typeof step === 'number' ? step : item.ply + (step === 'before' ? -1 : step === 'actual' || step === 'reply' ? 1 : 0);
+  const reviewPly = typeof step === 'number' ? cursor : item.ply;
+  const selectPly = (ply: number) => setStep(ply === item.ply ? 'played' : ply === item.ply - 1 ? 'before' : ply === item.ply + 1 ? 'actual' : ply);
   const reason = item.reason === 'offer' && item.taken ? 'accepted' : item.reason;
   const same = !!item.actual && item.actual.uci === item.reply?.uci;
   const steps: Step[] = ['before', 'played', 'actual', 'reply', 'best'];
   return <div className="example-position">
-    {position && <MiniBoard fen={position.fen} flipped={item.color === 'black'} highlight={position.uci} />}
+    {position && <ExampleBoard opponent={item.opponent} position={position} flipped={item.color === 'black'} timeline={item.timeline}
+      cursor={cursor} marked={item.ply} select={selectPly} />}
     <div className="example-facts">
       <h3>{notation(item)} <span>· {item.opponent}</span></h3>
       <p>{displayDate(item.date)} · {t(`colors.${item.color}`)}</p>
@@ -51,15 +56,19 @@ function PositionReview({ item }: { item: Example }) {
         san: item.san, square: item.played?.uci?.slice(2, 4), reply: item.reply?.san,
         piece: item.piece && t(`board:pieces.${item.piece}`), actual: item.actual?.san,
       })}</p>}
+      {grade === 'tunnel-visioned' && item.reply && <p className="example-why">{t('browse.tunnel', {
+        san: item.san, reply: item.reply.san, square: item.reply.uci?.slice(2, 4),
+      })}</p>}
       <div className="example-steps">
         {steps.map(key => item[key] && !(key === 'reply' && same) && (
           <button type="button" key={key} aria-pressed={step === key} onClick={() => setStep(key)}>
-            {t(`browse.${key === 'actual' && same ? 'matched' : key}`)} <b>{item[key]?.san}</b>
+            <span>{t(`browse.${key === 'actual' && same ? 'matched' : key}`)}</span> <b>{key !== 'before' && item[key]?.san}</b>
+            <small aria-hidden="true">{positionLabel(item[key])}</small>
           </button>
         ))}
       </div>
-      <Link className="button primary" to={gamePath(item.id, item.ply)} state={{ fromCoach: true }}>
-        {t('browse.review', { move: notation(item) })} →
+      <Link className="button primary" to={gamePath(item.id, reviewPly)} state={{ fromCoach: reviewPly === item.ply, returnTo: location.pathname + location.search }}>
+        {reviewPly === item.ply ? t('browse.review', { move: notation(item) }) : t('replay')} →
       </Link>
     </div>
   </div>;
@@ -93,7 +102,7 @@ function Examples({ grade, archive, query, close }: {
       : !page ? <p role="status">{t('status.loading')}</p>
         : !current ? <p>{t('browse.empty')}</p>
           : <>
-            <PositionReview key={current.id + ':' + current.ply} item={current} />
+            <PositionReview key={current.id + ':' + current.ply} item={current} grade={grade} />
             <div className="example-pages">
               <strong>{t('browse.recent')}</strong>
               <span aria-live="polite">{offset + 1}–{offset + page.examples.length} / {formatNumber(page.total)}</span>

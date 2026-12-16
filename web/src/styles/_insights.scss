@@ -801,3 +801,27 @@
     color: $peach-700;
   }
 }
+
+.insight-sort {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: $fs-sm;
+  color: var(--ink);
+  select { width: auto; min-height: 44px; }
+}
+.insights :is(.insight-position, .insight-lesson, .insight-recent, .blunder-actions) .text-button {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: $fs-sm;
+  white-space: normal;
+  text-align: left;
+}
+.insight-blunder > div { min-width: 0; overflow-wrap: anywhere; }
+.blunder-actions { gap: 0; }
+.blunder-actions a:first-child { font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }

@@ -50,7 +50,7 @@ export function parseExplore(params: URLSearchParams): ExploreState {
   const from = params.get('from');
   const fen = params.get('fen') || START_FEN;
   const side = params.get('side');
-  return { fen, moves, base, from: from && from.startsWith('/') ? from : null,
+  return { fen, moves, base, from: from && /^\/(?![/\\])/.test(from) ? from : null,
     flipped: side ? side === 'black' : fen.split(' ')[1] === 'b' };
 }
 

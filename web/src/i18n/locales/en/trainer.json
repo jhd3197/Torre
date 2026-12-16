@@ -1,4 +1,11 @@
 {
+  "playedMove": "In the game",
+  "beforeMove": "Before",
+  "bestMove": "Best move",
+  "jump": "Skip to the mistake",
+  "resumeGuess": "Resume {{white}} – {{black}} · move {{number}}",
+  "tryMove": "Your try",
+  "response": "Reply",
   "entry": {
     "button": "Learn from mistakes",
     "buttonTitle": "Replay this game and find a better move at each of your errors",

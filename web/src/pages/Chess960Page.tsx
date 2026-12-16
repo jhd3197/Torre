@@ -337,15 +337,23 @@ export function Chess960Page() {
         <label>{tr('Starting position','Posición inicial')}
           <input name="seed" type="number" inputMode="numeric" required min="0" max="959" defaultValue={seed}/>
         </label>
-        <button type="button" onClick={e => { (e.currentTarget.form!.elements.namedItem('seed') as HTMLInputElement).value = String(randomSeed()); }}>{tr('Shuffle','Mezclar')}</button>
+        <div className="shuffle-actions">
+          {([3, 518, null] as const).map(start => (
+            <button key={start ?? 'random'} type="button" onClick={e => {
+              const field = e.currentTarget.form!.elements.namedItem('seed') as HTMLInputElement;
+              field.value = String(start ?? randomSeed());
+              field.focus();
+            }}>{start === 3 ? tr('Castle · #3','Enroque · #3') : start === 518 ? tr('Classic · #518','Clásica · #518') : tr('Shuffle','Mezclar')}</button>
+          ))}
+        </div>
         <label>{tr('Opponent','Rival')}<select name="mode" defaultValue={options.local ? 'local':'bot'}>
           <option value="bot">Stockfish</option><option value="local">{tr('Two players','Dos jugadores')}</option></select></label>
         <label>{tr('Your color','Tu color')}<select name="color" defaultValue={options.color}>
           <option value="white">{color('white')}</option><option value="black">{color('black')}</option></select></label>
         <label>{tr('Stockfish level','Nivel de Stockfish')}<select name="level" defaultValue={options.level}>
           {Array.from({length:21}, (_,i) => <option key={i} value={i}>{i}</option>)}</select></label>
-        <p>{tr('Select 0–959. Start 518 is familiar. Try 3 to castle on your first move.',
-               'Elige 0–959. La 518 es la clásica. En la 3 puedes enrocar en la primera jugada.')}</p>
+        <p>{tr('Each number from 0 to 959 fixes the starting layout. In #3, move the king from f1 onto the rook on g1 to castle immediately.',
+               'Cada número del 0 al 959 fija la posición inicial. En la 3, mueve el rey de f1 sobre la torre de g1 para enrocar de inmediato.')}</p>
         {alert}
         <button className="primary" disabled={busy}>{tr('Play','Jugar')}</button>
       </form>

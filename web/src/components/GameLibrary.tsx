@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
@@ -23,9 +23,18 @@ interface Results {
 export function GameLibrary({ activeId }: { activeId?: string }) {
   const { t } = useTranslation('games');
   const { games, archive, gamesError, reloadGames } = useGameData();
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<GameFilter>('all');
-  const [limit, setLimit] = useState(FIRST_PAGE);
+  const location = useLocation();
+  const [params, setParams] = useSearchParams();
+  const search = params.get('q') ?? '';
+  const result = params.get('result');
+  const filter: GameFilter = result === 'win' || result === 'loss' || result === 'draw' ? result : 'all';
+  const limit = Number(location.state?.limit) || FIRST_PAGE;
+  const update = (q: string, outcome: GameFilter, count = FIRST_PAGE) => {
+    const next = new URLSearchParams();
+    if (q) next.set('q', q);
+    if (outcome !== 'all') next.set('result', outcome);
+    setParams(next, { replace: true, preventScrollReset: true, state: { limit: count } });
+  };
   const [results, setResults] = useState<Results | null>(null);
   const query = search.trim().toLowerCase();
   const complete = games.length >= archive.total;
@@ -42,14 +51,14 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
     if (!loading) return;
     const controller = new AbortController();
     const { signal } = controller;
-    const params = { offset: rows.length, limit: Math.min(MORE, limit - rows.length), q: query, result: filter };
+    const pageRequest = { offset: rows.length, limit: Math.min(MORE, limit - rows.length), q: query, result: filter };
     const timer = setTimeout(async () => {
       try {
-        const data = await api<GamePage>('api/games', params, signal);
+        const data = await api<GamePage>('api/games', pageRequest, signal);
         if (signal.aborted) return;
         if (data.revision !== archive.revision) {
           // An import shifted the offsets. Refresh the snapshot before appending any rows.
-          setLimit(FIRST_PAGE);
+          setParams(params, { replace: true, state: { limit: FIRST_PAGE } });
           await reloadGames();
           return;
         }
@@ -60,19 +69,25 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
       }
     }, query && !rows.length ? 180 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [loading, query, filter, rows, limit, archive.revision, games, matched, reloadGames]);
+  }, [loading, query, filter, rows, limit, archive.revision, games, matched, reloadGames, params, setParams]);
+
+  useEffect(() => {
+    if (!loading && location.state?.card != null) {
+      document.getElementById('archive-' + location.state.card)?.scrollIntoView?.({ block: 'center' });
+    }
+  }, [loading, location.state]);
 
   return (
     <section className="library-section" aria-label={t('library.label')}>
       <div className="library-heading">
         <h2>{t('library.title')} <span id="game-count">{archive.total}</span></h2>
         <label className="search"><span>⌕</span><input id="search" placeholder={t('library.searchPlaceholder')} aria-label={t('library.searchLabel')}
-          value={search} onChange={e => { setSearch(e.target.value); setLimit(FIRST_PAGE); }} /></label>
+          value={search} onChange={e => update(e.target.value, filter)} /></label>
       </div>
       <div className="library-filters">
         {(['all', 'win', 'loss', 'draw'] as GameFilter[]).map(key => (
           <button key={key} type="button" className={filter === key ? 'active' : ''} aria-pressed={filter === key}
-            onClick={() => { setFilter(key); setLimit(FIRST_PAGE); }}>{t(`library.filters.${key}`)}</button>
+            onClick={() => update(search, key)}>{t(`library.filters.${key}`)}</button>
         ))}
         <span id="library-summary" aria-live="polite">{matched !== undefined && t('library.summary', { count: matched })}</span>
       </div>
@@ -83,7 +98,8 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
             {rows.length ? rows.slice(0, limit).map(g => {
               const result = g.user_result === 1 ? 'win' : g.user_result === 0 ? 'loss' : 'draw';
               return (
-                <Link key={g.id} to={gamePath(g.id)} className={`game-card${String(activeId) === String(g.id) ? ' active' : ''}`}
+                <Link key={g.id} id={'archive-' + g.id} to={gamePath(g.id)}
+                  state={{ returnTo: '/games' + location.search, library: { limit, card: g.id } }} className={`game-card${String(activeId) === String(g.id) ? ' active' : ''}`}
                   aria-label={t('library.cardLabel', { opponent: g.opponent, date: g.date })}>
                   <div className="card-top">
                     <span className={`result-badge ${result}`}>{t(`library.results.${result}`)}</span>
@@ -101,7 +117,7 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
         <button type="button" className="text-button" onClick={() => setResults({ ...current, failed: false })}>{t('library.retry')}</button>
       </p>}
       {!gamesError && !loading && !current?.failed && matched !== undefined && matched > limit &&
-        <button id="load-more" type="button" className="text-button" onClick={() => setLimit(limit + MORE)}>{t('library.showMore')}</button>}
+        <button id="load-more" type="button" className="text-button" onClick={() => update(search, filter, limit + MORE)}>{t('library.showMore')}</button>}
     </section>
   );
 }

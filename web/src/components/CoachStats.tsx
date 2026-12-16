@@ -253,7 +253,7 @@ function Opponents({ data }: { data: InsightsData }) {
         </div>
         {rows.map(o => (
           <div key={o.opp} className="coach-opponent-row" role="row">
-            <span role="cell" className="coach-opponent-name"><OpponentFace name={o.opp} size={32} /><span>{o.opp}</span></span>
+            <span role="cell"><Link className="coach-opponent-name" to={`/games?q=${encodeURIComponent(o.opp)}`}><OpponentFace name={o.opp} size={32} /><span>{o.opp}</span> ›</Link></span>
             <span role="cell" className="is-num">{o.games}</span>
             <span role="cell" className="coach-wdl">
               <span className="coach-wdl-bar" aria-hidden="true">

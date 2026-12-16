@@ -41,6 +41,9 @@ function useSanLine(fen: string, ucis: string[]) {
 
 function backLabel(t: TFunction<'play'>, from: string | null): string {
   if (!from) return '';
+  if (from.startsWith('/arena')) return t('explore.back.arena');
+  if (from.startsWith('/play/bots/')) return t('explore.back.bots');
+  if (from.startsWith('/coach')) return t('explore.back.coach');
   if (from.startsWith('/play')) return t('explore.back.play');
   if (from.startsWith('/games')) return t('explore.back.games');
   if (from.startsWith('/train')) return t('explore.back.train');
@@ -95,6 +98,10 @@ export function ExplorePage() {
   };
 
   const fromLabel = backLabel(t, state.from);
+  const resetLine = () => {
+    setCursor(null);
+    update(state.moves.slice(0, state.base));
+  };
   const branched = state.moves.length !== state.base || at !== total;
   const showMoves = useMemo(() => moves ?? [], [moves]);
 
@@ -113,7 +120,7 @@ export function ExplorePage() {
       ) : undefined}
       panelBottom={branched || state.base ? (
         <div id="branch-banner">
-          <button id="return-game" type="button" disabled={!branched} onClick={() => update(state.moves.slice(0, state.base))}>{t('explore.resetLine')}</button>
+          <button id="return-game" type="button" disabled={!branched} onClick={resetLine}>{t('explore.resetLine')}</button>
         </div>
       ) : undefined} />
   );

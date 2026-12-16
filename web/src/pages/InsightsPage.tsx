@@ -1,6 +1,6 @@
 // /insights/:section — overview, openings, learn and blunders from your archive.
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
+import { Link, Navigate, NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MoveBrowser } from '../components/MoveBrowser';
 import type { TFunction } from 'i18next';
@@ -22,11 +22,14 @@ const SectionArt = ({ src }: { src: string }) => <img className="section-art" sr
 const Empty = ({ text }: { text: string }) => <p className="insights-empty">{text}</p>;
 function GameLink({ id, label, ply }: { id: string | number; label?: string; ply?: number }) {
   const { t } = useTranslation('insights');
-  return <Link className="text-button" to={gamePath(id, ply)}>{label ?? t('replay')}</Link>;
+  const location = useLocation();
+  return <Link className="text-button" state={{ fromCoach: !!ply, returnTo: location.pathname + location.search }} to={gamePath(id, ply)}>{label ?? t('replay')}</Link>;
 }
 function PositionLink({ fen, section }: { fen: string; section: InsightSection }) {
   const { t } = useTranslation('insights');
-  return <Link className="text-button" to={explorePath({ fen, from: `/insights/${section}` })}>{t('explorePosition')}</Link>;
+  const location = useLocation();
+  const origin = location.pathname.startsWith('/coach') ? '/coach/progress' : '/insights';
+  return <Link className="text-button" to={explorePath({ fen, from: `${origin}/${section}${location.search}` })}>{section === 'blunders' ? t('blunders.try') : t('explorePosition')}</Link>;
 }
 
 function Table({ headings, rows }: { headings: string[]; rows: React.ReactNode[][] }) {
@@ -107,7 +110,7 @@ function Overview({ data }: { data: InsightsData }) {
         </div>
       </div>
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.opponents} />{t('opponents.title')}</h2>
-        <Table headings={[t('opponents.opponent'), t('table.games'), t('opponents.wdl'), t('table.acpl')]} rows={data.opponents.map(o => [o.opp, fmt(o.games), `${o.w} / ${o.d} / ${o.l}`, fmt(o.acpl)])} />
+        <Table headings={[t('opponents.opponent'), t('table.games'), t('opponents.wdl'), t('table.acpl')]} rows={data.opponents.map(o => [<Link className="text-button" to={`/games?q=${encodeURIComponent(o.opp)}`}>{o.opp} ›</Link>, fmt(o.games), `${o.w} / ${o.d} / ${o.l}`, fmt(o.acpl)])} />
       </div>
       <GameStats />
     </>
@@ -212,15 +215,40 @@ export function FormChart({ data }: { data: InsightsData }) {
 
 function Openings({ data }: { data: InsightsData }) {
   const { t } = useTranslation('insights');
+  const [params, setParams] = useSearchParams();
+  const sort = params.get('sort') || 'games';
+  const selected = params.get('opening');
+  const keyOf = (opening: InsightsData['openings'][number]) => opening.eco + '-' + opening.color;
+  const update = (field: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(field, value); else next.delete(field);
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const rows = [...data.openings].sort((a, b) =>
+    (sort === 'weak' ? a.winrate - b.winrate : sort === 'strong' ? b.winrate - a.winrate : 0)
+      || b.games - a.games || a.name.localeCompare(b.name));
+  const opened = useRef<HTMLDetailsElement>(null);
+  const initial = useRef(selected);
+  useEffect(() => {
+    if (initial.current) opened.current?.scrollIntoView?.({ block: 'nearest' });
+  }, []);
   return (
     <>
+      {rows.length > 1 && <label className="insight-sort">{t('openings.sort')}
+        <select value={sort} onChange={e => update('sort', e.target.value)}>
+          <option value="games">{t('openings.frequent')}</option>
+          <option value="weak">{t('openings.weak')}</option>
+          <option value="strong">{t('openings.strong')}</option>
+        </select>
+      </label>}
       <div className="opening-list">
-        {data.openings.length ? data.openings.map(o => (
-          <details className="insight-opening" key={`${o.eco}-${o.color}-${o.name}`}>
-            <summary>
+        {rows.length ? rows.map(o => (
+          <details className="insight-opening" key={keyOf(o)} open={selected === keyOf(o)}
+            ref={selected === keyOf(o) ? opened : undefined}>
+            <summary onClick={event => { event.preventDefault(); update('opening', selected === keyOf(o) ? '' : keyOf(o)); }}>
               <img className="opening-art" src={openingArt(o.name, o.eco)} alt="" width="52" height="52" loading="lazy" />
               <span className="eco-tag">{o.eco}</span>
-              <span className="opening-name">{o.name}<small>{t('openings.colorGames', { color: o.color, count: o.games })}</small></span>
+              <span className="opening-name">{o.name}<small>{t('openings.colorGames', { color: o.color === 'black' || o.color === 'white' ? t(`colors.${o.color}`) : o.color, count: o.games })}</small></span>
               <span className="opening-rate">{o.winrate}%<small>{t('openings.winRate')}</small></span>
               <span className="opening-wdl" aria-label={t('openings.wdl', { w: o.w, d: o.d, l: o.l })}>
                 <i style={{ width: `${o.w / o.games * 100}%` }} /><i style={{ width: `${o.d / o.games * 100}%` }} /><i style={{ width: `${o.l / o.games * 100}%` }} />
@@ -228,7 +256,7 @@ function Openings({ data }: { data: InsightsData }) {
               <span className="opening-chevron">⌄</span>
             </summary>
             <div className="insight-opening-body">
-              <div><MiniBoard fen={o.fen} /><PositionLink fen={o.fen} section="openings" /></div>
+              <div><MiniBoard fen={o.fen} flipped={o.color === 'black'} /><PositionLink fen={o.fen} section="openings" /></div>
               <div>
                 <p className="opening-notation">{o.line}</p>
                 <p className="insight-muted">{t('openings.analyzed', { acpl: fmt(o.acpl), count: o.analyzed })}</p>
@@ -242,7 +270,8 @@ function Openings({ data }: { data: InsightsData }) {
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.recurring} />{t('recurring.title')}</h2>
         <div className="insight-position-grid">
           {data.recurring.length ? data.recurring.map(p => (
-            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{p.name}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p><PositionLink fen={p.fen} section="openings" /></div></article>
+            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{p.name}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p><PositionLink fen={p.fen} section="openings" />
+              {p.id != null && <GameLink id={p.id} ply={p.ply} label={t('learn.example')} />}</div></article>
           )) : <Empty text={t('recurring.empty')} />}
         </div>
       </div>
@@ -266,6 +295,8 @@ function Learn({ data }: { data: InsightsData }) {
           <span className="lesson-tag">{c.tag}</span><h2>{c.title}</h2>
           <p className="lesson-evidence">{c.evidence}</p><p>{c.text}</p>
           {c.fen && <div className="lesson-position"><MiniBoard fen={c.fen} /><PositionLink fen={c.fen} section="learn" /></div>}
+          {c.example && <GameLink id={c.example.id} ply={c.example.ply}
+            label={[t('learn.example'), c.example.san, c.example.opponent].filter(Boolean).join(' · ')} />}
           {c.lesson && <Link className="button primary lesson-start" to={lessonPath(c.lesson)}>{t('learn.takeLesson')}</Link>}
           <div className="lesson-links">{safeLinks(c.links).map(l => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}</div>
         </article>
@@ -276,17 +307,28 @@ function Learn({ data }: { data: InsightsData }) {
 
 function Blunders({ data }: { data: InsightsData }) {
   const { t } = useTranslation('insights');
+  const [params, setParams] = useSearchParams();
+  const recent = params.get('sort') === 'recent';
+  const rows = [...data.worstBlunders].sort((a, b) => (recent ? (b.date || '').localeCompare(a.date || '') : 0) || b.cpl - a.cpl);
   if (!data.worstBlunders.length) return <Empty text={t('blunders.empty')} />;
   return (
     <div className="insight-blunders">
-      <p className="insight-intro"><SectionArt src={INSIGHT_ART.mistakes} />{t('blunders.intro')}</p>
-      {data.worstBlunders.map(b => (
+      <div className="insight-sort">
+        <span>{t('blunders.intro')}</span>
+        {rows.length > 1 && <select aria-label={t('blunders.sort')} value={recent ? 'recent' : 'cost'}
+          onChange={event => setParams({ sort: event.target.value }, { replace: true, preventScrollReset: true })}>
+          <option value="cost">{t('blunders.cost')}</option><option value="recent">{t('blunders.recent')}</option>
+        </select>}
+      </div>
+      {rows.map(b => (
         <article className="insight-blunder" key={`${b.id}-${b.ply}`}>
-          <MiniBoard fen={b.fen} grid={b.board} />
+          <MiniBoard fen={b.fen} grid={b.board} flipped={b.fen?.split(' ')[1] === 'b'} />
           <div>
-            <h2>{b.move_number}. {b.san} <span>−{fmt(b.cpl)} cp</span></h2>
+            <h2>{b.move_number}{b.fen?.split(' ')[1] === 'b' ? '…' : '.'} {b.san}
+              <span>{b.winBefore != null && b.winAfter != null
+                ? t('blunders.chance', { before: b.winBefore, after: b.winAfter }) : `−${fmt(b.cpl)} cp`}</span></h2>
             <p>{b.opp} · {b.date}</p><small>{t('blunders.before')}</small>
-            <div className="blunder-actions"><GameLink id={b.id} label={t('blunders.replayMove')} ply={Math.max(0, b.ply - 1)} /><PositionLink fen={b.fen} section="blunders" />
+            <div className="blunder-actions"><GameLink id={b.id} label={t('blunders.replayMove')} ply={b.ply} /><PositionLink fen={b.fen} section="blunders" />
               <Link className="text-button" to={mistakesPath(b.id)}>{t('trainer:entry.fromGame')}</Link></div>
           </div>
         </article>

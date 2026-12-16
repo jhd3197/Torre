@@ -99,3 +99,9 @@ describe('Coach plan', () => {
     }
   });
 });
+
+test('the plan resumes an unfinished game lesson at the first unanswered step', async () => {
+  fakeServer().on('api/coach/home', () => ({ ...HOME, games: [{ ...HOME.games[0], step: 2 }] }));
+  renderAt('/coach');
+  expect(await screen.findByRole('link', { name: 'Continue from step 3' })).toHaveAttribute('href', '/lessons/game-77/3');
+});

@@ -9,13 +9,13 @@
   "unknown": "Desconocido"
  },
  "eval": {
-  "whiteMate": "Blancas tiene mate en {{count}}",
-  "blackMate": "Negras tiene mate en {{count}}",
+  "whiteMate": "Las blancas tienen mate en {{count}}",
+  "blackMate": "Las negras tienen mate en {{count}}",
   "even": "Aproximadamente igual",
-  "whiteSlightly": "Blancas va ligeramente mejor",
-  "whiteBetter": "Blancas va mejor",
-  "blackSlightly": "Negras va ligeramente mejor",
-  "blackBetter": "Negras va mejor"
+  "whiteSlightly": "Las blancas están algo mejor",
+  "whiteBetter": "Las blancas están mejor",
+  "blackSlightly": "Las negras están algo mejor",
+  "blackBetter": "Las negras están mejor"
  },
  "relative": {
   "moment": "en un momento",

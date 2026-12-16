@@ -1,4 +1,6 @@
 {
+  "personalFresh": "{{total}} untried · {{missed}} missed",
+  "reviewKeys": "Use ← and → to review the line",
   "page": {
     "label": "Puzzles"
   },

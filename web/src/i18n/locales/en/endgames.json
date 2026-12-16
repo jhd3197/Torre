@@ -1,4 +1,13 @@
 {
+  "skill": "Endgame skill",
+  "allSkills": "All skills",
+  "unfinished": "Unfinished",
+  "continueDrill": "Practice next",
+  "lastMove": "Retry last move",
+  "reply": "Stockfish played {{move}}",
+  "played": "Your move",
+  "empty": "No unfinished positions here.",
+  "showAll": "Show all",
   "page": {
     "label": "Endgame practice",
     "modes": "Training modes",

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type
 import { usePoll } from '../hooks/usePoll';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
 import { IMPORT_ART } from '../lib/art';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
@@ -23,7 +24,7 @@ interface Failure { where: string | null; white: string | null; black: string | 
 export interface ImportStatus {
   phase: 'idle' | 'fetching' | 'ready' | 'done' | 'error' | 'cancelled' | 'choose';
   source: Source | null; username: string | null; done: number; total: number; label: string | null; error: string | null;
-  games: Candidate[]; failed: Failure[]; added: number; duplicates: number; players?: { name: string; games: number }[];
+  games: Candidate[]; failed: Failure[]; addedIds?: string[]; added: number; duplicates: number; players?: { name: string; games: number }[];
 }
 interface PickedFile { name: string; text: string }
 
@@ -378,6 +379,12 @@ function Summary({ status, onMore }: { status: ImportStatus; onMore: () => void 
       <h2>{t('done.added', { count: status.added })}</h2>
       {status.duplicates > 0 && <p className="import-hint">{t('done.duplicates', { count: status.duplicates })}</p>}
       <Failures failed={status.failed} />
+      {status.addedIds?.map(id => {
+        const game = status.games.find(candidate => candidate.id === id);
+        return game && <Link key={id} className="text-button imported-game" to={gamePath(id)}>
+          {t('done.review', { name: game.opponent || id })} · {game.date} →
+        </Link>;
+      })}
       <div className="import-footer">
         {status.added > 0 && engineAvailable && (
           <button type="button" className="button primary" disabled={analysis?.running} onClick={analyze}>

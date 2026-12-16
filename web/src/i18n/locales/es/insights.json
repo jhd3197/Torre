@@ -72,6 +72,10 @@
   "wdl": "E / E / P"
  },
  "openings": {
+  "sort": "Ordenar aperturas",
+  "frequent": "Más partidas",
+  "weak": "Menor % de victorias",
+  "strong": "Mayor % de victorias",
   "colorGames_one": "{{color}} · {{count}} partidas",
   "colorGames_other": "{{color}} · {{count}} partidas",
   "winRate": "porcentaje de victorias",
@@ -88,15 +92,33 @@
  },
  "learn": {
   "empty": "Analiza algunas partidas para recibir sugerencias de práctica.",
+  "example": "Ver tu partida",
   "takeLesson": "Toma la lección"
  },
  "blunders": {
+  "try": "Probar otra jugada",
+  "sort": "Ordenar errores",
+  "cost": "Mayor pérdida",
+  "recent": "Más recientes",
+  "chance": "Probabilidad de ganar {{before}}% → {{after}}%",
   "empty": "Aún no hay errores analizados.",
-  "intro": "Tus jugadas más costosas, de peor a mejor. Repite cada una o explora la posición.",
+  "intro": "Tus jugadas más costosas. Prueba otra jugada o revisa lo que pasó.",
   "before": "Posición antes de la jugada",
-  "replayMove": "Reproducir jugada"
+  "replayMove": "Ver jugada realizada"
  },
  "browse": {
+  "return": "Volver a tu jugada",
+  "whiteWin": "Ganan las blancas",
+  "blackWin": "Ganan las negras",
+  "draw": "Tablas",
+  "unscored": "Sin evaluación guardada",
+  "projected": "Proyección · ",
+  "backMove": "Jugada anterior",
+  "forwardMove": "Siguiente jugada",
+  "scrub": "Explorar la partida jugada a jugada",
+  "variation": "Línea del motor",
+  "gameLine": "Arrastra para repasar",
+  "tunnel": "Tras {{san}}, {{reply}} ataca {{square}} en el otro flanco. Compara la posición antes de tu jugada.",
   "badges": "Solo insignias",
   "sort": "Ordenar jugadas",
   "most": "Más frecuentes",

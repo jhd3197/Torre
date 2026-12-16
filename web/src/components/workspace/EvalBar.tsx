@@ -3,8 +3,13 @@ import { describeEval, evalFill, scoreLabel } from '../../lib/format';
 import type { BoardState, EngineLine } from '../../types';
 
 /** Evaluation bar for White. Pending analysis is striped, never shown as an even position. */
-export function EvalBar({ board, line, flipped }: { board: BoardState | null; line: EngineLine | null; flipped: boolean }) {
-  let label = '…', fill: number | null = null, title = i18n.t('board:eval.pending');
+export function EvalBar({ board, line, flipped, unavailable }: {
+  board: Pick<BoardState, 'result' | 'termination'> | null;
+  line: Pick<EngineLine, 'cp' | 'mate'> | null;
+  flipped: boolean;
+  unavailable?: string;
+}) {
+  let label = unavailable ? '–' : '…', fill: number | null = null, title = unavailable ?? i18n.t('board:eval.pending');
   if (board?.result) {
     label = board.result === '1/2-1/2' ? '0.00' : board.result;
     fill = board.result === '1-0' ? 100 : board.result === '0-1' ? 0 : 50;

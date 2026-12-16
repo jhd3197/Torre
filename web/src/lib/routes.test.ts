@@ -30,4 +30,5 @@ test('malformed parameters are ignored, and only in-app return paths are kept', 
   expect(state.moves).toEqual(['e2e4', 'e7e5']);
   expect(state.base).toBe(2);
   expect(state.from).toBeNull();
+  expect(parse('/explore?from=//example.com').from).toBeNull();
 });

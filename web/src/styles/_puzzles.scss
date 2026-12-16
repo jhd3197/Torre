@@ -584,3 +584,8 @@
   font-weight: 800;
   text-decoration: underline;
 }
+
+.puzzle-solution {
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+  .text-button { min-height: 44px; }
+}

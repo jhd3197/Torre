@@ -63,6 +63,16 @@
     "eventCrest": "¡Ganaste el emblema de {{title}}!"
   },
   "lobby": {
+    "history": "Tus partidas con {{name}}",
+    "emptyHistory": "Aún no has terminado partidas con este bot.",
+    "loadingHistory": "Cargando partidas…",
+    "retryHistory": "Volver a cargar las partidas",
+    "previousGames": "Partidas recientes",
+    "olderGames": "Partidas anteriores",
+    "finished": "Último resultado",
+    "playing": "Continuar partida",
+    "replace": "Iniciar una partida sustituirá la partida sin terminar de este dispositivo.",
+    "untimed": "Sin reloj",
     "label": "Elige un bot de ajedrez",
     "title": "Bots",
     "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} ★ obtenidos",
@@ -149,6 +159,9 @@
   },
   "explore": {
     "back": {
+      "arena": "Volver a la Arena ↩",
+      "bots": "Volver a los bots ↩",
+      "coach": "Volver al entrenador ↩",
       "play": "Volver al juego ↩",
       "games": "Volver a la repetición ↩",
       "train": "Volver al entrenamiento ↩",

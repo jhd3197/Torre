@@ -1,4 +1,9 @@
 {
+  "findLesson": "Search lessons",
+  "unfinishedOnly": "Unfinished",
+  "resumeOnly": "In progress",
+  "noLesson": "No matching lessons.",
+  "clearFilters": "Clear filters",
   "categories": {
     "basics": "Basics",
     "openings": "Openings",

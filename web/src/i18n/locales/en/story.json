@@ -1,5 +1,7 @@
 {
   "page": {
+    "jump": "Jump to the next activity",
+    "return": "Back to the map",
     "label": "Story",
     "loading": "Loading your journey…",
     "title": "Story",
@@ -17,6 +19,8 @@
     "boss": "Boss: {{name}}"
   },
   "node": {
+    "resume": "Resume",
+    "resumeStep": "Step {{step}} of {{total}}",
     "gauntlet": "Puzzle Gauntlet",
     "boss": "Boss: {{name}}",
     "minutes": "{{count}} min",
@@ -44,6 +48,7 @@
     "leave": "Leave"
   },
   "boss": {
+    "resume": "Resume against {{name}}",
     "unavailable": "This chapter’s boss is not available yet. The gauntlet above still counts.",
     "kicker": "{{chapter}} · Boss",
     "meta": "{{elo}} rated · {{kind}}",
@@ -56,6 +61,8 @@
     "note": "The game opens on the Play board. Your result is recorded the moment it ends, so come back here afterwards."
   },
   "gauntlet": {
+    "boss": "Challenge {{name}}",
+    "retries": "Retries are unlimited.",
     "noFresh": "No fresh puzzles left in this chapter’s themes. Try again later.",
     "cleared": "Gauntlet cleared",
     "clearedBody": "Three puzzles down. {{chapter}}’s boss is waiting at the end of the path.",

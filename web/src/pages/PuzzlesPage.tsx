@@ -1,7 +1,7 @@
 // /puzzles — rated puzzles by theme from the Lichess database (puzzles.py), with every miss tracked, plus the unrated Streak and Storm runs.
 import '../styles/_puzzles.scss';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ChessBoard } from '../components/ChessBoard';
@@ -86,8 +86,16 @@ function Overview() {
 function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
   const { t } = useTranslation('puzzles');
   const [showRules, setShowRules] = useState(false);
-  const [filter, setFilter] = useState<ThemeFilter>('all');
-  const [query, setQuery] = useState('');
+  const [params, setParams] = useSearchParams();
+  const filter = FILTERS.find(key => key === params.get('status')) ?? 'all';
+  const query = params.get('search') ?? '';
+  const update = (name: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const mine = catalog.themes.find(theme => theme.slug === 'from-your-games' && theme.count > theme.attempted);
   // The server picks the weak themes (puzzles.weak_themes), the same ones the "weak" batch draws from.
   const weak = (catalog.weak ?? []).flatMap(slug => catalog.themes.filter(th => th.slug === slug));
   const words = query.trim().toLowerCase();
@@ -114,6 +122,8 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
             sub={best(PUZZLE_STREAK) ? t('overview.streakSub', { best: best(PUZZLE_STREAK) }) : t('overview.streakNew')} />
           <ModeTile to={puzzlePath(PUZZLE_STORM)} art={PUZZLE_ART.storm} warm title={t('titles.storm')} hint={t('run.stormRules')}
             sub={best(PUZZLE_STORM) ? t('overview.stormSub', { best: best(PUZZLE_STORM) }) : t('overview.stormNew')} />
+          {mine && <ModeTile to={puzzlePath(mine.slug)} title={mine.title} art={PUZZLE_ART[mine.slug]}
+            sub={t('personalFresh', { total: mine.count - mine.attempted, missed: mine.missed })} />}
           {weak.length > 0 && <ModeTile to={puzzlePath(PUZZLE_WEAK)} art={PUZZLE_ART[weak[0].slug]} title={t('titles.weak')} sub={weak.map(th => th.title).join(', ')} />}
           <button type="button" className={`puzzle-rules-toggle${weak.length ? ' wide' : ''}`} aria-expanded={showRules} aria-controls="puzzle-rules" onClick={() => setShowRules(v => !v)}>
             {showRules ? t('overview.hideRules') : t('overview.showRules')} <span aria-hidden="true">{showRules ? '▴' : '▾'}</span>
@@ -132,10 +142,10 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
       <div className="puzzle-tools">
         <Segments className="bots-segments puzzle-filter" role="group" aria-label={t('overview.filterLabel')}>
           {FILTERS.map(key => (
-            <button key={key} type="button" aria-pressed={filter === key} className={filter === key ? 'selected' : ''} onClick={() => setFilter(key)}>{t(FILTER_LABEL[key])}</button>
+            <button key={key} type="button" aria-pressed={filter === key} className={filter === key ? 'selected' : ''} onClick={() => update('status', key === 'all' ? '' : key)}>{t(FILTER_LABEL[key])}</button>
           ))}
         </Segments>
-        <input type="search" className="puzzle-search" value={query} onChange={e => setQuery(e.target.value)}
+        <input type="search" className="puzzle-search" value={query} onChange={e => update('search', e.target.value)}
           placeholder={t('overview.search')} aria-label={t('overview.searchLabel')} />
         <span className="puzzle-count" role="status">
           {shown.length === total ? t('overview.themeCount', { count: total }) : t('overview.themesShown', { shown: shown.length, total })}
@@ -576,10 +586,10 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
   // A clean solve moves on by itself when Settings asks, once the result is in and the praise has had a moment.
   const goNext = useEffectEvent(() => onNext());
   useEffect(() => {
-    if (!autoNext || run || !finished || !clean || !result) return;
+    if (!autoNext || run || !finished || !clean || !result || step !== null) return;
     const timer = setTimeout(() => goNext(), AUTO_NEXT_MS);
     return () => clearTimeout(timer);
-  }, [autoNext, run, finished, clean, result]);
+  }, [autoNext, run, finished, clean, result, step]);
   const solverMoves = played.slice(1);
   const explore = explorePath({ fen: puzzle.fen, moves: played.map(m => m.uci), base: 1, from: puzzlePath(theme, puzzle.id), flipped: solver === 'black' });
 
@@ -654,7 +664,15 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
             {t('solver.puzzleRating', { rating: puzzle.rating })}
             {puzzle.themes.length > 0 && <> · {puzzle.themes.map((th, i) => <span key={th.slug}>{i > 0 && ', '}<Link to={puzzlePath(th.slug)}>{th.title}</Link></span>)}</>}
           </p>
-          <div className="puzzle-solution">
+          <div className="puzzle-solution" role="group" aria-label={t('reviewKeys')} tabIndex={0}
+            onKeyDown={event => {
+              if (event.altKey || event.ctrlKey || event.metaKey) return;
+              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+              event.preventDefault();
+              setStep(value => event.key === 'ArrowLeft'
+                ? Math.max(1, (value ?? line.length) - 1)
+                : Math.min(line.length, (value ?? 0) + 1));
+            }}>
             <strong>{t('solver.solution')}</strong>
             <ol className="lesson-line" aria-label={t('solver.solution')}>
               {line.slice(1).map((m, i) => (

@@ -1,4 +1,9 @@
 {
+ "findLesson": "Buscar lecciones",
+ "unfinishedOnly": "Sin terminar",
+ "resumeOnly": "En curso",
+ "noLesson": "No hay lecciones que coincidan.",
+ "clearFilters": "Borrar filtros",
  "categories": {
   "basics": "Fundamentos",
   "openings": "Aperturas",

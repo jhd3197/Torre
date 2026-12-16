@@ -277,9 +277,9 @@ export interface OpeningStat {
   fen: string; line: string; acpl: number | null; analyzed: number;
   recent: { id: number | string; opp: string; date: string; result: number }[];
 }
-export interface RecurringPosition { fen: string; name: string; count: number; eco: string }
-export interface Concept { tag: string; title: string; evidence: string; text: string; fen?: string; lesson?: string; links?: { label: string; url: string }[] }
-export interface WorstBlunder { id: number | string; ply: number; fen: string; cpl: number; class?: Judgment | null; date: string; opp: string; san: string; move_number: number; board?: string[][] }
+export interface RecurringPosition { id?: string | number; ply?: number; fen: string; name: string; count: number; eco: string }
+export interface Concept { example?: { id: string | number; ply?: number; san?: string; opponent?: string } | null; tag: string; title: string; evidence: string; text: string; fen?: string; lesson?: string; links?: { label: string; url: string }[] }
+export interface WorstBlunder { phase?: string; winBefore?: number; winAfter?: number; id: number | string; ply: number; fen: string; cpl: number; class?: Judgment | null; date: string; opp: string; san: string; move_number: number; board?: string[][] }
 
 export interface InsightsData {
   user?: string;

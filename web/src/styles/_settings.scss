@@ -724,3 +724,13 @@ $board-swatches: (
     transition: none;
   }
 }
+
+.settings-grade-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font-size: $fs-sm;
+  a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+  a:hover { text-decoration: underline; }
+}

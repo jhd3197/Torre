@@ -1,4 +1,7 @@
 {
+ "personal": "Tus problemas · {{total}} nuevos",
+ "byTheme": "Problemas por tema",
+ "reviewMove": "Revisar {{move}}",
  "page": {
   "label": "Practica con tus errores"
  },

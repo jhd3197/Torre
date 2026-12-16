@@ -1,4 +1,13 @@
 {
+  "skill": "Tipo de final",
+  "allSkills": "Todos los tipos",
+  "unfinished": "Sin terminar",
+  "continueDrill": "Practicar ahora",
+  "lastMove": "Repetir última jugada",
+  "reply": "Stockfish jugó {{move}}",
+  "played": "Tu jugada",
+  "empty": "No quedan posiciones pendientes aquí.",
+  "showAll": "Mostrar todos",
   "page": {
     "label": "Práctica de finales",
     "modes": "Modos de entrenamiento",

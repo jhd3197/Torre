@@ -72,6 +72,10 @@
     "wdl": "W / D / L"
   },
   "openings": {
+    "sort": "Sort openings",
+    "frequent": "Most games",
+    "weak": "Lowest win rate",
+    "strong": "Highest win rate",
     "colorGames_one": "{{color}} · {{count}} games",
     "colorGames_other": "{{color}} · {{count}} games",
     "winRate": "win rate",
@@ -88,15 +92,33 @@
   },
   "learn": {
     "empty": "Analyze some games to get practice suggestions.",
+    "example": "See your game",
     "takeLesson": "Take the lesson"
   },
   "blunders": {
+    "try": "Try another move",
+    "sort": "Sort mistakes",
+    "cost": "Biggest loss",
+    "recent": "Newest first",
+    "chance": "Win chance {{before}}% → {{after}}%",
     "empty": "No analyzed mistakes yet.",
-    "intro": "Your costliest moves, worst first. Replay each one or explore the position.",
+    "intro": "Your costliest moves. Try the position or review what happened.",
     "before": "Position before the move",
-    "replayMove": "Replay move"
+    "replayMove": "Review played move"
   },
   "browse": {
+    "return": "Back to your move",
+    "whiteWin": "White wins",
+    "blackWin": "Black wins",
+    "draw": "Draw",
+    "unscored": "No saved evaluation",
+    "projected": "Projected · ",
+    "backMove": "Previous move",
+    "forwardMove": "Next move",
+    "scrub": "Explore the game move by move",
+    "variation": "Engine line",
+    "gameLine": "Drag to replay",
+    "tunnel": "After {{san}}, {{reply}} hits {{square}} on the other wing. Compare the position before your move.",
     "badges": "Badges only",
     "sort": "Sort moves",
     "most": "Most played",

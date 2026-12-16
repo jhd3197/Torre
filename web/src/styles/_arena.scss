@@ -780,6 +780,12 @@
   color: $sage-500;
 }
 .arena-games a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   color: $moss-700;
   font-weight: 650;
 }
@@ -1079,7 +1085,12 @@
   .arena-score-name {
     font-size: $fs-sm;
   }
-  .arena-games :is(th, td):nth-child(5) {
-    display: none;
+  .arena-games {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+    :is(th, td) { padding-inline: 3px; }
+    :is(th, td):first-child { width: 24px; }
+    :is(th, td):is(:nth-child(5), :nth-child(6)) { display: none; }
+    :is(th, td):last-child { width: 76px; }
   }
 }

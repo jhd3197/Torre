@@ -1,0 +1,62 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.practice-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 14px;
+  input, select, button, a {
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: $white;
+    color: var(--ink);
+    font: 700 $fs-sm $font-sans;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+  }
+  a { display: inline-flex; align-items: center; }
+  button[aria-pressed="true"], .practice-next { background: var(--green); color: $white; }
+  button:hover, a:hover { border-color: var(--green); }
+  input { flex: 1 1 220px; min-width: 0; }
+  .practice-next { margin-left: auto; }
+  @include down(sm) {
+    input, .practice-next { flex-basis: 100%; }
+  }
+}
+#endgames .lesson-card {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  .insight-board {
+    grid-row: 1 / 4;
+    width: 100%;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    img { width: 96%; height: 96%; object-fit: contain; }
+  }
+  h3 { font-size: $fs-lg; }
+}
+#endgames .lesson-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px), 1fr)); }
+
+#openings .opening-row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  > div { flex: 1 1 240px; }
+  @include down(sm) { > div { flex-basis: 100%; } }
+}
+#endgames, #openings, #train, #trainer-mistakes {
+  .train-actions { gap: 4px 16px; }
+  .train-actions .text-button { display: inline-flex; align-items: center; min-height: 44px; font-size: $fs-sm; }
+  .train-panel { min-width: 0; }
+}
+@include down(md) {
+  #lessons .lesson-stage .lesson-step-head h3 { font-size: $fs-xl; }
+  #lessons .lesson-stage .lesson-board { width: min(100%, max(280px, 49dvh)); margin-inline: auto; flex-shrink: 0; }
+  #lessons .lesson-screen { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

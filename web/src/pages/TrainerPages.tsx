@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
-import { usePosition } from '../hooks/useChess';
+import '../styles/_practice-browser.scss';
+import { useEngine, usePosition } from '../hooks/useChess';
 import { useMasters } from '../hooks/useMasters';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
@@ -12,7 +13,7 @@ import { displayDate } from '../lib/format';
 import { gamePath, guessPath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import { ExplainMove } from '../components/CoachExplain';
-import type { Color, EngineResult, Judgment, Move } from '../types';
+import type { Color, Judgment, Move } from '../types';
 
 const NO_MOVES: Move[] = [];
 
@@ -84,7 +85,7 @@ function Walk({ data }: { data: Walkthrough }) {
   const [cursor, setCursor] = useState(0);
   const [outcomes, setOutcomes] = useState<(boolean | null)[]>(() => stops.map(() => null));
   const [answer, setAnswer] = useState<Answer | null>(null);
-  const [bestLine, setBestLine] = useState<string[] | null>(null);
+  const [preview, setPreview] = useState<Move[]>([]);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<{ best: number; total: number; runs: number } | null>(data.progress);
   const posted = useRef(false);
@@ -93,7 +94,9 @@ function Walk({ data }: { data: Walkthrough }) {
   const done = index >= stops.length;
   const target = stop ? stop.ply - 1 : data.moves.length;
   const shownMoves = useMemo(() => data.moves.slice(0, cursor), [data.moves, cursor]);
-  const { board, current } = usePosition(data.initialFen, shownMoves);
+  const { board, current } = usePosition(data.initialFen, [...shownMoves, ...preview]);
+  const { result } = useEngine(data.initialFen, shownMoves, !!answer && answer.uci !== stop?.best && engineAvailable, 100);
+  const bestLine = result?.lines[0];
   const replaying = cursor !== target || !current;
   const planning = usePlanning(board);
   const found = outcomes.filter(Boolean).length;
@@ -114,31 +117,32 @@ function Walk({ data }: { data: Walkthrough }) {
 
   const prefix = (s: MistakeStop) => data.moves.slice(0, s.ply - 1).map(m => m.uci);
 
-  function settle(s: MistakeStop, result: boolean, next: Answer) {
+  function settle(result: boolean, next: Answer) {
     setOutcomes(list => list.map((v, i) => (i === index && v === null ? result : v)));
     setAnswer(next);
-    if (!result || next.uci !== s.best) {
-      api<EngineResult>('api/engine', { initialFen: data.initialFen, moves: prefix(s) })
-        .then(r => setBestLine(r.lines[0]?.moves ?? null)).catch(() => setBestLine(null));
-    }
+  }
+
+  function clearAnswer() {
+    setAnswer(null);
+    setPreview([]);
   }
 
   async function play(uci: string) {
-    if (!stop || answer || replaying) return;
-    if (uci === stop.played) { settle(stop, false, { kind: 'same', uci, san: stop.played_san }); return; }
+    if (!stop || answer || replaying || busy) return;
+    if (uci === stop.played) { settle(false, { kind: 'same', uci, san: stop.played_san }); return; }
     setBusy(true);
     try {
       const judged = await api<JudgeResult>('api/judge', { initialFen: data.initialFen, moves: prefix(stop), move: uci, expected: stop.best });
       const good = judged.verdict === 'good';
-      settle(stop, good, { kind: good ? 'found' : 'missed', uci, san: judged.line[0] ?? uci, judge: judged });
+      settle(good, { kind: good ? 'found' : 'missed', uci, san: judged.line[0] ?? uci, judge: judged });
     } catch (e) { toast((e as Error).message); }
     finally { setBusy(false); }
   }
 
-  const next = () => { setIndex(i => i + 1); setAnswer(null); setBestLine(null); };
+  const next = () => { setIndex(i => i + 1); clearAnswer(); };
   const restart = () => {
     posted.current = false;
-    setIndex(0); setCursor(0); setOutcomes(stops.map(() => null)); setAnswer(null); setBestLine(null);
+    setIndex(0); setCursor(0); setOutcomes(stops.map(() => null)); clearAnswer();
   };
 
   if (!stops.length) {
@@ -160,7 +164,9 @@ function Walk({ data }: { data: Walkthrough }) {
           {stops.map((s, i) => (
             <li key={s.ply}>
               <span aria-hidden="true">{outcomes[i] ? '✓ ' : '✗ '}</span>
-              {t('mistakes.item', { number: s.move_number, played: s.played_san, best: s.best_san })}
+              <Link className="text-button" to={gamePath(data.id, s.ply)} state={{ fromCoach: true }}>
+                {t('mistakes.item', { number: s.move_number, played: s.played_san, best: s.best_san })} →
+              </Link>
             </li>
           ))}
         </ul>
@@ -175,6 +181,22 @@ function Walk({ data }: { data: Walkthrough }) {
   const side = turnAt(data.initialFen, stop.ply - 1);
   const flipped = (data.user_color ?? side) === 'black';
   const userMove = answer?.uci && answer.kind !== 'revealed' ? [answer.uci.slice(0, 2), answer.uci.slice(2, 4)] : [];
+  const comparison: [string, Move[]][] = [
+    [t('beforeMove'), []],
+    [t('playedMove'), [{ uci: stop.played, san: stop.played_san }]],
+  ];
+  const attempt = answer?.judge;
+  if (attempt && answer?.uci && answer.uci !== stop.best) {
+    const tried = { uci: answer.uci, san: answer.san ?? answer.uci };
+    comparison.push([t('tryMove'), [tried]]);
+    if (attempt.uci[0] === tried.uci && attempt.uci[1]) comparison.push([t('response'), [tried, { uci: attempt.uci[1], san: attempt.line[1] }]]);
+  }
+  const best = { uci: stop.best, san: stop.best_san };
+  comparison.push([t('bestMove'), [best]]);
+  const continuation = answer?.uci === stop.best ? attempt : bestLine;
+  if (continuation?.uci?.[0] === stop.best && continuation.uci[1]) {
+    comparison.push([t('response'), [best, { uci: continuation.uci[1], san: ('line' in continuation ? continuation.line : continuation.moves)[1] }]]);
+  }
   const lineText = (moves: string[] | null | undefined) => (moves ?? []).join(' ');
   const strong = { strong: <strong /> };
   let verdict = null;
@@ -191,27 +213,37 @@ function Walk({ data }: { data: Walkthrough }) {
   return (
     <div className="train-layout">
       <div className="train-board-column">
-        <ChessBoard board={board} flipped={flipped} planning={planning} lastMove={data.moves[cursor - 1]?.uci ?? null}
+        <ChessBoard board={board} flipped={flipped} planning={planning} lastMove={preview.at(-1)?.uci ?? data.moves[cursor - 1]?.uci ?? null}
           movable={answer || replaying || !engineAvailable ? false : side} onMove={play} busy={busy}
-          highlight={userMove} bestMove={answer && answer.kind !== 'found' ? stop.best : null} />
+          highlight={preview.length ? [] : userMove} bestMove={!preview.length && answer && answer.kind !== 'found' ? stop.best : null} />
       </div>
       <aside className="train-panel" aria-live="polite">
         <p className="train-source">{t('mistakes.progress', { current: index + 1, total: stops.length, found })}</p>
-        {replaying ? <p className="train-prompt" role="status">{t('mistakes.replaying')}</p> : !answer ? <>
+        {replaying && !answer ? <>
+          <p className="train-prompt" role="status">{t('mistakes.replaying')}</p>
+          {cursor < target && <button className="button" type="button" onClick={() => setCursor(target)}>{t('jump')}</button>}
+        </> : !answer ? <>
           <p className="train-prompt"><Trans t={t} i18nKey="mistakes.prompt" components={strong}
             values={{ side: t(side === 'white' ? 'mistakes.white' : 'mistakes.black'), played: stop.played_san, class: stop.class }} />
             {!engineAvailable && ` ${t('noEngine')}`}</p>
           <div className="train-actions">
-            <button className="text-button" type="button" onClick={() => settle(stop, false, { kind: 'revealed' })}>{t('mistakes.showAnswer')}</button>
+            <button className="text-button" type="button" disabled={busy} onClick={() => settle(false, { kind: 'revealed' })}>{t('mistakes.showAnswer')}</button>
           </div>
         </> : <>
           {verdict && <p className={`train-verdict ${answer.kind === 'found' ? 'correct' : 'missed'}`}>{verdict}</p>}
           {answer.kind !== 'found' && <p className="train-detail"><Trans t={t} i18nKey="mistakes.revealed" values={{ best: stop.best_san }} components={strong} /></p>}
-          {bestLine && bestLine.length > 0 && <p className="train-detail">{t('mistakes.bestLine', { line: lineText(bestLine) })}</p>}
+          <div className="practice-tools">
+            {comparison.map(([label, moves]) => {
+              const key = moves.map(move => move.uci).join(' ');
+              return <button key={key} type="button" aria-pressed={key === preview.map(move => move.uci).join(' ')}
+                onClick={() => setPreview(moves)}>{label} {moves.at(-1)?.san}</button>;
+            })}
+          </div>
+          {bestLine?.moves.length ? <p className="train-detail">{t('mistakes.bestLine', { line: lineText(bestLine.moves) })}</p> : null}
           <ExplainMove fen={stop.fen} move={stop.played} />
           <div className="train-actions">
             <button className="button primary" type="button" onClick={next}>{index + 1 < stops.length ? t('mistakes.next') : t('mistakes.finish')}</button>
-            {answer.kind !== 'found' && <button className="text-button" type="button" onClick={() => { setAnswer(null); setBestLine(null); }}>{t('mistakes.retry')}</button>}
+            {answer.kind !== 'found' && <button className="text-button" type="button" onClick={clearAnswer}>{t('mistakes.retry')}</button>}
           </div>
         </>}
       </aside>
@@ -252,6 +284,34 @@ export function GuessMovePage() {
   );
 }
 
+// Keep only one unfinished public master game in this tab. Store the next
+// unanswered ply so a critical move cannot be scored twice after a reload.
+const RESUME_KEY = 'torre-master-drill-v1';
+interface Checkpoint {
+  master: string; index: number; white: string; black: string;
+  playing: Color; cursor: number; total: number;
+  score: { points: number; max: number; critical: number };
+}
+
+function readCheckpoint(): Checkpoint | null {
+  try {
+    const item: Checkpoint = JSON.parse(sessionStorage.getItem(RESUME_KEY) ?? 'null');
+    if (!item || !['white', 'black'].includes(item.playing) || typeof item.master !== 'string'
+        || typeof item.white !== 'string' || typeof item.black !== 'string'
+        || ![item.index, item.total, item.cursor, item.score.points, item.score.max, item.score.critical].every(v => Number.isSafeInteger(v) && v >= 0)
+        || item.cursor >= item.total || item.score.points > item.score.max) return null;
+    return item;
+  } catch { return null; }
+}
+
+function ResumeLink() {
+  const { t } = useTranslation('trainer');
+  const [saved] = useState(readCheckpoint);
+  return saved && <Link className="button primary" to={guessPath(saved.master, saved.index)}>
+    {t('resumeGuess', { ...saved, number: Math.floor(saved.cursor / 2) + 1 })}
+  </Link>;
+}
+
 function LegendPicker() {
   const { t } = useTranslation('trainer');
   const { masters, loaded } = useMasters();
@@ -259,6 +319,7 @@ function LegendPicker() {
   if (!masters.length) return <p className="train-empty">{t('guess.noLegends')}</p>;
   return (
     <section className="lesson-group">
+      <ResumeLink />
       <p className="train-prompt">{t('guess.pickLegend')}</p>
       <div className="lesson-cards">
         {masters.map(m => (
@@ -321,6 +382,9 @@ function GuessGame({ master, index }: { master: string; index: number }) {
   const [saved, setSaved] = useState<{ best: number; runs: number; improved?: boolean } | null>(null);
   const posted = useRef(false);
 
+  const [checkpoint] = useState(readCheckpoint);
+  const resume = data && checkpoint && checkpoint.master === master && checkpoint.index === index &&
+    checkpoint.total === data.moves.length && checkpoint.white === data.white && checkpoint.black === data.black ? checkpoint : null;
   const moves = data?.moves ?? NO_MOVES;
   const initialFen = data?.initialFen ?? '';
   const playing: Color = side ?? data?.side ?? 'white';
@@ -331,6 +395,18 @@ function GuessGame({ master, index }: { master: string; index: number }) {
   const planning = usePlanning(board);
 
   useEffect(() => { if (data) setSaved(data.progress); }, [data]);
+
+  useEffect(() => {
+    if (!started || !data) return;
+    const next = cursor + Number(paused);
+    try {
+      if (next >= moves.length) sessionStorage.removeItem(RESUME_KEY);
+      else {
+        const snapshot: Checkpoint = { master, index, white: data.white, black: data.black, playing, cursor: next, score, total: moves.length };
+        sessionStorage.setItem(RESUME_KEY, JSON.stringify(snapshot));
+      }
+    } catch { /* Private browsing can disable storage. */ }
+  }, [started, data, master, index, playing, cursor, paused, score, moves.length]);
 
   // The other side's moves play themselves.
   useEffect(() => {
@@ -385,7 +461,10 @@ function GuessGame({ master, index }: { master: string; index: number }) {
       </label>
       {!engineAvailable && <p className="train-detail">{t('noEngine')}</p>}
       <div className="train-actions">
-        <button className="button primary" type="button" onClick={() => setStarted(true)} disabled={!engineAvailable}>{t('guess.start')}</button>
+        {resume && <button type="button" className="button primary" disabled={!engineAvailable} onClick={() => {
+          setSide(resume.playing); setCursor(resume.cursor); setScore(resume.score); setStarted(true);
+        }}>{t('resumeGuess', { ...resume, number: Math.floor(resume.cursor / 2) + 1 })}</button>}
+        <button className={resume ? 'button' : 'button primary'} type="button" onClick={restart} disabled={!engineAvailable}>{t('guess.start')}</button>
       </div>
     </>;
   } else if (finished) {

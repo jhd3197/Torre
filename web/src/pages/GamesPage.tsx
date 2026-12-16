@@ -139,6 +139,8 @@ export function GamePage() {
   if (opened.current.id !== id) opened.current = { id, whole: ply === undefined };
   const navigate = useNavigate();
   const location = useLocation();
+  const returnTo = location.state?.returnTo || '/games';
+  const returningToStats = returnTo.startsWith('/coach') || returnTo.startsWith('/insights');
   const toast = useToast();
   const { game, error } = useGame(id);
   const [flipped, setFlipped] = useState<boolean | null>(null);
@@ -152,7 +154,7 @@ export function GamePage() {
   const total = game?.moves.length ?? 0;
   const requested = ply === undefined ? 0 : Number(ply);
   const cursor = Number.isFinite(requested) ? Math.max(0, Math.min(total, requested)) : 0;
-  const show = useCallback((next: number) => navigate(gamePath(id, Math.max(0, Math.min(total, next))), { replace: true }), [navigate, id, total]);
+  const show = useCallback((next: number) => navigate(gamePath(id, Math.max(0, Math.min(total, next))), { replace: true, state: location.state }), [navigate, id, total, location.state]);
   const { reviewing, saved, done, skip } = useReview(id, game);
   const go = show;
 
@@ -325,7 +327,7 @@ export function GamePage() {
     <>
       {/* The top bar carries this page's controls: back to the games, flip, copy, and the rest under More. */}
       <TopbarSlot slot="lead">
-        <Link className="board-back" id="all-games" to="/games">‹ {t('game.allGames')}</Link>
+        <Link className="board-back" id="all-games" to={returnTo} state={location.state?.library}>‹ {t(returningToStats ? 'game.backStats' : 'game.allGames')}</Link>
         {!phone && <div className="review-head">
           <h1 title={title}>{title}</h1>
           {meta.length > 0 && <p id="session-subtitle" title={meta.join(' · ')}>{meta.join(' · ')}</p>}
@@ -340,7 +342,7 @@ export function GamePage() {
         {more}
       </TopbarSlot>
       <BoardWorkspace mode="replay" initialFen={game.initialFen} moves={game.moves} cursor={cursor} onGo={go}
-        phoneHead={{ title, sub: meta.join(' · ') || undefined, back: '/games', tools: more }}
+        phoneHead={{ title, sub: meta.join(' · ') || undefined, back: returnTo, backState: location.state?.library, tools: more }}
         loading={reviewing ? (
           <div className="review-loading" role="status" aria-label={t('game.reviewing')}>
             <Mascot pose="magnify" size={140} />

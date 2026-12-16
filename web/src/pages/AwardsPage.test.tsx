@@ -18,5 +18,6 @@ test('awards show their tier and progress, and open their thresholds', async () 
   expect(screen.getByText('1,200 times · maxed')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /^Fork/ }));
   expect(screen.getByText('About fork.')).toBeInTheDocument();
+  expect(screen.getByText(/280 more for/)).toBeInTheDocument();
   expect(screen.getByText('400 times')).toBeInTheDocument();
 });

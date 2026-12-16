@@ -25,6 +25,11 @@ test('the walkthrough replays to an error and accepts a better move', async () =
   await move('White knight on g1', 'Empty f3');
   expect(await screen.findByText(/The engine’s choice/, undefined, SLOW)).toHaveTextContent('✓ Nf3');
   expect(server.calls.find(c => c.path === 'api/judge')?.body).toMatchObject({ moves: ['e2e4', 'e7e5'], move: 'g1f3', expected: 'g1f3' });
+  fireEvent.click(screen.getByRole('button', { name: 'In the game d4' }));
+  expect(await screen.findByRole('button', { name: 'White pawn on d4' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Reply Nc6' }));
+  expect(await screen.findByRole('button', { name: 'Black knight on c6' })).toBeInTheDocument();
+  expect(server.calls.some(c => c.path === 'api/engine')).toBe(false);
   fireEvent.click(screen.getByRole('button', { name: 'See summary' }));
   expect(await screen.findByText('You found 1 of 1.')).toBeInTheDocument();
   await waitFor(() => expect(server.calls.find(c => c.path === 'api/trainer/mistakes/result')?.body).toEqual({ gameId: 1, found: 1, total: 1 }));
@@ -115,4 +120,23 @@ test('legends list their games, searchable, with best scores', async () => {
   fireEvent.change(screen.getByRole('searchbox', { name: 'Search games' }), { target: { value: 'third' } });
   expect(screen.queryByRole('link', { name: /Bob Other/ })).toBeNull();
   expect(screen.getByRole('link', { name: /Cy Third – Ann Tester/ })).toHaveAttribute('href', '/train/guess/Testmaster/1');
+});
+
+test('an unfinished master game resumes the next unanswered move and score in the same tab', async () => {
+  const server = fakeServer();
+  server.on('api/trainer/masters/Testmaster/0', () => MASTER_GAME);
+  server.on('api/trainer/guess', () => ({
+    exact: true, critical: false, san: 'e4', master: 'e2e4', master_san: 'e4', best: 'e2e4', best_san: 'e4', points: 10, loss: 0,
+  }));
+  const first = renderAt('/train/guess/Testmaster/0');
+  fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+  await move('White pawn on e2', 'Empty e4');
+  await screen.findByRole('button', { name: 'Black pawn on e5' }, SLOW);
+  first.unmount();
+  renderAt('/train/guess/Testmaster/0');
+  fireEvent.click(await screen.findByRole('button', { name: /Resume Ann Tester.*move 2/ }));
+  expect(await screen.findByText('Score 10 / 10')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Black pawn on e5' })).toBeInTheDocument();
+  expect(server.calls.filter(c => c.path === 'api/trainer/guess')).toHaveLength(1);
+  sessionStorage.removeItem('torre-master-drill-v1');
 });

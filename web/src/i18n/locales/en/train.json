@@ -1,4 +1,7 @@
 {
+  "personal": "Your puzzles · {{total}} new",
+  "byTheme": "Puzzles by theme",
+  "reviewMove": "Review {{move}}",
   "page": {
     "label": "Train on your mistakes"
   },

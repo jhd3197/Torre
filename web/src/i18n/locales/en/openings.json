@@ -1,4 +1,15 @@
 {
+  "browse": "Find an opening",
+  "find": "Name or first moves",
+  "noMatch": "No matching lines.",
+  "returnDeck": "Back to repertoire",
+  "practice": "Practice as {{color}}",
+  "show": "Show next move",
+  "wrong": "{{move}} is a different line. Try again.",
+  "complete": "Line completed",
+  "again": "Repeat",
+  "switch": "Switch sides",
+  "choose": "Select a line to practice without changing your repertoire.",
   "page": {
     "label": "Opening repertoire trainer",
     "modes": "Training modes",

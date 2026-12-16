@@ -381,3 +381,10 @@
     left: 35%;
   }
 }
+
+.import-done .imported-game {
+  display: block;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+}

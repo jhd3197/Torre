@@ -42,6 +42,29 @@ class MoveExamplesTests(unittest.TestCase):
         self.assertFalse(item['taken'])
         self.assertEqual([x['id'] for x in move_examples.page(self.folder, 'greedy', 0, True, 5)['examples']], ['1', '0'])
 
+    def test_timeline_uses_white_pov_and_keeps_variations_separate(self):
+        self.rows[-1]['evals'] = [[12, None], [0, None], [80, None], [-215, None], [None, 3]]
+        self.save()
+        item = move_examples.page(self.folder, 'greedy', 0, True, 0)['examples'][0]
+        self.assertEqual(item['before']['cp'], 80)
+        self.assertEqual(item['played']['cp'], -215)
+        self.assertEqual(item['actual']['mate'], 3)
+        self.assertEqual(item['best']['cp'], 80)
+        self.assertEqual(item['reply']['cp'], -215)
+        self.assertTrue(item['reply']['projected'])
+        self.assertEqual(item['timeline'][4], item['actual'])
+        self.assertEqual(item['timeline'][1]['cp'], 0)
+        self.assertNotIn('cp', move_examples.page(self.folder, 'greedy', 0, True, 0)['examples'][1]['played'])
+
+    def test_checkmate_and_stale_records(self):
+        game = dict(self.games[0], pgn='1. f3 e5 2. g4 Qh4# 0-1', user_color='black')
+        record = {'evals': [[0, None]] * 3 + [[None, -1], [-100000, None]]}
+        item = move_examples._example(game, record, 4, 'Qh4#', 'clinical')
+        self.assertEqual(item['played']['result'], '0-1')
+        self.assertEqual(item['before']['mate'], -1)
+        record['game_sha256'] = 'stale'
+        self.assertNotIn('timeline', move_examples._example(game, record, 4, 'Qh4#', 'clinical'))
+
     def test_filters_and_refresh(self):
         self.assertEqual(move_examples.page(self.folder, 'mistake', 30, False, 0)['counts'], {'best': 2, 'mistake': 2})
         self.rows[-1]['move_grades'][2]['class'] = 'blunder'

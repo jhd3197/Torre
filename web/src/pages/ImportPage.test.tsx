@@ -27,7 +27,7 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
       failed: [{ where: '#3', white: 'A', black: 'B', error: 'Neither player is you.' }] };
     return status;
   });
-  server.on('api/import/commit', () => ({ ...status, phase: 'done', added: 1, duplicates: 0 }));
+  server.on('api/import/commit', () => ({ ...status, phase: 'done', added: 1, addedIds: ['11'], duplicates: 0 }));
   renderAt('/import');
 
   const username = await screen.findByLabelText('Your Chess.com username');
@@ -45,6 +45,7 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
 
   fireEvent.click(screen.getByRole('button', { name: 'Import 1 game' }));
   expect(await screen.findByRole('heading', { name: '1 game added to your library' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Review game against Rival/ })).toHaveAttribute('href', '/games/11');
   expect(server.calls.find(c => c.path === 'api/import/commit')?.body).toEqual({ ids: ['11'] });
   expect(screen.getByRole('button', { name: 'Analyse new games' })).toBeEnabled();
   expect(screen.getByRole('link', { name: 'Open games' })).toHaveAttribute('href', '/games');

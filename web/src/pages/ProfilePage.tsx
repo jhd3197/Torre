@@ -2,7 +2,7 @@
 // from the archive, awards, recent games and the opponents met most, then doorways to the rest.
 import '../styles/_profile.scss';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../hooks/useProfile';
 import { useHostedAccount } from '../hooks/useHostedAccount';
@@ -183,18 +183,23 @@ function Ratings({ games, insights, puzzles, awards }: {
   games: GameSummary[]; insights: InsightsData | null | undefined; puzzles: PuzzleCatalog | null; awards: Award[] | null;
 }) {
   const { t } = useTranslation('profile');
+  const [params] = useSearchParams();
+  const showRating = params.get('rating') === 'play';
   const tiles: Tile[] = [];
   const trend = (delta: number) => (delta > 0 ? 'up' : delta < 0 ? 'down' : undefined);
 
   // Play rating: your rating in the newest rated game, and its change over 30 days.
   const rated = games.filter(g => Number(g.user_rating) > 0);
+  const snapshots: GameSummary[] = [];
   if (rated.length) {
     const latest = rated[0], current = Number(latest.user_rating);
     const since = gameTime(latest.date) - 30 * DAY;
     const before = rated.find(g => gameTime(g.date) < since);
     const recent = Date.now() - gameTime(latest.date) <= 30 * DAY;
     const delta = before && recent ? current - Number(before.user_rating) : null;
-    tiles.push({ key: 'play', to: '/play/bots', value: formatNumber(current),
+    snapshots.push(latest);
+    if (before) snapshots.push(before);
+    tiles.push({ key: 'play', to: showRating ? '/profile' : '/profile?rating=play', value: formatNumber(current),
       sub: delta === null ? t('ratings.play.last', { date: displayDate(latest.date) }) : t('ratings.play.month', { change: change(delta) }),
       trend: delta === null ? undefined : trend(delta) });
   }
@@ -218,15 +223,32 @@ function Ratings({ games, insights, puzzles, awards }: {
   if (!tiles.length) return null;
 
   return (
+    <>
     <nav className="profile-ratings" aria-label={t('ratings.label')}>
       {tiles.map(tile => (
-        <Link key={tile.key} className="profile-rating" to={tile.to}>
+        <Link key={tile.key} className="profile-rating" to={tile.to} preventScrollReset
+          aria-expanded={tile.key === 'play' ? showRating : undefined}>
           <span className="profile-rating-label">{t(`ratings.${tile.key}.title`)}</span>
           <strong>{tile.value}</strong>
           <small className={tile.trend ? `trend-${tile.trend}` : undefined}>{tile.sub}</small>
         </Link>
       ))}
     </nav>
+    {showRating && snapshots.length > 0 && (
+      <Panel id="rating-games" title={t('ratings.snapshots')} link={{ to: '/profile', label: t('ratings.hide') }}>
+        <ul className="profile-rows">
+          {snapshots.map((game, i) => <li key={game.id} className="profile-snapshot">
+            <span className="profile-row-text">
+              <strong>{t(i === 0 ? 'ratings.latest' : 'ratings.baseline')}</strong>
+              <small>{displayDate(game.date)}</small>
+            </span>
+            <b>{formatNumber(Number(game.user_rating))}</b>
+            <Link className="button" to={gamePath(game.id)} aria-label={t('games.replay') + ' ' + displayDate(game.date)}>{t('games.replay')}</Link>
+          </li>)}
+        </ul>
+      </Panel>
+    )}
+    </>
   );
 }
 

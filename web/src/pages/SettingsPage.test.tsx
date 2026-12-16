@@ -170,7 +170,11 @@ test('Analysis: the helpers the boards read, the depth and the number of lines',
   expect(localStorage.getItem('chess-jd-best-arrow')).toBe('0');
   const badges = switchNamed(/Review badges/);
   expect(badges).toBeChecked();
+  expect(screen.getByRole('link', { name: 'Clutch' })).toHaveAttribute('href', '/coach/progress?grade=clutch');
   fireEvent.click(badges);
+  expect(screen.queryByText('Clutch')).toBeNull();
+  expect(screen.getByRole('link', { name: 'Mistakes' })).toHaveAttribute('href', '/coach/progress?grade=mistake');
+  expect(screen.getByRole('link', { name: /See these labels/ })).toHaveAttribute('href', '/coach/progress');
   expect(localStorage.getItem('chess-jd-review-badges')).toBe('0');
   fireEvent.click(choice('Analysis depth', 'Deep'));
   expect(localStorage.getItem('chess-jd-analysis-depth')).toBe('deep');

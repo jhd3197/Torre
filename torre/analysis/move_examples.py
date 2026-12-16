@@ -6,7 +6,7 @@ from functools import lru_cache
 import chess
 
 from torre import jsonio
-from torre.analysis import analyze, badges, scoring
+from torre.analysis import analyze, badges, review_cache, scoring
 from torre.analysis.game_moves import parse_game
 
 PAGE_SIZE = 5
@@ -38,12 +38,52 @@ def _index(folder, days, contextual, games_stamp, analysis_stamp):
     return dict(matches)
 
 
-def _position(board, move):
+def _score(evals, index):
+    pair = evals[index] if 0 <= index < len(evals) else None
+    if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+        return {}
+    cp, mate = pair
+    if isinstance(mate, int) and mate:
+        return {'mate': mate}
+    if not isinstance(cp, int):
+        return {}
+    if abs(cp) >= analyze.MATED_CP:
+        return {'result': '1-0' if cp > 0 else '0-1'}
+    return {'cp': cp}
+
+
+def _projection(board, move, score):
+    """A PV head carries the root score, not an independent search of its child."""
     if not move:
         return None
     after = board.copy(stack=False)
     after.push(move)
-    return {'fen': after.board_fen(), 'san': board.san(move), 'uci': move.uci()}
+    position = {'fen': after.board_fen(), 'san': board.san(move), 'uci': move.uci(), 'number': board.fullmove_number}
+    outcome = after.outcome()
+    if outcome:
+        return {**position, 'result': outcome.result(), 'projected': True}
+    if 'mate' in score:
+        # Count moves left for the mating side after playing the PV head.
+        mate = score['mate']
+        if (mate > 0) == board.turn:
+            mate += -1 if mate > 0 else 1
+        score = {'mate': mate} if mate else {}
+    return {**position, **score, 'projected': True}
+
+
+def _timeline(board, moves, evals):
+    """Replay saved positions once. Moving the cursor needs no engine or API calls."""
+    cursor = board.copy(stack=False)
+    result = [{'fen': cursor.board_fen(), **_score(evals, 0)}]
+    for ply, move in enumerate(moves, 1):
+        number = cursor.fullmove_number
+        san = cursor.san_and_push(move)
+        result.append({'fen': cursor.board_fen(), 'uci': move.uci(), 'san': san,
+                       'number': number, **_score(evals, ply)})
+    outcome = cursor.outcome()
+    if outcome:
+        result[-1]['result'] = outcome.result()
+    return result
 
 
 def _best(record, index, board):
@@ -77,6 +117,12 @@ def _example(game, record, ply, san, grade):
     if not parsed or not 0 < ply <= len(parsed['moves']):
         return item
     board, moves = parsed['board'], parsed['moves']
+    if record.get('game_sha256') and record['game_sha256'] != review_cache.game_key(board, moves):
+        return item
+    evals = record.get('evals') or []
+    if len(evals) != len(moves) + 1:
+        evals = []
+    timeline = _timeline(board, moves, evals)
     for move in moves[:ply - 1]:
         board.push(move)
     played = moves[ply - 1]
@@ -89,11 +135,14 @@ def _example(game, record, ply, san, grade):
     reply = _best(record, ply, after)
     piece = (after.piece_type_at(played.to_square) if grade == 'speculative' else
              chess.PAWN if board.is_en_passant(played) else board.piece_type_at(played.to_square))
-    return {**item, 'number': board.fullmove_number, 'before': {'fen': board.board_fen()},
+    return {**item, 'number': board.fullmove_number, 'before': timeline[ply - 1],
+            'timeline': timeline,
             'piece': chess.piece_name(piece) if piece else None,
             'taken': bool(actual and actual.to_square == played.to_square and after.is_capture(actual)),
-            'played': _position(board, played), 'actual': _position(after, actual),
-            'best': _position(board, best) if best != played else None, 'reply': _position(after, reply),
+            'played': timeline[ply], 'actual': timeline[ply + 1] if actual else None,
+            'best': _projection(board, best, _score(evals, ply - 1)) if best != played else None,
+            'reply': (timeline[ply + 1] if actual and reply == actual else
+                      _projection(after, reply, _score(evals, ply))),
             'reason': _reason(grade, board, played, after, reply)}
 
 

@@ -67,6 +67,34 @@ describe('Coach stats', () => {
     expect(screen.getAllByText('Analyzed games in this range').length).toBeGreaterThan(0);
   });
 
+  test('scrubbing a black badge keeps White scores, real replies and projections distinct', async () => {
+    const server = fakeServer();
+    const start = { fen: '8/8/8/8/8/8/8/8', cp: 0 };
+    const played = { ...start, cp: 120, san: 'Bg4', number: 10, uci: 'f5g4' };
+    const actual = { ...start, cp: -90, san: 'Qxc6+', number: 11, uci: 'c4c6' };
+    const item = { id: 'sample', color: 'black', opponent: 'Rival', ply: 1, number: 10, san: 'Bg4',
+      before: start, played, actual, reply: actual, best: { ...played, cp: 0, san: 'Qd7', projected: true },
+      timeline: [start, played, actual] };
+    server.on('api/insights', () => ({ ...INSIGHTS, grades: { 'tunnel-visioned': 1 } }));
+    server.on(/^api\/insights\/moves/, () => ({ total: 1, offset: 0, limit: 5, examples: [item] }));
+    renderAt('/coach/progress?grade=tunnel-visioned');
+    const modal = within(await screen.findByRole('dialog'));
+    const slider = await modal.findByRole('slider');
+    const bar = document.querySelector('#move-examples .eval-track')!;
+    expect(bar).toHaveClass('flipped');
+    expect(bar).toHaveAttribute('data-label', 'top');
+    expect(bar).toHaveAttribute('data-ahead', 'white');
+    fireEvent.change(slider, { target: { value: '2' } });
+    expect(bar).toHaveAttribute('data-label', 'bottom');
+    expect(bar).toHaveAttribute('data-ahead', 'black');
+    expect(modal.getByText('11. Qxc6+')).toBeVisible();
+    fireEvent.click(modal.getByRole('button', { name: /Stockfish preferred/ }));
+    expect(modal.getByText('Projected · Roughly even')).toBeVisible();
+    fireEvent.click(modal.getByRole('button', { name: 'Back to your move' }));
+    expect(modal.getByRole('slider')).toHaveValue('1');
+    expect(server.calls.filter(call => call.path.startsWith('api/insights/moves'))).toHaveLength(1);
+  });
+
   test('orders by frequency, filters badges and opens the exact move with separate game and engine replies', async () => {
     const server = fakeServer();
     const position = (san: string, uci: string) => ({ fen: '8/8/8/8/8/8/8/8', san, uci });

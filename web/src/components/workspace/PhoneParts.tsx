@@ -15,6 +15,7 @@ export interface PhoneHeadProps {
   sub?: ReactNode;
   /** Where the back arrow goes. */
   back: string;
+  backState?: unknown;
   /** Extra buttons beside Flip (a review's More menu). */
   tools?: ReactNode;
 }
@@ -31,11 +32,11 @@ const FLIP_ICON = (
 );
 
 /** Back on the left, the game's name in the middle, Flip on the right. */
-export function PhoneHead({ title, sub, back, tools, onFlip }: PhoneHeadProps & { onFlip: () => void }) {
+export function PhoneHead({ title, sub, back, backState, tools, onFlip }: PhoneHeadProps & { onFlip: () => void }) {
   const { t } = useTranslation('board');
   return (
     <header className="phone-head">
-      <Link className="phone-icon-button" to={back} aria-label={t('phone.back')}>{BACK_ICON}</Link>
+      <Link className="phone-icon-button" to={back} state={backState} aria-label={t('phone.back')}>{BACK_ICON}</Link>
       <div className="phone-head-title">
         <h1 id="page-title">{title}</h1>
         {sub && <span>{sub}</span>}

@@ -1,6 +1,7 @@
 {
   "label": "What to do right now",
   "hero": {
+    "resumeStep": "Resume step {{step}} of {{total}}",
     "label": "Continue your journey",
     "failedTitle": "The story map is unreachable.",
     "failedText": "Your progress is safe. Try opening the map directly.",

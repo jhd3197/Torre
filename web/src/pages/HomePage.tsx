@@ -16,6 +16,7 @@ import { chapterNodes, chapterUnlocked, nodeStates, type StoryNode } from '../li
 import { loadStars } from '../lib/stars';
 import { resumablePlay } from '../lib/storage';
 import type { LessonCatalog, PuzzleCatalog, TodayPlan } from '../types';
+import { resumeStep, storyLessonPath } from '../components/story/lessonResume';
 import { FlameIcon } from '../components/story/Streak';
 import { streakWeek } from '../components/story/Sidebar';
 import { Mascot } from '../components/Reward';
@@ -46,7 +47,7 @@ export function continueNode(catalog: LessonCatalog, stars: Record<string, numbe
 }
 
 const nodePath = ({ chapter, node }: ContinueNode) =>
-  node.kind === 'lesson' ? `/story/lesson/${node.lesson!.slug}`
+  node.kind === 'lesson' ? storyLessonPath(node.lesson!)
     : node.kind === 'gauntlet' ? `/story/gauntlet/${chapter.id}`
       : `/story/boss/${chapter.id}`;
 
@@ -56,6 +57,11 @@ const nodeTitle = ({ chapter, node }: ContinueNode, t: TFunction<'home'>) =>
       : t('hero.bossTitle', { name: chapterBoss(chapter)?.name ?? chapter.bossBotId });
 
 const nodeKind = (node: StoryNode) => node.kind === 'lesson' ? 'lesson' : node.kind === 'gauntlet' ? 'gauntlet' : 'boss';
+
+function actionLabel(node: StoryNode, t: TFunction<'home'>) {
+  const step = resumeStep(node.lesson);
+  return step ? t('hero.resumeStep', { step, total: node.lesson!.steps }) : t(`hero.start.${nodeKind(node)}`);
+}
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -134,7 +140,7 @@ function ContinueHero({ catalog }: { catalog: CatalogState }) {
         <p className="home-hero-chapter">{t('hero.chapter', { number: current.index + 1, title: current.chapter.title, kind: t(`hero.kind.${kind}`) })}</p>
         <h1>{nodeTitle(current, t)}</h1>
         <p className="home-hero-sub">{current.node.lesson?.summary ?? current.chapter.tagline}</p>
-        <Link className="home-start-btn" to={to} onClick={start}>{t(`hero.start.${kind}`)}</Link>
+        <Link className="home-start-btn" to={to} onClick={start}>{actionLabel(current.node, t)}</Link>
       </div>
       <div className="home-hero-art">
         <img className="home-hero-scene" src={kind === 'gauntlet' ? STORY_ART.gauntlet : kind === 'boss' ? STORY_ART.bossGate : storyChapterArt(current.chapter.id)} alt="" />
@@ -273,7 +279,7 @@ function PhoneHero({ catalog, name }: { catalog: CatalogState; name: string | nu
   const [title, say, to, button] = catalog === 'failed' ? [t('hero.failedTitle'), t('hero.failedText'), '/story', t('hero.openStory')]
     : !catalog ? [t('hero.loading'), null, null, null]
       : !current ? [t('hero.doneTitle'), t('hero.doneText'), '/story', t('hero.revisit')]
-        : [t(`phone.ready.${kind}`), <><strong>{nodeTitle(current, t)}</strong> {current.node.lesson?.summary ?? current.chapter.tagline}</>, nodePath(current), t(`hero.start.${kind}`)];
+        : [t(`phone.ready.${kind}`), <><strong>{nodeTitle(current, t)}</strong> {current.node.lesson?.summary ?? current.chapter.tagline}</>, nodePath(current), actionLabel(current.node, t)];
   return (
     <section className={`phone-hero${current ? ` unit-${current.chapter.category}` : ''}`} aria-label={t('hero.label')} aria-busy={!catalog}>
       <span className="phone-hero-hello">{hello}</span>
@@ -409,7 +415,7 @@ export function HomePage() {
         <Link className="home-resume" to="/play">
           <img src={HOME_ART.break} alt="" width="52" height="52" />
           <span><Trans t={t} i18nKey={saved.moves.length <= 2 ? 'resume.oneMove' : 'resume.moves'} components={{ strong: <strong /> }}
-            values={{ bot: savedBot ?? 'Stockfish', count: Math.ceil(saved.moves.length / 2) }} /></span>
+            values={{ bot: savedBot ?? saved.botName ?? 'Stockfish', count: Math.ceil(saved.moves.length / 2) }} /></span>
           <span className="home-resume-go">{t('resume.continue')}</span>
         </Link>
       )}

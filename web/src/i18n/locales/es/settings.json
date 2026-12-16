@@ -196,6 +196,7 @@
     "playBlindfoldNote": "Las partidas contra bots solo muestran las casillas, hasta que terminan."
   },
   "analysis": {
+    "viewGrades": "Ver estas etiquetas en tus partidas",
     "title": "Análisis",
     "auto": "Analiza las posiciones automáticamente",
     "device": "Analizar posiciones en este dispositivo",

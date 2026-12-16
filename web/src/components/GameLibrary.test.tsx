@@ -105,3 +105,15 @@ test('profile totals and ratings cover the archive, not just the latest six', as
   expect(screen.getByText('Wins').parentElement).toHaveTextContent('Wins2150%');
   expect(screen.getByRole('link', { name: /Play rating\s*1,750/ })).toBeVisible();
 });
+
+test('an opponent link prefilters the archive and preserves the filter for replay', async () => {
+  const server = fakeServer();
+  server.on('api/games', () => ({ ...page, total: games.length }));
+  const { location } = renderAt('/games?q=Recent+2');
+  expect(await screen.findByDisplayValue('Recent 2')).toBeInTheDocument();
+  expect(cards()).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Wins' }));
+  expect(location().search).toBe('?q=Recent+2&result=win');
+  fireEvent.click(cards()[0]);
+  await waitFor(() => expect(location().state).toMatchObject({ returnTo: '/games?q=Recent+2&result=win', library: { card: 2, limit: 6 } }));
+});

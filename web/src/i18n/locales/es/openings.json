@@ -1,4 +1,15 @@
 {
+  "browse": "Buscar una apertura",
+  "find": "Nombre o primeras jugadas",
+  "noMatch": "No se encontraron líneas.",
+  "returnDeck": "Volver al repertorio",
+  "practice": "Practicar con {{color}}",
+  "show": "Mostrar jugada",
+  "wrong": "{{move}} sigue otra línea. Inténtalo de nuevo.",
+  "complete": "Línea completada",
+  "again": "Repetir",
+  "switch": "Cambiar de lado",
+  "choose": "Elige una línea para practicar sin cambiar tu repertorio.",
   "page": {
     "label": "Entrenador de repertorio de aperturas",
     "modes": "Modos de entrenamiento",

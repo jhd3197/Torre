@@ -3,7 +3,7 @@
 // (through Prompture's chess harness, which only lets them pick legal moves) can all take a seat.
 import '../styles/_arena.scss';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
 import { EvalBar } from '../components/workspace/EvalBar';
@@ -21,7 +21,7 @@ import { reviewBadges } from '../lib/settings';
 import { GRADES, isBadge, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
 import { useEngines } from '../state/AppData';
 import { eloForNodes, NODE_LEVELS } from '../lib/nodeStrength';
-import type { AnalyzedMove, ArenaAiEffort, ArenaAiModel, ArenaAiProvider, ArenaGame, ArenaPlayer, ArenaTally, BoardState, EngineLine, ArenaMatch, ArenaMoveNote, ArenaPlayerSpec, ArenaSettings, ArenaStatus, ArenaSummary, EngineInfo, MasterInfo } from '../types';
+import type { AnalyzedMove, ArenaAiEffort, ArenaAiModel, ArenaAiProvider, ArenaGame, ArenaPlayer, ArenaTally, BoardState, EngineLine, ArenaMatch, ArenaMoveNote, ArenaPlayerSpec, ArenaSettings, ArenaStatus, EngineInfo, MasterInfo } from '../types';
 import { Segments } from '../components/Segments';
 
 /** A watched match shows each move as it lands; the first check after a start comes a little sooner. */
@@ -106,7 +106,12 @@ export function ArenaPage() {
   const [seats, setSeats] = useState<[Seat, Seat]>([{ key: '', elo: 0 }, { key: '', elo: 0 }]);
   const [settings, setSettings] = useState<ArenaSettings>({ games: 2, movetime: 0.3, openings: 'start', pace: 'watch', costCap: 20 });
   const [starting, setStarting] = useState(false);
-  const [opened, setOpened] = useState<ArenaMatch | null>(null);
+  const [params, setParams] = useSearchParams();
+  // Only reopen a match from this player's recent list. Changing views never starts a match.
+  const matchId = status?.recent.find(row => row.id === params.get('match'))?.id;
+  const [history, setHistory] = useState<ArenaMatch | null>(null);
+  const opened = matchId && history?.id === matchId ? history : null;
+  const closeMatch = () => { if (params.has('match')) setParams({}, { replace: true }); };
   // After a match, its result stays up until you ask for a new one.
   const [setupOpen, setSetupOpen] = useState(false);
   const { schedule, cancel, signal } = usePoll();
@@ -146,7 +151,7 @@ export function ArenaPage() {
   async function start() {
     setStarting(true);
     setError(null);
-    setOpened(null);
+    closeMatch();
     setSetupOpen(false);
     try {
       // The spending cap only means something with an AI player at the board.
@@ -164,10 +169,16 @@ export function ArenaPage() {
     try { setStatus(await api<ArenaStatus>('api/arena/stop', {})); } catch (problem) { setError((problem as Error).message); }
   }
 
-  async function open(summary: ArenaSummary) {
+  useEffect(() => {
+    if (!matchId) return;
     setSetupOpen(false);
-    try { setOpened(await api<ArenaMatch>(`api/arena/matches/${summary.id}`)); } catch (problem) { setError((problem as Error).message); }
-  }
+    setError(null);
+    const controller = new AbortController();
+    api<ArenaMatch>(`api/arena/matches/${encodeURIComponent(matchId)}`, undefined, controller.signal)
+      .then(match => { if (!controller.signal.aborted) setHistory(match); })
+      .catch(problem => { if (!controller.signal.aborted) setError((problem as Error).message); });
+    return () => controller.abort();
+  }, [matchId]);
 
   const running = !!status?.running;
   const match = opened ?? status?.match ?? null;
@@ -222,11 +233,11 @@ export function ArenaPage() {
         </section>
       )}
       {stage === 'live' && match && (
-        <MatchView match={match} running={running && !opened} onStop={() => void stop()} onClose={opened ? () => setOpened(null) : undefined} />
+        <MatchView match={match} running={running && !opened} onStop={() => void stop()} onClose={opened ? closeMatch : undefined} />
       )}
       {stage === 'result' && match && (
-        <ResultView match={match} canRematch={ready && !starting} onRematch={() => void start()}
-          onNew={() => { setOpened(null); setSetupOpen(true); }} />
+        <ResultView match={match} canRematch={!opened && ready && !running && !starting} onRematch={() => void start()}
+          onNew={() => { closeMatch(); setSetupOpen(true); }} />
       )}
       {stage !== 'live' && (
         <div className="arena-columns">
@@ -238,7 +249,7 @@ export function ArenaPage() {
                   const [a, b] = row.players;
                   return (
                     <li key={row.id}>
-                      <button type="button" onClick={() => void open(row)} aria-pressed={opened?.id === row.id}>
+                      <button type="button" onClick={() => setParams({ match: row.id }, { replace: true })} aria-pressed={opened?.id === row.id}>
                         <img className="arena-tile" src={playerFigure(a)} alt="" />
                         <span className="arena-recent-main">
                           <span className="arena-recent-names">
@@ -614,6 +625,8 @@ function liveTally(current: NonNullable<ArenaMatch['current']>, showBadges: bool
 /** The games played so far, each with a replay link. */
 function GamesTable({ match }: { match: ArenaMatch }) {
   const { t } = useTranslation('arena');
+  const [params] = useSearchParams();
+  const from = params.get('match') === match.id ? '/arena?' + new URLSearchParams({ match: match.id }) : '/arena';
   if (!match.games.length) return null;
   return (
     <table className="arena-games">
@@ -627,7 +640,8 @@ function GamesTable({ match }: { match: ArenaMatch }) {
             <td><b>{game.result.replace('1/2', '½').replace('1/2', '½')}</b> <small>({pointsFor(game, 0)}–{pointsFor(game, 1)})</small></td>
             <td>{Math.ceil(game.plies / 2)}</td>
             <td>{t(`endings.${game.termination.replace(/ /g, '_')}`, { defaultValue: game.termination })}{game.opening ? <small> · {openingLabel(game, t)}</small> : null}</td>
-            <td>{game.moves?.length ? <Link to={explorePath({ fen: START_FEN, moves: game.moves, base: 0, from: '/arena' })}>{t('games.replay')}</Link> : null}</td>
+            <td>{game.moves?.length ? <Link to={explorePath({ fen: START_FEN, moves: game.moves, base: 0, from })}
+              aria-label={match.games.length > 1 ? `${t('games.replay')} ${game.number}` : undefined}>{t('games.replay')}</Link> : null}</td>
           </tr>
         ))}
       </tbody>

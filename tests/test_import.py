@@ -131,6 +131,7 @@ class ImportJobTests(unittest.TestCase):
             self.assertEqual([(g['id'], g['exists']) for g in status['games']], [('9', True), ('123456', False)])
             self.assertEqual(remembered, [('chesscom', 'jhd3197')])
             done = job.commit(['123456', '9'], games)
+            self.assertEqual(done['addedIds'], ['123456'])
             self.assertEqual((done['phase'], done['added'], done['duplicates']), ('done', 1, 1))
             with self.assertRaises(importer.ImportProblem):
                 job.commit(['123456'], games)
