@@ -6,7 +6,7 @@ import { usePlanning } from '../hooks/usePlanning';
 import { useSounds } from '../hooks/useSounds';
 import { useShare } from '../hooks/useShare';
 import { useToastMessage } from '../state/AppData';
-import { api } from '../lib/api';
+import { api, ApiError } from '../lib/api';
 import { pieceSrc, usePieceSet } from '../lib/pieces';
 import type { BoardState, Castle, Color, EngineResult, Move } from '../types';
 import '../styles/_chess960.scss';
@@ -19,6 +19,17 @@ interface Position extends BoardState {
 const service = 'api/chess960/';
 const request = <T,>(route: string, body?: unknown, signal?: AbortSignal) => api<T>(service + route, body, signal);
 const line = (state: Position) => ({ seed: state.seed, moves: state.moves.map(m => m.uci) });
+async function analyze(board: Position, signal: AbortSignal) {
+  const payload = line(board);
+  try {
+    return await request<EngineResult>('review', payload, signal);
+  } catch (error) {
+    // A replacement engine can be warming up. Retry only this read, at most once.
+    if (!(error instanceof ApiError) || error.status !== 503 || signal.aborted) throw error;
+    await new Promise(resolve => setTimeout(resolve, 350));
+    return request<EngineResult>('review', payload, signal);
+  }
+}
 const randomSeed = () => Math.floor(Math.random() * 960);
 function initialSeed() {
   const n = new URLSearchParams(location.search).get('seed');
@@ -229,7 +240,8 @@ export function Chess960Page() {
     return <div className="shuffle-player">
       <img alt="" src={pieceSrc(side === 'white' ? 'N' : 'n', pieces)} width="32" height="32" />
       <strong>{name}</strong>
-      {board?.turn === side && !board.result && <span>{past ? tr('To move','Al turno') : tr('Your turn','Turno')}</span>}
+      {board?.turn === side && !board.result && <span>{past || options.local ? tr('To move','Al turno')
+        : side === options.color ? tr('Your turn','Tu turno') : tr('Thinking…','Pensando…')}</span>}
     </div>;
   }
   const first = analysis?.lines[0];
@@ -293,7 +305,7 @@ export function Chess960Page() {
           {past ? <button disabled={busy} onClick={() => jump(0)}>{tr('Start','Inicio')}</button> :
             <button disabled={busy || dirty || !game || ply < undoCount} onClick={undo}>{tr('Undo','Deshacer')}</button>}
           <button disabled={busy || !board || !!board.result} onClick={() => board && run('analysis', async signal => {
-            setAnalysis(await request<EngineResult>('review', line(board), signal));
+            setAnalysis(await analyze(board, signal));
           })}>{status === 'analysis' ? '…' : tr('Analyze','Analizar')}</button>
           <button onClick={() => setFlipped(!flipped)}>{tr('Flip','Girar')}</button>
         </div>
