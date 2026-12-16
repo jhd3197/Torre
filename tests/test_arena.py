@@ -127,7 +127,7 @@ class MasterBookTests(unittest.TestCase):
             status = masters.fill_status()
             self.assertEqual((status['running'], status['done'], status['total']), (False, 2, 2))
             self.assertEqual(status['failed'], ['Broken'])
-            self.assertTrue((self.folder / 'data' / 'masters' / 'pgn' / 'Second.pgn').is_file())
+            self.assertEqual(masters.read_pgn(masters.path_for('Second')), second)
             self.assertEqual([m['id'] for m in masters.missing()], ['Broken'])
         finally:
             masters.download_masters.CHAMPIONS, masters.download_masters.fetch = saved

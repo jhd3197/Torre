@@ -1,6 +1,24 @@
-import { exportPlay } from './gameExport';
+import { exportLibrary, exportPlay } from './gameExport';
 import { loadPlay, savePlay } from './storage';
 import { fakeServer, START } from '../test/harness';
+
+test.each(['pgn', 'jdm'] as const)('library download preserves %s bytes and reports its PGN size', async format => {
+  const payload = Uint8Array.of(74, 68, 88, 50, 0, 255, 128);
+  const fetchDownload = vi.fn(async () => new Response(payload, { headers: { 'X-Torre-Pgn-Bytes': '2670' } }));
+  vi.stubGlobal('fetch', fetchDownload);
+  const create = vi.fn((_blob: Blob) => 'blob:library');
+  vi.stubGlobal('URL', class extends URL { static createObjectURL = create; static revokeObjectURL = vi.fn(); });
+  const clicked: string[] = [];
+  const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    clicked.push(this.download);
+  });
+  try {
+    expect(await exportLibrary(format)).toEqual({ bytes: payload.length, pgnBytes: 2670 });
+    expect(fetchDownload).toHaveBeenCalledWith('api/library/export.' + format, expect.anything());
+    expect(clicked).toEqual(['games.' + format]);
+    expect(new Uint8Array(await create.mock.calls[0][0].arrayBuffer())).toEqual(payload);
+  } finally { click.mockRestore(); }
+});
 
 test('live download preserves saved timing and uses the correct players and result', async () => {
   const server = fakeServer();

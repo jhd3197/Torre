@@ -35,10 +35,19 @@ def _replace(source, target):
 
 def write_atomic(path, text, encoding='utf-8'):
     """Replace `path` with `text` all at once."""
+    _atomic(path, text, encoding)
+
+
+def write_bytes(path, data):
+    """Replace a binary archive only after the new bytes are flushed."""
+    _atomic(path, data, None)
+
+
+def _atomic(path, text, encoding):
     path = Path(path)
     fd, temporary = tempfile.mkstemp(prefix=f'.{path.name}.', suffix='.tmp', dir=path.parent)
     try:
-        with os.fdopen(fd, 'w', encoding=encoding) as handle:
+        with os.fdopen(fd, 'wb' if encoding is None else 'w', encoding=encoding) as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
@@ -105,25 +114,33 @@ def cached(path, build):
     return memo((os.fspath(path), build), stamp(path), lambda: build(path))
 
 
-def _parse_jsonl(path):
+def _parse_jsonl(path, *, strict=False):
     rows = []
+    library = Path(path).name in ('games.jsonl', 'played.jsonl')
     try:
         with open(path, encoding='utf-8') as handle:
             for line in handle:
                 if not line.strip():
                     continue
                 try:
-                    rows.append(json.loads(line))
+                    row = json.loads(line)
                 except json.JSONDecodeError:
+                    if strict or (library and '"$torre"' in line):
+                        raise
                     continue  # a line cut short by a crash
+                if library and isinstance(row, dict) and '$torre' in row:
+                    from torre.games.library_storage import expand
+                    rows.extend(expand(row))
+                else:
+                    rows.append(row)
     except FileNotFoundError:
         pass
     return rows
 
 
-def read_jsonl(path):
+def read_jsonl(path, *, strict=False):
     """Every record of a JSONL file ([] when it is missing); lines that do not parse are skipped."""
-    return cached(path, _parse_jsonl)
+    return _parse_jsonl(path, strict=True) if strict else cached(path, _parse_jsonl)
 
 
 def _parse_records(path):

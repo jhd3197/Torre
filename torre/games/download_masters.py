@@ -4,11 +4,16 @@ These files are for choosing games only and stay out of git: a game story ships
 just the one game's moves and headers plus our own notes (moves are facts; no
 one's annotations are copied). PGN Mentor's player files carry no annotations.
 
-    python download_masters.py              # every legend in the Hall of Legends
-    python download_masters.py Tal Morphy   # some players (PGN Mentor's file names)
-    python download_masters.py --list       # what is already downloaded
+    python -m torre.games.download_masters              # every legend
+    python -m torre.games.download_masters Tal Morphy   # some players
+    python -m torre.games.download_masters --list       # installed collections
+    python -m torre.games.download_masters --compact --dry-run
+    python -m torre.games.download_masters --compact
+    python -m torre.games.download_masters --restore
 
-Resumable: a player whose PGN is already here is skipped (--force to refetch).
+Existing players are skipped unless you use --force. New downloads use JDM
+when smaller. Compaction replaces PGNs in both master folders after verifying
+that each JDM recovers every original byte. It never touches personal games.
 """
 
 import argparse
@@ -17,9 +22,9 @@ import sys
 import time
 import urllib.request
 import zipfile
-from pathlib import Path
 from torre import paths
 from torre import net
+from torre.games import master_storage
 
 OUT = paths.HOME / 'games' / 'masters'
 SOURCE = 'https://www.pgnmentor.com/players/{name}.zip'
@@ -52,28 +57,53 @@ def main():
     parser.add_argument('players', nargs='*', help='PGN Mentor file names (default: the champions)')
     parser.add_argument('--force', action='store_true', help='download again even if present')
     parser.add_argument('--list', action='store_true', help='list the downloaded files and stop')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--compact', action='store_true', help='replace installed master PGNs with smaller JDM files')
+    mode.add_argument('--restore', action='store_true', help='recover installed master PGNs from portable JDM')
+    parser.add_argument('--dry-run', action='store_true', help='measure compaction without changing any files')
     args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    if args.list:
-        for path in sorted(OUT.glob('*.pgn')):
-            print(f'{path.stem:20} {path.read_bytes().count(b"[Event "):6} games')
+    if args.dry_run and not (args.compact or args.restore):
+        parser.error('--dry-run requires --compact or --restore')
+    if (args.compact or args.restore) and (args.list or args.force or args.players):
+        parser.error('Conversion can only be combined with --dry-run')
+    folders = (OUT, paths.DATA / 'masters' / 'pgn')
+    if args.compact or args.restore:
+        for folder in folders:
+            try:
+                report = master_storage.compact(folder, dry_run=args.dry_run, restore=args.restore)
+            except (OSError, ValueError) as exc:
+                print(f'Could not finish compacting {folder}: {exc}', file=sys.stderr)
+                return 1
+            action = 'Would convert' if args.dry_run else 'Converted'
+            kind = 'archives' if args.restore else 'PGNs'
+            print(f'{folder}: {action} {report["converted"]} {kind}, skipped {report["skipped"]}. '
+                  f'{report["before_bytes"]:,} -> {report["after_bytes"]:,} bytes.')
         return 0
+    if args.list:
+        failed = False
+        for folder in folders:
+            for path in master_storage.files(folder):
+                try:
+                    print(f'{path.name:24} {master_storage.read(path).count(b"[Event "):6} games')
+                except (OSError, ValueError) as exc:
+                    print(f'Cannot read {path}: {exc}', file=sys.stderr)
+                    failed = True
+        return int(failed)
     failed = []
     for i, name in enumerate(args.players or CHAMPIONS):
-        target = OUT / f'{name}.pgn'
-        if target.exists() and not args.force:
+        if not args.force and any(master_storage.find(folder, name) for folder in folders):
             print(f'skip {name} (already here)')
             continue
         if i:
             time.sleep(PAUSE)
         try:
             data = fetch(name)
+            target = master_storage.save(OUT, name, data)
         except Exception as exc:  # one bad file should not stop the rest
             print(f'FAILED {name}: {exc}')
             failed.append(name)
             continue
-        target.write_bytes(data)
-        print(f'{name}: {data.count(b"[Event ")} games')
+        print(f'{target.name}: {data.count(b"[Event ")} games')
     return 1 if failed else 0
 
 

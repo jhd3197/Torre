@@ -5,7 +5,7 @@ playing itself with stops where the reader guesses the move, and a takeaway.
 This script does the chess part; the words are written by hand afterwards.
 
     python game_story.py find Morphy --opponent Duke --year 1858
-        games in games/masters/Morphy.pgn matching the filters, numbered
+        games in Morphy's downloaded collection matching the filters, numbered
     python game_story.py moments Morphy 42
         Stockfish's key moments of game 42: moves where only one move works
     python game_story.py skeleton Morphy 42 morphy-opera-house --unit "Paul Morphy" --order 1
@@ -16,19 +16,19 @@ winner that was Stockfish's choice and much better than the next best one.
 """
 
 import argparse
+import io
 import json
 import sys
-from pathlib import Path
 
 import chess
 import chess.engine
 import chess.pgn
 
 from torre.analysis.engine_service import ENGINE_PATH
+from torre.games import masters
 from torre import paths
 
 ROOT = paths.REPO
-MASTERS = ROOT / 'games' / 'masters'
 LESSONS = paths.LESSONS
 MATE = 100_000
 GAP = 150          # centipawns between the best and the second-best move for a "only move"
@@ -37,10 +37,11 @@ SPACING = 4        # plies between two chosen moments
 
 
 def games(player):
-    path = MASTERS / f'{player}.pgn'
-    if not path.exists():
-        sys.exit(f'{path} is missing: run python download_masters.py {player}')
-    with path.open(encoding='latin-1') as handle:
+    try:
+        text = masters.read_pgn(masters.path_for(player))
+    except masters.MasterError as exc:
+        sys.exit(f'{exc} Run python -m torre.games.download_masters {player}')
+    with io.StringIO(text) as handle:
         while (game := chess.pgn.read_game(handle)) is not None:
             yield game
 

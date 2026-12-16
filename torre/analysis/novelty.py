@@ -18,7 +18,7 @@ def _plain(san):
 def _lines(path, mtime):
     # Sorted SAN strings keep one entry per game, not millions of prefix nodes.
     lines = set()
-    text = path.read_text(encoding='utf-8', errors='replace')
+    text = masters.read_pgn(path)
     for headers, moves in masters._games(text):
         if headers.get('FEN') or headers.get('SetUp') == '1':
             continue
@@ -48,22 +48,21 @@ def first_departure(sans):
     line = _plain(' '.join(sans)) + ' '
     known, available = 0, False
     try:
-        for folder in masters._folders():
-            for path in folder.glob('*.pgn'):
-                lines = _lines(path, path.stat().st_mtime_ns)
-                if not lines:
-                    continue
-                available = True
-                index = bisect_left(lines, line)
-                for candidate in lines[max(0, index - 1):index + 1]:
-                    length = 0
-                    for a, b in zip(line, candidate):
-                        if a != b:
-                            break
-                        length += a == ' '
-                    known = max(known, length)
-                    if known == len(sans):
-                        return None
-    except OSError:
+        for path in masters.collections():
+            lines = _lines(path, path.stat().st_mtime_ns)
+            if not lines:
+                continue
+            available = True
+            index = bisect_left(lines, line)
+            for candidate in lines[max(0, index - 1):index + 1]:
+                length = 0
+                for a, b in zip(line, candidate):
+                    if a != b:
+                        break
+                    length += a == ' '
+                known = max(known, length)
+                if known == len(sans):
+                    return None
+    except (OSError, masters.MasterError):
         return None
     return known + 1 if available else None

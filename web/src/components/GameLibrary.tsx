@@ -5,6 +5,7 @@ import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
 import { FIRST_PAGE, resultOf, type GameFilter, type GamePage } from '../lib/gameLibrary';
 import { useGameData } from '../state/AppData';
+import { LibraryTools } from './LibraryTools';
 import type { GameSummary } from '../types';
 
 const MORE = 12;
@@ -84,6 +85,7 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
         <label className="search"><span>⌕</span><input id="search" placeholder={t('library.searchPlaceholder')} aria-label={t('library.searchLabel')}
           value={search} onChange={e => update(e.target.value, filter)} /></label>
       </div>
+      <LibraryTools />
       <div className="library-filters">
         {(['all', 'win', 'loss', 'draw'] as GameFilter[]).map(key => (
           <button key={key} type="button" className={filter === key ? 'active' : ''} aria-pressed={filter === key}

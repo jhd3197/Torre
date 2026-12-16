@@ -15,6 +15,34 @@ const cards = () => screen.queryAllByRole('link', { name: /Replay game against/ 
 const more = () => screen.getByRole('button', { name: 'Show more games' });
 const search = () => screen.getByLabelText('Search games by opponent');
 
+test('library actions include bot games when the imported game list is empty', async () => {
+  const server = fakeServer();
+  server.on('api/library/export.jdm', () => { throw new Error('No saved games to export.'); });
+  server.on('api/import/status', () => ({ phase: 'idle' }));
+  renderAt('/games');
+  const download = await screen.findByRole('button', { name: 'Export JDM' });
+  expect(screen.getByRole('button', { name: 'Export PGN' })).toBeEnabled();
+  fireEvent.click(download);
+  expect(await screen.findByRole('alert')).toHaveTextContent('No saved games to export.');
+  fireEvent.click(screen.getByRole('link', { name: 'Import PGN or JDM' }));
+  expect(await screen.findByRole('radio', { name: /PGN file or JDM/ })).toHaveAttribute('aria-checked', 'true');
+});
+
+test('compact asks before rewriting, reports measured savings and does not follow the library filter', async () => {
+  const server = fakeServer();
+  server.on('api/games', () => page);
+  server.on('api/library/compact', () => ({ beforeBytes: 8500, afterBytes: 2000, games: 42 }));
+  renderAt('/games');
+  fireEvent.click(await screen.findByRole('button', { name: 'Compact library' }));
+  expect(screen.getByText('torre compact --restore')).toBeVisible();
+  fireEvent.click(screen.getByText('Cancel'));
+  expect(server.calls.some(c => c.path === 'api/library/compact')).toBe(false);
+  fireEvent.click(screen.getByText('Compact library'));
+  fireEvent.click(screen.getByText('Compact now'));
+  expect(await screen.findByText(/Saved 6.5 kB across 42 games/)).toBeVisible();
+  expect(server.calls.find(c => c.path === 'api/library/compact')?.body).toEqual({});
+});
+
 test('the first six games arrive once, then Show more requests only the next twelve', async () => {
   const server = fakeServer();
   const archiveCalls = () => server.calls.filter(c => c.path === 'api/games');

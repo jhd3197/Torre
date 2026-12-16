@@ -1,4 +1,4 @@
-"""Legend bots: players built from a master's own games (games/masters/<id>.pgn).
+"""Legend bots: players built from a master's own games in JDM or PGN.
 
 A legend opens with the moves that player actually chose. Every position reached in
 the first BOOK_PLIES of their games, with them to move, maps to the moves they played
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import chess
 
-from torre.games import download_masters
+from torre.games import download_masters, master_storage
 from torre.server import jobs
 from torre import paths
 log = logging.getLogger(__name__)
@@ -93,6 +93,7 @@ def use_data_dir(path):
     with _LOCK:
         DATA_DIR = Path(path)
         _books.clear()
+        _summaries.clear()
 
 
 def _folders():
@@ -108,9 +109,27 @@ def _valid_id(master_id):
 def path_for(master_id):
     master_id = _valid_id(master_id)
     for folder in _folders():
-        if (folder / f'{master_id}.pgn').is_file():
-            return folder / f'{master_id}.pgn'
+        path = master_storage.find(folder, master_id)
+        if path is not None:
+            return path
     raise MasterError(f'Unknown master: {master_id}.')
+
+
+def collections():
+    """Prefer the installed collection over a second download of that player."""
+    seen = set()
+    for folder in _folders():
+        for path in master_storage.files(folder):
+            if path.stem not in seen:
+                seen.add(path.stem)
+                yield path
+
+
+def read_pgn(path):
+    try:
+        return master_storage.text(path)
+    except (OSError, ValueError) as exc:
+        raise MasterError(f'Cannot read {path.name}: {exc}') from exc
 
 
 def _games(text):
@@ -164,7 +183,7 @@ def summary(master_id):
         cached = _summaries.get(master_id)
         if cached and cached[0] == mtime:
             return cached[1]
-    text = path.read_text(encoding='utf-8', errors='replace')
+    text = read_pgn(path)
     surname, name = _identity(text)
     games, record, elos, years = 0, Counter(), [], []
     for headers, _ in _games(text):
@@ -194,11 +213,8 @@ def summary(master_id):
 
 def available():
     """A summary for every master PGN on disk, best known first."""
-    found, seen = [], set()
-    for path in sorted(p for folder in _folders() if folder.is_dir() for p in folder.glob('*.pgn')):
-        if path.stem in seen:
-            continue
-        seen.add(path.stem)
+    found = []
+    for path in collections():
         try:
             info = summary(path.stem)
         except (MasterError, OSError):
@@ -214,7 +230,7 @@ def position_key(board):
 
 
 def _build(master_id, path):
-    text = path.read_text(encoding='utf-8', errors='replace')
+    text = read_pgn(path)
     surname, _ = _identity(text)
     book, games = {}, []
     first_white, first_black = Counter(), Counter()
@@ -309,11 +325,9 @@ def download(master_id):
         raise MasterError(f'Unknown master: {master_id}.')
     try:
         data = download_masters.fetch(master_id)
+        master_storage.save(DATA_DIR / 'masters' / 'pgn', master_id, data)
     except Exception as exc:
         raise MasterError(f'Could not download {master_id} from PGN Mentor: {exc}')
-    folder = DATA_DIR / 'masters' / 'pgn'
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f'{master_id}.pgn').write_bytes(data)
     return summary(master_id)
 
 
@@ -368,8 +382,10 @@ def fill_status():
 
 
 def start_fill():
-    """Fill in the background, unless CHESS_NO_LEGEND_DOWNLOAD is set, nothing is missing, or it already runs."""
-    if os.environ.get('CHESS_NO_LEGEND_DOWNLOAD') or not missing():
+    """Check filenames at startup. Don't decompress the whole collection to launch a studio."""
+    if os.environ.get('CHESS_NO_LEGEND_DOWNLOAD'):
+        return
+    if {path.stem for path in collections()}.issuperset(download_masters.CHAMPIONS):
         return
     with contextlib.suppress(jobs.JobBusy):
         FILL.start()

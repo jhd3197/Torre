@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { MoreMenu, TopbarSlot } from '../components/TopbarSlot';
 import { GameLibrary } from '../components/GameLibrary';
+import { LibraryTools } from '../components/LibraryTools';
 import { AnalysisBanner } from '../components/AnalysisBanner';
 import { GameReview } from '../components/CoachExplain';
 import { GameRecap, recapKey, recapWillPlay } from '../components/GameRecap';
@@ -117,6 +118,7 @@ export function GamesIndex() {
     <div className="page-empty">
       <h2>{t('index.emptyTitle')}</h2>
       <p>{t('index.emptyBody')}</p>
+      <LibraryTools />
       <Link className="button primary" to="/play/bots">{t('index.play')}</Link>
       <GameLinkForm />
     </div>
@@ -315,6 +317,10 @@ export function GamePage() {
       {record && (
         <a role="menuitem" id="export-pgn" download href={`api/games/${encodeURIComponent(String(record.id))}/pgn`}
           title={analysis ? t('game.exportTitleAnalyzed') : t('game.exportTitlePlain')}>{t('game.exportPgn')}</a>
+      )}
+      {record && (
+        <a role="menuitem" id="export-jdm" download href={`api/games/${encodeURIComponent(String(record.id))}/jdm`}
+          title={analysis ? t('game.exportTitleAnalyzed') : t('game.exportTitlePlain')}>{t('game.exportJdm')}</a>
       )}
       {record && (
         <a role="menuitem" download href={`api/games/${encodeURIComponent(String(record.id))}/export`}

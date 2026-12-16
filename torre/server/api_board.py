@@ -17,7 +17,7 @@ from torre.analysis import engines
 from torre.coaching import explain
 from torre.analysis import game_stats
 from torre import jsonio
-from torre.games import masters
+from torre.games import library_storage, masters
 from torre.learning import puzzles
 from torre.analysis import scoring
 from torre.server.routes import BadRequest, Conflict, NotFound, Response, Routes, Unavailable, need
@@ -408,7 +408,7 @@ def record_played(payload):
     if not game_id:
         raise ValueError('"gameId" is required.')
     path = appdata.DATA_DIR / 'played.jsonl'
-    with PLAYED_LOCK:
+    with PLAYED_LOCK, library_storage.writer(path.parent):
         if any(row.get('id') == game_id for row in jsonio.read_jsonl(path) if isinstance(row, dict)):
             return False
         record = {'id': game_id, 'date': puzzles.now_utc().strftime('%Y.%m.%d'), 'user_color': payload['playerColor'],

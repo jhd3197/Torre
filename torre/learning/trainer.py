@@ -134,7 +134,7 @@ def _master_games(master_id):
         cached = _listings.get(master_id)
         if cached and cached[0] == mtime:
             return cached[1]
-    text = path.read_text(encoding='utf-8', errors='replace')
+    text = masters.read_pgn(path)
     surname, _ = masters._identity(text)
     games = [(headers, movetext, masters._who(headers, surname)) for headers, movetext in masters._games(text)]
     games = [g for g in games if g[2]]

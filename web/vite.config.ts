@@ -35,6 +35,7 @@ const devBase: Plugin = {
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? './' : '/',
   plugins: [react(), devBase, shipLocales],
+  resolve: { alias: { '#jdm-reader': resolve(import.meta.dirname, 'src/vendor/jdm/jdm.js') } },
   build: {
     outDir: '../torre/ui',
     emptyOutDir: true,
