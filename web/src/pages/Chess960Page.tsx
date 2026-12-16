@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'rea
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import { NavIcon } from '../components/NavIcon';
 import { usePlanning } from '../hooks/usePlanning';
 import { useSounds } from '../hooks/useSounds';
 import { useShare } from '../hooks/useShare';
@@ -258,7 +259,7 @@ export function Chess960Page() {
 
   return <div className="shuffle">
     <header className="shuffle-top">
-      <Link to="/play/bots">‹ {tr('Bots','Bots')}</Link>
+      <Link to="/play/bots"><NavIcon to="previous" size={20} />Bots</Link>
       <h1>Chess960 <span>#{seed}</span></h1>
       <button type="button" onClick={openLibrary} disabled={busy || dirty}>{tr('Saved','Guardadas')}</button>
     </header>
@@ -277,15 +278,16 @@ export function Chess960Page() {
           <small>{dirty ? tr('Saving…','Guardando…') : saved ? tr('Saved','Guardada') : tr('Unrated','Sin puntos')}</small>
         </div>
         <div className="shuffle-history">
-          <button disabled={busy || !ply} aria-label={tr('Previous move','Jugada anterior')} onClick={() => jump(ply-1)}>‹</button>
+          <button disabled={busy || !ply} aria-label={tr('Previous move','Jugada anterior')} onClick={() => jump(ply-1)}><NavIcon to="previous" size={21} /></button>
           <div>
-            <button disabled={busy || !game?.moves.length} aria-current={ply===0} onClick={() => jump(0)}>{tr('Start','Inicio')}</button>
+            {!game?.moves.length ? <span>{tr('Tap or drag a piece to start','Toca o arrastra una pieza')}</span>
+              : <button disabled={busy} aria-current={ply===0} onClick={() => jump(0)}>{tr('Start','Inicio')}</button>}
             {game?.moves.map((move,i) => <button key={i} ref={ply === i+1 ? currentMove : null}
               disabled={busy} aria-current={ply === i+1} onClick={() => jump(i+1)}>
               {i%2 === 0 ? (1+i/2)+'. ' : ''}{move.san}
             </button>)}
           </div>
-          <button disabled={busy || !past} aria-label={tr('Next move','Siguiente jugada')} onClick={() => jump(ply+1)}>›</button>
+          <button disabled={busy || !past} aria-label={tr('Next move','Siguiente jugada')} onClick={() => jump(ply+1)}><NavIcon to="next" size={21} /></button>
         </div>
         {!sheet && alert}
         {error && !sheet && (dirty || awaitingBot || !game) && <button onClick={() => {

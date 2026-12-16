@@ -40,7 +40,7 @@
     justify-content: space-between;
   }
   .shuffle-top { min-height: 58px; margin-bottom: 10px; }
-  .shuffle-top a { padding: 12px 0; }
+  .shuffle-top a { display: inline-flex; align-items: center; min-height: 44px; gap: 3px; }
   .shuffle-grid {
     display: grid;
     grid-template-columns: minmax(0, var(--board-size)) minmax(304px, 34%);
@@ -57,7 +57,7 @@
   .shuffle-actions { flex-wrap: wrap; }
   .shuffle-actions button { flex: auto; font-size: $fs-md; padding-inline: 10px; }
   .secondary button { border: 0; background: transparent; }
-  .shuffle-history > button { font-size: $fs-2xl; min-width: 44px; padding: 0; }
+  .shuffle-history > button { display: grid; place-items: center; min-width: 44px; padding: 0; }
   .shuffle-history > div {
     display: flex;
     position: relative;
@@ -66,6 +66,7 @@
     overflow-x: auto;
     scrollbar-width: thin;
     white-space: nowrap;
+    span { margin: auto; white-space: normal; color: var(--muted); text-align: center; font-size: $fs-md; }
     button { flex: none; font-size: $fs-md; }
   }
   .shuffle-line, .shuffle-castle {
@@ -97,9 +98,10 @@
     textarea { width: 100%; font-family: $font-mono; font-size: $fs-md; margin-bottom: 14px; }
   }
 
-  @include down(md) {
+  @media (max-width: 740px), (orientation: portrait) and (max-width: 1024px) {
     .shuffle-grid { display: flex; flex-direction: column; gap: 6px; }
     .shuffle-table { width: min(100vw, max(320px, 100svh - 275px)); flex-shrink: 0; }
+    @media (min-width: 741px) { .shuffle-table { max-width: 100%; } }
     .shuffle-panel { width: min(100%, 550px); gap: 7px; }
     .shuffle-top { min-height: 48px; margin-bottom: 0; font-size: $fs-md; }
     h1 { font-size: $fs-xl; }
@@ -109,5 +111,57 @@
     .shuffle-actions button { padding-inline: 7px; font-size: $fs-sm; }
     .shuffle-castle { padding-block: 6px; font-size: $fs-sm; }
     .board { border-radius: 0; }
+  }
+  @media (orientation: portrait) and (max-height: 720px) {
+    .shuffle-grid, .shuffle-panel { gap: 4px; }
+    .shuffle-castle { order: 1; }
+    .secondary { order: 2; }
+  }
+  @media (orientation: portrait) and (min-width: 741px) and (max-width: 1024px) {
+    .shuffle-table { width: min(100%, calc(100svh - 330px)); }
+    .shuffle-panel { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 18px; }
+    .shuffle-status, .shuffle-line, .shuffle-panel > [role=alert] { grid-column: 1 / -1; }
+    .shuffle-history { min-width: 0; }
+    .shuffle-castle { grid-column: 1; grid-row: 3; }
+    .shuffle-actions { grid-column: 2; grid-row: 2; }
+    .secondary { grid-row: 3; align-items: start; }
+  }
+}
+
+// Keep the entire drag surface visible while the controls scroll beside it.
+@media (orientation: landscape) and (max-height: 540px) {
+  .shell main:has(.shuffle) {
+    padding: 0;
+    .rail-menubar { display: none; }
+  }
+  .shuffle {
+    display: grid;
+    grid-template-columns: minmax(0, min(50%, 100svh - 52px)) minmax(0, 400px);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-content: center;
+    height: 100svh;
+    padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+    column-gap: 12px;
+    .shuffle-grid { display: contents; }
+    .shuffle-table {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      width: 100%;
+      align-self: center;
+    }
+    .shuffle-player { padding: 0; min-height: 26px; font-size: $fs-sm; gap: 5px; }
+    .shuffle-player img { width: 22px; height: 22px; }
+    .shuffle-top { grid-column: 2; margin: 0; font-size: $fs-sm; min-height: 48px; gap: 4px; }
+    h1 { font-size: $fs-lg; }
+    .shuffle-panel {
+      grid-column: 2;
+      gap: 6px;
+      overflow-y: auto;
+      align-content: start;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .shuffle-status { font-size: $fs-base; }
+    .shuffle-castle { padding: 6px; font-size: $fs-sm; }
+    .shuffle-actions button { padding-inline: 6px; font-size: $fs-sm; }
   }
 }
