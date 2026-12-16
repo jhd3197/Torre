@@ -1,5 +1,6 @@
 """The archive overview is independent of the visible page and its filters."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,6 +63,17 @@ class GameLibraryTests(unittest.TestCase):
         self.assertEqual([g['id'] for g in data['games']], [5])
         self.assertEqual(page(result='draw')['matched'], 7)
         self.assertEqual(page(q='absent')['matched'], 0)
+
+    def test_atomic_replacement_with_equal_size_and_time(self):
+        before = page()
+        timestamp = self.path.stat().st_mtime_ns
+        replacement = self.path.with_suffix('.tmp')
+        replacement.write_bytes(self.path.read_bytes().replace(b'King', b'Pawn'))
+        os.utime(replacement, ns=(timestamp, timestamp))
+        replacement.replace(self.path)
+        after = page()
+        self.assertNotEqual(after['revision'], before['revision'])
+        self.assertEqual(after['games'][0]['opponent'], 'Pawn')
 
     def test_cached_order_is_rebuilt_after_import(self):
         with patch.object(appdata, 'records', wraps=appdata.records) as records:

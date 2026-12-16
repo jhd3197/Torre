@@ -1,6 +1,7 @@
 """Routes for the game archive: listing and opening games, downloads, importing, the background
 analysis, Insights and Stats, and the first-run setup."""
 import contextlib
+import hashlib
 import io
 import json
 import logging
@@ -78,7 +79,8 @@ def _library_snapshot(path):
                     newest = day
                 if not rated or (day and newest and day < newest - 30):
                     rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
-    return records, {'counts': counts, 'form': form, 'rated': rated}, f'{revision[0]}-{revision[1]}' if revision else '0'
+    token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if revision else '0'
+    return records, {'counts': counts, 'form': form, 'rated': rated}, token
 
 
 def _page_arg(params, key, default, minimum, maximum=None):

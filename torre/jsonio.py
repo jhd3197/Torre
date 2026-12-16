@@ -4,7 +4,7 @@ write_atomic / write_json replace a file in one step (a temporary file in the sa
 os.replace), so a crash mid-write leaves the old file whole instead of a truncated one.
 
 cached(path, build) runs build(path) once per version of the file, a version being its
-(mtime_ns, size); read_jsonl is the cached reader for the JSONL archives. A cached value is
+timestamps, size and file identity. read_jsonl caches the JSONL archives. A cached value is
 shared by every caller: treat it as read-only.
 """
 import contextlib
@@ -68,12 +68,12 @@ def read_dict(path):
 
 
 def stamp(path):
-    """(mtime_ns, size) of a file, or None when it does not exist."""
+    """Catch equal-length atomic replacements even within one filesystem clock tick."""
     try:
         info = os.stat(path)
     except (FileNotFoundError, NotADirectoryError):
         return None
-    return info.st_mtime_ns, info.st_size
+    return info.st_mtime_ns, info.st_size, info.st_ino, info.st_ctime_ns
 
 
 _values = {}  # key -> (stamp, value)
