@@ -202,7 +202,8 @@ def view(raw, lang='en'):
     return {'id': raw['id'], 'fen': fen, 'setup': line[0], 'moves': line[1:], 'rating': raw['rating'],
             'mate': board.is_checkmate(),
             'themes': [{'slug': TAG_TO_SLUG[t], 'title': theme_title(TAG_TO_SLUG[t], lang)} for t in tags if t in TAG_TO_SLUG],
-            'game': raw.get('game')}
+            'game': raw.get('game'),
+            **({'defense': raw['defense']} if 'defense' in raw and 'myGames' in tags else {})}
 
 
 # ── Progress ──────────────────────────────────────────────────────────────

@@ -55,6 +55,50 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(my_puzzles.only_move(top((None, 2), (None, 3))))  # two ways to mate
 
 
+class DefenseTests(unittest.TestCase):
+    # Positions from the bundled LmWls and 0ND1s puzzles, with a different game continuation.
+    WHITE = '[SetUp "1"]\n[FEN "r4rk1/pp3ppp/2n2n2/3p4/6b1/2NNPBb1/PPPBK1Pq/R2Q3R b - - 5 17"]\n\n17... Bxf3+ 18. Kf1 *'
+    BLACK = '[SetUp "1"]\n[FEN "8/R2Qbr2/5p2/2q1kp2/2B1p3/5p2/1PP2P1P/7K w - - 5 39"]\n\n39. Qe6+ Kd4 *'
+
+    def test_both_colors_get_exactly_one_defense_and_every_refutation_is_mate(self):
+        for color, pgn, played, safe in [('white', self.WHITE, 'Kf1', 'e2f3'), ('black', self.BLACK, 'Kd4', 'e5f4')]:
+            with self.subTest(color=color):
+                rec = {**GAME, 'user_color': color, 'pgn': pgn}
+                [item] = my_puzzles.mine_game(None, rec, {})
+                view = puzzles.view(item)
+                self.assertEqual(item['origin']['kind'], 'defense')
+                self.assertEqual(view['defense']['played'], played)
+                self.assertFalse(view['mate'])
+                self.assertIsNone(view['game'])
+                self.assertNotIn('origin', view)
+                self.assertEqual([m['uci'] for m in view['moves']], [safe])
+                board = chess.Board(view['fen'])
+                board.push_uci(view['setup']['uci'])
+                for move in list(board.legal_moves):
+                    san = board.san(move)
+                    board.push(move)
+                    if move.uci() == safe:
+                        self.assertNotIn(san, view['defense']['mates'])
+                        self.assertFalse(any(board.san(reply).endswith('#') for reply in board.legal_moves))
+                    else:
+                        board.push_san(view['defense']['mates'][san])
+                        self.assertTrue(board.is_checkmate())
+                        board.pop()
+                    board.pop()
+
+    def test_not_an_opponent_mistake_a_found_defense_or_a_choice_with_multiple_escapes(self):
+        for pgn, color in [(self.WHITE, 'black'), (self.WHITE.replace('Kf1', 'Kxf3'), 'white'),
+                           ('1. f3 e5 2. g4 *', 'white')]:
+            self.assertEqual(my_puzzles.mine_game(None, {**GAME, 'pgn': pgn, 'user_color': color}, {}), [])
+
+    def test_same_blunder_does_not_also_generate_an_engine_puzzle(self):
+        rec = {**GAME, 'pgn': self.WHITE}
+        analysis = {'evals': [[0, None], [0, None], [None, -1]]}
+        self.assertEqual(my_puzzles.candidates(rec, analysis), [('punish', 1)])
+        [item] = my_puzzles.mine_game(None, rec, analysis)
+        self.assertEqual(item['origin']['kind'], 'defense')
+
+
 class MineTests(unittest.TestCase):
     def test_mine_game_builds_a_pack_puzzle(self):
         [item] = my_puzzles.mine_game(FakeEngine(), GAME, ANALYSIS)
