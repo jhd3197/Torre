@@ -84,7 +84,9 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
     previous.current = pieces;
     if (!before || !pieces || !shownMove) return;
     const from = shownMove.slice(0, 2), to = shownMove.slice(2, 4);
-    if (!before[from] || pieces[from] || !pieces[to]) return;
+    const castle960 = board?.variant === 'chess960' && before[from]?.toLowerCase() === 'k'
+      && before[to]?.toLowerCase() === 'r' && isCastleGesture({ pieces: before }, from, to);
+    if (!castle960 && (!before[from] || pieces[from] || !pieces[to])) return;
     const method = input.current?.move === shownMove ? input.current.method : null;
     input.current = null;
     if (animation === 'off' || motionReduced() || method === 'keyboard') return;
@@ -99,10 +101,18 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
       img.animate([{ transform, zIndex: 4 }, { transform: 'none', zIndex: 4 }],
         { duration: landing ? 95 : duration, easing: 'cubic-bezier(.2,.7,.25,1)' });
     }
+    if (castle960) {
+      const king = (to > from ? 'g' : 'c') + from[1], rook = (to > from ? 'f' : 'd') + from[1];
+      if (pieces[king] === before[from] && pieces[rook] === before[to]) {
+        if (king !== from) travel(from, king);
+        if (rook !== to) travel(to, rook);
+      }
+      return;
+    }
     travel(from, to, method && typeof method === 'object' ? method.landing : undefined);
-    const rook = castlingRook(before[from], shownMove);
+    const rook = board?.variant !== 'chess960' && castlingRook(before[from], shownMove);
     if (rook) travel(rook[0], rook[1]);
-  }, [pieces, shownMove, flipped, animation]);
+  }, [pieces, shownMove, flipped, animation, board?.variant]);
 
   const turn = board?.turn ?? 'white';
   const canPick = (square: string) => {
@@ -153,9 +163,10 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
 
   /** Say which rule a refused move breaks (a pin, a check, how the piece moves), and shake the piece. */
   async function explainIllegal(from: string, to: string) {
-    if (!board) return;
+    if (board == null) return;
     setShake(from);
     setTimeout(() => setShake(current => current === from ? null : current), 450);
+    if (board.variant === 'chess960') return;
     try {
       const why = await api<IllegalMove>('api/illegal', { initialFen: board.fen, from, to });
       if (!why.reason) return;
@@ -256,7 +267,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
             return (
               <button key={square} type="button" className={classes} data-square={square} aria-label={describePiece(piece, square)}
                 aria-pressed={marked === square} draggable={false}
-                data-castle={castle ? castle[2] === 'c' ? 'O-O-O' : 'O-O' : undefined}
+                data-castle={castle ? (board.castles?.find(c => c.uci === castle)?.kingTo[0] ?? castle[2]) === 'c' ? 'O-O-O' : 'O-O' : undefined}
                 data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : control}
                 aria-description={control} data-heat={tint && tint.kind !== 'neutral' ? tint.kind : undefined}
                 style={tint && tint.kind !== 'neutral' ? { ['--heat-alpha' as string]: String(0.23 + tint.strength * 0.08) } : undefined}>

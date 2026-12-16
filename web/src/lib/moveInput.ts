@@ -2,7 +2,7 @@
 // "Rad1", "e8=Q", "O-O") or a UCI pair ("e2e4"), matched against the position's legal moves.
 import type { BoardState } from '../types';
 
-type Position = Pick<BoardState, 'pieces' | 'legal' | 'turn'>;
+type Position = Pick<BoardState, 'pieces' | 'legal' | 'turn' | 'variant' | 'castles'>;
 
 const SAN = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/;
 
@@ -23,6 +23,10 @@ export function typedMove(board: Position, input: string, lang = 'en'): string |
     return uci.length === 4 && board.legal.includes(`${uci}q`) ? `${uci}q` : null;
   }
   if (/^O-O(-O)?$/i.test(text)) {
+    if (board.variant === 'chess960') {
+      const target = text.length > 3 ? 'c' : 'g';
+      return board.castles?.find(c => c.kingTo[0] === target && board.legal.includes(c.uci))?.uci ?? null;
+    }
     const rank = board.turn === 'white' ? '1' : '8';
     const move = `e${rank}${text.length > 3 ? 'c' : 'g'}${rank}`;
     return board.pieces[`e${rank}`]?.toLowerCase() === 'k' && board.legal.includes(move) ? move : null;

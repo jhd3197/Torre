@@ -8,6 +8,9 @@ the GitHub release's notes.
 
 ### Added
 
+- **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.
+  Move the king onto its rook to castle. Save and resume games, review moves, or exchange PGNs.
+
 - **See why a move stood out with 17 new review badges.** Spot traps, quiet defenses and
   rushed mistakes on the board and in the move list. Hasty needs recorded move times.
   Novel marks a departure from the move orders in your downloaded master games.

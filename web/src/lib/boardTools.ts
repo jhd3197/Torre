@@ -3,7 +3,7 @@ import i18n from '../i18n';
 import type { BoardState, SquareControl } from '../types';
 
 type Pieces = Pick<BoardState, 'pieces'>;
-type WithLegal = Pieces & Pick<BoardState, 'legal'>;
+type WithLegal = Pieces & Pick<BoardState, 'legal' | 'castles' | 'variant'>;
 
 export interface Mark { from: string; to: string; kind?: 'move' | 'note' | 'circle' }
 
@@ -22,10 +22,18 @@ export function placedPieces(board: WithLegal, move: string) {
   const piece = board.pieces[from];
   if (!piece || !board.legal.includes(move)) return board.pieces;
   const pieces = { ...board.pieces };
+  const castle = board.castles?.find(c => c.uci === move);
   delete pieces[from];
+  if (castle) {
+    // Lift both pieces before placing either. One can stay put or finish on the other's square.
+    delete pieces[to];
+    pieces[castle.kingTo] = piece;
+    pieces[castle.rookTo] = board.pieces[to];
+    return pieces;
+  }
   if (piece.toLowerCase() === 'p' && from[0] !== to[0] && !pieces[to]) delete pieces[to[0] + from[1]];
   pieces[to] = move[4] ? (isWhite(piece) ? move[4].toUpperCase() : move[4]) : piece;
-  const rook = castlingRook(piece, move);
+  const rook = board.variant !== 'chess960' && castlingRook(piece, move);
   if (rook) {
     pieces[rook[1]] = pieces[rook[0]];
     delete pieces[rook[0]];
@@ -41,6 +49,9 @@ export function castleMove(board: WithLegal, from: string, to: string): string |
   if (pair !== 'kr' && pair !== 'rk') return null;
   const king = a.toLowerCase() === 'k' ? from : to;
   const rook = a.toLowerCase() === 'r' ? from : to;
+  if (board.variant === 'chess960') {
+    return board.castles?.find(c => c.uci === king + rook && board.legal.includes(c.uci))?.uci ?? null;
+  }
   const rank = isWhite(a) ? '1' : '8';
   if (king !== 'e' + rank || !['a' + rank, 'h' + rank].includes(rook)) return null;
   const move = king + (rook[0] === 'h' ? 'g' : 'c') + rank;
@@ -70,7 +81,7 @@ export function plan(board: Partial<BoardState> & Pieces, from: string, to: stri
   if (!board.pieces[from]) return freeform ? { allowed: true, kind: 'note' }
     : { allowed: false, reason: i18n.t('board:plan.startOnPiece') };
   const targets = board.plans?.[from] ?? (board.legal ?? []).filter(m => m.startsWith(from)).map(m => m.slice(2, 4));
-  return targets.includes(to) || castleMove({ pieces: board.pieces, legal: board.legal ?? [] }, from, to)
+  return targets.includes(to) || castleMove({ ...board, legal: board.legal ?? [] }, from, to)
     ? { allowed: true, kind: 'move' }
     : { allowed: false, reason: i18n.t('board:plan.illegal') };
 }

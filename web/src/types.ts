@@ -5,7 +5,11 @@ export type Color = 'white' | 'black';
 
 export interface SquareControl { white: string[]; black: string[] }
 
+export interface Castle { uci: string; kingTo: string; rookTo: string }
+
 export interface BoardState {
+  variant?: 'chess960';
+  castles?: Castle[];
   fen: string;
   turn: Color;
   pieces: Record<string, string>;
