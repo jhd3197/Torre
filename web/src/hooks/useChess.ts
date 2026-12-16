@@ -27,7 +27,7 @@ export function fetchPosition(initialFen: string, moves: string[], signal?: Abor
   const cached = positionCache.get(key);
   if (cached) return Promise.resolve(cached);
   return api<BoardState>('api/position', { initialFen, moves }, signal).then(board => {
-    remember(positionCache, key, board);
+    if (!signal?.aborted) remember(positionCache, key, board);
     return board;
   });
 }
@@ -42,16 +42,24 @@ export function usePosition(initialFen: string, moves: Move[], enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     const cached = positionCache.get(key);
-    if (cached) { setState({ key, board: cached, error: null }); return; }
+    if (cached) {
+      // Keep the last visible board as the fallback for the next uncached position.
+      setState(s => s.key === key && s.board === cached && s.error === null ? s : { key, board: cached, error: null });
+      return;
+    }
     const controller = new AbortController();
     fetchPosition(initialFen, splitMoves(line), controller.signal)
-      .then(board => setState({ key, board, error: null }))
+      .then(board => { if (!controller.signal.aborted) setState({ key, board, error: null }); })
       .catch(error => { if (!controller.signal.aborted) setState(s => ({ ...s, key, error: (error as Error).message })); });
     return () => controller.abort();
   }, [key, initialFen, line, enabled]);
 
   if (!enabled) return { board: null, current: false, error: null };
-  return { board: state.board, current: state.key === key && !!state.board, error: state.error };
+  // Show a validated move or takeback on the first render, before effects run.
+  const cached = positionCache.get(key);
+  if (cached) return { board: cached, current: true, error: null };
+  const matches = state.key === key;
+  return { board: state.board, current: matches && !!state.board && state.error === null, error: matches ? state.error : null };
 }
 
 export type EngineStatus = 'off' | 'pending' | 'ready' | 'error';
@@ -136,8 +144,16 @@ export const coachCheck = (initialFen: string, moves: Move[], move: string) =>
   api<MoveJudgement & { best: { uci: string; san: string } | null }>('api/coach/check', { initialFen, moves: moves.map(m => m.uci), move });
 
 /** Validate and play a move on the server; returns the new state and its SAN. */
-export const playMove = (initialFen: string, moves: Move[], uci: string, signal?: AbortSignal) =>
-  api<BoardState & { san: string; uci: string }>('api/move', { initialFen, moves: moves.map(m => m.uci), move: uci }, signal);
+export async function playMove(initialFen: string, moves: Move[], uci: string, signal?: AbortSignal) {
+  const line = moves.map(m => m.uci);
+  const played = await api<BoardState & { san: string; uci: string }>('api/move', { initialFen, moves: line, move: uci }, signal);
+  // A full move response already has the next position. Leave partial responses to api/position.
+  if (!signal?.aborted && played?.uci === uci && played.fen && played.turn && played.pieces &&
+      Array.isArray(played.legal) && played.plans && played.control) {
+    remember(positionCache, keyOf(initialFen, [...line, uci]), played);
+  }
+  return played;
+}
 
 /** Stockfish's view of a lesson move that is not the listed one: as good, or worse, with the line that answers it. */
 export interface MoveJudgement {

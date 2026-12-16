@@ -51,6 +51,83 @@ test('with dragging off, pieces cannot be picked up by dragging', () => {
   expect(square('e1')).toHaveAttribute('draggable', 'false');
 });
 
+const finger = { pointerId: 3, pointerType: 'touch', button: 0, isPrimary: true };
+const king = { ...finger, clientX: 450, clientY: 750 };
+const d2 = { ...finger, clientX: 350, clientY: 650 };
+
+function dragKing() {
+  dragPieces.set(true);
+  const view = renderBoard();
+  const origin = view.square('e1');
+  const board = origin.parentElement!;
+  vi.spyOn(board, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 800));
+  vi.spyOn(origin, 'getBoundingClientRect').mockReturnValue(new DOMRect(400, 700, 100, 100));
+  fireEvent.pointerDown(origin, king);
+  fireEvent.pointerMove(origin, d2);
+  return { ...view, board, origin };
+}
+
+test('touching a piece immediately lifts it and shows its moves, while a stationary tap toggles selection', () => {
+  dragPieces.set(true);
+  const { square, onMove } = renderBoard();
+  const origin = square('e1');
+  vi.spyOn(origin.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 800));
+  fireEvent.pointerDown(origin, king);
+  expect(origin).toHaveAttribute('data-lifted');
+  expect(square('d2')).toHaveClass('legal');
+  fireEvent.pointerMove(origin, { ...king, clientX: king.clientX + 2 });
+  fireEvent.pointerUp(origin, king);
+  expect(origin).not.toHaveAttribute('data-lifted');
+  expect(origin).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.pointerDown(origin, king);
+  fireEvent.pointerUp(origin, king);
+  expect(origin).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.pointerDown(origin, king);
+  fireEvent.pointerUp(origin, d2);
+  expect(onMove).toHaveBeenCalledExactlyOnceWith('e1d2');
+});
+
+test('the piece follows a captured touch and the release submits just once', () => {
+  const { origin, board, square, onMove } = dragKing();
+  expect(origin).toHaveAttribute('data-lifted');
+  expect(square('d2')).toHaveAttribute('data-drop');
+  expect(origin.querySelector('img')!.style.transform).toContain('translate3d');
+  fireEvent.pointerUp(origin, { ...d2, pointerId: 9, isPrimary: false });
+  expect(onMove).not.toHaveBeenCalled();
+  fireEvent.pointerUp(origin, d2);
+  fireEvent.click(origin, { detail: 1 });
+  expect(onMove).toHaveBeenCalledExactlyOnceWith('e1d2');
+  expect(board).not.toHaveAttribute('data-dragging');
+  expect(origin).toHaveAttribute('aria-pressed', 'false');
+  expect(origin.querySelector('img')!.style.transform).toBe('');
+});
+
+test.each(['cancel', 'lost capture', 'off board', 'escape'])('%s safely clears a drag', reason => {
+  const { origin, board, onMove, square } = dragKing();
+  if (reason === 'cancel') fireEvent.pointerCancel(origin, d2);
+  if (reason === 'lost capture') fireEvent.lostPointerCapture(origin, d2);
+  if (reason === 'off board') fireEvent.pointerUp(origin, { ...d2, clientX: -1 });
+  if (reason === 'escape') fireEvent.keyDown(window, { key: 'Escape' });
+  fireEvent.pointerUp(origin, d2);
+  expect(onMove).not.toHaveBeenCalled();
+  expect(board).not.toHaveAttribute('data-dragging');
+  expect(square('d2')).not.toHaveAttribute('data-drop');
+  expect(origin).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('touch taps work with drag disabled whether or not a synthetic click follows', () => {
+  dragPieces.set(false);
+  const { square, onMove } = renderBoard();
+  expect(square('e1')).not.toHaveAttribute('data-grabbable');
+  fireEvent.pointerDown(square('e1'), king);
+  fireEvent.pointerUp(square('e1'), king);
+  fireEvent.click(square('e1'), { detail: 1 });
+  expect(square('d2')).toHaveClass('legal');
+  fireEvent.pointerDown(square('d2'), d2);
+  fireEvent.pointerUp(square('d2'), d2);
+  expect(onMove).toHaveBeenCalledExactlyOnceWith('e1d2');
+});
+
 test('auto-queen promotes without asking', () => {
   autoQueen.set(true);
   const { square, onMove } = renderBoard();

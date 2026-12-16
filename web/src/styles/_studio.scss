@@ -1304,7 +1304,7 @@ textarea {
   cursor: crosshair;
 }
 .square.castle-target:before {
-  content: "O-O";
+  content: attr(data-castle);
   position: absolute;
   bottom: 3px;
   z-index: 4;

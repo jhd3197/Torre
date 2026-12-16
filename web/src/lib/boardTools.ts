@@ -9,6 +9,30 @@ export interface Mark { from: string; to: string; kind?: 'move' | 'note' | 'circ
 
 const isWhite = (piece: string) => piece === piece.toUpperCase();
 
+/** The second piece that travels during a standard castle. */
+export function castlingRook(piece: string, move: string) {
+  if (piece.toLowerCase() !== 'k' || !/^e([18])[cg]\1$/.test(move)) return null;
+  const rank = move[1];
+  return move[2] === 'g' ? ['h' + rank, 'f' + rank] : ['a' + rank, 'd' + rank];
+}
+
+/** Visual placement only, while the server confirms a move from its legal list. */
+export function placedPieces(board: WithLegal, move: string) {
+  const from = move.slice(0, 2), to = move.slice(2, 4);
+  const piece = board.pieces[from];
+  if (!piece || !board.legal.includes(move)) return board.pieces;
+  const pieces = { ...board.pieces };
+  delete pieces[from];
+  if (piece.toLowerCase() === 'p' && from[0] !== to[0] && !pieces[to]) delete pieces[to[0] + from[1]];
+  pieces[to] = move[4] ? (isWhite(piece) ? move[4].toUpperCase() : move[4]) : piece;
+  const rook = castlingRook(piece, move);
+  if (rook) {
+    pieces[rook[1]] = pieces[rook[0]];
+    delete pieces[rook[0]];
+  }
+  return pieces;
+}
+
 /** The legal castling move a king/rook drop describes, if any. */
 export function castleMove(board: WithLegal, from: string, to: string): string | null {
   const a = board.pieces[from], b = board.pieces[to];

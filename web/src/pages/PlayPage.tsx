@@ -1,7 +1,10 @@
 // /play — your game against a bot. It is saved in this browser after every move.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { primeMoveSound } from '../hooks/useSounds';
+import { usePhone } from '../hooks/usePhone';
+import { TopbarSlot, MoreMenu } from '../components/TopbarSlot';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { Dialog } from '../components/Dialog';
 import { brandIcon, Mascot, Stars } from '../components/Reward';
@@ -31,7 +34,7 @@ import { chatLine } from '../data/botChatter';
 import { styleFor } from '../data/botQuirks';
 import { exportPlay } from '../lib/gameExport';
 import { playPgn } from '../lib/playPgn';
-import { PhoneAction } from '../components/workspace/PhoneParts';
+import { PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
 import { useShare } from '../hooks/useShare';
 import { ShareButton } from '../components/ShareButton';
 
@@ -62,6 +65,10 @@ export function PlayPage() {
   const [game, setGame] = useState<PlaySave | null>(() => loadPlay());
   const [cursor, setCursor] = useState(() => game?.moves.length ?? 0);
   const [busy, setBusy] = useState(false);
+  const [placing, setPlacing] = useState<string | null>(null);
+  const phone = usePhone();
+  // A bot selected far down the lobby should still open on the entire board.
+  useLayoutEffect(() => { document.scrollingElement?.scrollTo?.(0, 0); }, [location.key]);
   const [engineError, setEngineError] = useState(false);
   const [live, setLive] = useState<BoardState | null>(null);
   const [flipped, setFlipped] = useState(game?.playerColor === 'black');
@@ -213,6 +220,7 @@ export function PlayPage() {
     if (!game || result) return;
     if (!atLive) { toast(t('game.earlierPosition')); return; }
     if (turn !== game.playerColor || busy) return;
+    primeMoveSound();
     const timing = readTiming(uci);
     setBusy(true);
     setHeld(null);
@@ -227,6 +235,7 @@ export function PlayPage() {
           return;
         }
       }
+      setPlacing(uci);
       const played = await playMove(game.initialFen, game.moves, uci);
       const next = { ...game, moves: [...game.moves, { uci, san: played.san }], result: played.result,
         timings: [...(game.timings ?? []), ...(timing ? [timing] : [])] };
@@ -235,6 +244,7 @@ export function PlayPage() {
     } catch (error) {
       toast((error as Error).message);
     } finally {
+      setPlacing(null);
       setBusy(false);
     }
   }
@@ -290,16 +300,18 @@ export function PlayPage() {
   // A blindfold game shows the pieces again once it is over.
   const blindfold = playBlindfold.use() && !result;
 
-  // What the bot and the coach have to say: in the panel on a desk, under the board on a phone.
+  // In a phone game give the bot the floor when it has something to say.
+  const botLine = mechanics.line || (!total && chatterOn && !game.coached ? bot?.hello : null);
+  const rook = !result && !held && !game.coached && <CoachRook initialFen={game.initialFen} moves={game.moves} you={game.playerColor} botName={botName} board={live}
+    thinking={busy && turn !== game.playerColor} reviewing={!atLive} />;
   const say = <>
-    {mechanics.line && <p className="bot-speech" role="status">“{mechanics.line}”</p>}
+    {!phone && mechanics.line && <p className="bot-speech" role="status">“{mechanics.line}”</p>}
     {game.masterId && bookNote !== undefined && !result && (
       <p className={`legend-book-note${bookNote ? '' : ' out'}`} role="status">{bookNote
         ? t('legend.fromGame', { name: botName, count: bookNote.count, total: bookNote.total, opponent: bookNote.game.opponent, year: bookNote.game.year ?? '?' })
         : t('legend.outOfBook', { name: botName, elo: game.elo })}</p>
     )}
-    {!result && !held && !game.coached && <CoachRook initialFen={game.initialFen} moves={game.moves} you={game.playerColor} botName={botName} board={live}
-      thinking={busy && turn !== game.playerColor} reviewing={!atLive} />}
+    {!phone && rook}
     {held && (
       <div className="coach-hold" role="alert">
         <Mascot pose="alarm" size={56} />
@@ -316,9 +328,8 @@ export function PlayPage() {
     {game.coached && !held && !result && <PlayCoach initialFen={game.initialFen} moves={game.moves} yourTurn={yourTurn} botName={botName} onMarks={setCoachMarks} />}
   </>;
   const leave = () => { clearPlay(); navigate('/play/bots'); };
-  const botColor: Color = game.playerColor === 'white' ? 'black' : 'white';
   const explorePosition = explorePath({ fen: game.initialFen, moves: game.moves.slice(0, cursor).map(m => m.uci), base: cursor, from: '/play', flipped });
-  // The phone's four buttons: the game's way forward first, a new opponent last.
+  // Keep the live game controls within thumb reach.
   const phoneActions = result ? <>
     <PhoneAction icon="trophy" label={t('game.seeResult')} tone="primary" onClick={() => setResultOpen(true)} />
     <PhoneAction icon="repeat" label={t('game.rematch')} onClick={rematch} />
@@ -328,6 +339,7 @@ export function PlayPage() {
     <PhoneAction icon="back" label={t('game.keepPlaying')} onClick={() => setConfirmResign(false)} />
     <PhoneAction icon="flag" label={t('game.confirmResign')} tone="danger" onClick={resign} />
   </> : <>
+    <PhoneTableOptions />
     {game.coached
       ? <PhoneAction icon="undo" label={t('phone.takeBack')} disabled={busy || total < 1} onClick={takeBack} />
       : <PhoneAction icon="search" label={t('phone.explore')} to={explorePosition} />}
@@ -339,28 +351,34 @@ export function PlayPage() {
 
   return (
     <>
-      <BoardWorkspace mode="play" initialFen={game.initialFen} moves={game.moves} cursor={cursor}
-        onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
-        players={{ white: info('white'), black: info('black') }} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
-        busyText={busy && game.coached && turn === game.playerColor ? t('coach.looking') : t('game.thinking', { name: botName })} onBoard={onBoard}
-        coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coachMarks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
-        phoneHead={{ title: botName, sub: info(botColor).detail, back: '/play/bots' }}
-        phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
-          <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
-            <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
-        )}</div>}
-        phoneActions={phoneActions}
-        headerActions={<>
-          <Link className="text-button" id="explore-position" to={explorePosition}>{t('game.explorePosition')}</Link>
-          <button type="button" className="text-button" disabled={exporting || busy} title={t('game.exportTorreTitle')}
+      {!phone && <TopbarSlot slot="tools">
+        <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
+          onClick={() => setFlipped(!flipped)}>⇅</button>
+        <MoreMenu label={t('games:game.more')}>
+          <Link role="menuitem" id="explore-position" to={explorePosition}>{t('game.explorePosition')}</Link>
+          <button type="button" role="menuitem" disabled={exporting || busy} title={t('game.exportTorreTitle')}
             onClick={async () => {
               setExporting(true);
               try { await exportPlay(game, you, botName); }
               catch (error) { toast((error as Error).message); }
               finally { setExporting(false); }
             }}>{t('game.exportTorre')}</button>
-          <button type="button" className="text-button" id="copy-pgn" disabled={!total} onClick={copyPgn}>{t('game.copyPgn')}</button>
-        </>}
+          <button type="button" role="menuitem" id="copy-pgn" disabled={!total} onClick={copyPgn}>{t('game.copyPgn')}</button>
+        </MoreMenu>
+      </TopbarSlot>}
+      <BoardWorkspace mode="play" heading={false} placing={atLive ? placing : null} initialFen={game.initialFen} moves={game.moves} cursor={cursor}
+        onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
+        players={{ white: info('white'), black: info('black') }} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
+        busyText={busy && game.coached && turn === game.playerColor ? t('coach.looking') : t('game.thinking', { name: botName })} onBoard={onBoard}
+        coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coachMarks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
+        phoneHead={{ title: botName, back: '/play/bots' }}
+        phoneTalk={game.coached ? undefined : botLine && atLive && !result
+          ? <p className="opponent-line" role="status">{botLine}</p> : rook}
+        phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
+          <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
+            <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
+        )}</div>}
+        phoneActions={phoneActions}
         boardFooter={!atLive ? <button id="live-return" type="button" className="button" onClick={() => setCursor(total)}>{t('game.returnToLive')}</button> : undefined}
         panelTop={<>
           {bot && <OpponentCard bot={bot} />}

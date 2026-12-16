@@ -3,6 +3,7 @@
 // button (useNarration's lessonSound), which silences the whole lesson. Browsers
 // without WebAudio (jsdom, old engines) simply stay quiet.
 import { useEffect } from 'react';
+import { castlingRook } from '../lib/boardTools';
 import type { Verdict } from '../components/VerdictBar';
 import { createSetting } from '../lib/settings';
 import { effectsGain, hiddenQuiet, moveSoundStyle, type MoveSoundStyle } from '../lib/audio';
@@ -18,6 +19,7 @@ interface Tone {
   /** Start offset in seconds. */
   at?: number;
   dur: number;
+  attack?: number;
   type?: OscillatorType;
   gain?: number;
   /** Pitch slide target (Hz) over the tone's duration. */
@@ -27,17 +29,21 @@ interface Tone {
   noise?: number;
 }
 
-// A piece set down on a wooden board: a short band-passed click for the contact, and a low thump
-// under it for the board's body. `pitch` shifts the click a little, so each piece sounds its own.
+// The transient is short. Two uneven resonances carry the sound on a phone
+// speaker, with a quieter low note for headphones.
 const knock = (at = 0, gain = 1, pitch = 1): Tone[] => [
-  { freq: 1900 * pitch, noise: 1.6, at, dur: 0.045, gain: 0.32 * gain },
-  { freq: 190 * pitch, slide: 120, at, dur: 0.09, type: 'sine', gain: 0.16 * gain },
+  { freq: 2530 * pitch, noise: 1.15, at, attack: 0.001, dur: 0.032, gain: 0.46 * gain },
+  { freq: 1020 * pitch, slide: 875 * pitch, at, attack: 0.001, dur: 0.047, gain: 0.115 * gain },
+  { freq: 515 * pitch, slide: 445 * pitch, at, attack: 0.002, dur: 0.083, gain: 0.17 * gain },
+  { freq: 210 * pitch, slide: 155, at, attack: 0.003, dur: 0.115, gain: 0.13 * gain },
 ];
 
 // The Soft style: a short rounded tap instead of the wooden knock.
 const tap = (at = 0, gain = 1, pitch = 1): Tone[] => [
   { freq: 660 * pitch, slide: 520 * pitch, at, dur: 0.08, type: 'sine', gain: 0.06 * gain },
 ];
+
+const CHECK_TONE: Tone = { freq: 1318.5, dur: 0.18, type: 'sine', gain: 0.035 };
 
 /** The move sounds built on one kind of hit (a knock or a tap). */
 const moveSet = (hit: typeof knock): Record<MoveSound, Tone[]> => ({
@@ -46,7 +52,7 @@ const moveSet = (hit: typeof knock): Record<MoveSound, Tone[]> => ({
   // A capture: the piece lands hard, and the captured one is knocked off a beat later.
   capture: [...hit(0, 1.35, 1.15), ...hit(0.05, 0.6, 0.85)],
   // Check: the hit, then a short bright ping.
-  check: [...hit(), { freq: 1318.5, at: 0.06, dur: 0.18, type: 'sine', gain: 0.035 }],
+  check: [...hit(), { ...CHECK_TONE, at: 0.06 }],
   // Castling: king, then rook, two quick hits.
   castle: [...hit(0, 1, 0.95), ...hit(0.11, 0.85, 1.08)],
   // Promotion: the hit, then a little rising chime.
@@ -67,6 +73,16 @@ export function moveSound(san?: string): MoveSound {
   if (san.startsWith('O-O')) return 'castle';
   return san.includes('x') ? 'capture' : 'move';
 }
+/** Local feedback for a move already on the legal list. Check needs the server's SAN. */
+export function dropSound(pieces: Record<string, string>, uci: string): MoveSound {
+  const piece = pieces[uci.slice(0, 2)];
+  if (uci[4]) return 'promote';
+  if (piece && castlingRook(piece, uci)) return 'castle';
+  // A diagonal pawn move to an empty square takes a pawn en passant.
+  if (pieces[uci.slice(2, 4)] || (piece?.toLowerCase() === 'p' && uci[0] !== uci[2])) return 'capture';
+  return 'move';
+}
+
 const MOVE_TONES: Record<Exclude<MoveSoundStyle, 'none'>, Record<MoveSound, Tone[]>> = { wood: moveSet(knock), soft: moveSet(tap) };
 // Two rising notes for a correct verdict.
 const CORRECT: Tone[] = [
@@ -107,12 +123,17 @@ function audioContext(): AudioContext | null {
     const Ctor = window.AudioContext
       ?? (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
-    shared ??= new Ctor();
-    if (shared.state === 'suspended') void shared.resume().catch(() => undefined);
+    shared ??= new Ctor({ latencyHint: 'interactive' });
+    if (shared.state !== 'running') void shared.resume().catch(() => undefined);
     return shared;
   } catch {
     return null;
   }
+}
+
+/** Unlock Web Audio inside the user's gesture, before the move request yields. */
+export function primeMoveSound() {
+  if (soundEffects.get() !== 'off' && moveSoundStyle.get() !== 'none' && effectsGain() > 0 && !hiddenQuiet()) audioContext();
 }
 
 let noiseBuffer: AudioBuffer | null = null;
@@ -137,9 +158,9 @@ function play(tones: Tone[], scope: SoundScope, level = 1) {
     for (const tone of tones) {
       const amp = ctx.createGain();
       const at = now + (tone.at ?? 0);
-      // Pitched tones swell in over 12 ms; a click hits at once (2 ms), as wood does.
+      // Percussive sounds have a faster attack than the musical cues.
       amp.gain.setValueAtTime(0.0001, at);
-      amp.gain.exponentialRampToValueAtTime(Math.max(0.0002, (tone.gain ?? 0.05) * volume), at + (tone.noise ? 0.002 : 0.012));
+      amp.gain.exponentialRampToValueAtTime(Math.max(0.0002, (tone.gain ?? 0.05) * volume), at + (tone.attack ?? (tone.noise ? 0.002 : 0.012)));
       amp.gain.exponentialRampToValueAtTime(0.0001, at + tone.dur);
       amp.connect(ctx.destination);
       let source: AudioScheduledSourceNode;
@@ -189,6 +210,13 @@ const soundsFor = (scope: SoundScope) => ({
   move: (san?: string) => {
     const style = moveSoundStyle.get();
     if (style !== 'none') play(MOVE_TONES[style][moveSound(san)], scope);
+  },
+  drop: (pieces: Record<string, string>, uci: string) => {
+    const style = moveSoundStyle.get();
+    if (style !== 'none') play(MOVE_TONES[style][dropSound(pieces, uci)], scope);
+  },
+  check: () => {
+    if (moveSoundStyle.get() !== 'none') play([CHECK_TONE], scope);
   },
   correct: () => play(CORRECT, scope),
   wrong: () => play(WRONG, scope),

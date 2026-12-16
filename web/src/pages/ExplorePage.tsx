@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { BoardWorkspace } from '../components/BoardWorkspace';
+import { primeMoveSound } from '../hooks/useSounds';
 import { playMove } from '../hooks/useChess';
 import { api } from '../lib/api';
 import { explorePath, parseExplore } from '../lib/routes';
@@ -21,8 +22,7 @@ function useSanLine(fen: string, ucis: string[]) {
   const [line, setLine] = useState<{ key: string; moves: Move[] | null; error: string | null }>(
     () => ({ key, moves: lineCache.get(key) ?? null, error: null }));
   useEffect(() => {
-    const cached = lineCache.get(key);
-    if (cached) { setLine({ key, moves: cached, error: null }); return; }
+    if (lineCache.has(key)) return;
     const controller = new AbortController();
     api<{ moves: Move[]; error?: string }>('api/line', { initialFen: fen, moves: uciList ? uciList.split(',') : [] }, controller.signal)
       .then(result => {
@@ -32,6 +32,10 @@ function useSanLine(fen: string, ucis: string[]) {
       .catch(error => { if (!controller.signal.aborted) setLine({ key, moves: [], error: (error as Error).message }); });
     return () => controller.abort();
   }, [key, fen, uciList]);
+  // Keep the board mounted when a move updates the URL. Otherwise its page
+  // entrance animation runs again and every square moves under the pointer.
+  const cached = lineCache.get(key);
+  if (cached) return { key, moves: cached, error: null };
   return line.key === key ? line : { key, moves: null, error: null };
 }
 
@@ -52,7 +56,7 @@ export function ExplorePage() {
   const location = useLocation();
   const toast = useToast();
   const { moves, error } = useSanLine(state.fen, state.moves);
-  const [busy, setBusy] = useState(false);
+  const [placing, setPlacing] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(state.flipped);
 
   useEffect(() => { lastVisited.explore = location.pathname + location.search; }, [location]);
@@ -61,7 +65,7 @@ export function ExplorePage() {
   // The cursor is the end of the line unless you step back; stepping back does not cut the line.
   const [cursor, setCursor] = useState<number | null>(null);
   const lineKey = state.moves.join(',');
-  useEffect(() => setCursor(null), [lineKey]);
+  useEffect(() => { setCursor(null); setPlacing(null); }, [lineKey]);
   const total = moves?.length ?? 0;
   const at = cursor === null ? total : Math.min(cursor, total);
 
@@ -71,14 +75,23 @@ export function ExplorePage() {
 
   const play = async (uci: string) => {
     if (!moves) return;
-    setBusy(true);
+    primeMoveSound();
+    setPlacing(uci);
     try {
       const line = moves.slice(0, at);
       const played = await playMove(state.fen, line, uci);
       const next = [...line, { uci, san: played.san }];
       lineCache.set(`${state.fen}|${next.map(m => m.uci).join(',')}`, next);
-      update(next.map(m => m.uci));
-    } catch (e) { toast((e as Error).message); } finally { setBusy(false); }
+      // Replaying the same last move while stepping back needn't change the URL.
+      const ucis = next.map(m => m.uci);
+      if (ucis.join(',') === lineKey) {
+        setCursor(null);
+        setPlacing(null);
+      } else update(ucis);
+    } catch (e) {
+      setPlacing(null);
+      toast((e as Error).message);
+    }
   };
 
   const fromLabel = backLabel(t, state.from);
@@ -91,7 +104,7 @@ export function ExplorePage() {
     <BoardWorkspace mode="explore" initialFen={state.fen} moves={showMoves} cursor={at} onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))}
       flipped={flipped} onFlip={() => setFlipped(!flipped)}
       players={{ white: { name: t('explore.white'), detail: t('explore.whitePieces') }, black: { name: t('explore.black'), detail: t('explore.blackPieces') } }}
-      movable="turn" onMove={play} busy={busy} busyText={t('explore.checking')} onTryBest={play}
+      movable="turn" onMove={play} busy={!!placing} placing={placing} busyText={t('explore.checking')} onTryBest={play}
       context={state.from ? (
         <div id="explore-context">
           <strong id="explore-context-title">{state.from.startsWith('/play') ? t('explore.gamePaused') : t('explore.exploringCopy')}</strong>

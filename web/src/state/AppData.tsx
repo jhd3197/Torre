@@ -194,13 +194,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     reloadGames();
     loadEngines();
-    refreshAnalysis();
-    return () => clearTimeout(toastTimer.current);
+    // Give the current screen's requests priority over the background analysis poll.
+    const analysisTimer = setTimeout(refreshAnalysis, 300);
+    return () => {
+      clearTimeout(analysisTimer);
+      clearTimeout(toastTimer.current);
+    };
   }, [reloadGames, loadEngines, refreshAnalysis]);
 
   // The launch splash (installed app only) waits for the library, which Home opens on.
   useEffect(() => {
-    if (gamesLoaded) splashDone();
+    if (gamesLoaded || /\/(play|explore|train|lessons)(\/|$)/.test(window.location.pathname)) splashDone();
     else splashStep(i18n.t('nav:splash.games'));
   }, [gamesLoaded]);
 

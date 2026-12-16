@@ -417,6 +417,9 @@
     }
   },
   "phone": {
+    "options": "Opciones",
+    "darkTable": "Fondo oscuro",
+    "done": "Listo",
     "review": "Revisar",
     "new": "Nueva",
     "takeBack": "Deshacer",

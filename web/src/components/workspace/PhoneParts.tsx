@@ -1,7 +1,11 @@
 // The board screens on a phone: a slim header, the moves as one swipeable row, and big thumb buttons.
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Dialog } from '../Dialog';
+import { useSounds } from '../../hooks/useSounds';
+import { MOVE_SOUNDS, moveSoundStyle } from '../../lib/audio';
+import { BOARD_THEMES, boardTheme, createFlag, dragPieces } from '../../lib/settings';
 import { startPly } from '../../lib/format';
 import { GRADE_INFO, gradeIcon, gradeOf, marked } from '../../lib/grades';
 import type { AnalyzedMove, Move } from '../../types';
@@ -43,6 +47,7 @@ export function PhoneHead({ title, sub, back, tools, onFlip }: PhoneHeadProps & 
 }
 
 const ACTION_ICONS = {
+  options: <><path d="M3 7h3m5 0h10M3 17h10m5 0h3" /><circle cx="8.5" cy="7" r="2.5" /><circle cx="15.5" cy="17" r="2.5" /></>,
   undo: <><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></>,
   flag: <><path d="M4 22V4" /><path d="M4 4h12l-2 4 2 4H4" /></>,
   plus: <><path d="M12 5v14" /><path d="M5 12h14" /></>,
@@ -65,6 +70,48 @@ export function PhoneAction({ icon, label, onClick, to, tone, id, disabled }: {
   return to
     ? <Link className={className} id={id} to={to}>{body}</Link>
     : <button type="button" className={className} id={id} onClick={onClick} disabled={disabled}>{body}</button>;
+}
+
+export const darkTable = createFlag('chess-jd-dark-table', true);
+
+/** A short route to the same board preferences while a game is in progress. */
+export function PhoneTableOptions() {
+  const { t } = useTranslation('play');
+  const [open, setOpen] = useState(false);
+  const dark = darkTable.use();
+  const drag = dragPieces.use();
+  const theme = boardTheme.use();
+  const style = moveSoundStyle.use();
+  const sounds = useSounds();
+  return <>
+    <PhoneAction id="table-options" icon="options" label={t('phone.options')} onClick={() => setOpen(true)} />
+    <Dialog id="table-preferences" open={open} onClose={() => setOpen(false)}>
+      <h2>{t('game.settings')}</h2>
+      <fieldset>
+        <legend>{t('settings:sound.moveSound')}</legend>
+        <div className="sound-choices">
+          {MOVE_SOUNDS.map(value => (
+            <button type="button" key={value} aria-pressed={value === style} onClick={() => {
+              moveSoundStyle.set(value);
+              sounds.move();
+            }}>{t(`settings:sound.moveSounds.${value}`)}</button>
+          ))}
+        </div>
+      </fieldset>
+      <label>{t('settings:board.title')}
+        <select value={theme} onChange={e => boardTheme.set(e.target.value as typeof theme)}>
+          {BOARD_THEMES.map(value => <option value={value} key={value}>{t(`settings:board.themes.${value}`)}</option>)}
+        </select>
+      </label>
+      <label>{t('settings:board.drag')}
+        <input type="checkbox" checked={drag} onChange={e => dragPieces.set(e.target.checked)} />
+      </label>
+      <label>{t('phone.darkTable')}
+        <input type="checkbox" checked={dark} onChange={e => darkTable.set(e.target.checked)} />
+      </label>
+      <button type="button" className="button primary" onClick={() => setOpen(false)}>{t('phone.done')}</button>
+    </Dialog>
+  </>;
 }
 
 /** Every move as a chip in one row that scrolls sideways, the current one kept in view. */
