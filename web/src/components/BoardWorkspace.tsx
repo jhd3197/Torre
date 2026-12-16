@@ -162,7 +162,13 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const tabbed = tabs.length > 1;
   const activeTab = tabs.includes(tab) ? tab : 'moves';
   const shownTab = (name: PanelTab) => !tabbed || activeTab === name;
-  useEffect(() => { if (showSummary) setTab('summary'); }, [showSummary]);
+  // An asynchronous recap must not take the panel back after the player has chosen a tab.
+  const choseTab = useRef(false);
+  function chooseTab(name: PanelTab) {
+    choseTab.current = true;
+    setTab(name);
+  }
+  useEffect(() => { if (showSummary && !choseTab.current) setTab('summary'); }, [showSummary]);
   // Stepping to another move while the summary is up brings the moves forward, to see it reviewed.
   const tabCursor = useRef(cursor);
   useEffect(() => {
@@ -323,7 +329,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             <Segments className="bots-segments phone-tabs" role="group" aria-label={t('panel.label')}>
               {(['summary', 'moves'] as const).map(name => (
                 <button key={name} type="button" id={`tab-${name}`} aria-pressed={phoneTab === name}
-                  className={phoneTab === name ? 'selected' : undefined} onClick={() => setTab(name)}>{t(`panel.${name}`)}</button>
+                  className={phoneTab === name ? 'selected' : undefined} onClick={() => chooseTab(name)}>{t(`panel.${name}`)}</button>
               ))}
             </Segments>
           )}
@@ -416,7 +422,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             <Segments className="bots-segments panel-tabs" role="group" aria-label={t('panel.label')}>
               {tabs.map(name => (
                 <button key={name} type="button" id={`tab-${name}`} aria-pressed={activeTab === name} aria-controls={`panel-${name}`}
-                  className={activeTab === name ? 'selected' : undefined} onClick={() => setTab(name)}>
+                  className={activeTab === name ? 'selected' : undefined} onClick={() => chooseTab(name)}>
                   {t(`panel.${name}`)}
                   {name === 'engine' && autoAnalysis && topLine && !finished && <b className="panel-tab-score">{scoreLabel(topLine)}</b>}
                 </button>
