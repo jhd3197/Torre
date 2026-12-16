@@ -177,6 +177,7 @@ Open **http://127.0.0.1:1886** (the year of the first World Championship). If th
   | --- | --- |
   | `/` | Home |
   | `/play`, `/play/bots` | your game against Stockfish; choosing a bot |
+  | `/play/960`, `/play/960?seed=3` | Chess960 with a shuffled or chosen start |
   | `/games/<id>/<move>` | a saved game, at a move (`/games` opens the latest) |
   | `/explore?moves=e2e4,e7e5` | a free board; the whole line is in the address |
   | `/train` | drills from your mistakes |
@@ -186,7 +187,7 @@ Open **http://127.0.0.1:1886** (the year of the first World Championship). If th
   | `/coach/learn` | links to the app's learning centers |
   | `/insights/<section>` | legacy direct access to the same stats |
 
-- **Puzzles:** about 4,500 puzzles from the Lichess puzzle database (CC0) in 36
+- **Puzzles** include positions from the Lichess puzzle database (CC0) in 36
   themes: checkmates (mate in 1–3, back-rank, smothered), tactics (forks, pins,
   skewers, discovered attacks, deflection, sacrifices and more) and endgames. Your
   opponent's move sets each puzzle up, then you find the line. A wrong move, a hint
@@ -197,6 +198,10 @@ Open **http://127.0.0.1:1886** (the year of the first World Championship). If th
   Progress is saved in `data/puzzles.json`. To rebuild the packs from a newer
   database: `pip install zstandard`, then `python -m torre.tools.import_puzzles` (downloads
   ~300 MB once into `data/`).
+- **Personal defenses** come from games you analyze. When a move allowed mate
+  on the next turn and only one legal move avoided it, try that decision again.
+  An incorrect answer shows how the opponent can give mate. Surviving this
+  turn can still leave you in a losing position.
 - **Game library:** search and filter your saved games, click a game to replay it,
   step through its moves, or use autoplay. Moves in analyzed games are marked
   with eight ratings: `!!` Brilliant, `!` Great, Best, Good, Book,
@@ -240,6 +245,13 @@ Open **http://127.0.0.1:1886** (the year of the first World Championship). If th
   The reference's personal, seasonal, and character bots (and other engines) are
   labelled design previews. Training, clocks, opening setup, and ladder results
   are not connected; the interface does not simulate those features or records.
+- **Chess960** is available from the bot lobby. Play an unrated game against
+  Stockfish or take turns on one device. Choose a number from 0 to 959 or
+  shuffle the back rank. Try start 3 and move the king from f1 onto the
+  rook on g1 to castle immediately. Start 518 uses the familiar arrangement.
+  The board shows where both pieces will land. Use **Saved** to resume,
+  **Analyze** to check a position or **PGN** to exchange games. The local
+  library keeps these games separately in `chess960.jsonl`.
 - **Explore this position:** open a separate copy of your current board and try
   moves for both sides. Your live game pauses and its saved moves stay intact.
   **Back to game** (or **Back to replay**) restores the source board; **Reset line**
