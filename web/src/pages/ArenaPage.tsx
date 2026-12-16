@@ -1,6 +1,7 @@
 // /arena — the Arena: two players fight a match while you watch. Engines, Maia models,
 // legends (a master's own opening moves, then Stockfish at their peak) and AI language models
 // (through Prompture's chess harness, which only lets them pick legal moves) can all take a seat.
+import '../styles/_arena.scss';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';

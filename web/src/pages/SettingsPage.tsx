@@ -1,6 +1,8 @@
 // /settings/:section: one section at a time, picked from the index on the left, or found with the
 // search box above it. /settings opens the first; /engines lands on Engines. The bigger sections
 // live in ./settings/, and ./settings/search.ts lists every row for the search.
+import '../styles/_engines.scss';
+import '../styles/_settings.scss';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';

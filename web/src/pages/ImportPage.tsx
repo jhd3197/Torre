@@ -1,6 +1,7 @@
 // /import — bring games into the library from chess.com, Lichess or PGN files.
 // The server fetches or reads them into a preview (api/import/*); nothing is
 // saved until you pick the games to keep. Then they are analysed like the rest.
+import '../styles/_import.scss';
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { usePoll } from '../hooks/usePoll';
 import { Link } from 'react-router-dom';

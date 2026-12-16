@@ -1,20 +1,11 @@
-// The app's one stylesheet entry. Order matters: later partials override
-// earlier ones, so new page partials go before `brand` and `rail`.
+// Shared styles load with the shell. Each lazy page imports its own partials.
+// Keep cross-page controls here so their appearance never depends on visit order.
 @use "studio";
 @use "insights";
 @use "bot-lobby";
 @use "bot-collections";
-@use "home";
 @use "train";
 @use "lessons";
-@use "story";
-@use "profile";
-@use "puzzles";
-@use "import";
-@use "engines";
-@use "arena";
-@use "settings";
-@use "stage";
 @use "play-coach";
 @use "app";
 @use "brand";
@@ -30,6 +21,5 @@
 @use "rooky";
 @use "consistency";
 @use "phone";
-// The lesson screen: last, so its full-window page is not reshaped by the shell layers above.
-@use "lesson-screen";
+@use "shared-parts";
 @use "board";

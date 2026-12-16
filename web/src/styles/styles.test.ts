@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 
 const partials = import.meta.glob<string>('./_*.scss', { query: '?raw', import: 'default', eager: true });
 const pages = Object.entries(partials).filter(([path]) => !/_(tokens|mixins)\.scss$/.test(path));
+const routes = import.meta.glob<string>('../pages/*Page.tsx', { query: '?raw', import: 'default', eager: true });
 
 /** Each matching line as `file:line  text`, skipping comments and quoted strings (data URIs). */
 function offenders(pattern: RegExp): string[] {
@@ -23,6 +24,19 @@ describe('stylesheets', () => {
   test('compile', () => {
     const css = compile(resolve(process.cwd(), 'src/styles/main.scss')).css;
     expect(css.length).toBeGreaterThan(10_000);
+    expect(css).toContain('.legend-book-note');
+    expect(css).toContain('.coach-bubble');
+    expect(css).toContain('.flame.lit');
+    expect(css).not.toMatch(/\.(stage-board-row|story-hero|arena-setup|settings-index|profile-ratings)\s*\{/);
+  });
+
+  test('each lazy page stylesheet compiles independently', () => {
+    const imports = new Set(Object.values(routes).flatMap(source =>
+      [...source.matchAll(/import ['"]\.\.\/styles\/(_[\w-]+\.scss)['"]/g)].map(match => match[1])));
+    expect(imports).toContain('_arena.scss');
+    for (const file of imports) {
+      expect(compile(resolve(process.cwd(), 'src/styles', file)).css.length, file).toBeGreaterThan(0);
+    }
   });
 
   test('use colour tokens, never a raw hex', () => {

@@ -1,4 +1,5 @@
 // /puzzles — rated puzzles by theme from the Lichess database (puzzles.py), with every miss tracked, plus the unrated Streak and Storm runs.
+import '../styles/_puzzles.scss';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
