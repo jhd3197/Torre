@@ -31,6 +31,16 @@ class ReportTests(unittest.TestCase):
         card = bot_report.report(chess.STARTING_FEN, MOVES, 'black', EVALS)
         self.assertEqual((card['retry']['ply'], card['retry']['san'], card['retry']['class']), (6, 'Nf6', 'blunder'))
         self.assertEqual(chess.Board(card['retry']['fen']).turn, chess.BLACK)
+        self.assertNotIn('line', card['retry'])
+
+    def test_retry_reuses_the_two_engine_lines_around_the_mistake(self):
+        evals = list(EVALS)
+        evals[5] = {'cp': 5, 'mate': None, 'uci': ['g7g6', 'h5f3'], 'moves': ['g6', 'Qf3']}
+        evals[6] = {'cp': 10000, 'mate': 1, 'uci': ['h5f7'], 'moves': ['Qxf7#']}
+        retry = bot_report.report(chess.STARTING_FEN, MOVES, 'black', evals)['retry']
+        self.assertEqual((retry['line'], retry['played'], retry['answer']), (evals[5], 'g8f6', evals[6]))
+        evals[5] = {**evals[5], 'uci': ['g8f6'], 'moves': ['Nf6']}
+        self.assertNotIn('line', bot_report.report(chess.STARTING_FEN, MOVES, 'black', evals)['retry'])
 
     def test_each_phase_gets_a_grade_and_where_it_starts(self):
         card = bot_report.report(chess.STARTING_FEN, MOVES, 'white', EVALS)

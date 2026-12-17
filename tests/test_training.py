@@ -458,9 +458,12 @@ class ServerTests(unittest.TestCase):
         url = "/api/played/history?bot=history-a"
         page = json.loads(self.get(url)[1])
         self.assertEqual(page["total"], 6)
+        self.assertEqual(page["record"], {"wins": 6, "losses": 0, "draws": 0})
         self.assertEqual([g["id"] for g in page["games"]], [f"history-{i}" for i in (6, 5, 4, 2, 1)])
         last, = json.loads(self.get(url + "&offset=5")[1])["games"]
         self.assertEqual((last["id"], last["user_color"], last["moves"]), ("history-0", "black", game["moves"]))
+        self.post("/api/played", dict(game, playerColor="white", botId="history-a", gameId="history-loss"))
+        self.assertEqual(json.loads(self.get(url + "&offset=5")[1])["record"], {"wins": 6, "losses": 1, "draws": 0})
         with self.assertRaises(HTTPError):
             self.get(url + "&offset=-1")
 

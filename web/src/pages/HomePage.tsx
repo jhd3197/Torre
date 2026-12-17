@@ -389,6 +389,7 @@ function PhoneHome({ catalog }: { catalog: CatalogState }) {
           </Link>
         ))}
       </nav>
+      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
       <PhoneRecent games={games} />
     </section>
   );
@@ -421,6 +422,7 @@ export function HomePage() {
       )}
       <ContinueHero catalog={catalog} />
       <PracticeRow />
+      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
       <div className="home-below">
         <TodayStrip />
         <JourneyStrip catalog={catalog} />

@@ -9,7 +9,7 @@ interface PastGame {
   id: string; date: string; moves: string[]; initialFen: string;
   user_color: 'white' | 'black'; result: string; elo: number | null; resigned: boolean;
 }
-interface HistoryPage { games: PastGame[]; total: number }
+interface HistoryPage { games: PastGame[]; total: number; record?: { wins: number; draws: number; losses: number } }
 
 /** Mounted only while the selected opponent's history is open. */
 function Games({ id, offset, change }: { id: string; offset: number; change: (offset: number) => void }) {
@@ -32,6 +32,7 @@ function Games({ id, offset, change }: { id: string; offset: number; change: (of
   if (!page.total) return <p>{t('lobby.emptyHistory')}</p>;
   const end = offset + page.games.length;
   return <>
+    {page.record && <p>{t('rivalry.record', page.record)}</p>}
     {page.games.map(game => (
       <Link key={game.id} to={explorePath({ fen: game.initialFen, moves: game.moves, base: game.moves.length,
         from: pathname + search, flipped: game.user_color === 'black' })}>

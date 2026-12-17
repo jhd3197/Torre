@@ -1,4 +1,87 @@
 {
+  "rivalry": {
+    "mode": "Match style",
+    "recent": "Recent games",
+    "order": "Last five on this device, oldest first",
+    "record": "All games · {{wins}} won · {{draws}} drawn · {{losses}} lost",
+    "outcome": {
+      "win": "Win",
+      "loss": "Loss",
+      "draw": "Draw"
+    },
+    "letter": {
+      "win": "W",
+      "loss": "L",
+      "draw": "D"
+    },
+    "streak": {
+      "win": "{{count}} wins in a row",
+      "loss": "{{count}} losses in a row",
+      "draw": "{{count}} draws in a row"
+    },
+    "names": {
+      "classic": "Classic",
+      "adaptive": "Adaptive",
+      "fortress": "Fortress",
+      "attack": "All-out attack"
+    },
+    "notes": {
+      "adaptive": "75 rating points up for each win and down for each loss in your last five games here. The rating stays fixed during play.",
+      "fortress": "A sheltered king and a compact pawn structure. Can you break through?",
+      "attack": "An open center and early pressure on your king. Watch for checks and captures."
+    },
+    "requires_one": "{{count}} star",
+    "requires_other": "{{count}} stars",
+    "unlocked": "New match style unlocked · {{mode}}",
+    "welcome": {
+      "wise": {
+        "win": "I remember that win. Can you find a different path this time?",
+        "loss": "One loss can teach you more than ten wins. Let’s put it to work.",
+        "draw": "We shared the point. A single tempo could tip the balance."
+      },
+      "friendly": {
+        "win": "You got me last time. I’ve been looking forward to this rematch!",
+        "loss": "Glad you’re back! Let’s see what you’ve been practicing.",
+        "draw": "Another game after that draw? I’m in."
+      },
+      "cocky": {
+        "win": "You beat me once. I hope you brought a new trick.",
+        "loss": "I saved you a seat. Think you can take the point back?",
+        "draw": "Half a point each? I’m coming for the other half."
+      },
+      "grumpy": {
+        "win": "Yes, yes, you won. I’ve patched that hole.",
+        "loss": "Back already? Make me work for it this time.",
+        "draw": "That draw still bothers me. Let’s settle it."
+      },
+      "nervous": {
+        "win": "You got me. I checked every piece twice this morning.",
+        "loss": "I won last time. Now I’m nervous you’ve figured me out.",
+        "draw": "Whew. A draw. Maybe I can breathe this time."
+      }
+    }
+  },
+  "turning": {
+    "next": "Find the next move",
+    "continue": "The engine played {{move}}. How would you follow up?",
+    "restart": "Start over",
+    "title": "Turning point",
+    "open": "Find a better move than {{san}}",
+    "back": "Back to results",
+    "find": "You played {{san}} here. Can you find a stronger move?",
+    "hint": "Hint",
+    "show": "Show best line",
+    "played": "Your move · {{san}}",
+    "reply": "{{move}} is the engine’s reply. {{evaluation}}",
+    "before": "Start",
+    "correct": "You found {{move}}! Step through the line to see what follows.",
+    "alternative": "That works too. The engine accepts your move.",
+    "line": "Step through the variation",
+    "evaluation": "White’s evaluation before and after {{san}} · {{before}} → {{after}}",
+    "again": "Try again",
+    "failure": "Couldn’t check this position. Try again or return to the results.",
+    "thinking": "Checking your move…"
+  },
   "game": {
     "levels": {
       "1": "Casual · level 1",
