@@ -50,7 +50,7 @@ export const resetVoicePacks = () => manifests.clear();
  * line, else the other coach's (a recorded voice beats the browser's), else none of them.
  */
 export async function recordedLines(texts: string[]): Promise<(string | undefined)[]> {
-  const lang = i18n.language || 'en';
+  const lang = (i18n.language || 'en').split('-')[0];
   const chosen = coachVoice.get();
   const keys = texts.map(voiceKey);
   for (const voice of [chosen, ...COACH_VOICES.filter(v => v !== chosen)]) {

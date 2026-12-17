@@ -7,7 +7,7 @@ import chess
 import chess.engine
 import chess.svg
 
-from torre.learning import achievements
+from torre.learning import achievements, second_chance
 from torre.server import appdata
 from torre.analysis import board_view, analyze, review_cache
 from torre.analysis import bot_report
@@ -451,6 +451,17 @@ def played_history(req):
             record['wins' if won else 'losses'] += 1
         total += 1
     return {'games': games, 'total': total, 'record': record}
+
+
+@ROUTES.post('/api/played/moment')
+def played_moment(req):
+    payload = req.payload
+    if payload.get('playerColor') not in ('white', 'black'):
+        raise ValueError('Invalid player color.')
+    if len(board_view.moves_of(payload)) > 1000:
+        raise ValueError('Game too long for a one-move review.')
+    board = board_view.position(payload)
+    return {'moment': second_chance.second_chance(board, payload['playerColor'] == 'white')}
 
 
 @ROUTES.post('/api/played/report')

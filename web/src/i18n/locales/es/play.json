@@ -62,6 +62,15 @@
     }
   },
   "turning": {
+  "defend": "¿Puedes evitar el mate en una?",
+  "finish": "¿Puedes dar mate en una?",
+  "saved": "¡Evitaste todas las amenazas de mate inmediato! Tu rey sobrevive este turno.",
+  "mated": "¡Jaque mate! El rey no tiene escapatoria.",
+  "allows": "{{move}} permite {{reply}}. Intenta defender esa casilla o darle una salida a tu rey.",
+  "another": "Esa jugada permite una respuesta. Busca un jaque sin escapatoria.",
+  "listen": "Escuchar al entrenador",
+  "threat": "En la partida, {{move}} permitió {{reply}}. Encuentra una defensa.",
+  "chance": "Jugaste {{move}}. ¿Qué jaque acaba la partida aquí?",
     "next": "Busca la siguiente jugada",
     "continue": "El motor jugó {{move}}. ¿Cómo seguirías?",
     "restart": "Volver al inicio",

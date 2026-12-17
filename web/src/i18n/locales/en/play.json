@@ -62,6 +62,15 @@
     }
   },
   "turning": {
+    "defend": "Can you stop mate in one?",
+    "finish": "Can you give mate in one?",
+    "saved": "You stopped every immediate checkmate. Your king survives this turn.",
+    "mated": "Checkmate! The king has no escape.",
+    "allows": "{{move}} allows {{reply}}. Try defending that square or giving your king an escape.",
+    "another": "That move leaves a reply. Look for a check the king cannot escape.",
+    "listen": "Listen to the coach",
+    "threat": "In the game, {{move}} allowed {{reply}}. Find a defense.",
+    "chance": "You played {{move}}. Which check ends the game here?",
     "next": "Find the next move",
     "continue": "The engine played {{move}}. How would you follow up?",
     "restart": "Start over",

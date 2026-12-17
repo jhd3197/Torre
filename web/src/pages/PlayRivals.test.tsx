@@ -70,3 +70,22 @@ test('the turning point compares the reply and best line, accepts alternatives, 
   expect(server.calls.filter(call => call.path === 'api/played')).toHaveLength(1);
   expect(loadPlay()).toEqual(finalGame);
 });
+
+test('one-turn review accepts another verified defense and preserves the finished game', async () => {
+  const server = fakeServer();
+  server.on('api/played/moment', () => ({ moment: {
+    goal: 'defend', fen: START, played: 'g1f3', choices: { g1f3: 'Nf3', e2e4: 'e4', d2d4: 'd4' },
+    replies: { g1f3: { uci: 'd7d5', san: 'd5' } }, answers: ['e2e4', 'd2d4'],
+  } }));
+  savePlay({ initialFen: START, moves: [{ uci: 'g1f3', san: 'Nf3' }, { uci: 'd7d5', san: 'd5' }],
+    playerColor: 'white', level: 4, result: '0-1', resigned: true, botId: 'granny-rose', elo: 2600 });
+  renderAt('/play');
+  fireEvent.click(await screen.findByText('Can you stop mate in one?'));
+  const saved = loadPlay();
+  await playMove('White pawn on d2', 'Empty d4');
+  expect(await screen.findByText(/You stopped every immediate checkmate/)).toBeInTheDocument();
+  fireEvent.click(screen.getByText(/Back to results/));
+  expect(await within(await screen.findByRole('dialog')).findByText('Rematch')).toBeInTheDocument();
+  expect(loadPlay()).toEqual(saved);
+  expect(server.calls.filter(c => c.path === 'api/played')).toHaveLength(1);
+});

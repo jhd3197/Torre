@@ -26,6 +26,13 @@
   }
  },
  "practice": {
+  "remember": "Una posición de tu práctica",
+  "recall": "¿Puedes resolverla sin ayuda esta vez?",
+  "reviewOne": "Volver a intentarlo",
+  "returnLesson": "Continuar con {{title}}",
+  "returnStep": "Retoma el paso {{step}} de {{total}}",
+  "again": "¿Listo para otro reto?",
+  "fresh": "Prueba otra posición de {{theme}}",
   "puzzles": {
    "title": "Problemas",
    "rating": "Puntuación {{rating}}",

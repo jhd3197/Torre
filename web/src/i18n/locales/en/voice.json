@@ -32,16 +32,9 @@
     "Mic drop."
   ],
   "wrong": [
-    "Not quite. Try again.",
-    "Close, but the board says no.",
-    "Hmm, that one hangs something.",
-    "Plot twist: nope.",
-    "Look again. What's undefended?",
-    "The rook disapproves. Gently.",
-    "Nice try, sneaky.",
-    "Almost! Think checks, captures, threats.",
-    "A Botez Gambit? Bold.",
-    "Was that a sacrifice or a sneeze?"
+    "Take another look. What can your opponent do next?",
+    "Try again. Look for checks, captures and threats.",
+    "Try a different move. What does your opponent threaten?"
   ],
   "great": [
     "Brilliant!",
@@ -64,13 +57,7 @@
     "Somebody had coffee."
   ],
   "hint": [
-    "A little help never hurts.",
-    "Even champions have coaches.",
-    "Hint unlocked. Now you see it?",
-    "Phone a friend: me.",
-    "Smart players ask.",
-    "Here's a nudge.",
-    "Next time, no peeking!"
+    "Look at the circled piece. Where can it go?"
   ],
   "streak": [
     "Streak on fire!",

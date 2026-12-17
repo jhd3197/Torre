@@ -221,7 +221,7 @@ describe('Puzzles', () => {
     await waitFor(() => expect(location().pathname).toBe('/puzzles/fork/zzz99'), { timeout: 4000 });
   });
 
-  test('the coach reacts out loud: a word on a wrong try, praise on a clean solve', async () => {
+  test('the coach acknowledges a recovered solve after a wrong try', async () => {
     const said: string[] = [];
     vi.stubGlobal('SpeechSynthesisUtterance', class {
       onend: (() => void) | null = null; onerror: (() => void) | null = null; rate = 1; pitch = 1; voice: unknown = null;
@@ -238,8 +238,8 @@ describe('Puzzles', () => {
       await shows('White knight on f3');
       await move('b8', 'c6');
       expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
-      // A puzzle solved after a wrong try gets a kind word, not praise.
-      await waitFor(() => expect(said.at(-1)).toMatch(/Not this time|Close/));
+      await waitFor(() => expect(said.at(-1)).toMatch(/You found it on the second try/));
+      expect(screen.getByText(said.at(-1)!)).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
     }
@@ -361,4 +361,39 @@ test('personal puzzle practice links to untried positions and theme filters pers
   fireEvent.click(screen.getByRole('button', { name: 'Started' }));
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'fork' } });
   expect(location().search).toBe('?status=started&search=fork');
+});
+
+test('a delayed grade never flashes a miss and cannot overwrite a restarted board', async () => {
+  const server = serve();
+  let resolve!: (a: PuzzleAttempt) => void;
+  server.on('api/puzzles/attempt', () => new Promise<PuzzleAttempt>(done => { resolve = done; }));
+  renderAt('/puzzles/fork/abc12');
+  await shows('White pawn on e4');
+  await move('e7', 'e5');
+  await shows('White knight on f3');
+  await move('b8', 'c6');
+  expect(await screen.findByText('Checking your result…')).toBeInTheDocument();
+  expect(screen.queryByText('✗ Missed')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await act(async () => resolve(attempt()));
+  expect(screen.queryByText('✗ Missed')).toBeNull();
+  expect(screen.queryByText(/Score [0-9]/)).toBeNull();
+});
+
+test('the optional spaced retry links to the saved position and leaves Next available', async () => {
+  serve({ retry_id: 'earlier' });
+  renderAt('/puzzles/fork/abc12');
+  await shows('White pawn on e4');
+  await move('e7', 'e5');
+  await shows('White knight on f3');
+  await move('b8', 'c6');
+  expect(await screen.findByRole('link', { name: 'Retry an earlier puzzle' })).toHaveAttribute('href', '/puzzles/missed/earlier');
+  expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
+});
+
+test('home opens a due position directly', async () => {
+  const server = serve();
+  server.on('api/puzzles', () => catalog({ review_id: 'abc12' }));
+  renderAt('/');
+  expect(await screen.findByRole('link', { name: /One position from your practice/ })).toHaveAttribute('href', '/puzzles/missed/abc12');
 });

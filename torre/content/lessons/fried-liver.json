@@ -51,10 +51,12 @@
     {
       "id": "chase-the-king",
       "kind": "play",
+      "nudge": "Find the diagonal leading to the knight on d5.",
+      "afterReply": "The king protects d5. Bring another attacker from the back rank.",
       "title": "Chase the king",
       "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R w KQ - 0 7",
       "prompt": "You are a knight down, but Black's king is in the open. Keep the pressure on.",
-      "hint": "Give a check that also attacks the knight on d5.",
+      "hint": "Move your queen to the f-file where she also attacks d5.",
       "line": [
         "d1f3",
         "f7e6",
@@ -97,6 +99,7 @@
     {
       "id": "if-they-dont-fall",
       "kind": "play",
+      "afterReply": "The knight on a5 attacks your bishop. Can the bishop escape with check?",
       "title": "If they don't fall for it",
       "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
       "prompt": "Take the pawn on d5. If Black does not take back with the knight, find the right answer.",
@@ -112,7 +115,7 @@
         "b5e2|b5d3|d1f3|b5f1"
       ],
       "success": "Black played the safe knight to a5. Check on b5, take on c6, and drop the bishop back to e2. You keep an extra pawn. Black gets quick development for it, so finish yours and castle.",
-      "narration": "Not everyone takes back with the knight. Strong players jump to a5 instead. Then you need sound moves, not sacrifices.",
+      "narration": "Take the pawn on d5. Watch where the black knight goes before you choose your next move.",
       "pose": "thinking",
       "branches": [
         {
@@ -121,6 +124,7 @@
             "c6d4",
             "c2c3|d5d6|b1c3"
           ],
+          "afterReply": "The knight came to d4. Which pawn can chase it away?",
           "success": "Knight to d4 is a tricky defence. Pawn to c3 kicks the knight at once, before it causes trouble. Pushing the pawn to d6 is also good."
         },
         {
@@ -131,6 +135,7 @@
             "c8d7",
             "d1e2"
           ],
+          "afterReply": "The knight on a5 attacks your bishop. Can the bishop escape with check?",
           "success": "Black blocked the check with the bishop. Queen to e2 guards your bishop on b5 and hits the pawn on e5. Stay a pawn up and keep developing."
         }
       ]

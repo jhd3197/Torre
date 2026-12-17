@@ -58,7 +58,7 @@
   {
    "id": "count-the-squares",
    "title": "¿A cuántas casillas puede llegar esta torre?",
-   "narration": "Cuenta con cuidado. Mis peones me estorban, pero puedo capturar una pieza enemiga."
+   "narration": "Cuenta en las cuatro direcciones. Detente antes de tu peón. Cuenta la casilla de la pieza rival que puedas capturar y detente ahí."
   },
   {
    "id": "find-a-way-around",

@@ -44,7 +44,7 @@
       "blockers": 1,
       "enemies": 1,
       "title": "How many squares can this bishop reach?",
-      "narration": "Count the diagonals one at a time, and stop when you hit a piece.",
+      "narration": "Count one diagonal at a time. Stop before your own piece. If you reach an enemy piece, count its square and stop there.",
       "pose": "thinking"
     },
     {

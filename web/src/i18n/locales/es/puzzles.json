@@ -99,6 +99,8 @@
   "yourRating": "Tu calificación: {{rating}}"
  },
  "coach": {
+  "recovered": ["Lo lograste al segundo intento. ¿Puedes repetirlo?"],
+  "assisted": ["Lo resolviste con una pista. Inténtalo de nuevo sin ayuda."],
   "missed": [
    "No esta vez. Míralo otra vez, te quedará claro.",
    "Cerca. Mira nuevamente la solución."
@@ -109,6 +111,10 @@
   "tierReached": "{{title}} alcanzó el nivel {{tier}}"
  },
  "solver": {
+  "checking": "Comprobando el resultado…",
+  "unsaved": "Completaste la secuencia. No se pudo guardar tu resultado.",
+  "revisit": "Reintentar un problema anterior",
+  "spaced": "Viste esta posición hace dos problemas. ¿Puedes resolverla sin ayuda?",
   "whiteToMove": "Juegan blancas.",
   "blackToMove": "Juegan negras.",
   "watchOpponent": "Observa el movimiento de tu oponente…",
@@ -120,7 +126,7 @@
   "hintButton": "Pista",
   "showSolution": "Mostrar la solución",
   "solved": "✓ ¡Resuelto!",
-  "missed": "✗ Lo perdiste",
+  "missed": "✗ Para repasar",
   "checkmate": "Jaque mate.",
   "wholeLine": "¡Encontraste toda la línea!",
   "rating": "Puntuación <strong>{{rating}}</strong> <delta>{{delta}}</delta>",

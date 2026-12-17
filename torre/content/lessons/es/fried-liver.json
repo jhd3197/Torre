@@ -17,9 +17,11 @@
   },
   {
    "id": "chase-the-king",
+   "nudge": "Busca la diagonal que lleva al caballo de d5.",
+   "afterReply": "El rey protege d5. Trae otra pieza desde la primera fila para atacar d5.",
    "title": "Persigue al rey",
    "prompt": "Estás un caballo abajo, pero el rey de las Negras está a la vista. Mantén la presión.",
-   "hint": "Da un jaque que también ataca al caballo en d5.",
+   "hint": "Lleva tu dama a la columna f para que también ataque d5.",
    "success": "Dama a f3 jaque obliga al rey a e6 para seguir protegiendo d5. Caballo a c3 añade un tercer atacante a ese caballo, que está clavado al rey por tu alfil.",
    "narration": "Has sacrificado un caballo, así que cada movimiento debe doler. Pon jaque al rey y ataca al caballo en d5 al mismo tiempo, luego trae otra pieza para atacarlo."
   },
@@ -39,17 +41,20 @@
   },
   {
    "id": "if-they-dont-fall",
+   "afterReply": "El caballo de a5 ataca tu alfil. ¿Puedes retirar el alfil dando jaque?",
    "title": "Si no cae en la trampa",
    "prompt": "Toma el peón en d5. Si las negras no recapturan con el caballo, encuentra la respuesta correcta.",
    "nudge": "Primero captura. Después busca una jugada con ganancia de tiempo: un jaque o un ataque a una pieza.",
    "hint": "Si el caballo salta a a5, el jaque en b5 salva tu alfil. Si salta a d4, avanza tu peón c para echarlo.",
    "success": "Las negras jugaron el seguro caballo a a5. Da jaque en b5, captura en c6 y retira el alfil a e2. Te quedas con un peón de más. Las negras se desarrollan rápido a cambio, así que termina tu desarrollo y enroca.",
-   "narration": "No todos recapturan con el caballo. Los jugadores fuertes saltan a a5. Entonces necesitas jugadas sólidas, no sacrificios.",
+   "narration": "Captura el peón de d5. Fíjate en adónde va el caballo negro antes de elegir tu próxima jugada.",
    "branches": [
     {
+     "afterReply": "El caballo llegó a d4. ¿Qué peón puede expulsarlo?",
      "success": "Caballo a d4 es una defensa con truco. Peón a c3 echa al caballo de inmediato, antes de que cause problemas. Avanzar el peón a d6 también es bueno."
     },
     {
+     "afterReply": "El caballo de a5 ataca tu alfil. ¿Puedes retirar el alfil dando jaque?",
      "success": "Las negras taparon el jaque con el alfil. Dama a e2 protege tu alfil de b5 y ataca el peón de e5. Mantén el peón de más y sigue desarrollando."
     }
    ]

@@ -323,6 +323,7 @@ export interface ExplainStep extends StepBase {
 }
 /** One line of a play step: the reader's moves and the replies, alternating; the reader moves first and last. */
 export interface PlayLine {
+  afterReply?: string | null;
   moves: Move[];
   /** Other accepted final moves. */
   alternatives: Move[];
@@ -411,7 +412,7 @@ interface LessonInfo {
   skipped?: boolean;
 }
 export interface LessonVideo { youtube: string }
-export interface LessonCard extends LessonInfo { steps: number }
+export interface LessonCard extends LessonInfo { steps: number; updated?: string | null }
 /** One thing the lesson teaches, in a line; the recap shows each with how it went. */
 export interface LessonRule { id: string; title: string; text: string; icon: string | null }
 export interface Lesson extends LessonInfo {
@@ -457,13 +458,14 @@ export interface PuzzleAttempt {
   /** Wrong moves tried before finding the solution, as SAN. */
   misses: string[]; hint: boolean; revealed: boolean; seconds: number | null;
   puzzle_rating: number; rated: boolean; delta: number; rating: number;
-  themes?: string[]; missed_left?: number;
+  themes?: string[]; missed_left?: number; retry_id?: string | null;
   /** Graded score in [0, 1.2]: 1 is a clean solve, partial credit after wrong moves, extra for speed. */
   score?: number; time_bonus?: number;
   /** Awards this attempt unlocked or raised a tier. */
   improved?: { id: string; title: string; tier: string }[];
 }
 export interface PuzzleCatalog {
+  review_id?: string | null;
   rating: number; rated: number; total: number; missed: number;
   /** Rating after each of the last rated attempts. */
   trend: number[];

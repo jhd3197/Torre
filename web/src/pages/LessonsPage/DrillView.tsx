@@ -80,7 +80,7 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
   }, [watching, run.solved, run.moves, run.layout]);
 
   useAutoplayStart(cinema.autoplay, () => { if (step.narration) cinema.speak({ narration: step.narration }); });
-  const praise = step.success ?? null;
+  const praise = step.success ?? (step.kind === 'count' ? feedback?.text : null);
   useSpeakThenContinue(run.solved && cinema.autoplay && !watching && !!praise, cinema.speak, praise ?? '', onContinue);
   useContinueAfter(run.solved && cinema.autoplay && (watching || !praise), onContinue);
 
@@ -154,7 +154,9 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
       return solve({ pick: value }, t('drill.countRight', { count: value }));
     }
     setRun(r => ({ ...r, pick: value }));
-    miss(-1, value > layout.answer! ? t('drill.countHigh') : t('drill.countLow'));
+    const correction = value > layout.answer! ? t('drill.countHigh') : t('drill.countLow');
+    miss(-1, correction);
+    if (cinema.autoplay) cinema.speak({ narration: correction });
   }
 
   function climb() {
@@ -166,10 +168,12 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
     const words = step.kind === 'count'
       ? t(`drill.countHint${rung}`)
       : rung === 1 ? step.nudge ?? t(`drill.nudge.${step.kind}`) : rung === 2 ? t('drill.hintLine') : t('drill.hintArrow');
+    if (cinema.autoplay) cinema.speak({ narration: words });
     setFeedback({ text: words, tag: t('drill.hintTag', { rung, total: HINT_RUNGS }), tone: 'hint' });
   }
 
   function newBoard() {
+    cinema.stop();
     setRun(fresh(step));
     setFeedback(null);
   }
@@ -183,6 +187,10 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
   if (step.kind === 'count') {
     const all = reach(step.piece, run.at, board);
     const dirs = lines(step.piece);
+    if (!run.solved && run.pick !== null && !hard) {
+      if (run.pick < layout.answer!) marks.rings = all.filter(sq => !!run.enemies[sq]);
+      else marks.glow = layout.own;
+    }
     marks.dots = run.solved || run.hint >= 3 ? all : run.hint === 2 ? reach(step.piece, run.at, board, false, dirs.slice(0, Math.ceil(dirs.length / 2))) : [];
   } else if (!run.solved && !watching && run.hint >= 2) {
     const next = nextMove(step.piece, run.at, targets, board);
@@ -214,7 +222,7 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
 
   return (
     <StepLayout step={step} cinema={cinema} bar={bar} hint={hint}
-      teacher={{ pose, line: showing.text, listen: () => cinema.speak({ narration: step.narration ?? showing.text }) }}
+      teacher={{ pose, line: showing.text, listen: () => cinema.speak({ narration: showing.text }) }}
       board={<DrillBoard piece={step.piece} at={run.at} own={layout.own} enemies={run.enemies} stars={run.stars}
         flag={step.kind === 'reach' ? layout.goal : null} marks={marks} onTap={tap}
         interactive={!run.solved && !watching && step.kind !== 'count'} />}>

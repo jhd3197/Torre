@@ -56,7 +56,14 @@ export function StepLayout({ step, cinema, teacher, board, bar, hint, children }
             {step.title && <h3>{step.title}</h3>}
           </div>
           {teacher && (
-            <TeacherRow pose={teacher.pose} speaking={cinema.speaking} onListen={teacher.listen} tone={tone} tag={bar.title}>
+            <TeacherRow pose={teacher.pose} speaking={cinema.speaking} tone={tone} tag={bar.title}
+              onListen={text => {
+                // A replay replaces the active clip. Pause automatic advance while reviewing feedback.
+                if (committed && bar.explanation && text) {
+                  cinema.pause?.();
+                  cinema.speak({ narration: text });
+                } else teacher.listen();
+              }}>
               {committed && bar.explanation ? bar.explanation : teacher.line}
             </TeacherRow>
           )}
