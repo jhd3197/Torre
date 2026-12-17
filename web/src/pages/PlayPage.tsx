@@ -17,7 +17,7 @@ import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
 import { badgeImage, TIER_NAMES, type AwardGain } from '../lib/awards';
 import { explorePath } from '../lib/routes';
-import { outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
+import { loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
 import { keepEventBot } from '../lib/events';
 import { eventTitle, liveEvent } from '../data/collections';
 import { clearPlay, LEVELS, loadPlay, PHASES, savePlay, type PlaySave } from '../lib/storage';
@@ -33,6 +33,9 @@ import { botChatter, playBlindfold, quietCoach } from '../lib/settings';
 import { useBotMechanics } from '../hooks/useBotMechanics';
 import { chatLine } from '../data/botChatter';
 import { styleFor } from '../data/botQuirks';
+import { adaptiveRating, meetings, recordMeeting, rivalStyle, streak, type RivalMode } from '../lib/rivalry';
+import { Rivalry } from '../components/bots/Rivalry';
+import { TurningPoint, type ReviewPoint } from '../components/bots/TurningPoint';
 import { exportPlay } from '../lib/gameExport';
 import { playPgn } from '../lib/playPgn';
 import { PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
@@ -75,6 +78,8 @@ export function PlayPage() {
   const [flipped, setFlipped] = useState(game?.playerColor === 'black');
   const [confirmResign, setConfirmResign] = useState(false);
   const [resultOpen, setResultOpen] = useState(false);
+  const [point, setPoint] = useState<ReviewPoint | null>(null);
+  const [unlocked, setUnlocked] = useState<RivalMode | null>(null);
   const [improved, setImproved] = useState(false);
   const [kept, setKept] = useState<{ event: string; count: number; need: number; crest: boolean } | null>(null);
   const [gains, setGains] = useState<AwardGain[]>([]);
@@ -102,6 +107,8 @@ export function PlayPage() {
     setFlipped(saved?.playerColor === 'black');
     setConfirmResign(false);
     setResultOpen(false);
+    setPoint(null);
+    setUnlocked(null);
     setGains([]);
     setSavedId(savedGameId(saved));
     setBookNote(undefined);
@@ -118,6 +125,9 @@ export function PlayPage() {
   const bot = found && game?.costume ? inCostume(found, game.costume, game.outfit)
     : found && game?.outfit ? Object.assign(Object.create(found) as Bot, { avatar: game.outfit }) : found;
   const total = game?.moves.length ?? 0;
+  // A coach replay or a themed event has its own progress, separate from head-to-head games.
+  const rival = bot?.avatar && !bot.coach && !game?.coached && !game?.starsKey && !game?.event
+    && !game?.costume && game?.initialFen === START_FEN ? bot.id : null;
   const atLive = cursor === total;
   const turn: Color | null = game ? ((sideToMove(game.initialFen) === 'white') === (total % 2 === 0) ? 'white' : 'black') : null;
   const onBoard = useCallback((board: BoardState) => { if (atLive) setLive(board); }, [atLive]);
@@ -133,6 +143,10 @@ export function PlayPage() {
     if (game.result === result && game.rewarded) return;
     // A game played with the coach is practice: it counts for awards, but earns no stars.
     const stars = starCount(starGoals(result, game.playerColor, yourMoveCount(game)));
+    if (rival) {
+      const previous = loadStars()[rival] ?? 0;
+      setUnlocked(stars === 3 && previous < 3 ? 'attack' : stars >= 1 && !previous ? 'fortress' : null);
+    }
     setImproved(game.coached ? false : recordStars(game.starsKey ?? game.botId ?? `sf18-l${game.level}`, stars));
     // Beating an event bot while its event is on keeps it, in costume; enough of them earn the crest.
     const event = game.event ? liveEvent(game.event) : undefined;
@@ -142,6 +156,7 @@ export function PlayPage() {
       setKept(change.kept ? { event: event.id, count: change.count, need, crest: change.crest } : null);
     } else setKept(null);
     const gameId = game.gameId ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    if (rival) recordMeeting(rival, gameId, outcomeFor(result, game.playerColor));
     update({ ...game, result, rewarded: true, gameId });
     setResultOpen(true);
     // Count the game toward your awards; the dialog lists anything it unlocked.
@@ -151,7 +166,7 @@ export function PlayPage() {
       ...(game.modelId ? { modelId: game.modelId } : {}), ...(game.masterId ? { masterId: game.masterId } : {}),
       ...(game.coached ? { coached: true } : {}),
     }).then(data => { setGains(data.improved ?? []); setSavedId(gameId); }, () => { /* awards are a bonus; the game is saved locally */ });
-  }, [result, game, update]);
+  }, [result, game, update, rival]);
 
   // The bot replies whenever it is its turn on the live position. Leaving the
   // page cancels the reply, so it can never land on a game started meanwhile.
@@ -160,7 +175,7 @@ export function PlayPage() {
   const chatterOn = botChatter.use();
   const talks = chatterOn && !!bot?.voice && !bot.coach;
   // A character's quirk goes with each of its moves (data/botQuirks.ts).
-  const style = styleFor(bot);
+  const style = rivalStyle(game?.rivalMode, styleFor(bot));
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => {
@@ -215,6 +230,8 @@ export function PlayPage() {
   }, [game, insights, bot, toast, t]);
   // On torre.sh a finished game shares as a public link; on your own computer, its PGN is copied.
   const sharer = useShare(copyPgn);
+  // A blindfold game shows the pieces again once it is over.
+  const blindfold = playBlindfold.use() && !result;
 
   if (!game) return <Navigate to="/play/bots" replace />;
 
@@ -284,8 +301,10 @@ export function PlayPage() {
 
   function rematch() {
     if (!game) return;
+    const elo = game.rivalMode === 'adaptive' && bot ? adaptiveRating(bot.elo, meetings(bot.id)) : game.elo;
     savePlay({ initialFen: game.initialFen, moves: [], playerColor: game.playerColor, level: game.level,
-      result: null, ...(game.botId ? { botId: game.botId } : {}), ...(game.elo ? { elo: game.elo } : {}),
+      result: null, ...(game.botId ? { botId: game.botId } : {}), ...(elo ? { elo } : {}),
+      ...(game.rivalMode ? { rivalMode: game.rivalMode } : {}), ...(game.nodes ? { nodes: game.nodes } : {}),
       ...(game.engineId ? { engineId: game.engineId } : {}), ...(game.modelId ? { modelId: game.modelId } : {}),
       ...(game.masterId ? { masterId: game.masterId } : {}), ...(game.botName ? { botName: game.botName } : {}),
       ...(game.phaseElo ? { phaseElo: game.phaseElo } : {}), ...(game.coached ? { coached: true } : {}),
@@ -295,19 +314,20 @@ export function PlayPage() {
 
   const you = insights?.user || 'Player';
   const botName = bot?.name ?? game.botName ?? 'Stockfish 18';
+  if (point && result) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor
     ? { name: <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
     : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: bot?.avatar ?? bot?.portrait };
   const yourTurn = !result && atLive && turn === game.playerColor && !busy;
-  // A blindfold game shows the pieces again once it is over.
-  const blindfold = playBlindfold.use() && !result;
 
   // In a phone game give the bot the floor when it has something to say.
-  const botLine = mechanics.line || (!total && chatterOn && !game.coached ? bot?.hello : null);
+  const form = rival && !total && !result && chatterOn ? streak(meetings(rival)) : null;
+  const welcome = form?.count && bot?.voice ? t(`rivalry.welcome.${bot.voice}.${form.outcome}`) : bot?.hello;
+  const botLine = mechanics.line || (!total && chatterOn && !game.coached ? welcome : null);
   const rook = !result && !held && !game.coached && <CoachRook initialFen={game.initialFen} moves={game.moves} you={game.playerColor} botName={botName} board={live}
     thinking={busy && turn !== game.playerColor} reviewing={!atLive} />;
   const say = <>
-    {!phone && mechanics.line && <p className="bot-speech" role="status">“{mechanics.line}”</p>}
+    {!phone && mechanics.line && <p key={mechanics.line} className="bot-speech" role="status">“{mechanics.line}”</p>}
     {game.masterId && bookNote !== undefined && !result && (
       <p className={`legend-book-note${bookNote ? '' : ' out'}`} role="status">{bookNote
         ? t('legend.fromGame', { name: botName, count: bookNote.count, total: bookNote.total, opponent: bookNote.game.opponent, year: bookNote.game.year ?? '?' })
@@ -375,7 +395,7 @@ export function PlayPage() {
         coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coachMarks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
         phoneHead={{ title: botName, back: '/play/bots' }}
         phoneTalk={game.coached ? undefined : botLine && atLive && !result
-          ? <p className="opponent-line" role="status">{botLine}</p> : rook}
+          ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
           <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
             <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
@@ -383,7 +403,7 @@ export function PlayPage() {
         phoneActions={phoneActions}
         boardFooter={!atLive ? <button id="live-return" type="button" className="button" onClick={() => setCursor(total)}>{t('game.returnToLive')}</button> : undefined}
         panelTop={<>
-          {bot && <OpponentCard bot={bot} />}
+          {bot && <OpponentCard bot={bot} elo={game.elo} mode={game.rivalMode} welcome={chatterOn ? welcome : undefined} />}
           {say}
           <div className="play-actions">
             {game.coached && total >= 1 && !busy && (
@@ -431,6 +451,7 @@ export function PlayPage() {
         ) : undefined} />
       {result && (
         <ResultDialog open={resultOpen} onClose={() => setResultOpen(false)} game={game} result={result} bot={bot} botName={botName}
+          onReview={setPoint} unlocked={unlocked} rival={rival}
           termination={game.resigned ? null : live?.termination ?? null}
           improved={improved} kept={kept} gains={gains} onRematch={rematch} onRetry={retryFrom} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')}
           share={savedId ? <ShareButton sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
@@ -441,20 +462,22 @@ export function PlayPage() {
   );
 }
 
-function OpponentCard({ bot }: { bot: Bot }) {
+function OpponentCard({ bot, elo, mode, welcome }: { bot: Bot; elo?: number; mode?: RivalMode; welcome?: string }) {
+  const { t } = useTranslation('play');
   return (
     <div className="opponent-card">
       {(bot.avatar ?? bot.portrait) && <img src={bot.avatar ?? bot.portrait} alt="" width="56" height="56" />}
       <div>
         <strong>{bot.name}</strong>
-        <small>{bot.elo} · {bot.kind}</small>
-        {bot.hello && <p>“{bot.hello}”</p>}
+        <small>{elo ?? bot.elo} · {mode ? t(`rivalry.names.${mode}`) : bot.kind}</small>
+        {welcome && <p>“{welcome}”</p>}
       </div>
     </div>
   );
 }
 
-function ResultDialog({ open, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, reviewTo, share }: {
+function ResultDialog({ open, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, reviewTo, share, onReview, rival, unlocked }: {
+  onReview: (point: ReviewPoint) => void; rival: string | null; unlocked: RivalMode | null;
   open: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; termination: string | null;
   improved: boolean; kept: { event: string; count: number; need: number; crest: boolean } | null; gains: AwardGain[]; onRetry: (fen: string) => void; onCopyPgn: () => void;
   onRematch: () => void; onLobby: () => void; reviewTo: string;
@@ -477,12 +500,14 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
     : { pose: 'hug' as const, line: t('result.coachLoss') };
   return (
     <Dialog id="result-dialog" open={open} onClose={onClose}>
-      <div className="result-card">
+      <div className="result-card" data-outcome={outcome}>
         <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}>×</button>
         {outcome === 'draw'
           ? <Mascot pose="relieved" size={132} />
           : <img className={`result-figure${outcome === 'win' ? ' winner' : ''}`} src={figureSrc(game.playerColor, outcome === 'win' ? 'winner' : 'resigned')} alt="" width="132" height="132" />}
         <h2>{title}</h2>
+        {rival && <Rivalry id={rival} />}
+        {unlocked && <p className="rival-unlocked">{t('rivalry.unlocked', { mode: t(`rivalry.names.${unlocked}`) })}</p>}
         {game.coached ? <p className="result-practice">{t('coach.practiceGame', { count: game.takebacks ?? 0 })}</p> : <>
           <Stars count={stars} size={54} animate />
           <ul className="result-goals">
@@ -507,7 +532,7 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
             ))}
           </div>
         )}
-        {open && <BotReport game={game} botName={botName} onRetry={onRetry} />}
+        {open && <BotReport game={game} botName={botName} onRetry={onRetry} onReview={onReview} />}
         {quote && bot && (
           <p className="result-quote">{bot.avatar && <img src={bot.avatar} alt="" width="36" height="36" />}<span>“{quote}”<small>{bot.name}</small></span></p>
         )}

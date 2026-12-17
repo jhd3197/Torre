@@ -1,4 +1,87 @@
 {
+  "rivalry": {
+    "mode": "Estilo de juego",
+    "recent": "Partidas recientes",
+    "order": "Últimas cinco en este dispositivo, de la más antigua a la más reciente",
+    "record": "Total · {{wins}} victorias · {{draws}} tablas · {{losses}} derrotas",
+    "outcome": {
+      "win": "Victoria",
+      "loss": "Derrota",
+      "draw": "Tablas"
+    },
+    "letter": {
+      "win": "V",
+      "loss": "D",
+      "draw": "T"
+    },
+    "streak": {
+      "win": "{{count}} victorias seguidas",
+      "loss": "{{count}} derrotas seguidas",
+      "draw": "{{count}} tablas seguidas"
+    },
+    "names": {
+      "classic": "Clásico",
+      "adaptive": "Adaptativo",
+      "fortress": "Fortaleza",
+      "attack": "Ataque total"
+    },
+    "notes": {
+      "adaptive": "Sube 75 puntos por victoria y baja 75 por derrota en tus últimas cinco partidas aquí. El nivel se mantiene durante la partida.",
+      "fortress": "Un rey protegido y peones bien unidos. ¿Podrás abrir una brecha?",
+      "attack": "Centro abierto y presión desde el inicio. Cuidado con los jaques y las capturas."
+    },
+    "requires_one": "{{count}} estrella",
+    "requires_other": "{{count}} estrellas",
+    "unlocked": "Nuevo estilo desbloqueado · {{mode}}",
+    "welcome": {
+      "wise": {
+        "win": "Recuerdo tu victoria. ¿Encontrarás otro camino esta vez?",
+        "loss": "Una derrota puede enseñar más que diez victorias. Apliquemos lo aprendido.",
+        "draw": "Nos repartimos el punto. Un solo tiempo puede inclinar la balanza."
+      },
+      "friendly": {
+        "win": "¡Me ganaste la última vez! Tenía ganas de una revancha.",
+        "loss": "¡Qué bueno verte! Veamos qué has practicado.",
+        "draw": "¿Otra partida después de esas tablas? ¡Me apunto!"
+      },
+      "cocky": {
+        "win": "Me ganaste una vez. Espero que traigas un truco nuevo.",
+        "loss": "Te guardé el puesto. ¿Crees que recuperarás el punto?",
+        "draw": "¿Medio punto para cada quien? Vengo por la otra mitad."
+      },
+      "grumpy": {
+        "win": "Sí, sí, ganaste. Ya tapé ese hueco.",
+        "loss": "¿Ya volviste? Haz que me esfuerce esta vez.",
+        "draw": "Todavía me molestan esas tablas. Vamos a resolverlo."
+      },
+      "nervous": {
+        "win": "Me ganaste. Hoy revisé cada pieza dos veces.",
+        "loss": "Gané la última vez. Ahora me preocupa que hayas descubierto mi plan.",
+        "draw": "Uf, tablas. Quizá esta vez pueda respirar."
+      }
+    }
+  },
+  "turning": {
+    "next": "Busca la siguiente jugada",
+    "continue": "El motor jugó {{move}}. ¿Cómo seguirías?",
+    "restart": "Volver al inicio",
+    "title": "Momento decisivo",
+    "open": "Busca una jugada mejor que {{san}}",
+    "back": "Volver al resultado",
+    "find": "Aquí jugaste {{san}}. ¿Encuentras una jugada mejor?",
+    "hint": "Pista",
+    "show": "Mostrar la mejor línea",
+    "played": "Tu jugada · {{san}}",
+    "reply": "El motor responde con {{move}}. {{evaluation}}",
+    "before": "Inicio",
+    "correct": "¡Encontraste {{move}}! Recorre la línea para ver cómo sigue.",
+    "alternative": "También funciona. El motor acepta tu jugada.",
+    "line": "Recorrer la variante",
+    "evaluation": "Evaluación para las blancas antes y después de {{san}} · {{before}} → {{after}}",
+    "again": "Reintentar",
+    "failure": "No se pudo comprobar la posición. Inténtalo otra vez o vuelve al resultado.",
+    "thinking": "Analizando tu jugada…"
+  },
   "game": {
     "levels": {
       "1": "Relajado · nivel 1",

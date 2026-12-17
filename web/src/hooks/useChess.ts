@@ -188,8 +188,8 @@ export interface MoveJudgement {
   material?: number;
 }
 
-export const judgeMove = (initialFen: string, moves: Move[], uci: string, expected: string) =>
-  api<MoveJudgement>('api/judge', { initialFen, moves: moves.map(m => m.uci), move: uci, expected });
+export const judgeMove = (initialFen: string, moves: Move[], uci: string, expected: string, signal?: AbortSignal) =>
+  api<MoveJudgement>('api/judge', { initialFen, moves: moves.map(m => m.uci), move: uci, expected }, signal);
 
 /** White-POV evaluation of each position the review has cached (index = ply), with the engine's best move there. */
 export interface PlyEval { cp: number | null; mate: number | null; best: string | null; grade?: EngineResult['grade'] }

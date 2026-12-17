@@ -15,6 +15,8 @@ import type { MasterInfo } from '../../types';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
 import { BotHistory } from './BotHistory';
+import { RivalOptions } from './Rivalry';
+import { adaptiveRating, meetings, requiredStars, type RivalMode } from '../../lib/rivalry';
 import { daysUntil } from './EventClock';
 
 type Side = 'White' | 'Black' | 'Random';
@@ -52,13 +54,16 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
   const [color, setColor] = useState<Side>('White');
   const [byPhase, setByPhase] = useState(false);
   const [phaseElo, setPhaseElo] = useState<PhaseElo | null>(null);
+  const [choice, setChoice] = useState<{ id: string; mode: RivalMode }>();
   useEffect(() => setPhaseElo(null), [bot.id]);
 
   const unfinished = resumablePlay();
   const playableBot = isPlayable(bot, installed);
   const playable = !lock && playableBot && (bot.engineId && bot.engineId !== 'stockfish' ? true : engineAvailable);
-  const elo = bot.coach ? coachRating(rating) : bot.elo;
   const stars = loadStars()[starsKey(bot, level, collection)] ?? 0;
+  const rival = !!bot.avatar && !bot.coach && collection?.kind !== 'season' && !bot.engineId && !bot.masterId;
+  const mode = rival && choice?.id === bot.id && stars >= requiredStars[choice.mode] ? choice.mode : 'classic';
+  const elo = bot.coach ? coachRating(rating) : mode === 'adaptive' ? adaptiveRating(bot.elo, meetings(bot.id)) : bot.elo;
   // A strength per phase needs a bot that plays at a rating: not Stockfish's skill levels, not a model.
   const phaseable = bot.id !== 'sf18' && !bot.modelId && bot.elo > 0 && playableBot;
   const phases: PhaseElo = phaseElo ?? { opening: elo, middlegame: elo, endgame: elo };
@@ -76,9 +81,10 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
       ...(bot.avatar || otherEngine || bot.masterId ? { botId: bot.id } : {}),
       ...(bot.masterId ? { masterId: bot.masterId, elo: bot.elo, botName: bot.name } : {}),
       ...(bot.avatar ? { elo, botName: bot.name } : {}),
+      ...(mode !== 'classic' ? { rivalMode: mode } : {}),
       ...(otherEngine ? { engineId: otherEngine, botName: bot.name } : {}),
       ...(bot.modelId ? { modelId: bot.modelId } : {}), ...(bot.nodes ? { nodes: bot.nodes } : {}),
-      ...(phaseable && byPhase ? { phaseElo: phases } : {}), ...(bot.coach ? { coached: true } : {}),
+      ...(phaseable && byPhase && mode !== 'adaptive' ? { phaseElo: phases } : {}), ...(bot.coach ? { coached: true } : {}),
       // An event bot plays in its costume; a win while the event is on keeps it.
       ...(bot.outfit && bot.avatar ? { outfit: bot.avatar } : {}), ...(season?.status === 'live' ? { event: season.id } : {}),
       ...(bot.regular ? { costume: bot.name } : {}),
@@ -124,6 +130,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
           <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>
           <Segments>{(['White', 'Black', 'Random'] as Side[]).map(side => <Pill key={side} active={color === side} onClick={() => setColor(side)}>{t(`lobby.sides.${side}`)}</Pill>)}</Segments>
+          {rival && <RivalOptions id={bot.id} mode={mode} stars={stars} onChange={value => setChoice({ id: bot.id, mode: value })} />}
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
           {!playable && <p className="bot-preview-note">{playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
           {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
@@ -147,7 +154,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
             <Segments>{BOOK_OPTIONS.map((option, index) => (
               <Pill key={option} active={index === 0} disabled={index > 0} title={index ? t('lobby.openingNotConnected') : undefined}>{t(`lobby.openings.${option}`)}</Pill>
             ))}</Segments>
-            {phaseable && <>
+            {phaseable && mode !== 'adaptive' && <>
               <label className="bot-field-label">{t('lobby.strengthByPhase')}</label>
               <Segments>
                 <Pill active={!byPhase} onClick={() => setByPhase(false)}>{t('lobby.sameStrength', { elo })}</Pill>

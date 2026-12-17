@@ -52,6 +52,7 @@ def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
     bot's own record of its moves ({ply, slip, elo}), as the play page saved them; `grades` each
     move's scoring.classify flags (index ply - 1), for the brilliant and great moves."""
     board = chess.Board(initial_fen)
+    lines = evals  # The review already searched these positions. Reuse its PV for practice.
     evals = [_pair(ev) for ev in evals]
     if len(evals) != len(ucis) + 1:
         raise ValueError('The review does not cover the whole game.')
@@ -75,6 +76,14 @@ def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
                                   'grade': grade, 'loss': game_rating.centipawn_loss(evals[i], evals[i + 1], mover == chess.WHITE)})
         if side == 'you' and judged in ('mistake', 'blunder') and (worst is None or before - after > worst['drop']):
             worst = {'ply': i + 1, 'san': board.san(move), 'class': judged, 'fen': board.fen(), 'drop': before - after}
+            # Older caches only have scores. Still offer a practice game in that case.
+            line = lines[i]
+            if isinstance(line, dict) and line.get('uci') and line.get('moves') and line['uci'][0] != uci:
+                worst['line'] = line
+                worst['played'] = uci
+                answer = lines[i + 1]
+                if isinstance(answer, dict) and answer.get('uci') and answer.get('moves'):
+                    worst['answer'] = answer
         note = by_ply.get(i + 1)
         if side == 'bot' and note:
             if isinstance(note.get('elo'), int):

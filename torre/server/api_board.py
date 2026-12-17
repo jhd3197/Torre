@@ -437,13 +437,20 @@ def played_history(req):
         rows = jsonio.read_jsonl(appdata.DATA_DIR / 'played.jsonl')
     fields = ('id', 'date', 'user_color', 'result', 'initialFen', 'moves', 'elo', 'resigned')
     total, games = 0, []
+    record = {'wins': 0, 'losses': 0, 'draws': 0}
     for row in reversed(rows):
         if not isinstance(row, dict) or row.get('bot_id') != bot or not isinstance(row.get('moves'), list):
             continue
         if offset <= total < offset + 5:
             games.append({key: row.get(key) for key in fields})
+        result, color = row.get('result'), row.get('user_color')
+        if result == '1/2-1/2':
+            record['draws'] += 1
+        elif result in ('1-0', '0-1') and color in ('white', 'black'):
+            won = (result == '1-0') == (color == 'white')
+            record['wins' if won else 'losses'] += 1
         total += 1
-    return {'games': games, 'total': total}
+    return {'games': games, 'total': total, 'record': record}
 
 
 @ROUTES.post('/api/played/report')
