@@ -507,7 +507,7 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
 }) {
   const { t } = useTranslation('puzzles');
   const blindfold = puzzleBlindfold.use();
-  const coachLines = (key: 'missed') => t(`coach.${key}`, { returnObjects: true }) as string[];
+  const coachLines = (key: 'missed' | 'assisted' | 'recovered') => t(`coach.${key}`, { returnObjects: true }) as string[];
   const toast = useToast();
   const [result, setResult] = useState<PuzzleAttempt | null>(null);
   const sounds = useSounds();
@@ -530,6 +530,7 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
   // Every move that lands knocks; a correct move mid-puzzle chimes too, and a check gets a word.
   const landed = useRef(0);
   const onLanded = useEffectEvent(() => {
+    if (!run) coach.stop();
     sounds.move(played.at(-1)?.san);
     const mine = played.length > 1 && played.length % 2 === 0;
     if (mine && played.length < line.length) {
@@ -542,54 +543,76 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
     landed.current = played.length;
   }, [played.length]);
 
-  // A wrong try buzzes and gets a gentle roast from the coach.
+  // Only name a tactical consequence when this position has a verified reply.
   const onMiss = useEffectEvent(() => {
     sounds.wrong();
-    if (!run) coach.speak({ narration: lineFor(voiceLines('wrong'), `${puzzle.id}${misses.length}`) });
+    if (!run) {
+      const reply = wrong && puzzle.defense?.mates[wrong];
+      coach.speak({ narration: reply ? t('solver.defenseWrong', { move: wrong, reply }) :
+        lineFor(voiceLines('wrong'), puzzle.id + misses.length) });
+    }
   });
   useEffect(() => {
     if (misses.length) onMiss();
   }, [misses.length]);
 
+  const [saveFailed, setSaveFailed] = useState(false);
+  const generation = useRef(0);
+  useEffect(() => () => { generation.current++; }, []);
+
   async function report({ misses: wrongMoves, hinted: hint, revealed: shown, seconds }: PuzzleSolve) {
+    const request = ++generation.current;
     try {
       const attempt = await api<PuzzleAttempt>('api/puzzles/attempt', { id: puzzle.id, misses: wrongMoves, hint, revealed: shown, seconds });
+      if (generation.current !== request) return;
       setResult(attempt);
       onResult(attempt);
       for (const gain of attempt.improved ?? []) toast(gain.tier === 'unlocked' ? t('toasts.awardUnlocked', { title: gain.title }) : t('toasts.tierReached', { title: gain.title, tier: gain.tier }));
-    } catch (e) { toast((e as Error).message); }
+    } catch (e) {
+      if (generation.current !== request) return;
+      setSaveFailed(true);
+      toast((e as Error).message);
+    }
   }
 
   function retry() {
+    generation.current++;
+    coach.stop();
+    setSaveFailed(false);
     solve.retry();
     setResult(null);
     setStep(null);
   }
 
   // Solved after a wrong move or a hint: the server's graded score still counts it (puzzles.SOLVED_MIN).
+  const correct = clean && result?.result === 'solved';
   const partial = !clean && result?.result === 'solved';
+  const revisit = result?.retry_id;
+  const feedback = partial ? lineFor(coachLines(hinted ? 'assisted' : 'recovered'), puzzle.id)
+    : result?.result === 'missed' ? lineFor(coachLines('missed'), puzzle.id) : null;
 
   // The end of the puzzle: a fanfare and praise for a clean solve, a kind word otherwise.
   const onFinished = useEffectEvent(() => {
-    if (clean) sounds.complete();
-    if (run) return; // a run moves straight on: no speech between puzzles
-    cleanStreak = clean ? cleanStreak + 1 : 0;
+    if (run ? clean : correct) sounds.complete();
+    if (run) return;
+    cleanStreak = correct ? cleanStreak + 1 : 0;
     const moment = cleanMoment({
-      clean, mate: puzzle.mate, captured: !!played.at(-1)?.san.includes('x'),
-      seconds: solve.elapsed(), streak: cleanStreak,
+      clean: correct, mate: puzzle.mate, captured: !!played.at(-1)?.san.includes('x'),
+      seconds: result?.seconds ?? solve.elapsed(), streak: cleanStreak,
     });
-    coach.speak({ narration: lineFor(moment ? voiceLines(moment) : coachLines('missed'), puzzle.id) });
+    coach.speak({ narration: moment ? lineFor(voiceLines(moment), puzzle.id) : feedback ?? undefined });
   });
+  const readyForFeedback = !!run || !!result;
   useEffect(() => {
-    if (finished) onFinished();
-  }, [finished]);
+    if (finished && readyForFeedback) onFinished();
+  }, [finished, readyForFeedback]);
   // A clean solve moves on by itself when Settings asks, once the result is in and the praise has had a moment.
   const goNext = useEffectEvent(() => onNext());
   useEffect(() => {
-    if (!autoNext || run || !finished || !clean || !result || step !== null) return;
+    if (!autoNext || run || !finished || !correct || !result || revisit || step !== null) return;
     const timer = setTimeout(() => goNext(), AUTO_NEXT_MS);
     return () => clearTimeout(timer);
-  }, [autoNext, run, finished, clean, result, step]);
+  }, [autoNext, run, finished, correct, result, revisit, step]);
   const solverMoves = played.slice(1);
   const explore = explorePath({ fen: puzzle.fen, moves: played.map(m => m.uci), base: 1, from: puzzlePath(theme, puzzle.id), flipped: solver === 'black' });
 
@@ -643,10 +666,13 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
         </>}
 
         {finished && !run && <>
-          <div className={`lesson-verdict ${clean || partial ? 'correct' : 'missed'}`} id="puzzle-result">
-            <Mascot pose={clean ? 'check' : misses.length >= 3 ? 'dizzy' : 'thinking'} size={64} className="verdict-mascot" />
-            <strong>{clean ? t('solver.solved') : partial ? t('solver.partial') : t('solver.missed')}</strong>{' '}
-            {clean ? (puzzle.mate ? t('solver.checkmate') : t('solver.wholeLine')) : missText(t, misses, hinted, revealed, partial)}
+          <div className={`lesson-verdict ${!result ? '' : correct || partial ? 'correct' : 'missed'}`} id="puzzle-result">
+            <Mascot pose={correct || partial ? 'check' : misses.length >= 3 ? 'dizzy' : 'thinking'} size={64} className="verdict-mascot" />
+            {!result ? <strong>{t(saveFailed ? 'solver.unsaved' : 'solver.checking')}</strong> : <>
+              <strong>{correct ? t('solver.solved') : partial ? t('solver.partial') : t('solver.missed')}</strong>{' '}
+              {correct ? (puzzle.mate ? t('solver.checkmate') : t('solver.wholeLine')) : missText(t, misses, hinted, revealed, partial)}
+              {feedback && <p>{feedback}</p>}
+            </>}
             {puzzle.defense && <p>{t('solver.defenseResult', {
               played: puzzle.defense.played, reply: puzzle.defense.mates[puzzle.defense.played],
             })}</p>}
@@ -690,8 +716,12 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
               {step !== null && <button type="button" className="text-button" onClick={() => setStep(null)}>{t('solver.asPlayed')}</button>}
             </div>
           </div>
+          {revisit && <div className="lesson-hint">
+            <p>{t('solver.spaced')}</p>
+            <Link className="button primary" to={puzzlePath(PUZZLE_MISSED, revisit)}>{t('solver.revisit')}</Link>
+          </div>}
           <div className="lesson-actions">
-            <button type="button" className="button primary" onClick={onNext}>{t('solver.nextPuzzle')}</button>
+            <button type="button" className={revisit ? 'button' : 'button primary'} onClick={onNext}>{t('solver.nextPuzzle')}</button>
             <button type="button" className="text-button" onClick={retry}>{t('solver.tryAgain')}</button>
             <Link className="text-button" to={explore}>{t('solver.analyze')}</Link>
             {puzzle.game && <a className="text-button" href={puzzle.game} target="_blank" rel="noreferrer">{puzzle.game.includes('lichess.org') ? t('solver.lichess') : t('solver.originalGame')}</a>}

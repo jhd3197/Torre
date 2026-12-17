@@ -23,7 +23,7 @@
   {
    "id": "count-the-squares",
    "title": "¿A cuántas casillas puede llegar este alfil?",
-   "narration": "Cuenta las diagonales una a una, y para al chocar con una pieza."
+   "narration": "Cuenta una diagonal a la vez. Detente antes de tu propia pieza. Cuenta la casilla de la primera pieza rival que puedas capturar y detente ahí."
   },
   {
    "id": "win-the-rook",

@@ -178,8 +178,9 @@ def _play(step, where):
         if key in seen:
             raise LessonError(f'{at}: this line is already in the step.')
         seen.add(key)
-        lines.append({**parsed, 'success': _text(branch, 'success', at, False)})
+        lines.append({**parsed, 'afterReply': _text(branch, 'afterReply', at, False), 'success': _text(branch, 'success', at, False)})
     return {'fen': _board(step['fen'], where).fen(), 'prompt': _text(step, 'prompt', where),
+            'afterReply': _text(step, 'afterReply', where, False),
             'nudge': _text(step, 'nudge', where, False), 'hint': _text(step, 'hint', where, False),
             'success': _text(step, 'success', where, False), 'marks': _marks(step, where), **main,
             'branches': lines, **_mascot(step, where)}
@@ -510,7 +511,7 @@ def _load_all(folder, videos=None):
 
 # The text a translation overlay may replace (lessons/<lang>/<slug>.json); everything else in a
 # lesson (ids, positions, moves, ply numbers) always comes from the English file.
-TEXT_FIELDS = {'title', 'summary', 'text', 'narration', 'prompt', 'nudge', 'hint', 'success', 'question', 'why', 'label'}
+TEXT_FIELDS = {'afterReply', 'title', 'summary', 'text', 'narration', 'prompt', 'nudge', 'hint', 'success', 'question', 'why', 'label'}
 
 
 def _merge_text(target, overlay):
@@ -586,7 +587,7 @@ def catalog(lessons, problems, state):
         progress = state['lessons'].get(slug, {})
         cards.append({**{k: lesson.get(k) for k in ('slug', 'title', 'summary', 'category', 'level', 'minutes', 'requires', 'unit', 'unitTitle', 'practice', 'video')},
                       'steps': len(lesson['steps']), 'step': position(lesson, progress),
-                      'completed': progress.get('completed'), 'skipped': bool(progress.get('skipped'))})
+                      'updated': progress.get('updated'), 'completed': progress.get('completed'), 'skipped': bool(progress.get('skipped'))})
     return {'lessons': cards, 'problems': problems}
 
 

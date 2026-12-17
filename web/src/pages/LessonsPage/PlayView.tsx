@@ -25,7 +25,7 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
   const { t } = useTranslation('lessons');
   const toast = useToast();
   const lines = useMemo<Line[]>(() => [
-    { moves: step.moves, alternatives: step.alternatives, mate: step.mate, success: step.success }, ...(step.branches ?? [])], [step]);
+    { moves: step.moves, afterReply: step.afterReply, alternatives: step.alternatives, mate: step.mate, success: step.success }, ...(step.branches ?? [])], [step]);
   const [played, setPlayed] = useState<Move[]>([]);
   // The line the reader finished (its own success text), and every line finished so far.
   const [finished, setFinished] = useState<number | null>(null);
@@ -53,7 +53,7 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
   const replyDue = !done && played.length % 2 === 1 && live.length > 0;
 
   // The verdict bar's chime or buzz, plus the coach's reaction pose.
-  useVerdictSound(done ? 'correct' : wrong ? 'wrong' : 'neutral', 'lesson');
+  useVerdictSound(done ? 'correct' : wrong && !alsoGood ? 'wrong' : 'neutral', 'lesson');
 
   // The reader's moves are the even ones; each correct one is answered after a short pause. Where
   // the lines part, a line not finished yet is preferred, so a replay shows the other defence.
@@ -80,11 +80,18 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
   }, [preview, sounds]);
 
   // Autoplay: the coach sets the task, then waits for the reader to solve it.
-  useAutoplayStart(cinema.autoplay, () => cinema.speak({ narration: step.narration }));
+  const replyPrompt = !done && played.length >= 2 && step.afterReply
+    ? (played.length === 2 ? lines[live[0]]?.afterReply : t('play.makeMove')) : null;
+  const prompt = replyPrompt ?? step.narration ?? step.prompt;
+  useAutoplayStart(cinema.autoplay && played.length === 0 && !wrong && !done, () => cinema.speak({ narration: prompt }));
+  useAutoplayStart(cinema.autoplay && !!replyPrompt && !replyDue && !wrong, () => cinema.speak({ narration: prompt }));
 
-  const success = finished !== null ? lines[finished].success ?? step.success : step.success;
+  // A listed or engine-approved alternative need not lead to the scripted final position.
+  const scripted = finished !== null && lines[finished].moves.at(-1)?.uci === played.at(-1)?.uci;
+  const success = finished !== null && scripted ? lines[finished].success ?? step.success : null;
   // Solved: the coach praises the move, and the lesson carries on once the praise has been heard.
-  useSpeakThenContinue(done && cinema.autoplay, cinema.speak, success ?? t('play.wellDone'), onContinue);
+  useSpeakThenContinue(done && cinema.autoplay, cinema.speak,
+    other ? t('play.stockfishRates', { san: other.san, lesson: other.lesson }).replace(/<\/?strong>/g, '') : success ?? t('play.wellDone'), onContinue);
 
   function accept(move: Move, line: number | null) {
     setPlayed(p => [...p, move]);
@@ -102,6 +109,7 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
 
   async function onMove(uci: string) {
     if (done || wrong || replyDue || !expected || preview) return;
+    cinema.stop();
     // The lines this move keeps going, and the first one it finishes (its last move, or a listed alternative).
     const matching = live.filter(i => {
       const line = lines[i], next = line.moves[played.length];
@@ -144,9 +152,9 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
   function restart() {
     setPlayed([]); setFinished(null); setWrong(null); setMisses(0); setOther(null); setPreview(null); ladder.reset(); retry();
   }
-  function retry() { setWrong(null); setAlsoGood(false); setJudged(null); setPreview(null); }
+  function retry() { cinema.stop(); setWrong(null); setAlsoGood(false); setJudged(null); setPreview(null); }
   // Take back your last move and the reply to it, to try that moment again.
-  function backOne() { setPlayed(p => p.slice(0, -2)); ladder.settle(); }
+  function backOne() { cinema.stop(); setPlayed(p => p.slice(0, -2)); ladder.settle(); }
   function showMe() {
     if (!judged || !wrong) return;
     setPreview({ moves: judged.uci.map((uci, i) => ({ uci, san: judged.line[i] ?? uci })), at: 0 });
@@ -193,8 +201,8 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
     <StepLayout step={step} cinema={cinema} bar={bar} hint={hintButton(t, ladder, !done && !wrong && !preview)}
       teacher={{
         pose: done ? 'excited' : wrong ? 'confused' : (step.pose as MascotPose | undefined) ?? 'playing',
-        line: step.narration ?? promptLine,
-        listen: () => cinema.speak({ narration: step.narration ?? step.prompt }),
+        line: replyPrompt ?? step.narration ?? promptLine,
+        listen: () => cinema.speak({ narration: prompt }),
       }}
       board={<div className={locked ? 'input-locked' : undefined}>
       <ChessBoard board={board} flipped={side === 'black'} planning={planning}
@@ -203,13 +211,13 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
         highlight={pieceShown && !preview ? [expected.uci.slice(0, 2)] : []}
         bestMove={arrowShown && !preview ? expected.uci : null} />
     </div>}>
-      {step.narration && <p className="lesson-prompt">{promptLine}</p>}
+      {step.narration && step.narration !== step.prompt && !replyPrompt && !played.length && !done && <p className="lesson-prompt">{promptLine}</p>}
       {played.length > 0 && (
         <ol className="lesson-line" aria-label={t('step.movesSoFar')}>
           {played.map((m, i) => <li key={i} className={i % 2 ? 'reply' : ''}>{moveLabel(step.fen, i, m.san)}</li>)}
         </ol>
       )}
-      {!done && <HintRungs rungs={ladder.rungs} shown={ladder.shown} nudge={step.nudge} hint={step.hint} san={expected?.san} />}
+      {!done && <HintRungs rungs={ladder.rungs} shown={ladder.shown} nudge={replyPrompt || step.nudge} hint={replyPrompt ? t('hints.nudge') : step.hint} san={expected?.san} />}
       {ladder.hard && !done && <p className="lesson-hint hard-mode">{t('hints.hardMode')}</p>}
     </StepLayout>
   );

@@ -44,12 +44,14 @@ export function ChooseView({ step, onContinue, last, cinema, report }: ScoredPro
     setSelected(pick);
     setAttempts(tries);
     setCommitted(true);
+    const option = step.options[pick];
+    if (!option.correct && cinema.autoplay) cinema.speak({ narration: option.why ?? t('choose.tryAnother') });
     // Solved: post the step's result (wrong checks alone never post; once solved, the step is over).
     if (step.options[pick].correct) report({ firstTry: tries === 1, hintsUsed: 0, revealsUsed: 0, attempts: tries });
   }
   const choose = (i: number) => (instant ? check(i) : setSelected(i));
 
-  function retry() { setCommitted(false); setSelected(null); }
+  function retry() { cinema.stop(); setCommitted(false); setSelected(null); }
 
   const bar: StepBar = solved
     ? { verdict: 'correct', title: t('step.nicelyDone'), explanation: option?.why ?? undefined,

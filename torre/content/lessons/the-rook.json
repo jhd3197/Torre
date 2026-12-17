@@ -78,7 +78,7 @@
       "blockers": 1,
       "enemies": 1,
       "title": "How many squares can this rook reach?",
-      "narration": "Count carefully. My own pawns get in the way, but I can capture an enemy piece.",
+      "narration": "Count in four directions. Stop before your own pawn. Count the square of an enemy you can capture, then stop.",
       "pose": "thinking"
     },
     {

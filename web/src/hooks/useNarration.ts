@@ -133,6 +133,7 @@ export function useNarration() {
       const utterance = new SpeechSynthesisUtterance(text);
       const voice = pickVoice();
       if (voice) utterance.voice = voice;
+      utterance.lang = (i18n.language || 'en').startsWith('es') ? 'es' : 'en';
       utterance.rate = rate;
       utterance.volume = volume;
       utterance.pitch = 1.05;

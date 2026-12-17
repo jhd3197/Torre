@@ -33,4 +33,5 @@ class VoiceLineTests(unittest.TestCase):
         # voice.json is written natively per language; each language's file is recorded in full.
         self.assertIn('Another one bites the dust!', narrate.all_lines('en'))
         self.assertIn('¡Otro que muerde el polvo!', narrate.all_lines('es'))
-        self.assertIn('¡Gambito Botez en vivo!', narrate.all_lines('es'))
+        self.assertIn('Lo lograste al segundo intento. ¿Puedes repetirlo?', narrate.all_lines('es'))
+        self.assertIn('You found it on the second try. Can you do it again?', narrate.all_lines('en'))

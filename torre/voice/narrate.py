@@ -131,9 +131,13 @@ def lesson_lines(lesson):
             pieces = [p.strip() for p in narration.split(MOVE_CUE)]
             yield from (p for p in pieces if p)
             yield ' '.join(p for p in pieces if p)  # the Listen button reads the whole line
-        for key in ('text', 'prompt', 'question', 'success'):
-            if step.get(key) and (key == 'success' or not narration):
+        for key in ('text', 'prompt', 'question'):
+            if step.get(key) and not narration:
                 yield step[key]
+        for line in [step, *step.get('branches', [])]:
+            for key in ('afterReply', 'success'):
+                if line.get(key):
+                    yield line[key]
         for option in step.get('options', []):
             if option.get('why'):
                 yield option['why']
@@ -155,6 +159,13 @@ def all_lines(lang):
     for key in ('intro.soundCheck', 'play.wellDone', 'choose.right', 'guess.thatWasTheMove'):
         if ui_line(lang, 'lessons', key):
             lines.add(ui_line(lang, 'lessons', key))
+    for key in ('countHint1', 'countHint2', 'countHint3', 'countLow', 'countHigh'):
+        lines.add(ui_line(lang, 'lessons', 'drill.' + key))
+    for key in ('saved', 'mated', 'another', 'finish', 'defend'):
+        lines.add(ui_line(lang, 'play', 'turning.' + key))
+    count_right = ui_line(lang, 'lessons', 'drill.countRight')
+    if count_right:
+        lines.update(fill(count_right, count=n) for n in range(1, 28))
     summary = ui_line(lang, 'lessons', 'guess.summary')
     if summary:
         lines.update(fill(summary, score=score, total=total) for total in range(1, MAX_GUESSES + 1) for score in range(total + 1))

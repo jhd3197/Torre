@@ -8,6 +8,14 @@ the GitHub release's notes.
 
 ### Added
 
+- **Try one more move after a bot game.** Find a missed checkmate or stop an
+  immediate mate. Every move that meets the goal counts. Your game stays intact.
+- **Pick up a lesson or revisit a puzzle from Home.** After two other puzzles,
+  you can also try a missed position again without changing your rating.
+- **Hear the same feedback you see in English and Spanish.** The coach recognizes
+  assisted solves and reads corrections aloud. Piece drills explain captures,
+  and opening exercises give a cue after your opponent replies.
+
 - **Import and export PGN or JDM from Games.** Download one annotated game or
   your whole standard chess library, including games against bots. Open an
   indexed JDM archive to pick a game or a collection before importing.

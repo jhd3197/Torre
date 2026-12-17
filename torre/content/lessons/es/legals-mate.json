@@ -39,14 +39,16 @@
   },
   {
    "id": "if-they-dont-fall",
+   "afterReply": "Las negras desarrollaron el caballo a f6. ¿Cómo puedes poner a salvo a tu rey?",
    "title": "Si no cae en la trampa",
-   "prompt": "Las negras protegieron e5 con caballo a c6 en vez de jugar peón a g6, así que el truco ya no funciona. Le preguntaste al alfil con peón a h3, y capturó tu caballo. Recaptura y sigue desarrollando.",
-   "nudge": "Primero recaptura. Después busca una jugada tranquila de desarrollo.",
-   "hint": "Recaptura con la dama, no con el peón. Después enroca o lleva el caballo a e2 o a d5.",
+   "prompt": "El alfil capturó tu caballo en f3. ¿Con qué pieza puedes recapturar sin doblar tus peones?",
+   "nudge": "Compara cómo quedarían tus peones después de cada captura.",
+   "hint": "Recaptura con la dama para mantener el peón de g en su sitio. Luego intenta enrocar.",
    "success": "Dama toma f3 mantiene sanos tus peones y apunta a f7. Después de caballo a f6, enroca o lleva un caballo al centro. Tienes la pareja de alfiles y un juego cómodo.",
-   "narration": "Los jugadores fuertes no siempre caen en la trampa. Cuando las negras protegen e5, guarda el sacrificio del caballo. Recaptura, enroca y disfruta tus dos alfiles.",
+   "narration": "El alfil capturó tu caballo en f3. ¿Con qué pieza puedes recapturar sin doblar tus peones?",
    "branches": [
     {
+     "afterReply": "La dama negra protege f7 desde d7. ¿Cómo puedes poner a salvo a tu rey?",
      "success": "Dama toma f3, y la dama negra fue a d7 para proteger f7. Enroca o lleva el caballo a e2. Tienes la pareja de alfiles y un juego cómodo."
     }
    ]

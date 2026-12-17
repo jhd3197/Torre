@@ -35,6 +35,7 @@ import { chatLine } from '../data/botChatter';
 import { styleFor } from '../data/botQuirks';
 import { adaptiveRating, meetings, recordMeeting, rivalStyle, streak, type RivalMode } from '../lib/rivalry';
 import { Rivalry } from '../components/bots/Rivalry';
+import { MomentButton, SecondChance, type Moment } from '../components/bots/SecondChance';
 import { TurningPoint, type ReviewPoint } from '../components/bots/TurningPoint';
 import { exportPlay } from '../lib/gameExport';
 import { playPgn } from '../lib/playPgn';
@@ -78,7 +79,7 @@ export function PlayPage() {
   const [flipped, setFlipped] = useState(game?.playerColor === 'black');
   const [confirmResign, setConfirmResign] = useState(false);
   const [resultOpen, setResultOpen] = useState(false);
-  const [point, setPoint] = useState<ReviewPoint | null>(null);
+  const [point, setPoint] = useState<ReviewPoint | Moment | null>(null);
   const [unlocked, setUnlocked] = useState<RivalMode | null>(null);
   const [improved, setImproved] = useState(false);
   const [kept, setKept] = useState<{ event: string; count: number; need: number; crest: boolean } | null>(null);
@@ -314,7 +315,8 @@ export function PlayPage() {
 
   const you = insights?.user || 'Player';
   const botName = bot?.name ?? game.botName ?? 'Stockfish 18';
-  if (point && result) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
+  if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
+  if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor
     ? { name: <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
     : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: bot?.avatar ?? bot?.portrait };
@@ -477,7 +479,7 @@ function OpponentCard({ bot, elo, mode, welcome }: { bot: Bot; elo?: number; mod
 }
 
 function ResultDialog({ open, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, reviewTo, share, onReview, rival, unlocked }: {
-  onReview: (point: ReviewPoint) => void; rival: string | null; unlocked: RivalMode | null;
+  onReview: (point: ReviewPoint | Moment) => void; rival: string | null; unlocked: RivalMode | null;
   open: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; termination: string | null;
   improved: boolean; kept: { event: string; count: number; need: number; crest: boolean } | null; gains: AwardGain[]; onRetry: (fen: string) => void; onCopyPgn: () => void;
   onRematch: () => void; onLobby: () => void; reviewTo: string;
@@ -506,6 +508,7 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
           ? <Mascot pose="relieved" size={132} />
           : <img className={`result-figure${outcome === 'win' ? ' winner' : ''}`} src={figureSrc(game.playerColor, outcome === 'win' ? 'winner' : 'resigned')} alt="" width="132" height="132" />}
         <h2>{title}</h2>
+        {open && <MomentButton game={game} onOpen={onReview} />}
         {rival && <Rivalry id={rival} />}
         {unlocked && <p className="rival-unlocked">{t('rivalry.unlocked', { mode: t(`rivalry.names.${unlocked}`) })}</p>}
         {game.coached ? <p className="result-practice">{t('coach.practiceGame', { count: game.takebacks ?? 0 })}</p> : <>

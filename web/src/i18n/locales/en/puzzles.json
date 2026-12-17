@@ -99,6 +99,8 @@
     "yourRating": "Your rating {{rating}}"
   },
   "coach": {
+    "recovered": ["You found it on the second try. Can you do it again?"],
+    "assisted": ["You solved it with a hint. Try once more on your own."],
     "missed": [
       "Not this time. Look at it again, it’ll stick.",
       "Close. Take another look at the solution."
@@ -109,6 +111,10 @@
     "tierReached": "{{title}} reached {{tier}}"
   },
   "solver": {
+    "checking": "Checking your result…",
+    "unsaved": "You finished the line. Your result couldn’t be saved.",
+    "revisit": "Retry an earlier puzzle",
+    "spaced": "You tried this position two puzzles ago. Can you solve it without help?",
     "whiteToMove": "White to move.",
     "blackToMove": "Black to move.",
     "watchOpponent": "Watch your opponent’s move…",

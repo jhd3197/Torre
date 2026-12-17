@@ -46,7 +46,7 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
   const narration = useNarration();
   const { speaking, speak, stop } = narration;
   const finished = stepParam === DONE;
-  const cinema = useMemo<Cinema>(() => ({ slug, autoplay: autoplay && !finished, speaking, speak, stop }),
+  const cinema = useMemo<Cinema>(() => ({ slug, autoplay: autoplay && !finished, speaking, speak, stop, pause: () => setAutoplay(false) }),
     [slug, autoplay, finished, speaking, speak, stop]);
 
   useEffect(() => {
