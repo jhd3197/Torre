@@ -57,7 +57,17 @@ export function BotCollectionPage() {
   const wanted = params.get('bot');
   const selected = list.find(bot => bot.id === wanted)
     ?? list.filter(bot => !lockFor(bot) && !bot.coach).sort((a, b) => Math.abs(ratingOf(a) - target) - Math.abs(ratingOf(b) - target))[0] ?? list[0];
-  const choose = (bot: Bot) => setParams({ bot: bot.id }, { replace: true });
+  const choose = (bot: Bot) => {
+    setParams({ bot: bot.id }, { replace: true });
+    // In a single column the setup panel can be a whole roster away.
+    requestAnimationFrame(() => {
+      const panel = document.getElementById('bot-setup');
+      const roster = document.querySelector('.collection-body .bots-grid');
+      if (!panel || !roster) return;
+      const box = panel.getBoundingClientRect(), grid = roster.getBoundingClientRect();
+      if (box.bottom <= grid.top || grid.bottom <= box.top) panel.scrollIntoView({ block: 'start' });
+    });
+  };
   const same = collections.filter(c => c.kind === collection.kind);
   const at = same.indexOf(collection);
   const sibling = (step: number) => same[(at + step + same.length) % same.length];

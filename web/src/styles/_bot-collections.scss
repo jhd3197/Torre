@@ -1061,6 +1061,21 @@ $themes: (
   }
   #bot-lobby .bot-panel {
     max-width: none;
+    gap: 8px;
+    scroll-margin-block-start: 12px;
+    .bot-game-options {
+      padding: 4px 0 0;
+    }
+    .bots-segments button {
+      min-height: 44px;
+    }
+    .bot-stage {
+      height: clamp(92px, 19svh, 184px);
+      aspect-ratio: auto;
+    }
+  }
+  #bot-lobby .phone-sheet-body .bot-panel .bot-stage {
+    height: clamp(80px, 16svh, 150px);
   }
 }
 @include down(sm) {
