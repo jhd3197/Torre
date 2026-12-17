@@ -65,7 +65,9 @@ export function BotCollectionPage() {
       const roster = document.querySelector('.collection-body .bots-grid');
       if (!panel || !roster) return;
       const box = panel.getBoundingClientRect(), grid = roster.getBoundingClientRect();
-      if (box.bottom <= grid.top || grid.bottom <= box.top) panel.scrollIntoView({ block: 'start' });
+      if (box.height && grid.height && (box.bottom <= grid.top || grid.bottom <= box.top)) {
+        panel.scrollIntoView?.({ block: 'start' });
+      }
     });
   };
   const same = collections.filter(c => c.kind === collection.kind);
