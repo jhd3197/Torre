@@ -8,6 +8,10 @@ the GitHub release's notes.
 
 ### Added
 
+- **Drag pieces in lesson drills.** Use a mouse or finger, or keep tapping
+  your destination. On playable boards, use the arrow keys to focus a square
+  and Enter or Space to select it. Staunton pieces now fill the same amount
+  of each square in games, drills and previews.
 - **Try one more move after a bot game.** Find a missed checkmate or stop an
   immediate mate. Every move that meets the goal counts. Your game stays intact.
 - **Pick up a lesson or revisit a puzzle from Home.** After two other puzzles,

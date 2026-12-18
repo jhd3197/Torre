@@ -24,10 +24,6 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
   }
-  .square[data-grabbable] {
-    cursor: grab;
-    touch-action: none;
-  }
   .square img:not(.grade-mark) {
     position: absolute;
     max-width: none;
@@ -37,10 +33,6 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-  }
-  &.pieces-staunton .square img:not(.grade-mark) {
-    width: 92%;
-    height: 92%;
   }
   .coordinate {
     font-weight: 700;
@@ -61,10 +53,29 @@
     background: none;
     border: 4px solid rgba($sage-900, 0.42);
   }
+}
+
+// The same square artwork, including its built-in padding, in drills and previews.
+.drill-board.pieces-staunton .drill-piece,
+.insight-board.pieces-staunton img,
+.settings-preview-board.pieces-staunton .square img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// Both interactive boards use the same captured-pointer states.
+.board,
+.drill-board {
+  [data-grabbable] {
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
   &[data-dragging] {
     overflow: visible;
     z-index: 6;
-    .square {
+    [data-square] {
       cursor: grabbing;
     }
     [data-lifted] {

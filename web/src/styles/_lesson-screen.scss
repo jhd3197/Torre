@@ -1056,7 +1056,7 @@ body[data-focus] #toast {
     z-index: 2;
   }
 }
-.drill-board.interactive .drill-square {
+.drill-board.interactive:not([data-dragging]) .drill-square:not([data-grabbable]) {
   cursor: pointer;
 }
 .drill-rank,
@@ -1080,7 +1080,7 @@ body[data-focus] #toast {
   color: var(--light-square);
 }
 .drill-piece {
-  position: relative;
+  position: absolute;
   z-index: 1;
   width: 86%;
   height: 86%;

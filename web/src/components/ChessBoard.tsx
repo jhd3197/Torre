@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } 
 import { useTranslation } from 'react-i18next';
 import { arrowPath, castleMove, castlingRook, placedPieces, center, describePiece, heat, isCastleGesture, ownsPiece, plan, squareOrder } from '../lib/boardTools';
 import { usePieceDrag } from '../hooks/usePieceDrag';
+import { useSquareFocus } from '../hooks/useSquareFocus';
 import type { Planning } from '../hooks/usePlanning';
 import { useToast } from '../state/AppData';
 import { usePromotion } from '../state/Promotion';
@@ -55,6 +56,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   const choosePromotion = usePromotion();
   const { t } = useTranslation('board');
   const pieceSet = usePieceSet();
+  const squareFocus = useSquareFocus(flipped ? 'h1' : 'a8');
   const [selected, setSelected] = useState<string | null>(null);
   // Picking up another piece must preserve the prior tap for king/rook castling.
   const [held, setHeld] = useState<string | null>(null);
@@ -266,7 +268,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
             const control = tint ? t('chessboard.control', { square, white: tint.white, black: tint.black }) : undefined;
             return (
               <button key={square} type="button" className={classes} data-square={square} aria-label={describePiece(piece, square)}
-                aria-pressed={marked === square} draggable={false}
+                {...(movable && squareFocus(square, i))} aria-pressed={marked === square} draggable={false}
                 data-castle={castle ? (board.castles?.find(c => c.uci === castle)?.kingTo[0] ?? castle[2]) === 'c' ? 'O-O-O' : 'O-O' : undefined}
                 data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : control}
                 aria-description={control} data-heat={tint && tint.kind !== 'neutral' ? tint.kind : undefined}

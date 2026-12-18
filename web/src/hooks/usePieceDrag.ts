@@ -46,8 +46,8 @@ function lifted(grip: Grip, point: PointerEvent, cx: number, cy: number) {
 }
 
 /** One captured pointer. Only the start and end of a drag need a React render. */
-export function usePieceDrag(fen: string | undefined, flipped: boolean, enabled: boolean,
-  select: (from: string | null) => void, drop: (from: string, to: string, landing: string) => void) {
+export function usePieceDrag(position: string | undefined, flipped: boolean, enabled: boolean,
+  select: ((from: string | null) => void) | null, drop: (from: string, to: string, landing: string) => void) {
   const active = useRef<Grip | null>(null);
   const suppressClick = useRef(false);
   const touch = useRef<{ id: number; x: number; y: number; square: string } | null>(null);
@@ -59,7 +59,7 @@ export function usePieceDrag(fen: string | undefined, flipped: boolean, enabled:
     active.current = null;
     release(grip);
     suppressClick.current = true;
-    if (grip.touch || grip.moving) select(null);
+    if (grip.touch || grip.moving) select?.(null);
   }
 
   const reset = useEffectEvent(() => cancel());
@@ -75,13 +75,13 @@ export function usePieceDrag(fen: string | undefined, flipped: boolean, enabled:
       window.removeEventListener('keydown', escape);
       stop();
     };
-  }, [fen, flipped, enabled]);
+  }, [position, flipped, enabled]);
 
   function lift(grip: Grip) {
     grip.board.setAttribute('data-dragging', '');
     grip.origin.setAttribute('data-lifted', '');
     grip.image.getAnimations?.().forEach(animation => animation.cancel());
-    select(grip.from);
+    select?.(grip.from);
   }
 
   function begin(event: PointerEvent<HTMLDivElement>) {
@@ -139,13 +139,13 @@ export function usePieceDrag(fen: string | undefined, flipped: boolean, enabled:
     const grip = active.current;
     if (grip && grip.id !== event.pointerId) return;
     // A very quick flick can arrive without a single pointermove.
-    if (grip?.touch && Math.hypot(event.clientX - grip.startX, event.clientY - grip.startY) >= 7) grip.moving = true;
+    if (grip && Math.hypot(event.clientX - grip.startX, event.clientY - grip.startY) >= (grip.touch ? 7 : 4)) grip.moving = true;
     const target = grip?.moving ? targetAt(grip, event) : null;
     const rect = target?.getBoundingClientRect();
     if (grip) {
       active.current = null;
       release(grip);
-      if (grip.touch || grip.moving) select(null);
+      if (grip.touch || grip.moving) select?.(null);
     }
     // A touch release is reliable even when the browser omits its synthetic click.
     const tap = touch.current;

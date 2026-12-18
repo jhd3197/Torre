@@ -381,7 +381,7 @@
 }
 .insight-board {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1;
   border-radius: 3px;
@@ -397,6 +397,7 @@
   background: var(--dark-square);
 }
 .insight-board img {
+  object-fit: contain;
   width: 86%;
   height: 86%;
 }

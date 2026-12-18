@@ -1,6 +1,7 @@
 // The board's own settings: coordinates, legal-move dots, dragging, auto-queen, typed moves and
 // screen-reader announcements.
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { ChessBoard } from './ChessBoard';
 import { usePlanning } from '../hooks/usePlanning';
 import { AppDataProvider } from '../state/AppData';
@@ -16,15 +17,15 @@ const BOARD: BoardState = {
   check: null, result: null, termination: null, plans: {}, control: {},
 };
 
-function Board({ onMove, lastMove }: { onMove: (uci: string) => void; lastMove?: string }) {
+function Board({ onMove, lastMove, flipped }: { onMove: (uci: string) => void; lastMove?: string; flipped: boolean }) {
   const planning = usePlanning(BOARD);
-  return <ChessBoard board={BOARD} flipped={false} planning={planning} movable="turn" onMove={onMove} lastMove={lastMove} />;
+  return <ChessBoard board={BOARD} flipped={flipped} planning={planning} movable="turn" onMove={onMove} lastMove={lastMove} />;
 }
 
-function renderBoard(lastMove?: string) {
+function renderBoard(lastMove?: string, flipped = false) {
   fakeServer();
   const onMove = vi.fn();
-  const view = render(<AppDataProvider><PromotionProvider><Board onMove={onMove} lastMove={lastMove} /></PromotionProvider></AppDataProvider>);
+  const view = render(<AppDataProvider><PromotionProvider><Board onMove={onMove} lastMove={lastMove} flipped={flipped} /></PromotionProvider></AppDataProvider>);
   const square = (name: string) => view.container.querySelector<HTMLElement>(`[data-square="${name}"]`)!;
   return { ...view, onMove, square };
 }
@@ -126,6 +127,30 @@ test('touch taps work with drag disabled whether or not a synthetic click follow
   fireEvent.pointerDown(square('d2'), d2);
   fireEvent.pointerUp(square('d2'), d2);
   expect(onMove).toHaveBeenCalledExactlyOnceWith('e1d2');
+});
+
+test('a flipped board has one Tab stop and plays a keyboard move in screen order', async () => {
+  const user = userEvent.setup();
+  const { square, container, onMove } = renderBoard(undefined, true);
+  await act(() => user.tab());
+  expect(square('h1')).toHaveFocus();
+  const replay = vi.fn();
+  window.addEventListener('keydown', replay);
+  try {
+    await act(() => user.keyboard('{ArrowLeft}{ArrowUp}{ArrowRight>3/}'));
+    expect(square('e1')).toHaveFocus();
+    expect(replay).not.toHaveBeenCalled();
+    await act(() => user.keyboard('{Enter}'));
+    await act(() => user.keyboard('{ArrowRight}{ArrowDown} '));
+    expect(onMove).toHaveBeenCalledExactlyOnceWith('e1d2');
+    expect(container.querySelectorAll('[data-square][tabindex="0"]')).toHaveLength(1);
+    expect(square('d2')).toHaveFocus();
+    replay.mockClear();
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(replay).toHaveBeenCalledOnce();
+  } finally {
+    window.removeEventListener('keydown', replay);
+  }
 });
 
 test('auto-queen promotes without asking', () => {

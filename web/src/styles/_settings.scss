@@ -365,6 +365,7 @@
   box-shadow: 0 3px 0 $lobby-line;
 }
 .settings-preview-board .square img {
+  object-fit: contain;
   width: 85%;
   height: 85%;
 }

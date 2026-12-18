@@ -1,5 +1,6 @@
 @use "tokens" as *;
 @use "mixins" as *;
+@use "tabs";
 
 // Phones (Torre Mobile Home / Play / Bots / Review): the app as an app. A tab bar at the bottom
 // instead of the drawer, the board edge to edge, moves in one swipeable row, thumb-sized buttons.
@@ -32,48 +33,6 @@ $gutter: 14px;
     padding: 8px 0;
     border-bottom: 0;
   }
-}
-
-.tabbar {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 50;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-  background: $white;
-  border-top: 1.5px solid $lobby-line;
-}
-
-.tab-item {
-  min-height: 52px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  border-radius: 14px;
-  color: $sage-500;
-  font-size: $fs-2xs;
-  font-weight: 800;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  @include focus-ring;
-  &.active {
-    color: $forest;
-    font-weight: 900;
-  }
-  &:active {
-    background: $lobby-tile;
-  }
-}
-
-.tab-icon {
-  width: 24px;
-  height: 24px;
-  background: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
 }
 
 // --- shared bits ---

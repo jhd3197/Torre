@@ -8,11 +8,11 @@ export interface HostedAccount {
   admin: boolean;
 }
 
-export function useHostedAccount(): HostedAccount | null {
+export function useHostedAccount(url = 'auth/me'): HostedAccount | null {
   const [account, setAccount] = useState<HostedAccount | null>(null);
   useEffect(() => {
     let live = true;
-    fetch('auth/me')
+    fetch(url)
       .then(response => response.ok && response.headers.get('Content-Type')?.includes('json') ? response.json() : null)
       .then((data: Partial<HostedAccount> | null) => {
         if (live && data && typeof data.email === 'string') {
@@ -21,7 +21,7 @@ export function useHostedAccount(): HostedAccount | null {
       })
       .catch(() => {});
     return () => { live = false; };
-  }, []);
+  }, [url]);
   return account;
 }
 
