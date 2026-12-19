@@ -87,7 +87,7 @@ export function useNarration() {
   const [speaking, setSpeaking] = useState(false);
   const tokenRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // This narrator's identity for the captions strip.
+  // This narrator's identity for the captions strip and the music.
   const [owner] = useState(() => ({}));
 
   const stop = useCallback(() => {
@@ -191,8 +191,8 @@ export function useNarration() {
   }, [stop, owner]);
 
   // The background music dips under the coach's voice.
-  useEffect(() => { duckMusic(speaking); }, [speaking]);
-  useEffect(() => () => { stop(); duckMusic(false); }, [stop]);
+  useEffect(() => { duckMusic(owner, speaking); }, [owner, speaking]);
+  useEffect(() => () => { stop(); duckMusic(owner, false); }, [stop, owner]);
 
   return { speak, stop, speaking };
 }

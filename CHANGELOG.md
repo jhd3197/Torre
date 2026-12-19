@@ -73,6 +73,14 @@ the GitHub release's notes.
   moves, and **Learn from mistakes** lets you try again. Old Explore links open Home. The
   square control colors left with it.
 
+### Fixed
+
+- **Play a bot without hearing the review early.** Rooky no longer talks over your game or
+  says that a piece was free or left hanging. That waits for the review. Games with Rooky as
+  your coach still give advice aloud, unless **Quiet coach** is on.
+- **Background music starts when you touch the board.** It could stay silent if your first
+  touch dragged a piece, or after a call or another app took over the sound.
+
 ## 0.5.7 - 2026-10-14
 
 ### Added
