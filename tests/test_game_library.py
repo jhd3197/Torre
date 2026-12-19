@@ -89,6 +89,26 @@ class GameLibraryTests(unittest.TestCase):
             self.assertEqual(fresh['games'][0]['id'], 'new')
             self.assertEqual(fresh['overview']['counts']['loss'], 8)
 
+    def test_games_against_bots_are_listed_found_and_counted(self):
+        game = {'date': '2026.10.28', 'user_color': 'black', 'result': '0-1', 'moves': ['e2e4', 'e7e5', 'g1f3']}
+        before = page()
+        (appdata.DATA_DIR / 'played.jsonl').write_text('\n'.join(json.dumps(g) for g in (
+            {**game, 'id': 'older', 'bot_id': 'granny-rose'},
+            {**game, 'id': 'newer', 'bot_id': 'alon', 'bot_name': 'Alon Luz', 'result': '1-0'},
+            {'id': 'broken', 'bot_id': 'alon'})), encoding='utf-8')
+        data = page()
+        self.assertNotEqual(data['revision'], before['revision'])
+        # Games finished on the same day as an imported one come first, the latest of them on top.
+        self.assertEqual([g['id'] for g in data['games'][:3]], ['newer', 'older', 27])
+        self.assertEqual(data['total'], 31)
+        self.assertEqual(data['overview']['counts'], {'win': 9, 'loss': 8, 'draw': 7})
+        newest = data['games'][0]
+        self.assertEqual((newest['opponent'], newest['user_result'], newest['plies'], newest['type']), ('Alon Luz', 0, 3, 'studio'))
+        self.assertEqual([g['id'] for g in page(q='granny rose')['games']], ['older'])
+        self.assertEqual([g['id'] for g in page(q='alon', result='loss')['games']], ['newer'])
+        for listed in data['games'][:2]:
+            self.assertIn('e4', appdata.game_record(listed['id'])['pgn'])
+
     def test_bad_limits_and_filters_do_not_fall_back_to_full_archive(self):
         for params in ({'limit': 0}, {'limit': 101}, {'limit': True}, {'offset': -2}, {'offset': 1.7},
                        {'result': 'unknown'}, {'q': []}):

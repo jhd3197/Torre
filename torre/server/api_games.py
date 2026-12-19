@@ -58,10 +58,18 @@ def _game_day(game):
         return None
 
 
-def _library_snapshot(path):
+def _library():
+    """(records, overview, revision) of every saved game: imported ones and those against bots."""
+    paths = [appdata.DATA_DIR / name for name in ('games.jsonl', 'played.jsonl')]
+    revision = tuple(jsonio.stamp(path) for path in paths)
+    return jsonio.memo(('library', str(appdata.DATA_DIR)), revision, lambda: _library_snapshot(revision))
+
+
+def _library_snapshot(revision):
     """Sort references once per archive revision. Only the visible games need full summaries."""
-    revision = jsonio.stamp(path)
-    records = sorted(appdata.records('games.jsonl'), key=lambda g: g.get('date') or '', reverse=True)
+    # Dates have no time of day, so a game just finished here leads the day's imported ones.
+    records = sorted([*appdata.played_games(), *appdata.records('games.jsonl')],
+                     key=lambda g: g.get('date') or '', reverse=True)
     counts = dict.fromkeys(RESULTS.values(), 0)
     form, rated = [], []
     newest = None
@@ -70,7 +78,7 @@ def _library_snapshot(path):
         if result:
             counts[result] += 1
             if len(form) < 20:
-                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result')})
+                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result', 'type')})
         if len(rated) < 2:
             try:
                 rating = int(game.get('user_rating') or 0)
@@ -83,8 +91,13 @@ def _library_snapshot(path):
                     newest = day
                 if not rated or (day and newest and day < newest - 30):
                     rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
-    token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if revision else '0'
+    token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if any(revision) else '0'
     return records, {'counts': counts, 'form': form, 'rated': rated}, token
+
+
+def _plain(name):
+    """Older bot games only kept the bot's id, so "Granny Rose" also has to find granny-rose."""
+    return (name or '').strip().casefold().replace('-', ' ')
 
 
 def _page_arg(params, key, default, minimum, maximum=None):
@@ -108,11 +121,11 @@ def games(req):
     limit = _page_arg(params, 'limit', FIRST_PAGE, 1, MAX_PAGE)
     if not isinstance(params.get('q', ''), str):
         raise BadRequest('Invalid opponent search.')
-    query = params.get('q', '').strip().casefold()
+    query = _plain(params.get('q', ''))
     result = params.get('result', 'all')
     if result not in ('all', 'win', 'loss', 'draw'):
         raise BadRequest('Invalid game result filter.')
-    records, overview, revision = jsonio.cached(appdata.DATA_DIR / 'games.jsonl', _library_snapshot)
+    records, overview, revision = _library()
     engine = engine_service.ENGINE_PATH.exists()
     if req.method == 'GET' and not params:
         return {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in records], 'engine': engine}
@@ -122,7 +135,7 @@ def games(req):
         for game in records:
             if result != 'all' and _result(game) != result:
                 continue
-            if query and query not in (game.get('opponent') or '').casefold():
+            if query and query not in _plain(game.get('opponent')):
                 continue
             if offset <= matched < offset + limit:
                 page.append(game)

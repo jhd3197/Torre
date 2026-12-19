@@ -415,6 +415,8 @@ def record_played(payload):
                   'result': result, 'resigned': bool(payload.get('resigned')), 'initialFen': payload.get('initialFen') or chess.STARTING_FEN,
                   'moves': list(payload.get('moves', [])), 'bot_id': str(payload.get('botId') or 'sf18')[:64],
                   'elo': payload.get('elo') if isinstance(payload.get('elo'), int) else None}
+        if payload.get('botName'):
+            record['bot_name'] = str(payload['botName'])[:80]
         if payload.get('engineId'):
             record['engine_id'] = str(payload['engineId'])[:64]
         if payload.get('modelId'):

@@ -8,6 +8,9 @@ the GitHub release's notes.
 
 ### Added
 
+- **Find your games against bots in your history.** They now sit beside your imported
+  games in Profile, Home and Games, including the ones you already played. **Review the
+  game** opens the full review, with every move graded, instead of a blank Explore board.
 - **Drag pieces in lesson drills.** Use a mouse or finger, or keep tapping
   your destination. On playable boards, use the arrow keys to focus a square
   and Enter or Space to select it. Staunton pieces now fill the same amount

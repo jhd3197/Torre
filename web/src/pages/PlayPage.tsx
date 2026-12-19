@@ -62,7 +62,7 @@ export function PlayPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const toast = useToast();
-  const { engineAvailable, insights } = useGameData();
+  const { engineAvailable, insights, reloadGames } = useGameData();
   const { engines } = useEngines();
   const engineBots = useMemo(() => mergeEngineBots(engines), [engines]);
   const { masters } = useMasters();
@@ -125,6 +125,7 @@ export function PlayPage() {
   // In a character's costume (El Silbón) it is that character: its name, opening line and mechanics.
   const bot = found && game?.costume ? inCostume(found, game.costume, game.outfit)
     : found && game?.outfit ? Object.assign(Object.create(found) as Bot, { avatar: game.outfit }) : found;
+  const opponentName = bot?.name ?? game?.botName ?? 'Stockfish 18';
   const total = game?.moves.length ?? 0;
   // A coach replay or a themed event has its own progress, separate from head-to-head games.
   const rival = bot?.avatar && !bot.coach && !game?.coached && !game?.starsKey && !game?.event
@@ -163,11 +164,11 @@ export function PlayPage() {
     // Count the game toward your awards; the dialog lists anything it unlocked.
     api<{ improved: AwardGain[] }>('api/played', {
       gameId, initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, result,
-      resigned: !!game.resigned, botId: game.botId ?? 'sf18', ...(game.elo ? { elo: game.elo } : {}), ...(game.engineId ? { engineId: game.engineId } : {}),
+      resigned: !!game.resigned, botId: game.botId ?? 'sf18', botName: opponentName, ...(game.elo ? { elo: game.elo } : {}), ...(game.engineId ? { engineId: game.engineId } : {}),
       ...(game.modelId ? { modelId: game.modelId } : {}), ...(game.masterId ? { masterId: game.masterId } : {}),
       ...(game.coached ? { coached: true } : {}),
-    }).then(data => { setGains(data.improved ?? []); setSavedId(gameId); }, () => { /* awards are a bonus; the game is saved locally */ });
-  }, [result, game, update, rival]);
+    }).then(data => { setGains(data.improved ?? []); setSavedId(gameId); void reloadGames(); }, () => { /* awards are a bonus; the game is saved locally */ });
+  }, [result, game, update, rival, opponentName, reloadGames]);
 
   // The bot replies whenever it is its turn on the live position. Leaving the
   // page cancels the reply, so it can never land on a game started meanwhile.
@@ -315,7 +316,7 @@ export function PlayPage() {
   }
 
   const you = insights?.user || 'Player';
-  const botName = bot?.name ?? game.botName ?? 'Stockfish 18';
+  const botName = opponentName;
   if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor

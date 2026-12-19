@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gamePath } from '../lib/routes';
-import { api } from '../lib/api';
-import { FIRST_PAGE, resultOf, type GameFilter, type GamePage } from '../lib/gameLibrary';
+import { FIRST_PAGE, gamesPage, resultOf, type GameFilter } from '../lib/gameLibrary';
 import { useGameData } from '../state/AppData';
 import { LibraryTools } from './LibraryTools';
 import type { GameSummary } from '../types';
@@ -55,7 +54,7 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
     const pageRequest = { offset: rows.length, limit: Math.min(MORE, limit - rows.length), q: query, result: filter };
     const timer = setTimeout(async () => {
       try {
-        const data = await api<GamePage>('api/games', pageRequest, signal);
+        const data = await gamesPage(pageRequest, signal);
         if (signal.aborted) return;
         if (data.revision !== archive.revision) {
           // An import shifted the offsets. Refresh the snapshot before appending any rows.

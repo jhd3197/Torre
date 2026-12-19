@@ -49,6 +49,18 @@ def _by_id(path):
     return index
 
 
+def _played_summary(row):
+    """A game against a bot with the fields the library lists, named as the player saw the bot."""
+    game = game_stats.normalize_game(row)
+    return {**game, 'opponent': row.get('bot_name') or game.get('opponent'), 'plies': len(row['moves'])}
+
+
+def played_games():
+    """The finished games against bots, newest first. Their scoresheets are only built when one is opened."""
+    return [_played_summary(row) for row in reversed(jsonio.read_records(DATA_DIR / 'played.jsonl'))
+            if row.get('id') and isinstance(row.get('moves'), list)]
+
+
 def game_record(game_id):
     """Open imported and played games through the same review and export APIs."""
     found = jsonio.cached(DATA_DIR / 'games.jsonl', _by_id).get(game_id)
@@ -58,7 +70,7 @@ def game_record(game_id):
     if not played:
         return None
     row = played[0]
-    return {**game_stats.normalize_game(row), 'pgn': scoresheets.bot_pgn(row), 'plies': len(row['moves'])}
+    return {**_played_summary(row), 'pgn': scoresheets.bot_pgn(row)}
 
 
 def analysis_record(game_id, scoring_version=None):

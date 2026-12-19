@@ -28,6 +28,14 @@ test('library actions include bot games when the imported game list is empty', a
   expect(await screen.findByRole('radio', { name: /PGN file or JDM/ })).toHaveAttribute('aria-checked', 'true');
 });
 
+test('a game against a bot saved before names were kept shows the name, not the id', async () => {
+  const server = fakeServer();
+  const bot = { id: 'b', type: 'studio', opponent: 'granny-rose', user_result: 1, date: '2026.10.02' };
+  server.on('api/games', () => ({ ...page, games: [bot], total: 1, matched: 1 }));
+  renderAt('/games');
+  expect(await screen.findByRole('link', { name: /Replay game against Granny Rose/ })).toHaveAttribute('href', '/games/b');
+});
+
 test('compact asks before rewriting, reports measured savings and does not follow the library filter', async () => {
   const server = fakeServer();
   server.on('api/games', () => page);

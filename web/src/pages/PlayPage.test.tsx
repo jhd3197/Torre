@@ -223,8 +223,11 @@ test('a finished game is recorded for awards and the dialog shows what it earned
     result: '1-0', resigned: true, botId: 'marcus-moss', elo: 1180 });
   renderAt('/play');
   expect(await screen.findByText('Bronze reached')).toBeInTheDocument();
+  // The library is read again, so the game is in your history without reloading the app.
+  const order = server.calls.map(c => c.path);
+  expect(order.lastIndexOf('api/games')).toBeGreaterThan(order.indexOf('api/played'));
   const call = server.calls.find(c => c.path === 'api/played')?.body;
-  expect(call).toMatchObject({ result: '1-0', playerColor: 'white', moves: ['e2e4'], botId: 'marcus-moss', elo: 1180 });
+  expect(call).toMatchObject({ result: '1-0', playerColor: 'white', moves: ['e2e4'], botId: 'marcus-moss', botName: 'Marcus Moss', elo: 1180 });
   expect(call?.gameId).toBe(loadPlay()?.gameId);
 });
 

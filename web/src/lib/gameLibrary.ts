@@ -1,4 +1,5 @@
 import type { GameSummary } from '../types';
+import { botById } from '../data/bots';
 import { api, ApiError } from './api';
 
 export const FIRST_PAGE = 6;
@@ -21,13 +22,27 @@ export interface GamePage {
   overview?: ArchiveOverview;
 }
 
+/** Older bot games were saved with the bot's id only: show the name you know it by. */
+const named = (game: GameSummary): GameSummary => {
+  const bot = game.type === 'studio' && game.opponent ? botById(game.opponent) : undefined;
+  return bot ? { ...game, opponent: bot.name } : game;
+};
+
+/** A page of the library, for the search and filters given. */
+export async function gamesPage(request: object | undefined, signal: AbortSignal): Promise<GamePage> {
+  const page = await api<GamePage>('api/games', request, signal);
+  if (!Array.isArray(page?.games)) return page;
+  const { overview } = page;
+  return { ...page, games: page.games.map(named), ...(overview ? { overview: { ...overview, form: overview.form.map(named) } } : {}) };
+}
+
 export async function firstPage(signal: AbortSignal): Promise<GamePage> {
   try {
-    return await api<GamePage>('api/games', { limit: FIRST_PAGE }, signal);
+    return await gamesPage({ limit: FIRST_PAGE }, signal);
   } catch (error) {
     // A newer interface can still open an older, GET-only studio.
     if (signal.aborted || !(error instanceof ApiError) || ![404, 405].includes(error.status)) throw error;
-    return api<GamePage>('api/games', undefined, signal);
+    return gamesPage(undefined, signal);
   }
 }
 
