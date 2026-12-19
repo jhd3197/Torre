@@ -81,14 +81,6 @@
   font-weight: 750;
   color: $green-700;
 }
-// The card's action: an arrow that steps forward when the card is hovered.
-.lesson-card:not(.completed) .lesson-status::after {
-  content: "→";
-  transition: transform 0.18s;
-}
-.lesson-card:hover .lesson-status::after {
-  transform: translateX(3px);
-}
 .lesson-card.completed .lesson-status {
   color: $sage-600;
   font-weight: 500;

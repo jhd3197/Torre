@@ -339,7 +339,7 @@ class ServerTests(unittest.TestCase):
             return error.code
 
     def test_every_app_route_serves_the_page_with_a_base_for_its_depth(self):
-        for path, base in [("/", "./"), ("/games", "./"), ("/games/12/30", "../../"), ("/insights/openings", "../"), ("/explore?moves=e2e4", "./")]:
+        for path, base in [("/", "./"), ("/games", "./"), ("/games/12/30", "../../"), ("/insights/openings", "../"), ("/puzzles?moves=e2e4", "./")]:
             with self.subTest(path=path):
                 headers, html = self.get(path)
                 self.assertIn("text/html", headers["Content-Type"])

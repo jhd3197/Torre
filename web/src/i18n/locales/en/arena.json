@@ -125,6 +125,11 @@
     "line": "{{name}} played this in {{count}} of {{total}} of their games from here, one of them against {{opponent}} ({{year}}).",
     "opening": "Still in the opening line both players were given."
   },
+  "replay": {
+    "back": "Back to the match",
+    "loading": "Setting up the game…",
+    "unavailable": "This game is no longer available."
+  },
   "games": {
     "white": "White",
     "black": "Black",

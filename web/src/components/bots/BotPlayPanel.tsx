@@ -134,7 +134,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
           {!playable && <p className="bot-preview-note">{playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
           {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
-            {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')} →</button>
+            {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')}</button>
           </div>}
           <button type="button" className="bots-button solid bot-start" disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</button>
           {!playableBot && <button type="button" className="bot-stockfish-link" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.chooseStockfish')}</button>}

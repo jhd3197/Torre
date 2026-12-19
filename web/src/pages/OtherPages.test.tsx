@@ -143,7 +143,7 @@ describe('Insights', () => {
     expect(server.calls.some(call => ['api/engine', 'api/review', 'api/analysis/start'].includes(call.path))).toBe(false);
   });
 
-  test('blunders opens the move itself and offers a separate attempt on the original board', async () => {
+  test('blunders opens the move itself and offers another try at the game’s mistakes', async () => {
     const move = { id: 'A', ply: 5, fen: START, san: 'Nd4', cpl: 200, move_number: 3, date: '2026.01.01', opp: 'Rival' };
     fakeServer().on('api/insights', () => insights({ worstBlunders: [
       move, { ...move, id: 'B', cpl: 160, date: '2026.02.01' },
@@ -154,8 +154,7 @@ describe('Insights', () => {
     expect(links()[0]).toHaveAttribute('href', '/games/A/5');
     fireEvent.change(sort, { target: { value: 'recent' } });
     expect(links()[0]).toHaveAttribute('href', '/games/B/5');
-    const tryIt = screen.getAllByRole('link', { name: 'Try another move' })[0];
-    expect(new URL(tryIt.getAttribute('href')!, 'https://example.org').searchParams.get('from')).toBe('/coach/progress/blunders?sort=recent');
+    expect(screen.getAllByRole('link', { name: 'Learn from this game' })[0]).toHaveAttribute('href', '/train/mistakes/B');
   });
 
   test('an opening keeps its rank and selected side through exploration', async () => {

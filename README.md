@@ -29,7 +29,7 @@ New to chess? Start with **Story** and play through your first lessons. The desk
 
 ## Black just took your queen. Can you mate in two?
 
-White to move after **6...Bxd1**. [**Try the position in Torre →**](https://torre.sh/explore?moves=e2e4,e7e5,g1f3,d7d6,f1c4,c8g4,b1c3,b8c6,h2h3,g4h5,f3e5,h5d1&base=12) (sign in on the web).
+White to move after **6...Bxd1**.
 
 <a href="docs/screenshots/review.png"><img src="docs/screenshots/review.png" width="100%" alt="Torre game review after Black's bishop captures White's queen on d1. White has a bishop on c4 and knights on c3 and e5." /></a>
 
@@ -47,7 +47,7 @@ White to move after **6...Bxd1**. [**Try the position in Torre →**](https://to
 <details>
 <summary><strong>Play the game offline with a PGN</strong></summary>
 
-Paste this game into **Import**. In the replay, select **6...Bxd1** and open **Explore**. Turn off the engine arrow to try the position yourself.
+Paste this game into **Import**. In the replay, select **6...Bxd1**. Turn off the engine arrow and look for the mate yourself.
 
 ```pgn
 [Event "Club League"]
@@ -81,7 +81,7 @@ Paste this game into **Import**. In the replay, select **6...Bxd1** and open **E
 | Your question | Where to look |
 |---|---|
 | **When did I lose the advantage?** | **Games** shows move grades, the evaluation bar and Stockfish's top lines as you replay. |
-| **What if I had played something else?** | **Explore** lets you play both sides, draw arrows and see which squares each side controls. |
+| **What if I had played something else?** | The review shows the engine's other lines beside your move. **Learn from mistakes** lets you try again. |
 | **Why do I keep missing that tactic?** | **Train** turns your mistakes into drills. Miss one and it comes back soon. Solve it and the interval grows. |
 | **Which openings cost me points?** | **Coach → Stats** breaks down your results by opening, game phase, opponent and color. |
 | **Can I take my analysis with me?** | **Export PGN** keeps clock comments, move evaluations and suggested variations. [Game data export](docs/GAME_EXPORT.md) includes timing and decision quality. |
@@ -240,8 +240,8 @@ every check and builds the interface before packaging.
 
 - **Home:** the default landing screen shows archive statistics, a chart of the
   latest 20 analyzed games, a position to revisit, and five recent games. Continue
-  restores your saved Stockfish game only when selected. Review and Explore open
-  actual archived games and positions. Statistics label their sample sizes;
+  restores your saved Stockfish game only when selected. Review opens
+  actual archived games. Statistics label their sample sizes;
   missing analysis has an empty state or a retry action. The featured position is
   the most recent blunder among the archive's twelve largest recorded mistakes.
 - **Every screen has its own address**, so reloading, bookmarking and the browser's
@@ -253,7 +253,6 @@ every check and builds the interface before packaging.
   | `/play`, `/play/bots` | your game against Stockfish; choosing a bot |
   | `/play/960`, `/play/960?seed=3` | Chess960 with a shuffled or chosen start |
   | `/games/<id>/<move>` | a saved game, at a move (`/games` opens the latest) |
-  | `/explore?moves=e2e4,e7e5` | a free board; the whole line is in the address |
   | `/train` | drills from your mistakes |
   | `/puzzles/<theme>/<id>` | rated puzzles by theme (`mixed`, `missed`); `/puzzles` is the overview |
   | `/coach` | saved practice plan, task progress, and daily XP |
@@ -288,8 +287,7 @@ every check and builds the interface before packaging.
 <summary><strong>Review games, recognize openings and export your analysis</strong></summary>
 
 - **Game library** lets you filter your games, step through a replay or use autoplay.
-  Torre grades moves consistently across reviews, exports and Insights. Move a piece
-  during a replay to try an alternative in Explore.
+  Torre grades moves consistently across reviews, exports and Insights.
   Reviews recognize openings and variations from the actual board positions using
   a bundled [Lichess opening index](https://github.com/lichess-org/chess-openings)
   (CC0), including transpositions. The opening name, played move order and a jump
@@ -342,12 +340,8 @@ every check and builds the interface before packaging.
 </details>
 
 <details>
-<summary><strong>Explore variations, mark squares and use keyboard shortcuts</strong></summary>
+<summary><strong>Draw on the board and use keyboard shortcuts</strong></summary>
 
-- **Explore this position:** open a separate copy of your current board and try
-  moves for both sides. Your live game pauses and its saved moves stay intact.
-  **Back to game** (or **Back to replay**) restores the source board; **Reset line**
-  restarts just the exploration.
 - **Plan on the board:** right-drag to draw legal move arrows, with L-shaped
   knight paths. Each arrow describes this position independently, including
   possible moves for either side; it does not simulate a sequence. Illegal paths,
@@ -355,11 +349,7 @@ every check and builds the interface before packaging.
   allows dashed notes from empty squares; it never permits illegal piece moves.
   Right-click for circles, repeat a drawing to remove it, or use **Clear** / **Esc**.
   **Draw arrows** supports two taps on mobile. Drawings rotate with the board.
-- **Square control:** Explore can tint squares by White's attacks (green),
-  Black's attacks (coral), or both (striped gold). Uncolored squares are unattacked.
-  Hover or focus a square for its attackers. This includes pinned attackers and
-  defended friendly pieces: control is not a guarantee that a move is safe.
-- **Automatic analysis:** in Games and Explore, Stockfish analyzes every position
+- **Automatic analysis:** in Games, Stockfish analyzes every position
   as you step through it: the evaluation bar, its top three lines and an arrow for
   its best move update on their own. **Analysis on/off** and **Show/Hide best move**
   are remembered. Pending analysis is striped, never shown as an even position.
@@ -372,7 +362,7 @@ every check and builds the interface before packaging.
   copy the current position.
 - **Insights:** Overview includes progress, results, phase analysis, and
   opponent/color breakdowns; Openings, Learn, and Blunders retain the existing
-  analysis. Replay and Explore links open games and positions on Studio's board.
+  analysis. Replay links open games on Studio's board.
 
 </details>
 

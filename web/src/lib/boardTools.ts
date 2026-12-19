@@ -1,6 +1,6 @@
 // Pure board interactions. Legal moves always come from python-chess.
 import i18n from '../i18n';
-import type { BoardState, SquareControl } from '../types';
+import type { BoardState } from '../types';
 
 type Pieces = Pick<BoardState, 'pieces'>;
 type WithLegal = Pieces & Pick<BoardState, 'legal' | 'castles' | 'variant'>;
@@ -102,12 +102,6 @@ export function arrowPath(board: Pieces | null, from: string, to: string, flippe
   return knight
     ? `M${a.x},${a.y} L${corner.x},${corner.y} L${round(end.x)},${round(end.y)}`
     : `M${a.x},${a.y} L${round(end.x)},${round(end.y)}`;
-}
-
-export function heat(control: SquareControl | undefined) {
-  const white = control?.white.length ?? 0, black = control?.black.length ?? 0;
-  const kind = white && black ? 'contested' : white ? 'white' : black ? 'black' : 'neutral';
-  return { kind, strength: Math.min(3, Math.max(white, black)), white, black } as const;
 }
 
 /** Board squares in display order (a8…h1, or h1…a8 when flipped). */

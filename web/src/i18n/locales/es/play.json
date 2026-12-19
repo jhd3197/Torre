@@ -98,7 +98,7 @@
       "10": "Desafiante · nivel 10",
       "20": "A toda fuerza · nivel 20"
     },
-    "earlierPosition": "Esta es una posición anterior. Explórala, o regresa a tu partida actual.",
+    "earlierPosition": "Esta es una posición anterior. Regresa a tu partida actual para jugar.",
     "youBadge": "TÚ",
     "youWhite": "Tú · piezas blancas",
     "youBlack": "Tú · piezas negras",
@@ -108,7 +108,6 @@
     "blackPieces": "Piezas negras",
     "thinking": "{{name}} está pensando…",
     "resigned": "{{result}} · se rindió",
-    "explorePosition": "Explora la posición",
     "exportTorre": "Exportar datos",
     "exportTorreTitle": "Descarga la partida y los tiempos registrados en un archivo .torre.json",
     "returnToLive": "Regresa a la posición actual",
@@ -167,7 +166,7 @@
     "untimed": "Sin reloj",
     "label": "Elige un bot de ajedrez",
     "title": "Bots",
-    "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} ★ obtenidos",
+    "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} estrellas obtenidos",
     "backToGame": "Volver al juego",
     "surprise": "Sorpréndeme",
     "trainBot": "Entrena un bot",
@@ -248,27 +247,6 @@
       "endgame": "Final"
     },
     "perPhaseNote": "El bot juega cada fase con el rating que elijas y nunca lo cambia por su cuenta."
-  },
-  "explore": {
-    "back": {
-      "arena": "Volver a la Arena",
-      "bots": "Volver a los bots",
-      "coach": "Volver al entrenador",
-      "play": "Volver al juego",
-      "games": "Volver a la repetición",
-      "train": "Volver al entrenamiento",
-      "insights": "Volver a los análisis",
-      "home": "Volver al inicio"
-    },
-    "loading": "Preparando la posición…",
-    "white": "Blancas",
-    "black": "Negras",
-    "whitePieces": "Piezas blancas",
-    "blackPieces": "Piezas negras",
-    "checking": "Verificando la jugada…",
-    "gamePaused": "El juego está pausado.",
-    "exploringCopy": "Explorando una copia.",
-    "resetLine": "Restablecer línea"
   },
   "legend": {
     "kind_one": "leyenda · {{games}} partida",
@@ -528,7 +506,6 @@
     "review": "Revisar",
     "new": "Nueva",
     "takeBack": "Deshacer",
-    "explore": "Explorar",
     "home": "Inicio",
     "pickBot": "Elige un bot",
     "you": "Tú · {{rating}}",

@@ -56,17 +56,17 @@
   },
   "result": {
     "success": {
-      "mate": "✓ Checkmate! Done in {{count}} moves.",
-      "converted": "✓ Won: the position is converted into a clear win.",
-      "held": "✓ Draw held for {{count}} moves.",
-      "drawn": "✓ Drawn. Well defended."
+      "mate": "Checkmate! Done in {{count}} moves.",
+      "converted": "Won: the position is converted into a clear win.",
+      "held": "Draw held for {{count}} moves.",
+      "drawn": "Drawn. Well defended."
     },
     "failed": {
-      "drawn": "✗ The game ended in a draw. The win slipped away.",
-      "limit": "✗ Out of moves. Try to win more directly.",
-      "mated": "✗ You were checkmated.",
-      "lost": "✗ This position is now lost.",
-      "slipped": "✗ The tablebases say the win is gone."
+      "drawn": "The game ended in a draw. The win slipped away.",
+      "limit": "Out of moves. Try to win more directly.",
+      "mated": "You were checkmated.",
+      "lost": "This position is now lost.",
+      "slipped": "The tablebases say the win is gone."
     }
   },
   "actions": {

@@ -10,7 +10,7 @@ the GitHub release's notes.
 
 - **Find your games against bots in your history.** They now sit beside your imported
   games in Profile, Home and Games, including the ones you already played. **Review the
-  game** opens the full review, with every move graded, instead of a blank Explore board.
+  game** opens the full review, with every move graded, instead of an empty board.
 - **Drag pieces in lesson drills.** Use a mouse or finger, or keep tapping
   your destination. On playable boards, use the arrow keys to focus a square
   and Enter or Space to select it. Staunton pieces now fill the same amount
@@ -49,7 +49,7 @@ the GitHub release's notes.
   suggestions, and open the full review at that move.
 - **Revisit a game without running the engine again.** Torre saves a game's lines and
   move counts together. When the grading rules change, it can score those lines again.
-  On torre.sh, live analysis in Explore runs on your device when supported. Coach
+  On torre.sh, live analysis in Games runs on your device when supported. Coach
   handles up to five games at a time. You can change the device setting in Analysis.
 - **Keep the whole board in view.** Game details now share the review toolbar.
   Pieces keep their proportions, and Coach puts the numbers above the commentary.
@@ -58,6 +58,19 @@ the GitHub release's notes.
   Novel marks a departure from the move orders in your downloaded master games.
   Tap a badge for its meaning in English and Spanish. Turn off Review badges under
   Settings → Analysis to see standard grades.
+
+### Changed
+
+- **Watch Arena games again on their own page.** **Replay** steps through the game with
+  autoplay and takes you back to the match.
+- **Icons look the same on every device.** Check marks, locks, stars and arrows are now
+  drawn by Torre, so your phone no longer swaps them for emoji.
+
+### Removed
+
+- **The Explore page is gone.** Game reviews still show the engine's other lines and best
+  moves, and **Learn from mistakes** lets you try again. Old Explore links open Home. The
+  square control colors left with it.
 
 ## 0.5.7 - 2026-10-14
 

@@ -11,7 +11,7 @@ import { usePosition } from '../hooks/useChess';
 import { hardMode, puzzleAutoNext, puzzleBlindfold, puzzleHelp, showRatings } from '../lib/settings';
 import { api } from '../lib/api';
 import { relativeTime } from '../lib/format';
-import { explorePath, puzzlePath, PUZZLE_MISSED, PUZZLE_MIXED, PUZZLE_STORM, PUZZLE_STREAK, PUZZLE_WEAK } from '../lib/routes';
+import { puzzlePath, PUZZLE_MISSED, PUZZLE_MIXED, PUZZLE_STORM, PUZZLE_STREAK, PUZZLE_WEAK } from '../lib/routes';
 import { useToast } from '../state/AppData';
 import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleRunMode, PuzzleRunResult, PuzzleTheme } from '../types';
 import { moveLabel } from './LessonsPage';
@@ -22,6 +22,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { useSounds } from '../hooks/useSounds';
 import { useNarration } from '../hooks/useNarration';
 import i18n from '../i18n';
+import { Glyph } from '../components/Glyph';
 
 const STORM_SECONDS = 180;
 const STORM_PENALTY = 10; // seconds off the Storm clock for a wrong move
@@ -114,7 +115,6 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
           <Link className="puzzle-go" to={puzzlePath(PUZZLE_MIXED)}>
             <img src={PUZZLE_RATING_ART} alt="" width="44" height="44" />
             <span><strong>{t('overview.solveRated')}</strong><small>{t('overview.solveRatedSub', { rating: catalog.rating })}</small></span>
-            <span className="puzzle-go-arrow" aria-hidden="true">→</span>
           </Link>
           <ModeTile to={puzzlePath(PUZZLE_MISSED)} art={PUZZLE_RETRY_ART} warm title={t('overview.retry')}
             sub={catalog.missed ? t('overview.retryDue', { count: catalog.missed }) : t('overview.retryNone')} />
@@ -126,7 +126,7 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
             sub={t('personalFresh', { total: mine.count - mine.attempted, missed: mine.missed })} />}
           {weak.length > 0 && <ModeTile to={puzzlePath(PUZZLE_WEAK)} art={PUZZLE_ART[weak[0].slug]} title={t('titles.weak')} sub={weak.map(th => th.title).join(', ')} />}
           <button type="button" className={`puzzle-rules-toggle${weak.length ? ' wide' : ''}`} aria-expanded={showRules} aria-controls="puzzle-rules" onClick={() => setShowRules(v => !v)}>
-            {showRules ? t('overview.hideRules') : t('overview.showRules')} <span aria-hidden="true">{showRules ? '▴' : '▾'}</span>
+            {showRules ? t('overview.hideRules') : t('overview.showRules')} <span aria-hidden="true"><Glyph name={showRules ? 'up' : 'down'} /></span>
           </button>
         </nav>
       </div>
@@ -262,7 +262,7 @@ function AttemptRow({ attempt }: { attempt: PuzzleAttempt }) {
   const help = [attempt.hint && t('attempt.hint'), attempt.revealed && t('attempt.solutionShown')].filter(Boolean).join(', ');
   return (
     <li className={`puzzle-attempt ${attempt.result}`}>
-      <span className="puzzle-attempt-mark" aria-label={solved ? t('attempt.solved') : t('attempt.missed')}>{solved ? '✓' : '✕'}</span>
+      <span className="puzzle-attempt-mark" aria-label={solved ? t('attempt.solved') : t('attempt.missed')}><Glyph name={solved ? 'check' : 'cross'} /></span>
       <span className="puzzle-attempt-what">
         <Link to={puzzlePath(PUZZLE_MIXED, attempt.id)}>{attempt.themes?.join(', ') || t('attempt.puzzle')}</Link>
         {(attempt.misses.length > 0 || help) && (
@@ -333,7 +333,7 @@ function PuzzleStream({ theme, id }: { theme: string; id?: string }) {
       </div>
     );
   } else if (!puzzle) body = <p className="puzzles-empty" role="status">{t('stream.loading')}</p>;
-  else body = <Solver key={puzzle.id} puzzle={puzzle} theme={theme} onNext={() => pick(puzzle.id)} onResult={r => setRating(r.rating)} />;
+  else body = <Solver key={puzzle.id} puzzle={puzzle} onNext={() => pick(puzzle.id)} onResult={r => setRating(r.rating)} />;
 
   return (
     <>
@@ -441,7 +441,7 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
       </div>
     );
   } else if (!puzzle) body = <p className="puzzles-empty" role="status">{t('stream.loading')}</p>;
-  else body = <Solver key={puzzle.id} puzzle={puzzle} theme={mode} run={run} onNext={() => {}} onResult={() => {}} />;
+  else body = <Solver key={puzzle.id} puzzle={puzzle} run={run} onNext={() => {}} onResult={() => {}} />;
 
   return (
     <>
@@ -502,8 +502,8 @@ export function cleanMoment({ clean, mate, captured, seconds, streak }: {
 /** In a run the solver reports each puzzle to the run instead of the rated attempt endpoint. */
 interface RunHooks { onSolve: () => void; onFail: (tried: string, answer: string) => void }
 
-function Solver({ puzzle, theme, onNext, onResult, run }: {
-  puzzle: Puzzle; theme: string; onNext: () => void; onResult: (attempt: PuzzleAttempt) => void; run?: RunHooks;
+function Solver({ puzzle, onNext, onResult, run }: {
+  puzzle: Puzzle; onNext: () => void; onResult: (attempt: PuzzleAttempt) => void; run?: RunHooks;
 }) {
   const { t } = useTranslation('puzzles');
   const blindfold = puzzleBlindfold.use();
@@ -614,7 +614,6 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
     return () => clearTimeout(timer);
   }, [autoNext, run, finished, correct, result, revisit, step]);
   const solverMoves = played.slice(1);
-  const explore = explorePath({ fen: puzzle.fen, moves: played.map(m => m.uci), base: 1, from: puzzlePath(theme, puzzle.id), flipped: solver === 'black' });
 
   return (
     <div className="lesson-layout">
@@ -710,9 +709,9 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
             </ol>
             <div className="lesson-actions">
               <button type="button" className="text-button" disabled={step === 1}
-                onClick={() => setStep(s => Math.max(1, (s ?? line.length) - 1))}>◀ {t('solver.stepBack')}</button>
+                onClick={() => setStep(s => Math.max(1, (s ?? line.length) - 1))}>{t('solver.stepBack')}</button>
               <button type="button" className="text-button" disabled={step === line.length}
-                onClick={() => setStep(s => Math.min(line.length, (s ?? 0) + 1))}>{t('solver.stepForward')} ▶</button>
+                onClick={() => setStep(s => Math.min(line.length, (s ?? 0) + 1))}>{t('solver.stepForward')}</button>
               {step !== null && <button type="button" className="text-button" onClick={() => setStep(null)}>{t('solver.asPlayed')}</button>}
             </div>
           </div>
@@ -723,7 +722,6 @@ function Solver({ puzzle, theme, onNext, onResult, run }: {
           <div className="lesson-actions">
             <button type="button" className={revisit ? 'button' : 'button primary'} onClick={onNext}>{t('solver.nextPuzzle')}</button>
             <button type="button" className="text-button" onClick={retry}>{t('solver.tryAgain')}</button>
-            <Link className="text-button" to={explore}>{t('solver.analyze')}</Link>
             {puzzle.game && <a className="text-button" href={puzzle.game} target="_blank" rel="noreferrer">{puzzle.game.includes('lichess.org') ? t('solver.lichess') : t('solver.originalGame')}</a>}
           </div>
         </>}

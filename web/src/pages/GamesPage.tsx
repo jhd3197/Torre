@@ -26,7 +26,7 @@ import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } fro
 import { api } from '../lib/api';
 import { loadPlay } from '../lib/storage';
 import { botById } from '../data/bots';
-import { explorePath, gamePath, mistakesPath } from '../lib/routes';
+import { gamePath, mistakesPath } from '../lib/routes';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { lastVisited } from '../state/lastVisited';
 import { usePhone } from '../hooks/usePhone';
@@ -237,10 +237,6 @@ export function GamePage() {
   const botGame = isBotGame(game);
   const userColor: Color = record?.user_color === 'black' ? 'black' : 'white';
   const isFlipped = flipped ?? userColor === 'black';
-  const here = gamePath(id, cursor);
-  const explore = (extra: string[] = []) => explorePath({
-    fen: game.initialFen, moves: [...game.moves.slice(0, cursor).map(m => m.uci), ...extra], base: cursor, from: here, flipped: isFlipped,
-  });
   const botName = botGame && (location.state?.botName || botById(record?.opponent ?? '')?.name || record?.opponent);
   const whiteName = botName ? (userColor === 'white' ? t('summary.you') : botName) : game.headers.White || t('game.white');
   const blackName = botName ? (userColor === 'black' ? t('summary.you') : botName) : game.headers.Black || t('game.black');
@@ -363,7 +359,6 @@ export function GamePage() {
   ) : undefined;
   const more = (
     <MoreMenu label={t('game.more')}>
-      <Link role="menuitem" id="explore-position" to={explore()}>{t('game.explorePosition')}</Link>
       {record && analysis && counts && errors.some(m => m.class === 'mistake' || m.class === 'blunder') && (
         <Link role="menuitem" id="learn-mistakes" to={mistakesPath(record.id)} title={t('trainer:entry.buttonTitle')}>{t('trainer:entry.button')}</Link>
       )}
@@ -424,16 +419,12 @@ export function GamePage() {
           white: { name: whiteName, detail: [game.headers.WhiteElo, t('game.whitePieces')].filter(Boolean).join(' · ') },
           black: { name: blackName, detail: [game.headers.BlackElo, t('game.blackPieces')].filter(Boolean).join(' · ') },
         }}
-        movable="turn" onMove={uci => navigate(explore([uci]))}
+        movable={false}
         reviewFocus={focused}
         onReviewNext={focused && focused.group.length > 1 ? () => {
           const { group } = focused;
           jumpTo(group[(group.indexOf(cursor) + 1) % group.length], group);
         } : undefined}
-        onExploreLine={line => navigate(explorePath({
-          fen: game.initialFen, moves: [...game.moves.slice(0, cursor - 1).map(m => m.uci), ...line],
-          base: cursor - 1, from: here, flipped: isFlipped,
-        }))}
         verdictNote={celebration}
         verdictAction={stored && sharer.hosted && cursor > 0 && !celebration ? (
           <ShareButton sharer={sharer} className="icon-button verdict-share" id="share-move" request={shareMove(cursor)}
@@ -441,7 +432,6 @@ export function GamePage() {
         ) : undefined}
         resultText={game.headers.Result} judgments={judgments} bestMoves={bestMoves} autoplay opening={opening} thinkTimes={thinkTimes} you={record?.user_color ? userColor : undefined}
         longThink={longThink(game.headers.TimeControl)} startClock={startClock}
-        onTryBest={uci => navigate(explore([uci]))} tryLabel={t('game.exploreBest')}
         heading={false} startTab={opened.current.whole ? 'summary' : 'moves'}
         showSummary={opened.current.whole && record && recap.length && recapWillPlay(record.id) ? recapKey(record.id) : null}
         movesTop={!reviewing && <>

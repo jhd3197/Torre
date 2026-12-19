@@ -5,6 +5,7 @@
 // older layout of the same data.
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pieceSrc, usePieceSet } from '../lib/pieces';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BlindSpots } from './BlindSpots';
 import { OpponentFace } from './CoachHome';
@@ -163,7 +164,7 @@ function StatsSections({ stats, colors }: { stats: GameStatsData; colors: ReactN
             <div><strong>{ts(`phases.${phase}`)}</strong><small>{ts('counts', { blunders: row.blunder, mistakes: row.mistake, moves: row.moves })}</small>
               <b>{fmt(row.accuracy, '%')}</b></div>
             <span className="coach-track"><i style={{ width: `${row.accuracy ?? 0}%` }} /></span>
-            <Link className="coach-stat-act" to={PHASE_TRAINING[phase]}>{ts('phases.train')} →</Link>
+            <Link className="coach-stat-act" to={PHASE_TRAINING[phase]}>{ts('phases.train')}</Link>
           </div>;
         })}
         <small className="coach-stat-note">{ts('phases.note', { accuracy: fmt(stats.accuracy.overall?.accuracy, '%') })}</small>
@@ -219,12 +220,13 @@ function StatsSections({ stats, colors }: { stats: GameStatsData; colors: ReactN
 function Colors({ data }: { data: InsightsData }) {
   const { t } = useTranslation('coach');
   const ti = useTranslation('insights').t;
+  const pieceSet = usePieceSet();
   return (
     <section className="coach-stat-card" aria-labelledby="coach-colors-title">
       <h2 id="coach-colors-title">{t('stats.colors')}</h2>
       {data.colors.map(c => (
         <div key={c.color} className="coach-color">
-          <span className={`coach-color-king is-${c.color}`} aria-hidden="true">♚</span>
+          <span className={`coach-color-king is-${c.color}`} aria-hidden="true"><img src={pieceSrc(c.color === 'white' ? 'K' : 'k', pieceSet)} alt="" width="34" height="34" /></span>
           <span><strong>{t('stats.colorGames', { color: ti(`colors.${c.color}`), count: c.games })}</strong>
             <small>{t('stats.colorNote', { acpl: fmt(c.acpl), blunders: fmt(c.bl_per_game) })}</small></span>
           <b>{fmt(c.winrate, '%')}</b>

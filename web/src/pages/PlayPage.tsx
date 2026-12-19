@@ -16,7 +16,7 @@ import { botMove, coachCheck, playMove, type MoveJudgement } from '../hooks/useC
 import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
 import { badgeImage, TIER_NAMES, type AwardGain } from '../lib/awards';
-import { explorePath, gamePath } from '../lib/routes';
+import { gamePath } from '../lib/routes';
 import { loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
 import { keepEventBot } from '../lib/events';
 import { eventTitle, liveEvent } from '../data/collections';
@@ -354,7 +354,6 @@ export function PlayPage() {
     {game.coached && !held && !result && <PlayCoach initialFen={game.initialFen} moves={game.moves} yourTurn={yourTurn} botName={botName} onMarks={setCoachMarks} />}
   </>;
   const leave = () => { clearPlay(); navigate('/play/bots'); };
-  const explorePosition = explorePath({ fen: game.initialFen, moves: game.moves.slice(0, cursor).map(m => m.uci), base: cursor, from: '/play', flipped });
   const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
   // Keep the live game controls within thumb reach.
   const phoneActions = result ? <>
@@ -367,9 +366,7 @@ export function PlayPage() {
     <PhoneAction icon="flag" label={t('game.confirmResign')} tone="danger" onClick={resign} />
   </> : <>
     <PhoneTableOptions />
-    {game.coached
-      ? <PhoneAction icon="undo" label={t('phone.takeBack')} disabled={busy || total < 1} onClick={takeBack} />
-      : <PhoneAction icon="search" label={t('phone.explore')} to={explorePosition} />}
+    {game.coached && <PhoneAction icon="undo" label={t('phone.takeBack')} disabled={busy || total < 1} onClick={takeBack} />}
     {yourMoveCount(game) === 0
       ? <PhoneAction icon="exit" label={t('game.leave')} onClick={leave} />
       : <PhoneAction icon="flag" label={t('game.resign')} onClick={() => setConfirmResign(true)} />}
@@ -382,7 +379,6 @@ export function PlayPage() {
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
           onClick={() => setFlipped(!flipped)}>{FLIP_ICON}</button>
         <MoreMenu label={t('games:game.more')}>
-          <Link role="menuitem" id="explore-position" to={explorePosition}>{t('game.explorePosition')}</Link>
           <button type="button" role="menuitem" disabled={exporting || busy} title={t('game.exportTorreTitle')}
             onClick={async () => {
               setExporting(true);

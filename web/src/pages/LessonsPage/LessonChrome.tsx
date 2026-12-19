@@ -8,6 +8,7 @@ import { useFocusExit } from '../../components/story/FocusMode';
 import { lessonPath } from '../../lib/routes';
 import type { Lesson, LessonStep } from '../../types';
 import { sectionOf, type Section } from './kinds';
+import { Glyph } from '../../components/Glyph';
 
 const SECTION_ICONS: Record<Section, string> = {
   learn: 'M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z',
@@ -54,7 +55,7 @@ export function StepOutline({ steps, done, current, variant }: {
           <li key={step.id} className={state} aria-current={i === current ? 'step' : undefined}>
             {variant === 'intro'
               ? <SectionChip section={sectionOf(step)} icon={false} />
-              : <span className="outline-dot" aria-hidden="true">{done(i) ? '✓' : ''}</span>}
+              : <span className="outline-dot" aria-hidden="true">{done(i) && <Glyph name="check" />}</span>}
             <span className="outline-title">{title}</span>
             {variant === 'aside' && <span className={`outline-section section-${sectionOf(step)}`}>{t(`section.${sectionOf(step)}`)}</span>}
           </li>

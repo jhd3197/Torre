@@ -14,6 +14,7 @@ import { gamePath, guessPath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import { ExplainMove } from '../components/CoachExplain';
 import type { Color, Judgment, Move } from '../types';
+import { Glyph } from '../components/Glyph';
 
 const NO_MOVES: Move[] = [];
 
@@ -163,9 +164,9 @@ function Walk({ data }: { data: Walkthrough }) {
         <ul>
           {stops.map((s, i) => (
             <li key={s.ply}>
-              <span aria-hidden="true">{outcomes[i] ? '✓ ' : '✗ '}</span>
+              <span aria-hidden="true"><Glyph name={outcomes[i] ? 'check' : 'cross'} /></span>{' '}
               <Link className="text-button" to={gamePath(data.id, s.ply)} state={{ fromCoach: true }}>
-                {t('mistakes.item', { number: s.move_number, played: s.played_san, best: s.best_san })} →
+                {t('mistakes.item', { number: s.move_number, played: s.played_san, best: s.best_san })}
               </Link>
             </li>
           ))}

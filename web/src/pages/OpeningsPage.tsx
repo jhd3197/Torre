@@ -10,7 +10,6 @@ import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
 import { START_FEN, relativeTime } from '../lib/format';
-import { explorePath } from '../lib/routes';
 import { useToast } from '../state/AppData';
 import type { Color } from '../types';
 
@@ -191,7 +190,6 @@ export function OpeningsPage() {
             </p>
             <div className="train-actions">
               <button className="button primary" type="button" onClick={next}>{t('actions.next')}</button>
-              <Link className="text-button" to={explorePath({ fen: card.fen, from: '/openings' })}>{t('actions.explore')}</Link>
             </div>
           </>}
           {counts}

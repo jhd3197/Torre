@@ -12,6 +12,7 @@ import { ModelPicker } from './ai/ModelPicker';
 import { loadAi, modelName, resetAiStatus, saveAiSettings, type AiSource, type AiView } from '../lib/ai';
 import { usePoll } from '../hooks/usePoll';
 import { lessonPath, puzzlePath } from '../lib/routes';
+import { Glyph } from './Glyph';
 
 export type CoachDrillKind = 'puzzles' | 'lessons' | 'openings' | 'play';
 
@@ -157,12 +158,12 @@ export function CoachCard({ state }: { state: CoachState }) {
       {heading}
       {advice?.headline && <p className="coach-notes-headline">{advice.headline}</p>}
       {advice?.strengths.length ? <ul className="coach-notes-list" aria-label={t('strengths')}>
-        {advice.strengths.map(line => <li key={line} className="is-good"><span aria-hidden="true">✓</span><p>{line}</p></li>)}
+        {advice.strengths.map(line => <li key={line} className="is-good"><span aria-hidden="true"><Glyph name="check" /></span><p>{line}</p></li>)}
       </ul> : null}
       {tasks.length ? <Tasks tasks={tasks} /> : advice?.focus.length ? <ul className="coach-notes-list" aria-label={t('focus')}>
         {advice.focus.map(area => <li key={area.title} className="is-fix"><span aria-hidden="true">!</span>
           <div><p><strong>{area.title}.</strong> {area.why}</p>
-            <Link className="coach-notes-act" to={drillPath(area.drill)}>{t(`drill.${area.drill.kind}`)} →</Link></div>
+            <Link className="coach-notes-act" to={drillPath(area.drill)}>{t(`drill.${area.drill.kind}`)}</Link></div>
         </li>)}
       </ul> : null}
       {!advice && !running && <p className="coach-notes-text">{t('empty')}</p>}
@@ -213,7 +214,7 @@ function Tasks({ tasks }: { tasks: CoachTask[] }) {
     <div className="coach-tasks-head"><h3>{t('tasks.title')}</h3><span>{t('tasks.complete', { count: done, total: tasks.length })}</span></div>
     <ul className="coach-notes-list">{tasks.map(task => {
       const name = task.title || t(`tasks.kind.${task.kind}`);
-      return <li key={task.id} className={task.done ? 'is-good' : 'is-fix'}><span aria-hidden="true">{task.done ? '✓' : '!'}</span>
+      return <li key={task.id} className={task.done ? 'is-good' : 'is-fix'}><span aria-hidden="true">{task.done ? <Glyph name="check" /> : '!'}</span>
         <div>
           <p><strong>{name}.</strong> {t(`tasks.goal.${task.kind}`, { count: task.goal })}</p>
           {task.why && <p className="coach-notes-why">{task.why}</p>}
@@ -221,7 +222,7 @@ function Tasks({ tasks }: { tasks: CoachTask[] }) {
             <progress value={task.progress} max={task.goal} aria-label={name} />
             <span>{task.done ? t('tasks.done') : t('tasks.progress', { count: task.progress, goal: task.goal })}</span>
           </div>
-          <Link className="coach-notes-act" to={drillPath(task)}>{task.done ? t('tasks.again') : t(`drill.${task.kind}`)} →</Link>
+          <Link className="coach-notes-act" to={drillPath(task)}>{task.done ? t('tasks.again') : t(`drill.${task.kind}`)}</Link>
         </div>
       </li>;
     })}</ul>
@@ -263,7 +264,7 @@ export function ModelMenu({ state }: { state: CoachState }) {
         <p>{coach.source === 'auto' ? t('modelAuto', { model: name }) : t('model', { model: name })}</p>
         {view && <ModelPicker providers={view.providers} value={coach.model} label={t('menu.change')}
           onPick={model => void chooseModel(model).then(() => setOpen(false))} />}
-        <Link className="coach-notes-act" to="/settings/ai" onClick={() => setOpen(false)}>{t('menu.settings')} →</Link>
+        <Link className="coach-notes-act" to="/settings/ai" onClick={() => setOpen(false)}>{t('menu.settings')}</Link>
       </div>}
     </div>
   );

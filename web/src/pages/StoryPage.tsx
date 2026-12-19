@@ -28,6 +28,7 @@ import { BossNode } from '../components/story/BossNode';
 import { useProfile } from '../hooks/useProfile';
 import { PathTrail, SceneryItem, useReveal, useWidth } from '../components/story/Scenery';
 import { StorySidebar, type StoryTotals } from '../components/story/Sidebar';
+import { Glyph } from '../components/Glyph';
 
 /** Rated puzzles needed before the skip-ahead offer trusts the puzzle rating. */
 const PLACEMENT_MIN_RATED = 10;
@@ -127,7 +128,7 @@ export function StoryPage() {
               const target = page.current?.querySelector<HTMLAnchorElement>('a.trail-node.current');
               target?.focus({ preventScroll: true });
               target?.scrollIntoView?.({ block: 'center' });
-            }}>{t('page.jump')} ↓</button>}
+            }}>{t('page.jump')}</button>}
           </div>
           <div className="story-hero-art" aria-hidden="true">
             <img className="hero-cloud a" src={STORY_ART.cloud} alt="" />
@@ -237,10 +238,10 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
   const shown = node.kind === 'boss' ? bossStars(chapter, botStars) : stars;
   const body = (
     <>
-      <span className="trail-number">{node.kind === 'boss' ? '★' : number}</span>
+      <span className="trail-number">{node.kind === 'boss' ? <Glyph name="star" /> : number}</span>
       <span className="trail-circle">
         <img src={art} alt="" width="58" height="58" />
-        {state === 'done' && <span className="trail-badge done" aria-hidden="true">✓</span>}
+        {state === 'done' && <span className="trail-badge done" aria-hidden="true"><Glyph name="check" /></span>}
         {state === 'locked' && <img className="trail-badge" src="art/ui3d/locked.webp" alt="" width="22" height="22" />}
       </span>
       <span className="trail-label">

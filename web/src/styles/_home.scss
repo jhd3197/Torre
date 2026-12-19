@@ -583,7 +583,7 @@
     opacity: 0.4;
   }
   .done::after {
-    content: "✓";
+    @include check-mark($white);
     position: absolute;
     right: 2px;
     bottom: 4px;
@@ -616,9 +616,6 @@
   align-self: end;
   font: 800 #{$fs-md} $font-sans;
   color: $moss-800;
-  &::after {
-    content: " →";
-  }
   &:hover {
     color: var(--green);
   }

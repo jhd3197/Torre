@@ -79,7 +79,7 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
   }
 }
 
-// The same board/panel proportions for review, Explore, Play, and every practice screen (puzzles,
+// The same board/panel proportions for review, Play, and every practice screen (puzzles,
 // lessons, trainers). The board is sized from whatever the window gives it: its height less the
 // chrome around the board, or its width less the rail, gutters and panel, whichever is smaller.
 // The Story focus screen is intentionally outside the shell.
@@ -184,10 +184,6 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
     }
   }
 }
-// Explore adds its tool row above the board and the square-control key below it.
-body[data-mode="explore"] .shell {
-  --board-extra: 130px;
-}
 // Practice screens carry a header above the board.
 .shell main:has(.train-layout, .lesson-layout:not(.no-board)) {
   --board-chrome: 250px;
@@ -243,10 +239,7 @@ body[data-mode="explore"] .shell {
       .train-panel,
       .lesson-panel,
       .player,
-      .arrow-legend,
-      #explore-context,
-      #heat-legend,
-      #square-info
+      .arrow-legend
     ) {
     zoom: 1.15;
   }
@@ -265,10 +258,7 @@ body[data-mode="explore"] .shell {
       .train-panel,
       .lesson-panel,
       .player,
-      .arrow-legend,
-      #explore-context,
-      #heat-legend,
-      #square-info
+      .arrow-legend
     ) {
     zoom: 1.35;
   }

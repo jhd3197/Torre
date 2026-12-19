@@ -125,6 +125,11 @@
     "line": "{{name}} jugó esto en {{count}} de {{total}} de sus partidas desde aquí, una de ellas contra {{opponent}} ({{year}}).",
     "opening": "Todavía en la línea de apertura que recibieron ambos jugadores."
   },
+  "replay": {
+    "back": "Volver al duelo",
+    "loading": "Preparando la partida…",
+    "unavailable": "Esta partida ya no está disponible."
+  },
   "games": {
     "white": "Blancas",
     "black": "Negras",

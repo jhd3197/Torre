@@ -44,15 +44,14 @@
   "mateBlack_other": "<strong>Juegan las negras.</strong> Aquí tenías un mate forzado en {{count}} y lo dejaste pasar. Encuentra la primera jugada."
  },
  "verdict": {
-  "correct": "<strong>✓ {{move}}</strong> {{why}}",
-  "missedAn": "<strong>✗ {{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> fue la mejor jugada.",
-  "missedA": "<strong>✗ {{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> era la mejor jugada."
+  "correct": "<strong>{{move}}</strong> es correcta. {{why}}",
+  "missedAn": "<strong>{{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> fue la mejor jugada.",
+  "missedA": "<strong>{{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> era la mejor jugada."
  },
  "detail": "En la partida que jugaste hiciste {{played}}. Esta posición se repite {{when}}.",
  "actions": {
   "next": "Siguiente posición",
   "replay": "Revivir partida",
-  "explore": "Explora la posición",
   "lesson": "Abrir la lección"
  },
  "modes": {

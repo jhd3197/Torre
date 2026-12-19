@@ -2,7 +2,7 @@
   "loading": "Loading engines…",
   "analysis": {
     "title": "Analysis engine",
-    "note": "Scores and best-move arrows in Games and Explore come from this engine."
+    "note": "Scores and best-move arrows in Games come from this engine."
   },
   "sections": {
     "installed": "Installed",

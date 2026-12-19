@@ -74,7 +74,7 @@
     "finish": "Finish the gauntlet",
     "next": "Next puzzle",
     "tryAgain": "Try again.",
-    "notTheMove": "<strong>✗ {{san}}</strong> is not the move here.",
+    "notTheMove": "<strong>{{san}}</strong> is not the move here.",
     "retry": "Retry",
     "check": "Check",
     "showHint": "Show a hint",

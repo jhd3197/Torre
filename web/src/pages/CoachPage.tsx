@@ -39,7 +39,7 @@ export function CoachPage({ mode = 'plan' }: { mode?: Mode }) {
       {mode === 'progress' ? <InsightsPage basePath="/coach/progress" />
         : <><ContinueLessons /><div className="coach-centers">{CENTERS.map(center => <Link className="coach-center" key={center.key} to={center.to}>
           <img src={center.art} alt="" width="76" height="76" />
-          <div><h3>{t(`centers.${center.key}.title`)}</h3><p>{t(`centers.${center.key}.body`)}</p><span>{t('hub.open')} →</span></div>
+          <div><h3>{t(`centers.${center.key}.title`)}</h3><p>{t(`centers.${center.key}.body`)}</p><span>{t('hub.open')}</span></div>
         </Link>)}</div></>}
     </>}
   </section>;
@@ -53,7 +53,7 @@ function ContinueLessons() {
   if (!active || !lesson) return null;
   return <div className="practice-tools">
     <Link to={lessonPath(lesson.slug, lesson.step)}>
-      {t('resumeLesson', { title: lesson.title, step: lesson.step + 1, total: lesson.steps })} →
+      {t('resumeLesson', { title: lesson.title, step: lesson.step + 1, total: lesson.steps })}
     </Link>
     {active.length > 1 && <Link to="/lessons?status=started">{t('inProgress')} · {active.length}</Link>}
   </div>;

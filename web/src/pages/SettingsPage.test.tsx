@@ -211,7 +211,7 @@ test('Data: clearing bot stars asks first', async () => {
   expect(localStorage.getItem('chess-jd-stars-v1')).not.toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Yes, clear stars' }));
   expect(localStorage.getItem('chess-jd-stars-v1')).toBeNull();
-  expect(screen.getByText(/0 ★ earned/)).toBeInTheDocument();
+  expect(screen.getByText(/0 stars earned/)).toBeInTheDocument();
 });
 
 test('Data: Reset settings puts every setting back but keeps the language and progress', async () => {

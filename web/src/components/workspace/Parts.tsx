@@ -63,13 +63,3 @@ export function PlanningToolbar({ planning }: { planning: Planning }) {
     </div>
   );
 }
-
-export function HeatLegend({ info }: { info: string }) {
-  const { t } = useTranslation('board');
-  return (
-    <>
-      <div id="heat-legend"><span className="heat-white-key">{t('heat.legend.white')}</span><span className="heat-black-key">{t('heat.legend.black')}</span><span className="heat-contested-key">{t('heat.legend.both')}</span><span className="heat-neutral-key">{t('heat.legend.neutral')}</span></div>
-      <p id="square-info">{info}</p>
-    </>
-  );
-}

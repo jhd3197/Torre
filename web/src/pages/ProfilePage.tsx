@@ -260,7 +260,7 @@ function Panel({ id, title, link, className = '', children }: {
     <section className={`profile-panel ${className}`} aria-labelledby={id}>
       <div className="profile-panel-head">
         <h2 id={id}>{title}</h2>
-        {link && <Link to={link.to}>{link.label} →</Link>}
+        {link && <Link to={link.to}>{link.label}</Link>}
       </div>
       {children}
     </section>
@@ -348,7 +348,7 @@ function Milestones({ awards }: { awards: Award[] }) {
       <div className="profile-section-head">
         <h2 id="profile-milestones-title">{t('awards.title')}</h2>
         <span>{t('awards.earned', { earned: earned.length, total: awards.length })}</span>
-        <Link to="/awards">{t('awards.all')} →</Link>
+        <Link to="/awards">{t('awards.all')}</Link>
       </div>
       <ul className="profile-award-grid">
         {shown.map(award => (

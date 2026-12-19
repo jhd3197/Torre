@@ -9,7 +9,6 @@
  },
  "coverage": "{{analyzed}} / {{total}} partidas analizadas",
  "replay": "Reproducir",
- "explorePosition": "Explora la posición",
  "result": {
   "win": "Ganar",
   "loss": "Perder",
@@ -96,7 +95,6 @@
   "takeLesson": "Toma la lección"
  },
  "blunders": {
-  "try": "Probar otra jugada",
   "sort": "Ordenar errores",
   "cost": "Mayor pérdida",
   "recent": "Más recientes",

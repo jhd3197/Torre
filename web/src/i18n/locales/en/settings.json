@@ -203,7 +203,7 @@
     "deviceNote": "Use one browser thread for Stockfish when available. Full game reviews are saved on the server.",
     "badges": "Review badges",
     "badgesNote": "Show extra labels like Tricky and Clutch. Turn off to see standard grades on this device.",
-    "autoNote": "Stockfish evaluates each position in Games and Explore.",
+    "autoNote": "Stockfish evaluates each position in Games.",
     "depth": "Analysis depth",
     "depthNote": "How long the engine thinks about each position. Deep is slower and stronger.",
     "depths": {
@@ -224,8 +224,6 @@
     "bestNote": "A gold arrow for Stockfish's choice.",
     "next": "Next-move arrow",
     "nextNote": "A grey arrow for the move played next in the game.",
-    "control": "Square control in Explore",
-    "controlNote": "Tint squares by which side attacks them.",
     "background": "Analyze new games in the background",
     "backgroundNote": "Imported games are reviewed by Stockfish on their own, and your mistakes become drills and puzzles."
   },
@@ -281,8 +279,8 @@
   "progress": {
     "title": "Progress",
     "stars": "Bot stars",
-    "starsNote_one": "{{count}} ★ earned against bots, kept in this browser. Awards and puzzle progress are not affected.",
-    "starsNote_other": "{{count}} ★ earned against bots, kept in this browser. Awards and puzzle progress are not affected.",
+    "starsNote_one": "{{count}} star earned against bots, kept in this browser. Awards and puzzle progress are not affected.",
+    "starsNote_other": "{{count}} stars earned against bots, kept in this browser. Awards and puzzle progress are not affected.",
     "confirm": "Yes, clear stars",
     "keep": "Keep them",
     "clear": "Clear stars"

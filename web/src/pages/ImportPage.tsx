@@ -474,7 +474,7 @@ function Summary({ status, onMore }: { status: ImportStatus; onMore: () => void 
       {status.addedIds?.map(id => {
         const game = status.games.find(candidate => candidate.id === id);
         return game && <Link key={id} className="text-button imported-game" to={gamePath(id)}>
-          {t('done.review', { name: game.opponent || id })} · {game.date} →
+          {t('done.review', { name: game.opponent || id })} · {game.date}
         </Link>;
       })}
       <div className="import-footer">

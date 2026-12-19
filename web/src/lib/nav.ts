@@ -15,7 +15,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/profile', key: 'profile', icon: 'art/nav/awards.png', match: '/profile' },
   // Pages reached from others by default, which a player can pin to the sidebar.
   { to: '/games', key: 'games', icon: 'art/nav/games.png', match: '/games' },
-  { to: '/explore', key: 'explore', icon: 'art/nav/explore.png', match: '/explore' },
   { to: '/train', key: 'train', icon: 'art/nav/train.png', match: '/train' },
   { to: '/openings', key: 'openings', icon: 'art/nav/lessons.png', match: '/openings' },
   { to: '/endgames', key: 'endgames', icon: 'art/nav/train.png', match: '/endgames' },
@@ -29,9 +28,12 @@ const KEYS = NAV_ITEMS.map(item => item.key);
 /** One question per link: what now, what's next, who do I fight, let me drill, who wins, what to practise, how far have I come. */
 export const DEFAULT_NAV = ['home', 'story', 'play', 'puzzles', 'arena', 'coach', 'profile'];
 
+/** The keys in a stored list, without pages that no longer exist. */
+export const navKeys = (value: string) => value.split(',').filter(key => key !== 'explore');
+
 /** A stored list is known keys, each once, at least one. */
 const validOrder = (value: string) => {
-  const keys = value.split(',');
+  const keys = navKeys(value);
   return keys.length > 0 && keys.every(key => KEYS.includes(key)) && new Set(keys).size === keys.length;
 };
 
@@ -40,7 +42,7 @@ export const navOrder = createSetting<string>('chess-jd-nav', DEFAULT_NAV.join('
 
 const byKey = (key: string) => NAV_ITEMS.find(item => item.key === key)!;
 /** The sidebar's links, in the chosen order. */
-export const useNavItems = (): NavItem[] => navOrder.use().split(',').map(byKey);
+export const useNavItems = (): NavItem[] => navKeys(navOrder.use()).map(byKey);
 /** The pages not in the sidebar, in catalogue order. */
 export const hiddenNavItems = (shown: readonly string[]) => NAV_ITEMS.filter(item => !shown.includes(item.key));
 

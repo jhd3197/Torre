@@ -16,7 +16,7 @@ import { usePoll } from '../hooks/usePoll';
 import { ArenaLadder } from '../components/ArenaLadder';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
-import { explorePath } from '../lib/routes';
+import { arenaGamePath } from '../lib/routes';
 import { reviewBadges } from '../lib/settings';
 import { GRADES, isBadge, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
 import { useEngines } from '../state/AppData';
@@ -625,8 +625,6 @@ function liveTally(current: NonNullable<ArenaMatch['current']>, showBadges: bool
 /** The games played so far, each with a replay link. */
 function GamesTable({ match }: { match: ArenaMatch }) {
   const { t } = useTranslation('arena');
-  const [params] = useSearchParams();
-  const from = params.get('match') === match.id ? '/arena?' + new URLSearchParams({ match: match.id }) : '/arena';
   if (!match.games.length) return null;
   return (
     <table className="arena-games">
@@ -640,7 +638,7 @@ function GamesTable({ match }: { match: ArenaMatch }) {
             <td><b>{game.result.replace('1/2', '½').replace('1/2', '½')}</b> <small>({pointsFor(game, 0)}–{pointsFor(game, 1)})</small></td>
             <td>{Math.ceil(game.plies / 2)}</td>
             <td>{t(`endings.${game.termination.replace(/ /g, '_')}`, { defaultValue: game.termination })}{game.opening ? <small> · {openingLabel(game, t)}</small> : null}</td>
-            <td>{game.moves?.length ? <Link to={explorePath({ fen: START_FEN, moves: game.moves, base: 0, from })}
+            <td>{game.moves?.length ? <Link to={arenaGamePath(match.id, game.number)}
               aria-label={match.games.length > 1 ? `${t('games.replay')} ${game.number}` : undefined}>{t('games.replay')}</Link> : null}</td>
           </tr>
         ))}

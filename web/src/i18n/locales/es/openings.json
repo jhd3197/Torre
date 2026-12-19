@@ -47,8 +47,8 @@
     "custom": " Esta posición es de una línea que añadiste."
   },
   "verdict": {
-    "correct": "<strong>✓ {{move}}</strong> Esa es la jugada de tu repertorio.",
-    "missed": "<strong>✗ {{move}}</strong> no es la jugada de tu repertorio. Aquí juegas <best>{{best}}</best>."
+    "correct": "<strong>{{move}}</strong> Esa es la jugada de tu repertorio.",
+    "missed": "<strong>{{move}}</strong> no es la jugada de tu repertorio. Aquí juegas <best>{{best}}</best>."
   },
   "detail": {
     "corrected": "Nunca jugaste aquí una jugada sólida, así que esta tarjeta pide la elección del motor.",
@@ -56,8 +56,7 @@
     "returns": "Esta posición vuelve {{when}}."
   },
   "actions": {
-    "next": "Siguiente posición",
-    "explore": "Explora la posición"
+    "next": "Siguiente posición"
   },
   "color": {
     "white": "Blancas",

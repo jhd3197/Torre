@@ -81,7 +81,7 @@ export function Layout() {
   );
 }
 
-const HELP_ITEMS = ['move', 'castle', 'plan', 'squareControl', 'analysis', 'moveMarks', 'clear', 'navigate', 'links'] as const;
+const HELP_ITEMS = ['move', 'castle', 'plan', 'analysis', 'moveMarks', 'clear', 'navigate', 'links'] as const;
 
 function HelpDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation('nav');

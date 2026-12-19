@@ -13,7 +13,7 @@
 @use "rail";
 @use "controls";
 @use "motion";
-// Game review and Explore: last, so it settles the older workspace layers for those modes.
+// Game review: last, so it settles the older workspace layers for that mode.
 @use "review";
 
 @use "coach";

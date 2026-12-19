@@ -1,4 +1,4 @@
-import { arrowPath, castleMove, center, heat, isCastleGesture, placedPieces, plan, toggleMark } from './boardTools';
+import { arrowPath, castleMove, center, isCastleGesture, placedPieces, plan, toggleMark } from './boardTools';
 
 const board = {
   pieces: { e1: 'K', a1: 'R', h1: 'R', e8: 'k', a8: 'r', h8: 'r' } as Record<string, string>,
@@ -73,11 +73,4 @@ test('planning uses legal destinations; freeform only relaxes drawing from empty
   expect(plan(b, 'c3', 'e4').allowed).toBe(false);
   expect(plan(b, 'c3', 'e4', true)).toEqual({ allowed: true, kind: 'note' });
   expect(plan(b, 'c3', 'c3').allowed).toBe(true);
-});
-
-test('heat map distinguishes control, contested squares, and no attacks', () => {
-  expect(heat({ white: ['e2'], black: [] }).kind).toBe('white');
-  expect(heat({ white: [], black: ['d5'] }).kind).toBe('black');
-  expect(heat({ white: ['e2'], black: ['d5'] }).kind).toBe('contested');
-  expect(heat({ white: [], black: [] }).kind).toBe('neutral');
 });

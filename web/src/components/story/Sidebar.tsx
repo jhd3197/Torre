@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlameIcon, DailyGoal } from './Streak';
 import { STORY_ART } from '../../lib/art';
 import type { Profile, Streak } from '../../types';
+import { Glyph } from '../Glyph';
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -55,7 +56,7 @@ export function StorySidebar({ profile, totals }: { profile: Profile | null; tot
           </div>
           <ol className="side-week">
             {streakWeek(streak).map((on, i) => (
-              <li key={DAYS[i]} className={on ? 'on' : ''}><span aria-hidden="true">{on ? '✓' : ''}</span>{t(`sidebar.days.${DAYS[i]}`)}</li>
+              <li key={DAYS[i]} className={on ? 'on' : ''}><span aria-hidden="true">{on && <Glyph name="check" />}</span>{t(`sidebar.days.${DAYS[i]}`)}</li>
             ))}
           </ol>
         </div>

@@ -10,7 +10,7 @@ import { language, LANGUAGE_NAMES, LANGUAGES } from '../i18n';
 import {
   ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, browserEngine, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
-  reviewBadges, settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
+  reviewBadges, settingNotes, showRatings, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
 import { gradeIcon, type Grade } from '../lib/grades';
 import { AnalysisEngineChoice, EngineSettings } from '../components/EngineSettings';
@@ -209,7 +209,7 @@ function AnalysisSection() {
         {examples.map(grade => <Link key={grade} to={`/coach/progress?grade=${grade}`}>
           <img src={gradeIcon(grade)} alt="" width="22" height="22" />{grades(`quality.${grade}`)}
         </Link>)}
-        <Link className="text-button" to="/coach/progress">{t('analysis.viewGrades')} →</Link>
+        <Link className="text-button" to="/coach/progress">{t('analysis.viewGrades')}</Link>
       </div>
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />
@@ -217,7 +217,6 @@ function AnalysisSection() {
       <FlagSwitch setting={evalBar} text="analysis.evalBar" />
       <FlagSwitch setting={bestArrow} text="analysis.best" />
       <FlagSwitch setting={nextArrow} text="analysis.next" />
-      <FlagSwitch setting={squareControl} text="analysis.control" />
     </>
   );
 }

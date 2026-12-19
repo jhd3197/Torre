@@ -12,6 +12,7 @@ import { Mascot } from '../Reward';
 import { Segments } from '../Segments';
 import { BotPlayPanel, starsKey } from './BotPlayPanel';
 import { Flag } from './Flag';
+import { Glyph } from '../Glyph';
 
 type Sort = 'near' | 'easy';
 interface Pick { bot: Bot; collection: BotCollection }
@@ -125,7 +126,7 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
               <span className="phone-bot-picture">
                 <img src={botPicture(bot)} alt="" loading="lazy" />
                 <span className="phone-bot-rating">{bot.id === 'sf18' ? `L${level}` : ratingOf(bot)}</span>
-                {won && <span className="phone-bot-won" aria-label={t('phone.beaten')}>★</span>}
+                {won && <span className="phone-bot-won" aria-label={t('phone.beaten')}><Glyph name="star" /></span>}
               </span>
               <span className="phone-bot-text">
                 <strong>{bot.name}</strong>

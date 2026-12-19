@@ -1,7 +1,7 @@
 // The interactive board. It never decides legality itself: moves come from the server's legal list.
 import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { arrowPath, castleMove, castlingRook, placedPieces, center, describePiece, heat, isCastleGesture, ownsPiece, plan, squareOrder } from '../lib/boardTools';
+import { arrowPath, castleMove, castlingRook, placedPieces, center, describePiece, isCastleGesture, ownsPiece, plan, squareOrder } from '../lib/boardTools';
 import { usePieceDrag } from '../hooks/usePieceDrag';
 import { useSquareFocus } from '../hooks/useSquareFocus';
 import type { Planning } from '../hooks/usePlanning';
@@ -31,13 +31,11 @@ export interface ChessBoardProps {
   bestMove?: string | null;
   /** The move played next from here (in a game or line), drawn as a grey arrow. */
   nextMove?: string | null;
-  showHeat?: boolean;
   /** Extra squares to highlight, such as a drill's solution. */
   highlight?: string[];
   /** Arrows and circles that come with the position, such as a lesson's. */
   annotations?: LessonMark[];
   evalBar?: ReactNode;
-  onHoverSquare?: (square: string) => void;
   /** The review's grade for the move that landed on a square, shown as a badge on it. */
   gradeMark?: { square: string; grade: Grade; onReview?: () => void } | null;
   /** A square to flash red, such as where a demo move just captured. */
@@ -50,8 +48,8 @@ export interface ChessBoardProps {
 const ARROW_TRIM = 28;
 type Input = 'tap' | 'keyboard' | { landing: string };
 
-export function ChessBoard({ board, flipped, planning, lastMove, placing, movable, onMove, busy = false, bestMove, nextMove, showHeat = false,
-  highlight = [], annotations = [], evalBar, onHoverSquare, gradeMark, flash = null, hidePieces = false }: ChessBoardProps) {
+export function ChessBoard({ board, flipped, planning, lastMove, placing, movable, onMove, busy = false, bestMove, nextMove,
+  highlight = [], annotations = [], evalBar, gradeMark, flash = null, hidePieces = false }: ChessBoardProps) {
   const toast = useToast();
   const choosePromotion = usePromotion();
   const { t } = useTranslation('board');
@@ -213,8 +211,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (drag.move(event)) return;
     const square = squareAt(event);
-    if (!planning.drag) { if (square) onHoverSquare?.(square); return; }
-    if (square) planning.extend(square);
+    if (square && planning.drag) planning.extend(square);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
@@ -254,25 +251,20 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
         <div className={`board pieces-${pieceSet}${planning.drawMode ? ' drawing' : ''}`} id="board" ref={boardRef} role="group" aria-label={t('chessboard.label')}
           onClick={onClick} onContextMenu={e => e.preventDefault()} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
           onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onLostPointerCapture={onPointerCancel}
-          onDragStart={e => e.preventDefault()}
-          onFocus={e => { const sq = (e.target as HTMLElement).dataset.square; if (sq) onHoverSquare?.(sq); }}>
+          onDragStart={e => e.preventDefault()}>
           {board && squareOrder(flipped).map((square, i) => {
             const piece = hidePieces ? undefined : pieces?.[square];
             const dark = (square.charCodeAt(0) - 97 + Number(square[1])) % 2 === 1;
             const isLast = showLast && !!shownMove && (shownMove.slice(0, 2) === square || shownMove.slice(2, 4) === square);
             const castle = marked && showTargets ? castleMove(board, marked, square) : null;
-            const tint = showHeat ? heat(board.control?.[square]) : null;
             const classes = ['square', dark && 'dark', (isLast || highlight.includes(square)) && 'last-move', marked === square && 'selected',
               (targets.includes(square) || castle) && 'legal', castle && 'castle-target', !pending && board.check === square && 'check',
               flash === square && 'capture-flash', shake === square && 'illegal-shake'].filter(Boolean).join(' ');
-            const control = tint ? t('chessboard.control', { square, white: tint.white, black: tint.black }) : undefined;
             return (
               <button key={square} type="button" className={classes} data-square={square} aria-label={describePiece(piece, square)}
                 {...(movable && squareFocus(square, i))} aria-pressed={marked === square} draggable={false}
                 data-castle={castle ? (board.castles?.find(c => c.uci === castle)?.kingTo[0] ?? castle[2]) === 'c' ? 'O-O-O' : 'O-O' : undefined}
-                data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : control}
-                aria-description={control} data-heat={tint && tint.kind !== 'neutral' ? tint.kind : undefined}
-                style={tint && tint.kind !== 'neutral' ? { ['--heat-alpha' as string]: String(0.23 + tint.strength * 0.08) } : undefined}>
+                data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : undefined}>
                 {piece && <img src={pieceSrc(piece, pieceSet)} alt="" draggable={false} />}
                 {gradeMark?.square === square && (
                   <img key={`${gradeMark.grade}-${board.fen}`} className={`grade-mark grade-${gradeMark.grade}`} src={gradeIcon(gradeMark.grade)} alt="" draggable={false}

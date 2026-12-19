@@ -153,7 +153,7 @@
     background: rgba($white, 0.14);
     object-fit: contain;
   }
-  > span:not(.puzzle-go-arrow) {
+  > span {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -171,10 +171,6 @@
     background: $moss-800;
     color: $white;
   }
-}
-.puzzle-go-arrow {
-  margin-left: auto;
-  font-size: $fs-2xl;
 }
 .puzzle-mode {
   @include lobby-card(16px);

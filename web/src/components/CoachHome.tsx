@@ -14,6 +14,7 @@ import { ALL_BOTS, botPicture } from '../data/bots';
 import { api } from '../lib/api';
 import { gamePath, lessonPath } from '../lib/routes';
 import { useToast } from '../state/AppData';
+import { Glyph } from './Glyph';
 
 export type SkillTrend = 'better' | 'worse' | 'steady' | 'new';
 
@@ -158,7 +159,7 @@ export function CoachHome({ coach }: { coach: CoachState }) {
                 <div className="rooky-game-actions">
                   <Link className="text-button" to={gamePath(game.game)}>{t('games.review')}</Link>
                   <Link className={`button ${game.completed ? '' : 'primary'}`} to={lessonPath(game.slug, !game.completed && game.step > 0 ? game.step : undefined)}>
-                    {game.completed ? `✓ ${t('games.done')}` : game.step > 0 ? t('coach:resumeFrom', { step: game.step + 1 }) : t('games.open')}
+                    {game.completed ? <><Glyph name="check" /> {t('games.done')}</> : game.step > 0 ? t('coach:resumeFrom', { step: game.step + 1 }) : t('games.open')}
                   </Link>
                 </div>
               </li>;
@@ -208,7 +209,7 @@ function SessionCard({ session }: { session: SessionCardData | null }) {
       <ol className="rooky-pips" aria-label={t('session.progress', { step: done, steps: session.steps })}>
         {Array.from({ length: session.steps }, (_, i) => <li key={i} className={i < done ? 'is-on' : ''} />)}
       </ol>
-      {session.completed && <span className="rooky-done">✓ {t('session.done')}</span>}
+      {session.completed && <span className="rooky-done"><Glyph name="check" /> {t('session.done')}</span>}
       <Link className={`button ${session.completed ? '' : 'primary'} rooky-session-start`} to={path}>{label}</Link>
     </section>
   );

@@ -49,7 +49,7 @@ const forMover = (line: EngineLine, white: boolean) =>
 const moverLabel = (line: EngineLine, white: boolean) =>
   scoreLabel(white ? line : { ...line, cp: -line.cp, mate: line.mate == null ? null : -line.mate });
 
-export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note, onExploreLine, focused, onReviewNext }: {
+export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note, focused, onReviewNext }: {
   initialFen: string;
   moves: Move[];
   cursor: number;
@@ -70,7 +70,6 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   /** A line under the grade (the game page's celebration of a brilliant move). */
   note?: ReactNode;
   focused?: boolean;
-  onExploreLine?: (line: string[]) => void;
   onReviewNext?: () => void;
 }) {
   const { t } = useTranslation('board');
@@ -84,7 +83,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   const playedLabel = !you || (you === 'white') === moverWhite ? t('verdict.you') : t('verdict.played');
   const played = moves[cursor - 1];
   // The review's top lines before the move, and its score after it, ranked for the side that moved.
-  const compare = !!onExploreLine && (focused || isBadge(grade));
+  const compare = focused || isBadge(grade);
   const { engineAvailable } = useGameData();
   const auto = autoAnalysis.use();
   const previous = reviewedResult(initialFen, moves, cursor - 1, engineId);
@@ -162,7 +161,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
         {action}
       </div>
       {note}
-      {compare && played && onExploreLine ? (
+      {compare && played ? (
         <div className="review-lines">
           <div className="review-lines__head">
             <span>{t(moverWhite ? 'reviewLine.white' : 'reviewLine.black')}</span>
@@ -174,10 +173,10 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
             <div className="review-lines__row" key={line.uci.join('-')}>
               <span>{label}</span>
               <div>
-                {line.moves.slice(0, 4).map((san, j) => (
-                  <button type="button" key={j} title={t('reviewLine.open', { san })}
-                    aria-label={t('reviewLine.open', { san: line.moves.slice(0, j + 1).join(' ') })}
-                    onClick={() => onExploreLine(line.uci.slice(0, j + 1))}>{san}</button>
+                {line.moves.slice(0, 4).map((san, j) => j ? <span key={j}>{san}</span> : (
+                  <button type="button" key={j} title={t('verdict.previewTitle')}
+                    onMouseEnter={() => onPreview?.(line.uci[0])} onMouseLeave={() => onPreview?.(null)}
+                    onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>{san}</button>
                 ))}
               </div>
               <b>{moverLabel(line, moverWhite)}</b>
@@ -187,9 +186,6 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           {outcomes.size === 1 && <small>{[...outcomes][0]}</small>}
           {!alternatives.length && <p>{t(judged.forced ? 'verdict.why.forced'
             : search.status === 'pending' ? 'reviewLine.loading' : 'reviewLine.unavailable')}</p>}
-          {!judged.forced && <button type="button" className="text-button" onClick={() => onExploreLine([])}>
-            {t('reviewLine.try')} →
-          </button>}
         </div>
       ) : <ol className="verdict-picks" onMouseLeave={() => onPreview?.(null)}>
         {picks.map((line, i) => (

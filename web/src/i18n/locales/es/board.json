@@ -8,10 +8,8 @@
   "played": "Jugada",
   "bait": "Trampa",
   "instead": "Opción",
-  "open": "Explorar hasta {{san}}",
   "loading": "Buscando otra jugada…",
-  "unavailable": "No hay otra variante disponible para esta posición.",
-  "try": "Probar otra jugada"
+  "unavailable": "No hay otra variante disponible para esta posición."
  },
  "badgeHelp": "Explicar {{grade}}",
  "badgeClose": "Cerrar",
@@ -121,7 +119,6 @@
   }
  },
  "engine": {
-  "tryMove": "Prueba esta jugada",
   "notInstalled": "Stockfish no está instalado.",
   "gameOver": "La partida termina en esta posición.",
   "paused": "El análisis está en pausa. Actívalo para ver las mejores jugadas.",
@@ -133,25 +130,6 @@
   "off": "Análisis desactivado",
   "choose": "Motor de análisis"
  },
- "heat": {
-  "piece": "pieza",
-  "none": "ninguna",
-  "square": "{{square}} · {{kind}}. Blancas: {{white}}. Negras: {{black}}.",
-  "kind": {
-   "neutral": "Sin ataque",
-   "contested": "Disputada",
-   "white": "Control de blancas",
-   "black": "Control de negras"
-  },
-  "toggle": "Control de casillas",
-  "hint": "Control ahora, no es garantía de seguridad. Apunta a una casilla para ver detalles.",
-  "legend": {
-   "white": "Blancas",
-   "black": "Negras",
-   "both": "Ambos",
-   "neutral": "Sin ataque"
-  }
- },
  "copy": {
   "copied": "Posición copiada como FEN.",
   "blocked": "No se pudo copiar. Tu navegador bloqueó el acceso al portapapeles."
@@ -161,17 +139,14 @@
   "whiteToMove": "Blancas al movimiento",
   "blackToMove": "Negras al movimiento",
   "check": "Jaque",
-  "exploration": "Exploración",
   "loading": "Cargando…"
  },
  "arrows": {
   "playedInGame": "Jugada en la partida",
-  "nextInLine": "Siguiente en esta línea",
   "label": "Flechas del tablero",
   "bestTitle": "Mejor jugada de Stockfish desde esta posición",
   "best": "Mejor jugada",
   "playedTitle": "La jugada que se realizó en la partida",
-  "nextTitle": "La jugada que sigue en esta línea",
   "sameMove": "Misma jugada"
  },
  "workspace": {
@@ -307,7 +282,6 @@
  "chessboard": {
   "illegalCastle": "Enrocar no es legal aquí. El camino debe estar libre, ninguna pieza debe haberse movido, y el rey no puede enrocar desde, por o hacia un jaque.",
   "label": "Tablero de ajedrez interactivo",
-  "control": "{{square}}: {{white}} atacantes blancos, {{black}} negros",
   "castleHere": "Enroca aquí",
   "announce": "{{piece}}, desde {{from}}",
   "typeMove": "Escribe una jugada",

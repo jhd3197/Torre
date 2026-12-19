@@ -2,7 +2,7 @@
   "loading": "Cargando motores…",
   "analysis": {
     "title": "Motor de análisis",
-    "note": "Las evaluaciones y las flechas de mejor jugada en Partidas y Explorar vienen de este motor."
+    "note": "Las evaluaciones y las flechas de mejor jugada en Partidas vienen de este motor."
   },
   "sections": {
     "installed": "Instalados",

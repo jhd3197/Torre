@@ -6,13 +6,11 @@ import { engineLines } from '../../lib/settings';
 import { Mascot, type MascotPose } from '../Reward';
 
 /** The chosen engine's top lines, refreshed automatically for every position while analysis is on. */
-export function EnginePanel({ status, result, auto, onToggleAuto, onTryBest, tryLabel, available, finished, engines, engineId, onEngineChange }: {
+export function EnginePanel({ status, result, auto, onToggleAuto, available, finished, engines, engineId, onEngineChange }: {
   status: EngineStatus;
   result: EngineResult | null;
   auto: boolean;
   onToggleAuto: () => void;
-  onTryBest: () => void;
-  tryLabel: string;
   available: boolean;
   finished: boolean;
   engines: EngineInfo[];
@@ -51,7 +49,6 @@ export function EnginePanel({ status, result, auto, onToggleAuto, onTryBest, try
           ) : <strong>{current?.name ?? 'Stockfish 18'}</strong>}
         </div>
         <div className="engine-heading-actions">
-          <button className="text-button" id="try-line" type="button" disabled={!result?.best || finished} onClick={onTryBest}>{tryLabel}</button>
           <button id="analyze" type="button" className="engine-toggle" aria-pressed={auto} onClick={onToggleAuto} disabled={!available}>
             {auto ? (status === 'pending' ? t('engine.thinking') : t('engine.on')) : t('engine.off')}
           </button>

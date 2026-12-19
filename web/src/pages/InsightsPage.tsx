@@ -8,13 +8,14 @@ import { AnalysisBanner } from '../components/AnalysisBanner';
 import { GameStats } from '../components/GameStats';
 import { Mascot } from '../components/Reward';
 import { MiniBoard } from '../components/MiniBoard';
-import { explorePath, gamePath, insightSections, lessonPath, mistakesPath, type InsightSection } from '../lib/routes';
+import { gamePath, insightSections, lessonPath, mistakesPath, type InsightSection } from '../lib/routes';
 import { useInsights } from '../state/AppData';
 import type { InsightsData } from '../types';
 import { INSIGHT_ART, openingArt, openingKey } from '../lib/art';
 import { OpeningStory } from '../components/OpeningStory';
 import { CoachStats } from '../components/CoachStats';
 import { storyFor } from '../data/openings';
+import { Glyph } from '../components/Glyph';
 
 const fmt = (value: unknown) => value == null ? '–' : String(value);
 const resultWord = (r: number, t: TFunction<'insights'>) => t(`result.${r === 1 ? 'win' : r === 0 ? 'loss' : 'draw'}`);
@@ -24,12 +25,6 @@ function GameLink({ id, label, ply }: { id: string | number; label?: string; ply
   const { t } = useTranslation('insights');
   const location = useLocation();
   return <Link className="text-button" state={{ fromCoach: !!ply, returnTo: location.pathname + location.search }} to={gamePath(id, ply)}>{label ?? t('replay')}</Link>;
-}
-function PositionLink({ fen, section }: { fen: string; section: InsightSection }) {
-  const { t } = useTranslation('insights');
-  const location = useLocation();
-  const origin = location.pathname.startsWith('/coach') ? '/coach/progress' : '/insights';
-  return <Link className="text-button" to={explorePath({ fen, from: `${origin}/${section}${location.search}` })}>{section === 'blunders' ? t('blunders.try') : t('explorePosition')}</Link>;
 }
 
 function Table({ headings, rows }: { headings: string[]; rows: React.ReactNode[][] }) {
@@ -253,10 +248,10 @@ function Openings({ data }: { data: InsightsData }) {
               <span className="opening-wdl" aria-label={t('openings.wdl', { w: o.w, d: o.d, l: o.l })}>
                 <i style={{ width: `${o.w / o.games * 100}%` }} /><i style={{ width: `${o.d / o.games * 100}%` }} /><i style={{ width: `${o.l / o.games * 100}%` }} />
               </span>
-              <span className="opening-chevron">⌄</span>
+              <span className="opening-chevron"><Glyph name="down" /></span>
             </summary>
             <div className="insight-opening-body">
-              <div><MiniBoard fen={o.fen} flipped={o.color === 'black'} /><PositionLink fen={o.fen} section="openings" /></div>
+              <div><MiniBoard fen={o.fen} flipped={o.color === 'black'} /></div>
               <div>
                 <p className="opening-notation">{o.line}</p>
                 <p className="insight-muted">{t('openings.analyzed', { acpl: fmt(o.acpl), count: o.analyzed })}</p>
@@ -270,7 +265,7 @@ function Openings({ data }: { data: InsightsData }) {
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.recurring} />{t('recurring.title')}</h2>
         <div className="insight-position-grid">
           {data.recurring.length ? data.recurring.map(p => (
-            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{p.name}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p><PositionLink fen={p.fen} section="openings" />
+            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{p.name}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p>
               {p.id != null && <GameLink id={p.id} ply={p.ply} label={t('learn.example')} />}</div></article>
           )) : <Empty text={t('recurring.empty')} />}
         </div>
@@ -294,7 +289,7 @@ function Learn({ data }: { data: InsightsData }) {
         <article className="insight-lesson" key={c.title}>
           <span className="lesson-tag">{c.tag}</span><h2>{c.title}</h2>
           <p className="lesson-evidence">{c.evidence}</p><p>{c.text}</p>
-          {c.fen && <div className="lesson-position"><MiniBoard fen={c.fen} /><PositionLink fen={c.fen} section="learn" /></div>}
+          {c.fen && <div className="lesson-position"><MiniBoard fen={c.fen} /></div>}
           {c.example && <GameLink id={c.example.id} ply={c.example.ply}
             label={[t('learn.example'), c.example.san, c.example.opponent].filter(Boolean).join(' · ')} />}
           {c.lesson && <Link className="button primary lesson-start" to={lessonPath(c.lesson)}>{t('learn.takeLesson')}</Link>}
@@ -328,7 +323,7 @@ function Blunders({ data }: { data: InsightsData }) {
               <span>{b.winBefore != null && b.winAfter != null
                 ? t('blunders.chance', { before: b.winBefore, after: b.winAfter }) : `−${fmt(b.cpl)} cp`}</span></h2>
             <p>{b.opp} · {b.date}</p><small>{t('blunders.before')}</small>
-            <div className="blunder-actions"><GameLink id={b.id} label={t('blunders.replayMove')} ply={b.ply} /><PositionLink fen={b.fen} section="blunders" />
+            <div className="blunder-actions"><GameLink id={b.id} label={t('blunders.replayMove')} ply={b.ply} />
               <Link className="text-button" to={mistakesPath(b.id)}>{t('trainer:entry.fromGame')}</Link></div>
           </div>
         </article>

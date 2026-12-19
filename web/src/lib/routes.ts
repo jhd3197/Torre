@@ -6,7 +6,6 @@
 //   /games                 the game library (opens the latest game)
 //   /games/:id/:ply        a saved game at a move
 //   /import                bring games in from chess.com, Lichess or PGN files
-//   /explore?fen&moves     a free board; `base` moves come from `from`, the page to return to
 //   /train                 drills from your mistakes
 //   /openings              your opening repertoire, drilled with spaced repetition
 //   /endgames/:id          theoretical endgames against Stockfish; /endgames lists them
@@ -15,44 +14,14 @@
 //   /puzzles/:theme/:id    puzzles by theme (or mixed, missed); /puzzles is the overview
 //   /insights/:section     overview, openings, learn, blunders
 //   /arena                 two players (engines, Maia models, legends) fight a match; /engines/arena redirects
+//   /arena/:match/:game   replay one game of a match
 //   /settings/:section     one settings page (language, display, sound, ...); /engines opens engines
 //   /stage?fen&side        the YouTube set, no app shell; driven by window.__stage
-import { START_FEN } from './format';
-
 export const gamePath = (id: string | number, ply?: number) =>
   `/games/${encodeURIComponent(String(id))}${ply === undefined ? '' : `/${ply}`}`;
 
-export interface ExploreState {
-  fen: string;
-  moves: string[];
-  /** How many of `moves` come from the source line; Reset line returns here. */
-  base: number;
-  /** Route to return to ("Back to game"), if any. */
-  from: string | null;
-  /** View the board from Black's side. */
-  flipped: boolean;
-}
-
-export function explorePath({ fen = START_FEN, moves = [], base, from, flipped }: Partial<ExploreState>): string {
-  const params = new URLSearchParams();
-  if (fen !== START_FEN) params.set('fen', fen);
-  if (moves.length) params.set('moves', moves.join(','));
-  if (base) params.set('base', String(base));
-  if (from) params.set('from', from);
-  if (flipped !== undefined) params.set('side', flipped ? 'black' : 'white');
-  const query = params.toString();
-  return `/explore${query ? `?${query}` : ''}`;
-}
-
-export function parseExplore(params: URLSearchParams): ExploreState {
-  const moves = (params.get('moves') ?? '').split(',').filter(m => /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m));
-  const base = Math.max(0, Math.min(moves.length, Number(params.get('base')) || 0));
-  const from = params.get('from');
-  const fen = params.get('fen') || START_FEN;
-  const side = params.get('side');
-  return { fen, moves, base, from: from && /^\/(?![/\\])/.test(from) ? from : null,
-    flipped: side ? side === 'black' : fen.split(' ')[1] === 'b' };
-}
+/** One game of an Arena match, by its number. */
+export const arenaGamePath = (match: string, game: number) => `/arena/${encodeURIComponent(match)}/${game}`;
 
 export const insightSections = ['overview', 'openings', 'learn', 'blunders'] as const;
 export type InsightSection = typeof insightSections[number];

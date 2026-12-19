@@ -71,7 +71,7 @@ describe('Lessons', () => {
     expect(screen.getByText('One lesson file could not be loaded')).toBeInTheDocument();
     // A plain catalog now: Story is the guided route, linked from the top.
     expect(screen.getByRole('link', { name: 'Follow the Story instead' })).toHaveAttribute('href', '/story');
-    expect(screen.getByText('Completed ✓')).toBeInTheDocument();
+    expect(screen.getByText('Completed')).toBeInTheDocument();
     expect(screen.queryByText('START')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'In progress' }));
     expect(screen.getByRole('link', { name: /Lucena/ })).toHaveAttribute('href', '/lessons/lucena/2');

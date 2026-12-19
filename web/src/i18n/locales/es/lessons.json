@@ -51,11 +51,11 @@
   "videosNote": "Mira la partida y luego recórrela en la lección."
  },
  "tile": {
-  "completed": "Completado ✓",
+  "completed": "Completado",
   "continue": "Continuar · paso {{step}} de {{total}}",
   "start": "Empezar",
   "bestAfter": "Mejor después: {{lessons}}",
-  "known": "Sabida ✓",
+  "known": "Sabida",
   "video": "Video"
  },
  "view": {
@@ -112,8 +112,8 @@
   "skipToEnd": "Saltar al final",
   "score": "Encontraste {{score}} de {{total}} jugadas clave.",
   "findPlayed": "Fíjate en <strong>{{toMove}}</strong>. Encuentra la jugada que se jugó.",
-  "notGameMove": "Falso, <strong>✗ {{san}}</strong> no fue la jugada correcta.",
-  "notGameMoveTryAgain": "Falso, <strong>✗ {{san}}</strong> no fue la jugada correcta. Intenta de nuevo.",
+  "notGameMove": "Falso, <strong>{{san}}</strong> no fue la jugada correcta.",
+  "notGameMoveTryAgain": "Falso, <strong>{{san}}</strong> no fue la jugada correcta. Intenta de nuevo.",
   "arrow": "La flecha indica la jugada correcta: <strong>{{san}}</strong>. Juega esa jugada en el tablero.",
   "watching": "Mirando…"
  },
@@ -125,7 +125,7 @@
   "notThisIdea": "Buena jugada, pero no es la idea principal de esta lección.",
   "strongToo": "<strong>{{san}}</strong> también es una jugada buena. Esta lección trata sobre una jugada diferente, así que trata de encontrarla.",
   "tryAgain": "Intenta de nuevo",
-  "notTheMove": "Falso, <strong>✗ {{san}}</strong> no es la jugada en este caso.",
+  "notTheMove": "Falso, <strong>{{san}}</strong> no es la jugada en este caso.",
   "answers": "{{opponent}} responde <strong>{{reply}}</strong>.",
   "answersLine": "{{opponent}} responde <strong>{{reply}}</strong>, y después de {{next}} viene <strong>{{then}}</strong>.",
   "startOver": "Comienza la línea de nuevo",
@@ -206,7 +206,7 @@
   "title": "Pistas",
   "used": "{{used}} de {{total}} usadas",
   "waiting": "Pulsa Pista cuando la necesites",
-  "revealCost": "Revelar · −1 ★"
+  "revealCost": "Revelar · −1 estrella"
  },
  "why": {
   "mate": "Eso le permite a {{opponent}} dar jaque mate.",

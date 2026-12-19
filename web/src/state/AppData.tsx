@@ -215,7 +215,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   // The launch splash (installed app only) waits for the library, which Home opens on.
   useEffect(() => {
-    if (gamesLoaded || /\/(play|explore|train|lessons)(\/|$)/.test(window.location.pathname)) splashDone();
+    if (gamesLoaded || /\/(play|train|lessons)(\/|$)/.test(window.location.pathname)) splashDone();
     else splashStep(i18n.t('nav:splash.games'));
   }, [gamesLoaded]);
 

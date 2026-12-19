@@ -23,7 +23,7 @@ test('the walkthrough replays to an error and accepts a better move', async () =
   renderAt('/train/mistakes/1');
   expect(await screen.findByText(/Find a better move/, undefined, SLOW)).toHaveTextContent('You played d4 here, a mistake.');
   await move('White knight on g1', 'Empty f3');
-  expect(await screen.findByText(/The engine’s choice/, undefined, SLOW)).toHaveTextContent('✓ Nf3');
+  expect(await screen.findByText(/The engine’s choice/, undefined, SLOW)).toHaveTextContent('Nf3');
   expect(server.calls.find(c => c.path === 'api/judge')?.body).toMatchObject({ moves: ['e2e4', 'e7e5'], move: 'g1f3', expected: 'g1f3' });
   fireEvent.click(screen.getByRole('button', { name: 'In the game d4' }));
   expect(await screen.findByRole('button', { name: 'White pawn on d4' })).toBeInTheDocument();

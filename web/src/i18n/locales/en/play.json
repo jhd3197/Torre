@@ -98,7 +98,7 @@
       "10": "Challenging · level 10",
       "20": "Full strength · level 20"
     },
-    "earlierPosition": "This is an earlier position. Explore it, or return to your current game.",
+    "earlierPosition": "This is an earlier position. Return to your current game to play.",
     "youBadge": "YOU",
     "youWhite": "You · White pieces",
     "youBlack": "You · Black pieces",
@@ -108,7 +108,6 @@
     "blackPieces": "Black pieces",
     "thinking": "{{name}} is thinking…",
     "resigned": "{{result}} · resigned",
-    "explorePosition": "Explore position",
     "exportTorre": "Export game data",
     "exportTorreTitle": "Download this game and recorded thinking times as a .torre.json file",
     "returnToLive": "Return to current position",
@@ -167,7 +166,7 @@
     "untimed": "No clock",
     "label": "Choose a chess bot",
     "title": "Bots",
-    "rosterCount": "{{total}} bots · {{shown}} shown · {{stars}} ★ earned",
+    "rosterCount": "{{total}} bots · {{shown}} shown · {{stars}} stars earned",
     "backToGame": "Back to game",
     "surprise": "Surprise me",
     "trainBot": "Train a bot",
@@ -248,27 +247,6 @@
       "endgame": "Endgame"
     },
     "perPhaseNote": "The bot plays each phase at the rating you set, and never changes it on its own."
-  },
-  "explore": {
-    "back": {
-      "arena": "Back to Arena",
-      "bots": "Back to bots",
-      "coach": "Back to Coach",
-      "play": "Back to game",
-      "games": "Back to replay",
-      "train": "Back to training",
-      "insights": "Back to insights",
-      "home": "Back home"
-    },
-    "loading": "Setting up the position…",
-    "white": "White",
-    "black": "Black",
-    "whitePieces": "White pieces",
-    "blackPieces": "Black pieces",
-    "checking": "Checking the move…",
-    "gamePaused": "Game paused",
-    "exploringCopy": "Exploring a copy",
-    "resetLine": "Reset line"
   },
   "legend": {
     "kind_one": "legend · {{games}} game",
@@ -528,7 +506,6 @@
     "review": "Review",
     "new": "New",
     "takeBack": "Undo",
-    "explore": "Explore",
     "home": "Home",
     "pickBot": "Pick a bot",
     "you": "You · {{rating}}",

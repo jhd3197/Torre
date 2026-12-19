@@ -194,17 +194,14 @@ test('the accuracy cards say how each side played in rating points, or why not',
   expect(screen.getByText('Rating: –')).toHaveAttribute('title', 'Too short to estimate a rating.');
 });
 
-test('moving a piece in a replay opens Explore with the move, and Back returns to the same move', async () => {
+test('the pieces of a replay stay put', async () => {
   serve(106);
   const { location } = renderAt('/games/106/0');
   const e2 = await screen.findByLabelText('White pawn on e2');
   await act(async () => { fireEvent.click(e2); });
   await act(async () => { fireEvent.click(screen.getByLabelText('Empty e4')); });
-  await waitFor(() => expect(location().pathname).toBe('/explore'));
-  const params = new URLSearchParams(location().search);
-  expect(params.get('moves')).toBe('e2e4');
-  expect(params.get('from')).toBe('/games/106/0');
-  expect(params.get('base')).toBeNull();
+  expect(screen.getByLabelText('White pawn on e2')).toBeInTheDocument();
+  expect(location().pathname).toBe('/games/106/0');
 });
 
 test('an unknown game explains itself instead of showing a blank board', async () => {
@@ -229,7 +226,7 @@ test('a grey arrow shows the move played next, next to the gold best move', asyn
 
   // From the start the game's move was the engine's: one gold arrow and a match.
   await act(async () => { await router.navigate('/games/107/0', { replace: true }); });
-  expect(await screen.findByText('✓ Same move')).toBeInTheDocument();
+  expect(await screen.findByText('Same move')).toBeInTheDocument();
   expect(document.querySelector('#next-arrow')).not.toBeInTheDocument();
 });
 
@@ -318,7 +315,7 @@ test('a contextual badge reaches the board and verdict while the mistake remains
   expect(document.querySelector('.grade-table .move-devious')).toBeNull();
   fireEvent.click(within(document.querySelector<HTMLElement>('.grade-chips')!).getByRole('button', { name: 'Review Hasty moves' }));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Moves' })).toHaveAttribute('aria-pressed', 'true'));
-  expect(screen.getByText(/Try your own move/)).toBeVisible();
+  expect(document.querySelector('.review-lines')).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Explain Hasty' }));
   const definition = await screen.findByRole('dialog');
   expect(definition).toHaveTextContent('Precipitada');
@@ -357,12 +354,10 @@ test('a repeated badge visits both moves and branches from before the selected m
   expect(await screen.findByText(/dxc4.*e6/)).toBeVisible();
   expect(screen.getByText('+0.12')).toBeVisible();
   expect(within(document.querySelector<HTMLElement>('.review-lines')!).getByText('Roughly even')).toBeVisible();
-  fireEvent.click(screen.getByTitle('Explore through Nf6'));
-  await waitFor(() => expect(location().pathname).toBe('/explore'));
-  const params = new URLSearchParams(location().search);
-  expect(params.get('moves')).toBe('d2d4,d7d5,g1f3,g8f6');
-  expect(params.get('base')).toBe('2');
-  expect(params.get('from')).toBe('/games/813/3');
+  // The other line is there to read; nothing in it leaves the review.
+  const lines = document.querySelector<HTMLElement>('.review-lines')!;
+  expect(within(lines).getByText('Nf6')).toBeVisible();
+  expect(within(lines).queryByRole('link')).toBeNull();
 });
 
 test('a game reviewed before opens without the play-through, already graded', async () => {

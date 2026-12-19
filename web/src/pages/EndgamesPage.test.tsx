@@ -59,7 +59,7 @@ describe('Endgames', () => {
 
     server.on('api/endgames/move', () => ({ status: 'success', reason: 'mate', reply: null, reply_san: null, used: 2, progress: { attempts: 1, completed: 'now', best: 2 } }));
     await move('h5', 'h4');
-    expect(await screen.findByText('✓ Checkmate! Done in 2 moves.')).toBeInTheDocument();
+    expect(await screen.findByText('Checkmate! Done in 2 moves.')).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/endgames/move').at(-1)?.body).toEqual({ id: 'kqk', moves: ['h1h5', 'e5e6', 'h5h4'] });
     expect(screen.getByRole('link', { name: 'Next endgame' })).toHaveAttribute('href', '/endgames/philidor');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });

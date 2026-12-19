@@ -9,6 +9,7 @@ import { useNavItems, type NavItem } from '../lib/nav';
 import { initials, useHostedAccount, type HostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
 import { cardDue, markStarred, REPO_URL, snooze } from '../lib/githubStar';
+import { Glyph } from './Glyph';
 
 /** The phone's tab bar: the five places a thumb goes most. The rest are a tap away from Home and Profile. */
 const TABS: NavItem[] = [
@@ -71,7 +72,7 @@ function GithubStarCard({ onStarred, onLater }: { onStarred: () => void; onLater
   const { t } = useTranslation('nav');
   return (
     <div className="rail-star-card" role="note">
-      <p className="rail-star-card-title"><span aria-hidden="true">★</span> {t('star.title')}</p>
+      <p className="rail-star-card-title"><span aria-hidden="true"><Glyph name="star" /></span> {t('star.title')}</p>
       <p className="rail-star-card-body">{t('star.body')}</p>
       <div className="rail-star-card-actions">
         <a className="rail-star-card-go" href={REPO_URL} target="_blank" rel="noopener noreferrer" onClick={onStarred}>{t('star.go')}</a>

@@ -6,6 +6,7 @@ import { FIRST_PAGE, gamesPage, resultOf, type GameFilter } from '../lib/gameLib
 import { useGameData } from '../state/AppData';
 import { LibraryTools } from './LibraryTools';
 import type { GameSummary } from '../types';
+import { Glyph } from './Glyph';
 
 const MORE = 12;
 const EMPTY: GameSummary[] = [];
@@ -81,7 +82,7 @@ export function GameLibrary({ activeId }: { activeId?: string }) {
     <section className="library-section" aria-label={t('library.label')}>
       <div className="library-heading">
         <h2>{t('library.title')} <span id="game-count">{archive.total}</span></h2>
-        <label className="search"><span>⌕</span><input id="search" placeholder={t('library.searchPlaceholder')} aria-label={t('library.searchLabel')}
+        <label className="search"><span><Glyph name="search" /></span><input id="search" placeholder={t('library.searchPlaceholder')} aria-label={t('library.searchLabel')}
           value={search} onChange={e => update(e.target.value, filter)} /></label>
       </div>
       <LibraryTools />

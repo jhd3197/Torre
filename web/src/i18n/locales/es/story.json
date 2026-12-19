@@ -74,7 +74,7 @@
   "finish": "Termina el desafío",
   "next": "Siguiente problema",
   "tryAgain": "Inténtalo de nuevo.",
-  "notTheMove": "Falso, <strong>✗ {{san}}</strong> no es la jugada en este caso.",
+  "notTheMove": "Falso, <strong>{{san}}</strong> no es la jugada en este caso.",
   "retry": "Reintentar",
   "check": "Jaque",
   "showHint": "Muestra una pista",

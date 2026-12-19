@@ -47,8 +47,8 @@
     "custom": " This position is from a line you added."
   },
   "verdict": {
-    "correct": "<strong>✓ {{move}}</strong> That is your repertoire move.",
-    "missed": "<strong>✗ {{move}}</strong> is not your repertoire move. You play <best>{{best}}</best> here."
+    "correct": "<strong>{{move}}</strong> That is your repertoire move.",
+    "missed": "<strong>{{move}}</strong> is not your repertoire move. You play <best>{{best}}</best> here."
   },
   "detail": {
     "corrected": "You never played a sound move here, so this card asks for the engine's choice.",
@@ -56,8 +56,7 @@
     "returns": "This position returns {{when}}."
   },
   "actions": {
-    "next": "Next position",
-    "explore": "Explore position"
+    "next": "Next position"
   },
   "color": {
     "white": "White",

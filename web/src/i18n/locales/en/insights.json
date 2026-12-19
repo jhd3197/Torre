@@ -9,7 +9,6 @@
   },
   "coverage": "{{analyzed}} / {{total}} games analyzed",
   "replay": "Replay",
-  "explorePosition": "Explore position",
   "result": {
     "win": "Win",
     "loss": "Loss",
@@ -96,7 +95,6 @@
     "takeLesson": "Take the lesson"
   },
   "blunders": {
-    "try": "Try another move",
     "sort": "Sort mistakes",
     "cost": "Biggest loss",
     "recent": "Newest first",

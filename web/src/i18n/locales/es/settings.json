@@ -203,7 +203,7 @@
     "deviceNote": "Usa un hilo del navegador para Stockfish si está disponible. Los análisis completos se guardan en el servidor.",
     "badges": "Insignias de revisión",
   "badgesNote": "Muestra etiquetas como Tramposa y Salvadora. Desactívalas para ver las calificaciones habituales en este dispositivo.",
-  "autoNote": "Stockfish evalúa cada posición en Juegos y Explora.",
+  "autoNote": "Stockfish evalúa cada posición en Partidas.",
     "depth": "Profundidad del análisis",
     "depthNote": "Cuánto piensa el motor cada posición. Profundo es más lento y más fuerte.",
     "depths": {
@@ -224,8 +224,6 @@
     "bestNote": "Una flecha dorada para la elección de Stockfish.",
     "next": "Flecha del siguiente movimiento",
     "nextNote": "Una flecha gris para el movimiento jugado a continuación en la partida.",
-    "control": "Control de casillas en Explora",
-    "controlNote": "Colorea las casillas según qué bando las ataca.",
     "background": "Analizar partidas nuevas en segundo plano",
     "backgroundNote": "Stockfish revisa solo las partidas importadas y tus errores se convierten en ejercicios y puzzles."
   },

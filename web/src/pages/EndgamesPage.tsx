@@ -90,7 +90,7 @@ export function EndgamesPage() {
         <button type="button" aria-pressed={unfinished} onClick={() => select('unfinished', unfinished ? '' : '1')}>
           {t('unfinished')} · {pending.length}
         </button>
-        {next && <Link className="practice-next" to={{ pathname: endgamePath(next.id), search: params.toString() }}>{t('continueDrill')} · {next.title} →</Link>}
+        {next && <Link className="practice-next" to={{ pathname: endgamePath(next.id), search: params.toString() }}>{t('continueDrill')} · {next.title}</Link>}
       </div>
       {!visible.length && <p role="status">{t('empty')} <button type="button" className="text-button" onClick={() => setParams({}, { replace: true })}>{t('showAll')}</button></p>}
       {GROUPS.map(group => {

@@ -275,8 +275,8 @@ body[data-focus] #toast {
     color: $lesson-faint;
   }
   li.done .outline-title::after {
-    content: " ✓";
-    color: $lobby-green;
+    @include check-mark($lobby-green);
+    margin-left: 6px;
   }
   li.current {
     background: $lesson-row-current;

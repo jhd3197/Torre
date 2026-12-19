@@ -2,6 +2,7 @@
 // for the story map. Both read the same `streak` field of GET /api/profile.
 import { useTranslation } from 'react-i18next';
 import type { Streak } from '../../types';
+import { Glyph } from '../Glyph';
 
 /** The little flame, tinted with currentColor so its parent can light it.
  *  `lit` toggles the shared .flame styles (profile.css); chip contexts override
@@ -23,7 +24,7 @@ export function StreakChip({ streak }: { streak: Streak }) {
       title={[t('streak.chipTitle', { days: streak.count, xp: streak.xpToday, goal: streak.goal }),
         streak.freezes ? t('streak.freezes', { count: streak.freezes }) : ''].filter(Boolean).join(' ')}>
       <FlameIcon lit={streak.doneToday} />{streak.count}
-      {!!streak.freezes && <span className="streak-freezes" aria-label={t('streak.freezes', { count: streak.freezes })}>❄{streak.freezes}</span>}
+      {!!streak.freezes && <span className="streak-freezes" aria-label={t('streak.freezes', { count: streak.freezes })}><Glyph name="freeze" />{streak.freezes}</span>}
     </span>
   );
 }

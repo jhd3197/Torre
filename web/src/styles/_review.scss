@@ -1,12 +1,12 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-/* Game review and Explore: the board workspace in analysis. Loaded last, so it settles the older
-   workspace layers in _studio.scss for these two modes; Play keeps its own layout.
+/* Game review: the board workspace in analysis. Loaded last, so it settles the older
+   workspace layers in _studio.scss for a replay; Play keeps its own layout.
    On a desktop the whole review fits the window: the board is sized from the window's height,
    the panel matches it, and only the move list scrolls. */
 
-$analysis: 'body:is([data-mode="replay"], [data-mode="explore"])';
+$analysis: 'body[data-mode="replay"]';
 // Everything above and below the board: top bar, page padding, heading, both player strips, arrow key.
 $board-chrome: 290px;
 
@@ -57,18 +57,6 @@ $board-chrome: 290px;
   }
   #arrows marker path.next-arrowhead {
     fill: $sage-500;
-  }
-  .square[data-heat="white"] {
-    background-image: linear-gradient(
-      color-mix(in srgb, $blue-600 calc(var(--heat-alpha) * 100%), transparent),
-      color-mix(in srgb, $blue-600 calc(var(--heat-alpha) * 100%), transparent)
-    );
-  }
-  .square[data-heat="black"] {
-    background-image: linear-gradient(
-      color-mix(in srgb, $orange-400 calc(var(--heat-alpha) * 100%), transparent),
-      color-mix(in srgb, $orange-400 calc(var(--heat-alpha) * 100%), transparent)
-    );
   }
 }
 
@@ -129,10 +117,6 @@ $board-chrome: 290px;
     width: 100%;
     max-width: none;
     margin: 0;
-  }
-  // Explore keeps its row of tools, adds its "exploring a copy" banner, and the square-control key below.
-  &[data-mode="explore"] .workspace {
-    grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 150px)) minmax(320px, 400px);
   }
   .board-heading {
     height: auto;
@@ -358,12 +342,6 @@ $board-chrome: 290px;
   }
   #{$analysis} .arrow-key.next i {
     color: $sage-500;
-  }
-  .heat-white-key:before {
-    background: $blue-600;
-  }
-  .heat-black-key:before {
-    background: $orange-400;
   }
 }
 #{$analysis} .arrow-key b {
@@ -1073,7 +1051,9 @@ $replay: 'body[data-mode="replay"]';
     flex: 1;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 3px;
+    span { padding: 5px; }
     button {
       padding: 5px;
       min-height: 32px;

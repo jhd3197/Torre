@@ -11,7 +11,7 @@ import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
 import { displayDate, relativeTime } from '../lib/format';
-import { explorePath, gamePath, lessonPath, puzzlePath } from '../lib/routes';
+import { gamePath, lessonPath, puzzlePath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import type { DrillAnswer, DrillDeck } from '../types';
 
@@ -110,7 +110,6 @@ export function TrainPage() {
                 ? card.lesson && <Link className="text-button" to={lessonPath(card.lesson)}>{t('actions.lesson')}</Link>
                 : <Link className="text-button" to={gamePath(answer.game_id, Math.max(0, answer.ply - 1))}>{t('actions.replay')}</Link>}
               {!fromLesson && answer.played && <Link className="text-button" to={gamePath(answer.game_id, answer.ply)} state={{ fromCoach: true }}>{t('reviewMove', { move: answer.played })}</Link>}
-              <Link className="text-button" to={explorePath({ fen: card.fen, from: lessonsOnly ? '/train?only=lessons' : '/train' })}>{t('actions.explore')}</Link>
             </div>
           </>}
           {counts}

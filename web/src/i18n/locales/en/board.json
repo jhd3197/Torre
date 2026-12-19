@@ -8,10 +8,8 @@
     "played": "Played",
     "bait": "Trap",
     "instead": "Instead",
-    "open": "Explore through {{san}}",
     "loading": "Looking for another move…",
-    "unavailable": "No alternative line available for this position.",
-    "try": "Try your own move"
+    "unavailable": "No alternative line available for this position."
   },
   "badgeHelp": "Explain {{grade}}",
   "badgeClose": "Close",
@@ -121,7 +119,6 @@
     }
   },
   "engine": {
-    "tryMove": "Try this move",
     "notInstalled": "Stockfish is not installed.",
     "gameOver": "The game is over in this position.",
     "paused": "Analysis is paused. Turn it on to see the best moves.",
@@ -133,25 +130,6 @@
     "off": "Analysis off",
     "choose": "Analysis engine"
   },
-  "heat": {
-    "piece": "piece",
-    "none": "none",
-    "square": "{{square}} · {{kind}}. White: {{white}}. Black: {{black}}.",
-    "kind": {
-      "neutral": "Unattacked",
-      "contested": "Contested",
-      "white": "White control",
-      "black": "Black control"
-    },
-    "toggle": "Square control",
-    "hint": "Control now, not a guarantee of safety. Point at a square for details.",
-    "legend": {
-      "white": "White",
-      "black": "Black",
-      "both": "Both",
-      "neutral": "Unattacked"
-    }
-  },
   "copy": {
     "copied": "Position copied as FEN.",
     "blocked": "Could not copy. Your browser blocked clipboard access."
@@ -161,17 +139,14 @@
     "whiteToMove": "White to move",
     "blackToMove": "Black to move",
     "check": "Check",
-    "exploration": "Exploration",
     "loading": "Loading…"
   },
   "arrows": {
     "playedInGame": "Played in the game",
-    "nextInLine": "Next in this line",
     "label": "Board arrows",
     "bestTitle": "Stockfish's best move from this position",
     "best": "Best move",
     "playedTitle": "The move played in the game",
-    "nextTitle": "The move that comes next in this line",
     "sameMove": "Same move"
   },
   "workspace": {
@@ -307,7 +282,6 @@
   "chessboard": {
     "illegalCastle": "Castling is not legal here. The path must be clear, neither piece can have moved, and the king cannot castle out of, through, or into check.",
     "label": "Interactive chessboard",
-    "control": "{{square}}: White {{white}}, Black {{black}} attackers",
     "castleHere": "Castle here",
     "announce": "{{piece}}, from {{from}}",
     "typeMove": "Type a move",

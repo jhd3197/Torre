@@ -15,8 +15,8 @@ export function OpeningStory({ story, art, titled = true }: { story: Story; art?
         <p><strong>{t('openings.idea')}</strong> {story.idea}</p>
         {(story.course || story.game) && (
           <p className="opening-story-links">
-            {story.course && <Link className="text-button" to={lessonPath(story.course)}>{t('openings.lesson')} ↗</Link>}
-            {story.game && <Link className="text-button" to={lessonPath(story.game.lesson)}>{t('openings.famousGame', { label: story.game.label })} ↗</Link>}
+            {story.course && <Link className="text-button" to={lessonPath(story.course)}>{t('openings.lesson')}</Link>}
+            {story.game && <Link className="text-button" to={lessonPath(story.game.lesson)}>{t('openings.famousGame', { label: story.game.label })}</Link>}
           </p>
         )}
       </div>

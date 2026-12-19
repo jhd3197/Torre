@@ -14,6 +14,7 @@ import { useBotCollections } from '../hooks/useBotCollections';
 import { isKept, loadEvents } from '../lib/events';
 import { loadStars } from '../lib/stars';
 import { collectionPath } from './BotsHomePage';
+import { Glyph } from '../components/Glyph';
 
 type Sort = 'easy' | 'near' | 'hard';
 const GROUPS: CollectionKind[] = ['season', 'country', 'theme', 'core'];
@@ -120,7 +121,7 @@ export function BotCollectionPage() {
         <span className="collection-group">{t(`bots.groups.${collection.kind}`)}</span>
         <span className="collection-slash" aria-hidden>/</span>
         <button type="button" className={`bots-button picker${pickerOpen ? ' open' : ''}`} aria-expanded={pickerOpen} onClick={() => setPickerOpen(!pickerOpen)}>
-          {collection.title} <span aria-hidden>▾</span>
+          {collection.title} <span aria-hidden><Glyph name="down" /></span>
         </button>
         {same.length > 1 && <span className="collection-siblings">
           <button type="button" className="bots-button" onClick={() => navigate(collectionPath(sibling(-1).id))}>‹ {sibling(-1).title}</button>

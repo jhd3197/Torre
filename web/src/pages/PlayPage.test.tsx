@@ -80,7 +80,6 @@ test('phone review opens your graded moves even before the game save succeeds', 
   const row = await screen.findByRole('button', { name: /Move 1: d4/ });
   expect(document.querySelector('.phone-summary')).toContainElement(row);
   expect(document.querySelector('.phone-head a')).toHaveAttribute('href', '/play');
-  expect(document.querySelector('#heat-toggle')).toBeNull();
   expect(screen.queryByText('Game paused')).toBeNull();
   fireEvent.click(row);
   await waitFor(() => expect(location().pathname).toBe(path + '/1'));

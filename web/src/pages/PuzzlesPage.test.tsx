@@ -143,7 +143,7 @@ describe('Puzzles', () => {
     await shows('White knight on f3');
     await move('b8', 'c6');
 
-    expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
+    expect(await screen.findByText('Solved with help')).toBeInTheDocument();
     expect(screen.getByText(/You tried d5 first. Partial credit/)).toBeInTheDocument();
     expect(screen.getByText(/Score 60%/)).toBeInTheDocument();
     expect(server.calls.find(c => c.path === 'api/puzzles/attempt')?.body).toMatchObject({ id: 'abc12', misses: ['d5'], hint: false, revealed: false });
@@ -185,7 +185,7 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved')).toBeInTheDocument();
+    expect(await screen.findByText('Solved')).toBeInTheDocument();
     expect(await screen.findByText('+9')).toBeInTheDocument();
     expect(screen.getByText('Your rating 1498')).toBeInTheDocument();
 
@@ -197,7 +197,7 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
+    expect(await screen.findByText('Solved with help')).toBeInTheDocument();
     expect(screen.getByText(/Score 50%/)).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/puzzles/attempt').at(-1)?.body).toMatchObject({ misses: [], hint: true });
   });
@@ -215,7 +215,7 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved')).toBeInTheDocument();
+    expect(await screen.findByText('Solved')).toBeInTheDocument();
     expect(screen.queryByText('+9')).not.toBeInTheDocument();
     expect(screen.queryByText(/Your rating/)).not.toBeInTheDocument();
     await waitFor(() => expect(location().pathname).toBe('/puzzles/fork/zzz99'), { timeout: 4000 });
@@ -237,7 +237,7 @@ describe('Puzzles', () => {
       await move('e7', 'e5');
       await shows('White knight on f3');
       await move('b8', 'c6');
-      expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
+      expect(await screen.findByText('Solved with help')).toBeInTheDocument();
       await waitFor(() => expect(said.at(-1)).toMatch(/You found it on the second try/));
       expect(screen.getByText(said.at(-1)!)).toBeInTheDocument();
     } finally {
@@ -373,10 +373,10 @@ test('a delayed grade never flashes a miss and cannot overwrite a restarted boar
   await shows('White knight on f3');
   await move('b8', 'c6');
   expect(await screen.findByText('Checking your result…')).toBeInTheDocument();
-  expect(screen.queryByText('✗ Missed')).toBeNull();
+  expect(screen.queryByText('Missed')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   await act(async () => resolve(attempt()));
-  expect(screen.queryByText('✗ Missed')).toBeNull();
+  expect(screen.queryByText('Missed')).toBeNull();
   expect(screen.queryByText(/Score [0-9]/)).toBeNull();
 });
 
