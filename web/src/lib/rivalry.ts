@@ -1,5 +1,5 @@
 // This device's recent encounters with a character. The full games still belong
-// to /api/played/history. Keep just enough to remember a match across rematches.
+// to the game library (/games?bot=). Keep just enough to remember a match across rematches.
 import type { BotStyle } from '../data/botQuirks';
 import type { Outcome } from './stars';
 

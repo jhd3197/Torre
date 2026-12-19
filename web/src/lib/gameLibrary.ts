@@ -20,6 +20,8 @@ export interface GamePage {
   matched?: number;
   revision?: string;
   overview?: ArchiveOverview;
+  /** With a bot filter: the whole record against that bot. */
+  counts?: Record<GameResult, number>;
 }
 
 /** Older bot games were saved with the bot's id only: show the name you know it by. */
@@ -50,19 +52,20 @@ export function resultOf(game: GameSummary): GameResult | null {
   return game.user_result === 1 ? 'win' : game.user_result === 0 ? 'loss' : game.user_result === 0.5 ? 'draw' : null;
 }
 
+export function countResults(games: GameSummary[]): Record<GameResult, number> {
+  const counts = { win: 0, draw: 0, loss: 0 };
+  for (const game of games) {
+    const result = resultOf(game);
+    if (result) counts[result]++;
+  }
+  return counts;
+}
+
 /** Older studios send a complete list. Derive their overview locally without a second call. */
 export function overviewOf(page: GamePage) {
   const { games, overview, revision } = page;
   const total = page.total ?? games.length;
   if (overview) return { ...overview, total, revision };
-  const counts = { win: 0, draw: 0, loss: 0 };
-  const form: GameSummary[] = [];
-  for (const game of games) {
-    const result = resultOf(game);
-    if (result) {
-      counts[result]++;
-      if (form.length < 20) form.push(game);
-    }
-  }
-  return { total, counts, form, rated: games.filter(game => Number(game.user_rating) > 0), revision };
+  const form = games.filter(resultOf).slice(0, 20);
+  return { total, counts: countResults(games), form, rated: games.filter(game => Number(game.user_rating) > 0), revision };
 }

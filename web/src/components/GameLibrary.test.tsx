@@ -36,6 +36,36 @@ test('a game against a bot saved before names were kept shows the name, not the 
   expect(await screen.findByRole('link', { name: /Replay game against Granny Rose/ })).toHaveAttribute('href', '/games/b');
 });
 
+test('?bot= shows only that bot, keeps it through the filters and returns there from a game', async () => {
+  const server = fakeServer();
+  const rose = { id: 'rose', type: 'studio', bot_id: 'granny-rose', opponent: 'granny-rose', user_result: 1, date: '2026.10.02' };
+  server.on('api/games', body => body?.bot
+    ? { ...page, games: body.result === 'loss' ? [] : [rose], matched: body.result === 'loss' ? 0 : 1, counts: { win: 1, draw: 0, loss: 0 } } : page);
+  const { location } = renderAt('/games?bot=granny-rose');
+  expect(await screen.findByRole('heading', { name: 'Your games with Granny Rose' })).toBeVisible();
+  expect(await screen.findByText('1 won · 0 drawn · 0 lost')).toBeVisible();
+  expect(cards()).toHaveLength(1);
+  expect(screen.queryByRole('button', { name: 'Compact library' })).toBeNull();
+  expect(screen.queryByLabelText('Search games by opponent')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Losses' }));
+  expect(await screen.findByText('No games match this search.')).toBeVisible();
+  expect(location().search).toBe('?bot=granny-rose&result=loss');
+  expect(screen.getByText('1 won · 0 drawn · 0 lost')).toBeVisible();
+  fireEvent.click(screen.getByRole('link', { name: 'Show all games' }));
+  expect(await screen.findByText('42 games in your collection')).toBeVisible();
+  expect(cards()).toHaveLength(6);
+});
+
+test('a fully loaded library filters by bot without another request', async () => {
+  const server = fakeServer();
+  const played = ['granny-rose', 'alon'].map(id => ({ id, type: 'studio', bot_id: id, opponent: id, user_result: 1, date: '2026.10.02' }));
+  server.on('api/games', () => ({ ...page, games: played, total: 2, matched: 2 }));
+  renderAt('/games?bot=granny-rose');
+  expect(await screen.findByText('1 won · 0 drawn · 0 lost')).toBeVisible();
+  expect(cards()).toHaveLength(1);
+  expect(server.calls.filter(c => c.path === 'api/games')).toHaveLength(1);
+});
+
 test('compact asks before rewriting, reports measured savings and does not follow the library filter', async () => {
   const server = fakeServer();
   server.on('api/games', () => page);

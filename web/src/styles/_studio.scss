@@ -696,6 +696,14 @@ h1 > span {
 .search input::placeholder {
   color: $sage-400;
 }
+.library-bot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: $fs-sm;
+}
 .library-filters {
   display: flex;
   gap: 18px;

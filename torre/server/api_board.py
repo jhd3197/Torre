@@ -428,33 +428,6 @@ def record_played(payload):
     return True
 
 
-@ROUTES.get('/api/played/history')
-def played_history(req):
-    """A page of this player's finished games against one bot, newest first."""
-    bot = req.arg('bot')
-    offset = _number({'offset': req.arg('offset', '0')}, 'offset')
-    if not bot or len(bot) > 64 or offset < 0:
-        raise BadRequest('Invalid bot history request.')
-    with PLAYED_LOCK:
-        rows = jsonio.read_jsonl(appdata.DATA_DIR / 'played.jsonl')
-    fields = ('id', 'date', 'user_color', 'result', 'initialFen', 'moves', 'elo', 'resigned')
-    total, games = 0, []
-    record = {'wins': 0, 'losses': 0, 'draws': 0}
-    for row in reversed(rows):
-        if not isinstance(row, dict) or row.get('bot_id') != bot or not isinstance(row.get('moves'), list):
-            continue
-        if offset <= total < offset + 5:
-            games.append({key: row.get(key) for key in fields})
-        result, color = row.get('result'), row.get('user_color')
-        if result == '1/2-1/2':
-            record['draws'] += 1
-        elif result in ('1-0', '0-1') and color in ('white', 'black'):
-            won = (result == '1-0') == (color == 'white')
-            record['wins' if won else 'losses'] += 1
-        total += 1
-    return {'games': games, 'total': total, 'record': record}
-
-
 @ROUTES.post('/api/played/moment')
 def played_moment(req):
     payload = req.payload

@@ -38,7 +38,7 @@ MINE_EVERY = 10  # games analyzed between two mining passes
 # The background analysis asks for half the cores (the engine budget may give it fewer while
 # the board's own engines are busy), leaving the rest for them and the browser.
 BACKGROUND_THREADS = max(1, limits.total_threads() // 2)
-SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type')
+SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type', 'bot_id')
 RESULTS = {1: 'win', .5: 'draw', 0: 'loss'}
 FIRST_PAGE = 6
 MAX_PAGE = 100
@@ -121,6 +121,9 @@ def games(req):
     limit = _page_arg(params, 'limit', FIRST_PAGE, 1, MAX_PAGE)
     if not isinstance(params.get('q', ''), str):
         raise BadRequest('Invalid opponent search.')
+    bot = params.get('bot', '')
+    if not isinstance(bot, str) or len(bot) > 64:
+        raise BadRequest('Invalid bot filter.')
     query = _plain(params.get('q', ''))
     result = params.get('result', 'all')
     if result not in ('all', 'win', 'loss', 'draw'):
@@ -129,10 +132,16 @@ def games(req):
     engine = engine_service.ENGINE_PATH.exists()
     if req.method == 'GET' and not params:
         return {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in records], 'engine': engine}
-    if query or result != 'all':
+    counts = dict.fromkeys(RESULTS.values(), 0)
+    if bot or query or result != 'all':
         page = []
         matched = 0
         for game in records:
+            if bot:
+                if game.get('bot_id') != bot:
+                    continue
+                if _result(game):
+                    counts[_result(game)] += 1
             if result != 'all' and _result(game) != result:
                 continue
             if query and query not in _plain(game.get('opponent')):
@@ -145,7 +154,9 @@ def games(req):
         matched = len(records)
     data = {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in page], 'engine': engine,
             'total': len(records), 'matched': matched, 'revision': revision}
-    if not offset and not query and result == 'all':
+    if bot:
+        data['counts'] = counts  # the whole record against this bot, whatever the other filters
+    elif not offset and not query and result == 'all':
         data['overview'] = overview
     return data
 

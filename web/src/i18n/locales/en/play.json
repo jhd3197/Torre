@@ -3,7 +3,6 @@
     "mode": "Match style",
     "recent": "Recent games",
     "order": "Last five on this device, oldest first",
-    "record": "All games · {{wins}} won · {{draws}} drawn · {{losses}} lost",
     "outcome": {
       "win": "Win",
       "loss": "Loss",
@@ -155,11 +154,6 @@
   },
   "lobby": {
     "history": "Your games with {{name}}",
-    "emptyHistory": "No finished games with this bot yet.",
-    "loadingHistory": "Loading games…",
-    "retryHistory": "Try loading games again",
-    "previousGames": "Newer games",
-    "olderGames": "Older games",
     "finished": "Last result",
     "playing": "Resume game",
     "replace": "Starting a new game replaces the unfinished game on this device.",

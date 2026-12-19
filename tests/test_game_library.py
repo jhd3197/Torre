@@ -106,11 +106,17 @@ class GameLibraryTests(unittest.TestCase):
         self.assertEqual((newest['opponent'], newest['user_result'], newest['plies'], newest['type']), ('Alon Luz', 0, 3, 'studio'))
         self.assertEqual([g['id'] for g in page(q='granny rose')['games']], ['older'])
         self.assertEqual([g['id'] for g in page(q='alon', result='loss')['games']], ['newer'])
+        rose = page(bot='granny-rose')
+        self.assertEqual(([g['id'] for g in rose['games']], rose['matched'], rose['total']), (['older'], 1, 31))
+        self.assertEqual(rose['counts'], {'win': 1, 'loss': 0, 'draw': 0})
+        losses = page(bot='granny-rose', result='loss')
+        self.assertEqual((losses['matched'], losses['counts']['win']), (0, 1))
+        self.assertEqual(page(bot='granny')['matched'], 0)
         for listed in data['games'][:2]:
             self.assertIn('e4', appdata.game_record(listed['id'])['pgn'])
 
     def test_bad_limits_and_filters_do_not_fall_back_to_full_archive(self):
         for params in ({'limit': 0}, {'limit': 101}, {'limit': True}, {'offset': -2}, {'offset': 1.7},
-                       {'result': 'unknown'}, {'q': []}):
+                       {'result': 'unknown'}, {'q': []}, {'bot': []}, {'bot': 'x' * 65}):
             with self.subTest(params=params), self.assertRaises(BadRequest):
                 page(**params)

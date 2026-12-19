@@ -121,6 +121,10 @@
   "failed": "No se pudo completar la operación. Comprueba tu conexión a Torre y vuelve a intentarlo.",
   "label": "Partidas guardadas",
   "title": "Partidas guardadas",
+    "botTitle": "Tus partidas con {{name}}",
+    "record": "{{win}} victorias · {{draw}} tablas · {{loss}} derrotas",
+    "everyone": "Ver todas las partidas",
+    "noBotGames": "Aún no has terminado partidas con este bot.",
   "searchPlaceholder": "Buscar un oponente…",
   "searchLabel": "Buscar partidas por rival",
   "filters": {

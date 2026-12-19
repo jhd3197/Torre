@@ -3,7 +3,6 @@
     "mode": "Estilo de juego",
     "recent": "Partidas recientes",
     "order": "Últimas cinco en este dispositivo, de la más antigua a la más reciente",
-    "record": "Total · {{wins}} victorias · {{draws}} tablas · {{losses}} derrotas",
     "outcome": {
       "win": "Victoria",
       "loss": "Derrota",
@@ -155,11 +154,6 @@
   },
   "lobby": {
     "history": "Tus partidas con {{name}}",
-    "emptyHistory": "Aún no has terminado partidas con este bot.",
-    "loadingHistory": "Cargando partidas…",
-    "retryHistory": "Volver a cargar las partidas",
-    "previousGames": "Partidas recientes",
-    "olderGames": "Partidas anteriores",
     "finished": "Último resultado",
     "playing": "Continuar partida",
     "replace": "Iniciar una partida sustituirá la partida sin terminar de este dispositivo.",

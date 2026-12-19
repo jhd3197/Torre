@@ -3,7 +3,7 @@
 //   /play                  your game against Stockfish (saved in this browser)
 //   /play/bots             choose a bot and start a new game
 //   /play/bots/:collection one collection of bots (an event, a country...); ?bot= picks one
-//   /games                 the game library (opens the latest game)
+//   /games                 the game library; ?bot= one bot's games, ?q= an opponent, ?result= win, loss or draw
 //   /games/:id/:ply        a saved game at a move
 //   /import                bring games in from chess.com, Lichess or PGN files
 //   /train                 drills from your mistakes
@@ -19,6 +19,9 @@
 //   /stage?fen&side        the YouTube set, no app shell; driven by window.__stage
 export const gamePath = (id: string | number, ply?: number) =>
   `/games/${encodeURIComponent(String(id))}${ply === undefined ? '' : `/${ply}`}`;
+
+/** The game library, showing only the games against one bot. */
+export const botGamesPath = (bot: string) => `/games?bot=${encodeURIComponent(bot)}`;
 
 /** One game of an Arena match, by its number. */
 export const arenaGamePath = (match: string, game: number) => `/arena/${encodeURIComponent(match)}/${game}`;

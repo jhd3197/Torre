@@ -71,6 +71,8 @@ export interface GameSummary {
   plies?: number;
   user_accuracy?: number | null;
   type?: string;
+  /** The studio bot played, for games against one. */
+  bot_id?: string | null;
 }
 
 export interface AnalyzedMove extends MoveGrade {

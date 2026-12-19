@@ -11,6 +11,7 @@ the GitHub release's notes.
 - **Find your games against bots in your history.** They now sit beside your imported
   games in Profile, Home and Games, including the ones you already played. **Review the
   game** opens the full review, with every move graded, instead of an empty board.
+  A bot's card links to your games with it, on the same Games page.
 - **Drag pieces in lesson drills.** Use a mouse or finger, or keep tapping
   your destination. On playable boards, use the arrow keys to focus a square
   and Enter or Space to select it. Staunton pieces now fill the same amount

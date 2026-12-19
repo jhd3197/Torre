@@ -121,6 +121,10 @@
     "failed": "Could not finish. Check your connection to Torre and try again.",
     "label": "Saved games",
     "title": "Saved games",
+    "botTitle": "Your games with {{name}}",
+    "record": "{{win}} won · {{draw}} drawn · {{loss}} lost",
+    "everyone": "Show all games",
+    "noBotGames": "No finished games with this bot yet.",
     "searchPlaceholder": "Find an opponent…",
     "searchLabel": "Search games by opponent",
     "filters": {

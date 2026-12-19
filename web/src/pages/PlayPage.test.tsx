@@ -44,25 +44,10 @@ test('before your first move you can leave the game, and it does not count', asy
   expect(server.calls.some(c => c.path === 'api/played')).toBe(false);
 });
 
-test('opponent history loads on demand and preserves side, moves and a return link', async () => {
-  const server = fakeServer();
-  const game = { id: 'prior', date: '2026.05.21', user_color: 'black', result: '0-1', initialFen: START, moves: ['e2e4', 'e7e5'] };
-  server.on('api/played/history?bot=granny-rose&offset=0', () => ({ games: [game], total: 1 }));
-  const { location } = renderAt('/play/bots/always?bot=granny-rose');
-  const history = await screen.findByText('Your games with Granny Rose');
-  expect(server.calls.some(c => c.path.includes('played/history'))).toBe(false);
-  fireEvent.click(history);
-  const replay = await screen.findByRole('link', { name: /2026 .*Black pieces/ });
-  expect(server.calls.some(c => c.path === 'api/engine')).toBe(false);
-  server.on('api/games/prior', () => ({
-    initialFen: game.initialFen, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }],
-    headers: { Result: game.result }, record: { id: game.id, user_color: game.user_color, type: 'studio' },
-  }));
-  fireEvent.click(replay);
-  expect(await screen.findByRole('button', { name: /Move 1: e5/ })).toBeVisible();
-  expect(location().pathname).toBe('/games/prior');
-  expect(screen.getByRole('link', { name: /‹ Bots/ })).toHaveAttribute('href', '/play/bots/always?bot=granny-rose');
-  expect(document.querySelector('#bottom-name')).toHaveTextContent('You');
+test('a bot links to your games against it in the library', async () => {
+  fakeServer();
+  renderAt('/play/bots/always?bot=granny-rose');
+  expect(await screen.findByRole('link', { name: 'Your games with Granny Rose' })).toHaveAttribute('href', '/games?bot=granny-rose');
 });
 
 test('phone review opens your graded moves even before the game save succeeds', async () => {

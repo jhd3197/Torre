@@ -1,20 +1,20 @@
 // The lobby's play panel: the chosen bot large, how it plays, and the game setup with Start. Event bots
 // that are locked (a coming event, or one that ended before you beat them) say when they are back.
 import { useEffect, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { botPicture, coachRating, isPlayable, type Bot } from '../../data/bots';
 import { legendVenue } from '../../data/legends';
 import type { BotCollection } from '../../data/collections';
 import { api } from '../../lib/api';
 import { START_FEN } from '../../lib/format';
+import { botGamesPath } from '../../lib/routes';
 import { loadStars } from '../../lib/stars';
 import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, savePlay, type PhaseElo } from '../../lib/storage';
 import { useEngines, useGameData } from '../../state/AppData';
 import type { MasterInfo } from '../../types';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
-import { BotHistory } from './BotHistory';
 import { RivalOptions } from './Rivalry';
 import { adaptiveRating, meetings, requiredStars, type RivalMode } from '../../lib/rivalry';
 import { daysUntil } from './EventClock';
@@ -138,7 +138,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
           </div>}
           <button type="button" className="bots-button solid bot-start" disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</button>
           {!playableBot && <button type="button" className="bot-stockfish-link" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.chooseStockfish')}</button>}
-          {playableBot && <BotHistory key={bot.id} id={bot.id} name={bot.name} />}
+          {playableBot && <Link className="bot-games-link" to={botGamesPath(bot.id)}>{t('lobby.history', { name: bot.name })}</Link>}
           <details className="bot-more">
             <summary>{t('bots.panel.more')}</summary>
             <p className="bot-desc">{bot.desc}</p>
