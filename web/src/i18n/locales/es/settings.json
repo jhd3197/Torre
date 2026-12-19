@@ -160,7 +160,7 @@
     "review": "Narrar las revisiones",
     "reviewNote": "Al recorrer una partida revisada, el entrenador dice qué fue cada jugada.",
     "quiet": "Entrenador en silencio",
-    "quietNote": "Mientras juegas, el entrenador guarda silencio y solo habla cuando se lo pides: sin comentarios tras capturas o jaques.",
+    "quietNote": "En las partidas con Rooky, el entrenador muestra sus consejos sin leerlos en voz alta.",
     "chatter": "Charla de los bots",
     "chatterNote": "Los bots con personaje hablan durante la partida: una frase en su globo cuando dan jaque, capturan o detectan tu error.",
     "heading": "Paquetes de voz",

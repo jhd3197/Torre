@@ -574,8 +574,7 @@ export function recapLines(recap: GameRecap): string[] {
   return lines.filter(Boolean);
 }
 
-/** The play-along coach's line for a capture: yours ("Free knight!") or theirs ("You left your rook hanging."). */
+/** The play-along coach's line for a capture, yours or theirs. Whether it was free waits for the review. */
 export function captureLine(capture: Capture, you: Color): string {
-  const mine = capture.mover === you;
-  return pick(`live.${mine ? (capture.free ? 'free' : 'took') : (capture.free ? 'hung' : 'lost')}.${capture.piece}`);
+  return pick(`live.${capture.mover === you ? 'took' : 'lost'}.${capture.piece}`);
 }

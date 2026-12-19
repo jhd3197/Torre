@@ -360,7 +360,7 @@ test('a character bot speaks up in its own voice when your move hands it the gam
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'black', level: 4, result: null,
     botId: 'granny-rose', elo: 2600, botName: 'Granny Rose', botNotes: [{ ply: 1, slip: false, before: 30, after: 20 }] });
   renderAt('/play');
-  expect(await screen.findByText('“Look again at what you just left.”')).toBeInTheDocument();
+  expect(await screen.findByText('“An unexpected choice.”')).toBeInTheDocument();
   // Granny Rose has no quirk of her own and a calm style: no style is sent.
   expect(server.calls.find(c => c.path === 'api/engine')?.body).toMatchObject({ play: true, read: true });
   expect(server.calls.find(c => c.path === 'api/engine')?.body?.style).toBeUndefined();

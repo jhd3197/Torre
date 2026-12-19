@@ -11,7 +11,7 @@
     "botCheck": ["Check! Watch your king.", "Psst, your king is in check.", "Check! Sorry, had to."],
     "botCapture": ["I'll take that, if you don't mind.", "Oops, there goes a piece.", "Got one!"],
     "lostBig": ["Oh no, my poor piece!", "Ouch! Well played.", "You caught that one nicely."],
-    "youBlunder": ["Oh! Are you sure about that?", "I think you left something hanging...", "I'll take it, but gently."],
+    "youBlunder": ["Oh! Are you sure about that?", "Ooh, I get to take something!", "I'll take it, but gently."],
     "youStrong": ["Ooh, nice move!", "Wow, I didn't see that coming.", "That was a good one!"],
     "draw": ["A draw! That was fun.", "Nobody loses. I like that.", "Good game! Shake on it?"]
   },
@@ -19,7 +19,7 @@
     "botCheck": ["Ch-check? Is that right? Check!", "Check... I think.", "Um. Check. Sorry."],
     "botCapture": ["I took something! Was that allowed?", "Oh! I got a piece!", "Wait, I captured? Yay?"],
     "lostBig": ["No no no no...", "Was that piece important? It was, wasn't it.", "Oh dear. Oh dear oh dear."],
-    "youBlunder": ["Is... is that a trap?", "That looks free. Too free?", "I'm scared to take it. Taking it."],
+    "youBlunder": ["Is... is that a trap?", "Am I doing this right? I think so.", "I'm scared to take it. Taking it."],
     "youStrong": ["Oh no. Oh no, that's good.", "Please don't do that again.", "I knew I was going to lose that."],
     "draw": ["A draw? Oh, thank goodness.", "Phew. I'll take it!", "I didn't lose! I didn't win, but I didn't lose!"]
   },
@@ -35,7 +35,7 @@
     "botCheck": ["Check. Mind your king's safety.", "Check. Your king has few friends nearby.", "Check. Note how it came about."],
     "botCapture": ["A piece left unguarded is a piece given.", "Material counts, in the end.", "Count the defenders next time."],
     "lostBig": ["Well found. I underestimated that.", "A fair price for a lesson.", "Good. You saw the weakness."],
-    "youBlunder": ["Look again at what you just left.", "Before each move, ask: what does it allow?", "A hurried move. Breathe."],
+    "youBlunder": ["An unexpected choice.", "Before each move, ask: what does it allow?", "A hurried move. Breathe."],
     "youStrong": ["A fine move. You are learning.", "That is the move a strong player finds.", "Excellent. I had not expected that."],
     "draw": ["A draw, fairly earned.", "Balance. There is wisdom in that.", "A draw is also a result. Well played."]
   }

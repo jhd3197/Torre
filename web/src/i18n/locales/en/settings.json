@@ -160,7 +160,7 @@
     "review": "Narrate game reviews",
     "reviewNote": "Stepping through a reviewed game, the coach says what each move was.",
     "quiet": "Quiet coach",
-    "quietNote": "While you play, the coach stays silent and only speaks when you ask: no quips after captures or checks.",
+    "quietNote": "In games with Rooky, the coach shows its advice without reading it aloud.",
     "chatter": "Bot chatter",
     "chatterNote": "Character bots talk during a game: a line in their bubble when they give check, take a piece, or catch your blunder.",
     "heading": "Voice packs",

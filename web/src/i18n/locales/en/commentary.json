@@ -648,33 +648,6 @@
     ]
   },
   "live": {
-    "free": {
-      "pawn": [
-        "Free pawn! Thank you.",
-        "A pawn, on the house.",
-        "Thanks for the pawn!"
-      ],
-      "knight": [
-        "Free knight! Om nom nom.",
-        "A knight, on the house!",
-        "Thanks for the knight!"
-      ],
-      "bishop": [
-        "Free bishop! Delicious.",
-        "A bishop, on the house!",
-        "Thanks for the bishop!"
-      ],
-      "rook": [
-        "A free rook! What a gift.",
-        "A rook, on the house!",
-        "Thanks for the rook!"
-      ],
-      "queen": [
-        "The queen! For free!",
-        "A queen, on the house!",
-        "Thanks for the queen!"
-      ]
-    },
     "took": {
       "pawn": [
         "Pawn snack.",
@@ -700,33 +673,6 @@
         "Queen down! Into the box she goes.",
         "Got the queen!",
         "The queen is ours!"
-      ]
-    },
-    "hung": {
-      "pawn": [
-        "Oops, that pawn was hanging.",
-        "That pawn wasn't protected.",
-        "Careful, that pawn was loose."
-      ],
-      "knight": [
-        "Ouch, you left your knight hanging.",
-        "Your knight wasn't protected.",
-        "Careful, your knight was loose."
-      ],
-      "bishop": [
-        "Ouch, you left your bishop hanging.",
-        "Your bishop wasn't protected.",
-        "Careful, your bishop was loose."
-      ],
-      "rook": [
-        "Your rook was hanging! Ouch.",
-        "Your rook wasn't protected.",
-        "Careful, your rook was loose."
-      ],
-      "queen": [
-        "Your queen was hanging! Oh no.",
-        "Your queen wasn't protected!",
-        "Oh no, the queen was loose!"
       ]
     },
     "lost": {

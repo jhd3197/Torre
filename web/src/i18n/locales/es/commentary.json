@@ -676,33 +676,6 @@
     ]
   },
   "live": {
-    "free": {
-      "pawn": [
-        "¡Peón gratis! Gracias.",
-        "Un peón, invita la casa.",
-        "¡Gracias por el peón!"
-      ],
-      "knight": [
-        "¡Caballo gratis! Ñam, ñam.",
-        "Un caballo, invita la casa.",
-        "¡Gracias por el caballo!"
-      ],
-      "bishop": [
-        "¡Alfil gratis! Qué rico.",
-        "Un alfil, invita la casa.",
-        "¡Gracias por el alfil!"
-      ],
-      "rook": [
-        "¡Una torre gratis! Qué regalo.",
-        "Una torre, invita la casa.",
-        "¡Gracias por la torre!"
-      ],
-      "queen": [
-        "¡La dama! ¡Gratis!",
-        "Una dama, invita la casa.",
-        "¡Gracias por la dama!"
-      ]
-    },
     "took": {
       "pawn": [
         "Un peoncito menos.",
@@ -728,33 +701,6 @@
         "¡Cayó la dama! A la caja.",
         "¡La dama es nuestra!",
         "¡Dama capturada!"
-      ]
-    },
-    "hung": {
-      "pawn": [
-        "Uy, ese peón estaba colgando.",
-        "Ese peón no estaba protegido.",
-        "Cuidado, ese peón estaba suelto."
-      ],
-      "knight": [
-        "Ay, dejaste tu caballo colgando.",
-        "Tu caballo no estaba protegido.",
-        "Cuidado, tu caballo estaba suelto."
-      ],
-      "bishop": [
-        "Ay, dejaste tu alfil colgando.",
-        "Tu alfil no estaba protegido.",
-        "Cuidado, tu alfil estaba suelto."
-      ],
-      "rook": [
-        "¡Tu torre estaba colgando! Ay.",
-        "Tu torre no estaba protegida.",
-        "Cuidado, tu torre estaba suelta."
-      ],
-      "queen": [
-        "¡Tu dama estaba colgando! Ay no.",
-        "¡Tu dama no estaba protegida!",
-        "¡Ay no, la dama estaba suelta!"
       ]
     },
     "lost": {

@@ -71,8 +71,8 @@ describe('captureOf', () => {
   });
 
   test('the live coach names the piece from your side of the board', () => {
-    expect(captureLine({ piece: 'knight', mover: 'white', free: true }, 'white')).toBe(english.live.free.knight[0]);
-    expect(captureLine({ piece: 'rook', mover: 'black', free: true }, 'white')).toBe(english.live.hung.rook[0]);
+    expect(captureLine({ piece: 'knight', mover: 'white', free: true }, 'white')).toBe(english.live.took.knight[0]);
+    expect(captureLine({ piece: 'rook', mover: 'black', free: true }, 'white')).toBe(english.live.lost.rook[0]);
     expect(captureLine({ piece: 'queen', mover: 'black', free: false }, 'white')).toBe(english.live.lost.queen[0]);
   });
 });
