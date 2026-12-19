@@ -207,6 +207,7 @@
     "pendingHint": "This move has no review. Turn analysis on to grade it.",
     "is": "{{number}} {{san}} is {{grade}}",
     "preferred": "Stockfish preferred <b>{{san}}</b>.",
+    "mateReply": "After {{san}}, {{reply}} is checkmate.",
     "showBefore": "Show the position before it",
     "seeBefore": "See before",
     "accuracy": "Move accuracy {{value}}%",

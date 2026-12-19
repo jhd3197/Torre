@@ -25,7 +25,7 @@ const chevron = (d: string) => (
 );
 export const BACK_ICON = chevron('m15 18-6-6 6-6');
 export const NEXT_ICON = chevron('m9 18 6-6-6-6');
-const FLIP_ICON = (
+export const FLIP_ICON = (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M8 3v15" /><path d="M4.5 14.5 8 18l3.5-3.5" /><path d="M16 21V6" /><path d="M12.5 9.5 16 6l3.5 3.5" />
   </svg>
@@ -60,8 +60,8 @@ const ACTION_ICONS = {
 };
 
 /** One of a game's bottom buttons: an icon over a short word. A `to` makes it a link. */
-export function PhoneAction({ icon, label, onClick, to, tone, id, disabled }: {
-  icon: keyof typeof ACTION_ICONS; label: string; onClick?: () => void; to?: string; tone?: 'primary' | 'danger'; id?: string; disabled?: boolean;
+export function PhoneAction({ icon, label, onClick, to, state, tone, id, disabled }: {
+  icon: keyof typeof ACTION_ICONS; label: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger'; id?: string; disabled?: boolean;
 }) {
   const body = <>
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ACTION_ICONS[icon]}</svg>
@@ -69,7 +69,7 @@ export function PhoneAction({ icon, label, onClick, to, tone, id, disabled }: {
   </>;
   const className = `phone-action${tone ? ` ${tone}` : ''}`;
   return to
-    ? <Link className={className} id={id} to={to}>{body}</Link>
+    ? <Link className={className} id={id} to={to} state={state}>{body}</Link>
     : <button type="button" className={className} id={id} onClick={onClick} disabled={disabled}>{body}</button>;
 }
 

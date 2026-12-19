@@ -165,6 +165,28 @@ test('analysis judgments are marked in the move list', async () => {
   expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%');
 });
 
+test('the first bot review shows the newly saved accuracy and jumps to the actual mistake', async () => {
+  const detail = game(205, { initialFen: START.replace(' 0 1', ' 19 1'),
+    record: { id: 205, type: 'studio', user_color: 'white', opponent: 'granny-rose' } });
+  const server = serve(205);
+  let saved = false;
+  server.on('api/games/205', () => saved ? detail : { ...detail, analysis: null });
+  server.on('api/review', body => {
+    saved = true;
+    return { saved: true, plies: Array.from({ length: MOVES.length + 1 }, (_, ply) => ({
+      ply, state: boardAfter((body?.moves as string[]).slice(0, ply)), best: 'f1c4',
+      lines: [{ cp: 30, mate: null, moves: ['Bc4'], uci: ['f1c4'] }],
+    })) };
+  });
+  const { location } = renderAt('/games/205');
+  await waitFor(() => expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%'));
+  const row = screen.getByRole('button', { name: /Move 2: Nf3/ });
+  expect(row).toHaveTextContent('Blunder · Try Bc4 instead');
+  fireEvent.click(row);
+  await waitFor(() => expect(location().pathname).toBe('/games/205/3'));
+  expect(document.querySelector('.move-verdict')).toHaveTextContent('Stockfish preferred Bc4');
+});
+
 test('the accuracy cards say how each side played in rating points, or why not', async () => {
   serve(147, game(147, { rating: { user: 1650, opp: null, speed: 'blitz' } }));
   renderAt('/games/147/0');

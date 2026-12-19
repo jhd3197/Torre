@@ -217,17 +217,17 @@ def record_guess(state, master_id, index, score, most, now):
 
 # ---- Routes ----
 
-def get(path, query, records, data_dir):
+def get(path, query, game_record, analysis_record, data_dir):
     """(body, status) for GET /api/trainer/...: a walkthrough, a legend's games, or one game."""
     parts = path.strip('/').split('/')[2:]
     try:
         with LOCK:
             state = load_state(Path(data_dir) / 'trainer.json')
         if len(parts) == 2 and parts[0] == 'mistakes':
-            game = next((g for g in records('games.jsonl') if g['id'] == parts[1]), None)
+            game = game_record(parts[1])
             if not game:
                 return {'error': 'Game not found.'}, 404
-            analysis = next((a for a in records('analysis.jsonl') if a['id'] == parts[1]), None)
+            analysis = analysis_record(parts[1])
             inaccuracies = query.get('inaccuracies', ['0'])[0] in ('1', 'true')
             return {'id': game['id'], **mistakes(game['pgn'], analysis, inaccuracies),
                     'progress': state['mistakes'].get(parts[1])}, 200

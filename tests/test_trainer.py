@@ -155,7 +155,9 @@ class RouteTests(unittest.TestCase):
         self.files = {'games.jsonl': [{'id': '1', 'pgn': PGN}], 'analysis.jsonl': [analysis()]}
 
     def get(self, path, query=None):
-        return trainer.get(path, query or {}, lambda name: self.files.get(name, []), self.dir)
+        def lookup(name):
+            return lambda key: next((row for row in self.files.get(name, []) if row['id'] == key), None)
+        return trainer.get(path, query or {}, lookup('games.jsonl'), lookup('analysis.jsonl'), self.dir)
 
     def test_a_legends_games_and_one_game(self):
         body, status = self.get('/api/trainer/masters/Testmaster')

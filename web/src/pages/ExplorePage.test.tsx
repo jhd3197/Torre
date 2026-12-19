@@ -16,8 +16,8 @@ test('the exploration lives in the URL and survives a reload', async () => {
   const path = explorePath({ moves: ['e2e4', 'e7e5'], base: 2, from: '/games/5/2', flipped: true });
   renderAt(path);
   expect(await screen.findByRole('button', { name: /Go to move 1, e5/ })).toHaveAttribute('aria-current', 'step');
-  expect(screen.getByRole('link', { name: 'Back to replay ↩' })).toHaveAttribute('href', '/games/5/2');
-  expect(screen.getByRole('button', { name: 'Reset line ↩' })).toBeDisabled();
+  expect(screen.getByRole('link', { name: 'Back to replay' })).toHaveAttribute('href', '/games/5/2');
+  expect(screen.getByRole('button', { name: 'Reset line' })).toBeDisabled();
 });
 
 test('moves extend the URL; Reset line returns to the source line', async () => {
@@ -27,9 +27,9 @@ test('moves extend the URL; Reset line returns to the source line', async () => 
   await act(async () => { fireEvent.click(target); });
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Empty f3' })); });
   await waitFor(() => expect(new URLSearchParams(location().search).get('moves')).toBe('e2e4,e7e5,g1f3'));
-  expect(screen.getByRole('link', { name: 'Back to game ↩' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Back to game' })).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Reset line ↩' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Reset line' }));
   await waitFor(() => expect(new URLSearchParams(location().search).get('moves')).toBe('e2e4,e7e5'));
 });
 

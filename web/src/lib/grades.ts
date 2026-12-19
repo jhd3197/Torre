@@ -66,7 +66,7 @@ export const winPct = (cp: number) => 50 + 50 * chances(cp);
 type Eval = Pick<PlyEval, 'cp' | 'mate'> & Partial<PlyEval>;
 const povCp = (e: Eval, sign: number) => forcedCp(e.cp == null ? null : e.cp * sign, e.mate == null ? null : e.mate * sign);
 /** scoring.mover_win(): the mover's win%. */
-const moverWin = (e: Eval, moverIsWhite: boolean) => winPct(povCp(e, moverIsWhite ? 1 : -1));
+export const moverWin = (e: Eval, moverIsWhite: boolean) => winPct(povCp(e, moverIsWhite ? 1 : -1));
 
 /** scoring.chances_drop(): how much the mover's winning chances (-1..1) fell with the move. */
 export const chancesDrop = (before: Eval, after: Eval, moverIsWhite: boolean) =>

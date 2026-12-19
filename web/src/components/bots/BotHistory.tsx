@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api';
 import { displayDate } from '../../lib/format';
-import { explorePath } from '../../lib/routes';
+import { gamePath } from '../../lib/routes';
 
 interface PastGame {
   id: string; date: string; moves: string[]; initialFen: string;
@@ -12,7 +12,7 @@ interface PastGame {
 interface HistoryPage { games: PastGame[]; total: number; record?: { wins: number; draws: number; losses: number } }
 
 /** Mounted only while the selected opponent's history is open. */
-function Games({ id, offset, change }: { id: string; offset: number; change: (offset: number) => void }) {
+function Games({ id, name, offset, change }: { id: string; name: string; offset: number; change: (offset: number) => void }) {
   const { t } = useTranslation('play');
   const { pathname, search } = useLocation();
   const [page, setPage] = useState<HistoryPage | null>(null);
@@ -34,8 +34,7 @@ function Games({ id, offset, change }: { id: string; offset: number; change: (of
   return <>
     {page.record && <p>{t('rivalry.record', page.record)}</p>}
     {page.games.map(game => (
-      <Link key={game.id} to={explorePath({ fen: game.initialFen, moves: game.moves, base: game.moves.length,
-        from: pathname + search, flipped: game.user_color === 'black' })}>
+      <Link key={game.id} to={gamePath(game.id)} state={{ returnTo: pathname + search, botName: name }}>
         <span>{displayDate(game.date)} · {t(game.user_color === 'white' ? 'game.whitePieces' : 'game.blackPieces')}</span>
         <b>{game.result === '1/2-1/2' ? '½–½' : game.result} ›</b>
       </Link>
@@ -54,6 +53,6 @@ export function BotHistory({ id, name }: { id: string; name: string }) {
   const [offset, setOffset] = useState(0);
   return <details className="bot-more bot-history" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>{t('lobby.history', { name })}</summary>
-    {open && <Games key={offset} id={id} offset={offset} change={setOffset} />}
+    {open && <Games key={offset} id={id} name={name} offset={offset} change={setOffset} />}
   </details>;
 }

@@ -9,7 +9,7 @@ import { EmptyVerdict, MoveVerdict } from './workspace/MoveVerdict';
 import { CursorRook } from './CursorRook';
 import { Segments } from './Segments';
 import { HeatLegend, Playback, PlanningToolbar, PlayerStrip, type PlayerInfo } from './workspace/Parts';
-import { darkTable, MoveStrip, PhoneHead, type PhoneHeadProps } from './workspace/PhoneParts';
+import { darkTable, FLIP_ICON, MoveStrip, PhoneHead, type PhoneHeadProps } from './workspace/PhoneParts';
 import { NavIcon } from './NavIcon';
 import { usePhone } from '../hooks/usePhone';
 import { useEngine, usePosition } from '../hooks/useChess';
@@ -25,8 +25,20 @@ import type { AnalyzedMove, BoardState, Color, LessonMark, Move } from '../types
 
 function focusVerdict() {
   const verdict = document.querySelector<HTMLElement>('.move-verdict');
-  verdict?.focus({ preventScroll: true });
-  verdict?.scrollIntoView?.({ block: 'nearest' });
+  if (!verdict) return;
+  verdict.focus({ preventScroll: true });
+  // A full comparison can be taller than the phone. Keep the board and the
+  // explanation together instead of scrolling past them to the last variation.
+  const phone = verdict.closest('.phone-workspace');
+  if (phone) {
+    const head = verdict.querySelector('.verdict-head')?.getBoundingClientRect();
+    const dock = phone.querySelector('.phone-dock')?.getBoundingClientRect();
+    if (head && dock && head.bottom > dock.top) {
+      phone.querySelector('.phone-board')?.scrollIntoView?.({ block: 'start' });
+    }
+    return;
+  }
+  verdict.scrollIntoView?.({ block: 'nearest' });
 }
 
 export type WorkspaceMode = 'replay' | 'explore' | 'play';
@@ -161,6 +173,9 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const tabs: PanelTab[] = mode === 'replay' ? [...(summary ? ['summary' as const] : []), 'moves', 'engine'] : [];
   const tabbed = tabs.length > 1;
   const activeTab = tabs.includes(tab) ? tab : 'moves';
+  useLayoutEffect(() => {
+    if (phone && mode === 'replay') document.scrollingElement?.scrollTo?.(0, 0);
+  }, [phone, mode, activeTab]);
   const shownTab = (name: PanelTab) => !tabbed || activeTab === name;
   // An asynchronous recap must not take the panel back after the player has chosen a tab.
   const choseTab = useRef(false);
@@ -386,9 +401,9 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             <div className="board-heading-actions">
               {headerActions}
               {mode === 'explore' && (
-                <div id="explore-visuals"><button id="heat-toggle" type="button" aria-pressed={showHeat} onClick={() => squareControl.set(!showHeat)}>◉ {t('heat.toggle')}</button></div>
+                <div id="explore-visuals"><button id="heat-toggle" type="button" aria-pressed={showHeat} onClick={() => squareControl.set(!showHeat)}>{t('heat.toggle')}</button></div>
               )}
-              <button className="icon-button" id="flip" type="button" title={t('workspace.flipTitle')} aria-label={t('workspace.flip')} onClick={onFlip}>⇅</button>
+              <button className="icon-button" id="flip" type="button" title={t('workspace.flipTitle')} aria-label={t('workspace.flip')} onClick={onFlip}>{FLIP_ICON}</button>
             </div>
           </div>
         )}

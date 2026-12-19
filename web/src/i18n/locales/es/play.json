@@ -111,7 +111,7 @@
     "explorePosition": "Explora la posición",
     "exportTorre": "Exportar datos",
     "exportTorreTitle": "Descarga la partida y los tiempos registrados en un archivo .torre.json",
-    "returnToLive": "Regresa a la posición actual ↩",
+    "returnToLive": "Regresa a la posición actual",
     "seeResult": "Ver resultado",
     "rematch": "Venganza",
     "confirmResign": "Sí, abandona",
@@ -251,14 +251,14 @@
   },
   "explore": {
     "back": {
-      "arena": "Volver a la Arena ↩",
-      "bots": "Volver a los bots ↩",
-      "coach": "Volver al entrenador ↩",
-      "play": "Volver al juego ↩",
-      "games": "Volver a la repetición ↩",
-      "train": "Volver al entrenamiento ↩",
-      "insights": "Volver a los análisis ↩",
-      "home": "Volver al inicio ↩"
+      "arena": "Volver a la Arena",
+      "bots": "Volver a los bots",
+      "coach": "Volver al entrenador",
+      "play": "Volver al juego",
+      "games": "Volver a la repetición",
+      "train": "Volver al entrenamiento",
+      "insights": "Volver a los análisis",
+      "home": "Volver al inicio"
     },
     "loading": "Preparando la posición…",
     "white": "Blancas",
@@ -268,7 +268,7 @@
     "checking": "Verificando la jugada…",
     "gamePaused": "El juego está pausado.",
     "exploringCopy": "Explorando una copia.",
-    "resetLine": "Restablecer línea ↩"
+    "resetLine": "Restablecer línea"
   },
   "legend": {
     "kind_one": "leyenda · {{games}} partida",

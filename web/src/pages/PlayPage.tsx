@@ -16,7 +16,7 @@ import { botMove, coachCheck, playMove, type MoveJudgement } from '../hooks/useC
 import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
 import { badgeImage, TIER_NAMES, type AwardGain } from '../lib/awards';
-import { explorePath } from '../lib/routes';
+import { explorePath, gamePath } from '../lib/routes';
 import { loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
 import { keepEventBot } from '../lib/events';
 import { eventTitle, liveEvent } from '../data/collections';
@@ -39,7 +39,7 @@ import { MomentButton, SecondChance, type Moment } from '../components/bots/Seco
 import { TurningPoint, type ReviewPoint } from '../components/bots/TurningPoint';
 import { exportPlay } from '../lib/gameExport';
 import { playPgn } from '../lib/playPgn';
-import { PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
+import { FLIP_ICON, PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
 import { useShare } from '../hooks/useShare';
 import { ShareButton } from '../components/ShareButton';
 
@@ -287,7 +287,8 @@ export function PlayPage() {
     const yourLast = game.moves.length - (turn === game.playerColor ? 2 : 1);
     if (yourLast < 0) return;
     const moves = game.moves.slice(0, yourLast);
-    update({ ...game, moves, result: null, resigned: false, rewarded: false, takebacks: (game.takebacks ?? 0) + 1,
+    setSavedId(null);
+    update({ ...game, moves, gameId: undefined, result: null, resigned: false, rewarded: false, takebacks: (game.takebacks ?? 0) + 1,
       botNotes: (game.botNotes ?? []).filter(n => n.ply <= moves.length) });
     setCursor(moves.length);
     setResultOpen(false);
@@ -353,11 +354,12 @@ export function PlayPage() {
   </>;
   const leave = () => { clearPlay(); navigate('/play/bots'); };
   const explorePosition = explorePath({ fen: game.initialFen, moves: game.moves.slice(0, cursor).map(m => m.uci), base: cursor, from: '/play', flipped });
+  const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
   // Keep the live game controls within thumb reach.
   const phoneActions = result ? <>
     <PhoneAction icon="trophy" label={t('game.seeResult')} tone="primary" onClick={() => setResultOpen(true)} />
     <PhoneAction icon="repeat" label={t('game.rematch')} onClick={rematch} />
-    <PhoneAction icon="search" label={t('phone.review')} to={explorePath({ fen: game.initialFen, moves: game.moves.map(m => m.uci), base: game.moves.length, from: '/play', flipped })} />
+    {review && <PhoneAction icon="search" label={t('phone.review')} {...review} />}
     <PhoneAction icon="plus" label={t('phone.new')} onClick={() => navigate('/play/bots')} />
   </> : confirmResign ? <>
     <PhoneAction icon="back" label={t('game.keepPlaying')} onClick={() => setConfirmResign(false)} />
@@ -377,7 +379,7 @@ export function PlayPage() {
     <>
       {!phone && <TopbarSlot slot="tools">
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
-          onClick={() => setFlipped(!flipped)}>⇅</button>
+          onClick={() => setFlipped(!flipped)}>{FLIP_ICON}</button>
         <MoreMenu label={t('games:game.more')}>
           <Link role="menuitem" id="explore-position" to={explorePosition}>{t('game.explorePosition')}</Link>
           <button type="button" role="menuitem" disabled={exporting || busy} title={t('game.exportTorreTitle')}
@@ -445,7 +447,7 @@ export function PlayPage() {
           </details>
         </>}
         panelBottom={(engineError || !engineAvailable) ? (
-          <div className="coach-note"><span>✧</span><div>
+          <div className="coach-note"><div>
             <strong id="note-title">{t('game.engineUnavailable')}</strong>
             <p id="note-body">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
               <button type="button" className="text-button icon-text" onClick={() => setEngineError(false)}><img src="art/ui3d/retry.webp" alt="" width="18" height="18" />{t('game.retry')}</button></p>
@@ -458,7 +460,7 @@ export function PlayPage() {
           improved={improved} kept={kept} gains={gains} onRematch={rematch} onRetry={retryFrom} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')}
           share={savedId ? <ShareButton sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
             text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton> : undefined}
-          reviewTo={explorePath({ fen: game.initialFen, moves: game.moves.map(m => m.uci), base: game.moves.length, from: '/play', flipped })} />
+          review={review} />
       )}
     </>
   );
@@ -478,11 +480,11 @@ function OpponentCard({ bot, elo, mode, welcome }: { bot: Bot; elo?: number; mod
   );
 }
 
-function ResultDialog({ open, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, reviewTo, share, onReview, rival, unlocked }: {
+function ResultDialog({ open, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, onReview, rival, unlocked }: {
   onReview: (point: ReviewPoint | Moment) => void; rival: string | null; unlocked: RivalMode | null;
   open: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; termination: string | null;
   improved: boolean; kept: { event: string; count: number; need: number; crest: boolean } | null; gains: AwardGain[]; onRetry: (fen: string) => void; onCopyPgn: () => void;
-  onRematch: () => void; onLobby: () => void; reviewTo: string;
+  onRematch: () => void; onLobby: () => void; review: { to: string; state: { returnTo: string; botName: string } } | null;
   /** Sharing the game, once it is saved. */
   share?: ReactNode;
 }) {
@@ -514,7 +516,15 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
         {game.coached ? <p className="result-practice">{t('coach.practiceGame', { count: game.takebacks ?? 0 })}</p> : <>
           <Stars count={stars} size={54} animate />
           <ul className="result-goals">
-            {goals.map(goal => <li key={goal.label} className={goal.earned ? 'earned' : ''}><span aria-hidden="true">{goal.earned ? '★' : '☆'}</span>{goal.label}</li>)}
+            {goals.map(goal => (
+              <li key={goal.label} className={goal.earned ? 'earned' : ''}>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill={goal.earned ? 'currentColor' : 'none'}
+                  stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                  <path d="m12 2 3 6.5 7 .9-5.1 5 1.3 7.1L12 18l-6.2 3.5 1.3-7.1-5.1-5 7-.9z" />
+                </svg>
+                {goal.label}
+              </li>
+            ))}
           </ul>
         </>}
         {outcome === 'draw' && termination && <DrawRule termination={termination} onNavigate={onClose} />}
@@ -542,7 +552,7 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
         <div className="result-actions">
           <button type="button" className="button primary" onClick={onRematch}>{t('result.rematch')}</button>
           {isBoss && <Link className="button" to="/story" onClick={onClose}>{story('page.return')}</Link>}
-          <Link className="button" to={reviewTo} onClick={onClose}>{t('result.review')}</Link>
+          {review && <Link className="button" {...review} onClick={onClose}>{t('result.review')}</Link>}
           <button type="button" className="button" onClick={onCopyPgn}>{t('game.copyPgn')}</button>
           {share}
           <button type="button" className="button" onClick={onLobby}>{t('result.anotherOpponent')}</button>

@@ -111,7 +111,7 @@
     "explorePosition": "Explore position",
     "exportTorre": "Export game data",
     "exportTorreTitle": "Download this game and recorded thinking times as a .torre.json file",
-    "returnToLive": "Return to current position ↩",
+    "returnToLive": "Return to current position",
     "seeResult": "See result",
     "rematch": "Rematch",
     "confirmResign": "Yes, resign",
@@ -251,14 +251,14 @@
   },
   "explore": {
     "back": {
-      "arena": "Back to Arena ↩",
-      "bots": "Back to bots ↩",
-      "coach": "Back to Coach ↩",
-      "play": "Back to game ↩",
-      "games": "Back to replay ↩",
-      "train": "Back to training ↩",
-      "insights": "Back to insights ↩",
-      "home": "Back home ↩"
+      "arena": "Back to Arena",
+      "bots": "Back to bots",
+      "coach": "Back to Coach",
+      "play": "Back to game",
+      "games": "Back to replay",
+      "train": "Back to training",
+      "insights": "Back to insights",
+      "home": "Back home"
     },
     "loading": "Setting up the position…",
     "white": "White",
@@ -268,7 +268,7 @@
     "checking": "Checking the move…",
     "gamePaused": "Game paused",
     "exploringCopy": "Exploring a copy",
-    "resetLine": "Reset line ↩"
+    "resetLine": "Reset line"
   },
   "legend": {
     "kind_one": "legend · {{games}} game",

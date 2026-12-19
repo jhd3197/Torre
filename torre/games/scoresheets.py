@@ -15,7 +15,7 @@ def bot_key(game_id):
     return hashlib.sha256(str(game_id).encode()).hexdigest()[:24]
 
 
-def _bot_pgn(row):
+def bot_pgn(row):
     """Rebuild a saved bot game's scoresheet, including a nonstandard starting board."""
     board = chess.Board(row.get('initialFen') or chess.STARTING_FEN)
     moves = row.get('moves')
@@ -57,7 +57,7 @@ def library_pgn(data_dir):
             for row in rows:
                 if not isinstance(row, dict):
                     raise ValueError('Invalid game record.')
-                text = row.get('pgn') if name == 'games.jsonl' else _bot_pgn(row)
+                text = row.get('pgn') if name == 'games.jsonl' else bot_pgn(row)
                 if not isinstance(text, str) or not text.strip():
                     raise ValueError('Missing scoresheet.')
                 output.write(text.rstrip('\r\n').encode('utf-8'))

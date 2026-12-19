@@ -12,7 +12,7 @@ import { CursorRook } from '../CursorRook';
 import { api } from '../../lib/api';
 import { GRADE_INFO, gradeIcon, gradeOf, isBadge } from '../../lib/grades';
 import { describeEval, scoreLabel, startPly } from '../../lib/format';
-import { whyItWorks } from '../../lib/whyItWorks';
+import { VerdictText } from './VerdictText';
 import type { AnalyzedMove, Color, EngineLine, Move } from '../../types';
 
 const ROWS = 4; // the engine's top three and the move played: the verdict keeps this height on every move
@@ -75,7 +75,6 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
 }) {
   const { t } = useTranslation('board');
   const grade = gradeOf(judged);
-  const info = GRADE_INFO[grade];
   const slipped = !!judged.class;
   const [bestSan, setBestSan] = useState<string | null>(null);
 
@@ -108,11 +107,13 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   } });
   const outcomes = new Set(comparison.flatMap(({ line }) => line ? [describeEval(line)] : []));
   const better = rank >= 0 ? rank : after ? picks.filter(line => forMover(line, moverWhite) > forMover(after, moverWhite)).length : picks.length;
-  const why = whyItWorks(t, {
+  const mateReply = after?.moves[0];
+  const preferred = picks.length ? (focused && slipped && rank !== 0 ? picks[0].moves[0] : null) : bestSan;
+  const context = {
     grade, picks, moverWhite, played, judged,
     before: cachedBoard(initialFen, moves, cursor - 1), after: cachedBoard(initialFen, moves, cursor),
     previous: cursor > 1 ? moves[cursor - 2] : undefined, earlier: cursor > 1 ? cachedBoard(initialFen, moves, cursor - 2) : undefined,
-  });
+  };
 
   // Without review lines, name the better move from the saved best move instead.
   useEffect(() => {
@@ -121,7 +122,9 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
     const controller = new AbortController();
     const line = [...moves.slice(0, cursor - 1).map(m => m.uci), bestUci];
     api<{ moves: Move[] }>('api/line', { initialFen, moves: line }, controller.signal)
-      .then(result => { if (result.moves.length === line.length) setBestSan(result.moves.at(-1)!.san); }, () => {});
+      .then(result => {
+        if (!controller.signal.aborted && result?.moves.length === line.length) setBestSan(result.moves.at(-1)!.san);
+      }, () => {});
     return () => controller.abort();
   }, [initialFen, moves, cursor, bestUci, slipped, picks.length]);
 
@@ -132,16 +135,15 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           <img src={gradeIcon(grade)} alt="" width="36" height="36" />
         </BadgeHelp>
         <div>
-          <strong>{t('verdict.is', { number, san: judged.san, grade: info.label })}</strong>
-          <p>{why ?? info.message}</p>
+          <VerdictText number={number} san={judged.san} context={context} mateReply={played && slipped ? mateReply : undefined} />
           {judged.novel && grade !== 'novel' && (
             <p><BadgeHelp grade="novel"><img src={gradeIcon('novel')} alt="" width="16" height="16" /></BadgeHelp> {GRADE_INFO.novel.message}</p>
           )}
           {(picks.length > 0 || slipped) && (
             <p className="verdict-better">
-              {picks.length > 0
-                ? <>{rank >= 0 ? t('verdict.pick', { rank: rank + 1 }) : t('verdict.better', { count: better })}{' '}</>
-                : bestSan ? <><Trans t={t} i18nKey="verdict.preferred" values={{ san: bestSan }} components={{ b: <b /> }} />{' '}</> : null}
+              {preferred
+                ? <><Trans t={t} i18nKey="verdict.preferred" values={{ san: preferred }} components={{ b: <b /> }} />{' '}</>
+                : picks.length > 0 && <>{rank >= 0 ? t('verdict.pick', { rank: rank + 1 }) : t('verdict.better', { count: better })}{' '}</>}
               {slipped && <button type="button" className="text-button" aria-label={t('verdict.showBefore')} title={t('verdict.showBefore')}
                 onClick={() => onGo(cursor - 1)}>{t('verdict.seeBefore')}</button>}
             </p>
@@ -150,7 +152,11 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
         {voice && (
           <button type="button" className="icon-button verdict-voice" aria-pressed={voice.on} onClick={voice.onToggle}
             title={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')} aria-label={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')}>
-            {voice.on ? '🔊' : '🔇'}
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path d={voice.on ? 'M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12' : 'm16 10 5 5m0-5-5 5'} />
+            </svg>
           </button>
         )}
         {action}

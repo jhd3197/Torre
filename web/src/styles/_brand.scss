@@ -200,14 +200,15 @@
   align-items: center;
   justify-content: center;
 }
-.result-goals li span {
+.result-goals li svg {
+  flex: none;
   color: $sand-300;
 }
 .result-goals li.earned {
   color: var(--ink);
   font-weight: 650;
 }
-.result-goals li.earned span {
+.result-goals li.earned svg {
   color: var(--brand-gold);
 }
 .result-best {

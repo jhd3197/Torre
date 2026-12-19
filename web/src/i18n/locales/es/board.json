@@ -207,6 +207,7 @@
   "pendingHint": "Esta jugada no tiene revisión. Activa el análisis para calificarla.",
   "is": "{{number}} {{san}} es {{grade}}",
   "preferred": "Stockfish prefería <b>{{san}}</b>.",
+  "mateReply": "Después de {{san}}, {{reply}} es jaque mate.",
   "showBefore": "Mostrar la posición anterior",
   "seeBefore": "Ver antes",
   "accuracy": "Precisión de la jugada {{value}}%",

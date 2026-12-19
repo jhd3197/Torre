@@ -48,17 +48,44 @@ test('opponent history loads on demand and preserves side, moves and a return li
   const server = fakeServer();
   const game = { id: 'prior', date: '2026.05.21', user_color: 'black', result: '0-1', initialFen: START, moves: ['e2e4', 'e7e5'] };
   server.on('api/played/history?bot=granny-rose&offset=0', () => ({ games: [game], total: 1 }));
-  renderAt('/play/bots/always?bot=granny-rose');
+  const { location } = renderAt('/play/bots/always?bot=granny-rose');
   const history = await screen.findByText('Your games with Granny Rose');
   expect(server.calls.some(c => c.path.includes('played/history'))).toBe(false);
   fireEvent.click(history);
   const replay = await screen.findByRole('link', { name: /2026 .*Black pieces/ });
-  const url = new URL(replay.getAttribute('href')!, 'https://local.test');
-  expect(url.pathname).toBe('/explore');
-  expect(url.searchParams.get('from')).toBe('/play/bots/always?bot=granny-rose');
-  expect(url.searchParams.get('moves')).toBe('e2e4,e7e5');
-  expect(url.searchParams.get('side')).toBe('black');
   expect(server.calls.some(c => c.path === 'api/engine')).toBe(false);
+  server.on('api/games/prior', () => ({
+    initialFen: game.initialFen, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }],
+    headers: { Result: game.result }, record: { id: game.id, user_color: game.user_color, type: 'studio' },
+  }));
+  fireEvent.click(replay);
+  expect(await screen.findByRole('button', { name: /Move 1: e5/ })).toBeVisible();
+  expect(location().pathname).toBe('/games/prior');
+  expect(screen.getByRole('link', { name: /‹ Bots/ })).toHaveAttribute('href', '/play/bots/always?bot=granny-rose');
+  expect(document.querySelector('#bottom-name')).toHaveTextContent('You');
+});
+
+test('phone review opens your graded moves even before the game save succeeds', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const server = serveMoves();
+  server.on('api/played', () => new Promise(() => {}));
+  savePlay({ initialFen: START, moves: [{ uci: 'd2d4', san: 'd4' }, { uci: 'd7d5', san: 'd5' }],
+    playerColor: 'white', result: '0-1', resigned: true, level: 4, botId: 'granny-rose' });
+  const { location } = renderAt('/play');
+  const review = await screen.findByRole('link', { name: 'Review the game' });
+  const path = '/games/' + loadPlay()?.gameId;
+  expect(review).toHaveAttribute('href', path);
+  expect(document.querySelector('.phone-actions a[href^="/games/"]')).toHaveAttribute('href', path);
+  fireEvent.click(review);
+  const row = await screen.findByRole('button', { name: /Move 1: d4/ });
+  expect(document.querySelector('.phone-summary')).toContainElement(row);
+  expect(document.querySelector('.phone-head a')).toHaveAttribute('href', '/play');
+  expect(document.querySelector('#heat-toggle')).toBeNull();
+  expect(screen.queryByText('Game paused')).toBeNull();
+  fireEvent.click(row);
+  await waitFor(() => expect(location().pathname).toBe(path + '/1'));
+  expect(document.querySelector('.phone-verdict .move-verdict')).toHaveTextContent('d4');
+  expect(document.querySelector('.phone-playback')).toBeVisible();
 });
 
 test('a character bot is playable and plays at its rating', async () => {

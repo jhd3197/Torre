@@ -81,9 +81,12 @@ export function RookSpeaker({ lines, pose = 'wave', autoKey, rate, size = 120, c
           ))}
         </p>
         <div className="rook-speaker-actions">
-          <button type="button" className={`text-button rook-speaker-listen${blocked ? ' is-waiting' : ''}`} aria-pressed={speaking}
+          <button type="button" className={`text-button icon-text rook-speaker-listen${blocked ? ' is-waiting' : ''}`} aria-pressed={speaking}
             onClick={() => (speaking ? stop() : play())}>
-            {speaking ? `■ ${t('speaker.stop')}` : blocked ? `▶ ${t('speaker.tap')}` : `▶ ${t('speaker.listen')}`}
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              {speaking ? <rect x="3" y="3" width="10" height="10" rx="2" /> : <path d="M4 2.7a.8.8 0 0 1 1.2-.7l9 5.3a.8.8 0 0 1 0 1.4l-9 5.3a.8.8 0 0 1-1.2-.7z" />}
+            </svg>
+            {t(speaking ? 'speaker.stop' : blocked ? 'speaker.tap' : 'speaker.listen')}
           </button>
           {children}
         </div>

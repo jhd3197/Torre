@@ -7,7 +7,7 @@ from pathlib import Path
 
 from torre.ai import runtime
 from torre.learning import achievements
-from torre.games import arena
+from torre.games import arena, scoresheets
 from torre.coaching import coach_home
 from torre.analysis import engines
 from torre.analysis import game_stats
@@ -50,9 +50,15 @@ def _by_id(path):
 
 
 def game_record(game_id):
-    """The archived game with this id, or None."""
+    """Open imported and played games through the same review and export APIs."""
     found = jsonio.cached(DATA_DIR / 'games.jsonl', _by_id).get(game_id)
-    return found[0] if found else None
+    if found:
+        return found[0]
+    played = jsonio.cached(DATA_DIR / 'played.jsonl', _by_id).get(game_id)
+    if not played:
+        return None
+    row = played[0]
+    return {**game_stats.normalize_game(row), 'pgn': scoresheets.bot_pgn(row), 'plies': len(row['moves'])}
 
 
 def analysis_record(game_id, scoring_version=None):

@@ -67,6 +67,52 @@ describe('Coach stats', () => {
     expect(screen.getAllByText('Analyzed games in this range').length).toBeGreaterThan(0);
   });
 
+  test('the review board, move explanation and full review link follow every ply', async () => {
+    const server = fakeServer();
+    const start = { fen: '1n3rk1/7p/1p2p3/R2p1pp1/3P4/p3P1P1/7P/1R4K1', cp: 249,
+      best: { san: 'Rxb6', uci: 'b1b6' }, alternative: { cp: 0 } };
+    const played = { fen: '1n3rk1/7p/1R2p3/R2p1pp1/3P4/p3P1P1/7P/6K1', cp: 286,
+      grade: 'great', san: 'Rxb6', uci: 'b1b6', number: 34, best: { san: 'Nd7', uci: 'b8d7' } };
+    const actual = { fen: '1n3rk1/7p/1R2p3/R2p1pp1/3P4/4P1P1/p6P/6K1', cp: 389,
+      grade: 'mistake', class: 'mistake', san: 'a2', uci: 'a3a2', number: 34 };
+    const next = { fen: '1n3rk1/R6p/1R2p3/3p1pp1/3P4/4P1P1/p6P/6K1', san: 'Ra7', uci: 'a5a7', number: 35 };
+    const last = { fen: '1n3rk1/R6p/1R2p3/3p1pp1/3P4/4P1P1/7P/q5K1', san: 'a1=Q+', uci: 'a2a1q', number: 35, grade: 'best' };
+    const item = { id: 'rook', color: 'white', opponent: 'Duke', ply: 1, number: 34, san: 'Rxb6',
+      before: start, played, actual, timeline: [start, played, actual, next, last],
+      reply: { fen: '5rk1/3n3p/1R2p3/R2p1pp1/3P4/p3P1P1/7P/6K1', san: 'Nd7', uci: 'b8d7', number: 34, projected: true } };
+    server.on('api/insights', () => ({ ...INSIGHTS, grades: { great: 1 } }));
+    server.on(/^api\/insights\/moves/, () => ({ total: 1, offset: 0, limit: 5, examples: [item] }));
+    renderAt('/coach/progress?grade=great');
+    const modal = within(await screen.findByRole('dialog'));
+    const slider = await modal.findByRole('slider');
+    const verdict = document.querySelector('#move-examples .example-verdict')!;
+    const board = document.querySelector('#move-examples #board')!;
+    expect(board.querySelector('[data-square=b6] .grade-great')).toBeVisible();
+    expect(verdict).toHaveTextContent('White captured the pawn on b6 with the rook from b1.');
+    expect(verdict).toHaveTextContent(/next best loses \d+%/);
+    fireEvent.click(modal.getByRole('button', { name: 'Next move' }));
+    expect(verdict).toHaveTextContent('34… a2 is a mistake');
+    expect(verdict).toHaveTextContent('Black’s winning chances fell');
+    expect(verdict).toHaveTextContent('Stockfish preferred Nd7');
+    expect(board.querySelector('[data-square=a2] .grade-mistake')).toBeVisible();
+    expect(modal.getByRole('link')).toHaveAttribute('href', '/games/rook/2');
+    fireEvent.change(slider, { target: { value: '3' } });
+    expect(board.querySelector('.grade-mark')).toBeNull();
+    expect(verdict).toHaveTextContent('White moved the rook from a5 to a7.');
+    fireEvent.change(slider, { target: { value: '4' } });
+    expect(verdict).toHaveTextContent('The pawn promoted to queen. Check.');
+    expect(board.querySelector('[data-square=g1]')).toHaveClass('check');
+    expect(modal.getByRole('link')).toHaveAttribute('href', '/games/rook/4');
+    fireEvent.change(slider, { target: { value: '0' } });
+    expect(verdict).toHaveTextContent('White to move.');
+    expect(modal.getByRole('link')).toHaveAttribute('href', '/games/rook/0');
+    fireEvent.click(modal.getByRole('button', { name: 'Best reply Nd7' }));
+    expect(verdict).toHaveTextContent('Engine line');
+    expect(board.querySelector('.grade-mark')).toBeNull();
+    expect(modal.getByRole('link')).toHaveAttribute('href', '/games/rook/1');
+    expect(server.calls.some(call => ['api/engine', 'api/line', 'api/review'].includes(call.path))).toBe(false);
+  });
+
   test('scrubbing a black badge keeps White scores, real replies and projections distinct', async () => {
     const server = fakeServer();
     const start = { fen: '8/8/8/8/8/8/8/8', cp: 0 };

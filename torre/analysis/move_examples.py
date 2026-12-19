@@ -71,15 +71,36 @@ def _projection(board, move, score):
     return {**position, **score, 'projected': True}
 
 
-def _timeline(board, moves, evals):
+def _timeline(board, moves, evals, record, contextual):
     """Replay saved positions once. Moving the cursor needs no engine or API calls."""
     cursor = board.copy(stack=False)
+    grades = record.get('move_grades') or []
+    # Older analyses may only have grades for the player's own moves.
+    legacy = {m['ply']: m for m in analyze.review_moves(record)} if len(grades) != len(moves) else {}
+    alternatives = record.get('alternatives') or []
     result = [{'fen': cursor.board_fen(), **_score(evals, 0)}]
     for ply, move in enumerate(moves, 1):
         number = cursor.fullmove_number
+        best = _best(record, ply - 1, cursor)
+        if best:
+            result[-1]['best'] = {'uci': best.uci(), 'san': cursor.san(best)}
         san = cursor.san_and_push(move)
-        result.append({'fen': cursor.board_fen(), 'uci': move.uci(), 'san': san,
-                       'number': number, **_score(evals, ply)})
+        position = {'fen': cursor.board_fen(), 'uci': move.uci(), 'san': san,
+                    'number': number, **_score(evals, ply)}
+        judged = grades[ply - 1] if len(grades) == len(moves) else legacy.get(ply)
+        if judged and judged.get('san', san) == san:
+            position['grade'] = scoring.grade(judged, badges=contextual)
+            for key in ('class', 'trap', 'mobility', 'tactical_reply'):
+                if judged.get(key):
+                    position[key] = judged[key]
+            if position['grade'] == 'brilliant':
+                # The review checks whether a cheaper piece can take the sacrifice.
+                position['control'] = {chess.square_name(move.to_square): {
+                    chess.COLOR_NAMES[color]: [chess.square_name(s) for s in cursor.attackers(color, move.to_square)]
+                    for color in chess.COLORS}}
+            if position['grade'] == 'great' and len(alternatives) == len(moves):
+                result[-1]['alternative'] = _score(alternatives, ply - 1)
+        result.append(position)
     outcome = cursor.outcome()
     if outcome:
         result[-1]['result'] = outcome.result()
@@ -110,7 +131,7 @@ def _reason(grade, board, played, after, reply):
     return None
 
 
-def _example(game, record, ply, san, grade):
+def _example(game, record, ply, san, grade, contextual=True):
     item = {'id': game['id'], 'date': game.get('date'), 'opponent': game.get('opponent'),
             'color': game.get('user_color'), 'ply': ply, 'san': san}
     parsed = parse_game(game)
@@ -122,7 +143,7 @@ def _example(game, record, ply, san, grade):
     evals = record.get('evals') or []
     if len(evals) != len(moves) + 1:
         evals = []
-    timeline = _timeline(board, moves, evals)
+    timeline = _timeline(board, moves, evals, record, contextual)
     for move in moves[:ply - 1]:
         board.push(move)
     played = moves[ply - 1]
@@ -152,4 +173,4 @@ def page(folder, grade, days, contextual, offset):
     matches = index.get(grade, [])
     return {'counts': {key: len(rows) for key, rows in index.items()}, 'total': len(matches),
             'offset': offset, 'limit': PAGE_SIZE,
-            'examples': [_example(*row, grade) for row in matches[offset:offset + PAGE_SIZE]]}
+            'examples': [_example(*row, grade, contextual) for row in matches[offset:offset + PAGE_SIZE]]}

@@ -1160,6 +1160,89 @@ $replay: 'body[data-mode="replay"]';
   font-size: $fs-xs;
   color: $lobby-muted;
 }
+#{$replay} .review-expand {
+  min-height: 44px;
+  align-self: center;
+}
+
+// Leave room for the move explanation above the sticky playback controls.
+#{$replay} .phone-workspace {
+  @media (max-height: 700px) {
+    .phone-summary { gap: 10px; }
+    .result-banner {
+      flex-direction: row;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 10px 12px;
+      strong { font-size: $fs-xl; }
+    }
+    .accuracy-card {
+      gap: 2px;
+      padding: 8px 12px;
+      b { font-size: $fs-3xl; }
+    }
+    .key-moment { padding-block: 7px; }
+  }
+  .game-recap-rooky {
+    gap: 12px;
+    .mascot { width: clamp(54px, 19vw, 96px); height: auto; }
+    .rook-speaker-actions > * {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+  .player {
+    gap: 8px;
+    min-height: 0;
+    > div {
+      min-width: 0;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      strong, small {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      strong { font-size: $fs-md; }
+      small { font-size: $fs-xs; }
+    }
+  }
+  .player-avatar, .player-avatar img {
+    width: 26px;
+    height: 26px;
+  }
+  .phone-board {
+    width: min(100%, max(280px, calc(100svh - 342px)));
+    align-self: center;
+  }
+  .move-verdict {
+    margin: 0;
+    padding: 12px;
+    .verdict-head {
+      align-items: flex-start;
+      gap: 8px;
+      > div { min-height: 0; }
+      strong, p:not(.verdict-better), .verdict-better {
+        display: block;
+        white-space: normal;
+        overflow: visible;
+      }
+    }
+    &:not(.verdict-idle) .verdict-picks .blank { display: none; }
+  }
+  .review-lines__row {
+    grid-template-columns: 1fr auto;
+    > div {
+      grid-area: 2 / 1 / 3 / -1;
+      margin-block: 4px;
+      button { min-height: 40px; padding-inline: 9px; }
+    }
+    small { grid-column: 1 / -1; }
+  }
+}
 #{$replay} .game-opening p {
   margin: 0;
 }

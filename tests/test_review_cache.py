@@ -83,6 +83,37 @@ class ReviewCache(unittest.TestCase):
                 start.assert_not_called()
             self.assertEqual(len(self.path.read_text().splitlines()), 1)
 
+    def test_finished_bot_game_opens_and_saves_the_matching_review(self):
+        payload = {**self.payload, 'gameId': 'played', 'botId': 'granny-rose',
+                   'playerColor': 'black', 'resigned': True, 'result': '1-0'}
+        path = SimpleNamespace(path='/api/games/played')
+        with patch.object(appdata, 'DATA_DIR', self.folder):
+            self.assertIsNone(appdata.game_record('played'))
+            self.assertTrue(api_board.record_played(payload))
+            detail = api_games.game_detail(path)
+            self.assertEqual(detail['headers']['White'], 'granny-rose')
+            self.assertEqual(detail['headers']['Termination'], 'Resignation')
+            self.assertEqual(detail['record']['user_color'], 'black')
+            self.assertEqual(detail['record']['user_result'], 0)
+            self.assertEqual([m['san'] for m in detail['moves']], ['e4', 'e5'])
+            self.assertIsNone(detail['analysis'])
+            board = chess.Board()
+            positions = []
+            for uci in [*payload['moves'], 'g1f3']:
+                positions.append({'lines': [{'cp': 30, 'moves': [board.san(chess.Move.from_uci(uci))],
+                                             'uci': [uci]}], 'best': uci})
+                board.push_uci(uci)
+            key = review_cache.game_key(board.root(), board.move_stack[:2])
+            review_cache.save(self.folder, key, 'review-150ms', positions)
+            self.assertFalse(api_board._save_review({**payload, 'moves': ['d2d4']}))
+            self.assertTrue(api_board.review(SimpleNamespace(payload=payload))['saved'])
+            reviewed = api_games.game_detail(path)
+            self.assertEqual(reviewed['analysis']['moves'][0]['san'], 'e5')
+            self.assertEqual(len(reviewed['analysis']['move_grades']), 2)
+            self.assertIsNotNone(reviewed['analysis']['accuracy'])
+            self.assertIsNotNone(reviewed['phases']['opening']['you'])
+            self.assertEqual(self.games.read_text().strip(), json.dumps(self.game))
+
     def test_cache_rejects_changed_or_incomplete_data(self):
         review_cache.save(self.folder, 'game', 'profile', [{'best': 'e2e4'}])
         self.assertIsNone(review_cache.load(self.folder, 'game', 'other', 1))

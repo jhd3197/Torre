@@ -3,7 +3,7 @@
 // close an excellent move came to the engine's. Everything comes from the review's lines and boards.
 import type { TFunction } from 'i18next';
 import { hangsAt, sacrificeOf } from './commentary';
-import { winPct, WIN_CEILING_CP } from './grades';
+import { moverWin } from './grades';
 import type { BoardState, EngineLine, Grade, Move, MoveGrade } from '../types';
 
 export interface WorksContext {
@@ -11,6 +11,8 @@ export interface WorksContext {
   judged?: Pick<MoveGrade, 'trap' | 'mobility' | 'tactical_reply'>;
   /** The review's top lines in the position before the move, best first. */
   picks: EngineLine[];
+  /** Archives can retain the runner-up score without the line itself. */
+  alternative?: Pick<EngineLine, 'cp' | 'mate'>;
   moverWhite: boolean;
   played?: Move;
   /** The boards before and after the move. */
@@ -19,12 +21,6 @@ export interface WorksContext {
   /** The opponent's last move and the board before it (for a miss). */
   previous?: Move;
   earlier?: BoardState;
-}
-
-/** A line's win% for the side that moved. */
-function moverWin(line: EngineLine, white: boolean) {
-  const cp = line.mate != null ? Math.sign(line.mate) * WIN_CEILING_CP : Math.max(-WIN_CEILING_CP, Math.min(WIN_CEILING_CP, line.cp));
-  return winPct(white ? cp : -cp);
 }
 
 /** The reason for a great, brilliant, miss, forced or excellent move, or null when there is none to give. */
@@ -40,8 +36,9 @@ export function whyItWorks(t: TFunction<'board'>, ctx: WorksContext): string | n
     case 'hasty':
       return judged?.tactical_reply ? t('verdict.why.hasty', { reply: judged.tactical_reply }) : null;
     case 'great': {
-      if (picks.length < 2) return null;
-      const n = Math.round(moverWin(picks[0], moverWhite) - moverWin(picks[1], moverWhite));
+      const next = picks[1] ?? ctx.alternative;
+      if (!picks[0] || !next) return null;
+      const n = Math.round(moverWin(picks[0], moverWhite) - moverWin(next, moverWhite));
       return n >= 1 ? t('verdict.why.great', { n }) : null;
     }
     case 'brilliant': {

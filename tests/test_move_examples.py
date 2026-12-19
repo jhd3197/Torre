@@ -56,6 +56,33 @@ class MoveExamplesTests(unittest.TestCase):
         self.assertEqual(item['timeline'][1]['cp'], 0)
         self.assertNotIn('cp', move_examples.page(self.folder, 'greedy', 0, True, 0)['examples'][1]['played'])
 
+    def test_saved_grades_and_choices_follow_both_sides(self):
+        self.rows[-1]['move_grades'].append({'great': True})
+        self.rows[-1]['move_grades'][1] = {'class': 'blunder'}
+        self.rows[-1]['alternatives'] = [None, None, None, [40, None]]
+        self.save()
+        item = move_examples.page(self.folder, 'greedy', 0, True, 0)['examples'][0]
+        self.assertEqual([p.get('grade') for p in item['timeline']], [None, 'best', 'blunder', 'greedy', 'great'])
+        self.assertEqual(item['played']['alternative'], {'cp': 40})
+        self.assertEqual(item['played']['best'], {'uci': 'd8d5', 'san': 'Qxd5'})
+        self.assertNotIn('grade', item['reply'])
+        standard = move_examples.page(self.folder, 'mistake', 0, False, 0)['examples'][0]
+        self.assertEqual(standard['played']['grade'], 'mistake')
+
+    def test_sacrifice_includes_only_the_landing_square_control(self):
+        self.rows[-1]['move_grades'][2] = {'brilliant': True}
+        self.rows[-1]['move_grades'].append({'best': True})
+        self.save()
+        item = move_examples.page(self.folder, 'brilliant', 0, True, 0)['examples'][0]
+        self.assertEqual(item['played']['control'], {'d5': {'white': [], 'black': ['d8']}})
+        self.assertNotIn('control', item['actual'])
+
+    def test_partial_analysis_does_not_invent_grades(self):
+        self.rows[-1]['moves'][0]['san'] = 'e3'
+        self.save()
+        item = move_examples.page(self.folder, 'greedy', 0, True, 0)['examples'][0]
+        self.assertEqual([p.get('grade') for p in item['timeline']], [None, None, None, 'greedy', None])
+
     def test_checkmate_and_stale_records(self):
         game = dict(self.games[0], pgn='1. f3 e5 2. g4 Qh4# 0-1', user_color='black')
         record = {'evals': [[0, None]] * 3 + [[None, -1], [-100000, None]]}

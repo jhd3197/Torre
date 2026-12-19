@@ -2,14 +2,33 @@ import { useTranslation } from 'react-i18next';
 import { describeEval, evalFill, scoreLabel } from '../lib/format';
 import { evalBar } from '../lib/settings';
 import { EvalBar } from './workspace/EvalBar';
-import { MiniBoard } from './MiniBoard';
+import { ChessBoard } from './ChessBoard';
+import { NavIcon } from './NavIcon';
+import { usePlanning } from '../hooks/usePlanning';
+import { fenCells, squareOrder } from '../lib/boardTools';
+import type { BoardState, Grade, Move, MoveGrade, SquareControl } from '../types';
 
-export type Position = {
+type Score = { cp?: number; mate?: number };
+export type Position = Score & Partial<Pick<MoveGrade, 'class' | 'mobility' | 'trap' | 'tactical_reply'>> & {
   fen: string; san?: string; uci?: string; number?: number;
-  cp?: number; mate?: number; result?: string; projected?: boolean;
+  control?: Record<string, SquareControl>; result?: string; projected?: boolean; grade?: Grade; best?: Move; alternative?: Score;
 };
 
-const score = (p: Position) => p.cp != null || p.mate != null ? { cp: p.cp ?? 0, mate: p.mate ?? null } : null;
+const squares = squareOrder(false);
+
+/** Read-only snapshot. The server has already played and validated each move. */
+export function replayBoard(position: Position, moverWhite: boolean): BoardState {
+  const pieces: BoardState['pieces'] = {};
+  fenCells(position.fen).forEach((piece, i) => { if (piece) pieces[squares[i]] = piece; });
+  const check = /[+#]$/.test(position.san ?? '')
+    ? squares.find(square => pieces[square] === (moverWhite ? 'k' : 'K')) : null;
+  return {
+    fen: position.fen, turn: moverWhite ? 'black' : 'white', pieces, check: check ?? null,
+    result: position.result ?? null, termination: null, legal: [], plans: {}, control: position.control ?? {},
+  };
+}
+
+export const score = (p: Score) => p.cp != null || p.mate != null ? { cp: p.cp ?? 0, mate: p.mate ?? null } : null;
 
 export function positionLabel(position: Position) {
   const line = score(position);
@@ -23,7 +42,8 @@ function chartPoint(p: Position) {
   return p.cp == null ? null : 100 - evalFill(p.cp);
 }
 
-export function ExampleBoard({ opponent, position, flipped, timeline, cursor, marked, select }: {
+export function ExampleBoard({ opponent, position, board, grade, move, flipped, timeline, cursor, marked, select }: {
+  board: BoardState; grade?: Grade; move: string;
   opponent: string; position: Position; flipped: boolean; timeline?: Position[]; cursor: number; marked: number;
   select: (ply: number) => void;
 }) {
@@ -38,22 +58,22 @@ export function ExampleBoard({ opponent, position, flipped, timeline, cursor, ma
   const points = timeline?.map(chartPoint) ?? [];
   const last = points.length - 1;
   const showLine = last > 0 && points.every(point => point !== null);
-  const isBlack = flipped !== (Math.abs(cursor - marked) % 2 === 1);
-  const move = !cursor ? t('games:graph.start') : position.number ? `${position.number}${isBlack ? '…' : '.'} ${position.san}` : position.san;
+  const planning = usePlanning(null);
   return <div className="example-board">
     <div className="example-score" role="status" aria-atomic="true">
       <span>{position.projected && t('browse.projected')}{verdict}{player && <> · {player}</>}</span>
       <b>{positionLabel(position)}</b>
     </div>
     <div className="example-squares">
-      {showBar && <EvalBar board={position.result ? { result: position.result, termination: verdict } : null}
-        line={line} flipped={flipped} unavailable={t('browse.unscored')} />}
-      <MiniBoard fen={position.fen} flipped={flipped} highlight={position.uci} />
+      <ChessBoard board={board} planning={planning} movable={false} flipped={flipped} lastMove={position.uci}
+        gradeMark={grade && position.uci ? { square: position.uci.slice(2, 4), grade } : null}
+        evalBar={showBar && <EvalBar board={position.result ? { result: position.result, termination: verdict } : null}
+          line={line} flipped={flipped} unavailable={t('browse.unscored')} />} />
     </div>
     {last > 0 && (position.projected ? <button className="example-return" type="button" onClick={() => select(marked)}>
       {t('browse.return')}
     </button> : <div className="example-replay">
-      <button type="button" aria-label={t('browse.backMove')} disabled={cursor <= 0} onClick={() => select(cursor - 1)}>‹</button>
+      <button type="button" aria-label={t('browse.backMove')} disabled={cursor <= 0} onClick={() => select(cursor - 1)}><NavIcon to="previous" size={22} /></button>
       <div className="example-history">
         {showLine && <svg viewBox={`0 0 ${last} 100`} preserveAspectRatio="none" aria-hidden="true">
           <path d={`M0 100 ${points.map((y, i) => `L${i} ${y}`).join(' ')} L${last} 100 Z`} />
@@ -62,12 +82,10 @@ export function ExampleBoard({ opponent, position, flipped, timeline, cursor, ma
         <i style={{ left: `${100 * marked / last}%` }} />
         <b style={{ left: `${100 * cursor / last}%` }} />
         <input type="range" min={0} max={last} value={Math.min(cursor, last)} aria-label={t('browse.scrub')}
-          aria-valuetext={`${move} · ${verdict}`}
+          title={t('browse.gameLine')} aria-valuetext={`${move} · ${verdict}`}
           onChange={event => select(Number(event.target.value))} />
       </div>
-      <button type="button" aria-label={t('browse.forwardMove')} disabled={cursor >= last} onClick={() => select(cursor + 1)}>›</button>
+      <button type="button" aria-label={t('browse.forwardMove')} disabled={cursor >= last} onClick={() => select(cursor + 1)}><NavIcon to="next" size={22} /></button>
     </div>)}
-    {last > 0 && <p className="example-move"><span>{position.projected ? t('browse.variation') : t('browse.gameLine')}</span>
-      <b>{move}</b></p>}
   </div>;
 }

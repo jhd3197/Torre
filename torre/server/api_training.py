@@ -324,7 +324,7 @@ def awards(req):
 @ROUTES.get('/api/trainer/(?P<rest>.*)')
 def trainer_get(req):
     # Learn from your mistakes and guess the move (trainer.py).
-    return trainer.get(req.path, req.query, appdata.records, appdata.DATA_DIR)
+    return trainer.get(req.path, req.query, appdata.game_record, appdata.analysis_record, appdata.DATA_DIR)
 
 
 @ROUTES.post('/api/trainer/(?P<rest>.*)')
