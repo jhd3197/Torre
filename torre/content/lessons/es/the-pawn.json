@@ -1,52 +1,52 @@
 {
  "title": "El peón",
- "summary": "Los peones avanzan en línea recta pero capturan en diagonal, y pueden dar dos pasos en su primer movimiento. Aprende sus peculiaridades y una horquilla de peón.",
+ "summary": "El peón avanza en línea recta, pero captura en diagonal, y en su primera jugada puede avanzar dos casillas. Aprende sus reglas y una horquilla de peón.",
  "unit": "Reglas del juego",
  "steps": [
   {
    "id": "forward-only",
-   "title": "Adelante, nunca atrás",
-   "text": "Un peón avanza en línea recta un espacio, y nunca puede retroceder. En su primer movimiento, puede dar dos pasos en lugar de uno, así que este peón puede ir a e3 o e4.",
-   "narration": "Los peones son los pequeños soldados de las ajedrez. Solo marchan hacia adelante, un espacio a la vez. Pero en su primer movimiento, un peón puede dar un doble paso. [move]"
+   "title": "Siempre adelante, nunca atrás",
+   "text": "El peón avanza una casilla en línea recta y nunca puede retroceder. En su primera jugada puede avanzar dos casillas en lugar de una, así que este peón puede ir a e3 o a e4.",
+   "narration": "Los peones son los pequeños soldados del ajedrez. Solo marchan hacia adelante, una casilla a la vez. Pero en su primera jugada, un peón puede dar un paso doble. [move]"
   },
   {
    "id": "diagonal-captures",
-   "title": "Capturando lateralmente",
-   "text": "Los peones capturan de manera diferente a como se mueven: un espacio en diagonal hacia adelante. El peón en e4 está bloqueado por el peón en e5, porque un peón no puede capturar en línea recta. Pero puede capturar el peón en d5.",
+   "title": "Captura en diagonal",
+   "text": "El peón no captura como se mueve: captura en diagonal, una casilla hacia adelante. El peón de e4 está bloqueado por el peón de e5, porque un peón no puede capturar de frente. Pero sí puede capturar el peón de d5.",
    "narration": "Aquí está la parte difícil. Los peones avanzan en línea recta, pero capturan en diagonal. Este peón está atrapado detrás del peón en e5, pero aún puede capturar al que está en d5."
   },
   {
    "id": "pawn-takes-knight",
    "title": "Elige la mejor captura",
-   "prompt": "Tu peón de e puede capturar dos cosas. Toma la de más valor.",
-   "hint": "Un caballo vale aproximadamente tres peones.",
-   "success": "Peón captura caballo. Cambiar tu humilde peón por un caballo entero es un gran trato.",
+   "prompt": "Tu peón de e puede capturar dos piezas. Captura la que más vale.",
+   "hint": "Un caballo vale unos tres peones.",
+   "success": "El peón captura el caballo. Cambiar un humilde peón por un caballo entero es un gran negocio.",
    "narration": "Tu peón en e4 puede capturar un peón o un caballo. Ambos están en diagonal, ambas son posibles. ¿Cuál preferirías tener?"
   },
   {
    "id": "pawn-fork",
-   "title": "La horquilla de doble paso",
-   "prompt": "Negro tiene un caballo extra. Usa el doble paso de tu peón para atacar a ambos caballos a la vez.",
-   "hint": "¿Qué casilla ataca tanto c5 como e5? Tu peón de d puede llegar allí en un movimiento.",
-   "success": "Peón a d4 atacó a ambos caballos. Negro sacrificó uno con un jaque, y tú lo tomaste. Recuperaste el caballo que te faltaba.",
-   "narration": "Negro tiene un caballo más, pero mira esos dos caballos uno al lado del otro. Si tu peón de d salta dos casillas, ¡los ataca a ambos! ¡Negro solo puede salvar uno!"
+   "title": "La horquilla del paso doble",
+   "prompt": "Las negras tienen un caballo de más. Usa el paso doble de tu peón para atacar los dos caballos a la vez.",
+   "hint": "¿Qué casilla ataca c5 y e5 a la vez? Tu peón de d puede llegar allí en una jugada.",
+   "success": "El peón en d4 atacó los dos caballos. Las negras entregaron uno con jaque y tú lo capturaste. Recuperaste el caballo que te faltaba.",
+   "narration": "Las negras tienen un caballo de más, pero mira esos dos caballos, uno al lado del otro. Si tu peón de d avanza dos casillas, ¡los ataca a los dos! ¡Las negras solo pueden salvar uno!"
   },
   {
    "id": "pawn-quiz",
    "title": "Revisión rápida",
-   "question": "Un peón blanco está en e4 y un peón negro está directamente delante de él en e5. ¿Qué puede hacer el peón blanco?",
+   "question": "Hay un peón blanco en e4 y un peón negro justo delante de él, en e5. ¿Qué puede hacer el peón blanco?",
    "options": [
     {
-     "text": "Nada en línea recta: está bloqueado",
-     "why": "Los peones solo capturan en diagonal, así que una pieza directamente delante los detiene. Aún puede capturar en d5 o f5 si hay algo ahí."
+     "text": "Nada de frente: está bloqueado.",
+     "why": "Los peones solo capturan en diagonal, así que una pieza justo delante los detiene. Todavía puede capturar en d5 o en f5 si allí hay una pieza."
     },
     {
-     "text": "Captura el peón en e5",
-     "why": "Los peones nunca capturan en línea recta. Ese movimiento no está permitido."
+     "text": "Capturar el peón de e5.",
+     "why": "Los peones nunca capturan de frente. Esa jugada no está permitida."
     },
     {
-     "text": "Sáltalo para llegar a e6",
-     "why": "Solo el caballo puede saltar. Un peón que tiene algo delante no puede avanzar."
+     "text": "Saltarlo y llegar a e6.",
+     "why": "Solo el caballo puede saltar. Un peón con una pieza delante no puede avanzar."
     }
    ],
    "narration": "Último detalle. Dos peones están cara a cara. ¿Puede alguno de ellos avanzar?"

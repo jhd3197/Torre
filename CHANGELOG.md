@@ -77,9 +77,10 @@ the GitHub release's notes.
 
 - **Spanish lessons use the names Spanish-speaking players know.** Scholar's Mate is now
   *el mate del pastor*, skewers are *enfiladas* and Legal's Mate is *el mate de Légal*. The
-  rules, checkmate, tactics, opening and endgame lessons read more naturally, and leftover
-  English words are gone. Some corrected lines use your device's voice until the Spanish
-  voice packs are recorded again.
+  rules, checkmate, tactics, opening and endgame lessons read more naturally, including the
+  ones on each piece, draws and the Philidor position, and leftover English words are gone.
+  Some corrected lines use your device's voice until the Spanish voice packs are recorded
+  again.
 - **Play a bot without hearing the review early.** Rooky no longer talks over your game or
   says that a piece was free or left hanging. That waits for the review. Games with Rooky as
   your coach still give advice aloud, unless **Quiet coach** is on.
