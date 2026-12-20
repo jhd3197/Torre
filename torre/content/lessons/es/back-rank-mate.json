@@ -11,7 +11,7 @@
   {
    "id": "deliver-it",
    "title": "Ejecútalo",
-   "prompt": "Jaque mate en un movimiento.",
+   "prompt": "Jaque mate en una jugada.",
    "hint": "Usa la columna 'd' abierta.",
    "success": "Rd8#. Los peones que protegen al rey negro son los que lo atrapan.",
    "narration": "¡Es tu turno, y es jaque mate en un movimiento! Desliza tu torre hasta d8 por la columna 'd' abierta. Las propios peones de negro hacen la trampa por ti."
