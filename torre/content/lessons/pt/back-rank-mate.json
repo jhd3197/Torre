@@ -1,0 +1,54 @@
+{
+ "title": "Mate do corredor",
+ "summary": "Um rei rocado atrás de três peões que não se moveram pode levar mate de uma única torre. Aprenda a dar esse mate e a evitá-lo.",
+ "steps": [
+  {
+   "id": "trapped-king",
+   "title": "Um rei sem ar",
+   "text": "O rei preto está preso pelos próprios peões. Uma torre ou dama que chega à última fileira dá xeque, e o rei não tem para onde ir: f7, g7 e h7 estão ocupadas pelos peões dele.",
+   "narration": "Está vendo o rei preto em g8? Aqueles três peões na frente dele parecem um abrigo, mas na verdade formam um muro que prende o rei. Se uma torre chegar à última fileira com xeque, ele não tem para onde fugir: os próprios peões estão no caminho."
+  },
+  {
+   "id": "deliver-it",
+   "title": "Dê o mate",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "Use a coluna d, que está aberta.",
+   "success": "Td8#. Os peões que abrigam o rei preto são justamente o que o prende.",
+   "narration": "Sua vez, e é xeque-mate em um! Leve a torre pela coluna d, que está aberta, até d8. Os próprios peões das pretas prendem o rei para você."
+  },
+  {
+   "id": "remove-the-guard",
+   "title": "Elimine o defensor",
+   "prompt": "A torre preta defende a última fileira. Desvie essa torre e depois dê mate.",
+   "hint": "Sacrifique a dama em b8. A torre preta precisa capturar, e a sua torre vem logo atrás.",
+   "success": "Db8+ força Txb8, e em seguida vem Txb8#. Um sacrifício de dama sai barato quando leva ao mate.",
+   "narration": "Desta vez, a torre preta defende a última fileira, então vamos tirá-la de lá. Sacrifique a dama em b8! A torre tem que capturar, e aí a sua torre chega a b8 com xeque-mate. Entregar a dama é um ótimo negócio quando isso acaba com a partida."
+  },
+  {
+   "id": "make-luft",
+   "title": "Ar para o rei",
+   "text": "Aqui as pretas jogaram ...h6 em algum momento. Siga a demonstração: Td8+ já não é mate, porque o rei escapa para h7. Essa casa de fuga é o respiro do rei, também chamado de luft (“ar”, em alemão). Um lance tranquilo de peão, feito com antecedência, elimina o perigo.",
+   "narration": "Agora vamos ver a defesa. As pretas avançaram o peão da coluna h e criaram uma casinha de fuga em h7. Isso é o respiro do rei, ou luft, que quer dizer ar em alemão. Torre em d8, xeque! [move] Mas já não é mate, porque o rei simplesmente escapa para h7. [move]"
+  },
+  {
+   "id": "your-own-king",
+   "title": "O seu próprio rei",
+   "question": "Seu rei está em g1, atrás dos peões de f2, g2 e h2. As peças maiores estão sendo trocadas, e o adversário ainda tem uma torre. Qual é uma boa precaução quando você tem um lance livre?",
+   "options": [
+    {
+     "text": "Jogar h3 (ou g3) para dar ao rei uma casa de fuga",
+     "why": "Você gasta um tempo agora e, mais tarde, um xeque na primeira fileira será só um xeque."
+    },
+    {
+     "text": "Mover o rei para h1",
+     "why": "Em h1, o rei continua tão preso quanto antes, e o lance não ajuda em nada."
+    },
+    {
+     "text": "Avançar f2-f4 para atacar",
+     "why": "Isso abre uma diagonal na direção do seu rei e continua deixando a primeira fileira fraca."
+    }
+   ],
+   "narration": "Última! Seu rei está em g1, atrás de três peões, e o adversário ainda tem uma torre no tabuleiro. Qual é a precaução inteligente quando você tem um lance sobrando? Acerte esta, e você terá dominado o mate do corredor. Muito bem!"
+  }
+ ]
+}

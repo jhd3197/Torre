@@ -1,0 +1,96 @@
+{
+ "title": "Steinitz, o primeiro campeão mundial",
+ "summary": "1886: no primeiro match oficial pelo título mundial, Steinitz bloqueia um peão isolado e vai sufocando Zukertort aos poucos.",
+ "unit": "Wilhelm Steinitz",
+ "steps": [
+  {
+   "id": "the-first-title-match",
+   "title": "O primeiro match pelo título",
+   "text": "Em 1886, Wilhelm Steinitz e Johannes Zukertort disputam nos Estados Unidos o match que é considerado o primeiro campeonato mundial oficial. Steinitz vence e se torna o primeiro campeão do mundo. Ele ensina uma ideia nova: antes de atacar, junte pequenas vantagens, como um peão fraco ou uma casa forte. Nesta partida ele está de pretas. Você joga no lugar dele.",
+   "narration": "1886, o primeiro match oficial pelo título mundial. Wilhelm Steinitz acredita em pequenas vantagens: um peão fraco aqui, uma casa forte ali. Veja como elas vão se somando. Você joga de pretas, no lugar de Steinitz."
+  },
+  {
+   "id": "the-game",
+   "title": "Zukertort – Steinitz, Campeonato Mundial de 1886",
+   "text": "Logo no começo, o peão de d das brancas fica isolado: não tem nenhum peão vizinho para protegê-lo. Steinitz planta um cavalo na frente dele, troca peças e espera. Zukertort ataca na ala do rei, e Steinitz está preparado. A partida para nos lances-chave de Steinitz.",
+   "notes": [
+    {
+     "text": "7.exd4: o peão de d das brancas agora está sozinho, sem peões brancos nas colunas c ou e para protegê-lo. Isso é um peão isolado."
+    },
+    {
+     "text": "11...Cbd5: um cavalo se instala bem na frente do peão isolado. Nenhum peão branco vai conseguir expulsá-lo de d5."
+    },
+    {
+     "text": "18.bxc3: os peões brancos de c3 e d4 agora estão juntos, mas os dois são alvos."
+    },
+    {
+     "text": "19...Cd5: o outro cavalo assume a casa do bloqueio."
+    },
+    {
+     "text": "22.c4: os peões brancos de c e d ficam lado a lado, sem vizinhos. São fortes se puderem avançar e fracos se forem atacados."
+    },
+    {
+     "text": "25.Th3: Zukertort leva uma torre para o lado do rei preto e começa o ataque."
+    },
+    {
+     "text": "30...f5: Steinitz ganha espaço na ala do rei e prepara uma bela casa para o bispo em e4."
+    },
+    {
+     "text": "33.c5: as brancas avançam um peão para atacar a dama. Parece forte, mas existe uma tática."
+    },
+    {
+     "text": "38...Dxe4: as pretas têm vantagem de material, o cavalo branco de d1 está amarrado, e Zukertort abandona."
+    }
+   ],
+   "narration": "As brancas ficam com um peão solitário em d4. Steinitz bloqueia esse peão, aperta e espera a sua chance. Encontre os lances-chave dele.",
+   "guesses": [
+    {
+     "prompt": "As brancas acabaram de capturar seu cavalo em d5. Com que peça você recaptura?",
+     "hint": "Se capturar com o peão, você também fica com um peão isolado. Mantenha a pressão em d4.",
+     "why": "21...Txd5! A torre recaptura e já ataca d4. Capturar com o peão de e fecharia a coluna d e deixaria as pretas com um peão solitário também."
+    },
+    {
+     "prompt": "A torre de Zukertort chegou a g6. Encontre uma casa central forte para o seu bispo.",
+     "hint": "Procure uma casa onde o bispo ataca a dama branca e fica protegido por um peão.",
+     "why": "31...Be4! O bispo ataca a dama em d3 e ocupa um ótimo posto central, protegido pelo peão de f5. O ataque das brancas perde o fôlego."
+    },
+    {
+     "prompt": "33.c5 ataca a sua dama. Não mexa nela. Encontre algo mais forte.",
+     "hint": "Se o peão de d das brancas capturar em c5, o que a sua dama enxerga na coluna d?",
+     "why": "33...Txc5! O peão de d4 não pode recapturar: está cravado, porque, se ele sair da coluna, a dama captura a torre de d2. Steinitz ganha o peão que vinha pressionando a partida inteira."
+    },
+    {
+     "prompt": "As brancas capturaram em e6. Sua torre pode entrar no ataque com xeque. Como?",
+     "hint": "A primeira fileira das brancas está sem defensores.",
+     "why": "34...Tc1+! A torre invade com xeque, e o cavalo tem que bloquear em d1, onde fica preso."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Pequenas vantagens se somam",
+   "text": "Nesta partida, Steinitz nunca sai correndo atrás do rei. Ele bloqueia o peão solitário de d com um cavalo, troca peças e continua apertando até os peões brancos cederem. Essa é a sua grande ideia: junte pequenas vantagens, e as táticas que ganham a partida aparecem sozinhas.",
+   "narration": "Nada de ataque maluco. Steinitz bloqueia o peão fraco, continua apertando, e as táticas aparecem sozinhas. É assim que joga o primeiro campeão mundial."
+  },
+  {
+   "id": "quiz",
+   "title": "Contra o peão isolado",
+   "question": "As brancas têm um peão isolado em d4. Onde as pretas querem uma peça?",
+   "options": [
+    {
+     "text": "Em d5, bem na frente do peão",
+     "why": "Isso. Uma peça em d5 impede o peão de avançar, e nenhum peão branco consegue expulsá-la."
+    },
+    {
+     "text": "Em d8, lá atrás dos próprios peões",
+     "why": "Passivo demais. De d8, a peça não segura o peão nem aproveita a casa na frente dele."
+    },
+    {
+     "text": "Em qualquer lugar, desde que ataque o rei",
+     "why": "Steinitz ensinou o contrário: primeiro trabalhe nas fraquezas, depois ataque."
+    }
+   ],
+   "narration": "Uma pergunta: onde você quer uma peça contra um peão isolado?"
+  }
+ ]
+}

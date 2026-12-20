@@ -1,6 +1,7 @@
 // A small flag for each app language, drawn inline so it looks the same everywhere
-// (flag emoji show up as plain letters on Windows). English uses the US flag and
-// Español the Mexican one, since the Spanish is Latin American.
+// (flag emoji show up as plain letters on Windows). English uses the US flag, Español the
+// Mexican one, since the Spanish is Latin American, and Português the Brazilian one.
+import type { ReactNode } from 'react';
 import type { Language } from '../i18n';
 
 const STRIPES = Array.from({ length: 7 }, (_, i) => i * 2);
@@ -31,11 +32,25 @@ function Mexico() {
   );
 }
 
+function Brazil() {
+  return (
+    <>
+      <rect width="30" height="20" fill="#009739" />
+      <path d="M15 2.4 27 10 15 17.6 3 10Z" fill="#fedd00" />
+      <circle cx="15" cy="10" r="4.2" fill="#012169" />
+      <path d="M11 8.9a9.5 9.5 0 0 1 8.1 2.6" fill="none" stroke="#fff" strokeWidth="0.8" />
+    </>
+  );
+}
+
+const FLAGS: Record<string, () => ReactNode> = { en: UnitedStates, es: Mexico, pt: Brazil };
+
 export function Flag({ lang, size = 28 }: { lang: Language | string; size?: number }) {
+  const Country = FLAGS[lang] ?? UnitedStates;
   return (
     <svg className="flag-icon" width={size} height={(size * 2) / 3} viewBox="0 0 30 20" aria-hidden="true">
       <clipPath id={`flag-clip-${lang}`}><rect width="30" height="20" rx="3" /></clipPath>
-      <g clipPath={`url(#flag-clip-${lang})`}>{lang === 'es' ? <Mexico /> : <UnitedStates />}</g>
+      <g clipPath={`url(#flag-clip-${lang})`}><Country /></g>
       <rect width="30" height="20" rx="3" fill="none" stroke="#0000001f" />
     </svg>
   );

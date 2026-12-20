@@ -12,6 +12,7 @@ import { api } from '../lib/api';
 import { START_FEN, relativeTime } from '../lib/format';
 import { useToast } from '../state/AppData';
 import type { Color } from '../types';
+import { sanText } from '../lib/notation';
 
 export interface OpeningCard {
   id: string;
@@ -171,7 +172,7 @@ export function OpeningsPage() {
         </div>
         <aside className="train-panel" aria-live="polite">
           <p className="train-source">
-            {card.line.length ? t('source.after', { line: numbered(card.line) }) : t('source.start')}
+            {card.line.length ? t('source.after', { line: sanText(numbered(card.line)) }) : t('source.start')}
             {card.opening ? ` · ${card.opening}` : ''}
           </p>
           {!answer ? (
@@ -185,7 +186,7 @@ export function OpeningsPage() {
               : <p className="train-verdict missed"><Trans t={t} i18nKey="verdict.missed" values={{ move: answer.san, best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
             {answer.corrected && <p className="train-detail">{t('detail.corrected')}</p>}
             <p className="train-detail">
-              {answer.played.length > 0 && `${t('detail.played', { moves: answer.played.map(p => `${p.san} ×${p.count}`).join(', ') })} `}
+              {answer.played.length > 0 && `${t('detail.played', { moves: answer.played.map(p => `${sanText(p.san)} ×${p.count}`).join(', ') })} `}
               {t('detail.returns', { when: relativeTime(answer.next_review) })}
             </p>
             <div className="train-actions">
@@ -227,7 +228,7 @@ function OpeningFinder({ choose }: { choose: (story: OpeningStory, side: Color) 
   const [query, setQuery] = useState('');
   const term = searchable(query);
   const matches = Object.entries(OPENING_STORIES).filter(([key, story]) =>
-    key !== 'uncommon' && (searchable(story.name).includes(term) || searchable(story.moves).includes(term)));
+    key !== 'uncommon' && (searchable(story.name).includes(term) || searchable(story.moves).includes(term) || searchable(sanText(story.moves)).includes(term)));
   return <section>
     <div className="practice-tools">
       <input autoComplete="off" type="search" value={query} onChange={event => setQuery(event.target.value)}
@@ -235,7 +236,7 @@ function OpeningFinder({ choose }: { choose: (story: OpeningStory, side: Color) 
     </div>
     <p className="train-detail" role="status">{t(matches.length ? 'choose' : 'noMatch')}</p>
     {matches.map(([key, story]) => <div className="practice-tools opening-row" key={key}>
-      <div><strong>{story.name}</strong><p className="train-detail">{story.moves}</p></div>
+      <div><strong>{story.name}</strong><p className="train-detail">{sanText(story.moves)}</p></div>
       {(['white', 'black'] as const).map(side => <button type="button" key={side}
         disabled={side === 'black' && movesOnly(story.moves).length === 1}
         aria-label={story.name + ' · ' + t('practice', { color: t(`color.${side}`) })}
@@ -275,9 +276,9 @@ function OpeningPractice({ story, side, leave, switchSides }: {
     <aside className="train-panel" aria-live="polite">
       <h2>{story.name}</h2>
       <p className="train-prompt">{story.idea}</p>
-      <p className="train-source">{numbered(played.map(move => move.san))}</p>
+      <p className="train-source">{sanText(numbered(played.map(move => move.san)))}</p>
       {expected
-        ? <p>{t('practice', { color: t(`color.${side}`) })} {hint && <b>· {expected.san}</b>}</p>
+        ? <p>{t('practice', { color: t(`color.${side}`) })} {hint && <b>· {sanText(expected.san)}</b>}</p>
         : <p className="train-verdict correct">{t('complete')}</p>}
       {miss && <p className="train-verdict missed">{t('wrong', { move: miss })}</p>}
       <div className="practice-tools">

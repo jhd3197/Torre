@@ -1,0 +1,61 @@
+{
+ "title": "O ataque no Colle",
+ "summary": "Depois de e4, as linhas se abrem na direção do rei preto. Use a diagonal longa e aprenda o sacrifício do bispo em h7.",
+ "unit": "Sistema Colle",
+ "steps": [
+  {
+   "id": "lines-open",
+   "title": "O que e4 abre",
+   "text": "Quando o peão chega a e4 e as peças são trocadas ali, seu bispo fica em e4 com duas diagonais longas: uma aponta para h7, ao lado do rei preto, e a outra para c6 e a torre em a8. O bispo em c1 finalmente está livre, e o cavalo em f3 pode saltar para g5. As pretas precisam vigiar tudo isso ao mesmo tempo.",
+   "narration": "Veja o que o avanço e4 faz. Peão para e4. [move] As pretas capturam. [move] Seu cavalo recaptura. [move] As pretas trocam os cavalos. [move] E seu bispo chega a e4. [move] Agora ele olha para dois lados ao mesmo tempo, o canto do rei e a ala da dama, e seu outro bispo finalmente está livre."
+  },
+  {
+   "id": "long-diagonal",
+   "title": "Use a diagonal longa",
+   "prompt": "O último lance das pretas deixou uma peça sem proteção. Ganhe material.",
+   "hint": "Olhe pela diagonal do seu bispo na direção do canto.",
+   "success": "O peão preto da coluna b protegia o cavalo em c6. Agora o bispo o captura, e a torre em a8 é a próxima atacada. É uma peça inteira de graça.",
+   "narration": "As pretas avançaram o peão da coluna b, e era ele que protegia o cavalo em c6. Seu bispo está olhando direto para esse cavalo."
+  },
+  {
+   "id": "greek-gift-setup",
+   "title": "O presente de grego",
+   "text": "Às vezes o peão chega a e5 e expulsa o cavalo preto de f6. Aí só o rei defende h7. Confira os ingredientes: um bispo que pode capturar em h7 com xeque, um cavalo que pode continuar com xeque em g5, uma dama que alcança h5 e nenhuma peça preta controlando g5. Com os quatro no lugar, é hora do sacrifício do bispo em h7.",
+   "narration": "Agora o famoso. Seu peão em e5 expulsou o cavalo preto, e só o rei defende h7. Bispo, cavalo e dama estão prontos. Este é o presente de grego."
+  },
+  {
+   "id": "greek-gift",
+   "title": "Entregue o presente",
+   "prompt": "Sacrifique em h7 e continue dando xeque no rei.",
+   "hint": "O bispo captura em h7 com xeque, o cavalo vai para g5 com xeque, e depois a dama dá xeque por uma diagonal que chega a g6.",
+   "success": "A dama dá xeque pela diagonal, e o rei preto fica preso na frente dos próprios peões, com sua dama e seu cavalo por perto. Se o rei tivesse voltado para g8, dama para h5 ameaçaria mate em h7, e as pretas só poderiam adiá-lo.",
+   "narration": "Vamos lá. Capture em h7 com xeque, continue com o xeque do cavalo em g5 e, quando o rei subir para g6, dê outro xeque com a dama."
+  },
+  {
+   "id": "the-retreat",
+   "title": "Se o rei voltar",
+   "text": "Voltar para g8 parece seguro, mas é pior. Dama para h5 ameaça dama para h7 mate, com apoio do cavalo em g5. As pretas podem mover a torre para dar uma casa ao rei, mas a dama continua dando xeque e o ataque termina em mate.",
+   "narration": "E se o rei voltar correndo para g8? [move] Dama para h5! [move] Agora o mate em h7 está chegando, e as pretas só conseguem adiá-lo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual destas opções costuma impedir o presente de grego?",
+   "options": [
+    {
+     "text": "Um cavalo preto em f6",
+     "why": "Certo. O cavalo em f6 defende h7 e h5, e a dama não consegue entrar. Por isso é tão importante expulsá-lo com e5."
+    },
+    {
+     "text": "A dama preta em c7",
+     "why": "Em c7 a dama está longe do rei. Ela não controla g5 nem h5."
+    },
+    {
+     "text": "A torre branca em f1",
+     "why": "A torre não atrapalha. Mais tarde ela pode até entrar no ataque por f3 ou f4."
+    }
+   ],
+   "narration": "Uma última pergunta. O que costuma impedir o presente de grego? Guarde isso e você vai saber a hora de atacar. Mandou muito bem!"
+  }
+ ]
+}

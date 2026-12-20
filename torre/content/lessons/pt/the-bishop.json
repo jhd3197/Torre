@@ -1,0 +1,65 @@
+{
+ "title": "O bispo",
+ "summary": "O bispo desliza pelas diagonais e fica na mesma cor a partida inteira. Aprenda como ele se move e como ganhar uma peça sem defesa.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "diagonals",
+   "title": "Pelas diagonais",
+   "text": "O bispo se move na diagonal, quantas casas quiser, em qualquer uma das quatro direções. Como a torre, ele não pode saltar: uma peça no caminho o detém, e se for uma peça adversária ele pode capturá-la. Do centro do tabuleiro, um bispo alcança treze casas.",
+   "narration": "Este é o bispo. Ele desliza pelas diagonais, de canto a canto, até onde quiser. Não pode saltar por cima de nada, mas pode capturar uma peça adversária que esteja no caminho."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Pegue as estrelas",
+   "narration": "Pegue as estrelas com o bispo. Só na diagonal, até onde você quiser."
+  },
+  {
+   "id": "light-and-dark",
+   "title": "Uma cor para sempre",
+   "text": "Como anda na diagonal, o bispo sempre cai em uma casa da mesma cor. O bispo que começa em c1 vive nas casas escuras a partida inteira, e o de f1 vive nas casas claras. Por isso cada lado tem um de cada: juntos, eles cobrem o tabuleiro todo.",
+   "narration": "Veja que curioso: o bispo nunca muda de cor. O que começa em c1 fica nas casas escuras para sempre, e o de f1 fica nas casas claras. É por isso que você tem um de cada."
+  },
+  {
+   "id": "count-the-squares",
+   "title": "Quantas casas este bispo alcança?",
+   "narration": "Conte uma diagonal de cada vez. Pare antes da sua própria peça. Se chegar a uma peça adversária, conte a casa dela e pare ali."
+  },
+  {
+   "id": "win-the-rook",
+   "title": "Capture a torre",
+   "prompt": "As pretas deixaram uma torre no canto, bem na diagonal do seu bispo. Capture-a.",
+   "hint": "Siga a grande diagonal de casas claras, de e4 até o canto superior esquerdo.",
+   "success": "A diagonal de e4 a a8 estava aberta, então o bispo ganhou uma torre inteira.",
+   "narration": "Olhe a longa diagonal que vai do seu bispo até o canto. A torre das pretas está lá no fim, sem nenhuma defesa. Vá buscá-la!"
+  },
+  {
+   "id": "safe-target",
+   "title": "Escolha o alvo certo",
+   "prompt": "Seu bispo ataca o peão de h7 e o cavalo de a6. Faça a captura segura.",
+   "hint": "Em qual das duas casas o rei das pretas pode recapturar?",
+   "success": "O cavalo de a6 estava sem defesa, então você o ganhou de graça. Capturar em h7 daria xeque, mas o rei simplesmente capturaria o seu bispo.",
+   "narration": "Seu bispo está de olho em dois alvos. O peão de h7 parece tentador, porque a captura dá xeque, mas o rei está logo ao lado. Escolha o alvo que ninguém defende."
+  },
+  {
+   "id": "bishop-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O bispo branco está em c1, uma casa escura. Ele pode chegar algum dia a e4, uma casa clara?",
+   "options": [
+    {
+     "text": "Não, nunca",
+     "why": "O bispo só anda na diagonal, então nunca muda a cor da sua casa. Este vai ficar nas casas escuras a partida inteira."
+    },
+    {
+     "text": "Sim, em dois lances",
+     "why": "Cada passo na diagonal mantém o bispo em casa escura, não importa quantos lances ele faça."
+    },
+    {
+     "text": "Sim, mas só capturando",
+     "why": "Uma captura é só um lance normal na diagonal. Ele continua caindo na mesma cor."
+    }
+   ],
+   "narration": "Pergunta rápida. O bispo de c1 vive nas casas escuras. Será que ele consegue chegar a e4, que é uma casa clara? Lembre-se do que falamos sobre as cores."
+  }
+ ]
+}

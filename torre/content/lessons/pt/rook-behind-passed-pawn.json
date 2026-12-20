@@ -1,0 +1,54 @@
+{
+ "title": "Torres atrás dos peões passados",
+ "summary": "A regra de Tarrasch: nos finais de torre, a torre deve ficar atrás do peão passado, seja ele seu ou do adversário.",
+ "steps": [
+  {
+   "id": "tarrasch-rule",
+   "title": "A regra de Tarrasch",
+   "text": "O mestre alemão Siegbert Tarrasch ensinava uma regra simples para os finais de torre: coloque sua torre atrás dos peões passados. Uma torre atrás do próprio peão o empurra para a frente, e o alcance dela cresce a cada passo do peão. Com uma torre na frente do peão acontece o contrário: ela vai ficando cada vez mais sem espaço.",
+   "narration": "Uma regra antiga e famosa dos finais de torre, ensinada pelo mestre alemão Siegbert Tarrasch: o lugar da torre é atrás do peão passado. De trás, a torre empurra o peão para a frente, e cada passo do peão dá mais espaço para ela."
+  },
+  {
+   "id": "defend-from-behind",
+   "title": "Vá para trás do seu peão",
+   "prompt": "Seu peão da coluna a está atacado. Defenda-o do jeito certo.",
+   "hint": "Em que coluna está o seu peão passado? Coloque a torre nessa coluna, do lado oposto à casa de promoção.",
+   "success": "Torre em a1. Ela defende o peão por trás e está pronta para empurrá-lo. A torre preta fica presa na frente do peão, enquanto o rei branco está livre para marchar até a ala da dama.",
+   "narration": "A torre preta está de olho no seu peão da coluna a. Defenda-o por trás, e sua torre vai empurrar esse peão até o outro lado do tabuleiro."
+  },
+  {
+   "id": "rook-in-front",
+   "title": "A torre na frente",
+   "text": "Aqui a torre branca está na frente do próprio peão. Ela precisa ficar ali para protegê-lo e não tem nenhuma casa livre na coluna a. A torre preta fica atrás do peão e o vigia de longe, então o rei preto está livre. Esse tipo de posição costuma ser empate, mesmo com um peão a menos.",
+   "narration": "Agora veja o contrário. A torre branca está presa na frente do próprio peão, sem fazer nada. A torre preta vigia por trás, e isso faz toda a diferença. Posições assim muitas vezes são empate, mesmo com um peão a menos."
+  },
+  {
+   "id": "defend-behind",
+   "title": "Atrás do peão adversário",
+   "prompt": "Você joga de pretas. O peão branco da coluna a está correndo. Pare-o do jeito certo.",
+   "hint": "A regra também vale para quem defende. Chegue atrás do peão antes da torre branca.",
+   "success": "Torre em a1. Sua torre segura o peão por trás e, se a torre branca for para a frente dele, ela fica passiva. Colocar sua torre na frente do peão deixaria as pretas em uma posição passiva e perdida.",
+   "narration": "Agora é você quem defende. O peão branco é perigoso, e a torre branca quer ficar atrás dele. Chegue lá primeiro. A regra vale para os dois lados: atrás do peão, sempre."
+  },
+  {
+   "id": "where-does-it-go",
+   "title": "Teste o que aprendeu",
+   "question": "Em um final de torre, onde deve ficar sua torre quando há um peão passado no tabuleiro?",
+   "options": [
+    {
+     "text": "Atrás do peão passado, seja de quem for",
+     "why": "Atrás do seu peão, ela o empurra para a frente. Atrás do peão adversário, ela continua de olho nele enquanto ele se afasta."
+    },
+    {
+     "text": "Na frente do peão, para bloqueá-lo",
+     "why": "Uma torre na frente de um peão fica sem espaço. Bloquear é trabalho do rei."
+    },
+    {
+     "text": "Ao lado do peão, na mesma fileira",
+     "why": "De lado, a torre até defende o peão, mas o rei e a torre do adversário ficam incomodando."
+    }
+   ],
+   "narration": "Última pergunta. Quando há um peão passado, onde deve ficar sua torre? Lembre-se da regra de Tarrasch, e seus finais de torre vão melhorar da noite para o dia. Muito bem!"
+  }
+ ]
+}

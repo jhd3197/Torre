@@ -1,0 +1,61 @@
+{
+ "title": "Armadilhas na Philidor",
+ "summary": "Os primeiros truques das brancas miram f7 e um ...Bg4 descuidado. Aprenda as respostas seguras antes que eles custem uma partida.",
+ "unit": "Defesa Philidor",
+ "steps": [
+  {
+   "id": "target-f7",
+   "title": "O ponto fraco: f7",
+   "text": "No começo, só o seu rei defende f7, e na Philidor o roque costuma demorar um pouco. Por isso f7 é o alvo preferido das brancas: o bispo de c4 mira essa casa, e o cavalo pode saltar para g5 e atacá-la pela segunda vez. Aqui as pretas jogaram ...Cf6 antes de ...Be7, então nada controla g5.",
+   "narration": "Sua casa mais fraca no começo é f7, ao lado do rei. O bispo branco de c4 mira essa casa, e agora o cavalo salta para g5 para atacá-la duas vezes. [move]"
+  },
+  {
+   "id": "answer-ng5",
+   "title": "Bloqueie o bispo",
+   "prompt": "Bispo e cavalo atacam f7. Encontre a única boa defesa e depois expulse o cavalo.",
+   "hint": "Um peão pode entrar no caminho do bispo e atacá-lo ao mesmo tempo.",
+   "success": "...d5 corta a visão do bispo sobre f7. Depois que as brancas capturam, ...h6 expulsa o cavalo, e as pretas ganham desenvolvimento rápido em troca do peão. Defesas lentas como ...Be6 ou ...De7 perdem material aqui.",
+   "narration": "Duas peças brancas estão atacando f7. Não tente defender com uma peça. Em vez disso, avance um peão no caminho do bispo e depois expulse o cavalo."
+  },
+  {
+   "id": "bg4-trap",
+   "title": "A cravada apressada: ...Bg4",
+   "text": "Cravar o cavalo com ...Bg4 parece ativo, mas é arriscado tão cedo. As brancas capturam em e5 e, se as pretas retomam com o peão da coluna d, as damas são trocadas com xeque e o cavalo captura em e5. Agora ele ataca f7 e o bispo de g4 ao mesmo tempo, e as pretas perderam um peão e o direito de rocar.",
+   "narration": "Esta é uma armadilha clássica. O bispo crava o cavalo, e as brancas capturam em e5. [move] Se você retoma com o peão, [move] as damas saem do tabuleiro com xeque. [move] O rei retoma. [move] E o cavalo chega a e5, atacando duas coisas ao mesmo tempo. [move]"
+  },
+  {
+   "id": "avoid-the-trap",
+   "title": "Não retome",
+   "prompt": "As brancas capturaram em e5. Retomar com o peão perde material. Faça um lance seguro de desenvolvimento.",
+   "hint": "Traga um cavalo para o jogo, de olho no peão de e5.",
+   "success": "O lance de cavalo desenvolve e aumenta a pressão sobre e5, e a coluna d continua fechada para a dama branca. As brancas estão um pouco melhor depois do ...Bg4 apressado, mas você continua no jogo.",
+   "narration": "Mesma posição, agora é a sua vez. Não capture em e5 com o peão. Desenvolva um cavalo e mantenha a coluna d fechada."
+  },
+  {
+   "id": "qd5-trap",
+   "title": "Mais um truque: dama em d5",
+   "text": "Outro truque comum. Com o cavalo em d7 e o bispo em e7, as pretas retomam em e5 com o peão, e a dama branca salta para d5. Junto com o bispo de c4, ela ameaça mate em f7, e as pretas têm que entregar uma peça para evitá-lo. Nessa ordem de lances, jogar ...c6 em vez de ...Be7, ou capturar em d4, mantém você em segurança.",
+   "narration": "Mais uma para guardar na memória. Peão para d4. [move] O cavalo vai para d7. [move] Bispo para c4. [move] Bispo para e7. [move] As brancas trocam em e5. [move] As pretas retomam com o peão. [move] E a dama branca salta para d5! [move] Junto com o bispo, ela ameaça mate em f7. As pretas têm que entregar uma peça para evitá-lo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O bispo branco está em c4 e o cavalo salta para g5, os dois atacando f7, enquanto o seu bispo ainda está em f8. Qual é a melhor resposta?",
+   "options": [
+    {
+     "text": "Avançar o peão para d5, bloqueando o bispo",
+     "why": "Isso mesmo. ...d5 corta a visão do bispo sobre f7 e ainda o ataca, e depois ...h6 pode expulsar o cavalo."
+    },
+    {
+     "text": "Bispo para e6",
+     "why": "O cavalo captura em e6 e, depois de ...fxe6, o bispo também captura em e6: lá se foi um peão, e o seu rei ficou totalmente exposto."
+    },
+    {
+     "text": "Dama para e7",
+     "why": "O bispo captura em f7 com xeque mesmo assim, ganhando um peão e perseguindo o seu rei."
+    }
+   ],
+   "narration": "Última pergunta. Bispo e cavalo estão atacando f7. Qual é a sua melhor resposta? Guarde esta e esses truques não vão mais pegar você. Ótimo trabalho!"
+  }
+ ]
+}

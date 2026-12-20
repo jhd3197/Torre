@@ -31,9 +31,10 @@ from torre.analysis import game_stats
 from torre.learning import lessons
 from torre.learning import puzzles
 from torre import jsonio
+from torre import translations
 CACHE_FILE = 'coach.json'
 DRILL_KINDS = ('puzzles', 'lessons', 'openings', 'play')
-LANGUAGE_NAMES = {'en': 'English', 'es': 'Spanish'}
+LANGUAGE_NAMES = translations.NAMES
 FOCUS_AREAS = 3
 MIN_THEME_TRIES = 5  # a theme's first-try rate is only reported over at least this many puzzles
 LOCK = threading.Lock()

@@ -1,0 +1,96 @@
+{
+ "title": "Kasparov caça o rei",
+ "summary": "Wijk aan Zee, 1999: Garry Kasparov entrega uma torre e persegue o rei de Topalov de a7 até d1.",
+ "unit": "Karpov e Kasparov",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Wijk aan Zee, 1999",
+   "text": "Garry Kasparov tirou o título mundial de Karpov em 1985 e só o perdeu em 2000. Em 1999, no torneio Hoogovens, em Wijk aan Zee, ele enfrenta Veselin Topalov, a estrela búlgara em ascensão. Esta partida é famosa pelo sacrifício de uma torre, seguido de uma caçada ao rei pelo tabuleiro inteiro.",
+   "narration": "Wijk aan Zee, 1999. Garry Kasparov contra Veselin Topalov. Prepare-se para uma das mais longas caçadas ao rei de todos os tempos."
+  },
+  {
+   "id": "the-game",
+   "title": "Kasparov – Topalov, Wijk aan Zee 1999",
+   "text": "Os dois reis rocam na ala da dama. Topalov aperta os cavalos brancos com ...d4, e Kasparov responde entregando peças para arrastar o rei preto para fora.",
+   "notes": [
+    {
+     "text": "9.Dxh6: os bispos de casas escuras são trocados. O rei preto não vai fazer o roque pequeno."
+    },
+    {
+     "text": "13...O-O-O: os dois reis moram na ala da dama."
+    },
+    {
+     "text": "22.Cd5: o cavalo é oferecido. Depois de ...Cxd5 exd5, abre-se a coluna e."
+    },
+    {
+     "text": "24.Txd4!!: Kasparov entrega uma torre inteira para eliminar o peão de d4 e abrir linhas até o rei preto."
+    },
+    {
+     "text": "26...Rxa5: o rei preto avança e captura o cavalo em a5."
+    },
+    {
+     "text": "31...Rxa3: o rei preto continua a marcha: a7, b6, a5, a4, a3."
+    },
+    {
+     "text": "35...Rd1: o rei preto chegou à primeira fileira das brancas."
+    },
+    {
+     "text": "37.Td7!: mais uma torre oferecida, para tirar a torre preta da segunda fileira."
+    },
+    {
+     "text": "44.Da7: a dama e os peões vencem a torre. Topalov abandona."
+    }
+   ],
+   "narration": "Os dois reis estão na ala da dama. Kasparov está prestes a entregar uma torre. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "Kasparov entregou uma torre inteira em d4, e as pretas capturaram. Agora dê xeque com a outra torre.",
+     "hint": "A coluna e está aberta até a sétima fileira.",
+     "why": "25.Te7+ expulsa o rei de a7. Se a dama capturar a torre, Cc6+ dá um garfo no rei e na dama."
+    },
+    {
+     "prompt": "O rei capturou seu cavalo em a5. Continue dando xeque!",
+     "hint": "Um peão pode dar xeque.",
+     "why": "27.b4+ empurra o rei para a4, bem dentro do campo das brancas, onde ele não tem defensores."
+    },
+    {
+     "prompt": "A dama preta está em c4. O que Kasparov captura?",
+     "hint": "Há uma peça preta em f6 que ninguém defende.",
+     "why": "31.Dxf6 leva o cavalo. O rei preto continua enjaulado, e as ameaças das pretas são lentas demais."
+    },
+    {
+     "prompt": "O rei preto está em d1. Encontre o lance silencioso de bispo que atinge tudo.",
+     "hint": "O bispo de h3 pode trocar de diagonal para atacar a dama em c4.",
+     "why": "36.Bf1! ataca a dama e controla e2, e agora De2 seria mate. As pretas têm que devolver material."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "A marcha do rei",
+   "question": "Por que o rei preto corre tanto perigo depois de atravessar o tabuleiro?",
+   "options": [
+    {
+     "text": "Ele está longe das próprias peças e cercado pelas brancas",
+     "why": "Isso. Em a3 ou em d1 o rei não tem defensores, e cada xeque das brancas vem com novas ameaças."
+    },
+    {
+     "text": "O rei não pode passar do meio do tabuleiro",
+     "why": "Pode ir aonde quiser. Só que é perigoso."
+    },
+    {
+     "text": "As pretas não têm mais peças",
+     "why": "As pretas ainda têm a dama e as torres. Elas só não conseguem proteger um rei tão distante."
+    }
+   ],
+   "narration": "Por que o rei andarilho corre perigo?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Arraste o rei para campo aberto",
+   "text": "Kasparov entrega uma torre para quebrar o abrigo do rei preto, e depois cada xeque puxa esse rei para mais longe de casa. Um rei cercado por peças inimigas e longe das suas corre perigo, mesmo quando o seu lado tem mais material.",
+   "narration": "Tire o rei do abrigo, e cada xeque vira uma ameaça. Kasparov o persegue pelo tabuleiro inteiro."
+  }
+ ]
+}

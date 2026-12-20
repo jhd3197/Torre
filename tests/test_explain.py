@@ -8,6 +8,7 @@ from unittest import mock
 
 import chess
 
+from torre import translations
 from torre.analysis import analyze
 from torre.ai import config, runtime
 from torre.coaching import coach
@@ -58,12 +59,12 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(facts['turning_points'], [{'move_number': 3, 'played': 'Nf6', 'judgment': 'blunder', 'win_chance_before': 48.0,
                                                     'win_chance_after': 0.0, 'engine_preferred': 'g6'}])
 
-    def test_game_review_supplies_opening_choice_and_plan_in_both_languages(self):
+    def test_game_review_supplies_opening_choice_and_plan_in_every_language(self):
         facts = explain.game_facts({'pgn': '1. e4 e5 2. Nf3 Nc6 3. Bb5 *', 'user_color': 'black'}, {})
         self.assertEqual(facts['opening']['name'], 'Ruy Lopez')
         self.assertEqual(facts['opening']['played_by'], 'white')
         self.assertIn('defends e5', facts['opening']['family_idea'])
-        for lang, language in [('en', 'English'), ('es', 'Spanish')]:
+        for lang, language in translations.NAMES.items():
             with self.subTest(lang=lang):
                 prompt = explain.game_prompt(facts, lang)
                 self.assertIn('Ruy Lopez', prompt)

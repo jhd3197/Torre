@@ -1,0 +1,47 @@
+{
+ "title": "Bispo bom e bispo mau",
+ "summary": "Um bispo preso atrás dos próprios peões é um bispo mau. Aprenda a diferenciar o bom do mau e a jogar contra um bispo mau.",
+ "unit": "Jogo de peças",
+ "steps": [
+  {
+   "id": "the-bad-bishop",
+   "title": "Preso atrás dos próprios peões",
+   "text": "O bispo preto de c8 anda pelas casas claras, e os peões centrais das pretas, em d5 e e6, também estão em casas claras. Eles bloqueiam as diagonais do bispo, que quase não tem para onde ir. Um bispo cujos próprios peões estão fixos em casas da sua cor é chamado de bispo mau. No bispo bom, os peões estão em casas da outra cor e deixam as diagonais abertas.",
+   "narration": "Olhe para o bispo preto de casas claras, em c8. Os próprios peões dele, em d5 e e6, estão em casas claras e o deixam trancado. Isso é um bispo mau: a culpa não é do bispo, é do lugar onde os peões estão."
+  },
+  {
+   "id": "the-rule",
+   "title": "Peões na outra cor",
+   "text": "Os dois lados têm um bispo de casas claras. Todos os peões pretos estão em casas claras, então o bispo preto fica preso à defesa deles e não controla uma única casa escura. Os peões brancos estão em casas escuras, então o bispo branco está livre e os peões brancos estão a salvo do bispo preto. As casas escuras, como c5, são estradas abertas para o rei branco.",
+   "narration": "O mesmo tipo de bispo dos dois lados, mas uma história bem diferente. Os peões pretos estão todos em casas claras, então o bispo preto está amarrado a eles e não pode defender nenhuma casa escura. Os peões brancos estão em casas escuras, e isso deixa o bispo branco livre."
+  },
+  {
+   "id": "invade-the-dark-squares",
+   "title": "Entre pelas casas escuras",
+   "prompt": "Use as casas que o bispo preto nunca pode controlar. Entre com o seu rei e ganhe um peão.",
+   "hint": "Vá para a ala da dama pelas casas escuras: c5, depois b6.",
+   "success": "Seu rei entrou pelas casas escuras, que o bispo preto nunca poderia disputar, e o peão de a6 caiu. Outros vão cair também.",
+   "narration": "O bispo preto não alcança nenhuma casa escura. Então entre com o seu rei justamente por elas, para c5 e depois b6, e sirva-se dos peões fracos das pretas."
+  },
+  {
+   "id": "where-pawns-go",
+   "title": "Teste o que aprendeu",
+   "question": "Só restou a você um bispo de casas claras. Onde os seus peões costumam ficar melhor?",
+   "options": [
+    {
+     "text": "Em casas escuras",
+     "why": "Assim eles não bloqueiam o seu bispo, e juntos, peões e bispo controlam as duas cores."
+    },
+    {
+     "text": "Em casas claras, para que o bispo possa defendê-los",
+     "why": "Isso transforma o seu bispo em um bispo mau: ocupado defendendo, bloqueado pelos próprios peões e deixando as casas escuras para o adversário."
+    },
+    {
+     "text": "Não faz diferença",
+     "why": "Faz muita diferença. Peões na mesma cor do seu bispo o bloqueiam e deixam a outra cor fraca."
+    }
+   ],
+   "narration": "Última pergunta. Se o seu único bispo é de casas claras, onde os seus peões devem morar? Pense no que bloqueia o bispo. Ótimo trabalho!"
+  }
+ ]
+}

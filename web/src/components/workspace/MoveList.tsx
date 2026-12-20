@@ -5,6 +5,7 @@ import { startPly } from '../../lib/format';
 import type { AnalyzedMove, Move } from '../../types';
 import { GRADE_INFO, gradeIcon, gradeOf, marked } from '../../lib/grades';
 import { CursorRook } from '../CursorRook';
+import { sanText } from '../../lib/notation';
 
 
 /** Moves in rows of two, each analyzed move marked with its grade's icon (?!, ?, ??, !!). */
@@ -31,7 +32,7 @@ export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
       <button key={i} type="button" data-ply={i + 1} className={`${cursor === i + 1 ? 'current' : ''}${kind ? ` move-${kind}` : ''}`}
         aria-label={t('moves.goTo', { number: n, san: move.san, grade: description })} aria-current={cursor === i + 1 ? 'step' : undefined}
         onClick={() => onSelect(i + 1)}>
-        {move.san}
+        {sanText(move.san)}
         {kind && <img className="move-grade" src={gradeIcon(kind)} alt={GRADE_INFO[kind].symbol} width="20" height="20" />}
       </button>
     );

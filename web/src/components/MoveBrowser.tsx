@@ -13,6 +13,7 @@ import { gamePath } from '../lib/routes';
 import { displayDate, formatNumber } from '../lib/format';
 import { reviewBadges } from '../lib/settings';
 import type { BoardState, Grade, InsightsData } from '../types';
+import { sanText } from '../lib/notation';
 
 type Step = 'before' | 'played' | 'actual' | 'reply' | 'best';
 type Example = {
@@ -37,7 +38,7 @@ function useExamples(path: string, archive: InsightsData) {
   return { page: current?.page, failed: !!current && !current.page, retry: () => { setResult(undefined); setAttempt(n => n + 1); } };
 }
 
-const notation = (item: Example) => item.number ? `${item.number}${item.color === 'white' ? '.' : '…'} ${item.san}` : item.san;
+const notation = (item: Example) => sanText(item.number ? `${item.number}${item.color === 'white' ? '.' : '…'} ${item.san}` : item.san);
 
 function describeMove(t: TFunction<'insights'>, position: Position, before: BoardState | undefined, white: boolean) {
   const { uci, san } = position;
@@ -102,7 +103,7 @@ function ExampleVerdict({ position, board, before, grade, number, move, mine, pr
           <strong>{san && <>{projected ? t('browse.variation') : t(mine ? 'browse.played' : 'browse.actual')} · </>}<b>{move}</b></strong>
           <p>{san ? detail : t('browse.start', { side: t(`colors.${board.turn}`) })}</p>
         </>}
-      {!projected && slipped && best && best.uci !== position.uci && <p>{t('browse.best')} <b>{best.san}</b></p>}
+      {!projected && slipped && best && best.uci !== position.uci && <p>{t('browse.best')} <b>{sanText(best.san)}</b></p>}
     </div>
   </div>;
 }
@@ -139,7 +140,7 @@ function PositionReview({ item, grade }: { item: Example; grade: Grade }) {
             setStep(key);
             event.currentTarget.closest('dialog')?.scrollTo?.(0, 0);
           }}>
-            <span>{t(`browse.${key === 'actual' && same ? 'matched' : key}`)}</span> <b>{key !== 'before' && item[key]?.san}</b>
+            <span>{t(`browse.${key === 'actual' && same ? 'matched' : key}`)}</span> <b>{key !== 'before' && sanText(item[key]?.san ?? '')}</b>
             <small aria-hidden="true">{positionLabel(item[key])}</small>
           </button>
         ))}

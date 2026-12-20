@@ -8,6 +8,12 @@ the GitHub release's notes.
 
 ### Added
 
+- **Use Torre in Brazilian Portuguese.** Pick **Português** on the welcome screen or in
+  Settings. Lessons, puzzles, bots, game reviews and the coach's advice are all in Portuguese,
+  and moves use Brazilian piece letters (R, D, T, B, C) on the board, in move lists and in
+  lessons. You can type an opening line with those letters too. The coach speaks with your
+  browser's Portuguese voice for now; there is no recorded voice to download yet. Opening names
+  in game reviews stay in English, as they do in Spanish.
 - **Find your games against bots in your history.** They now sit beside your imported
   games in Profile, Home and Games, including the ones you already played. **Review the
   game** opens the full review, with every move graded, instead of an empty board.
@@ -75,11 +81,15 @@ the GitHub release's notes.
 
 ### Fixed
 
+- **More of Torre follows the language you chose.** In Spanish, the goals after a bot game, the
+  grades in mistake practice, the engine descriptions, the promotion window and a few messages
+  were still in English. The second language in a badge's help now loads in the installed app.
 - **Spanish lessons use the names Spanish-speaking players know.** Scholar's Mate is now
   *el mate del pastor*, skewers are *enfiladas* and Legal's Mate is *el mate de Légal*. The
-  rules, checkmate, tactics, opening and endgame lessons read more naturally, and leftover
-  English words are gone. Some corrected lines use your device's voice until the Spanish
-  voice packs are recorded again.
+  rules, checkmate, tactics, opening and endgame lessons read more naturally, including the
+  ones on each piece, draws and the Philidor position, and leftover English words are gone.
+  Some corrected lines use your device's voice until the Spanish voice packs are recorded
+  again.
 - **Play a bot without hearing the review early.** Rooky no longer talks over your game or
   says that a piece was free or left hanging. That waits for the review. Games with Rooky as
   your coach still give advice aloud, unless **Quiet coach** is on.

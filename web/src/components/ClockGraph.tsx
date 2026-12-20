@@ -6,6 +6,7 @@ import { clockFlag, clocksBefore, clockSummary } from '../lib/clock';
 import { startPly } from '../lib/format';
 import type { Grade } from '../lib/grades';
 import type { Color, Move } from '../types';
+import { sanText } from '../lib/notation';
 
 /** "8 s", "2 min 5 s". */
 export function useSeconds() {
@@ -43,7 +44,7 @@ export function ClockGraph({ moves, thinkTimes, startClock, grades, longThink, i
   // Each side's clock after its moves, as a share of the start: a line that runs down.
   const line = (white: boolean) => startClock ? moves.map((move, i) => (whiteAt(i) === white && move.clock != null
     ? `${i + 0.5},${100 - Math.min(1, move.clock / startClock) * 100}` : null)).filter(Boolean).join(' ') : '';
-  const name = (i: number) => `${Math.floor((first + i) / 2) + 1}${whiteAt(i) ? '.' : '…'} ${moves[i].san}`;
+  const name = (i: number) => `${Math.floor((first + i) / 2) + 1}${whiteAt(i) ? '.' : '…'} ${sanText(moves[i].san)}`;
 
   return (
     <div className="clock-graph" role="group" aria-label={t('clock.title')}>

@@ -11,7 +11,7 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parent
-CONTENT = PACKAGE / 'content'  # catalogs, grading, the opening book, Spanish text
+CONTENT = PACKAGE / 'content'  # catalogs, grading, the opening book, translated text
 LESSONS = CONTENT / 'lessons'
 PUZZLES = CONTENT / 'puzzles'
 UI = PACKAGE / 'ui'  # the built interface

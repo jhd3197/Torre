@@ -1,0 +1,91 @@
+{
+ "title": "Fischer – Spassky, sexta partida",
+ "summary": "Reykjavik, 1972: no match do século, Fischer surpreende Spassky com 1.c4 e joga uma partida posicional perfeita.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Reykjavik, 1972",
+   "text": "Em 1972, Bobby Fischer desafia o campeão mundial Boris Spassky em Reykjavik, na Islândia. Em plena Guerra Fria, o match chama a atenção muito além do xadrez. Na sexta partida, Fischer, que quase sempre abria com o peão do rei, avança o peão de c. Ele vence a partida e, mais tarde, o match, e se torna campeão mundial.",
+   "narration": "Reykjavik, 1972. Fischer contra o campeão mundial Boris Spassky. Na sexta partida, Fischer abre com um lance que ninguém esperava."
+  },
+  {
+   "id": "the-game",
+   "title": "Fischer – Spassky, Campeonato Mundial, 6ª partida, 1972",
+   "text": "Um Gambito da Dama. As pretas ficam com dois peões lado a lado em c5 e d5, os chamados peões pendentes. Fischer os obriga a avançar e depois usa seus peões a mais na ala do rei para atacar.",
+   "notes": [
+    {
+     "text": "1.c4: uma surpresa. Fischer quase sempre abria com 1.e4."
+    },
+    {
+     "text": "15...bxc5: as pretas têm peões pendentes em c5 e d5. Eles controlam casas, mas podem virar alvos."
+    },
+    {
+     "text": "19.Cxe6: Fischer troca seu cavalo pelo bispo bom das pretas. Depois de ...fxe6, os peões pretos ficam rígidos."
+    },
+    {
+     "text": "20...d4: diante de 20.e4, Spassky avança e passa direto. O centro agora está fechado."
+    },
+    {
+     "text": "22.e5: o peão fixa o peão de e6 e abre a diagonal para o bispo branco."
+    },
+    {
+     "text": "24.Dh3: a dama atravessa o tabuleiro para atacar e6 pela segunda vez e ficar de olho no rei preto."
+    },
+    {
+     "text": "26.f5: a ruptura que abre a coluna f na direção do rei preto."
+    },
+    {
+     "text": "36...De8: Spassky só consegue levar a dama de um lado para o outro. As brancas se preparam com toda a calma."
+    },
+    {
+     "text": "41.Df4: o rei preto não tem mais nenhum abrigo. Spassky abandona."
+    }
+   ],
+   "narration": "As pretas ficam com dois peões pendentes no centro. Veja Fischer obrigar esses peões a avançar e depois atacar do outro lado.",
+   "guesses": [
+    {
+     "prompt": "O centro está fechado. Para onde devem ir os peões brancos agora?",
+     "hint": "As brancas têm mais peões na ala do rei. Avance um deles.",
+     "why": "21.f4 põe os peões da ala do rei em marcha: depois vêm e5 e f5. Com o centro fechado, os peões pretos da ala da dama são lentos demais para fazer diferença."
+    },
+    {
+     "prompt": "Seu peão de e pode dar um grande passo. Será que deve?",
+     "hint": "Um peão passado protegido por um bispo é um monstro.",
+     "why": "31.e6! O peão está protegido pelo bispo e corta a posição das pretas em duas. As torres pretas perdem as casas d7 e f7."
+    },
+    {
+     "prompt": "O cavalo preto de f6 é o último defensor do rei. Elimine-o!",
+     "hint": "Vale a pena dar uma torre por um cavalo quando o rei atrás dele desmorona.",
+     "why": "38.Txf6! entrega a torre pelo cavalo. Depois de ...gxf6 39.Txf6, a dama e a torre invadem a posição do rei sem proteção."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "O plano",
+   "question": "Depois de 20...d4, o centro fica fechado. Qual é o plano de Fischer?",
+   "options": [
+    {
+     "text": "Avançar os peões da ala do rei, onde ele tem mais, e abrir linhas até o rei",
+     "why": "Isso. f4, e5 e f5 abrem a coluna f, e as torres fazem o resto."
+    },
+    {
+     "text": "Ganhar o peão de d4 com todas as peças",
+     "why": "O peão de d4 está seguro e não importa. Fischer joga na outra ala."
+    },
+    {
+     "text": "Trocar todas as peças e combinar um empate",
+     "why": "Fischer quer ganhar, e a maioria de peões na ala do rei mostra o caminho."
+    }
+   ],
+   "narration": "O centro travou. Qual é o plano de Fischer?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Jogue onde você tem mais",
+   "text": "Quando o centro trava, veja onde você tem mais peões e mais espaço e jogue ali. Os peões de Fischer nas colunas e e f avançam, a coluna f se abre, e as torres e a dama entram com tudo. As peças de Spassky ficam presas na defesa, e ele só pode esperar.",
+   "narration": "Quando o centro está fechado, jogue do lado em que você tem mais peões. Fischer faz isso com perfeição."
+  }
+ ]
+}

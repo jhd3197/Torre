@@ -2,6 +2,7 @@ import unittest
 
 import chess
 
+from torre import translations
 from torre.learning import lessons, puzzles
 from torre.learning.second_chance import second_chance
 from torre.voice import narrate
@@ -60,7 +61,7 @@ class SecondChanceTests(unittest.TestCase):
             m = chess.Move.from_uci(move)
             self.assertTrue(board.is_pseudo_legal(m))
             self.assertEqual(not board.is_legal(m), answer['correct'])
-        for lang in ('en', 'es'):
+        for lang in translations.LANGS:
             lines = set(narrate.all_lines(lang))
             for slug in ('legals-mate', 'fried-liver'):
                 localized = lessons.localize(loaded[slug], lang)

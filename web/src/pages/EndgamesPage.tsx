@@ -13,6 +13,7 @@ import { api } from '../lib/api';
 import { endgamePath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import type { Color, Move } from '../types';
+import { sanText } from '../lib/notation';
 
 export interface Endgame {
   id: string;
@@ -182,7 +183,7 @@ function EndgamePlay({ position, next, onRecorded }: { position: Endgame; next?:
         ) : (
           <p className="train-detail">{t(position.goal === 'win' ? 'left.win' : 'left.draw', { count: position.moves - used })}</p>
         )}
-        {result && <p className="train-detail">{t('played')} · <b>{moves.at(result.reply ? -2 : -1)?.san}</b>
+        {result && <p className="train-detail">{t('played')} · <b>{sanText(moves.at(result.reply ? -2 : -1)?.san ?? '')}</b>
           {result.reply_san && <> · {t('reply', { move: result.reply_san })}</>}</p>}
         <div className="train-actions">
           {result?.status === 'failed' && used > 1 && <button type="button" className="button primary" onClick={rewind}>{t('lastMove')}</button>}

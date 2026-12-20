@@ -1,0 +1,72 @@
+{
+ "label": "Estatísticas detalhadas das partidas",
+ "counts": "Erros graves: {{blunders}} · Erros: {{mistakes}} · Lances: {{moves}}",
+ "phases": {
+  "title": "Precisão por fase",
+  "opening": "Abertura",
+  "middlegame": "Meio-jogo",
+  "endgame": "Final",
+  "note": "Fórmula de precisão do Lichess · {{accuracy}} no geral",
+  "train": "Treinar esta fase"
+ },
+ "heatmap": {
+  "title": "Onde seus erros acontecem",
+  "moves": "Lances {{bucket}}",
+  "peak": "Você erra mais nos lances {{bucket}}."
+ },
+ "strength": {
+  "title": "Pela força do adversário",
+  "opponent": "Adversário",
+  "much_lower": "Muito mais fraco (−200)",
+  "lower": "Mais fraco",
+  "similar": "Parecido (±50)",
+  "higher": "Mais forte",
+  "much_higher": "Muito mais forte (+200)"
+ },
+ "time": {
+  "title": "Tempo de reflexão e erros",
+  "think": "Tempo de reflexão",
+  "errors": "Erros",
+  "blunders": "Erros graves",
+  "empty": "Analise partidas jogadas com relógio para ver como o tempo influencia seus erros."
+ },
+ "table": {
+  "games": "Partidas",
+  "wdl": "V / E / D",
+  "score": "Aproveitamento",
+  "moves": "Lances"
+ },
+ "coach": {
+  "title": "Notas do treinador",
+  "tilt_one": "Faça uma pausa depois de uma derrota: seu aproveitamento cai na partida seguinte.",
+  "tilt_other": "Faça uma pausa depois de {{count}} derrotas seguidas: daí em diante seu aproveitamento cai."
+ },
+ "motifs": {
+  "title": "Seus pontos cegos",
+  "intro_one": "Com base em {{count}} erro ou erro grave das suas partidas analisadas: a tática que ele permitiu ao adversário e a que você poderia ter jogado.",
+  "intro_other": "Com base em {{count}} erros e erros graves das suas partidas analisadas: a tática que cada um permitiu ao adversário e a que você poderia ter jogado.",
+  "allowed": "O que você permitiu",
+  "missed": "O que você deixou passar",
+  "allowedNone": "Nenhuma tática se destaca no que você permitiu.",
+  "missedNone": "Nenhuma tática se destaca no que você deixou passar.",
+  "times_one": "{{count}} vez",
+  "times_other": "{{count}} vezes",
+  "practice": "Treinar estes problemas",
+  "example": "Ver contra {{opponent}}",
+  "unknown": "desconhecido",
+  "tags": {
+   "hangingPiece": "Uma peça pendurada",
+   "fork": "Um garfo",
+   "mateIn1": "Mate em 1",
+   "mateIn2": "Mate em 2",
+   "mateIn3": "Mate em 3",
+   "mateIn4": "Mate em 4",
+   "backRankMate": "Um mate do corredor",
+   "promotion": "Uma promoção"
+  },
+  "trend": {
+   "better": "Mais raro ultimamente: {{recent}} a cada 10 partidas. Antes: {{earlier}}.",
+   "worse": "Mais frequente ultimamente: {{recent}} a cada 10 partidas. Antes: {{earlier}}."
+  }
+ }
+}

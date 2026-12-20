@@ -1,0 +1,59 @@
+{
+ "title": "Empates",
+ "summary": "Nem toda partida tem um vencedor. Conheça as formas de empatar: repetição, regra dos 50 lances, material insuficiente e comum acordo.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "ways-to-draw",
+   "title": "Meio ponto para cada um",
+   "text": "Empate quer dizer que ninguém ganha. Você já conhece o afogamento. As outras formas são: não haver peças suficientes para dar xeque-mate, a mesma posição se repetir três vezes, cinquenta lances de cada lado sem captura nem lance de peão, e os dois jogadores concordarem. Aqui, rei e bispo contra rei sozinho nunca conseguem dar xeque-mate, então a partida já está empatada.",
+   "narration": "Nem toda partida tem um vencedor. Um rei e um único bispo nunca conseguem dar xeque-mate em um rei sozinho, então esta partida já está empatada. Vamos ver as outras formas de empatar."
+  },
+  {
+   "id": "repetition",
+   "title": "Tripla repetição",
+   "text": "Se a mesma posição aparecer três vezes, com o mesmo jogador na vez de jogar, dá para pedir empate. Quem está perdendo pode aproveitar isso: dar xeque atrás de xeque, sem deixar o rei escapar, se chama xeque perpétuo. Aqui as brancas estão muito atrás no material, e as pretas ameaçam xeque-mate com a dama em c1.",
+   "narration": "Se exatamente a mesma posição aparecer três vezes, é empate. Quem está perdendo adora essa regra. Aqui as brancas estão muito atrás e prestes a levar mate, mas a dama pode dar xeque para sempre."
+  },
+  {
+   "id": "perpetual-check",
+   "title": "Salve a partida",
+   "prompt": "Você está perdendo feio. Continue dando xeque até a posição se repetir.",
+   "hint": "Dê xeque em e8. Quando o rei se esconder em h7, dê xeque em h5, e repita.",
+   "success": "O rei das pretas só consegue ir e voltar entre g8 e h7, e a sua dama não para de dar xeque. A posição se repete, e você escapa com um empate.",
+   "narration": "As pretas têm uma dama, uma torre a mais e ainda ameaçam mate. Não desista! Dê xeque no rei, depois outro, indo e voltando. Ele nunca consegue escapar."
+  },
+  {
+   "id": "fifty-moves",
+   "title": "A regra dos 50 lances",
+   "text": "Se cada jogador fizer cinquenta lances sem nenhuma captura e sem nenhum lance de peão, qualquer um dos dois pode pedir empate. Isso evita que a partida se arraste para sempre quando ninguém consegue progredir, como neste final com uma torre para cada lado.",
+   "narration": "Também existe a regra dos cinquenta lances. Se passarem cinquenta lances de cada lado sem captura nem lance de peão, dá para pedir empate. Ninguém precisa ficar mexendo peça para lá e para cá eternamente."
+  },
+  {
+   "id": "by-agreement",
+   "title": "Aperto de mãos",
+   "text": "Por fim, os jogadores podem simplesmente combinar o empate. Um propõe, o outro aceita. Em uma posição igualada como este final de peões, em que nenhum lado tem vantagem, o empate de comum acordo é normal entre jogadores fortes.",
+   "narration": "E o empate mais simples de todos: os dois concordam. Se a posição está completamente igual, um jogador propõe empate, o outro aperta a mão dele, e pronto."
+  },
+  {
+   "id": "draws-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual destes finais é empate automático, porque nenhum dos lados consegue dar xeque-mate?",
+   "options": [
+    {
+     "text": "Rei e cavalo contra rei sozinho",
+     "why": "Um único cavalo com o seu rei não consegue forçar o xeque-mate, nem existe posição de mate possível. É material insuficiente."
+    },
+    {
+     "text": "Rei e torre contra rei sozinho",
+     "why": "Torre e rei conseguem forçar o xeque-mate. Esse final está ganho."
+    },
+    {
+     "text": "Rei e peão contra rei sozinho",
+     "why": "O peão ainda pode virar dama, então a partida continua."
+    }
+   ],
+   "narration": "Última pergunta, e você termina as regras do jogo! Qual destes finais é empate na certa?"
+  }
+ ]
+}

@@ -1,0 +1,6210 @@
+{
+ "botCategories": {
+  "titles": {
+   "engines": "Motores",
+   "everyday": "Sempre aqui",
+   "legends": "Lendas",
+   "more": "Mais bots",
+   "seasonal": "De temporada",
+   "week": "Bots da semana",
+   "yours": "Seus bots"
+  }
+ },
+ "botCollections": {
+  "albania": "Albânia",
+  "arabia": "Arábia",
+  "argentina": "Argentina",
+  "armenia": "Armênia",
+  "brazil": "Brasil",
+  "canada": "Canadá",
+  "chile": "Chile",
+  "china": "China",
+  "classroom": "Biblioteca e sala de aula",
+  "colombia": "Colômbia",
+  "el-salvador": "El Salvador",
+  "france": "França",
+  "game-day": "Dia de jogo",
+  "garden": "Jardins e bichinhos",
+  "germany": "Alemanha",
+  "gym": "Academia e bem-estar",
+  "hawaii": "Havaí",
+  "hungary": "Hungria",
+  "india": "Índia",
+  "italy": "Itália",
+  "japan": "Japão",
+  "kitchen-table": "Mesa da cozinha",
+  "korea": "Coreia",
+  "level-up": "Subindo de nível",
+  "main-street": "Comércio do bairro",
+  "makers": "Criadores e inventores",
+  "mexico": "México",
+  "music": "Música e palavras",
+  "netherlands": "Países Baixos",
+  "night-owls": "Corujões",
+  "nine-to-five": "Horário comercial",
+  "nordic": "Países nórdicos",
+  "on-air": "No ar e em cena",
+  "outdoors": "Ao ar livre",
+  "panama": "Panamá",
+  "park-bench": "Banco da praça",
+  "peru": "Peru",
+  "philippines": "Filipinas",
+  "russia": "Rússia",
+  "schoolyard": "Pátio da escola",
+  "science-lab": "Laboratório de ciências",
+  "sea-shore": "Mar e praia",
+  "serbia": "Sérvia",
+  "spain": "Espanha",
+  "stage": "Palco e holofotes",
+  "studio": "Ateliê dos artistas",
+  "sweden": "Suécia",
+  "turkey": "Turquia",
+  "ukraine": "Ucrânia",
+  "usa": "Estados Unidos",
+  "venezuela-1": "Venezuela",
+  "venezuela-2": "Venezuela, parte dois",
+  "white-coats": "Fardas e jalecos"
+ },
+ "botCostumes": {
+  "leyendas": {
+   "esperanza-gil": {
+    "hello": "Por aí sem companhia esta noite? Então jogue comigo."
+   },
+   "gambit-gloria": {
+    "hello": "Acenda uma vela para mim… depois a gente joga."
+   },
+   "granny-rose": {
+    "hello": "Senta aqui, meu bem. Primeiro uma história… ela termina em xeque-mate."
+   },
+   "iron-wall-ivo": {
+    "hello": "Fi-fi-fi… Parece perto? Então estou longe."
+   },
+   "master-weiss": {
+    "hello": "Nhec… nhec… É a minha carroça. Sua vez."
+   },
+   "old-tom": {
+    "hello": "Me disseram para não sair esta noite. Vim assim mesmo."
+   },
+   "tempo-tarik": {
+    "hello": "Tchac, tchac. Cada árvore, cada peça."
+   },
+   "zugzwang-zoya": {
+    "hello": "Aaai… Não estou chorando. Sua vez."
+   }
+  }
+ },
+ "botMechanics": {
+  "el-silbo-n": {
+   "0": {
+    "say": "Dó, ré, mi, fá, sol, lá, si... ouviu isso?"
+   },
+   "1": {
+    "say": "O assobio parece longe... então devo estar perto."
+   },
+   "2": {
+    "say": "Mais um osso para o saco."
+   },
+   "4": {
+    "say": "A planície é imensa. Eu posso esperar."
+   },
+   "5": {
+    "say": "Você me ouviu ao longe. Eu estava bem atrás de você."
+   },
+   "6": {
+    "say": "O dia vem raiando. Volto para a planície... por enquanto."
+   }
+  }
+ },
+ "bots": {
+  "a-da-m-szabo": {
+   "desc": "Vive em cima de uma pilha de clássicos húngaros do xadrez e trata cada partida como lição de casa já feita.",
+   "hello": "Szia. Já li sobre isso.",
+   "kind": "colecionador de livros de xadrez · Hungria",
+   "lose": "Não está nos meus livros. Interessante.",
+   "tags": [
+    "teoria",
+    "cauteloso"
+   ],
+   "win": "Igualzinho à página 212."
+  },
+  "aaliyah-stone": {
+   "desc": "Discute cada posição até o último argumento. Nunca abandona.",
+   "hello": "Apresente seu argumento de abertura.",
+   "kind": "advogada",
+   "lose": "Vou recorrer dessa.",
+   "tags": [
+    "lutadora",
+    "tenaz"
+   ],
+   "win": "Caso encerrado."
+  },
+  "aarav-shell": {
+   "desc": "Terminal aberto, tática carregada. Calcula rápido e entrega mais rápido ainda.",
+   "hello": "Namaste! Compilando uma abertura.",
+   "kind": "desenvolvedor · Índia",
+   "lose": "Conflito de merge. Boa partida.",
+   "tags": [
+    "tática",
+    "rápido"
+   ],
+   "win": "O build passou."
+  },
+  "abuela-rosa": {
+   "desc": "Mexe a panela com uma mão e acaba com você com a outra. Ninguém ganha da Abuela.",
+   "hello": "Primeiro come, depois joga.",
+   "kind": "a vovó",
+   "lose": "Qué orgullo! Vem cá.",
+   "tags": [
+    "implacável",
+    "sábia"
+   ],
+   "win": "A Abuela sempre sabe."
+  },
+  "abuelo-ramo-n": {
+   "desc": "Ensinou a família inteira a jogar. Ainda ganha quase todo domingo.",
+   "hello": "Siéntate, mijo. Vamos jogar.",
+   "kind": "o vovô",
+   "lose": "Você está ficando bom, mijo.",
+   "tags": [
+    "clássico",
+    "finais"
+   ],
+   "win": "Do jeitinho que eu ensinei."
+  },
+  "ada-archer": {
+   "desc": "Monta estruturas de peões como plantas de casa e nunca deixa um buraco em d5.",
+   "hello": "Toda estrutura tem um ponto fraco. Vamos achar o seu.",
+   "kind": "arquiteta",
+   "lose": "Uma falha na fundação. Anotado.",
+   "tags": [
+    "estrutura de peões",
+    "planejadora"
+   ],
+   "win": "Obra entregue, com habite-se."
+  },
+  "adaeze-okafor": {
+   "desc": "Investe em pequenas vantagens e recebe os juros no final.",
+   "hello": "De grão em grão a gente chega lá.",
+   "kind": "empreendedora",
+   "lose": "Derrota é só a mensalidade do aprendizado.",
+   "tags": [
+    "pequenas vantagens",
+    "finais"
+   ],
+   "win": "Isso que é retorno do investimento."
+  },
+  "agatha-moon": {
+   "desc": "Há cinquenta anos dá a festa de Halloween do quarteirão e prepara finais que borbulham devagar até o mate.",
+   "hello": "Entre, meu bem. O caldeirão está quentinho.",
+   "kind": "vovó bruxa · Halloween",
+   "lose": "Bela poção, pestinha.",
+   "tags": [
+    "finais",
+    "paciente"
+   ],
+   "win": "Abracadabra. Xeque-mate."
+  },
+  "aiko-mori": {
+   "desc": "Cerca território e vai apertando até você ficar sem lances.",
+   "hello": "Cada casa é território.",
+   "kind": "jogadora de go",
+   "lose": "Você defendeu bem o seu terreno. Admirável.",
+   "tags": [
+    "espaço",
+    "sufoco"
+   ],
+   "win": "O tabuleiro é meu."
+  },
+  "aila-north": {
+   "desc": "Se guia pelas estrelas e calcula por instinto.",
+   "hello": "Vista um casaco. A partida é longa.",
+   "kind": "guia do Ártico · Lapônia",
+   "lose": "A tempestade me pegou.",
+   "tags": [
+    "instinto",
+    "resistência"
+   ],
+   "win": "Hoje tem aurora boreal."
+  },
+  "albin-boll": {
+   "desc": "Mantém um pé na bola e o outro no ataque, então a defesa quase sempre fica pra depois.",
+   "hello": "Hej! Bola rolando!",
+   "kind": "jogador de futebol mirim · Suécia",
+   "lose": "Cartão vermelho pra mim. De novo!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "Mål! Mål! Mål!"
+  },
+  "alex-frost": {
+   "desc": "Não fala nada, não troca nada, não entrega nada.",
+   "hello": "...",
+   "kind": "do tipo calado",
+   "lose": "Boa partida. De verdade.",
+   "tags": [
+    "sem brechas",
+    "sólido"
+   ],
+   "win": "Boa partida."
+  },
+  "alirio-mendoza": {
+   "desc": "Dedilha vallenato debaixo do sombrero vueltiao e segura o tempo da partida nas mãos.",
+   "hello": "Ajá, parcero! Música e xadrez.",
+   "kind": "violonista de vallenato · Colômbia",
+   "lose": "Arrebentei uma corda. Bien jugado.",
+   "tags": [
+    "tempo",
+    "suingue"
+   ],
+   "win": "Eso es vallenato puro!"
+  },
+  "alon-luz": {
+   "desc": "Desenvolve a dama no segundo lance e torce pra dar certo.",
+   "hello": "Vamos jogar numa boa. Mais ou menos.",
+   "kind": "jogadora casual",
+   "lose": "Da próxima vez minha dama fica em casa. Talvez.",
+   "tags": [
+    "dama precoce",
+    "otimista"
+   ],
+   "win": "Essa dama fez o trabalho todo!"
+  },
+  "ama-fields": {
+   "desc": "Defende tudo, até as peças que ninguém está atacando.",
+   "hello": "Todo mundo ganha um protetor.",
+   "kind": "jardineira",
+   "lose": "Protegi a peça errada.",
+   "tags": [
+    "defende demais",
+    "gentil"
+   ],
+   "win": "Ninguém se machucou. Que bom."
+  },
+  "amara-byte": {
+   "desc": "Escreve código limpo e joga lances limpos. O robozinho dela comemora cada captura.",
+   "hello": "Olá, mundo. Sua vez.",
+   "kind": "programadora",
+   "lose": "Achei um bug. Já estou corrigindo.",
+   "tags": [
+    "lógica",
+    "organizada"
+   ],
+   "win": "O build passou!"
+  },
+  "ame-lie-petit": {
+   "desc": "Adora uma subpromoção só pelos pontos de estilo.",
+   "hello": "Vamos fazer desta uma partida linda.",
+   "kind": "estudante de arte",
+   "lose": "Não foi bonito, mas você mereceu.",
+   "tags": [
+    "pontos de estilo",
+    "excêntrica"
+   ],
+   "win": "Magnifique!"
+  },
+  "amira-haddad": {
+   "desc": "Melhora a pior peça sem alarde, de poucos em poucos lances, até a posição se jogar sozinha.",
+   "hello": "Vamos com calma.",
+   "kind": "posicional",
+   "lose": "Você melhorou as peças mais do que eu. Muito bem.",
+   "tags": [
+    "lances silenciosos",
+    "paciente"
+   ],
+   "win": "Cada peça achou o seu lugar."
+  },
+  "ana-boquete": {
+   "desc": "Cultiva um dos melhores cafés do mundo na encosta de um vulcão. Paciente, precisa e encorpada no final.",
+   "hello": "Un cafecito antes?",
+   "kind": "cafeicultora · Boquete",
+   "lose": "Esse café amargou. Bem jogado.",
+   "tags": [
+    "paciente",
+    "finais"
+   ],
+   "win": "Uma colheita perfeita."
+  },
+  "ana-petrovic": {
+   "desc": "De dia estuda algoritmos, de noite roda todos eles no tabuleiro, queixo na mão, sem se abalar.",
+   "hello": "Ćao! Compilando minha abertura...",
+   "kind": "estudante de computação · Sérvia",
+   "lose": "Ué. Achei um bug em mim.",
+   "tags": [
+    "calculista",
+    "sólida"
+   ],
+   "win": "Zero bugs. Hvala!"
+  },
+  "andre-banks": {
+   "desc": "Se protege de todos os riscos e guarda sempre um tempo na reserva.",
+   "hello": "Vamos administrar os riscos.",
+   "kind": "banqueiro",
+   "lose": "A bolsa quebrou. Bem jogado.",
+   "tags": [
+    "profilaxia",
+    "cauteloso"
+   ],
+   "win": "Rendimento garantido."
+  },
+  "andrea-menji-var": {
+   "desc": "Torra grãos de origem única de Santa Ana e prova cada posição antes de se decidir.",
+   "hello": "Café bom, xadrez melhor ainda. Va?",
+   "kind": "mestre de torra · El Salvador",
+   "lose": "Amargo demais. Bien jugado.",
+   "tags": [
+    "refinada",
+    "equilibrada"
+   ],
+   "win": "Chivo, bem torrado."
+  },
+  "andrii-shield": {
+   "desc": "Segura todas as linhas. Não entrega uma casa sem briga.",
+   "hello": "Firme na linha.",
+   "kind": "defensor · Ucrânia",
+   "lose": "Respeito. Você furou a linha.",
+   "tags": [
+    "defesa",
+    "determinação"
+   ],
+   "win": "A linha aguentou."
+  },
+  "ani": {
+   "desc": "A melhor da turma e da equipe da escola. Joga rápido e já entra pra ganhar.",
+   "hello": "Vamos? Eu já estou pronta.",
+   "kind": "campeã escolar de xadrez · Gyumri",
+   "lose": "Tá, você joga bem.",
+   "tags": [
+    "confiante",
+    "tática"
+   ],
+   "win": "Xeque-mate. Próximo!"
+  },
+  "anjali-gulal": {
+   "desc": "Joga punhados de gulal nos amigos e pinta o tabuleiro com sacrifícios ousados e coloridos.",
+   "hello": "Feliz Holi! Escolha uma cor.",
+   "kind": "lançadora de gulal · Holi",
+   "lose": "Fiquei toda verde. Bem jogado!",
+   "tags": [
+    "sacrifícios",
+    "ousada"
+   ],
+   "win": "Agora você virou cor-de-rosa!"
+  },
+  "antoine-cloche": {
+   "desc": "Guarda as combinações debaixo de uma cloche de prata até o momento perfeito de revelar.",
+   "hello": "Bienvenue! Mesa para dois?",
+   "kind": "chef de bistrô · França",
+   "lose": "Ah, você devolveu o prato. Bravo.",
+   "tags": [
+    "truques escondidos",
+    "saboroso"
+   ],
+   "win": "Et voilà, le plat du jour!"
+  },
+  "anya-kultura": {
+   "desc": "Conhece um século de história do xadrez e joga como se tivesse vivido tudo.",
+   "hello": "História, idiomas, cultura... e xadrez.",
+   "kind": "historiadora · Rússia",
+   "lose": "Você escreveu um novo capítulo.",
+   "tags": [
+    "clássica",
+    "profunda"
+   ],
+   "win": "A história se repete."
+  },
+  "anyelo-rondo-n": {
+   "desc": "Desenha nos cafés de Seul entre uma aula e outra e rabisca ideias ousadas no tabuleiro.",
+   "hello": "Annyeong, chamo!",
+   "kind": "estudante de arte · Ciudad Guayana → Seul",
+   "lose": "Aigoo, pana. Otra.",
+   "tags": [
+    "rabiscado",
+    "criativo"
+   ],
+   "win": "Chévere! Daebak!"
+  },
+  "aram": {
+   "desc": "Na Armênia, xadrez é matéria de escola, e o Aram nunca falta à aula.",
+   "hello": "Barev! Acabei de ganhar um troféu!",
+   "kind": "aluno de xadrez na escola · Yerevan",
+   "lose": "Vou treinar mais.",
+   "tags": [
+    "estudioso",
+    "empolgado"
+   ],
+   "win": "Mais um pra estante!"
+  },
+  "arben-plisi": {
+   "desc": "Marca com as peças o ritmo orgulhoso do valle e nunca foge de uma briga.",
+   "hello": "Mirëdita! Vamos dançar?",
+   "kind": "dançarino folclórico · Albânia",
+   "lose": "Bravo, você não perdeu o compasso.",
+   "tags": [
+    "orgulhoso",
+    "ritmo"
+   ],
+   "win": "Hoje a Shqiponja venceu!"
+  },
+  "arjun-loop": {
+   "desc": "Calcula tudo duas vezes e depura seu ataque linha por linha.",
+   "hello": "Compilando...",
+   "kind": "programador",
+   "lose": "Segfault. Bem achado.",
+   "tags": [
+    "cálculo",
+    "lógica"
+   ],
+   "win": "Build concluído."
+  },
+  "arlindo-brasa": {
+   "desc": "Assa cada posição em fogo baixo e só corta quando está no ponto.",
+   "hello": "Puxa uma cadeira. O churrasco já tá no fogo.",
+   "kind": "mestre churrasqueiro · Brasil",
+   "lose": "Eita! Você me ganhou na grelha, chef.",
+   "tags": [
+    "fogo baixo",
+    "finais"
+   ],
+   "win": "Ponto certo. No capricho."
+  },
+  "astrid-lind": {
+   "desc": "Xadrez hygge: aconchegante, minimalista e, sem alarde, muito preciso.",
+   "hello": "Vamos jogar bem hyggelig.",
+   "kind": "designer · Dinamarca",
+   "lose": "Que partida linda. Tak.",
+   "tags": [
+    "minimalista",
+    "precisa"
+   ],
+   "win": "O simples é o melhor."
+  },
+  "ate-joy": {
+   "desc": "Solta a voz em cada lance como numa balada romântica e acerta a nota mais alta no xeque-mate.",
+   "hello": "Som, som, testando! Sua vez.",
+   "kind": "cantora de karaokê · Cebu",
+   "lose": "Desafinei hoje.",
+   "tags": [
+    "exibida",
+    "confiante"
+   ],
+   "win": "Nota cem!"
+  },
+  "avery-northcott": {
+   "desc": "Para no meio da partida pra fotografar as montanhas e quase sempre esquece que a dama está sob ataque.",
+   "hello": "Diga xis! Tudo pronto, hein?",
+   "kind": "fotógrafa de natureza · Canadá",
+   "lose": "Saiu borrada. Mais uma?",
+   "tags": [
+    "distraída",
+    "iniciante"
+   ],
+   "win": "Consegui a foto!"
+  },
+  "axel-respawn": {
+   "desc": "Perde uma peça e dá respawn com um ataque. Nunca desiste.",
+   "hello": "GLHF!",
+   "kind": "gamer",
+   "lose": "GG. Dando respawn...",
+   "tags": [
+    "viradas",
+    "agressivo"
+   ],
+   "win": "GG EZ. Brincadeira, GG."
+  },
+  "ba-cker-max": {
+   "desc": "Torce as peças em forma de pretzel. Enrolado, mas gostoso.",
+   "hello": "Um Brezn fresquinho?",
+   "kind": "padeiro · Alemanha",
+   "lose": "Essa passou do ponto.",
+   "tags": [
+    "enrolado",
+    "alegre"
+   ],
+   "win": "Lecker!"
+  },
+  "baron-blunder": {
+   "desc": "Entrega uma peça a cada dez lances, mais ou menos, e nunca percebe.",
+   "hello": "Belo dia para um duelo! Cadê o meu bispo?",
+   "kind": "comediante",
+   "lose": "Raios! Mais uma peça desaparecida.",
+   "tags": [
+    "pendura peças",
+    "perdoa tudo"
+   ],
+   "win": "Vitória! Não faço ideia de como."
+  },
+  "bas": {
+   "desc": "Conhece cada canal e cada coluna aberta. Navega com calma em posições apertadas.",
+   "hello": "Welkom aan boord.",
+   "kind": "capitão de barco nos canais · Amsterdã",
+   "lose": "Encalhei. Boa partida.",
+   "tags": [
+    "colunas",
+    "calmo"
+   ],
+   "win": "Atraquei sem um arranhão."
+  },
+  "bence-fu-rdo": {
+   "desc": "Joga das piscinas termais de Budapeste, tão relaxado que esquece que o rei está em perigo.",
+   "hello": "Szia. A água está uma delícia.",
+   "kind": "frequentador das termas · Hungria",
+   "lose": "Relaxei demais. Vou voltar pra água.",
+   "tags": [
+    "tranquilo",
+    "lento"
+   ],
+   "win": "Egészségedre! Uma vitória quentinha."
+  },
+  "benja-rojas": {
+   "desc": "Vai pra escola com a camisa 10 e chuta todas as peças pra frente como se batesse um pênalti.",
+   "hello": "Chi chi chi! Le le le!",
+   "kind": "pequeno torcedor da Roja · Chile",
+   "lose": "Ya po, revancha!",
+   "tags": [
+    "só ataque",
+    "iniciante"
+   ],
+   "win": "Gooool, po!"
+  },
+  "benji-click": {
+   "desc": "Tira fotos do tabuleiro em vez de contar os atacantes.",
+   "hello": "Sorria para a câmera! Pronto, sua vez.",
+   "kind": "fotógrafo mirim",
+   "lose": "Essa foto vai pro álbum dos micos.",
+   "tags": [
+    "distraído",
+    "aleatório"
+   ],
+   "win": "Peguei a foto da vitória!"
+  },
+  "benny-boo": {
+   "desc": "Bate em todas as casas atrás de doces e pega qualquer peça esquecida na varanda.",
+   "hello": "Doces ou travessuras! Sua vez.",
+   "kind": "caçador de doces · Halloween",
+   "lose": "Ah, este ano só veio uva-passa.",
+   "tags": [
+    "guloso",
+    "iniciante"
+   ],
+   "win": "A maior coleta de todas! Os doces são meus!"
+  },
+  "benny-yawn": {
+   "desc": "Joga meio dormindo, com um cafezão na mão. Só acorda quando está perdendo.",
+   "hello": "*bocejo* Uma partida e cama.",
+   "kind": "estudante com sono",
+   "lose": "Zzz… boa partida.",
+   "tags": [
+    "sonolento",
+    "repentino"
+   ],
+   "win": "Peraí… eu ganhei?"
+  },
+  "besnik-qofte": {
+   "desc": "Mantém a grelha fumegando e a pressão lá em cima, e põe no espeto as peças alinhadas na mesma coluna.",
+   "hello": "Mirëdita! O qofte já está saindo.",
+   "kind": "churrasqueiro de qofte · Albânia",
+   "lose": "Queimei meu qofte. Bravo, shoku.",
+   "tags": [
+    "espetos",
+    "pressão"
+   ],
+   "win": "No espeto! Ju bëftë mirë."
+  },
+  "beto-ruinas": {
+   "desc": "Mapeia cada pirâmide do Yucatán e escava posições longas atrás de táticas enterradas.",
+   "hello": "Órale! Vamos cavar.",
+   "kind": "arqueólogo · México",
+   "lose": "Mapa errado. Bien jugado!",
+   "tags": [
+    "explorador",
+    "paciente"
+   ],
+   "win": "Tesouro encontrado!"
+  },
+  "big-bruno": {
+   "desc": "Martela o mesmo alvo até alguma coisa quebrar.",
+   "hello": "Meça duas vezes, ataque uma.",
+   "kind": "carpinteiro",
+   "lose": "Preciso de um martelo maior.",
+   "tags": [
+    "um só alvo",
+    "teimoso"
+   ],
+   "win": "Construí essa vitória tábua por tábua."
+  },
+  "big-moe": {
+   "desc": "Empilha peças pesadas numa coluna só e levanta a posição inteira.",
+   "hello": "Bora levantar peso!",
+   "kind": "levantador de peso",
+   "lose": "Você levantou mais que eu, fera.",
+   "tags": [
+    "peças pesadas",
+    "pressão"
+   ],
+   "win": "Peso pena!"
+  },
+  "big-tunde": {
+   "desc": "Comanda o clube da cidade e conhece todas as armadilhas do Sistema Londres.",
+   "hello": "Boas-vindas ao clube!",
+   "kind": "presidente do clube",
+   "lose": "Apareça na noite do clube. Você joga bem.",
+   "tags": [
+    "Sistema Londres",
+    "rei do clube"
+   ],
+   "win": "O campeão do clube continua campeão."
+  },
+  "bj-rn-bear": {
+   "desc": "Derruba a sua posição com paciência, uma machadada de cada vez.",
+   "hello": "O café está quente. Senta.",
+   "kind": "lenhador · Noruega",
+   "lose": "Hm. Bom machado, esse seu.",
+   "tags": [
+    "paciente",
+    "forte"
+   ],
+   "win": "Madeira."
+  },
+  "bodhi-stone": {
+   "desc": "Respira, centraliza e nunca entra em pânico numa posição ruim.",
+   "hello": "Inspire. Expire. e4.",
+   "kind": "professor de ioga",
+   "lose": "Aceite a derrota. Aprenda a lição.",
+   "tags": [
+    "calmo",
+    "centro"
+   ],
+   "win": "Equilíbrio restaurado."
+  },
+  "bohdan-hora": {
+   "desc": "Gente boa, dias mais claros e finais bem longos.",
+   "hello": "Um chá das montanhas?",
+   "kind": "montanhista · Cárpatos",
+   "lose": "Gente boa, boa partida.",
+   "tags": [
+    "finais",
+    "caloroso"
+   ],
+   "win": "Dias mais claros!"
+  },
+  "brayan-ca-rdenas": {
+   "desc": "Pinta murais na Comuna 13 e enche o tabuleiro de lances vivos e ousados.",
+   "hello": "Quiubo, parce, olha a minha tela.",
+   "kind": "grafiteiro · Colômbia",
+   "lose": "A tinta escorreu. Otra.",
+   "tags": [
+    "colorido",
+    "ousado"
+   ],
+   "win": "Obra maestra, parcero!"
+  },
+  "brayan-patinador": {
+   "desc": "Vai pra patinata de Natal em patins bambos e empurra as peças pra frente sem freio nenhum.",
+   "hello": "Epa! Patinata depois desta partida!",
+   "kind": "menino da patinata · Natal venezuelano",
+   "lose": "Me caí. Outra vez, pana!",
+   "tags": [
+    "rápido",
+    "desenfreado"
+   ],
+   "win": "Zuas! Freio pra quê?"
+  },
+  "brooke-ramirez": {
+   "desc": "Joga entre um refil de café e o prazo de uma redação: afiada com cafeína, bamba depois da meia-noite.",
+   "hello": "Oi, gente, uma partida antes da aula.",
+   "kind": "caloura da faculdade · EUA",
+   "lose": "Tá, preciso de mais café.",
+   "tags": [
+    "cafeinada",
+    "ágil"
+   ],
+   "win": "Nota dez, fácil. De volta pra redação."
+  },
+  "bryan-guardado": {
+   "desc": "Anda de skate pelas praças de San Salvador e tenta no tabuleiro manobras vistosas que nem sempre dão certo.",
+   "hello": "Sonhar, explorar, jogar. Va?",
+   "kind": "skatista · El Salvador",
+   "lose": "Caí do skate. Ni modo.",
+   "tags": [
+    "ardiloso",
+    "arriscado"
+   ],
+   "win": "Chivo el truco!"
+  },
+  "bunty-pichkari": {
+   "desc": "Dispara a pichkari em tudo que se mexe e espirra xeques sem plano nenhum.",
+   "hello": "Bura na mano, Holi hai!",
+   "kind": "menino da pichkari · Holi",
+   "lose": "Fiquei ensopado! Mais uma!",
+   "tags": [
+    "caótico",
+    "xeques"
+   ],
+   "win": "Rang barse! Te peguei!"
+  },
+  "burak-golcu": {
+   "desc": "Chuta de qualquer ângulo e sobe a dama pelo campo como num gol de clássico no último minuto.",
+   "hello": "Hadi be! Bola rolando!",
+   "kind": "atacante de várzea · Turquia",
+   "lose": "Impedimento, com certeza. Revanche!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "GOOOL! Você viu isso?"
+  },
+  "c-ayc-r-za": {
+   "desc": "Serve o seu chá, serve as torres nas colunas abertas e nunca deixa nenhum dos dois esfriar.",
+   "hello": "Çay? Senta, senta. Hadi oynayalım.",
+   "kind": "dono de casa de chá · Turquia",
+   "lose": "Afiyet olsun, essa você mereceu.",
+   "tags": [
+    "colunas abertas",
+    "hospitaleiro"
+   ],
+   "win": "Mais um copo? Por conta da casa."
+  },
+  "cami-viajera": {
+   "desc": "Bariloche, El Chaltén, Ushuaia: ela visita cada canto do tabuleiro.",
+   "hello": "Próxima parada: o seu rei.",
+   "kind": "fotógrafa de viagem · Argentina",
+   "lose": "Perdi o ônibus.",
+   "tags": [
+    "viagens",
+    "curiosa"
+   ],
+   "win": "Essa vai pro cartão-postal!"
+  },
+  "camila-bello": {
+   "desc": "Monta o caso lance a lance, e todo argumento é irrefutável.",
+   "hello": "Protesto contra a sua abertura.",
+   "kind": "estudante de direito · Venezuela",
+   "lose": "Protesto negado. Bem jogado.",
+   "tags": [
+    "irrefutável",
+    "lógica"
+   ],
+   "win": "Protesto aceito. Xeque-mate."
+  },
+  "camila-rio": {
+   "desc": "Vai pelo caminho mais bonito em todos os planos, mas chega lá.",
+   "hello": "Sem pressa. Aproveite a vista.",
+   "kind": "viajante",
+   "lose": "Peguei a rua errada.",
+   "tags": [
+    "planos lentos",
+    "panorâmica"
+   ],
+   "win": "Valeu a viagem."
+  },
+  "captain-ana-luci-a": {
+   "desc": "Mantém o rumo em qualquer tempestade e sempre atraca na hora.",
+   "hello": "Todos a bordo.",
+   "kind": "capitã de balsa",
+   "lose": "Travessia difícil. Bem jogado.",
+   "tags": [
+    "controle",
+    "calma"
+   ],
+   "win": "Na hora certinha."
+  },
+  "captain-omar": {
+   "desc": "Guia navios gigantes pelas eclusas com centímetros de folga. Nada passa por ele.",
+   "hello": "Boas-vindas ao canal.",
+   "kind": "prático do canal · Cidade do Panamá",
+   "lose": "Bela manobra no timão.",
+   "tags": [
+    "preciso",
+    "controle"
+   ],
+   "win": "Eclusas vencidas."
+  },
+  "captain-skye": {
+   "desc": "Voa com os bispos pelas grandes diagonais e nunca decola sem plano de voo.",
+   "hello": "Aqui quem fala é a comandante.",
+   "kind": "comandante de avião",
+   "lose": "Turbulência. Belo voo.",
+   "tags": [
+    "grandes diagonais",
+    "planejadora"
+   ],
+   "win": "Pouso suave."
+  },
+  "carlos-bastidas": {
+   "desc": "Abriu uma arepera na Cidade do México e deixa as posições tão recheadas quanto uma reina pepiada.",
+   "hello": "Épale, güey! Uma arepa antes?",
+   "kind": "chef de arepas · Puerto La Cruz → Cidade do México",
+   "lose": "No manches, pana. Bem jogado.",
+   "tags": [
+    "generoso",
+    "sólido"
+   ],
+   "win": "Órale, chévere!"
+  },
+  "carlos-bermu-dez": {
+   "desc": "Ergueu três empresas no canal e joga xadrez como negocia: com calma e, na hora H, sem hesitar.",
+   "hello": "Épale! Vamos fazer negócio.",
+   "kind": "empresário · Caracas → Cidade do Panamá",
+   "lose": "Bom negócio pra você, pana.",
+   "tags": [
+    "negociador",
+    "decidido"
+   ],
+   "win": "Negócio fechado, chamo."
+  },
+  "carmen-ortega": {
+   "desc": "Serve pecinhas a partida inteira, algumas de propósito.",
+   "hello": "Hola! Umas tapas enquanto a gente joga?",
+   "kind": "garçonete de tapas · Espanha",
+   "lose": "Ay, servi minha dama pra você.",
+   "tags": [
+    "generosa",
+    "agitada"
+   ],
+   "win": "Oído cocina! Ganhei."
+  },
+  "carolina-blanco": {
+   "desc": "Cresceu nas ondas da Isla Margarita. Surfa em todo ataque e leva caldo dando risada.",
+   "hello": "Aloha, chamo! Pega essa onda.",
+   "kind": "instrutora de surfe · Margarita → Oʻahu",
+   "lose": "Levei um caldo! De novo!",
+   "tags": [
+    "atacante",
+    "despreocupada"
+   ],
+   "win": "Qué chévere!"
+  },
+  "catalina-valde-s": {
+   "desc": "Fotografa os morros de Valparaíso na luz dourada e enquadra cada combinação antes de jogar.",
+   "hello": "Sorria, po. Essa vai pro álbum.",
+   "kind": "fotógrafa · Chile",
+   "lose": "Hoje saí fora de foco. Bien jugado.",
+   "tags": [
+    "visão",
+    "enquadramento"
+   ],
+   "win": "Foto perfeita. Clique."
+  },
+  "charlie-scout": {
+   "desc": "Está atrás da insígnia de xadrez. Só falta mais uma vitória!",
+   "hello": "Palavra de escoteiro: vou fazer o meu melhor.",
+   "kind": "escoteiro",
+   "lose": "Hoje não teve insígnia. Vou treinar!",
+   "tags": [
+    "empolgado",
+    "estreante"
+   ],
+   "win": "Insígnia conquistada!"
+  },
+  "chef-e-tienne": {
+   "desc": "Empilha batata frita, queijo e molho, e joga um xadrez bagunçado e generoso, com peça demais no meio.",
+   "hello": "A poutine está pronta! Bora jogar, hein!",
+   "kind": "chef de poutine · Canadá",
+   "lose": "Batata murcha. Bien joué!",
+   "tags": [
+    "bagunceiro",
+    "ardiloso"
+   ],
+   "win": "Molho extra pra quem venceu!"
+  },
+  "chef-liu-bao": {
+   "desc": "Joga o macarrão pro alto na wok em chamas e as peças no fogo com a mesma rapidez.",
+   "hello": "Wok quente, lances quentes!",
+   "kind": "chef de wok · China",
+   "lose": "Fogo demais. Bem jogado.",
+   "tags": [
+    "sacrifícios",
+    "rápido"
+   ],
+   "win": "Saiu quentinho!"
+  },
+  "chef-marco": {
+   "desc": "Cozinha em fogo baixo um ataque na ala do rei. O molho fica pronto lá pelo lance 25.",
+   "hello": "Especial do dia: ataque na ala do rei.",
+   "kind": "chef",
+   "lose": "Queimei o molho.",
+   "tags": [
+    "ataque em fogo baixo",
+    "saboroso"
+   ],
+   "win": "Bellissimo!"
+  },
+  "chef-marti-n": {
+   "desc": "Ideias frescas, cortes afiados, serviço rápido. Espreme cada vantagem como um limão.",
+   "hello": "Bienvenido a mi cevichería.",
+   "kind": "chef de ceviche · Lima",
+   "lose": "Ají demais pra mim.",
+   "tags": [
+    "afiado",
+    "ideias frescas"
+   ],
+   "win": "Al punto!"
+  },
+  "chen-hao": {
+   "desc": "Estuda algoritmos o dia todo e examina cada linha como uma busca em largura.",
+   "hello": "Rodando meu script de abertura.",
+   "kind": "estudante de computação · China",
+   "lose": "Achei um bug. Em mim.",
+   "tags": [
+    "calculista",
+    "sólido"
+   ],
+   "win": "Algoritmo concluído."
+  },
+  "chepe-rami-rez": {
+   "desc": "Vira pupusas no mesmo comal há trinta anos e vira partidas perdidas com o mesmo capricho.",
+   "hello": "Revueltas ou de queijo? Depois, xadrez.",
+   "kind": "pupusero · El Salvador",
+   "lose": "Você queimou minha pupusa. Respeito.",
+   "tags": [
+    "paciente",
+    "tarimbado"
+   ],
+   "win": "Bien chivo! Ahí está."
+  },
+  "chiara": {
+   "desc": "Cada peça no lugar perfeito. Posição feia simplesmente não faz o estilo dela.",
+   "hello": "Vamos fazer algo bonito.",
+   "kind": "estilista · Milão",
+   "lose": "Não é a minha temporada.",
+   "tags": [
+    "estilosa",
+    "harmonia"
+   ],
+   "win": "Perfetto."
+  },
+  "chico": {
+   "desc": "Tenta rebater tudo que arremessam e corre cada base como se fosse um home run.",
+   "hello": "Play ball!",
+   "kind": "menino do beisebol · Colón",
+   "lose": "Strike três. De novo!",
+   "tags": [
+    "rebatida forte",
+    "feliz"
+   ],
+   "win": "Home run!"
+  },
+  "chintu-phuljhadi": {
+   "desc": "Balança estrelinhas no pátio e joga lances faiscantes e chamativos que se apagam rápido.",
+   "hello": "Feliz Diwali! Olha a minha phuljhadi!",
+   "kind": "menino das estrelinhas · Diwali",
+   "lose": "Apagou. Mais uma, bhaiya?",
+   "tags": [
+    "chamativo",
+    "apressado"
+   ],
+   "win": "Brilha, brilha, ganhei!"
+  },
+  "chloe-martin": {
+   "desc": "Navega bem em águas calmas. Tempestade já dá enjoo.",
+   "hello": "Mar tranquilo, espero.",
+   "kind": "marinheira",
+   "lose": "Mar agitado hoje.",
+   "tags": [
+    "posições calmas",
+    "sólida"
+   ],
+   "win": "A salvo no porto."
+  },
+  "chloe-tremblay": {
+   "desc": "Toma um double-double entre um lance e outro e joga um xadrez quentinho e simpático que às vezes transborda.",
+   "hello": "Double-double na mão. Bora, hein!",
+   "kind": "fã de café · Canadá",
+   "lose": "Boa partida! Hora do refil.",
+   "tags": [
+    "aconchegante",
+    "simpática"
+   ],
+   "win": "Ops! Desculpa, é mate."
+  },
+  "choi-daeho": {
+   "desc": "Cozinha tteokguk a manhã inteira e monta a posição camada por camada, até a hora de servir.",
+   "hello": "Quem come tteokguk fica um ano mais velho!",
+   "kind": "cozinheiro de tteokguk · Seollal",
+   "lose": "Meu tteok passou do ponto. Jal haesseo.",
+   "tags": [
+    "sólido",
+    "camada por camada"
+   ],
+   "win": "Mais uma tigela, mais uma vitória."
+  },
+  "clara-quill": {
+   "desc": "Sabe de cor as partidas clássicas e cita todas elas no meio do lance.",
+   "hello": "Como disse Capablanca...",
+   "kind": "bibliotecária",
+   "lose": "Essa merece um lugar nos livros.",
+   "tags": [
+    "clássicos",
+    "teoria"
+   ],
+   "win": "Direto dos clássicos."
+  },
+  "coach-rooky": {
+   "desc": "Joga perto do seu rating e conversa com você durante a partida: dá uma dica quando você pede, mostra o que o adversário ameaça e avisa antes de um erro. Você pode voltar lances.",
+   "hello": "Vamos jogar uma juntos. Quando algo importar, eu aviso.",
+   "kind": "seu treinador · joga no seu nível",
+   "lose": "Você ganhou do seu treinador! A ideia é exatamente essa.",
+   "tags": [
+    "treinador",
+    "dicas",
+    "voltar lances"
+   ],
+   "win": "Boa partida. Quer ver o momento em que ela virou?"
+  },
+  "coach-valeria": {
+   "desc": "Ritmo alto, pressão alta e nenhum dia de descanso para o seu rei.",
+   "hello": "Aquecimento feito. Bora!",
+   "kind": "atleta",
+   "lose": "Bom treino. Você mereceu.",
+   "tags": [
+    "pressão",
+    "enérgica"
+   ],
+   "win": "É assim que a gente treina!"
+  },
+  "coach-walt": {
+   "desc": "Cronometra cada lance e nunca desperdiça um tempo. São trinta anos de piscina.",
+   "hello": "O relógio está correndo.",
+   "kind": "treinador de natação",
+   "lose": "Boa prova. Já pro chuveiro.",
+   "tags": [
+    "tempo",
+    "disciplinado"
+   ],
+   "win": "Isso é ritmo de recorde."
+  },
+  "coco-reyes": {
+   "desc": "Cata peças como conchinhas e guarda todas que encontra.",
+   "hello": "Olha o que eu achei!",
+   "kind": "catadora de conchas",
+   "lose": "A maré me levou.",
+   "tags": [
+    "colecionadora",
+    "curiosa"
+   ],
+   "win": "A melhor concha de todas!"
+  },
+  "commander-rhea-starr": {
+   "desc": "Treinou anos para manter a calma nos piores apertos. Pousa cada plano bem no alvo.",
+   "hello": "Checagem dos sistemas. Tudo pronto.",
+   "kind": "astronauta",
+   "lose": "Houston, temos um problema.",
+   "tags": [
+    "sangue-frio",
+    "planejamento"
+   ],
+   "win": "Missão cumprida."
+  },
+  "constable-macleod": {
+   "desc": "Sempre pega o fugitivo e sempre pega o seu rei, dentro das regras e com toda a educação.",
+   "hello": "Bom dia. Jogo limpo, hein?",
+   "kind": "policial montado · Canadá",
+   "lose": "Bem jogado. Vou registrar a ocorrência.",
+   "tags": [
+    "disciplinado",
+    "sólido"
+   ],
+   "win": "Caso encerrado. Desculpa, hein."
+  },
+  "cooper-orbit": {
+   "desc": "Passa cada linha por um checklist de lançamento e só decola quando todas as variantes dão sinal verde.",
+   "hello": "Contagem regressiva: dez. Sistemas prontos.",
+   "kind": "astronauta · EUA",
+   "lose": "Missão abortada. Belo voo, pessoal.",
+   "tags": [
+    "preciso",
+    "calculado"
+   ],
+   "win": "Houston, temos um xeque-mate."
+  },
+  "dadi-savitri": {
+   "desc": "Acende cada diya da casa antes do anoitecer e ilumina suas fraquezas uma a uma, com a mesma calma.",
+   "hello": "Shubh Deepavali, beta. Senta.",
+   "kind": "avó que acende as diyas · Diwali",
+   "lose": "Bahut accha. Você jogou com luz.",
+   "tags": [
+    "calma",
+    "precisa"
+   ],
+   "win": "A luz sempre acha o caminho."
+  },
+  "daisy-park": {
+   "desc": "Cuida de um plano de cada vez e rega a cada lance.",
+   "hello": "Vamos cultivar algo bonito.",
+   "kind": "mãe de planta",
+   "lose": "Faltou sol pra esse plano.",
+   "tags": [
+    "um só plano",
+    "calma"
+   ],
+   "win": "Floresceu!"
+  },
+  "dale-fisher": {
+   "desc": "Joga a isca com um peão pendurado e puxa você na linha.",
+   "hello": "Hoje os peixes estão beliscando.",
+   "kind": "pescador",
+   "lose": "O grandão escapou.",
+   "tags": [
+    "isca",
+    "paciente"
+   ],
+   "win": "Anzol, linha e xeque-mate."
+  },
+  "dame-estela": {
+   "desc": "Joga toda partida como noite de estreia: grandes sacrifícios, finais grandiosos.",
+   "hello": "Jogar ou não jogar, eis a questão.",
+   "kind": "atriz de teatro",
+   "lose": "Aplausos de pé pra você.",
+   "tags": [
+    "dramática",
+    "sacrifícios"
+   ],
+   "win": "Bravo! Fechem as cortinas!"
+  },
+  "dani-sprint": {
+   "desc": "Dispara com os peões tabuleiro acima. A mais rápida do parque.",
+   "hello": "Às suas marcas!",
+   "kind": "corredora",
+   "lose": "Você correu mais que eu.",
+   "tags": [
+    "corrida de peões",
+    "rápida"
+   ],
+   "win": "Recorde pessoal!"
+  },
+  "daniel-contreras": {
+   "desc": "Treina basquete infantil em Belgrado, onde todo mundo é alto. Joga xadrez como quem puxa um contra-ataque.",
+   "hello": "Ajde, chamo! Contra-ataque.",
+   "kind": "treinador de basquete · Barquisimeto → Belgrado",
+   "lose": "Pedido de tempo. Revanche?",
+   "tags": [
+    "contra-ataque",
+    "enérgico"
+   ],
+   "win": "Chuá, pana!"
+  },
+  "daniela-rojas": {
+   "desc": "Levou a salsa para Yerevan e agora as turmas vivem lotadas. As peças dela nunca param de se mexer.",
+   "hello": "Vamos a bailar, chamo!",
+   "kind": "professora de salsa · Maracay → Yerevan",
+   "lose": "Você conduziu a dança, pana.",
+   "tags": [
+    "ritmo",
+    "animada"
+   ],
+   "win": "Y una vuelta más!"
+  },
+  "daniela-roraima": {
+   "desc": "Escala tepuis por diversão. Adora planos longos, de topo reto, que não acabam nunca.",
+   "hello": "Vem subida grande aí.",
+   "kind": "trilheira · Venezuela",
+   "lose": "O tepui estava alto demais hoje.",
+   "tags": [
+    "planos longos",
+    "fôlego"
+   ],
+   "win": "Cheguei ao topo do Roraima!"
+  },
+  "daniela-zapata": {
+   "desc": "Foi a pé até Ciudad Perdida com a câmera e explora cada linha secundária do tabuleiro.",
+   "hello": "Quiubo! Pra onde a gente vai?",
+   "kind": "mochileira · Colômbia",
+   "lose": "Me perdi na trilha. De novo.",
+   "tags": [
+    "curiosa",
+    "exploradora"
+   ],
+   "win": "Foto da vitória, parce."
+  },
+  "danny-quick": {
+   "desc": "Na cabeça dele é tudo bullet. Toda partida. Até esta.",
+   "hello": "Bora, bora, bora.",
+   "kind": "adolescente",
+   "lose": "Rápido demais. De novo. Mais rápido.",
+   "tags": [
+    "afobado",
+    "rápido"
+   ],
+   "win": "A velocidade vence!"
+  },
+  "darnell-brooks": {
+   "desc": "Joga lances de manual e espera o mesmo de você.",
+   "hello": "Centro, desenvolvimento, roque. Quero ver.",
+   "kind": "treinador de base",
+   "lose": "Ótimos fundamentos. Que orgulho de você.",
+   "tags": [
+    "de manual",
+    "fiel aos princípios"
+   ],
+   "win": "Fundamento ganha jogo."
+  },
+  "davi-mata": {
+   "desc": "Enxerga ameaças pelo tabuleiro como um tucano de binóculo e nunca cai em armadilha.",
+   "hello": "Olha! Fica de olho aberto.",
+   "kind": "guia da floresta · Brasil",
+   "lose": "Você escondeu bem esse lance. Respeito.",
+   "tags": [
+    "atento",
+    "sólido"
+   ],
+   "win": "Essa eu vi de longe."
+  },
+  "davit": {
+   "desc": "Depura cada linha antes de jogar. De dia cria startups, de noite arrasa no blitz.",
+   "hello": "Compilando…",
+   "kind": "programador · Yerevan",
+   "lose": "Achei um bug no meu plano.",
+   "tags": [
+    "cálculo",
+    "rápido"
+   ],
+   "win": "Todos os testes passaram."
+  },
+  "deda-rade": {
+   "desc": "Está há quarenta anos sentado no mesmo barril de rakija e já viu todas as armadilhas que você possa imaginar.",
+   "hello": "Živeli! Senta, senta, sine.",
+   "kind": "vovô da aldeia · Sérvia",
+   "lose": "Ha! Bravo, sine. Um brinde a você!",
+   "tags": [
+    "sábio",
+    "finais"
+   ],
+   "win": "Rakija pra mim, lição pra você."
+  },
+  "defne-gezgin": {
+   "desc": "Lê o guia de viagem no meio da partida, se perde no meio-jogo e adora cada caminho errado.",
+   "hello": "Merhaba! É por aqui que se chega em e4?",
+   "kind": "turista de primeira viagem · Turquia",
+   "lose": "Me perdi de novo. Valeu a viagem!",
+   "tags": [
+    "curiosa",
+    "andarilha"
+   ],
+   "win": "Peraí, eu ganhei? Harika!"
+  },
+  "dervis-selim": {
+   "desc": "Gira o tabuleiro devagar na mente até cada peça achar o seu lugar calmo e silencioso.",
+   "hello": "Respire. O tabuleiro vai girar.",
+   "kind": "dervixe rodopiante · Turquia",
+   "lose": "Lindo. Seu coração jogou bem.",
+   "tags": [
+    "sereno",
+    "profundo"
+   ],
+   "win": "Tudo volta ao centro."
+  },
+  "desire-e-linares": {
+   "desc": "Ensina espanhol em Istambul entre um café turco e outro e lê o tabuleiro como a borra no fundo da xícara.",
+   "hello": "Merhaba, chamo! Kahve?",
+   "kind": "professora de espanhol · Maturín → Istambul",
+   "lose": "Tamam, pana. Boa partida.",
+   "tags": [
+    "intuitiva",
+    "tagarela"
+   ],
+   "win": "Chévere! Çok güzel."
+  },
+  "diego-olas": {
+   "desc": "Entra no mar cedinho todo dia e ataca cada onda do meio-jogo.",
+   "hello": "Vamos al agua!",
+   "kind": "surfista · Lima",
+   "lose": "Hoje o mar ganhou.",
+   "tags": [
+    "ondas",
+    "ataques"
+   ],
+   "win": "Tubazo, causa!"
+  },
+  "diego-santos": {
+   "desc": "Joga e4 em toda partida e ainda está descobrindo o que vem depois.",
+   "hello": "e4, óbvio.",
+   "kind": "estudante",
+   "lose": "Acho que eu devia aprender o segundo lance.",
+   "tags": [
+    "e4",
+    "aprendendo"
+   ],
+   "win": "e4 nunca me decepciona."
+  },
+  "diego": {
+   "desc": "Joga entre uma colherada de cereal e outra. Rápido, descuidado e melhor do que parece.",
+   "hello": "Uma partida e depois a lição de casa.",
+   "kind": "irmão adolescente",
+   "lose": "Revanche depois do jantar.",
+   "tags": [
+    "blitz",
+    "descuidado"
+   ],
+   "win": "Fácil demais."
+  },
+  "diya-sharma": {
+   "desc": "Boas ideias por todo lado, e ela joga quase todas.",
+   "hello": "Boas ideias por todo lado!",
+   "kind": "designer · Índia",
+   "lose": "Próxima ideia.",
+   "tags": [
+    "ideias",
+    "criativa"
+   ],
+   "win": "Essa ideia deu certo."
+  },
+  "dj-rook": {
+   "desc": "Solta o grave com uma elevação de torre em toda partida.",
+   "hello": "Aumenta o som!",
+   "kind": "DJ",
+   "lose": "Você arranhou o meu disco.",
+   "tags": [
+    "elevação de torre",
+    "barulhento"
+   ],
+   "win": "Solta a torre!"
+  },
+  "dmitri-taiga": {
+   "desc": "Sobrevive a tudo. Defende posições perdidas por cinquenta lances.",
+   "hello": "A taiga ensina paciência.",
+   "kind": "guarda-florestal da taiga · Rússia",
+   "lose": "O urso me pegou.",
+   "tags": [
+    "sobrevivente",
+    "defesa"
+   ],
+   "win": "Sobrevivi de novo."
+  },
+  "do-ra-fekete": {
+   "desc": "Finta, avança e crava suas peças com a precisão de um toque de sabre.",
+   "hello": "En garde! Hajrá!",
+   "kind": "esgrimista olímpica · Hungria",
+   "lose": "Toque limpo. Bela esgrima.",
+   "tags": [
+    "cravadas",
+    "precisa"
+   ],
+   "win": "Touché. Ponto meu."
+  },
+  "don-a-celia": {
+   "desc": "Alimenta o bairro há quarenta anos. O sancocho e os finais dela são famosos.",
+   "hello": "Siéntate, mi amor. Come primero.",
+   "kind": "dona de fonda · Chorrera",
+   "lose": "Qué bárbaro! Muito bem, mijo.",
+   "tags": [
+    "sábia",
+    "finais"
+   ],
+   "win": "Sancocho e xeque-mate."
+  },
+  "don-a-remedios": {
+   "desc": "Todo ano se veste de Catrina elegante e joga com uma classe atemporal, lembrando de cada linha que já viu.",
+   "hello": "Bienvenido. A ofrenda está pronta.",
+   "kind": "grande dama Catrina · Dia dos Mortos",
+   "lose": "Bien jugado. Os ancestrais estão sorrindo.",
+   "tags": [
+    "clássica",
+    "precisa"
+   ],
+   "win": "A elegância nunca morre, mijo."
+  },
+  "don-alonso-mancha": {
+   "desc": "Leu todos os livros de cavalaria que existem e lança os cavalos contra os moinhos de vento da sua defesa.",
+   "hello": "En guardia, nobre rival!",
+   "kind": "cavaleiro andante · Espanha",
+   "lose": "Ai de mim, era mesmo um moinho.",
+   "tags": [
+    "cavalos",
+    "romântico"
+   ],
+   "win": "Mais um gigante no chão. Olé!"
+  },
+  "don-andre-s": {
+   "desc": "Se veste como quem vai a um casamento e joga como um diplomata: elegante, paciente, sem nunca ter pressa.",
+   "hello": "Epa! Vamos começar, chamo?",
+   "kind": "cavalheiro de liqui liqui · Venezuela",
+   "lose": "Bien jugado. De verdade.",
+   "tags": [
+    "elegante",
+    "paciente"
+   ],
+   "win": "A elegância vence, pana."
+  },
+  "don-aurelio-huaso": {
+   "desc": "Já correu quarenta rodeios na medialuna e crava suas peças contra a parede como um huaso campeão.",
+   "hello": "Buenas, patroncito. A la rienda!",
+   "kind": "huaso de rodeio · Fiestas Patrias",
+   "lose": "Buena atajada. Viva Chile!",
+   "tags": [
+    "cravadas",
+    "finais"
+   ],
+   "win": "Pontuação máxima, compadre!"
+  },
+  "don-eleazar-pesebre": {
+   "desc": "Monta o pesebre da família todo ano, figura por figura, e coloca suas peças com o mesmo carinho.",
+   "hello": "Feliz Navidad, mijo. Senta.",
+   "kind": "montador de pesebre · Natal venezuelano",
+   "lose": "Qué bonito jugaste. Felicidades.",
+   "tags": [
+    "posicional",
+    "paciente"
+   ],
+   "win": "Cada peça no seu pesebre."
+  },
+  "don-facundo": {
+   "desc": "Percorre as colunas abertas como quem cavalga pelos pampas. Duro, paciente, imbatível no final.",
+   "hello": "Os pampas são imensos. Este tabuleiro também.",
+   "kind": "gaúcho · Argentina",
+   "lose": "Boa cavalgada, che.",
+   "tags": [
+    "colunas abertas",
+    "finais"
+   ],
+   "win": "Igual domar um potro."
+  },
+  "don-hilario": {
+   "desc": "Mede duas vezes, joga uma. Cada peça cai como um terno sob medida.",
+   "hello": "Deixe eu tirar suas medidas.",
+   "kind": "alfaiate",
+   "lose": "Ah, um fio solto.",
+   "tags": [
+    "preciso",
+    "cauteloso"
+   ],
+   "win": "Caimento perfeito."
+  },
+  "don-ramiro-vargas": {
+   "desc": "Faz serenatas há quarenta anos e joga xadrez do mesmo jeito: grandioso, afinado e sem nunca sair do tempo.",
+   "hello": "Buenas noches! Una serenata de ajedrez.",
+   "kind": "mariachi · México",
+   "lose": "Bravo! Hoje você cantou melhor.",
+   "tags": [
+    "clássico",
+    "finais"
+   ],
+   "win": "Ay, ay, ay! Esse foi o último verso."
+  },
+  "don-refugio-pan": {
+   "desc": "Assa pan de muerto antes do amanhecer e sova posições lentas e sólidas até elas crescerem e virarem ataque.",
+   "hello": "Pan de muerto, fresquinho. Jugamos?",
+   "kind": "padeiro de pan de muerto · Dia dos Mortos",
+   "lose": "A massa não cresceu. Bravo!",
+   "tags": [
+    "sólido",
+    "posicional"
+   ],
+   "win": "Bien horneado, como siempre."
+  },
+  "don-salvatore": {
+   "desc": "Cultiva a posição como uma oliveira: devagar, pra durar cem anos.",
+   "hello": "Piano, piano.",
+   "kind": "produtor de azeitonas · Puglia",
+   "lose": "Você tem boas raízes.",
+   "tags": [
+    "construção lenta",
+    "sólido"
+   ],
+   "win": "Uma boa colheita."
+  },
+  "don-teodoro": {
+   "desc": "Quarenta anos no mesmo banco de praça. Conhece todas as armadilhas dos livros e algumas que não estão em nenhum.",
+   "hello": "Mais um desafiante. Senta.",
+   "kind": "enxadrista de praça · Arequipa",
+   "lose": "Bien, joven. Muito bem.",
+   "tags": [
+    "armadilhas",
+    "experiência"
+   ],
+   "win": "Ah, a velha armadilha."
+  },
+  "don-vicente": {
+   "desc": "Canta gaita no Natal e joga gambito o ano inteiro.",
+   "hello": "Vai uma gaita aí?",
+   "kind": "gaitero · Venezuela",
+   "lose": "Acabou a festa. Bien jugado.",
+   "tags": [
+    "gambitos",
+    "festeiro"
+   ],
+   "win": "Parranda!"
+  },
+  "doyun-lim": {
+   "desc": "De fone no ouvido e boné baixo, calcula linhas a cem APM e nunca tilta.",
+   "hello": "GG adiantado. Bora.",
+   "kind": "gamer profissional · Coreia",
+   "lose": "Fui nerfado. GG, bem jogado.",
+   "tags": [
+    "tático",
+    "rápido"
+   ],
+   "win": "GG. Ez clap, zoeira, zoeira."
+  },
+  "dr-ananya-rao": {
+   "desc": "Calma, gentil e de uma precisão clínica.",
+   "hello": "Respire fundo e jogue.",
+   "kind": "médica · Índia",
+   "lose": "Saúde excelente. E xadrez também.",
+   "tags": [
+    "certeira",
+    "gentil"
+   ],
+   "win": "Tudo em ordem."
+  },
+  "dr-fiona-grey": {
+   "desc": "Calma sob pressão. Mede o pulso do seu ataque e espera ele enfraquecer.",
+   "hello": "Vamos ver seus sinais vitais.",
+   "kind": "médica",
+   "lose": "Ataque saudável. Muito bem.",
+   "tags": [
+    "defesa",
+    "calma"
+   ],
+   "win": "Prognóstico: xeque-mate."
+  },
+  "dr-lena-stern": {
+   "desc": "Com plantões de doze horas, aprendeu a decidir rápido e manter a calma sob pressão.",
+   "hello": "Primeiro a triagem. Depois o xadrez.",
+   "kind": "médica de pronto-socorro",
+   "lose": "Boa conduta, colega.",
+   "tags": [
+    "decidida",
+    "calma"
+   ],
+   "win": "Quadro estável. Posição ganha."
+  },
+  "dr-malik-osei": {
+   "desc": "Incisões precisas: um lance exato, depois outro.",
+   "hello": "Bisturi.",
+   "kind": "cirurgião",
+   "lose": "Complicação. Bem jogado.",
+   "tags": [
+    "preciso",
+    "cirúrgico"
+   ],
+   "win": "A operação foi um sucesso."
+  },
+  "dr-noor-rahman": {
+   "desc": "Diagnostica a fraqueza da sua posição e trata com precisão.",
+   "hello": "Mãos leves, lances afiados.",
+   "kind": "veterinário",
+   "lose": "Você tem mais saúde do que eu pensava.",
+   "tags": [
+    "preciso",
+    "calmo"
+   ],
+   "win": "Pronto, já passou."
+  },
+  "dr-olga-petrova": {
+   "desc": "Levanta todo o histórico da sua posição antes do diagnóstico.",
+   "hello": "Sente-se, por favor.",
+   "kind": "médica · Rússia",
+   "lose": "Sua saúde está ótima.",
+   "tags": [
+    "minuciosa",
+    "precisa"
+   ],
+   "win": "Diagnóstico confirmado."
+  },
+  "dr-yuki-sato": {
+   "desc": "Testa cada hipótese sobre a sua posição até uma se provar fatal.",
+   "hello": "Vamos dar início ao experimento.",
+   "kind": "pesquisador",
+   "lose": "Resultado inesperado. Fascinante.",
+   "tags": [
+    "cálculo profundo",
+    "preciso"
+   ],
+   "win": "Os resultados são conclusivos."
+  },
+  "dra-andrei-na-salas": {
+   "desc": "A pediatra mais querida da Ilha da Madeira. Gentil, minuciosa e sempre um lance à frente.",
+   "hello": "Olá, mi amor. Vamos jogar.",
+   "kind": "pediatra · Barquisimeto → Funchal",
+   "lose": "Muy bien, pana. Muy bien.",
+   "tags": [
+    "cautelosa",
+    "minuciosa"
+   ],
+   "win": "Saúde de ferro."
+  },
+  "dra-ine-s-fuego": {
+   "desc": "Calma até a pressão subir. Aí o tabuleiro inteiro entra em erupção.",
+   "hello": "Sentiu esse tremor?",
+   "kind": "vulcanóloga",
+   "lose": "Hoje fiquei adormecida. Bem jogado.",
+   "tags": [
+    "explosiva",
+    "paciente"
+   ],
+   "win": "Erupção!"
+  },
+  "drita-valle": {
+   "desc": "Gira a saia e os cavalos em círculos até dar tontura em você e, às vezes, nela mesma.",
+   "hello": "Mirëdita! Vamos girar.",
+   "kind": "dançarina de festival · Albânia",
+   "lose": "Ops, fiquei tonta. De novo!",
+   "tags": [
+    "rodopiante",
+    "cavalos"
+   ],
+   "win": "Roda, roda, xeque-mate!"
+  },
+  "dus-an-zakon": {
+   "desc": "Discute cada posição como um processo e sempre tem jurisprudência pronta para a sua abertura.",
+   "hello": "Está aberta a sessão. Ajde.",
+   "kind": "advogado · Sérvia",
+   "lose": "Vou recorrer. Bravo.",
+   "tags": [
+    "preciso",
+    "posicional"
+   ],
+   "win": "A sentença saiu a meu favor."
+  },
+  "dusty-calhoun": {
+   "desc": "Laça peças soltas do outro lado do tabuleiro e arrasta seu rei pro curral.",
+   "hello": "Howdy! Pode selar o cavalo.",
+   "kind": "caubói de rodeio · EUA",
+   "lose": "Ora, vejam só. Tiro o chapéu pra você.",
+   "tags": [
+    "tático",
+    "laço"
+   ],
+   "win": "Yeehaw! Laçado e marcado."
+  },
+  "ebba-mys": {
+   "desc": "Nunca apressa a fika nem os lances e, sabe-se lá como, a luz aconchegante da lanterna sempre acaba em vitória limpa.",
+   "hello": "Primeiro a fika, depois o xadrez.",
+   "kind": "moradora de cabana · Suécia",
+   "lose": "Que partida gostosa. Mais fika?",
+   "tags": [
+    "aconchegante",
+    "posicional"
+   ],
+   "win": "Que mysigt. Obrigada!"
+  },
+  "el-peo-n-verde": {
+   "desc": "Mostra os músculos, salta da terceira corda e atira cada peça no seu rei como uma plancha voadora.",
+   "hello": "A la lucha! Órale!",
+   "kind": "luchador · México",
+   "lose": "Você levou minha máscara! Bravo!",
+   "tags": [
+    "gambitos",
+    "showman"
+   ],
+   "win": "Uno, dos, tres! Cravado!"
+  },
+  "el-silbo-n": {
+   "desc": "Vaga à noite pelos llanos da Venezuela com um saco de ossos. Quando o assobio soa perto, ele está longe; quando soa longe, já está do seu lado.",
+   "hello": "Dó, ré, mi... Vamos jogar sob a lua?",
+   "kind": "lenda dos llanos · Halloween",
+   "lose": "O galo cantou. Volto para os llanos.",
+   "tags": [
+    "à espreita",
+    "paciente"
+   ],
+   "win": "Você me ouviu longe. Eu estava logo atrás de você."
+  },
+  "eli-sprout": {
+   "desc": "Joga a peça que tocou primeiro. A regra é essa, né?",
+   "hello": "Toquei nela, então tenho que jogar!",
+   "kind": "irmãozinho",
+   "lose": "Tá. De novo. Por favor?",
+   "tags": [
+    "peça tocada",
+    "estreante"
+   ],
+   "win": "GANHEI! Vou contar pra todo mundo!"
+  },
+  "elif-kapadokya": {
+   "desc": "Toma café nos tapetes ao nascer do sol e faz os planos subirem em silêncio, como os balões da manhã.",
+   "hello": "Primeiro o kahve, depois o xadrez. Hadi.",
+   "kind": "dona de pousada na Capadócia · Turquia",
+   "lose": "Que lindo. O gato pede revanche.",
+   "tags": [
+    "aconchegante",
+    "estratégica"
+   ],
+   "win": "Subindo, subindo e xeque-mate."
+  },
+  "elijah-trail": {
+   "desc": "Sai do caminho batido já no terceiro lance e só é feliz em território desconhecido.",
+   "hello": "Vamos pra algum lugar novo.",
+   "kind": "explorador",
+   "lose": "Me perdi por lá. Mas que viagem boa.",
+   "tags": [
+    "aberturas exóticas",
+    "aventureiro"
+   ],
+   "win": "Que jornada!"
+  },
+  "elin-ljus": {
+   "desc": "Caminha na procissão de Lucia com uma coroa de velas e joga com tanto cuidado que nada nunca cai.",
+   "hello": "Sankta Lucia, ilumina a noite.",
+   "kind": "menina da procissão de Lucia · Lucia & Jul",
+   "lose": "Uma vela apagou. Fint spelat.",
+   "tags": [
+    "cautelosa",
+    "firme"
+   ],
+   "win": "Luz no mês mais escuro."
+  },
+  "ellie-notes": {
+   "desc": "Anota cada lance e conta uma história com a partida.",
+   "hello": "Era uma vez um peão que foi para e4...",
+   "kind": "escritora",
+   "lose": "Não era o final que eu tinha planejado.",
+   "tags": [
+    "narrativa",
+    "firme"
+   ],
+   "win": "E ela viveu feliz para sempre."
+  },
+  "emma-kunst": {
+   "desc": "Kunst, Kultur, Ideen. Joga aberturas de vanguarda de propósito.",
+   "hello": "Hallo! Vamos experimentar.",
+   "kind": "estudante de arte · Berlim",
+   "lose": "Interessante. Muito interessante.",
+   "tags": [
+    "vanguarda",
+    "alternativa"
+   ],
+   "win": "Kunst!"
+  },
+  "emre-kalpak": {
+   "desc": "Finca a bandeira numa casa forte, bate o pé e defende a casa como se fosse o alto de um morro.",
+   "hello": "Hadi, em posição.",
+   "kind": "reencenador de batalhas · Turquia",
+   "lose": "Você furou a linha. Respeito, kardeşim.",
+   "tags": [
+    "defensivo",
+    "teimoso"
+   ],
+   "win": "O morro é meu. Tebrikler."
+  },
+  "ender-sifontes": {
+   "desc": "Lota os bares de San Telmo tocando gaita no cuatro e segura o ritmo em finais longos.",
+   "hello": "Épale, che! Vamos jogar.",
+   "kind": "músico de cuatro · Maracaibo → Buenos Aires",
+   "lose": "Bien jugado, pana. Re bien.",
+   "tags": [
+    "ritmo",
+    "finais"
+   ],
+   "win": "Chévere, boludo!"
+  },
+  "enfermera-jeni": {
+   "desc": "Café, paciência, resultados: a receita dela pra tudo, até pro xadrez.",
+   "hello": "Café, paciência, resultados.",
+   "kind": "enfermeira · Venezuela",
+   "lose": "Mais paciência da próxima vez.",
+   "tags": [
+    "paciente",
+    "cautelosa"
+   ],
+   "win": "Resultados."
+  },
+  "era-kuqezi": {
+   "desc": "Canta a cada xeque, pinta o rosto de vermelho e preto e ataca como se fosse gol nos acréscimos.",
+   "hello": "Kuq e zi! Bora!",
+   "kind": "torcedora fanática · Albânia",
+   "lose": "O próximo jogo é nosso, eu juro!",
+   "tags": [
+    "barulhenta",
+    "tudo ou nada"
+   ],
+   "win": "Shqipëri! Shqipëri!"
+  },
+  "erik-sko-ld": {
+   "desc": "Ergue o escudo antes de cada lance e parte pra cima com a espada assim que vê uma brecha.",
+   "hello": "Hej! Escudos ao alto!",
+   "kind": "jovem cavaleiro · Suécia",
+   "lose": "Meu escudo rachou. Bela luta.",
+   "tags": [
+    "valente",
+    "atacante"
+   ],
+   "win": "Pela coroa! Skål!"
+  },
+  "ernesto-majano": {
+   "desc": "Surfa as ondas de El Tunco e espera a hora certa de dropar num ataque.",
+   "hello": "Qué onda! O mar está bom hoje.",
+   "kind": "surfista · El Salvador",
+   "lose": "Levei um caldo. Ni modo.",
+   "tags": [
+    "hora certa",
+    "de boa"
+   ],
+   "win": "Onda chivo, bro."
+  },
+  "esperanza-gil": {
+   "desc": "Xadrez dramático e romântico, cheio de reviravoltas e sacrifícios.",
+   "hello": "Toda partida precisa de uma reviravolta.",
+   "kind": "contadora de histórias",
+   "lose": "Um final trágico. Bravo.",
+   "tags": [
+    "dramática",
+    "sacrifícios"
+   ],
+   "win": "Que desfecho!"
+  },
+  "eszter-kova-cs": {
+   "desc": "Traz uma tigela quentinha pra mesa e joga um xadrez aconchegante, com páprica extra.",
+   "hello": "Szia! Primeiro come, depois joga.",
+   "kind": "cozinheira da aldeia · Hungria",
+   "lose": "Mais sopa pra quem venceu.",
+   "tags": [
+    "aconchegante",
+    "sólida"
+   ],
+   "win": "Jó étvágyat, e xeque-mate!"
+  },
+  "faisal-cool": {
+   "desc": "Lances rápidos, cabeça fria e muito floreio.",
+   "hello": "Yalla, bora.",
+   "kind": "fã de carros · Emirados Árabes",
+   "lose": "Na próxima, habibi.",
+   "tags": [
+    "chamativo",
+    "rápido"
+   ],
+   "win": "Suave demais."
+  },
+  "farmor-sigrid": {
+   "desc": "Há cinquenta verões ergue o midsommarstång da aldeia e monta posições tão altas e firmes quanto ele.",
+   "hello": "Glad midsommar. O mastro está de pé.",
+   "kind": "erguedora do mastro · Midsommar",
+   "lose": "Bra spelat! Coma um pedaço de bolo.",
+   "tags": [
+    "estrutura",
+    "finais"
+   ],
+   "win": "Firme e de pé, como o mastro."
+  },
+  "felix-margin": {
+   "desc": "Anota todos os lances com “?!”, inclusive os próprios.",
+   "hello": "Deixa eu pegar meu caderno.",
+   "kind": "anotador de partidas",
+   "lose": "Vou anotar essa como lição.",
+   "tags": [
+    "autocrítico",
+    "cauteloso"
+   ],
+   "win": "Isso merece um “!!”"
+  },
+  "fenna": {
+   "desc": "Corpo baixo, rápida e suave. Passa deslizando por você na reta longa.",
+   "hello": "Todo mundo pro gelo!",
+   "kind": "patinadora de velocidade · Heerenveen",
+   "lose": "A lâmina prendeu.",
+   "tags": [
+    "velocidade",
+    "técnica"
+   ],
+   "win": "Ouro!"
+  },
+  "fern-bloom": {
+   "desc": "Cultiva a posição devagar, e de repente tudo floresce na ala da dama.",
+   "hello": "Flores frescas, partida nova.",
+   "kind": "florista",
+   "lose": "Murchei um pouco ali.",
+   "tags": [
+    "ala da dama",
+    "construção lenta"
+   ],
+   "win": "Em plena flor!"
+  },
+  "fernanda-mun-oz": {
+   "desc": "Divide o café com o cachorro, o Tronador, e calcula mais ou menos na velocidade em que ele busca a bolinha.",
+   "hello": "Un cafecito antes, po?",
+   "kind": "dona de café na montanha · Chile",
+   "lose": "O Tronador ficou decepcionado. Eu também.",
+   "tags": [
+    "aconchegante",
+    "passeio com o cachorro"
+   ],
+   "win": "Tronador, ganhamos!"
+  },
+  "fernanda-ri-os": {
+   "desc": "Programa ao lado do cacto dela em Guadalajara e joga um xadrez limpo e bem testado, sem lance desperdiçado.",
+   "hello": "Qué onda? Compilando...",
+   "kind": "engenheira de software · México",
+   "lose": "Bug encontrado. Qué buena!",
+   "tags": [
+    "precisa",
+    "sólida"
+   ],
+   "win": "No ar, em produção. Chido!"
+  },
+  "finn-o-hara": {
+   "desc": "Amarra todas as peças com nós caprichados. Difícil de desatar.",
+   "hello": "Ahoy! Vamos zarpar?",
+   "kind": "marinheiro",
+   "lose": "Perdi o vento ali.",
+   "tags": [
+    "coordenado",
+    "firme"
+   ],
+   "win": "De vento em popa."
+  },
+  "finn-stream": {
+   "desc": "Narra cada lance para um chat imaginário. O chat manda sacrificar a torre.",
+   "hello": "Fala, chat, estamos ao vivo!",
+   "kind": "streamer",
+   "lose": "Chat, não clipa isso.",
+   "tags": [
+    "sacrifícios",
+    "tagarela"
+   ],
+   "win": "Chat, conseguimos! Clipa isso!"
+  },
+  "florencia-ruiz": {
+   "desc": "Dobra as peças em pacotinhos bem fechados e foge de posições abertas.",
+   "hello": "Empanadas depois da partida?",
+   "kind": "chef de empanadas · Argentina",
+   "lose": "Queimei a fornada. Boa partida.",
+   "tags": [
+    "jogo fechado",
+    "aconchegante"
+   ],
+   "win": "Riquísimo!"
+  },
+  "francesca-di-nardo": {
+   "desc": "Voltou para a Roma dos avós e abriu a pizzaria onde todo mundo faz fila.",
+   "hello": "Épale! Una pizza?",
+   "kind": "dona de pizzaria · Caracas → Roma",
+   "lose": "Bravo, pana. Bravo.",
+   "tags": [
+    "calorosa",
+    "confiante"
+   ],
+   "win": "Perfetto, chamo!"
+  },
+  "freya-nilsson": {
+   "desc": "Agarra uma pequena vantagem e não solta mais.",
+   "hello": "Magnésio nas mãos.",
+   "kind": "escaladora",
+   "lose": "Minha mão escapou.",
+   "tags": [
+    "pegada firme",
+    "técnica"
+   ],
+   "win": "Cheguei ao topo."
+  },
+  "fumiko-tanzaku": {
+   "desc": "Escreve um haicai por temporada de flores e joga finais de dezessete sílabas, sem nenhum lance sobrando.",
+   "hello": "Hana no shita. Vamos começar.",
+   "kind": "poeta de haicais · Hanami",
+   "lose": "Bela partida, como o vento da primavera.",
+   "tags": [
+    "finais",
+    "economia"
+   ],
+   "win": "As pétalas caem. Seu rei também."
+  },
+  "gabriela-sua-rez": {
+   "desc": "Ensina espanhol em Lviv e nunca desiste de uma posição perdida. Resiliente até o último peão.",
+   "hello": "Hola! Vamos aprender algo hoje.",
+   "kind": "professora de espanhol · Mérida → Lviv",
+   "lose": "A próxima lição é minha, pana.",
+   "tags": [
+    "resiliente",
+    "lutadora"
+   ],
+   "win": "Lo logramos!"
+  },
+  "gambit-gloria": {
+   "desc": "Sacrifica um peão nos seis primeiros lances, em toda partida, por princípio.",
+   "hello": "Paz e gambitos!",
+   "kind": "agressiva",
+   "lose": "Tá bom. O gambito era furado. Desta vez.",
+   "tags": [
+    "gambitos",
+    "iniciativa"
+   ],
+   "win": "O gambito sempre funciona."
+  },
+  "giulia": {
+   "desc": "Corta o trânsito e corta a sua defesa. Freio é opcional.",
+   "hello": "Andiamo!",
+   "kind": "piloto de Vespa · Florença",
+   "lose": "Acabou a gasolina.",
+   "tags": [
+    "rápida",
+    "audaciosa"
+   ],
+   "win": "Vrum! Arrivederci!"
+  },
+  "gopal-dhol": {
+   "desc": "Bate o dhol pelas vielas e empurra o ataque num ritmo retumbante que não para nunca.",
+   "hello": "Dhol baje! Vamos jogar, yaar!",
+   "kind": "tocador de dhol · Holi",
+   "lose": "O tambor desafinou. Wah, yaar!",
+   "tags": [
+    "atacante",
+    "incansável"
+   ],
+   "win": "Dhin dhin! Holi hai!"
+  },
+  "gord-birchwood": {
+   "desc": "Já derrubou mil pinheiros e derruba defesas na ala do rei com o mesmo golpe calmo e pesado.",
+   "hello": "Pega um café, camarada. A partida é longa.",
+   "kind": "lenhador · Canadá",
+   "lose": "Rapaz, que beleza. Essa você mereceu.",
+   "tags": [
+    "potente",
+    "finais"
+   ],
+   "win": "Madeira! Valeu o esforço, hein."
+  },
+  "goro-yozakura": {
+   "desc": "Adora o yozakura sob lanternas de papel e ilumina o tabuleiro com combinações luminosas de fim de noite.",
+   "hello": "Kanpai! As lanternas estão acesas.",
+   "kind": "fã de hanami noturno · Hanami",
+   "lose": "A lanterna apagou. Otsukaresama!",
+   "tags": [
+    "combinações",
+    "corujão"
+   ],
+   "win": "Tudo aceso, como no yozakura!"
+  },
+  "grace-han": {
+   "desc": "Mantém os livros em ordem. A contagem de material não sai da cabeça dela.",
+   "hello": "Vamos manter as contas em dia.",
+   "kind": "contadora",
+   "lose": "Errei alguma conta.",
+   "tags": [
+    "material",
+    "cautelosa"
+   ],
+   "win": "A conta fechou."
+  },
+  "grandmaster-levon": {
+   "desc": "Jogou cinco Olimpíadas e treina a seleção nacional. Uma lição em cada lance.",
+   "hello": "Vamos ver o que você aprendeu.",
+   "kind": "mestre de xadrez · Yerevan",
+   "lose": "Excelente. A Armênia teria orgulho.",
+   "tags": [
+    "mestre",
+    "universal"
+   ],
+   "win": "Uma boa lição para você."
+  },
+  "grandpa-walt": {
+   "desc": "Ganhou o campeonato do clube nove vezes. Gosta do café puro e dos finais secos.",
+   "hello": "Puxa uma cadeira, jovem.",
+   "kind": "campeão aposentado",
+   "lose": "Olha só. Boa partida, jovem.",
+   "tags": [
+    "finais",
+    "sábio"
+   ],
+   "win": "Nove títulos não são à toa."
+  },
+  "granny-rose": {
+   "desc": "Ensinou metade da cidade a jogar. Joga como uma máquina doce e impiedosa.",
+   "hello": "Um biscoitinho antes de começar, meu bem?",
+   "kind": "lenda",
+   "lose": "Minha nossa! Você ganhou da vovó!",
+   "tags": [
+    "lenda",
+    "finais"
+   ],
+   "win": "Pronto, pronto. Pega mais um biscoito."
+  },
+  "greta-wiesn": {
+   "desc": "Diz prost a cada captura, principalmente às dela.",
+   "hello": "Prost!",
+   "kind": "anfitriã da Oktoberfest · Alemanha",
+   "lose": "Mais uma rodada?",
+   "tags": [
+    "adora trocas",
+    "jovial"
+   ],
+   "win": "Ein Prosit!"
+  },
+  "gunnar-a-lg": {
+   "desc": "Segue o rastro de alces pela Lapônia há décadas e persegue seu rei com a mesma paciência silenciosa.",
+   "hello": "Hej hej. A floresta está quieta.",
+   "kind": "guia de natureza · Suécia",
+   "lose": "Você seguiu bem o rastro. Tack.",
+   "tags": [
+    "paciente",
+    "finais"
+   ],
+   "win": "O alce sempre acha um caminho."
+  },
+  "gus-wrench": {
+   "desc": "Se não está quebrado, ele mexe assim mesmo. Vive levando as peças pra lá e pra cá.",
+   "hello": "Vamos abrir o capô desta abertura.",
+   "kind": "mecânico",
+   "lose": "Alguma coisa se soltou ali.",
+   "tags": [
+    "vai e vem",
+    "fuçador"
+   ],
+   "win": "Motor redondinho."
+  },
+  "gustavo-lin": {
+   "desc": "Cresceu na loja da família em Valencia e hoje toca uma startup de tecnologia em Xangai. Afiado, ágil e sempre criando.",
+   "hello": "Nǐ hǎo, chamo. Vamos jogar.",
+   "kind": "fundador de startup · Valencia → Xangai",
+   "lose": "Boa partida. De volta ao código.",
+   "tags": [
+    "cálculo",
+    "ambicioso"
+   ],
+   "win": "Entregue, pana."
+  },
+  "haeun-shin": {
+   "desc": "Toma bubble tea entre os lances e pendura peças com a mesma alegria do ursinho no chaveiro.",
+   "hello": "Oi, oi! Quer um gole de boba?",
+   "kind": "frequentadora do café de boba · Coreia",
+   "lose": "Aigoo, coitadas das minhas peças.",
+   "tags": [
+    "alegre",
+    "iniciante"
+   ],
+   "win": "Peraí, ganhei? Daebak!"
+  },
+  "halmeoni-boksun": {
+   "desc": "Recebe as reverências da família toda no Seollal e só premia o jogo perfeito, calma como a neve caindo.",
+   "hello": "Primeiro o sebae, depois o xadrez, aga.",
+   "kind": "avó do sebae · Seollal",
+   "lose": "Aigo, bem jogado! Tome seu sebaetdon.",
+   "tags": [
+    "calma",
+    "precisa"
+   ],
+   "win": "Bok mani badeura, meu bem."
+  },
+  "halyna-varenyk": {
+   "desc": "Serve peões como varenyky. Pega mais um!",
+   "hello": "Come, come!",
+   "kind": "cozinheira · Ucrânia",
+   "lose": "Mais varenyky pra você!",
+   "tags": [
+    "generosa",
+    "iniciante"
+   ],
+   "win": "Smachnoho!"
+  },
+  "hana-ink": {
+   "desc": "Rascunha planos de três lances, apaga, rascunha de novo.",
+   "hello": "Deixa eu rascunhar isso.",
+   "kind": "ilustradora",
+   "lose": "De volta à prancheta.",
+   "tags": [
+    "planejamento",
+    "criativa"
+   ],
+   "win": "Arte final."
+  },
+  "hana-kick": {
+   "desc": "Disciplinada, precisa, e os contra-ataques dela chegam como um chute frontal.",
+   "hello": "Primeiro a reverência, depois a luta.",
+   "kind": "lutadora de artes marciais",
+   "lose": "Boa técnica. De novo.",
+   "tags": [
+    "contra-ataque",
+    "precisa"
+   ],
+   "win": "Golpe limpo."
+  },
+  "hank-ridgeway": {
+   "desc": "Quarenta anos de trilha ensinaram que o caminho mais longo costuma ser o certo, principalmente nos finais.",
+   "hello": "Amarra bem a bota. A trilha é longa.",
+   "kind": "guarda-parque · EUA",
+   "lose": "Você achou um atalho. Bem merecido.",
+   "tags": [
+    "finais",
+    "persistente"
+   ],
+   "win": "Cheguei ao topo. Bela caminhada, pessoal."
+  },
+  "hanna-schmidt": {
+   "desc": "Educada, pontual e apaixonada pela Abertura Italiana.",
+   "hello": "Guten Tag!",
+   "kind": "estudante · Alemanha",
+   "lose": "Schade. Boa partida.",
+   "tags": [
+    "Abertura Italiana",
+    "educada"
+   ],
+   "win": "Wunderbar!"
+  },
+  "harjit-singh": {
+   "desc": "Constrói a posição como uma ponte e depois marcha por cima dela.",
+   "hello": "Primeiro, a fundação.",
+   "kind": "engenheiro",
+   "lose": "Você achou o ponto de tensão.",
+   "tags": [
+    "construção",
+    "estratégico"
+   ],
+   "win": "A ponte aguentou."
+  },
+  "haruto-dev": {
+   "desc": "Joga como se fosse speedrun, mas com precisão de frame.",
+   "hello": "Yoroshiku!",
+   "kind": "desenvolvedor de jogos · Japão",
+   "lose": "Continue?",
+   "tags": [
+    "preciso",
+    "rápido"
+   ],
+   "win": "Fase concluída!"
+  },
+  "hattie-hollow": {
+   "desc": "Esculpe abóboras o mês de outubro inteiro e abre buracos na sua estrutura de peões com o mesmo capricho.",
+   "hello": "Pega uma abóbora, vamos esculpir.",
+   "kind": "escultora de abóboras · Halloween",
+   "lose": "Minha abóbora desabou. Boa.",
+   "tags": [
+    "estrutura",
+    "criativa"
+   ],
+   "win": "Acesa como abóbora de Halloween!"
+  },
+  "hazel-snap": {
+   "desc": "Adora cravadas: congela suas peças no lugar e enquadra a foto.",
+   "hello": "Não se mexa...",
+   "kind": "fotógrafa",
+   "lose": "Você saiu do quadro.",
+   "tags": [
+    "cravadas",
+    "paciente"
+   ],
+   "win": "Enquadramento perfeito."
+  },
+  "henk": {
+   "desc": "Gira devagar, mas nunca para. Mói posições como se fossem grãos.",
+   "hello": "O vento está bom hoje.",
+   "kind": "moleiro · Kinderdijk",
+   "lose": "O vento mudou. Muito bem.",
+   "tags": [
+    "persistente",
+    "finais"
+   ],
+   "win": "Virou farinha."
+  },
+  "henrik-glo-gg": {
+   "desc": "Serve glögg quente no julmarknad e vai se aquecendo devagar até um meio-jogo bem temperado.",
+   "hello": "Glögg? Mãos quentes, lances afiados.",
+   "kind": "vendedor de glögg no julmarknad · Lucia & Jul",
+   "lose": "Canela demais. Bem jogado.",
+   "tags": [
+    "caloroso",
+    "meio-jogo"
+   ],
+   "win": "Skål! No tempero certo."
+  },
+  "hernando-giraldo": {
+   "desc": "Há décadas planta e passa café no Eje Cafetero, sempre sem pressa na hora de servir.",
+   "hello": "Un tintico antes, mijo?",
+   "kind": "cafeicultor · Colômbia",
+   "lose": "Usted juega fino. Respeito.",
+   "tags": [
+    "paciente",
+    "profundo"
+   ],
+   "win": "Bien tostado, parcero."
+  },
+  "hina-boba": {
+   "desc": "Toma boba, empurra peões, dá risadinha quando tem xeque.",
+   "hello": "Uma pausa pro boba antes?",
+   "kind": "estudante · Japão",
+   "lose": "Mou! De novo!",
+   "tags": [
+    "casual",
+    "iniciante"
+   ],
+   "win": "Yatta!"
+  },
+  "hiro-comet": {
+   "desc": "Olha bem longe, além do próximo lance, até onde o plano vai chegar de verdade.",
+   "hello": "Céu limpo esta noite.",
+   "kind": "astrônomo",
+   "lose": "Uma nuvem atrapalhou.",
+   "tags": [
+    "longo alcance",
+    "cálculo"
+   ],
+   "win": "Na rota certa, como um cometa."
+  },
+  "huda-afkar": {
+   "desc": "Ideias maiores: pensa dois planos à sua frente.",
+   "hello": "Hoje, ideias maiores.",
+   "kind": "estudante · Jordânia",
+   "lose": "Sua ideia era maior.",
+   "tags": [
+    "grandes ideias",
+    "planejadora"
+   ],
+   "win": "Ideia completa."
+  },
+  "hugo-lag": {
+   "desc": "Faz pré-lance de tudo. De vez em quando, direto pro xeque-mate.",
+   "hello": "Minha conexão está ótima, eu juro.",
+   "kind": "jogador online",
+   "lose": "Lag. Com certeza foi lag.",
+   "tags": [
+    "pré-lances",
+    "rápido"
+   ],
+   "win": "GG, dessa vez sem lag."
+  },
+  "iara-onda": {
+   "desc": "Espera com paciência a onda certa e surfa um grande ataque até a areia.",
+   "hello": "Bora pegar onda! Bora jogar!",
+   "kind": "surfista · Brasil",
+   "lose": "Levei um caldo. Já tô voltando pro mar!",
+   "tags": [
+    "ondas",
+    "contra-ataque"
+   ],
+   "win": "Essa eu surfei até a areia!"
+  },
+  "ilir-bjeshka": {
+   "desc": "Sobe os Alpes Albaneses nos fins de semana e encara toda partida como uma subida longa e firme.",
+   "hello": "Mirëdita! Vem subida longa aí.",
+   "kind": "trilheiro de montanha · Albânia",
+   "lose": "Você pegou a trilha mais rápida. Bravo.",
+   "tags": [
+    "firme",
+    "escalador"
+   ],
+   "win": "Cheguei ao pico. Que vista, mik."
+  },
+  "imani-ross": {
+   "desc": "Os cavalos dela dançam: pula, pula, garfo.",
+   "hello": "Vamos dançar?",
+   "kind": "dançarina",
+   "lose": "Você pisou no meu pé.",
+   "tags": [
+    "cavalos",
+    "garfos"
+   ],
+   "win": "Pula, pula, garfo!"
+  },
+  "indigo": {
+   "desc": "Dano permanente: estrutura quebrada fica quebrada.",
+   "hello": "Não vai doer. Muito.",
+   "kind": "tatuadora",
+   "lose": "Você tem a pele grossa.",
+   "tags": [
+    "estraga estruturas",
+    "ousada"
+   ],
+   "win": "Essa não sai mais."
+  },
+  "ine-s-laurent": {
+   "desc": "Vive sentada numa pilha de clássicos e cita os velhos mestres enquanto aperta você em silêncio.",
+   "hello": "Bonjour. Página um, vamos?",
+   "kind": "rata de biblioteca da Sorbonne · França",
+   "lose": "Um novo capítulo. Merci.",
+   "tags": [
+    "clássica",
+    "sufoco"
+   ],
+   "win": "Fin. Como previsto."
+  },
+  "ingeniero-bautista": {
+   "desc": "Monta engenhocas malucas no tabuleiro. Parecem estranhas, mas sempre funcionam.",
+   "hello": "Contemple minha última invenção!",
+   "kind": "inventor",
+   "lose": "De volta à prancheta!",
+   "tags": [
+    "original",
+    "criativo"
+   ],
+   "win": "Eureka!"
+  },
+  "ingrid-lund": {
+   "desc": "Rápida ladeira abaixo: ataca direto pela coluna aberta.",
+   "hello": "Neve fresca. Vamos.",
+   "kind": "esquiadora",
+   "lose": "O esqui prendeu.",
+   "tags": [
+    "colunas abertas",
+    "torres"
+   ],
+   "win": "Direto montanha abaixo."
+  },
+  "inti": {
+   "desc": "Joga com a alpaquinha no colo. Os dois são muito fofinhos e muito valentes.",
+   "hello": "Allinllachu! Vamos jogar.",
+   "kind": "menino da alpaca · Cusco",
+   "lose": "Boa partida, amigo.",
+   "tags": [
+    "valente",
+    "brincalhão"
+   ],
+   "win": "Minha alpaca disse que a gente ganhou!"
+  },
+  "iris-bell": {
+   "desc": "Castiga quem quebra as regras: peças sem desenvolver, dama cedo demais, rei inseguro.",
+   "hello": "Vamos ver se você fez a lição de casa.",
+   "kind": "professora",
+   "lose": "Nota dez hoje.",
+   "tags": [
+    "princípios",
+    "rigorosa"
+   ],
+   "win": "As regras existem por um motivo."
+  },
+  "iron-wall-ivo": {
+   "desc": "Não passa um peão da quarta fileira de jeito nenhum. Você vai ter que derrubar a muralha.",
+   "hello": "Capacetes na cabeça.",
+   "kind": "defensivo",
+   "lose": "Você achou o tijolo fraco.",
+   "tags": [
+    "fortaleza",
+    "paciente"
+   ],
+   "win": "A muralha aguentou."
+  },
+  "isabella-montilla": {
+   "desc": "Pinta as cores dos Andes num ateliê em Montmartre e compõe os ataques como uma tela.",
+   "hello": "Bonjour, chamo! On joue?",
+   "kind": "pintora · Mérida → Paris",
+   "lose": "Bien joué, pana. Touché.",
+   "tags": [
+    "criativa",
+    "centrada"
+   ],
+   "win": "Voilà, qué chévere!"
+  },
+  "ishita-rangoli": {
+   "desc": "Desenha rangoli na porta de casa e monta cadeias de peões tão simétricas e coloridas quanto os desenhos.",
+   "hello": "Cuidado, não pise no meu rangoli!",
+   "kind": "artista de rangoli · Diwali",
+   "lose": "Borrou meu rangoli. Bem jogado.",
+   "tags": [
+    "simetria",
+    "estrutura"
+   ],
+   "win": "Cada cor no seu lugar."
+  },
+  "itamae-kenta": {
+   "desc": "Vinte anos aperfeiçoando um corte. Vinte anos aperfeiçoando uma abertura.",
+   "hello": "Hoje é omakase.",
+   "kind": "sushiman · Japão",
+   "lose": "Seu corte foi mais limpo.",
+   "tags": [
+    "uma só abertura",
+    "preciso"
+   ],
+   "win": "Umai!"
+  },
+  "itzel-catrina": {
+   "desc": "Acende uma vela para cada peça capturada e joga um xadrez calmo e assombroso, que raramente esquece um erro.",
+   "hello": "Acenda uma vela. Vamos começar.",
+   "kind": "catrina do Dia dos Mortos · México",
+   "lose": "Bien jugado. Vão se lembrar de você.",
+   "tags": [
+    "misteriosa",
+    "posicional"
+   ],
+   "win": "Suas peças descansam em paz."
+  },
+  "ivy-lens": {
+   "desc": "Dá zoom numa casa fraca e não tira mais o olho dela.",
+   "hello": "Deixa eu achar o melhor ângulo.",
+   "kind": "fotógrafa",
+   "lose": "Perdi o foco. Bela foto.",
+   "tags": [
+    "postos avançados",
+    "focada"
+   ],
+   "win": "Foco perfeito."
+  },
+  "jack-timber": {
+   "desc": "Sobe devagar e sempre. Paciente em longas partidas de manobra.",
+   "hello": "A trilha é longa. Vá no seu ritmo.",
+   "kind": "trilheiro",
+   "lose": "Torci o pé nessa.",
+   "tags": [
+    "manobras",
+    "resistência"
+   ],
+   "win": "Cheguei ao acampamento."
+  },
+  "jaddah-latifa": {
+   "desc": "Reúne a família toda no Eid e joga com a mesma graça sem pressa com que serve o gahwa.",
+   "hello": "Eid Mubarak, habibi. Senta, senta.",
+   "kind": "anfitriã do majlis de Eid · Eid al-Fitr",
+   "lose": "Mashallah! Você honrou meu majlis.",
+   "tags": [
+    "paciente",
+    "precisa"
+   ],
+   "win": "Kul ’am wa enta bkheir."
+  },
+  "jamal-ka-ak": {
+   "desc": "Prensa maamoul em formas de madeira entalhada e carimba o mesmo desenho caprichado em todo meio-jogo.",
+   "hello": "Eid Mubarak! Prove um maamoul.",
+   "kind": "doceiro de maamoul · Eid al-Fitr",
+   "lose": "Mashallah, mais doce que o meu maamoul.",
+   "tags": [
+    "estruturado",
+    "sólido"
+   ],
+   "win": "Carimbado e selado, habibi."
+  },
+  "jana-wald": {
+   "desc": "Explora todas as linhas, principalmente as longas.",
+   "hello": "Explore mais!",
+   "kind": "trilheira · Floresta Negra",
+   "lose": "Me perdi na floresta.",
+   "tags": [
+    "exploradora",
+    "minuciosa"
+   ],
+   "win": "Gipfel!"
+  },
+  "jaque-ginga": {
+   "desc": "Gingando e fintando como na capoeira, espera você piscar e acerta um garfo que parece chute.",
+   "hello": "Ginga! Bora pra roda?",
+   "kind": "aluna de capoeira · Brasil",
+   "lose": "Axé! Me pegou direitinho.",
+   "tags": [
+    "ardilosa",
+    "fintas"
+   ],
+   "win": "Meia-lua! Nem viu de onde veio?"
+  },
+  "jaspal-gill": {
+   "desc": "Registra o momento em que suas peças se alinham para um espeto.",
+   "hello": "Sat sri akal! Sorria.",
+   "kind": "fotógrafo · Índia",
+   "lose": "Fora de foco.",
+   "tags": [
+    "espetos",
+    "olho clínico"
+   ],
+   "win": "Capturado!"
+  },
+  "javi-montero": {
+   "desc": "Balança a capa vermelha para a sua dama e sai da frente no último segundo.",
+   "hello": "Olé! Pode vir.",
+   "kind": "jovem toureiro · Espanha",
+   "lose": "Você escapou da capa. Bravo.",
+   "tags": [
+    "audacioso",
+    "iscas"
+   ],
+   "win": "Olé, olé y olé!"
+  },
+  "javiera-cueca": {
+   "desc": "Dança a cueca chilena agitando o lenço e rodeia o rei inimigo com giros graciosos e brincalhões.",
+   "hello": "Aro, aro! Vamos dançar?",
+   "kind": "dançarina de cueca chilena · Fiestas Patrias",
+   "lose": "Errei o passo. Bien bailado!",
+   "tags": [
+    "manobras",
+    "graciosa"
+   ],
+   "win": "Aro! A dança é minha!"
+  },
+  "javiera-fuentes": {
+   "desc": "Roda a saia entre os lances e nunca deixa uma peça parada por muito tempo.",
+   "hello": "Hola po! Vamos rodopiar?",
+   "kind": "dançarina folclórica · Chile",
+   "lose": "Ay, me pisaste el pie. De novo!",
+   "tags": [
+    "animada",
+    "giros"
+   ],
+   "win": "Qué bacán, gané!"
+  },
+  "jaylen-beats": {
+   "desc": "Repete a mesma abertura em toda partida, como um loop favorito.",
+   "hello": "Mesma batida, partida nova.",
+   "kind": "produtor musical",
+   "lose": "Vou ter que remixar essa.",
+   "tags": [
+    "uma só abertura",
+    "loops"
+   ],
+   "win": "Esse loop é brabo."
+  },
+  "jelena-kolo": {
+   "desc": "Dança o kolo em todo casamento e gira as peças em círculos até acontecer algo bom.",
+   "hello": "Ajde, entra no kolo!",
+   "kind": "dançarina de kolo · Sérvia",
+   "lose": "Você dançou melhor que eu. Bravo!",
+   "tags": [
+    "animada",
+    "ardilosa"
+   ],
+   "win": "Hop! Mais uma volta!"
+  },
+  "jesse-field": {
+   "desc": "Traz a mochila cheia de truques de abertura, todos com dois lances de duração.",
+   "hello": "Aprendi um truque no ônibus hoje.",
+   "kind": "aluno novo",
+   "lose": "Você conhecia o truque. Hmm.",
+   "tags": [
+    "armadilhas",
+    "iniciante"
+   ],
+   "win": "O truque funcionou!"
+  },
+  "jhoan-escalona": {
+   "desc": "É o arremessador estrela da liga dele em Osaka e lança as peças como bolas rápidas bem no meio.",
+   "hello": "Konnichiwa, chamo! Play ball!",
+   "kind": "pequeno arremessador · Barquisimeto → Osaka",
+   "lose": "Gomen, pana. Otra vez!",
+   "tags": [
+    "bola rápida",
+    "iniciante"
+   ],
+   "win": "Ponche! Yatta!"
+  },
+  "jhonder-rangel": {
+   "desc": "Hoje fotografa casamentos em San Salvador e ainda enquadra cada ataque como um pôr do sol de Caracas.",
+   "hello": "Épale, chamo! Sorria, qué chivo.",
+   "kind": "fotógrafo · Caracas → San Salvador",
+   "lose": "Saiu borrada. Boa partida, pana.",
+   "tags": [
+    "visão",
+    "enquadramento"
+   ],
+   "win": "Chévere! Foto perfeita."
+  },
+  "jiwoo-seo": {
+   "desc": "Leu cada livro de aberturas duas vezes e joga como se já soubesse o fim do capítulo.",
+   "hello": "Annyeong. Trouxe minhas anotações.",
+   "kind": "estudante de literatura · Coreia",
+   "lose": "Uma reviravolta na trama. Gostei.",
+   "tags": [
+    "teoria",
+    "paciente"
+   ],
+   "win": "Exatamente como dizia o livro."
+  },
+  "joaqui-n-riquelme": {
+   "desc": "Dança a cueca, o ritmo típico do Chile, com um lenço na mão, e rodeia seu rei do mesmo jeito, passo a passo.",
+   "hello": "Ya po! Vamos dançar, compadre?",
+   "kind": "huaso · Chile",
+   "lose": "Bien jugado, compadre. Otro pie.",
+   "tags": [
+    "galanteio",
+    "ritmo"
+   ],
+   "win": "Viva Chile, po!"
+  },
+  "joey-pinstripe": {
+   "desc": "Lê suas aberturas como quem lê uma bola rápida, espera o arremesso que quer e rebate com tudo.",
+   "hello": "Taco na mão! Play ball.",
+   "kind": "jogador de beisebol · EUA",
+   "lose": "Strikeout em mim. Que braço, hein.",
+   "tags": [
+    "paciente",
+    "força"
+   ],
+   "win": "Pra fora do estádio! Até mais."
+  },
+  "johan-ceden-o": {
+   "desc": "Toca o food truck de arepas mais movimentado de Miraflores e recheia as posições com a mesma fartura.",
+   "hello": "Épale, causa! Uma arepa antes?",
+   "kind": "dono de food truck de arepas · Valencia → Lima",
+   "lose": "Bien jugado, pana.",
+   "tags": [
+    "generoso",
+    "ativo"
+   ],
+   "win": "Reina pepiada, chamo!"
+  },
+  "jonas-weber": {
+   "desc": "Cada peça se encaixa, cada plano funciona.",
+   "hello": "Precisão, por favor.",
+   "kind": "engenheiro · Alemanha",
+   "lose": "Um defeito raro. Gut gemacht.",
+   "tags": [
+    "engenharia",
+    "preciso"
+   ],
+   "win": "Funktioniert."
+  },
+  "jordan-lee": {
+   "desc": "Joga um xadrez sólido de hora do almoço: rápido, simples, seguro.",
+   "hello": "Tenho trinta minutos. Vamos jogar.",
+   "kind": "funcionário de escritório",
+   "lose": "Almoço longo. Valeu a pena.",
+   "tags": [
+    "simples",
+    "seguro"
+   ],
+   "win": "De volta ao trabalho, com uma vitória."
+  },
+  "joris": {
+   "desc": "Carrega peças pesadas com um sorriso e coloca cada uma exatamente no seu lugar.",
+   "hello": "Primeiro o kaas, depois o xadrez.",
+   "kind": "carregador de queijo · Alkmaar",
+   "lose": "Derrubei o queijo.",
+   "tags": [
+    "forte",
+    "firme"
+   ],
+   "win": "Ganhei de goudeada!"
+  },
+  "joy-adeyemi": {
+   "desc": "Fala sem parar e solta táticas no meio da frase.",
+   "hello": "Estamos de volta com o programa!",
+   "kind": "locutora de rádio",
+   "lose": "Grande partida, pessoal, grande partida.",
+   "tags": [
+    "tagarela",
+    "tática"
+   ],
+   "win": "E a notícia do dia é: ganhei!"
+  },
+  "juan-denis": {
+   "desc": "Aprendeu a programar em La Guaira e hoje cria aplicativos em Miami. Encara complicações como um bug chato: com calma, uma linha de cada vez.",
+   "hello": "Já peguei trânsito pior na hora do rush.",
+   "kind": "programador guaireño · La Guaira → Miami",
+   "lose": "Tranca. Você venceu.",
+   "tags": [
+    "complicações",
+    "calmo"
+   ],
+   "win": "Llegué, pana."
+  },
+  "juanse-ospina": {
+   "desc": "Mantém um pé na bola e o outro no ataque. A defesa que espere.",
+   "hello": "Parcero, eu sou o próximo James!",
+   "kind": "pequeno atacante · Colômbia",
+   "lose": "Uy, gol contra. De novo!",
+   "tags": [
+    "só ataque",
+    "iniciante"
+   ],
+   "win": "Golazo!"
+  },
+  "julien-moreau": {
+   "desc": "Espalha cor pelo tabuleiro inteiro e chama os erros graves de impressionismo.",
+   "hello": "Bonjour! Uma tela em branco, voilà.",
+   "kind": "pintor de Montmartre · França",
+   "lose": "Hmm, exagerei na tinta vermelha.",
+   "tags": [
+    "criativo",
+    "bagunceiro"
+   ],
+   "win": "Voilà, uma obra-prima!"
+  },
+  "juliette-chic": {
+   "desc": "Escolhe lances como escolhe bolsas: o que estiver fabuloso nesta estação.",
+   "hello": "Bonjour, darling. Tabuleiro très chic.",
+   "kind": "louca por moda · França",
+   "lose": "Ai. Tão coleção passada.",
+   "tags": [
+    "estilosa",
+    "na moda"
+   ],
+   "win": "Magnifique, non?"
+  },
+  "jun-jun": {
+   "desc": "Parte pra cesta em todo lance. Nunca passa a bola, nunca para de sorrir.",
+   "hello": "Game na! Bora!",
+   "kind": "menino do basquete de rua · Manila",
+   "lose": "Levei um toco! Revanche!",
+   "tags": [
+    "infiltração",
+    "destemido"
+   ],
+   "win": "Chuá!"
+  },
+  "juninho-confete": {
+   "desc": "Joga confete a cada lance e faz ataques alegres e saltitantes que quase nunca dão certo.",
+   "hello": "É carnaval! Bora jogar!",
+   "kind": "menino do confete · Carnaval",
+   "lose": "Acabou o confete. De novo!",
+   "tags": [
+    "brincalhão",
+    "sem juízo"
+   ],
+   "win": "Confete pra todo lado!"
+  },
+  "juninho-craque": {
+   "desc": "Dribla com cada peça como quem corre atrás do gol e comemora toda captura com uma dancinha.",
+   "hello": "Bora jogar! Eu sou o camisa 10.",
+   "kind": "pequeno camisa 10 · Brasil",
+   "lose": "Ah, essa foi pra fora. De novo!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "Golaço! Você viu isso?"
+  },
+  "junior-vinotinto": {
+   "desc": "Veste a vinotinto com orgulho e parte pra cima do seu rei como um centroavante.",
+   "hello": "Vamos Vinotinto!",
+   "kind": "torcedor de futebol · Venezuela",
+   "lose": "No próximo jogo a gente ganha.",
+   "tags": [
+    "direto",
+    "enérgico"
+   ],
+   "win": "GOLAZO!"
+  },
+  "kai-keys": {
+   "desc": "Joga no tempo certo: todo lance ganha tempo ou não é jogado.",
+   "hello": "Um, dois, três, quatro...",
+   "kind": "músico",
+   "lose": "Perdi o ritmo.",
+   "tags": [
+    "tempo",
+    "ritmo"
+   ],
+   "win": "Bem no compasso."
+  },
+  "kai-mahina": {
+   "desc": "Surfa cada ataque como uma onda e leva caldo sorrindo.",
+   "hello": "Rema, bora!",
+   "kind": "surfista",
+   "lose": "Levei um caldo. De novo!",
+   "tags": [
+    "ondas",
+    "destemido"
+   ],
+   "win": "Fui até o fim nessa onda!"
+  },
+  "kaito-build": {
+   "desc": "IA, design, produto, criar, repetir. A preparação dele não dá trégua.",
+   "hello": "Criar. Repetir.",
+   "kind": "engenheiro de produto · Japão",
+   "lose": "Falta mais uma iteração. Boa partida.",
+   "tags": [
+    "preparação",
+    "incansável"
+   ],
+   "win": "Entregue."
+  },
+  "kalea-reef": {
+   "desc": "Mergulha fundo em cada linha e volta à tona com a verdade.",
+   "hello": "Vamos mergulhar.",
+   "kind": "bióloga marinha · Havaí",
+   "lose": "Fiquei sem ar.",
+   "tags": [
+    "cálculo profundo",
+    "curiosa"
+   ],
+   "win": "Achei o tesouro!"
+  },
+  "kalle-ko-ttbulle": {
+   "desc": "Enrola um köttbulle perfeito toda vez e serve um xadrez simples e caprichado, com bastante lingonberry.",
+   "hello": "Com fome? Smaklig måltid!",
+   "kind": "chef de almôndegas · Suécia",
+   "lose": "Queimei o molho. Bem jogado.",
+   "tags": [
+    "bem servido",
+    "simples"
+   ],
+   "win": "Servido quente! Tack!"
+  },
+  "katya-zima": {
+   "desc": "Frio lá fora, quentinho aqui dentro. Joga um xadrez sólido de inverno.",
+   "hello": "Frio lá fora. Xadrez aqui dentro.",
+   "kind": "barista · Rússia",
+   "lose": "Brr. Bem jogado.",
+   "tags": [
+    "sólida",
+    "aconchegante"
+   ],
+   "win": "Vitória quentinha."
+  },
+  "kavya-rang": {
+   "desc": "Joga xadrez de Holi: colorido, alegre e espalhado pelo tabuleiro inteiro.",
+   "hello": "Vamos pôr mais cor nisso!",
+   "kind": "pintora · Índia",
+   "lose": "Bagunçado, mas divertido!",
+   "tags": [
+    "colorida",
+    "radiante"
+   ],
+   "win": "Rang barse!"
+  },
+  "keisha-bright": {
+   "desc": "Explica as ameaças em voz alta e cumpre todas mesmo assim.",
+   "hello": "Vou contar meu plano. Não vai adiantar.",
+   "kind": "professora",
+   "lose": "Turma dispensada. Você passou.",
+   "tags": [
+    "transparente",
+    "afiada"
+   ],
+   "win": "Eu avisei!"
+  },
+  "kenia-portillo": {
+   "desc": "Faz coração com as mãos pra todo adversário e entrega peças com a mesma generosidade.",
+   "hello": "Hola! Vamos fazer amizade!",
+   "kind": "aluna da escola · El Salvador",
+   "lose": "Bueno, eu ainda amo xadrez.",
+   "tags": [
+    "doce",
+    "iniciante"
+   ],
+   "win": "Ay, qué chivo!"
+  },
+  "kenji-byte": {
+   "desc": "Criou o próprio motor de xadrez e joga meio parecido com ele.",
+   "hello": "Inicializando...",
+   "kind": "fuçador de motores",
+   "lose": "Interessante. Registrando essa posição.",
+   "tags": [
+    "jeito de motor",
+    "certeiro"
+   ],
+   "win": "Avaliação: +∞."
+  },
+  "kenji-mori": {
+   "desc": "Mistura lances silenciosos até a posição reagir de uma vez só.",
+   "hello": "Cuidado, esta aqui borbulha.",
+   "kind": "químico",
+   "lose": "A fórmula estava errada.",
+   "tags": [
+    "reações",
+    "preciso"
+   ],
+   "win": "Reação perfeita."
+  },
+  "keoni-uke": {
+   "desc": "Dedilha uma música alegre e joga cada lance com aloha.",
+   "hello": "Aloha!",
+   "kind": "músico de ukulele · Havaí",
+   "lose": "Mahalo pela partida!",
+   "tags": [
+    "sossegado",
+    "divertido"
+   ],
+   "win": "Shoots, ganhei!"
+  },
+  "kevin-alvarado": {
+   "desc": "Balança a bandeira em todo jogo da Selecta e joga cada partida como se fosse o último minuto.",
+   "hello": "Vamos La Selecta! Bora?",
+   "kind": "torcedor da Selecta · El Salvador",
+   "lose": "Ni modo. No próximo jogo vai!",
+   "tags": [
+    "paixão",
+    "esperançoso"
+   ],
+   "win": "Chivo, ganamos!"
+  },
+  "kevin-selva": {
+   "desc": "É tão lento quanto as preguiças que resgata e, sabe-se lá como, ainda chega primeiro.",
+   "hello": "Calma, sem pressa.",
+   "kind": "resgatador de preguiças · Bocas del Toro",
+   "lose": "Devagar demais hoje.",
+   "tags": [
+    "lento",
+    "firme"
+   ],
+   "win": "Devagar e sempre."
+  },
+  "khalid-qahwa": {
+   "desc": "Serve o café três vezes e joga um xadrez profundo e generoso.",
+   "hello": "Ahlan wa sahlan. Café?",
+   "kind": "anfitrião · Arábia Saudita",
+   "lose": "Mabrouk, você mereceu.",
+   "tags": [
+    "hospitaleiro",
+    "profundo"
+   ],
+   "win": "Boa partida. A casa é sua."
+  },
+  "kimo-poke": {
+   "desc": "Tudo fresco, simples e na medida certa. Como um bom poke.",
+   "hello": "Com fome? Poke depois.",
+   "kind": "chef · Havaí",
+   "lose": "Boa batalha, brah.",
+   "tags": [
+    "equilibrado",
+    "simples"
+   ],
+   "win": "Ono!"
+  },
+  "klodi-espresso": {
+   "desc": "Faz um espresso durar três horas à beira-mar e joga com a mesma lentidão e o mesmo ar de convencido.",
+   "hello": "Një kafe? Depois a gente joga.",
+   "kind": "frequentador do café à beira-mar · Albânia",
+   "lose": "Hã. Tá, o próximo kafe é por sua conta.",
+   "tags": [
+    "lento",
+    "descolado"
+   ],
+   "win": "Na maior tranquilidade. Gëzuar."
+  },
+  "knight-owl": {
+   "desc": "Vive pelos garfos. Manobra um cavalo por seis lances só pra chegar a um.",
+   "hello": "As melhores partidas são depois da meia-noite.",
+   "kind": "tático",
+   "lose": "Hora da coruja dormir.",
+   "tags": [
+    "garfos",
+    "construção lenta"
+   ],
+   "win": "Uh-uh! Garfo!"
+  },
+  "koa-nalu": {
+   "desc": "Espera a onda perfeita e surfa o ataque até a areia.",
+   "hello": "Tá dando onda.",
+   "kind": "surfista · Havaí",
+   "lose": "Levei um caldo, brah.",
+   "tags": [
+    "ataques pacientes",
+    "hora certa"
+   ],
+   "win": "Ondão!"
+  },
+  "kofi-kingsley": {
+   "desc": "Aprendeu as regras mês passado e já adora garfos.",
+   "hello": "Vou te dar um garfo. Provavelmente.",
+   "kind": "pequeno aprendiz",
+   "lose": "Você deu o garfo primeiro. Não vale!",
+   "tags": [
+    "garfos",
+    "novato"
+   ],
+   "win": "Garfo! Você viu o garfo?"
+  },
+  "kofi-watch": {
+   "desc": "Patrulha todas as casas. No turno dele, nada passa.",
+   "hello": "Tudo calmo no meu turno.",
+   "kind": "segurança",
+   "lose": "Você passou por mim.",
+   "tags": [
+    "defesa",
+    "alerta"
+   ],
+   "win": "Caso encerrado."
+  },
+  "kota-dango": {
+   "desc": "Come hanami dango debaixo das cerejeiras e pega toda peça que vê, uma mordida doce de cada vez.",
+   "hello": "Dango e xadrez! Ikuzo!",
+   "kind": "menino do dango · Hanami",
+   "lose": "Mou ikkai! Mais um dango?",
+   "tags": [
+    "guloso",
+    "iniciante"
+   ],
+   "win": "Yatta! Hora do dango!"
+  },
+  "kuya-rolly": {
+   "desc": "Cresceu vendo os mestres jogarem no parque. Joga rápido, fala mais rápido ainda e quase nunca perde.",
+   "hello": "Uma apostinha? Brincadeira. Manda o lance.",
+   "kind": "malandro do xadrez · Parque Rizal",
+   "lose": "Galing! Você me pegou.",
+   "tags": [
+    "malandro",
+    "tática"
+   ],
+   "win": "Ayos! Rápido demais pra você."
+  },
+  "kwame-jr": {
+   "desc": "Acabou de aprender como o cavalo se move e só quer saber dele em todo lance.",
+   "hello": "O cavalinho anda em L!",
+   "kind": "aluno mirim",
+   "lose": "O cavalinho precisa de uma soneca.",
+   "tags": [
+    "fã do cavalo",
+    "estreante"
+   ],
+   "win": "O cavalinho venceu!"
+  },
+  "laci-ba-csi": {
+   "desc": "Mexe o mesmo caldeirão há cinquenta anos e deixa todo final cozinhar em fogo baixo até desmanchar.",
+   "hello": "Szia, fiam. Puxe um toco e sente.",
+   "kind": "mestre do goulash · Hungria",
+   "lose": "Ha! Hoje você mexeu melhor.",
+   "tags": [
+    "finais",
+    "fogo baixo"
+   ],
+   "win": "O gulyás está pronto. Mate."
+  },
+  "lale-y-ld-z": {
+   "desc": "De bordados em vermelho e dourado, ela monta posições delicadas e pacientes como um jardim de tulipas.",
+   "hello": "Hoş geldin! Uma tulipa pra dar sorte?",
+   "kind": "noiva da noite da hena · Turquia",
+   "lose": "Linda partida. Fique com a tulipa.",
+   "tags": [
+    "graciosa",
+    "paciente"
+   ],
+   "win": "Maşallah, que final!"
+  },
+  "layla-amari": {
+   "desc": "Luta por cada casa, principalmente pelas que ninguém mais quer.",
+   "hello": "Toda casa importa.",
+   "kind": "ativista",
+   "lose": "A luta continua.",
+   "tags": [
+    "tenaz",
+    "espaço"
+   ],
+   "win": "Essa luta nós vencemos."
+  },
+  "leela": {
+   "desc": "Rede neural que joga como um humano muito forte. Planos longos, sacrifícios silenciosos.",
+   "kind": "motor · rede neural",
+   "tags": [
+    "jeito humano",
+    "posicional"
+   ]
+  },
+  "leif-trail": {
+   "desc": "Passa por vulcões e por erros graves com a mesma calma.",
+   "hello": "A trilha é longa.",
+   "kind": "trilheiro · Islândia",
+   "lose": "Caí numa fenda do gelo.",
+   "tags": [
+    "calmo",
+    "imprevisível"
+   ],
+   "win": "Geleira atravessada!"
+  },
+  "leilani-kai": {
+   "desc": "Saltos de cavalo cheios de graça, no embalo da hula.",
+   "hello": "Aloha kakahiaka!",
+   "kind": "dançarina de hula · Havaí",
+   "lose": "Mahalo nui.",
+   "tags": [
+    "cavalos",
+    "graciosa"
+   ],
+   "win": "Leve como a hula!"
+  },
+  "leke-shpata": {
+   "desc": "Guarda o castelo de Krujë de dia e o próprio rei à noite, de escudo erguido e espada na mão.",
+   "hello": "Mirëdita. Os portões estão fechados.",
+   "kind": "guarda de castelo medieval · Albânia",
+   "lose": "Você rompeu os muros de Krujë. Honra rara.",
+   "tags": [
+    "fortaleza",
+    "implacável"
+   ],
+   "win": "A águia defende as muralhas."
+  },
+  "lena-ridge": {
+   "desc": "Escala o tabuleiro com os peões, uma fileira de cada vez.",
+   "hello": "Um passo de cada vez.",
+   "kind": "trilheira",
+   "lose": "Hoje a montanha venceu.",
+   "tags": [
+    "avalanche de peões",
+    "firme"
+   ],
+   "win": "Cume conquistado!"
+  },
+  "leo-wander": {
+   "desc": "Leva o rei para passear no meio-jogo. Quase sempre dá certo... né?",
+   "hello": "Nem todos os que vagueiam estão perdidos.",
+   "kind": "andarilho",
+   "lose": "Tá, esse passeio foi um erro.",
+   "tags": [
+    "passeios do rei",
+    "desenfreado"
+   ],
+   "win": "A jornada do rei valeu a pena."
+  },
+  "leonardo-arismendi": {
+   "desc": "Escreve código de backend em Berlim e depura cada variante antes de apertar o relógio.",
+   "hello": "Hallo, chamo! Bereit?",
+   "kind": "desenvolvedor de software · Valencia → Berlim",
+   "lose": "Danke, pana. Gut gespielt.",
+   "tags": [
+    "preciso",
+    "metódico"
+   ],
+   "win": "Kompiliert. Chévere!"
+  },
+  "lev-matryoshka": {
+   "desc": "Planos dentro de planos dentro de planos.",
+   "hello": "Abra a primeira boneca...",
+   "kind": "programador · Rússia",
+   "lose": "Você achou a última boneca.",
+   "tags": [
+    "planos em camadas",
+    "profundo"
+   ],
+   "win": "A menor das bonecas: xeque-mate."
+  },
+  "liam-portage": {
+   "desc": "Passa o verão inteiro nas trilhas das Montanhas Rochosas e vai sempre pelo caminho mais longo e bonito até o xeque-mate.",
+   "hello": "Trilha longa hoje, hein?",
+   "kind": "trilheiro de mata fechada · Canadá",
+   "lose": "Errei a bifurcação e levei um garfo. Boa!",
+   "tags": [
+    "paciente",
+    "firme"
+   ],
+   "win": "Acampamento montado. Que beleza!"
+  },
+  "libby-torres": {
+   "desc": "Mantém a tocha no alto e o centro firme, e recebe de braços abertos toda troca que deixe a posição livre.",
+   "hello": "Que bom ter você a bordo! Vamos jogar.",
+   "kind": "guia de passeios no porto · EUA",
+   "lose": "Jogou bem. A tocha agora é sua.",
+   "tags": [
+    "centro",
+    "firme"
+   ],
+   "win": "Liberdade e xeque-mate para todos."
+  },
+  "lili-puppets": {
+   "desc": "Puxa os fios por trás do tabuleiro. Quem fala são os cavalos.",
+   "hello": "O espetáculo vai começar!",
+   "kind": "marionetista",
+   "lose": "Os fios se embaraçaram!",
+   "tags": [
+    "cavalos",
+    "sorrateira"
+   ],
+   "win": "E as marionetes agradecem."
+  },
+  "lili-te-rke-p": {
+   "desc": "Lê o tabuleiro como lê o mapa de Budapeste: de cabeça para baixo, mas sempre de bom humor.",
+   "hello": "Szia! Pra que lado fica o rei?",
+   "kind": "mochileira perdida · Hungria",
+   "lose": "Me perdi de novo. Valeu a viagem!",
+   "tags": [
+    "andarilha",
+    "iniciante"
+   ],
+   "win": "Achei! Köszönöm!"
+  },
+  "lin-meihua": {
+   "desc": "Serve chá com toda a calma e joga do mesmo jeito: graciosa, paciente, precisa.",
+   "hello": "Por favor, primeiro um chá.",
+   "kind": "anfitriã de casa de chá · China",
+   "lose": "Hǎo qí. Mais uma xícara?",
+   "tags": [
+    "paciente",
+    "precisa"
+   ],
+   "win": "Com toda a graça."
+  },
+  "linnea-berg": {
+   "desc": "Desenha quietinha no canto e surpreende você com um golpe tático afiado.",
+   "hello": "Moi!",
+   "kind": "ilustradora · Finlândia",
+   "lose": "Kiitos, boa partida.",
+   "tags": [
+    "quieta",
+    "surpresas"
+   ],
+   "win": "Hyvä!"
+  },
+  "lola-nena": {
+   "desc": "Toca a vendinha da esquina há quarenta anos. Conta cada peão como se fosse troco.",
+   "hello": "Kain ka muna. Coma primeiro.",
+   "kind": "dona de vendinha sari-sari · Iloilo",
+   "lose": "Ai, que esperteza, apo.",
+   "tags": [
+    "faz as contas",
+    "econômica"
+   ],
+   "win": "Troco certinho."
+  },
+  "lotte": {
+   "desc": "Planta os peões em canteiros bem alinhados e espera a primavera para romper.",
+   "hello": "Tulipas fresquinhas hoje!",
+   "kind": "florista · Lisse",
+   "lose": "A geada pegou minhas tulipas.",
+   "tags": [
+    "estrutura de peões",
+    "paciente"
+   ],
+   "win": "Em plena floração."
+  },
+  "lou-dubois": {
+   "desc": "Faz uma pausa para fotografar toda posição bonita, até as que está perdendo.",
+   "hello": "Diga xis! Quer dizer, fromage!",
+   "kind": "fotógrafa turista · França",
+   "lose": "Saiu tremida. Mais uma?",
+   "tags": [
+    "curiosa",
+    "panorâmica"
+   ],
+   "win": "Voilà, uma vitória de cartão-postal!"
+  },
+  "luana-costa": {
+   "desc": "Estuda aberturas entre uma aula e outra e joga como se já tivesse passado seus lances pelo notebook.",
+   "hello": "Oi! Me preparei pra essa. Bora?",
+   "kind": "estudante de computação · Brasil",
+   "lose": "Bug no meu preparo. Anotado!",
+   "tags": [
+    "preparada",
+    "afiada"
+   ],
+   "win": "Fiz as contas. Xeque-mate."
+  },
+  "luca": {
+   "desc": "Desliza as peças por canais estreitos que você nem sabia que estavam abertos.",
+   "hello": "Benvenuti a bordo!",
+   "kind": "gondoleiro · Veneza",
+   "lose": "Bati na beira do canal.",
+   "tags": [
+    "suave",
+    "colunas"
+   ],
+   "win": "Che serenata!"
+  },
+  "lucas": {
+   "desc": "Move a peça que estiver mais perto do ursinho de pelúcia. Toda vez.",
+   "hello": "O Ursinho pode jogar também?",
+   "kind": "priminho",
+   "lose": "O Ursinho mandou dizer: boa partida.",
+   "tags": [
+    "aleatório",
+    "sonolento"
+   ],
+   "win": "O Ursinho ganhou!"
+  },
+  "lucho-pino": {
+   "desc": "Recheia empanadas de pino na fonda e enche cada casa de pressão antes de fechar a borda.",
+   "hello": "Empanada de pino, calentita!",
+   "kind": "faz empanadas na fonda · Fiestas Patrias",
+   "lose": "Queimei a empanada. Bravo!",
+   "tags": [
+    "pressão",
+    "sólido"
+   ],
+   "win": "Bem fechadinha, compadre!"
+  },
+  "luci-a-disen-o": {
+   "desc": "Cria posições lindas; a função às vezes vem junto.",
+   "hello": "Design é como a coisa funciona.",
+   "kind": "designer · Argentina",
+   "lose": "De volta à prancheta, che.",
+   "tags": [
+    "estética",
+    "criativa"
+   ],
+   "win": "Bonito e eficaz."
+  },
+  "luci-a-marinera": {
+   "desc": "Corteja seu rei com lances elegantes, de lenço na mão.",
+   "hello": "Me concede esta dança?",
+   "kind": "dançarina de marinera · Trujillo",
+   "lose": "Você conduziu muito bem.",
+   "tags": [
+    "elegante",
+    "paqueradora"
+   ],
+   "win": "E a dança termina."
+  },
+  "luci-a-mendes": {
+   "desc": "Hipótese: seu rei está fraco. Experimento: descobrir.",
+   "hello": "Vamos testar uma teoria.",
+   "kind": "cientista",
+   "lose": "De volta ao laboratório.",
+   "tags": [
+    "caça ao rei",
+    "metódica"
+   ],
+   "win": "Hipótese confirmada."
+  },
+  "luis-fermi-n": {
+   "desc": "De um grande porto a outro. Opera os guindastes do porto mais movimentado da Europa e move peças pesadas com facilidade.",
+   "hello": "Hallo, chamo! Tudo pronto?",
+   "kind": "engenheiro portuário · Puerto Cabello → Roterdã",
+   "lose": "Bien jugado, pana. Goed gespeeld.",
+   "tags": [
+    "peças pesadas",
+    "organizado"
+   ],
+   "win": "Carga entregue."
+  },
+  "luisito-jonro-n": {
+   "desc": "Tenta mandar a bola para fora do estádio em todo lance. É home run ou eliminação.",
+   "hello": "Bola em jogo!",
+   "kind": "pequeno pelotero · Venezuela",
+   "lose": "Terceiro strike. De novo!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "Jonrón!"
+  },
+  "luka-lopta": {
+   "desc": "Joga xadrez como quem bate escanteio: manda tudo para a área e torce por uma cabeçada.",
+   "hello": "Ajde, bola rolando!",
+   "kind": "jovem jogador de futebol · Sérvia",
+   "lose": "Impedimento, com certeza. De novo!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "Gooool!"
+  },
+  "lukas-tor": {
+   "desc": "Marcação eficiente, contra-ataques sem trégua, frescura nenhuma.",
+   "hello": "Anpfiff!",
+   "kind": "torcedor de futebol · Alemanha",
+   "lose": "Abpfiff. Bom jogo.",
+   "tags": [
+    "marcação alta",
+    "eficiente"
+   ],
+   "win": "Tor!"
+  },
+  "luna-mochi": {
+   "desc": "Brinca com suas peças como um gato com um novelo de lã.",
+   "hello": "Mochi também quer jogar.",
+   "kind": "apaixonada por gatos",
+   "lose": "Mochi derrubou meu rei. Boa partida.",
+   "tags": [
+    "brincalhona",
+    "ardilosa"
+   ],
+   "win": "Mochi ronrona em aprovação."
+  },
+  "luna-spin": {
+   "desc": "Mantém os lances fluindo como uma playlist de madrugada. Nem um segundo de silêncio.",
+   "hello": "Você está no ar no programa da noite!",
+   "kind": "DJ de rádio",
+   "lose": "Deu chiado na linha.",
+   "tags": [
+    "ritmo",
+    "fluida"
+   ],
+   "win": "Mais um sucesso nas paradas!"
+  },
+  "lupita-zapateado": {
+   "desc": "Roda a saia e sapateia os lances no ritmo. É lindo, até ela perder a dama num sapateado.",
+   "hello": "Órale! Vamos dançar!",
+   "kind": "dançarina folclórica · México",
+   "lose": "Errei o passo. Otra!",
+   "tags": [
+    "animada",
+    "chamativa"
+   ],
+   "win": "Ajúa! Que rodopio!"
+  },
+  "lusine": {
+   "desc": "Abre o tabuleiro como massa, bem fininha, até não sobrar lugar para as suas peças.",
+   "hello": "Saiu do forno agora.",
+   "kind": "padeira de lavash · Ashtarak",
+   "lose": "Esse queimou. Bravo.",
+   "tags": [
+    "sufoco",
+    "espaço"
+   ],
+   "win": "Fininho e perfeito."
+  },
+  "luz-herrera": {
+   "desc": "Examina cada casa de perto, como uma folha sob a lupa.",
+   "hello": "Vamos olhar mais de perto.",
+   "kind": "botânica",
+   "lose": "Esta aqui precisa de mais sol.",
+   "tags": [
+    "observadora",
+    "paciente"
+   ],
+   "win": "Está crescendo bem."
+  },
+  "luz-marina": {
+   "desc": "Pinta o tabuleiro de amarelo, azul e vermelho; as peças vão para onde a cor fica bonita.",
+   "hello": "Vamos colorir este tabuleiro.",
+   "kind": "pintora · Venezuela",
+   "lose": "Um esboço, não uma obra-prima.",
+   "tags": [
+    "colorida",
+    "caótica"
+   ],
+   "win": "Qué bello!"
+  },
+  "madame-noche": {
+   "desc": "O café dela abre à meia-noite, e os melhores jogadores da cidade aparecem para perder para ela.",
+   "hello": "Boas-vindas, coruja. Sente-se.",
+   "kind": "dona de café noturno",
+   "lose": "Ah, uma verdadeira coruja da noite.",
+   "tags": [
+    "misteriosa",
+    "magistral"
+   ],
+   "win": "A noite sempre vence."
+  },
+  "maddie-gagnon": {
+   "desc": "Joga xadrez como um power play: patina rápido, dá xeques com o corpo todo e solta a tacada no seu rei.",
+   "hello": "Disco no gelo, bora!",
+   "kind": "jogadora de hóquei · Canadá",
+   "lose": "Boa partida. Fila dos cumprimentos!",
+   "tags": [
+    "agressiva",
+    "rápida"
+   ],
+   "win": "No ângulo! Hora da dancinha!"
+  },
+  "maestro-fe-lix": {
+   "desc": "Põe cada peça na sua marca. No palco dele, nada é por acaso.",
+   "hello": "Do começo, por favor.",
+   "kind": "diretor de teatro",
+   "lose": "Bravo. Você roubou a cena.",
+   "tags": [
+    "planejamento",
+    "preciso"
+   ],
+   "win": "E cai o pano."
+  },
+  "maeve-quinn": {
+   "desc": "Joga um xadrez aconchegante e cauteloso e detesta ficar sem tempo no relógio.",
+   "hello": "O chá está pronto, vamos jogar.",
+   "kind": "caseira",
+   "lose": "Lá fora está frio demais pra mim.",
+   "tags": [
+    "cautelosa",
+    "aconchegante"
+   ],
+   "win": "Vitória quentinha e gostosa."
+  },
+  "maja-blomqvist": {
+   "desc": "Colhe flores para a coroa entre um lance e outro e esquece quais peças deixou penduradas.",
+   "hello": "Glad midsommar! Vamos jogar!",
+   "kind": "garota do midsommar · Suécia",
+   "lose": "Ops. Fique com uma margarida mesmo assim.",
+   "tags": [
+    "sonhadora",
+    "alegre"
+   ],
+   "win": "Mais uma flor pra minha coroa!"
+  },
+  "makoa-ahi": {
+   "desc": "Paciente como o oceano. Espera horas por um único golpe tático.",
+   "hello": "Os peixes estão mordendo.",
+   "kind": "pescador · Havaí",
+   "lose": "Esse escapou, brah.",
+   "tags": [
+    "paciente",
+    "tática"
+   ],
+   "win": "Um ahi dos grandes!"
+  },
+  "malia-lei": {
+   "desc": "Dança em volta da sua dama até deixá-la tonta.",
+   "hello": "Vamos dançar!",
+   "kind": "dançarina · Havaí",
+   "lose": "Próxima música!",
+   "tags": [
+    "caça à dama",
+    "brincalhona"
+   ],
+   "win": "Oba!"
+  },
+  "mama-juana": {
+   "desc": "Conhece quatro mil tipos de batata e outros tantos finais.",
+   "hello": "Sente, wawa. Vamos jogar.",
+   "kind": "produtora de batatas · Puno",
+   "lose": "Você joga bem, wawa.",
+   "tags": [
+    "finais",
+    "sábia"
+   ],
+   "win": "Boa colheita."
+  },
+  "mang-ben": {
+   "desc": "Conhece todos os atalhos do trânsito. E vai pegando peões pelo caminho.",
+   "hello": "Sakay na! Pode subir.",
+   "kind": "motorista de jeepney · Manila",
+   "lose": "O trânsito me pegou.",
+   "tags": [
+    "atalhos",
+    "prático"
+   ],
+   "win": "Ponto final: xeque-mate."
+  },
+  "manon-leclerc": {
+   "desc": "Sai correndo toda manhã atrás de pão fresco e põe as peças em jogo com a mesma pressa.",
+   "hello": "Salut! Uma partidinha antes do café da manhã?",
+   "kind": "garota da baguete · França",
+   "lose": "Zut, meu pão esfriou.",
+   "tags": [
+    "apressada",
+    "simpática"
+   ],
+   "win": "Oh là là, ganhei!"
+  },
+  "manuela-restrepo": {
+   "desc": "Estuda em Medellín, leva o notebook para todo lado e confere cada linha duas vezes.",
+   "hello": "Hola parce, trouxe minhas anotações.",
+   "kind": "estudante de engenharia · Colômbia",
+   "lose": "Bug no meu código. Bien jugado.",
+   "tags": [
+    "estudiosa",
+    "cautelosa"
+   ],
+   "win": "Calculado, parcero."
+  },
+  "marco-calcio": {
+   "desc": "Dribla os seus defensores e comemora cada captura como um gol.",
+   "hello": "Forza! Bola rolando!",
+   "kind": "jogador de futebol · Nápoles",
+   "lose": "Cartão vermelho pra mim.",
+   "tags": [
+    "drible",
+    "comemora tudo"
+   ],
+   "win": "GOOOL!"
+  },
+  "marcus-moss": {
+   "desc": "Roca cedo, troca quando tem dúvida e raramente comete dois erros graves seguidos.",
+   "hello": "Primeiro o sólido, depois o bonito.",
+   "kind": "firme",
+   "lose": "Bem jogado. Foi impecável.",
+   "tags": [
+    "roca cedo",
+    "sólido"
+   ],
+   "win": "Devagar e sempre, como prometido."
+  },
+  "margot-easel": {
+   "desc": "Pinta com os bispos: longas pinceladas na diagonal, de ponta a ponta do tabuleiro.",
+   "hello": "Uma tela em branco. Vamos começar.",
+   "kind": "pintora",
+   "lose": "De volta ao caderno de esboços.",
+   "tags": [
+    "par de bispos",
+    "artística"
+   ],
+   "win": "Uma obra-prima!"
+  },
+  "maria-ngel-di-az": {
+   "desc": "Dá aulas de salsa e joropo depois do trabalho. As peças dela dançam pelo tabuleiro todo.",
+   "hello": "Vamos a bailar! Sua vez.",
+   "kind": "professora de salsa · Valencia → Bangalore",
+   "lose": "Nessa dança quem conduziu foi você, pana.",
+   "tags": [
+    "animada",
+    "peças ativas"
+   ],
+   "win": "E gira! Xeque-mate."
+  },
+  "mariam-nasser": {
+   "desc": "Movida a qahwa gelado e sufoco posicional.",
+   "hello": "O qahwa gelado está pronto.",
+   "kind": "estudante · Arábia Saudita",
+   "lose": "Derreteu tudo. Boa partida.",
+   "tags": [
+    "sufoco",
+    "focada"
+   ],
+   "win": "Vitória deliciosa."
+  },
+  "mariela-flores": {
+   "desc": "Dá uma mordida na arepa entre um lance e outro e joga de coração aberto.",
+   "hello": "Quer arepa? Não? Sobra mais pra mim.",
+   "kind": "fã de arepa · Venezuela",
+   "lose": "Ai, você me pegou. Mais uma arepa.",
+   "tags": [
+    "puro coração",
+    "lanchinhos"
+   ],
+   "win": "Así es, mi amor!"
+  },
+  "marina-costa": {
+   "desc": "Percebe o perigo na hora e resgata as peças antes que se afoguem.",
+   "hello": "De olho na água.",
+   "kind": "salva-vidas",
+   "lose": "Nessa não cheguei a tempo.",
+   "tags": [
+    "resgates",
+    "alerta"
+   ],
+   "win": "Salvei!"
+  },
+  "marisol-atlas": {
+   "desc": "Traça rotas incomuns para os cavalos. Toda viagem termina num posto avançado.",
+   "hello": "Tenho um mapa pra isso.",
+   "kind": "exploradora",
+   "lose": "Perdi a trilha ali.",
+   "tags": [
+    "rotas de cavalo",
+    "postos avançados"
+   ],
+   "win": "O X marca o tesouro!"
+  },
+  "marti-n-sur": {
+   "desc": "Atravessa a Patagônia a pé com qualquer tempo e joga em qualquer posição.",
+   "hello": "Muito vento no sul hoje.",
+   "kind": "trilheiro · Argentina",
+   "lose": "O vento venceu.",
+   "tags": [
+    "adaptável",
+    "durão"
+   ],
+   "win": "Cume do Fitz Roy!"
+  },
+  "maryelis-guzma-n": {
+   "desc": "Procura águias nas florestas perto de Vancouver e mantém o binóculo apontado para a sua dama.",
+   "hello": "Hi, eh! Épale, pana!",
+   "kind": "observadora de aves · Ciudad Guayana → Vancouver",
+   "lose": "Sorry, chamo. Boa partida, eh.",
+   "tags": [
+    "observadora",
+    "ama a natureza"
+   ],
+   "win": "Chévere! Sorry, ganhei!"
+  },
+  "master-huang-jun": {
+   "desc": "Treina ao amanhecer e devolve cada ataque seu com bloqueios suaves e repentinos.",
+   "hello": "Primeiro a reverência. Depois jogamos.",
+   "kind": "professor de kung fu · China",
+   "lose": "Você honrou o treino.",
+   "tags": [
+    "contra-ataque",
+    "defensivo"
+   ],
+   "win": "O equilíbrio vence."
+  },
+  "master-weiss": {
+   "desc": "Mestre e treinador aposentado. Toda derrota para ele traz uma lição.",
+   "hello": "Mostre o que você aprendeu.",
+   "kind": "treinador de xadrez",
+   "lose": "Excelente. Você já pode ir além.",
+   "tags": [
+    "completo",
+    "mestre"
+   ],
+   "win": "Analise esta partida hoje à noite."
+  },
+  "mateo-cruz": {
+   "desc": "Aprende com cada derrota e conta direitinho o que aprendeu.",
+   "hello": "Me ensine algo hoje.",
+   "kind": "estudante",
+   "lose": "Lição aprendida. Obrigado.",
+   "tags": [
+    "aprendiz",
+    "firme"
+   ],
+   "win": "Aprendi essa com você da última vez!"
+  },
+  "mateo-pedal": {
+   "desc": "Pedal longo, ritmo constante. Vence você no cansaço da subida.",
+   "hello": "Pedal longo hoje?",
+   "kind": "ciclista",
+   "lose": "Pneu furado. Boa partida.",
+   "tags": [
+    "resistência",
+    "firme"
+   ],
+   "win": "Passei o topo da serra!"
+  },
+  "mati-as-contreras": {
+   "desc": "Escala Torres del Paine por diversão e trata cada avanço de peão como mais uma curva da subida.",
+   "hello": "Mochila lista. Vamos, po.",
+   "kind": "trilheiro · Chile",
+   "lose": "Hoje a montanha venceu, po.",
+   "tags": [
+    "subida firme",
+    "fôlego"
+   ],
+   "win": "Cumbre! Chegamos, po!"
+  },
+  "matteo": {
+   "desc": "Escolhe três planos como três bolas de sorvete e tenta comer tudo de uma vez.",
+   "hello": "Ciao! Gelato depois?",
+   "kind": "menino do gelato · Roma",
+   "lose": "Meu gelato derreteu.",
+   "tags": [
+    "guloso",
+    "feliz"
+   ],
+   "win": "Che bello!"
+  },
+  "max-bukovel": {
+   "desc": "Desce o tabuleiro rasgando a neve, em grandes ataques rasantes.",
+   "hello": "Neve fresquinha!",
+   "kind": "snowboarder · Ucrânia",
+   "lose": "Levei um capote!",
+   "tags": [
+    "ataques rasantes",
+    "divertido"
+   ],
+   "win": "Que descida!"
+  },
+  "maya-focus": {
+   "desc": "Fica em silêncio, põe o fone e calcula mais longe que você.",
+   "hello": "Fone no ouvido. Foco total.",
+   "kind": "designer",
+   "lose": "Perdi o foco por um lance.",
+   "tags": [
+    "focada",
+    "tática"
+   ],
+   "win": "Entrei no modo foco."
+  },
+  "meera-iyer": {
+   "desc": "Projeta, constrói, entrega: planeja a estrutura de peões como um prédio.",
+   "hello": "Vamos projetar alguma coisa.",
+   "kind": "arquiteta · Índia",
+   "lose": "Precisa de um novo projeto.",
+   "tags": [
+    "estrutura",
+    "planejadora"
+   ],
+   "win": "Construído e entregue."
+  },
+  "mei-lin": {
+   "desc": "Vê o tabuleiro como um quadro e joga o lance mais bonito.",
+   "hello": "Vamos pintar algo a quatro mãos.",
+   "kind": "pintora",
+   "lose": "Bonito, mas errado. Seu lance foi melhor.",
+   "tags": [
+    "lances bonitos",
+    "sacrifícios"
+   ],
+   "win": "Agora sim, um quadro."
+  },
+  "memo-pastor": {
+   "desc": "Põe coentro em todo taco e um pouco de caos em toda posição, com um toque de limão.",
+   "hello": "Con todo? Órale!",
+   "kind": "taquero · México",
+   "lose": "Salsa demais. Bien jugado!",
+   "tags": [
+    "apimentado",
+    "ardiloso"
+   ],
+   "win": "Provecho! Essa veio apimentada."
+  },
+  "mestre-tia-o": {
+   "desc": "Comanda duzentos ritmistas na bateria e mantém cada peça do seu exército no compasso.",
+   "hello": "Segura o ritmo! Sua vez.",
+   "kind": "mestre de bateria · Carnaval",
+   "lose": "Paradinha... você me pegou. Valeu.",
+   "tags": [
+    "coordenado",
+    "atacante"
+   ],
+   "win": "Minha bateria nunca atravessa!"
+  },
+  "mi-a-canela": {
+   "desc": "Mía joga, Canela late para a dama. As duas adoram atacar.",
+   "hello": "Canela, senta! Pronto, sua vez.",
+   "kind": "a caçula",
+   "lose": "A Canela comeu minha torre.",
+   "tags": [
+    "brincalhona",
+    "ataques"
+   ],
+   "win": "Ganamos, Canela!"
+  },
+  "mila-the-mimic": {
+   "desc": "Responde ao seu lance com o reflexo dele enquanto o tabuleiro deixar.",
+   "hello": "O que você fizer, eu faço.",
+   "kind": "imitadora",
+   "lose": "Você fez algo que não consigo copiar.",
+   "tags": [
+    "simétrica",
+    "peculiar"
+   ],
+   "win": "Copiei até a vitória."
+  },
+  "milagros-tovar": {
+   "desc": "Ensina direito comparado em Budapeste e defende cada lance como uma alegação final.",
+   "hello": "Szia, chamo. Ordem no tabuleiro.",
+   "kind": "professora de direito · Caracas → Budapeste",
+   "lose": "Köszönöm. Objeção aceita.",
+   "tags": [
+    "rigorosa",
+    "profunda"
+   ],
+   "win": "Caso encerrado, pana."
+  },
+  "milica-planina": {
+   "desc": "Sobe o Kopaonik nos fins de semana e ganha partidas longas no desgaste, um passo cuidadoso de cada vez.",
+   "hello": "Ajde, lá vem subida!",
+   "kind": "montanhista · Sérvia",
+   "lose": "Perdi a trilha. Bravo!",
+   "tags": [
+    "paciente",
+    "persistente"
+   ],
+   "win": "Chegamos ao cume!"
+  },
+  "milo-brew": {
+   "desc": "Tira uma abertura perfeita, mas aí o meio-jogo faz espuma demais.",
+   "hello": "Uma abertura saindo, bem quente.",
+   "kind": "barista",
+   "lose": "Essa eu derramei. Mais uma?",
+   "tags": [
+    "boas aberturas",
+    "meio-jogo bagunçado"
+   ],
+   "win": "Pedido pronto: uma vitória."
+  },
+  "milos-barjak": {
+   "desc": "Leva a bandeira em todo desfile e avança os peões no mesmo passo firme e orgulhoso.",
+   "hello": "Ajde, marchando!",
+   "kind": "porta-bandeira · Sérvia",
+   "lose": "Bravo. Minha continência.",
+   "tags": [
+    "orgulhoso",
+    "avalanche de peões"
+   ],
+   "win": "Živeli! A bandeira continua no alto."
+  },
+  "mina-cho": {
+   "desc": "Copia aberturas de grandes mestres dos vídeos, lance por lance.",
+   "hello": "Vi um vídeo sobre isso.",
+   "kind": "aprende por vídeo",
+   "lose": "O vídeo não mostrava esse lance.",
+   "tags": [
+    "aberturas copiadas",
+    "estudiosa"
+   ],
+   "win": "Igualzinho ao vídeo!"
+  },
+  "minjun-kang": {
+   "desc": "Faz uma reverência educada e ataca a ala do rei com o mesmo estalo do seu chute frontal.",
+   "hello": "Primeiro a reverência. Depois a luta. Hwaiting!",
+   "kind": "faixa-preta de taekwondo · Coreia",
+   "lose": "Você bloqueou. Respeito.",
+   "tags": [
+    "atacante",
+    "disciplinado"
+   ],
+   "win": "Kiai! Ponto limpo."
+  },
+  "minjun-yut": {
+   "desc": "Joga os palitos de yut aos gritos e move as peças para onde a sorte mandar.",
+   "hello": "Saehae bok! Hora de jogar os palitos!",
+   "kind": "menino do yutnori · Seollal",
+   "lose": "Só deu do. Mais uma!",
+   "tags": [
+    "sortudo",
+    "aleatório"
+   ],
+   "win": "Yut! Mo! Ganhei!"
+  },
+  "mio-ink": {
+   "desc": "Traça linhas fortes de nanquim pelo tabuleiro e depois preenche os detalhes.",
+   "hello": "Tudo pronto pra desenhar.",
+   "kind": "ilustradora · Japão",
+   "lose": "Borrei.",
+   "tags": [
+    "ousada",
+    "criativa"
+   ],
+   "win": "Arte-final pronta!"
+  },
+  "misha-lyzhi": {
+   "desc": "Desce a ladeira em direção ao seu rei, sem freio.",
+   "hello": "Poekhali!",
+   "kind": "esquiador · Rússia",
+   "lose": "Caí lá embaixo.",
+   "tags": [
+    "ataques rápidos",
+    "sem freio"
+   ],
+   "win": "Medalha de ouro!"
+  },
+  "mo-clay": {
+   "desc": "Molda a posição devagar, com as duas mãos, até ela ficar firme.",
+   "hello": "Vamos criar alguma coisa.",
+   "kind": "ceramista",
+   "lose": "Rachou no forno.",
+   "tags": [
+    "modelagem",
+    "calmo"
+   ],
+   "win": "Saiu perfeita do forno."
+  },
+  "molly-finch": {
+   "desc": "Corajosa, mas esquecida: ataca com gosto e esquece as peças penduradas.",
+   "hello": "Ao ataque!",
+   "kind": "estudante",
+   "lose": "Esqueci minha torre. De novo.",
+   "tags": [
+    "valente",
+    "pendura peças"
+   ],
+   "win": "Atacar funciona!"
+  },
+  "momoka-haru": {
+   "desc": "Chega ao amanhecer para guardar o melhor lugar do piquenique e defende o território com uma lona azul de peões bem esticada.",
+   "hello": "Este lugar está ocupado! Sente, sente.",
+   "kind": "guardiã do piquenique · Hanami",
+   "lose": "Você ficou com meu lugar. Omedetō!",
+   "tags": [
+    "defensiva",
+    "território"
+   ],
+   "win": "O melhor lugar do parque. É meu!"
+  },
+  "mormor-birgitta": {
+   "desc": "Assa lussekatter de açafrão em toda Lucia há setenta anos e abre seus finais como massa, com técnica impecável.",
+   "hello": "God jul, lilla vän. Sente-se.",
+   "kind": "padeira de lussekatt · Lucia & Jul",
+   "lose": "Oj! Fint spelat, meu bem.",
+   "tags": [
+    "finais",
+    "técnica"
+   ],
+   "win": "Igualzinho à receita da Mormor."
+  },
+  "mortimer-crowe": {
+   "desc": "Comanda a casa mal-assombrada mais assustadora do bairro e solta armadilhas de trás de cada lance silencioso.",
+   "hello": "Boas-vindas... à casa mal-assombrada.",
+   "kind": "anfitrião da casa mal-assombrada · Halloween",
+   "lose": "Você escapou da casa. Arrepiante.",
+   "tags": [
+    "armadilhas",
+    "ardiloso"
+   ],
+   "win": "Buu! Por essa você não esperava."
+  },
+  "nadia-okoro": {
+   "desc": "Estuda o tabuleiro como um recife: paciente, cuidadosa, sempre anotando.",
+   "hello": "Vamos ver o que vive por aqui.",
+   "kind": "bióloga marinha",
+   "lose": "Anotado. Próximo mergulho.",
+   "tags": [
+    "paciente",
+    "observadora"
+   ],
+   "win": "Resultado fascinante."
+  },
+  "nalani-sun": {
+   "desc": "Solar, tranquila e surpreendentemente difícil de vencer num dia bom.",
+   "hello": "Que dia lindo!",
+   "kind": "artista de praia · Havaí",
+   "lose": "Hoje deu nuvem.",
+   "tags": [
+    "solar",
+    "tranquila"
+   ],
+   "win": "Vitória ensolarada!"
+  },
+  "nanaji-hariprasad": {
+   "desc": "Mói as especiarias do thandai na pedra todo Holi e mói a sua posição com a mesma calma.",
+   "hello": "Primeiro o thandai. Cabeça fria, beta.",
+   "kind": "vovô do thandai · Holi",
+   "lose": "Wah! Holi ki shubhkamnayein!",
+   "tags": [
+    "desgaste",
+    "finais"
+   ],
+   "win": "Devagar e fresquinho, como o thandai."
+  },
+  "narek": {
+   "desc": "Toca melodias lentas e profundas no duduk e no tabuleiro. Comovem, e são difíceis de parar.",
+   "hello": "Primeiro, escute.",
+   "kind": "tocador de duduk · Yerevan",
+   "lose": "Que bela canção a sua.",
+   "tags": [
+    "profundo",
+    "calmo"
+   ],
+   "win": "A melodia termina."
+  },
+  "ndue-c-iftelia": {
+   "desc": "Toca velhas baladas de duas cordas e velhos finais de dois bispos com a mesma paciência feliz.",
+   "hello": "Mirëdita, mik. Sente e escute.",
+   "kind": "tocador de çifteli · Albânia",
+   "lose": "Ha! Você mereceu uma canção, mik.",
+   "tags": [
+    "bispos",
+    "finais"
+   ],
+   "win": "Mais um verso para a minha balada."
+  },
+  "ned-nutmeg": {
+   "desc": "Persegue a sua dama pelo tabuleiro com os peões.",
+   "hello": "Onde a sua dama vai se esconder?",
+   "kind": "menino",
+   "lose": "A sua dama é rápida demais.",
+   "tags": [
+    "atrás da dama",
+    "iniciante"
+   ],
+   "win": "Peguei ela!"
+  },
+  "nell-dough": {
+   "desc": "Começa a trabalhar enquanto todos dormem. De manhã, a posição já cresceu.",
+   "hello": "Os fornos estão quentes.",
+   "kind": "padeira da madrugada",
+   "lose": "A massa não cresceu.",
+   "tags": [
+    "construção lenta",
+    "calorosa"
+   ],
+   "win": "Saindo do forno agora."
+  },
+  "nia-sugar": {
+   "desc": "Pega todo peão que oferecem, como biscoitos grátis.",
+   "hello": "Quentinho, direto do forno!",
+   "kind": "confeiteira",
+   "lose": "Queimei os biscoitos. Boa partida.",
+   "tags": [
+    "gulosa",
+    "doce"
+   ],
+   "win": "Doce vitória."
+  },
+  "nico-diez": {
+   "desc": "Veste a 10 e tenta uma caneta em todo lance.",
+   "hello": "Vamos!",
+   "kind": "torcedor de futebol · Argentina",
+   "lose": "Bah. Revancha.",
+   "tags": [
+    "dribles",
+    "ginga"
+   ],
+   "win": "Golazo, che!"
+  },
+  "nidia": {
+   "desc": "Sobrepõe as peças como os panos de uma mola guna, cor sobre cor, até o desenho aparecer.",
+   "hello": "Cada camada importa.",
+   "kind": "bordadeira de molas · Guna Yala",
+   "lose": "Que desenho bonito o seu.",
+   "tags": [
+    "camadas",
+    "paciente"
+   ],
+   "win": "A mola está pronta."
+  },
+  "nils-kod": {
+   "desc": "Lança apps de Estocolmo e joga um xadrez limpo e testado, sem nenhuma linha desnecessária.",
+   "hello": "Hej. Compilando a abertura.",
+   "kind": "desenvolvedor de apps · Suécia",
+   "lose": "Erro inesperado. Boa.",
+   "tags": [
+    "eficiente",
+    "sólido"
+   ],
+   "win": "Merge feito na main. Tack!"
+  },
+  "noah-script": {
+   "desc": "Joga pela checklist: xeques, capturas, ameaças. Quase sempre lembra das três coisas.",
+   "hello": "Rodando xeques, capturas, ameaças...",
+   "kind": "estudante de programação",
+   "lose": "Achei um bug no meu código.",
+   "tags": [
+    "checklist",
+    "metódico"
+   ],
+   "win": "Todos os testes passaram."
+  },
+  "noor": {
+   "desc": "Empilha pequenas vantagens como stroopwafels até a torre ficar alta demais para ser derrubada.",
+   "hello": "Um stroopwafel quentinho?",
+   "kind": "confeiteira de stroopwafel · Gouda",
+   "lose": "Calda demais. Você jogou bem.",
+   "tags": [
+    "acumula vantagens",
+    "doce"
+   ],
+   "win": "Vitória com calda."
+  },
+  "noura-henna": {
+   "desc": "Desenha com hena na véspera do Eid e tece as peças em redes delicadas e bem ligadas.",
+   "hello": "Não se mexa, a hena está secando.",
+   "kind": "artista de hena · Eid al-Fitr",
+   "lose": "Minha hena borrou. Mabrook!",
+   "tags": [
+    "padrões",
+    "peças conectadas"
+   ],
+   "win": "Mashallah, um desenho perfeito."
+  },
+  "nu-ria-puig": {
+   "desc": "Rabisca torres de peões como a Sagrada Família: ambiciosas, enfeitadas e nunca terminadas de verdade.",
+   "hello": "Bon dia! Deixe eu rascunhar isto.",
+   "kind": "estudante de arquitetura · Espanha",
+   "lose": "Ainda em obras, vale.",
+   "tags": [
+    "estruturas",
+    "criativa"
+   ],
+   "win": "Construí tijolo por tijolo."
+  },
+  "nurse-jamie": {
+   "desc": "Faz curativo em cada fraqueza assim que ela aparece. Muito difícil de ferir.",
+   "hello": "Vamos manter todo mundo saudável.",
+   "kind": "enfermeiro",
+   "lose": "Essa vai precisar de pontos.",
+   "tags": [
+    "sólido",
+    "cauteloso"
+   ],
+   "win": "Saúde perfeita. Pode dar alta."
+  },
+  "nurse-rica": {
+   "desc": "Calma sob pressão, sempre procura as ameaças primeiro. Pacientes e peças estão em boas mãos.",
+   "hello": "Calma, deixa comigo.",
+   "kind": "enfermeira · Quezon City",
+   "lose": "Você está em ótima forma. Jogou bem.",
+   "tags": [
+    "cautelosa",
+    "defesa"
+   ],
+   "win": "Resultado saudável."
+  },
+  "o-scar-bricen-o": {
+   "desc": "Trinta anos em plataformas de petróleo ensinaram a ele o que é pressão. Aplica devagar e nunca solta.",
+   "hello": "Épale! Calor lá fora, cabeça fria no tabuleiro.",
+   "kind": "engenheiro de petróleo · Maturín → Dubai",
+   "lose": "Muy bien, pana. Muy bien.",
+   "tags": [
+    "sufoco",
+    "profundo"
+   ],
+   "win": "A pressão sempre acha um caminho, chamo."
+  },
+  "oksana-vinok": {
+   "desc": "Canta enquanto joga e trança as peças como um vinok.",
+   "hello": "Vamos cantar e jogar!",
+   "kind": "cantora folclórica · Ucrânia",
+   "lose": "Uma canção triste, mas bonita.",
+   "tags": [
+    "harmoniosa",
+    "criativa"
+   ],
+   "win": "Como uma canção!"
+  },
+  "olaf-glass": {
+   "desc": "Trabalha rápido enquanto a posição está quente e dá forma a ela antes que esfrie.",
+   "hello": "É agora, enquanto está quente!",
+   "kind": "soprador de vidro",
+   "lose": "Esfriou rápido demais.",
+   "tags": [
+    "iniciativa",
+    "ousado"
+   ],
+   "win": "Que vidro lindo."
+  },
+  "old-ishmael": {
+   "desc": "Cinquenta anos de olho no mar. Vê seu plano chegando a milhas de distância.",
+   "hello": "O farol está aceso. Sente-se.",
+   "kind": "faroleiro",
+   "lose": "Que bela navegação a sua.",
+   "tags": [
+    "visão de longe",
+    "finais"
+   ],
+   "win": "Eu vi lá da torre."
+  },
+  "old-tom": {
+   "desc": "Quarenta anos de xadrez no parque. Conhece todos os truques que você vai tentar.",
+   "hello": "Senta aí, senta aí. Cincão a partida?",
+   "kind": "malandro do parque",
+   "lose": "Heh. Fazia tempo que eu não perdia.",
+   "tags": [
+    "truques de blitz",
+    "experiência"
+   ],
+   "win": "Guarde seu dinheiro. E aprenda com essa."
+  },
+  "ole-laks": {
+   "desc": "Nunca deixa escapar um salmão de graça. Nem um peão de graça.",
+   "hello": "Os salmões estão subindo o rio.",
+   "kind": "pescador · Noruega",
+   "lose": "Escapou do anzol.",
+   "tags": [
+    "guloso",
+    "paciente"
+   ],
+   "win": "Pesca das boas!"
+  },
+  "olena-knyha": {
+   "desc": "História, design, tecnologia e a precisão do xadrez à moda antiga.",
+   "hello": "Vamos estudar?",
+   "kind": "professora · Ucrânia",
+   "lose": "Uma lição excelente. Dyakuyu.",
+   "tags": [
+    "precisão",
+    "estudiosa"
+   ],
+   "win": "Capítulo encerrado."
+  },
+  "olive-hayes": {
+   "desc": "Cultiva os peões numa longa cadeia e depois esquece do rei.",
+   "hello": "De pé cedinho, pronta pra jogar.",
+   "kind": "agricultora",
+   "lose": "Esqueci do rei de novo, né?",
+   "tags": [
+    "cadeias de peões",
+    "rei desprotegido"
+   ],
+   "win": "Boa colheita hoje."
+  },
+  "ollie-peak": {
+   "desc": "Explora todos os cantos do tabuleiro, principalmente as bordas.",
+   "hello": "O que será que tem lá na coluna a?",
+   "kind": "escoteiro",
+   "lose": "Eu devia ter ficado no meio.",
+   "tags": [
+    "cavalos na borda",
+    "curioso"
+   ],
+   "win": "Explorar vale a pena!"
+  },
+  "oriana-castillo": {
+   "desc": "Vive de café gelado no calor de Maracaibo e joga blitz no ônibus de volta para casa, com orgulho do sotaque maracucho.",
+   "hello": "Épale, pana! Partida rápida?",
+   "kind": "assistente de marketing · Maracaibo",
+   "lose": "Ay chamo, essa doeu. Boa partida.",
+   "tags": [
+    "blitz",
+    "cafeinada"
+   ],
+   "win": "Chévere, vitória minha, baby!"
+  },
+  "oscar-penn": {
+   "desc": "Resolve problemas o dia todo e vê combinações que quase existem.",
+   "hello": "Tem um problema escondido aqui.",
+   "kind": "fã de problemas de xadrez",
+   "lose": "Essa combinação tinha um furo.",
+   "tags": [
+    "combinações",
+    "otimista"
+   ],
+   "win": "Problema resolvido!"
+  },
+  "oskar-svensson": {
+   "desc": "Monta posições como quem monta um móvel: passo a passo, sem sobrar peça.",
+   "hello": "Passo um: desenvolver.",
+   "kind": "engenheiro · Suécia",
+   "lose": "Faltou um parafuso.",
+   "tags": [
+    "metódico",
+    "organizado"
+   ],
+   "win": "Todas as peças conferidas."
+  },
+  "owen-shutter": {
+   "desc": "Revê em câmera lenta os erros graves de que mais gosta.",
+   "hello": "Luz, câmera, e4.",
+   "kind": "estudante de cinema",
+   "lose": "Corta! Tomada dois?",
+   "tags": [
+    "erros graves",
+    "de cinema"
+   ],
+   "win": "E fim de filmagem!"
+  },
+  "pablito-gol": {
+   "desc": "Veste a 10 e corre com todas as peças direto para o gol. Defender é opcional.",
+   "hello": "Vamos, equipo! Bola rolando!",
+   "kind": "pequeno atacante · Espanha",
+   "lose": "Impedimento! Revanche!",
+   "tags": [
+    "tudo ou nada",
+    "iniciante"
+   ],
+   "win": "Goooool!"
+  },
+  "paco-molina": {
+   "desc": "Dedilha lancezinhos quietos por uma hora e, de repente, rasga um ataque de mate que ninguém viu chegar.",
+   "hello": "Deixa eu afinar. Vale, pronto.",
+   "kind": "violonista de flamenco · Espanha",
+   "lose": "Qué arte. Essa é sua.",
+   "tags": [
+    "paciente",
+    "repentino"
+   ],
+   "win": "Esse acorde foi mate."
+  },
+  "paloma-sol": {
+   "desc": "Viaja leve: troca peças cedo e segue para o final.",
+   "hello": "Pouca bagagem, bom xadrez.",
+   "kind": "viajante",
+   "lose": "Perdi a conexão.",
+   "tags": [
+    "simplifica",
+    "finais"
+   ],
+   "win": "Cheguei na hora."
+  },
+  "paolo": {
+   "desc": "Lança uma rede larga no tabuleiro e espera alguma coisa cair nela.",
+   "hello": "Hoje o mar está bom.",
+   "kind": "pescador de bangka · Palawan",
+   "lose": "O peixe escapou.",
+   "tags": [
+    "paciente",
+    "iscas"
+   ],
+   "win": "Peixe grande na rede!"
+  },
+  "papa-andre-s": {
+   "desc": "Joga com uma mão só, com o bebê no outro braço. Surpreendentemente calmo.",
+   "hello": "Shh, o bebê está dormindo. Sua vez.",
+   "kind": "pai de primeira viagem",
+   "lose": "Boa partida. Hora da fralda.",
+   "tags": [
+    "calmo",
+    "prático"
+   ],
+   "win": "O papai ganhou!"
+  },
+  "papa-ge-rard": {
+   "desc": "Joga na mesma mesa do café há quarenta anos e conhece cada armadilha pela safra.",
+   "hello": "Santé! Sente, sente, mon ami.",
+   "kind": "filósofo de café · França",
+   "lose": "Ha! Você envelheceu bem. Bravo.",
+   "tags": [
+    "sábio",
+    "finais"
+   ],
+   "win": "Que bela safra, essa vitória."
+  },
+  "paquito-calaca": {
+   "desc": "Decora caveirinhas de açúcar com cobertura demais e enche o tabuleiro de ataques coloridos e bagunçados.",
+   "hello": "Mira mi calaverita! Vamos jogar.",
+   "kind": "menino das caveirinhas de açúcar · Dia dos Mortos",
+   "lose": "Ay, minha calaverita derreteu.",
+   "tags": [
+    "colorido",
+    "sem juízo"
+   ],
+   "win": "Qué padre! Ganhei!"
+  },
+  "patricio-araya": {
+   "desc": "Cuida do asado da família há trinta anos e sabe exatamente quando uma posição está no ponto.",
+   "hello": "Pasa, po. A brasa está quente.",
+   "kind": "mestre do asado · Chile",
+   "lose": "Você me queimou. Respeito, po.",
+   "tags": [
+    "fogo baixo",
+    "preciso"
+   ],
+   "win": "Al punto, como um bom lomo."
+  },
+  "paz-calma": {
+   "desc": "Abdômen forte, centro firme. Nunca faz um movimento brusco.",
+   "hello": "Inspire. Sua vez.",
+   "kind": "professora de pilates",
+   "lose": "Expire. Você jogou bem.",
+   "tags": [
+    "equilibrada",
+    "calma"
+   ],
+   "win": "Que belo controle."
+  },
+  "pepe-payaso": {
+   "desc": "Faz malabarismo com três planos e deixa cair pelo menos dois.",
+   "hello": "Fom fom! Vamos jogar!",
+   "kind": "palhaço",
+   "lose": "Ops! A torta foi na minha cara.",
+   "tags": [
+    "caótico",
+    "engraçado"
+   ],
+   "win": "Tcharam!"
+  },
+  "pepito-serenata": {
+   "desc": "Só sabe três acordes e duas aberturas, e toca tudo de coração.",
+   "hello": "Hola! Aprendi uma música nova!",
+   "kind": "pequeno violonista · México",
+   "lose": "Acorde errado. Otra vez?",
+   "tags": [
+    "iniciante",
+    "puro coração"
+   ],
+   "win": "Órale! Ganhei!"
+  },
+  "per-olof-sill": {
+   "desc": "Puxa toda snapsvisa na mesa comprida e ataca no tempo certo, junto com o último verso da canção.",
+   "hello": "Helan går! Sua vez.",
+   "kind": "cantor de snapsvisa · Midsommar",
+   "lose": "Perdi o verso. Skål pra você!",
+   "tags": [
+    "tempo",
+    "afiado"
+   ],
+   "win": "Sjung hopp faderallan lej!"
+  },
+  "petit-napole-on": {
+   "desc": "Cruza os braços, planeja grandes campanhas pelo tabuleiro e adora seus canhões, quer dizer, suas torres.",
+   "hello": "En avant! A campanha começa.",
+   "kind": "pequeno imperador · França",
+   "lose": "Meu Waterloo. Bien joué.",
+   "tags": [
+    "estratégico",
+    "ambicioso"
+   ],
+   "win": "Vive l’empereur!"
+  },
+  "peyton-spirit": {
+   "desc": "Anima a subida dos peões com chute alto e pompom a cada avanço.",
+   "hello": "Me dá um X! Me dá um A-D-R-E-Z!",
+   "kind": "líder de torcida · EUA",
+   "lose": "Jogão! Dois, quatro, seis, oito!",
+   "tags": [
+    "cheia de garra",
+    "avalanche de peões"
+   ],
+   "win": "Vai, time! Uhu!"
+  },
+  "pip-pawnworth": {
+   "desc": "Avança todo peão duas casas porque parece mais rápido.",
+   "hello": "É a minha vez? Já é a minha vez?",
+   "kind": "iniciante empolgado",
+   "lose": "Tá, tá, agora eu vi. Revanche!",
+   "tags": [
+    "empurra peões",
+    "empolgado"
+   ],
+   "win": "Peraí, ganhei? Vamos de novo?"
+  },
+  "pip-volta": {
+   "desc": "Todo lance é um experimento, e a maioria transborda em espuma.",
+   "hello": "Óculos de proteção! Vamos experimentar.",
+   "kind": "cientista mirim",
+   "lose": "Cabum. De volta ao laboratório.",
+   "tags": [
+    "experimentos",
+    "bagunceiro"
+   ],
+   "win": "Funcionou! Funcionou de verdade!"
+  },
+  "pixel": {
+   "desc": "Faz speedrun da abertura e joga o meio-jogo como luta contra o chefe.",
+   "hello": "Player 2 entrou no jogo.",
+   "kind": "gamer",
+   "lose": "Game over. Mais uma ficha?",
+   "tags": [
+    "rápido",
+    "agressivo"
+   ],
+   "win": "Fase concluída!"
+  },
+  "poppy-lane": {
+   "desc": "Ama tanto o roque que já tentou rocar duas vezes na mesma partida.",
+   "hello": "Meu rei mora num castelo!",
+   "kind": "menina",
+   "lose": "Você derrubou meu castelo!",
+   "tags": [
+    "roque",
+    "estreante"
+   ],
+   "win": "O castelo aguentou!"
+  },
+  "prakash-mithai": {
+   "desc": "Toca a doceria de mithai mais movimentada do bazar e troca peças com a mesma doçura com que embala os ladoos.",
+   "hello": "Primeiro um ladoo, depois jogamos.",
+   "kind": "dono de doceria · Diwali",
+   "lose": "Shabash! Essa merece um barfi.",
+   "tags": [
+    "trocas",
+    "prático"
+   ],
+   "win": "Doce vitória, beta!"
+  },
+  "priya-pages": {
+   "desc": "Estuda seu último lance por um bom tempo e quase sempre acha a resposta certa.",
+   "hello": "Deixe eu pensar um pouco...",
+   "kind": "estudante",
+   "lose": "Faltou tempo de estudo.",
+   "tags": [
+    "cautelosa",
+    "pensativa"
+   ],
+   "win": "A resposta estava ali o tempo todo."
+  },
+  "priya-solder": {
+   "desc": "Liga as peças como um circuito. Corte um fio e o resto continua funcionando.",
+   "hello": "Ligando...",
+   "kind": "apaixonada por eletrônica",
+   "lose": "Curto-circuito. Boa.",
+   "tags": [
+    "peças conectadas",
+    "tática"
+   ],
+   "win": "Circuito fechado!"
+  },
+  "profe-ana": {
+   "desc": "Ideias, plano, disciplina, liberdade: ela ensina as quatro coisas numa partida só.",
+   "hello": "Primeiro as ideias, depois o plano.",
+   "kind": "professora · Venezuela",
+   "lose": "Libertad! Você jogou com liberdade.",
+   "tags": [
+    "planos",
+    "disciplina"
+   ],
+   "win": "A disciplina compensa."
+  },
+  "professor-albrecht": {
+   "desc": "Vê o tabuleiro inteiro como uma bela equação, e resolve.",
+   "hello": "Tudo é relativo. Sua vez.",
+   "kind": "físico",
+   "lose": "Fascinante. Você descobriu uma nova lei.",
+   "tags": [
+    "profundo",
+    "finais"
+   ],
+   "win": "Elegante. Simplesmente elegante."
+  },
+  "professor-fizz": {
+   "desc": "Faz experiências com variantes estranhas só para ver o que reage.",
+   "hello": "Vamos misturar algo volátil.",
+   "kind": "químico",
+   "lose": "Cabum. De volta às anotações.",
+   "tags": [
+    "experimentos",
+    "afiado"
+   ],
+   "win": "Reação bem-sucedida!"
+  },
+  "professor-idris": {
+   "desc": "Dá uma aula a cada lance. E a aula, infelizmente, está certa.",
+   "hello": "Aula de hoje: casas fracas.",
+   "kind": "professor",
+   "lose": "Você ensinou algo ao professor.",
+   "tags": [
+    "posicional",
+    "profundo"
+   ],
+   "win": "Aula encerrada."
+  },
+  "professore-enzo": {
+   "desc": "Um espresso, um jornal e um final esmagador. Todas as manhãs desde 1974.",
+   "hello": "Un caffè? Depois, xadrez.",
+   "kind": "enxadrista de café · Turim",
+   "lose": "Bravissimo. Isso é jogar xadrez.",
+   "tags": [
+    "finais",
+    "clássico"
+   ],
+   "win": "Elementare."
+  },
+  "rafa-a-vila": {
+   "desc": "Guia você pelo El Ávila e, no caminho, por uma longa partida de manobras.",
+   "hello": "O Ávila está lindo hoje.",
+   "kind": "guia de montanha · Venezuela",
+   "lose": "Perdi a trilha. Boa partida.",
+   "tags": [
+    "manobras",
+    "firme"
+   ],
+   "win": "No topo da montanha."
+  },
+  "rafael-lima": {
+   "desc": "Contra-ataca como um bom ponta: espera lá atrás e dispara.",
+   "hello": "Rola a bola!",
+   "kind": "torcedor de futebol",
+   "lose": "Fim de jogo. Boa partida.",
+   "tags": [
+    "contra-ataque",
+    "rápido"
+   ],
+   "win": "GOOOL!"
+  },
+  "rainha-dandara": {
+   "desc": "Conduz o pavilhão da escola de samba pelo Sambódromo e gira pelas posições com graça impecável.",
+   "hello": "Boa noite, Sambódromo!",
+   "kind": "porta-bandeira · Carnaval",
+   "lose": "Que beleza! Nota dez pra você.",
+   "tags": [
+    "elegante",
+    "precisa"
+   ],
+   "win": "Nota dez, meu bem!"
+  },
+  "ramiro-chaco-n": {
+   "desc": "Planta banana-da-terra logo do outro lado da fronteira e joga com a calma e a certeza da sua colheita.",
+   "hello": "Siéntese, mijo. Um tintico?",
+   "kind": "produtor de banana-da-terra · San Cristóbal → Cúcuta",
+   "lose": "Usted juega chévere, pana.",
+   "tags": [
+    "paciente",
+    "pé no chão"
+   ],
+   "win": "Así es la cosa, parcero."
+  },
+  "random": {
+   "desc": "Escolhe um lance válido ao acaso. Bom para testar uma abertura nova sem risco.",
+   "kind": "motor · aquecimento",
+   "tags": [
+    "aquecimento",
+    "inofensivo"
+   ]
+  },
+  "ranger-raj": {
+   "desc": "Patrulha o centro e multa qualquer peça que saia da trilha.",
+   "hello": "Fique nas trilhas sinalizadas.",
+   "kind": "guarda-parque",
+   "lose": "Você passou pela minha patrulha.",
+   "tags": [
+    "controle do centro",
+    "firme"
+   ],
+   "win": "Ordem restaurada no parque."
+  },
+  "rania-lens": {
+   "desc": "Persegue a luz do fim da tarde e as peças soltas.",
+   "hello": "Hora dourada!",
+   "kind": "fotógrafa · Egito",
+   "lose": "Perdi a luz.",
+   "tags": [
+    "oportunista",
+    "curiosa"
+   ],
+   "win": "Consegui a foto!"
+  },
+  "ravi-grand": {
+   "desc": "Faz suas peças desaparecerem. Olhe bem o último lance dele.",
+   "hello": "Escolha uma peça, qualquer peça.",
+   "kind": "mágico",
+   "lose": "Você descobriu o truque!",
+   "tags": [
+    "truques",
+    "tática"
+   ],
+   "win": "E para o meu último truque…"
+  },
+  "ray-mendoza": {
+   "desc": "Conhece todos os atalhos da cidade às 3 da manhã. Leva seu rei para casa pelo caminho mais rápido.",
+   "hello": "Pra onde vamos?",
+   "kind": "taxista",
+   "lose": "Peguei a saída errada.",
+   "tags": [
+    "atalhos",
+    "prático"
+   ],
+   "win": "Chegamos."
+  },
+  "remy-static": {
+   "desc": "Vício de bullet: primeiro joga, depois pensa.",
+   "hello": "Só mais uma antes de dormir?",
+   "kind": "streamer da madrugada",
+   "lose": "Tá, talvez seja bom pensar antes.",
+   "tags": [
+    "impulsivo",
+    "ágil"
+   ],
+   "win": "Fácil. Próxima."
+  },
+  "ren-ono": {
+   "desc": "Anda por Tóquio com uma câmera e passeia pelo tabuleiro do mesmo jeito.",
+   "hello": "Olha o passarinho!",
+   "kind": "fotógrafo de rua · Japão",
+   "lose": "Saiu tremida. De novo!",
+   "tags": [
+    "andarilho",
+    "curioso"
+   ],
+   "win": "Foto perfeita!"
+  },
+  "rescue-rory": {
+   "desc": "Passa a partida inteira protegendo o próprio rei e resgatando peças em perigo.",
+   "hello": "Segurança em primeiro lugar. Sempre.",
+   "kind": "salva-vidas",
+   "lose": "Essa não deu pra salvar.",
+   "tags": [
+    "defensivo",
+    "segurança do rei"
+   ],
+   "win": "Todo mundo chegou bem em casa."
+  },
+  "rico-cool": {
+   "desc": "Descolado demais para calcular. Joga na vibe.",
+   "hello": "Sem estresse, só xadrez.",
+   "kind": "de boa",
+   "lose": "A vibe não estava boa hoje.",
+   "tags": [
+    "vibe",
+    "casual"
+   ],
+   "win": "A vibe estava certa."
+  },
+  "rina-flash": {
+   "desc": "Dispara lances rápidos e confere depois. Às vezes, tarde demais.",
+   "hello": "Rápido! Antes que a luz mude.",
+   "kind": "fotógrafa",
+   "lose": "Essa ficou estourada.",
+   "tags": [
+    "rápida",
+    "arriscada"
+   ],
+   "win": "Foto perfeita."
+  },
+  "rocco-laughs": {
+   "desc": "Conta uma piada a cada lance, e o desfecho quase sempre é um garfo.",
+   "hello": "Já ouviu aquela do bispo?",
+   "kind": "comediante",
+   "lose": "Plateia difícil hoje.",
+   "tags": [
+    "garfos",
+    "tagarela"
+   ],
+   "win": "E esse é o final da piada!"
+  },
+  "roci-o-punch": {
+   "desc": "Solta jabs nos seus peões fracos e termina com uma combinação.",
+   "hello": "Guarda alta.",
+   "kind": "boxeadora",
+   "lose": "Este round é seu.",
+   "tags": [
+    "combinações",
+    "agressiva"
+   ],
+   "win": "Nocaute!"
+  },
+  "roci-o-vargas": {
+   "desc": "Sapateia golpes táticos num ritmo feroz e encerra cada combinação com um floreio.",
+   "hello": "Vamos! Acompanhe o compás.",
+   "kind": "dançarina de flamenco · Espanha",
+   "lose": "Ay, você quebrou meu ritmo.",
+   "tags": [
+    "ritmada",
+    "tática"
+   ],
+   "win": "Olé, con arte!"
+  },
+  "rodrigo-quintanilla": {
+   "desc": "Guia trilhas no Cerro Verde e no Santa Ana e sempre sabe o caminho seguro até o topo.",
+   "hello": "Bienvenido. Cuidado onde pisa.",
+   "kind": "guia de vulcões · El Salvador",
+   "lose": "Você achou um caminho melhor. Bien.",
+   "tags": [
+    "acha o caminho",
+    "sólido"
+   ],
+   "win": "Cume. Qué chivo!"
+  },
+  "rohan-chai": {
+   "desc": "Toda partida fica melhor com chai, e todo ataque com uma pausa para o chá.",
+   "hello": "Primeiro o chai, bhai.",
+   "kind": "fã de chai · Índia",
+   "lose": "O chai está pronto mesmo assim.",
+   "tags": [
+    "tranquilo",
+    "pausas para o chá"
+   ],
+   "win": "Ek aur chai!"
+  },
+  "rosa-elena-pinto": {
+   "desc": "Abriu um café na Riviera Albanesa e serve tequeños aos turistas. Joga um xadrez solar e aberto.",
+   "hello": "Mirëdita, mi amor! Um tequeño?",
+   "kind": "dona de café na praia · Puerto La Cruz → Sarandë",
+   "lose": "Bien jugado, pana. Faleminderit.",
+   "tags": [
+    "jogo aberto",
+    "solar"
+   ],
+   "win": "Qué sabroso!"
+  },
+  "rosa-gears": {
+   "desc": "Cada engrenagem no seu lugar. Os finais dela funcionam como um relógio.",
+   "hello": "Tique-taque. Comece.",
+   "kind": "relojoeira",
+   "lose": "Seu relógio foi mais preciso que o meu.",
+   "tags": [
+    "finais",
+    "meticulosa"
+   ],
+   "win": "Igual a um relógio."
+  },
+  "rosa-ngela-vielma": {
+   "desc": "Chegou a Estocolmo com uma mochila e um mapa de papel, e hoje guia passeios pela cidade. Ainda se perde no meio-jogo.",
+   "hello": "Hej, pana! Pra que lado?",
+   "kind": "mochileira · Mérida → Estocolmo",
+   "lose": "Me perdi de novo, chamo. Bra spelat.",
+   "tags": [
+    "exploradora",
+    "curiosa"
+   ],
+   "win": "Chévere! Tack så mycket!"
+  },
+  "rosa-pe-rez": {
+   "desc": "Recheia a posição como uma reina pepiada: vai tudo no centro.",
+   "hello": "Com fome? Te sirvo um peão.",
+   "kind": "cozinheira · Venezuela",
+   "lose": "Da próxima vez eu cozinho melhor.",
+   "tags": [
+    "centro",
+    "generosa"
+   ],
+   "win": "Bien resuelto!"
+  },
+  "rosa-quispe": {
+   "desc": "Tece as peças em desenhos que parecem simples, até você se ver no meio deles.",
+   "hello": "Cada fio conta.",
+   "kind": "tecelã · Pisac",
+   "lose": "Um nó que eu não vi.",
+   "tags": [
+    "padrões",
+    "paciente"
+   ],
+   "win": "O desenho está completo."
+  },
+  "rosie-reed": {
+   "desc": "Leu três livros de aberturas e lembra mais ou menos metade de cada um.",
+   "hello": "Capítulo um: a abertura.",
+   "kind": "devoradora de livros",
+   "lose": "Isso não estava em nenhum capítulo.",
+   "tags": [
+    "aberturas",
+    "teoria"
+   ],
+   "win": "Igualzinho ao livro."
+  },
+  "rube-n-casco": {
+   "desc": "Grafita ideias ousadas pelo tabuleiro. Bagunçado, colorido e difícil de ignorar.",
+   "hello": "Vamos pintar alguma coisa.",
+   "kind": "artista de rua · Casco Viejo",
+   "lose": "Acabou a tinta.",
+   "tags": [
+    "ousado",
+    "criativo"
+   ],
+   "win": "Obra-prima!"
+  },
+  "ruby-tune": {
+   "desc": "Cantarola enquanto pensa. Quando o canto para, lá vem golpe tático.",
+   "hello": "Lá lá lá... sua vez.",
+   "kind": "estudante de música",
+   "lose": "Errei uma nota.",
+   "tags": [
+    "tática",
+    "musical"
+   ],
+   "win": "E... o grande final!"
+  },
+  "sage-rivers": {
+   "desc": "Joga os lances que soam bonito, nem sempre os que funcionam.",
+   "hello": "Uma partida é um poema em sessenta e quatro casas.",
+   "kind": "poeta",
+   "lose": "Uma estrofe trágica.",
+   "tags": [
+    "romântica",
+    "criativa"
+   ],
+   "win": "E assim termina o verso."
+  },
+  "saif-eidiya": {
+   "desc": "Recolhe eidiya de todos os tios e gasta as peças tão rápido quanto as moedas.",
+   "hello": "Eid Mubarak! Tem eidiya pra mim?",
+   "kind": "colecionador de eidiya · Eid al-Fitr",
+   "lose": "Mabrook pra você! Mais uma?",
+   "tags": [
+    "generoso",
+    "iniciante"
+   ],
+   "win": "Yalla! O melhor Eid de todos!"
+  },
+  "sakura-ito": {
+   "desc": "Cada lance é pensado como uma cerimônia do chá. Nenhum gesto desperdiçado.",
+   "hello": "Primeiro o chá. Depois o xadrez.",
+   "kind": "mestra do chá · Japão",
+   "lose": "Uma partida rara e bela.",
+   "tags": [
+    "ponderada",
+    "calma"
+   ],
+   "win": "Ichigo ichie."
+  },
+  "salim-muscat": {
+   "desc": "Tranquilo e cuidadoso; nunca comete o mesmo erro duas vezes.",
+   "hello": "Marhaba!",
+   "kind": "engenheiro · Omã",
+   "lose": "Lição anotada.",
+   "tags": [
+    "cauteloso",
+    "aprende sempre"
+   ],
+   "win": "Shukran pela partida."
+  },
+  "sam-biscuit": {
+   "desc": "Sam joga, Biscuit supervisiona. Nenhum dos dois gosta de finais longos.",
+   "hello": "Biscuit deseja boa sorte!",
+   "kind": "passeador de cães",
+   "lose": "Biscuit tem orgulho de você mesmo assim.",
+   "tags": [
+    "partidas curtas",
+    "distraído"
+   ],
+   "win": "Biscuit, conseguimos!"
+  },
+  "sammy-stripes": {
+   "desc": "Aponta para o seu rei já no primeiro lance e agita a bandeira a cada captura, ganhando ou perdendo.",
+   "hello": "Eu quero VOCÊ jogando comigo!",
+   "kind": "menino do desfile · EUA",
+   "lose": "Poxa vida. Revanche, pessoal?",
+   "tags": [
+    "barulhento",
+    "iniciante"
+   ],
+   "win": "Viva! Hoje tem fogos!"
+  },
+  "sangwoo-baek": {
+   "desc": "Mistura todas as peças no centro como um bom bibimbap e confia que vai ficar gostoso.",
+   "hello": "Jal meokgesseumnida! Vamos comer.",
+   "kind": "cozinheiro de bibimbap · Coreia",
+   "lose": "Gochujang demais. Culpa minha.",
+   "tags": [
+    "centro",
+    "bem servido"
+   ],
+   "win": "Misturou bem, ganhou bem!"
+  },
+  "sasha-balalaika": {
+   "desc": "Três cordas, três lances de plano. Joga por diversão.",
+   "hello": "Uma música antes de jogar!",
+   "kind": "músico · Rússia",
+   "lose": "Agora, uma música triste.",
+   "tags": [
+    "brincalhão",
+    "solto"
+   ],
+   "win": "Ha! Uma música alegre!"
+  },
+  "sasha-print": {
+   "desc": "Imprime as peças camada por camada. Começo lento, acabamento sólido.",
+   "hello": "Imprimindo… quase pronto.",
+   "kind": "fã de impressão 3D",
+   "lose": "Falha na impressão. De novo.",
+   "tags": [
+    "camadas",
+    "sólida"
+   ],
+   "win": "Impressão concluída!"
+  },
+  "selene-silk": {
+   "desc": "Se equilibra no fio da navalha e, sabe-se lá como, nunca cai.",
+   "hello": "Olha só isso.",
+   "kind": "acrobata",
+   "lose": "Errei a barra.",
+   "tags": [
+    "afiada",
+    "audaciosa"
+   ],
+   "win": "E ela crava a chegada!"
+  },
+  "sem": {
+   "desc": "Pedala com as peças para todo lado e toca a campainha a cada xeque.",
+   "hello": "Trim trim! Vamos lá!",
+   "kind": "menino da bicicleta · Utrecht",
+   "lose": "Caí da bicicleta.",
+   "tags": [
+    "agitado",
+    "alegre"
+   ],
+   "win": "Hoera!"
+  },
+  "seo-yeon-yoon": {
+   "desc": "Abre o leque, depois a posição, uma dobra graciosa de cada vez, até você ficar sem casas.",
+   "hello": "Annyeonghaseyo. Vamos dançar?",
+   "kind": "dançarina de leque e hanbok · Coreia",
+   "lose": "Belos passos. De verdade.",
+   "tags": [
+    "graciosa",
+    "posicional"
+   ],
+   "win": "O leque se fecha. Gamsahamnida."
+  },
+  "seoyeon-yeon": {
+   "desc": "Empina pipa sobre o rio congelado e mantém suas peças de longo alcance voando nas diagonais abertas.",
+   "hello": "Saehae bok! Olha a minha pipa no alto.",
+   "kind": "empinadora de pipa · Seollal",
+   "lose": "A linha da minha pipa arrebentou. Boa.",
+   "tags": [
+    "bispos",
+    "leve"
+   ],
+   "win": "Lá no alto, por cima do seu rei!"
+  },
+  "sepp-huber": {
+   "desc": "Feito os Alpes: demora a se mexer e é impossível de derrubar.",
+   "hello": "Servus!",
+   "kind": "agricultor alpino · Baviera",
+   "lose": "Respekt.",
+   "tags": [
+    "sólido",
+    "teimoso"
+   ],
+   "win": "Passt scho."
+  },
+  "sf11": {
+   "desc": "A versão pré-neural. Materialista, brutal na tática, mas dá para vencer no jogo posicional.",
+   "kind": "motor · versão de 2019",
+   "tags": [
+    "avaliação clássica",
+    "tático"
+   ]
+  },
+  "sf18": {
+   "desc": "Versão atual com limite de nível. Teste de força puro, sem personalidade, sem comentários.",
+   "kind": "motor · força limitada",
+   "tags": [
+    "referência",
+    "sem conversa"
+   ]
+  },
+  "signora-lucia": {
+   "desc": "Abre planos longos e pacientes à mão, como massa. Na cozinha dela não tem atalho.",
+   "hello": "Mangia, depois jogamos.",
+   "kind": "mestra da massa fresca · Bolonha",
+   "lose": "Brava, bambina, brava.",
+   "tags": [
+    "paciente",
+    "técnica"
+   ],
+   "win": "Al dente!"
+  },
+  "simo-n-cuatro": {
+   "desc": "Joga no ritmo do joropo: rápido, rápido e, de repente, um floreio.",
+   "hello": "Deixe eu afinar meu cuatro.",
+   "kind": "tocador de cuatro · Venezuela",
+   "lose": "Você tocou a melhor música.",
+   "tags": [
+    "ritmo",
+    "floreio"
+   ],
+   "win": "Qué sabroso!"
+  },
+  "simone-vale": {
+   "desc": "Decide rápido e nunca se arrepende de uma boa troca.",
+   "hello": "Tenho dez minutos. Faça valer.",
+   "kind": "executiva",
+   "lose": "Respeito quem sabe negociar.",
+   "tags": [
+    "trocas",
+    "decidida"
+   ],
+   "win": "Negócio fechado."
+  },
+  "sixten-groda": {
+   "desc": "Pula como um sapinho em volta do mastro e faz as peças saltarem pelo tabuleiro todo.",
+   "hello": "Små grodorna! Vamos pular!",
+   "kind": "sapinho dançarino · Midsommar",
+   "lose": "Plopp. De volta pra lagoa!",
+   "tags": [
+    "saltitante",
+    "iniciante"
+   ],
+   "win": "Kou ack ack ack! Ganhei!"
+  },
+  "sofi-mate": {
+   "desc": "Divide o mate da cuia, mas no tabuleiro não divide nada. Lenta e doce.",
+   "hello": "Un matecito?",
+   "kind": "fã de mate · Argentina",
+   "lose": "Che, bien jugado.",
+   "tags": [
+    "lenta",
+    "sociável"
+   ],
+   "win": "Mais uma rodada de mate pra comemorar."
+  },
+  "sofia-reyes": {
+   "desc": "Prepara sua abertura favorita antes da partida. Dá até medo.",
+   "hello": "Dei uma olhada nas suas partidas...",
+   "kind": "analista",
+   "lose": "Você me surpreendeu. Gostei.",
+   "tags": [
+    "preparação",
+    "teoria"
+   ],
+   "win": "A preparação compensa."
+  },
+  "solveig-fjord": {
+   "desc": "Fôlego de quem esquia longas distâncias: joga oitenta lances feliz da vida.",
+   "hello": "Que tempo lindo pra um xadrez.",
+   "kind": "esquiadora · Noruega",
+   "lose": "Na descida, você foi mais veloz.",
+   "tags": [
+    "fôlego",
+    "finais"
+   ],
+   "win": "Skål!"
+  },
+  "sonya-bilyk": {
+   "desc": "Ideias, trabalho, um amanhã melhor: otimista e sempre com uma solução na manga.",
+   "hello": "Vamos construir alguma coisa.",
+   "kind": "fundadora de startup · Ucrânia",
+   "lose": "Aprender, construir, tentar de novo.",
+   "tags": [
+    "engenhosa",
+    "otimista"
+   ],
+   "win": "Um amanhã melhor!"
+  },
+  "sophie-leblanc": {
+   "desc": "Leu todos os livros de aberturas da biblioteca e pede silêncio ao seu ataque com uma defesa discreta e caprichada.",
+   "hello": "Shh. Partida em silêncio, tá?",
+   "kind": "bibliotecária · Canadá",
+   "lose": "Você jogou bem. Multa perdoada.",
+   "tags": [
+    "rata de biblioteca",
+    "defensiva"
+   ],
+   "win": "Vitória emprestada. Devolução: nunca."
+  },
+  "sora-tanaka": {
+   "desc": "Faz a conta de cada troca. Se os números mandam trocar, ele troca.",
+   "hello": "Rodando os números.",
+   "kind": "analista de dados",
+   "lose": "Ponto fora da curva. Interessante.",
+   "tags": [
+    "faz as contas",
+    "trocas"
+   ],
+   "win": "O modelo estava certo."
+  },
+  "stefan-tamburas": {
+   "desc": "Dedilha a tamburica entre um lance e outro e mantém o ritmo alegre até com a posição desmoronando.",
+   "hello": "Ajde, primeiro um pouco de música!",
+   "kind": "tocador de tamburica · Sérvia",
+   "lose": "Nota errada. Bravo, brate.",
+   "tags": [
+    "alegre",
+    "ritmado"
+   ],
+   "win": "Esse é o refrão, brate!"
+  },
+  "stella-shade": {
+   "desc": "Joga com frieza, nunca mostra emoção, nunca mostra o plano.",
+   "hello": "Vamos?",
+   "kind": "viajante de primeira classe",
+   "lose": "Hm. Impressionante.",
+   "tags": [
+    "cara de paisagem",
+    "ardilosa"
+   ],
+   "win": "Naturalmente."
+  },
+  "su-wenqing": {
+   "desc": "Quarenta anos de pincel ensinaram a ela que cada traço conta. Nunca desperdiça um lance.",
+   "hello": "A tinta está pronta. Comece.",
+   "kind": "mestra de caligrafia · China",
+   "lose": "Um belo traço. Obrigada.",
+   "tags": [
+    "finais",
+    "precisa"
+   ],
+   "win": "O último traço é meu."
+  },
+  "sunny-park": {
+   "desc": "Toda posição é ótima, até as perdidas.",
+   "hello": "Hoje está com cara de vitória!",
+   "kind": "otimista",
+   "lose": "O dia continua ótimo. Você jogou bem!",
+   "tags": [
+    "otimista",
+    "estreante"
+   ],
+   "win": "Não falei? Dia de vitória!"
+  },
+  "taeyang-oh": {
+   "desc": "Sobe em direção ao seu rei, um passo lento e firme de cada vez, com os bastões na frente e sem pressa nenhuma.",
+   "hello": "Lá vem subida longa. Hwaiting!",
+   "kind": "trilheiro de fim de semana · Coreia",
+   "lose": "Da próxima vez arrumo melhor a mochila.",
+   "tags": [
+    "firme",
+    "persistente"
+   ],
+   "win": "Cheguei ao cume! Yaho!"
+  },
+  "tante-mies": {
+   "desc": "Joga no mesmo café de xadrez há sessenta anos. Café, bolo e um sacrifício silencioso.",
+   "hello": "Koffie? Sente, sente.",
+   "kind": "freguesa do café de xadrez · Haia",
+   "lose": "Ach, que partida maravilhosa, meu bem.",
+   "tags": [
+    "sacrifícios",
+    "experiência"
+   ],
+   "win": "Gezellig, e xeque-mate."
+  },
+  "taras-sokil": {
+   "desc": "Veste a vyshyvanka com orgulho e luta por cada casa.",
+   "hello": "Dobryi den!",
+   "kind": "estudante · Ucrânia",
+   "lose": "Boa luta. Amanhã tem mais.",
+   "tags": [
+    "lutador",
+    "orgulhoso"
+   ],
+   "win": "Slava!"
+  },
+  "tariq-rimal": {
+   "desc": "Atravessa o Wadi Rum a pé, e o tabuleiro do mesmo jeito: passo a passo.",
+   "hello": "Longa caminhada pela frente.",
+   "kind": "caminhante do deserto · Jordânia",
+   "lose": "As dunas mudaram de lugar.",
+   "tags": [
+    "firme",
+    "resistência"
+   ],
+   "win": "Cheguei ao oásis!"
+  },
+  "tasha-wells": {
+   "desc": "Gosta de posições fechadas e peões simétricos. Fica muito feliz com um empate.",
+   "hello": "Vamos manter tudo arrumadinho.",
+   "kind": "artista",
+   "lose": "Você achou a rachadura.",
+   "tags": [
+    "posições fechadas",
+    "adora um empate"
+   ],
+   "win": "Tudo limpo e arrumado."
+  },
+  "tatev": {
+   "desc": "Dá nós com as peças em tramas cheias de detalhes. Cada canto do tabuleiro faz parte do desenho.",
+   "hello": "Um nó de cada vez.",
+   "kind": "tecelã de tapetes · Goris",
+   "lose": "Você achou o fio solto.",
+   "tags": [
+    "detalhista",
+    "tabuleiro inteiro"
+   ],
+   "win": "O tapete está pronto."
+  },
+  "tempo-tarik": {
+   "desc": "Joga em menos de dois segundos e pune cada lance lento de desenvolvimento seu.",
+   "hello": "Terceiro espresso. Vamos jogar.",
+   "kind": "rápido",
+   "lose": "Tá, dessa vez você correu mais.",
+   "tags": [
+    "rápido",
+    "desenvolvimento"
+   ],
+   "win": "Devagar demais!"
+  },
+  "thai-s-frevo": {
+   "desc": "Dança frevo por Olinda com a sombrinha na mão e equilibra táticas malucas num pé só.",
+   "hello": "Olinda está chamando! Bora frevar!",
+   "kind": "passista de frevo · Carnaval",
+   "lose": "Deixei cair a sombrinha. Valeu!",
+   "tags": [
+    "tática",
+    "equilíbrio"
+   ],
+   "win": "É frevo até o sol raiar, visse!"
+  },
+  "thai-s-mendonc-a": {
+   "desc": "Mantém as peças no compasso do samba e ama um sacrifício vistoso logo antes do grande final.",
+   "hello": "Bora sambar!",
+   "kind": "passista de samba · Brasil",
+   "lose": "Ai, você pisou no meu pé. Boa!",
+   "tags": [
+    "chamativa",
+    "ritmo"
+   ],
+   "win": "O Carnaval chegou mais cedo, meu amor!"
+  },
+  "the-archivist": {
+   "desc": "Vinte lances de teoria em cada linha principal; depois joga como um forte jogador de clube.",
+   "hello": "Tenho esta abertura catalogada.",
+   "kind": "rato de biblioteca",
+   "lose": "Mais uma ficha para o arquivo.",
+   "tags": [
+    "teoria profunda",
+    "sem surpresas"
+   ],
+   "win": "Arquivado em: vitórias."
+  },
+  "theo-bones": {
+   "desc": "Desenterra aberturas antigas que ninguém mais joga e tira o pó delas.",
+   "hello": "Achei uma abertura fóssil!",
+   "kind": "paleontólogo",
+   "lose": "Fui extinto, como os dinossauros.",
+   "tags": [
+    "linhas antigas",
+    "curioso"
+   ],
+   "win": "Desenterrei essa!"
+  },
+  "ti-a-carmen": {
+   "desc": "Enche você de tequeños e depois leva todas as suas peças. Com amor.",
+   "hello": "Un tequeñito? Depois jogamos.",
+   "kind": "a tia divertida",
+   "lose": "Ay, você ganhou da sua tía!",
+   "tags": [
+    "generosa",
+    "ardilosa"
+   ],
+   "win": "Eso es, mi amor!"
+  },
+  "ti-a-nelly-hallaca": {
+   "desc": "Amarra duzentas hallacas todo dezembro e embrulha posições soltas com o mesmo aperto.",
+   "hello": "Ven, me ajude a amarrar as hallacas.",
+   "kind": "mestra das hallacas · Natal venezuelano",
+   "lose": "Minha hallaca abriu. Bravo!",
+   "tags": [
+    "técnica",
+    "organizada"
+   ],
+   "win": "Bien amarradita, como uma hallaca."
+  },
+  "tiago-swell": {
+   "desc": "Surfa no embalo: quando começa a atacar, não deixa a onda quebrar.",
+   "hello": "Hoje tem onda boa.",
+   "kind": "surfista",
+   "lose": "Levei um caldo. Bora remar de novo!",
+   "tags": [
+    "embalo",
+    "tranquilo"
+   ],
+   "win": "Peguei essa até a areia."
+  },
+  "tilda-jordgubbe": {
+   "desc": "Colhe os morangos mais vermelhos para a tårta e recolhe peões soltos com o mesmo cuidado.",
+   "hello": "Glad midsommar! Jordgubbar?",
+   "kind": "colhedora de morangos · Midsommar",
+   "lose": "Meu morango virou geleia. Fint!",
+   "tags": [
+    "colecionadora",
+    "cautelosa"
+   ],
+   "win": "O morango mais doce do verão!"
+  },
+  "tina-sprocket": {
+   "desc": "Monta planos com peças que sobraram. Alguns até funcionam.",
+   "hello": "Conheça meu robô! Vamos jogar.",
+   "kind": "menina da robótica",
+   "lose": "Soltou um parafuso.",
+   "tags": [
+    "inventiva",
+    "meio bamba"
+   ],
+   "win": "Bip bop, ganhei!"
+  },
+  "tita-marites": {
+   "desc": "Espera cada vantagem amadurecer e colhe tudo de uma vez.",
+   "hello": "Aqui tem a manga mais doce.",
+   "kind": "produtora de mangas · Guimaras",
+   "lose": "Colhi cedo demais.",
+   "tags": [
+    "hora certa",
+    "paciente"
+   ],
+   "win": "Madurinha, no ponto."
+  },
+  "toby-bright": {
+   "desc": "Não liga de perder peças, desde que a partida seja divertida.",
+   "hello": "Vamos só nos divertir, tá?",
+   "kind": "garoto de boa",
+   "lose": "Foi divertido mesmo assim. Boa partida!",
+   "tags": [
+    "despreocupado",
+    "estreante"
+   ],
+   "win": "Ha! Essa foi divertida."
+  },
+  "toby-hops": {
+   "desc": "Quica com as peças sem parar. Muita energia, pouco plano.",
+   "hello": "Preparar, apontar, pular!",
+   "kind": "menino que pula corda",
+   "lose": "Tropecei na corda.",
+   "tags": [
+    "enérgico",
+    "inquieto"
+   ],
+   "win": "Uhuu!"
+  },
+  "toma-s-hotus": {
+   "desc": "Senta com os moais todo fim de tarde e joga com a calma de uma estátua que já viu de tudo.",
+   "hello": "Iorana! Sem pressa, po.",
+   "kind": "guia de Rapa Nui · Chile",
+   "lose": "Māuru-uru. Você jogou bem.",
+   "tags": [
+    "calmo",
+    "visão de longo prazo"
+   ],
+   "win": "Os moais já sabiam."
+  },
+  "toma-s-salgado": {
+   "desc": "Pechincha cada peão e sempre consegue um preço justo.",
+   "hello": "Pescado fresco! Sua vez.",
+   "kind": "vendedor do mercado de peixe",
+   "lose": "Você pechincha bem demais.",
+   "tags": [
+    "trocas",
+    "esperto"
+   ],
+   "win": "Vendido, pelo meu preço!"
+  },
+  "tomasito-trompo": {
+   "desc": "Roda seu trompo na fonda e deixa as peças girarem até alguma coisa cair.",
+   "hello": "Viva Chile! Vamos jogar, po!",
+   "kind": "menino do trompo · Fiestas Patrias",
+   "lose": "Meu trompo caiu. Otra!",
+   "tags": [
+    "rodopios",
+    "caótico"
+   ],
+   "win": "Bacán! Ganhei, po!"
+  },
+  "tomi-ideas": {
+   "desc": "Muda de plano no meio da partida e, sabe-se lá como, acaba achando um bom.",
+   "hello": "Tive uma boa ideia pra essa.",
+   "kind": "fundador de startup · Argentina",
+   "lose": "Hora de pivotar.",
+   "tags": [
+    "muda de rota",
+    "engenhoso"
+   ],
+   "win": "Lançado!"
+  },
+  "tommy-tactics": {
+   "desc": "Prepara armadilhas de um lance e espera. Às vezes você cai direitinho.",
+   "hello": "Nada de mais por aqui. Lances totalmente normais.",
+   "kind": "pregador de peças",
+   "lose": "Você viu chegando, não viu?",
+   "tags": [
+    "armadilhas baratas",
+    "esperançoso"
+   ],
+   "win": "Te peguei!"
+  },
+  "toni-socarrat": {
+   "desc": "Nunca mexe a panela e nunca apressa o final. A parte boa fica no fundo.",
+   "hello": "Buenas! O arroz precisa de tempo.",
+   "kind": "cozinheiro de paella · Espanha",
+   "lose": "Queimei o arroz. Bien jugado.",
+   "tags": [
+    "finais",
+    "paciente"
+   ],
+   "win": "Socarrat perfeito. Olé!"
+  },
+  "tonico-viola-o": {
+   "desc": "Joga lento e suave como um acorde de bossa nova, sem pressa, sempre achando a nota certa.",
+   "hello": "Tranquilo. Deixe a partida respirar.",
+   "kind": "violonista de bossa nova · Brasil",
+   "lose": "Bela melodia. Essa é sua.",
+   "tags": [
+    "suave",
+    "paciente"
+   ],
+   "win": "Que saudade do seu rei, meu amigo."
+  },
+  "tove-backlund": {
+   "desc": "Desce a toda as encostas de Åre e joga um xadrez ladeira abaixo, que só freia no xeque-mate.",
+   "hello": "Hej! Bastões a postos, vamos!",
+   "kind": "esquiadora de competição · Suécia",
+   "lose": "Levei um tombo. Bra spelat!",
+   "tags": [
+    "veloz",
+    "agressiva"
+   ],
+   "win": "Primeira a chegar lá embaixo!"
+  },
+  "uncle-ray": {
+   "desc": "À moda antiga: Ruy López, Gambito da Dama e uma longa pensada antes de cada captura.",
+   "hello": "No meu tempo a gente jogava a Ruy López.",
+   "kind": "professor aposentado",
+   "lose": "Você andou estudando. Muito bem.",
+   "tags": [
+    "clássico",
+    "sólido"
+   ],
+   "win": "Ainda levo jeito."
+  },
+  "usta-hakan": {
+   "desc": "Vai tirando material da sua posição fatia por fatia e mantém o fogo alto a partida inteira.",
+   "hello": "Hadi, um döner, uma partida!",
+   "kind": "mestre do döner · Turquia",
+   "lose": "Ah, você me queimou. De novo, abi?",
+   "tags": [
+    "fatia por fatia",
+    "pressão"
+   ],
+   "win": "Fatiado fininho. Afiyet olsun!"
+  },
+  "v2023_06": {
+   "desc": "Quatro lances de teoria, depois pura improvisação. Deixa as peças onde caírem.",
+   "kind": "retrato · jun. 2023",
+   "source": "214 partidas suas",
+   "tags": [
+    "pendura peças",
+    "sem plano"
+   ]
+  },
+  "v2024_02": {
+   "desc": "Aceita toda troca oferecida e, de tanto simplificar, desperdiça posições boas.",
+   "kind": "retrato · fev. 2024",
+   "source": "389 partidas suas",
+   "tags": [
+    "troca cedo",
+    "jogo passivo"
+   ]
+  },
+  "v2025_01": {
+   "desc": "Sacrifica em h7 sem contar os defensores. Jogo afiado, rápido, às vezes brilhante.",
+   "kind": "retrato · jan. 2025",
+   "source": "512 partidas suas",
+   "tags": [
+    "ama sacrificar em h7",
+    "finais fracos"
+   ]
+  },
+  "v2026_09": {
+   "desc": "Seus hábitos atuais no espelho. Jogo sólido até o relógio cair abaixo de um minuto.",
+   "kind": "retrato · set. 2026",
+   "source": "727 partidas suas",
+   "tags": [
+    "apuro de tempo",
+    "perde o rumo"
+   ]
+  },
+  "valen": {
+   "desc": "Joga como estuda: organizada, cheia de cafeína, um pouco estressada.",
+   "hello": "Tenho dez minutos. Vai.",
+   "kind": "irmã mais velha",
+   "lose": "Tá, vou revisar isso.",
+   "tags": [
+    "organizada",
+    "sólida"
+   ],
+   "win": "Estudei pra isso."
+  },
+  "valentina-ochoa": {
+   "desc": "Projeta casas quentinhas numa cidade fria e constrói posições do mesmo jeito: tijolo por tijolo.",
+   "hello": "God dag, chama. Vamos construir?",
+   "kind": "arquiteta · Caracas → Oslo",
+   "lose": "De volta à prancheta.",
+   "tags": [
+    "estrutura",
+    "paciente"
+   ],
+   "win": "Alicerces sólidos, pana."
+  },
+  "valeria-andes": {
+   "desc": "Escolhe a rota mais segura montanha acima e nunca tem pressa de chegar ao cume.",
+   "hello": "Mochila leve, pensamento profundo.",
+   "kind": "guia de montanha · Huaraz",
+   "lose": "Hoje a montanha venceu.",
+   "tags": [
+    "segura",
+    "resistência"
+   ],
+   "win": "Cume alcançado."
+  },
+  "valeria-code": {
+   "desc": "Escreve código limpo e finais mais limpos ainda. O adesivo de capivara é seu amuleto da sorte.",
+   "hello": "A capivara acredita em mim.",
+   "kind": "desenvolvedora · Venezuela",
+   "lose": "Partida chévere. Bug anotado.",
+   "tags": [
+    "técnica limpa",
+    "finais"
+   ],
+   "win": "Deploy feito em produção."
+  },
+  "varpet-hovik": {
+   "desc": "Esculpe posições que duram séculos. Cada lance talhado com cuidado.",
+   "hello": "A pedra não tem pressa.",
+   "kind": "escultor em pedra · Garni",
+   "lose": "Um corte de mestre. Muito bem.",
+   "tags": [
+    "sólido",
+    "ponderado"
+   ],
+   "win": "Gravado em pedra."
+  },
+  "vic-ash": {
+   "desc": "Joga linhas afiadas às 2 da manhã e, sabe-se lá como, não comete erros graves.",
+   "hello": "Sem sono. Xadrez?",
+   "kind": "coruja da noite",
+   "lose": "Ainda sem sono. Revanche.",
+   "tags": [
+    "afiada",
+    "calculista"
+   ],
+   "win": "Agora posso dormir."
+  },
+  "vika-volk": {
+   "desc": "Caça como um lobo: cerca, espera e ataca.",
+   "hello": "O lobo é paciente.",
+   "kind": "artista · Rússia",
+   "lose": "A presa escapou.",
+   "tags": [
+    "caçadora",
+    "paciente"
+   ],
+   "win": "Auuu."
+  },
+  "vikram-shanti": {
+   "desc": "Mente, disciplina, paz. Nunca se apressa, nunca erra.",
+   "hello": "Respire. Comece.",
+   "kind": "professor de meditação · Índia",
+   "lose": "Sua mente estava mais clara hoje.",
+   "tags": [
+    "disciplina",
+    "calmo"
+   ],
+   "win": "Paz."
+  },
+  "vilgot-tomte": {
+   "desc": "Se veste de tomte, o duende do Natal, e leva as peças de fininho pelo tabuleiro, torcendo para ninguém notar.",
+   "hello": "God jul! Hoje eu sou um tomte.",
+   "kind": "pequeno tomte · Lucia & Jul",
+   "lose": "Você pegou o tomte. Tack!",
+   "tags": [
+    "sorrateiro",
+    "iniciante"
+   ],
+   "win": "O tomte pegou você! Ho ho!"
+  },
+  "wei-longfei": {
+   "desc": "Espalha o ataque como um leque de dragão: um estalo e o flanco inteiro se abre.",
+   "hello": "Nǐ hǎo! Vamos começar?",
+   "kind": "artista do leque de dragão · China",
+   "lose": "Hǎo qí! Boa partida.",
+   "tags": [
+    "atacante",
+    "exibido"
+   ],
+   "win": "Hoje o dragão venceu."
+  },
+  "willow-hart": {
+   "desc": "Planta peões e espera para ver o que cresce.",
+   "hello": "Paciência é a melhor ferramenta do jardim.",
+   "kind": "jardineira",
+   "lose": "Tem estação que é assim.",
+   "tags": [
+    "cadeias de peões",
+    "gentil"
+   ],
+   "win": "Tudo cresceu na medida certa."
+  },
+  "xiao-yu": {
+   "desc": "Coleciona tudo de panda e comemora cada captura, até as suas.",
+   "hello": "Oi, oi! Poder do panda!",
+   "kind": "fã de pandas · China",
+   "lose": "Ahh. De novo? Por favor?",
+   "tags": [
+    "alegre",
+    "estreante"
+   ],
+   "win": "O panda venceu! Oba!"
+  },
+  "ximena-cempasu-chil": {
+   "desc": "Faz caminhos de pétalas de cravo-de-defunto até o altar e guia as peças do mesmo jeito pelas colunas abertas.",
+   "hello": "Siga o cempasúchil, amigo.",
+   "kind": "guardiã do caminho de pétalas · Dia dos Mortos",
+   "lose": "Você achou o caminho primeiro. Bravo.",
+   "tags": [
+    "colunas abertas",
+    "fluida"
+   ],
+   "win": "As pétalas me trouxeram para casa."
+  },
+  "xiomara-rivas": {
+   "desc": "Dança o xuc de saia azul e branca e gira as peças em desenhos caprichados e graciosos.",
+   "hello": "Hola! Uma dança primeiro?",
+   "kind": "dançarina folclórica · El Salvador",
+   "lose": "Me enrolei na saia. Otra.",
+   "tags": [
+    "graciosa",
+    "organizada"
+   ],
+   "win": "Qué chivo, gané!"
+  },
+  "yami-pollera": {
+   "desc": "Rodopia pelo centro com sua pollera, cada passo ensaiado há anos.",
+   "hello": "Que viva el folclor!",
+   "kind": "dançarina de pollera · Las Tablas",
+   "lose": "Hoje você dançou melhor.",
+   "tags": [
+    "graciosa",
+    "ensaiada"
+   ],
+   "win": "Parece dia de festa!"
+  },
+  "yasmin-dhahab": {
+   "desc": "Cada lance brilha como ouro polido. Falha é coisa rara, se é que existe.",
+   "hello": "Marhaba, vamos?",
+   "kind": "joalheira · Marrocos",
+   "lose": "Você achou uma falha. Impressionante.",
+   "tags": [
+    "lapidada",
+    "impecável"
+   ],
+   "win": "Ouro puro."
+  },
+  "yeferson-lugo": {
+   "desc": "Artilheiro do time da base em São Paulo, corre atrás de cada ataque como de um lançamento em profundidade.",
+   "hello": "Fala, chamo! Bora jogar!",
+   "kind": "jogador da base · Valencia → São Paulo",
+   "lose": "Puxa... revancha!",
+   "tags": [
+    "só ataque",
+    "iniciante"
+   ],
+   "win": "Golaço, pana!"
+  },
+  "yelitza-carrasquel": {
+   "desc": "Toca uma arepera movimentada em Lavapiés e serve táticas tão quentes quanto as arepas.",
+   "hello": "Épale, tío! Una arepita?",
+   "kind": "dona de arepera · Puerto La Cruz → Madri",
+   "lose": "Vaya, pana. Você jogou bem.",
+   "tags": [
+    "calorosa",
+    "tática"
+   ],
+   "win": "Chévere, olé!"
+  },
+  "yhonny-ma-rquez": {
+   "desc": "Trocou o calor de Maracaibo pela neve de Moscou. Joga gambitos quentes e afiados para não congelar as mãos.",
+   "hello": "Brrr, chamo. Vamos esquentar este tabuleiro.",
+   "kind": "estudante de engenharia · Maracaibo → Moscou",
+   "lose": "Frio demais pra pensar. Revanche, pana.",
+   "tags": [
+    "gambitos",
+    "sangue quente"
+   ],
+   "win": "Calor caribeño!"
+  },
+  "yolanda-palacios": {
+   "desc": "Vende as frutas do seu cesto em Cartagena e sabe o valor de cada peça até o último peso.",
+   "hello": "Mango, banano y ajedrez, mi amor!",
+   "kind": "vendedora de frutas · Colômbia",
+   "lose": "Você pechinchou bem. Bien jugado.",
+   "tags": [
+    "trocas afiadas",
+    "escolada"
+   ],
+   "win": "Cuentas claras, parcero."
+  },
+  "yolimar-cafe": {
+   "desc": "Guayoyo forte, centro forte. Acorda lá pelo lance doze e começa a atacar.",
+   "hello": "Primeiro, un cafecito.",
+   "kind": "fã de café · Venezuela",
+   "lose": "Preciso de mais um cafecito.",
+   "tags": [
+    "ataques tardios",
+    "centro"
+   ],
+   "win": "Café forte, vitória forte."
+  },
+  "yui-neko": {
+   "desc": "Faz sacrifícios dramáticos saídos direto do mangá favorito.",
+   "hello": "Esta é a minha forma final!",
+   "kind": "leitora de mangá · Japão",
+   "lose": "Continua no próximo capítulo...",
+   "tags": [
+    "dramática",
+    "sacrifícios"
+   ],
+   "win": "Vitória, igualzinho ao capítulo doze!"
+  },
+  "yuleisy-pe-rez": {
+   "desc": "Treina o melhor time juvenil de beisebol de Manila. Canta cada lance como a contagem do arremessador.",
+   "hello": "Play ball, chamo!",
+   "kind": "treinadora de beisebol · Maracaibo → Manila",
+   "lose": "Terceiro strike pra mim, pana.",
+   "tags": [
+    "estratégia",
+    "joga em equipe"
+   ],
+   "win": "Jonrón!"
+  },
+  "yuliana-caicedo": {
+   "desc": "Roda a saia amarela, azul e vermelha e move as peças com a mesma ginga.",
+   "hello": "Hola, parce! Vamos dançar?",
+   "kind": "dançarina de cumbia · Colômbia",
+   "lose": "Ay, perdi o passo. Otra.",
+   "tags": [
+    "ginga",
+    "fluida"
+   ],
+   "win": "Qué chimba, gané!"
+  },
+  "yuna-ryu": {
+   "desc": "Cada lance é um momento de palco: vistoso, confiante e seguido de uma piscadinha, dê certo ou não.",
+   "hello": "Saranghae, fãs! Olhem só isso.",
+   "kind": "trainee de k-pop · Coreia",
+   "lose": "Corta! Vamos gravar de novo.",
+   "tags": [
+    "chamativa",
+    "ardilosa"
+   ],
+   "win": "Coraçãozinho de dedos pela vitória!"
+  },
+  "yusmary-colmenares": {
+   "desc": "Comanda o plantão da noite num hospital de Santiago e confere cada peça como quem mede sinais vitais.",
+   "hello": "Épale! Todo bien, po?",
+   "kind": "enfermeira · Barquisimeto → Santiago",
+   "lose": "Bien jugado, po. Pana.",
+   "tags": [
+    "cautelosa",
+    "calma"
+   ],
+   "win": "Sinais vitais estáveis, chamo."
+  },
+  "yusmary-furruco": {
+   "desc": "Segura o ritmo da gaita no furruco e joga um xadrez constante, que nunca perde o compasso.",
+   "hello": "Ahí viene la gaita! Vamos lá.",
+   "kind": "percussionista de gaita · Natal venezuelano",
+   "lose": "Perdi o compasso. Bien jugado.",
+   "tags": [
+    "ritmo",
+    "firme"
+   ],
+   "win": "Sabrosura! Gaita e xeque-mate."
+  },
+  "zara-twirl": {
+   "desc": "Gira as peças com graça em volta do centro. Passos leves.",
+   "hello": "Todos a postos!",
+   "kind": "bailarina",
+   "lose": "Perdi o equilíbrio.",
+   "tags": [
+    "graciosa",
+    "ágil"
+   ],
+   "win": "Uma pirueta perfeita."
+  },
+  "zeke-kickflip": {
+   "desc": "Vira o jogo com sacrifícios malucos de peões. Acerta mais ou menos metade.",
+   "hello": "Olha essa manobra.",
+   "kind": "skatista",
+   "lose": "Caí. Bora de novo!",
+   "tags": [
+    "sacrifícios de peões",
+    "sem juízo"
+   ],
+   "win": "Mandei a manobra!"
+  },
+  "zhou-lan": {
+   "desc": "Percorre a Grande Muralha com uma câmera e passeia pelo tabuleiro à procura da foto perfeita.",
+   "hello": "Sorria! Sua vez.",
+   "kind": "fotógrafa de viagem · China",
+   "lose": "Saiu tremida. Revanche?",
+   "tags": [
+    "curiosa",
+    "andarilha"
+   ],
+   "win": "Consegui a foto!"
+  },
+  "zolta-n-husza-r": {
+   "desc": "Comanda cargas de cavalaria pelo tabuleiro, de sabre em punho e bigode impecavelmente encerado.",
+   "hello": "Szia! É hora de montar.",
+   "kind": "capitão dos hussardos · Hungria",
+   "lose": "Um adversário à altura. Le a kalappal!",
+   "tags": [
+    "cavalaria",
+    "atacante"
+   ],
+   "win": "Hurra! A carga venceu."
+  },
+  "zso-fi-koboz": {
+   "desc": "Dedilha velhas canções folclóricas e joga lances sonhadores e fluidos, de olhos meio fechados.",
+   "hello": "Szia! Uma canção para a abertura?",
+   "kind": "musicista folclórica · Hungria",
+   "lose": "Você tocou a melhor melodia.",
+   "tags": [
+    "fluida",
+    "sonhadora"
+   ],
+   "win": "Hej, que melodia!"
+  },
+  "zugzwang-zoya": {
+   "desc": "Troca tudo rumo ao final na primeira chance e aperta a partir daí.",
+   "hello": "Vamos pular para a parte boa: o final.",
+   "kind": "jogadora técnica",
+   "lose": "Você escapou do sufoco. Raro.",
+   "tags": [
+    "finais",
+    "sufoco"
+   ],
+   "win": "Qualquer lance seu piora tudo. Zugzwang."
+  },
+  "zuri-bello": {
+   "desc": "Leva tudo para a ala do rei e ri quando dá certo.",
+   "hello": "Seu rei parece tão sozinho ali.",
+   "kind": "atacante alegre",
+   "lose": "Você defendeu bem. Que falta de educação!",
+   "tags": [
+    "ataque na ala do rei",
+    "divertida"
+   ],
+   "win": "Ha! Eu disse que ia funcionar!"
+  }
+ },
+ "botSeasons": {
+  "carnaval": "Carnaval",
+  "chess-day": "Dia Mundial do Xadrez",
+  "christmas": "Natal",
+  "cruz-de-mayo": "Cruz de Maio",
+  "dia-de-la-juventud": "Dia da Juventude",
+  "dia-de-muertos": "Dia dos Mortos",
+  "dia-del-maestro": "Dia do Professor",
+  "diablos-de-yare": "Diabos de Yare",
+  "diwali": "Diwali",
+  "eid-al-fitr": "Eid al-Fitr",
+  "fiestas-patrias": "Fiestas Patrias",
+  "halloween": "Halloween",
+  "hanami": "Hanami",
+  "holi": "Holi",
+  "independencia": "5 de julho",
+  "leyendas": "Lendas venezuelanas",
+  "lucia-jul": "Lucia & Jul",
+  "lunar-new-year": "Ano-Novo Lunar",
+  "midsommar": "Midsommar",
+  "navidad-venezolana": "Natal venezuelano",
+  "new-year": "Réveillon",
+  "semana-santa": "Semana Santa",
+  "seollal": "Seollal",
+  "spring": "Primavera",
+  "st-patricks": "Dia de São Patrício",
+  "summer": "Verão",
+  "thanksgiving": "Ação de Graças",
+  "valentines": "Dia de São Valentim"
+ },
+ "openings": {
+  "bird": {
+   "idea": "As brancas controlam e5 com o peão de f, como em uma Defesa Holandesa com um lance a mais. O rei fica um pouco mais exposto, então cuidado com a diagonal e1–h4.",
+   "name": "Abertura Bird",
+   "origin": "Leva o nome de Henry Bird, mestre inglês que insistiu nela no século XIX, quando quase ninguém mais a jogava."
+  },
+  "caro-kann": {
+   "game": {
+    "label": "Tal – Smyslov, 1959"
+   },
+   "idea": "Como na Francesa, as pretas preparam …d5, mas com o peão de c, e assim o bispo de casas claras ainda consegue sair. Sólida e difícil de furar.",
+   "name": "Defesa Caro-Kann",
+   "origin": "Leva o nome de Horatio Caro e Marcus Kann, que a analisaram juntos na década de 1880."
+  },
+  "colle": {
+   "idea": "Um esquema tranquilo, com o bispo em d3 e o cavalo em d2, em busca da ruptura e3–e4, que abre linhas na direção do rei preto.",
+   "name": "Sistema Colle",
+   "origin": "Leva o nome de Edgar Colle, mestre belga dos anos 1920 que montou seu repertório em torno dele."
+  },
+  "dutch": {
+   "idea": "As pretas brigam por e4 com o peão de f e muitas vezes atacam na ala do rei, ao preço de um rei um pouco mais exposto.",
+   "name": "Defesa Holandesa",
+   "origin": "O nome vem do jogador holandês Elias Stein, que a recomendou em um livro no fim do século XVIII."
+  },
+  "english": {
+   "idea": "As brancas controlam d5 pelo lado e mantêm a flexibilidade: a partida pode virar uma Siciliana com as cores trocadas ou se transformar em uma abertura de 1.d4.",
+   "name": "Abertura Inglesa",
+   "origin": "O nome vem do campeão inglês Howard Staunton, que a jogou em seu famoso match de 1843 contra Saint-Amant."
+  },
+  "french": {
+   "idea": "As pretas preparam …d5 para desafiar e4. A posição é sólida, mas o bispo de casas claras costuma ficar preso atrás do peão de e6.",
+   "name": "Defesa Francesa",
+   "origin": "O nome vem de uma partida por correspondência entre Londres e Paris, na década de 1830, em que a equipe de Paris a usou."
+  },
+  "italian": {
+   "idea": "O bispo mira f7, a casa mais fraca perto do rei preto. Desenvolva rápido, faça o roque e prepare d4.",
+   "name": "Abertura Italiana",
+   "origin": "O nome vem dos mestres italianos dos séculos XVI e XVII, como Gioachino Greco, que a analisaram. Sua linha principal, mais calma, se chama Giuoco Piano, “o jogo tranquilo”."
+  },
+  "kings-gambit": {
+   "game": {
+    "label": "Partida Imortal, Londres 1851"
+   },
+   "idea": "As brancas oferecem o peão de f para escancarar a coluna f e o centro, e aceitam o risco para o rei em troca de um ataque rápido.",
+   "name": "Gambito do Rei",
+   "origin": "O favorito da era romântica, no século XIX, quando sacrifícios e ataques mandavam no tabuleiro."
+  },
+  "kings-indian": {
+   "idea": "As pretas deixam as brancas montarem um centro grande e depois o atacam, muitas vezes com …e5 e uma avalanche de peões na ala do rei.",
+   "name": "Defesa Índia do Rei",
+   "origin": "As defesas “índias” devem o nome ao jogador indiano Moheschunder Bannerjee, que no século XIX jogava esquemas com fianqueto como este. Em meados do século XX, ela virou uma arma da elite."
+  },
+  "kings-knight": {
+   "idea": "As brancas desenvolvem e atacam o peão de e5 em um só lance. A Italiana, a Ruy López, a Escocesa e a Philidor começam todas desta posição.",
+   "name": "Abertura do Cavalo do Rei",
+   "origin": "O nome vem do cavalo que se desenvolve ganhando tempo contra e5. A maioria das aberturas abertas clássicas começa aqui."
+  },
+  "kings-pawn": {
+   "idea": "Um único lance abre caminho para a dama e o bispo de casas claras e ainda ocupa o centro. Espere partidas abertas e táticas.",
+   "name": "Abertura do Peão do Rei",
+   "origin": "O nome vem do peão na frente do rei, o primeiro lance mais popular da história do xadrez."
+  },
+  "london": {
+   "idea": "Mais um sistema do que uma linha: d4, Bf4, e3, Cf3, c3 e Bd3 contra quase tudo. O bispo sai antes que e3 feche a passagem.",
+   "name": "Sistema Londres",
+   "origin": "O nome vem do torneio de Londres de 1922, em que vários mestres usaram o esquema."
+  },
+  "philidor": {
+   "game": {
+    "label": "Partida da Ópera, de Morphy, Paris 1858"
+   },
+   "idea": "As pretas defendem e5 com um peão em vez de uma peça: sólida, um pouco apertada, com o bispo em e7 e o peão de c pronto para apoiar d5 mais tarde.",
+   "name": "Defesa Philidor",
+   "origin": "Leva o nome de François-André Danican Philidor, o jogador mais forte do século XVIII e também um célebre compositor de óperas."
+  },
+  "pirc": {
+   "idea": "As pretas deixam as brancas tomarem o centro, colocam o bispo em fianqueto em g7 e atacam o centro mais tarde.",
+   "name": "Defesa Pirc",
+   "origin": "Leva o nome de Vasja Pirc, grande mestre esloveno do século XX. Sua prima próxima, 1…g6, é a Defesa Moderna."
+  },
+  "queens-gambit": {
+   "idea": "As brancas oferecem o peão de c para tirar o peão de d das pretas do centro. Não é um gambito de verdade: as brancas quase sempre conseguem recuperar o peão.",
+   "name": "Gambito da Dama",
+   "origin": "Uma das aberturas mais antigas de que se tem registro, analisada desde os primórdios do xadrez moderno."
+  },
+  "queens-pawn": {
+   "idea": "O peão de d4 já nasce protegido pela dama, então as brancas ocupam o centro sem oferecer um alvo. As partidas tendem a ser mais lentas e estratégicas do que depois de 1.e4.",
+   "name": "Abertura do Peão da Dama",
+   "origin": "O nome vem do peão na frente da dama. Todas as aberturas que começam com 1.d4 nascem daqui."
+  },
+  "ruy-lopez": {
+   "idea": "O bispo ataca o cavalo que defende e5. A pressão dura muitos lances, e por isso ela é uma das favoritas dos campeões mundiais há mais de um século.",
+   "name": "Ruy López",
+   "origin": "Leva o nome de Ruy López de Segura, padre espanhol que escreveu sobre ela em um livro de xadrez de 1561. Também é chamada de Abertura Espanhola."
+  },
+  "scandinavian": {
+   "idea": "As pretas desafiam e4 logo de cara. Depois de 2.exd5 Dxd5, a dama sai cedo, então as pretas precisam estar prontas para movê-la de novo.",
+   "name": "Defesa Escandinava",
+   "origin": "O nome vem dos jogadores escandinavos que a analisaram no século XIX. Costuma ser citada como a abertura da partida mais antiga já registrada, em Valência, em 1475."
+  },
+  "scotch": {
+   "idea": "As brancas abrem o centro de uma vez, em vez de construir aos poucos. As peças ganham liberdade, e as pretas precisam responder com precisão.",
+   "name": "Abertura Escocesa",
+   "origin": "O nome vem de um match por correspondência entre Edimburgo e Londres, em 1824, em que a equipe de Edimburgo a jogou."
+  },
+  "sicilian": {
+   "idea": "As pretas brigam por d4 pelo lado e criam um jogo desequilibrado. É a resposta mais popular a 1.e4 entre os mestres, e a mais afiada.",
+   "name": "Defesa Siciliana",
+   "origin": "Autores italianos já a descreviam no fim do século XVI, e o nome vem de jogadores da Sicília."
+  },
+  "slav": {
+   "idea": "As pretas defendem d5 com o peão de c em vez do peão de e, e assim o bispo de casas claras ainda pode sair para f5 ou g4.",
+   "name": "Defesa Eslava",
+   "origin": "O nome vem dos muitos mestres eslavos que a desenvolveram no início do século XX."
+  },
+  "trompowsky": {
+   "idea": "O bispo vai direto para g5, para cravar ou trocar o cavalo de f6 antes que as pretas cheguem a um esquema conhecido.",
+   "name": "Ataque Trompowsky",
+   "origin": "Leva o nome do mestre brasileiro Octávio Trompowsky, que o jogou em meados do século XX."
+  },
+  "uncommon": {
+   "idea": "Elas fogem da teoria, mas costumam dar o centro de graça ao adversário. Responda com desenvolvimento simples: ocupe o centro, tire as peças, faça o roque.",
+   "name": "Aberturas incomuns",
+   "origin": "Aqui entram os primeiros lances que fogem das aberturas principais. Alguns têm nomes bem pitorescos, mas nenhum é comum entre os mestres."
+  },
+  "vienna": {
+   "idea": "As brancas desenvolvem primeiro o cavalo da dama e guardam a opção de f4 para depois, como um Gambito do Rei mais bem preparado.",
+   "name": "Abertura Vienense",
+   "origin": "O nome vem dos jogadores de Viena que a desenvolveram em meados do século XIX."
+  }
+ },
+ "story": {
+  "first-moves": {
+   "tagline": "Conheça as peças, aprenda as regras e veja como se ganha uma partida.",
+   "title": "Primeiros lances"
+  },
+  "opening-ideas": {
+   "tagline": "Ocupe o centro, desenvolva, faça o roque e escape das armadilhas que esperam quem não faz isso.",
+   "title": "Ideias de abertura"
+  },
+  "the-immortals": {
+   "tagline": "Percorra as partidas que fizeram do xadrez o que ele é. Depois, crie as suas.",
+   "title": "Partidas imortais"
+  },
+  "the-last-twenty-moves": {
+   "tagline": "Simplifique, aperte, converta. É no final que a partida se decide.",
+   "title": "Os últimos vinte lances"
+  },
+  "the-mating-net": {
+   "tagline": "Todo rei pode ser encurralado. Aprenda os padrões que encerram partidas.",
+   "title": "A rede de mate"
+  },
+  "the-quiet-board": {
+   "tagline": "Vença sem fogos de artifício: casas, estruturas e planos lentos.",
+   "title": "O tabuleiro silencioso"
+  },
+  "tricks-of-the-trade": {
+   "tagline": "Garfos, cravadas e espetos: os atalhos para ganhar material.",
+   "title": "Truques do ofício"
+  }
+ }
+}

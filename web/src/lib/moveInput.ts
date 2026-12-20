@@ -1,15 +1,11 @@
 // Typed moves (Settings → Accessibility → Type moves): SAN as people write it ("e4", "Nf3", "exd5",
 // "Rad1", "e8=Q", "O-O") or a UCI pair ("e2e4"), matched against the position's legal moves.
 import type { BoardState } from '../types';
+import { PIECE_LETTERS } from './notation';
 
 type Position = Pick<BoardState, 'pieces' | 'legal' | 'turn' | 'variant' | 'castles'>;
 
 const SAN = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/;
-
-/** Piece letters as written in a language, where they differ from English (Spanish: Cf3, Dxd5, R for the king). */
-export const PIECE_LETTERS: Record<string, Record<string, string>> = {
-  es: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
-};
 
 /** The legal UCI move the text names, or null when it names none or more than one. */
 export function typedMove(board: Position, input: string, lang = 'en'): string | null {

@@ -1,6 +1,6 @@
 // /settings/:section: one section per page, picked from the index; Engines has its own tests (components/EngineSettings.test.tsx).
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import i18n from '../i18n';
+import i18n, { LANGUAGES } from '../i18n';
 import { resetPieceSet } from '../lib/pieces';
 import { boardTheme, settingNotes } from '../lib/settings';
 import { fakeServer, renderAt } from '../test/harness';
@@ -255,14 +255,14 @@ test('the app opens on the chosen start page once, and Home stays reachable afte
 
 const ABOUT = { name: 'Torre', version: '0.2.0', dataDir: 'C:\\Torre\\data', release: { title: 'Move ratings', date: '2026-10-07', summary: 'Ratings agree everywhere.' } };
 
-test('every setting the search knows has its text in both languages and its row on its section page', async () => {
+test('every setting the search knows has its text in every language and its row on its section page', async () => {
   const server = fakeServer();
   server.on('api/about', () => ABOUT);
   for (const section of SETTINGS_SECTIONS) {
     const view = renderAt(`/settings/${section}`);
     for (const entry of SEARCH_INDEX[section]) {
       const [label, note] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
-      for (const lng of ['en', 'es']) {
+      for (const lng of LANGUAGES) {
         expect(i18n.exists(`settings:${label}`, { lng }), `${lng} ${label}`).toBe(true);
         if (note) expect(i18n.exists(`settings:${note}`, { lng }) || i18n.exists(`settings:${note}_other`, { lng }), `${lng} ${note}`).toBe(true);
       }

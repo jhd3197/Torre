@@ -1,0 +1,102 @@
+{
+ "title": "Hastings 1895",
+ "summary": "Em seu primeiro grande torneio, um jovem americano, Harry Nelson Pillsbury, vence uma das competições mais fortes de todos os tempos. Aqui ele derrota Tarrasch.",
+ "unit": "Grandes torneios",
+ "steps": [
+  {
+   "id": "hastings",
+   "title": "Hastings, 1895",
+   "text": "Em 1895, Hastings, uma cidade do litoral inglês, recebe um torneio com quase todos os grandes jogadores da época: o campeão mundial Emanuel Lasker, o ex-campeão Wilhelm Steinitz, Siegbert Tarrasch e Mikhail Chigorin, entre outros. Quem vence é um americano de 22 anos que poucos ali conheciam, Harry Nelson Pillsbury, em seu primeiro grande torneio internacional. Esta é a partida dele contra Tarrasch, um dos favoritos.",
+   "narration": "Hastings, 1895. Quase todos os grandes jogadores do mundo estão lá, e quem vence é um jovem americano que quase ninguém conhecia: Harry Nelson Pillsbury. Aqui ele enfrenta Siegbert Tarrasch."
+  },
+  {
+   "id": "the-game",
+   "title": "Pillsbury – Tarrasch, Hastings 1895",
+   "text": "Esta partida é uma corrida. Tarrasch avança os peões na ala da dama e ganha material por lá. Pillsbury coloca um cavalo em e5, avança o peão de f e aponta tudo para o rei preto. A partida para nos lances-chave de Pillsbury.",
+   "notes": [
+    {
+     "text": "11...c4: Tarrasch ganha espaço na ala da dama. O plano dele é avançar os peões desse lado."
+    },
+    {
+     "text": "13.Ce5: um cavalo se instala no centro."
+    },
+    {
+     "text": "14.f4: o peão de f apoia o cavalo. O plano de Pillsbury é o contrário do plano de Tarrasch: atacar o rei."
+    },
+    {
+     "text": "21.f5: mais espaço na ala do rei, e as peças pretas ficam apertadas."
+    },
+    {
+     "text": "27...b4: os peões de Tarrasch na ala da dama estão embalados. A corrida começou."
+    },
+    {
+     "text": "31...c3: os peões pretos estão quase rompendo."
+    },
+    {
+     "text": "35.g4: os peões de Pillsbury finalmente partem para cima do rei preto."
+    },
+    {
+     "text": "38...Bxb3: Tarrasch rompe na ala da dama e ganha material."
+    },
+    {
+     "text": "40.gxf6: a coluna g se abre na direção do rei preto."
+    },
+    {
+     "text": "45.Rh1: um lance silencioso de rei. Ele sai da coluna g para que uma torre possa usá-la."
+    },
+    {
+     "text": "52.Dxh7#: xeque-mate, com o peão de c das pretas a um passo de virar dama."
+    }
+   ],
+   "narration": "Tarrasch ataca na ala da dama, Pillsbury na ala do rei. Quem chega primeiro? Encontre os lances-chave de Pillsbury.",
+   "guesses": [
+    {
+     "prompt": "As pretas jogam ...f6 e expulsam seu cavalo de e5. Para onde ele deve ir e continuar perto do rei preto?",
+     "hint": "Vá para a ala do rei, perto de f6 e h6.",
+     "why": "20.Cg4! O cavalo continua perto do rei preto, de olho em f6 e h6. Pillsbury mantém as peças do lado em que está atacando."
+    },
+    {
+     "prompt": "Tarrasch ganhou material na ala da dama. Pillsbury precisa de um golpe na ala do rei. Encontre o lance de cavalo.",
+     "hint": "Seu cavalo pode saltar para uma casa perto do rei preto e controlar g8.",
+     "why": "42.Ch6! O cavalo controla g8, e agora Tg8 seria mate. Tarrasch tem que bloquear com 42...Tg7 e, depois da troca das torres, seu rei é arrastado para campo aberto."
+    },
+    {
+     "prompt": "O rei preto saiu para h6. Traga sua última peça para a caçada.",
+     "hint": "A coluna g está aberta, e sua torre de f1 pode usá-la.",
+     "why": "46.Tg1! A torre toma a coluna g, e o rei fica com menos casas ainda. Tarrasch captura o peão de f5, mas os xeques de dama que vêm a seguir ganham a dama dele."
+    },
+    {
+     "prompt": "Você ganhou a dama em troca de uma torre, mas o peão de c das pretas está perto de promover. Encontre o xeque que decide tudo.",
+     "hint": "Dê xeque em d6 e veja o que mais a dama ataca dali.",
+     "why": "50.Dd6+! O rei vai para h5, a dama captura o cavalo de d7, e o mate em h7 chega antes que o peão de c vire dama."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "O alvo é o rei",
+   "text": "Tarrasch vence a corrida na ala da dama, mas as peças de Pillsbury estão todas em volta do rei preto. Quando os dois lados atacam em alas opostas, meça a distância de cada ataque até um rei, não até um peão. Pillsbury vence Hastings à frente de Chigorin, Lasker, Tarrasch e Steinitz.",
+   "narration": "Tarrasch ganha peões. Pillsbury ganha o rei. E o jovem americano ganha o torneio inteiro, à frente do campeão mundial."
+  },
+  {
+   "id": "quiz",
+   "title": "A corrida",
+   "question": "Pillsbury e Tarrasch atacam em alas opostas. Por que o ataque de Pillsbury vence?",
+   "options": [
+    {
+     "text": "Ele mira o rei, e por isso decide a partida mesmo com Tarrasch ganhando material",
+     "why": "Certo. Um mate acaba com a partida. Um peão a mais, não."
+    },
+    {
+     "text": "Ataques na ala da dama nunca funcionam",
+     "why": "Muitas vezes funcionam. Os peões de Tarrasch conseguem romper. Só chegam um passo atrasados."
+    },
+    {
+     "text": "Pillsbury tem vantagem de material a partida inteira",
+     "why": "Pillsbury fica em desvantagem de material por um bom tempo. O ataque dele vale mais."
+    }
+   ],
+   "narration": "Uma pergunta sobre a corrida: por que foi Pillsbury quem venceu?"
+  }
+ ]
+}

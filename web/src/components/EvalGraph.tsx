@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { scoreLabel, startPly } from '../lib/format';
 import type { Grade } from '../lib/grades';
 import { Glyph } from './Glyph';
+import { sanText } from '../lib/notation';
 
 /** A White-POV score per ply (0 = the start), null where the review has none yet. */
 export type EvalPoint = { cp: number | null; mate: number | null } | null;
@@ -65,7 +66,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
   const first = startPly(initialFen);
   const moveName = (ply: number) => {
     const n = first + ply - 1;
-    return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${sans[ply - 1]}`;
+    return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${sanText(sans[ply - 1])}`;
   };
   const shown = hover ?? cursor;
   const point = points[shown];

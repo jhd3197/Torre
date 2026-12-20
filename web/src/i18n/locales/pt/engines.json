@@ -1,0 +1,71 @@
+{
+ "loading": "Carregando motores…",
+ "analysis": {
+  "title": "Motor de análise",
+  "note": "As avaliações e as setas de melhor lance em Partidas vêm deste motor."
+ },
+ "sections": {
+  "installed": "Instalados",
+  "available": "Disponíveis",
+  "custom": "Personalizados"
+ },
+ "notes": {
+  "installed": "prontos para analisar e jogar",
+  "available": "baixe e instale",
+  "custom": "adicionados por você"
+ },
+ "types": {
+  "nnue": "NNUE",
+  "neural": "Neural",
+  "custom": "Personalizado"
+ },
+ "card": {
+  "strength": "Rating CCRL em torno de {{rating}}",
+  "source": "Código-fonte",
+  "play": "Jogar",
+  "install": "Instalar",
+  "downloading": "Baixando… {{percent}}%",
+  "phases": {
+   "download": "Baixando…",
+   "extract": "Extraindo…",
+   "probe": "Verificando o motor…",
+   "done": "Instalado"
+  },
+  "uninstall": "Desinstalar",
+  "confirmUninstall": "Desinstalar mesmo?",
+  "remove": "Remover",
+  "confirmRemove": "Remover mesmo?",
+  "cancel": "Cancelar",
+  "addByPath": "Adicionar pelo caminho",
+  "addByPathTitle": "Não há download para este sistema; adicione o executável abaixo como motor personalizado"
+ },
+ "form": {
+  "note": "Indique um motor UCI que já esteja nesta máquina. Ele é verificado antes de ser adicionado.",
+  "name": "Nome do motor",
+  "path": "Caminho do executável",
+  "add": "Adicionar motor",
+  "adding": "Verificando…"
+ },
+ "detail": {
+  "ccrl": "Rating CCRL",
+  "version": "Versão",
+  "unknownVersion": "não registrada",
+  "needs": "Requer",
+  "downloadSize": "Download",
+  "megabytes": "{{size}} MB",
+  "license": "Licença",
+  "capabilities": "Recursos",
+  "limitStrength": "Limite de Elo",
+  "skillLevel": "Níveis de força",
+  "multipv": "MultiPV",
+  "yes": "Sim",
+  "no": "Não",
+  "models": "Modelos",
+  "modelInstalled": "instalado",
+  "needsLc0": "Instale {{engine}} primeiro",
+  "ratingTarget": "joga como ~{{rating}}"
+ },
+ "empty": {
+  "installed": "Nenhum motor instalado. O Stockfish costuma vir junto com o app."
+ }
+}

@@ -153,7 +153,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setInsightsError(null);
     const request = api<InsightsData | null>('api/insights')
       .then(data => setInsights(data))
-      .catch(() => setInsightsError('Could not load analysis. Please try again.'))
+      .catch(() => setInsightsError(i18n.t('insights:loadError')))
       .finally(() => { if (insightsRequest.current === request) insightsRequest.current = null; });
     insightsRequest.current = request;
   }, []);
@@ -184,7 +184,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   const stopAnalysis = useCallback(async () => {
     setAnalysis(await api<AnalysisStatus>('api/analysis/stop', {}));
-    toast('Stopping after the current game.');
+    toast(i18n.t('common:stopping'));
     await refreshAnalysis();
   }, [refreshAnalysis, toast]);
 

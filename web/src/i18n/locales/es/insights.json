@@ -185,5 +185,6 @@
   "miss": "Ocasiones perdidas",
   "forced": "Forzadas",
   "updating": "Calificaciones actualizadas: {{current}} de {{total}} jugadas. Los recuentos de insignias se actualizarán al analizar de nuevo las partidas anteriores."
- }
+ },
+ "loadError": "No se pudo cargar el análisis. Inténtalo de nuevo."
 }

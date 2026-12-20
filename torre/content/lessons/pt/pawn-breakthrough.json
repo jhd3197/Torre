@@ -1,0 +1,54 @@
+{
+ "title": "A ruptura de peões",
+ "summary": "Três peões contra três, frente a frente. Sacrifique dois, e o terceiro vira dama.",
+ "steps": [
+  {
+   "id": "three-against-three",
+   "title": "Três contra três",
+   "text": "Os peões estão frente a frente, e os reis estão longe, na outra ala. Parece que nada pode acontecer. Mas os peões brancos já chegaram à quinta fileira, a só três passos de virar dama, e o rei preto está longe demais para ajudar. Se for a vez das brancas, elas podem sacrificar dois peões para o terceiro passar.",
+   "narration": "Três peões contra três, cara a cara, e os dois reis bem longe. Parece tudo travado. Mas os peões brancos estão perto da promoção, e o rei preto não chega a tempo de ajudar. Veja o que um pequeno sacrifício pode fazer."
+  },
+  {
+   "id": "break-through",
+   "title": "Abra caminho",
+   "prompt": "Sacrifique peões para fazer uma dama.",
+   "hint": "Comece com o peão do meio. Depois, mire no peão que acabou de capturar.",
+   "success": "Primeiro vai o peão do meio, depois o segundo sacrifício abre caminho, e o peão da coluna a chega a a8. O rei preto está longe demais para alcançá-lo.",
+   "narration": "Sua vez. Comece com o peão do meio: avance e deixe as pretas capturarem. Depois sacrifique de novo, e o último peão fica com o caminho livre até a casa de promoção."
+  },
+  {
+   "id": "the-other-capture",
+   "title": "Se as pretas capturarem com o outro peão",
+   "prompt": "Desta vez, as pretas capturaram com o peão da coluna c. Termine o serviço.",
+   "hint": "É a mesma ideia, vista no espelho. Faça o sacrifício do outro lado.",
+   "success": "O peão em a6 arrasta o peão preto da coluna b, e o peão da coluna c fica sem ninguém pela frente. Recapturar em b6 deixaria a posição totalmente igual.",
+   "narration": "As pretas escolheram a outra captura. A ideia é a mesma, no espelho: sacrifique o peão do lado oposto, e o peão da coluna c corre livre."
+  },
+  {
+   "id": "when-it-works",
+   "title": "Quando funciona?",
+   "text": "A ruptura precisa de duas coisas. Seus peões devem estar bem avançados, para que o último fique a poucos passos de virar dama. E o rei adversário deve estar longe demais para alcançá-lo, o que você confere com o quadrado do peão. Se aqui fosse a vez das pretas, o rei chegaria a tempo e estragaria tudo.",
+   "narration": "Duas coisas fazem a ruptura funcionar. Seus peões devem estar bem avançados, e o rei adversário deve estar fora do quadrado do peão que vai passar. Se aqui for a vez das pretas, o rei chega a tempo."
+  },
+  {
+   "id": "check-the-idea",
+   "title": "Teste o que aprendeu",
+   "question": "Depois do peão em b6, as pretas capturam com o peão da coluna a. Qual lance mantém a vitória?",
+   "options": [
+    {
+     "text": "Peão em c6",
+     "why": "É o segundo sacrifício. Seja qual for a captura das pretas, o peão da coluna a passa e chega a a8."
+    },
+    {
+     "text": "Recapturar em b6 com o peão da coluna a",
+     "why": "Isso troca peões, e o peão preto da coluna c recaptura. A ruptura acabou, e as pretas estão bem."
+    },
+    {
+     "text": "Peão em a6",
+     "why": "O peão de b7 captura, e as brancas não têm mais com o que romper."
+    }
+   ],
+   "narration": "Última pergunta. As pretas capturaram com o peão da coluna a. Qual lance mantém a vitória? Encontre esse lance e você vai dominar um dos truques mais bonitos dos finais de peões!"
+  }
+ ]
+}

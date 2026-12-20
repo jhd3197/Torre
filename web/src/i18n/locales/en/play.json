@@ -150,7 +150,12 @@
     "review": "Review the game",
     "anotherOpponent": "Another opponent",
     "eventKept": "{{name}} is yours to keep from {{title}}: {{count}} of {{need}} for the crest.",
-    "eventCrest": "You earned the {{title}} crest!"
+    "eventCrest": "You earned the {{title}} crest!",
+    "goals": {
+      "last": "Last {{moves}} moves, or don't lose",
+      "avoid": "Avoid defeat",
+      "win": "Win the game"
+    }
   },
   "lobby": {
     "history": "Your games with {{name}}",
@@ -523,5 +528,6 @@
       "hard": "Hard",
       "boss": "Boss"
     }
-  }
+  },
+  "chess960": "Chess960"
 }

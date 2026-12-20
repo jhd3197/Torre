@@ -1,0 +1,133 @@
+{
+ "label": "O que fazer agora",
+ "hero": {
+  "resumeStep": "Retomar na etapa {{step}} de {{total}}",
+  "label": "Continue sua jornada",
+  "failedTitle": "Não foi possível abrir o mapa da história.",
+  "failedText": "Seu progresso está a salvo. Tente abrir o mapa diretamente.",
+  "openStory": "Abrir História",
+  "loading": "Procurando sua próxima etapa…",
+  "doneEyebrow": "Todos os capítulos concluídos",
+  "doneTitle": "Jornada completa.",
+  "doneText": "Lições, desafios, chefes: você passou por tudo. Agora o tabuleiro é seu.",
+  "revisit": "Rever o mapa",
+  "chapter": "Capítulo {{number}} · {{title}} · {{kind}}",
+  "start": {
+   "lesson": "Começar a lição",
+   "gauntlet": "Começar o desafio",
+   "boss": "Enfrentar o chefe"
+  },
+  "gauntletTitle": "Desafio de problemas",
+  "bossTitle": "Chefe: {{name}}",
+  "kind": {
+   "lesson": "Lição",
+   "gauntlet": "Desafio de problemas",
+   "boss": "Batalha contra o chefe"
+  }
+ },
+ "practice": {
+  "remember": "Uma posição do seu treino",
+  "recall": "Consegue resolver sem ajuda desta vez?",
+  "reviewOne": "Tentar de novo",
+  "returnLesson": "Continuar {{title}}",
+  "returnStep": "Retome na etapa {{step}} de {{total}}",
+  "again": "Que tal mais um desafio?",
+  "fresh": "Tente uma posição nova: {{theme}}",
+  "puzzles": {
+   "title": "Problemas",
+   "rating": "Rating {{rating}}",
+   "text": "Táticas na medida do seu rating."
+  },
+  "review": {
+   "title": "Corrija seus erros",
+   "due_one": "{{count}} item para corrigir hoje.",
+   "due_other": "{{count}} itens para corrigir hoje.",
+   "caughtUp": "Tudo em dia por hoje.",
+   "text": "Treine seus erros até não cair mais neles."
+  },
+  "bot": {
+   "title": "Jogue contra um bot",
+   "text": "Um personagem do seu nível está esperando."
+  },
+  "label": "Treino",
+  "heading": "E agora, para onde?"
+ },
+ "today": {
+  "label": "Hoje",
+  "streak_one": "{{count}} dia seguido",
+  "streak_other": "{{count}} dias seguidos",
+  "goalLabel": "Meta de XP de hoje",
+  "goalMet": "Meta cumprida",
+  "progress": "{{xp}} de {{goal}} XP hoje",
+  "days": {
+   "mon": "Seg",
+   "tue": "Ter",
+   "wed": "Qua",
+   "thu": "Qui",
+   "fri": "Sex",
+   "sat": "Sáb",
+   "sun": "Dom"
+  }
+ },
+ "resume": {
+  "oneMove": "<strong>Partida em andamento:</strong> você contra {{bot}}, {{count}} lance até agora",
+  "moves": "<strong>Partida em andamento:</strong> você contra {{bot}}, {{count}} lances até agora",
+  "continue": "Continuar"
+ },
+ "journey": {
+  "title": "Sua jornada",
+  "progress": "Capítulo {{number}} de {{total}}",
+  "done": "Todos os capítulos concluídos",
+  "open": "Abrir o mapa",
+  "state": {
+   "done": "{{title}}: concluído",
+   "current": "{{title}}: você está aqui",
+   "locked": "{{title}}: ainda por vir"
+  }
+ },
+ "phone": {
+  "hello": {
+   "morning": "Bom dia, {{name}}",
+   "afternoon": "Boa tarde, {{name}}",
+   "evening": "Boa noite, {{name}}"
+  },
+  "helloPlain": {
+   "morning": "Bom dia",
+   "afternoon": "Boa tarde",
+   "evening": "Boa noite"
+  },
+  "ready": {
+   "lesson": "Vamos à lição de hoje?",
+   "gauntlet": "Vamos ao desafio?",
+   "boss": "Vamos encarar o chefe?"
+  },
+  "continue": "Continuar a partida",
+  "versus": "contra {{name}} · lance {{move}}",
+  "yourTurn": "Sua vez",
+  "theirTurn": "Vez de {{name}}",
+  "recent": "Partidas recentes",
+  "seeAll": "Ver todas",
+  "result": {
+   "won": "V",
+   "lost": "D",
+   "drew": "E",
+   "unknown": "·"
+  },
+  "vs": "contra {{name}}",
+  "moves_one": "{{count}} lance",
+  "moves_other": "{{count}} lances",
+  "accuracy": "Sua precisão",
+  "days_one": "{{count}} dia",
+  "days_other": "{{count}} dias",
+  "settings": "Configurações",
+  "doors": {
+   "bot": "Escolha um rival do seu nível",
+   "puzzles": "Táticas do seu rating",
+   "arenaTitle": "Arena",
+   "arena": "Suba no ranking dos bots",
+   "reviewTitle": "Análise",
+   "review": "Veja onde sua última partida virou",
+   "noGames": "Suas partidas, lance a lance"
+  }
+ }
+}

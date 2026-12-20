@@ -185,5 +185,6 @@
     "miss": "Misses",
     "forced": "Forced",
     "updating": "Updated ratings: {{current}} of {{total}} moves. Badge counts will update as older games are reviewed."
-  }
+  },
+  "loadError": "Could not load analysis. Please try again."
 }

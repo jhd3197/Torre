@@ -6,6 +6,7 @@ from pathlib import Path
 
 import chess
 
+from torre import translations
 from torre.learning import endgames
 from torre.analysis import engine_service
 NOW = datetime(2026, 10, 3, 12, tzinfo=timezone.utc)
@@ -42,7 +43,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(board.is_valid())
                 self.assertFalse(board.is_game_over())
                 self.assertIn(p["goal"], ("win", "draw"))
-                self.assertTrue(p["title"]["es"] and p["explain"]["es"] and p["explain"]["en"])
+                self.assertEqual((set(p["title"]), set(p["explain"])), (set(translations.LANGS),) * 2)
 
     def test_catalog_is_localized_and_shows_progress(self):
         state = endgames.load_state(Path(tempfile.gettempdir()) / f"endgames-{id(object())}.json")

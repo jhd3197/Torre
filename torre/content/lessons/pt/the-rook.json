@@ -1,0 +1,96 @@
+{
+ "title": "A torre",
+ "summary": "A torre se move em linha reta, pelas fileiras e colunas. Aprenda como ela anda, o que a bloqueia e como ganhar uma peça de graça.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "straight-lines",
+   "title": "Em linha reta",
+   "text": "A torre se move em linha reta: para cima, para baixo, para a esquerda ou para a direita, quantas casas quiser. As linhas horizontais de casas se chamam fileiras, e as verticais, colunas. De d4, esta torre alcança qualquer casa da coluna d ou da quarta fileira.",
+   "narration": "Conheça a torre: sou eu! Eu me movo em linha reta, para cima e para baixo ou de um lado para o outro, até onde eu quiser. Do meio de um tabuleiro vazio, consigo chegar a catorze casas diferentes."
+  },
+  {
+   "id": "watch-the-stars",
+   "title": "Veja o Rooky pegar as estrelas",
+   "narration": "Olhe só. Eu só ando em linha reta, e em um único lance posso ir até onde eu quiser."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Pegue as estrelas",
+   "narration": "Sua vez! Pegue as três estrelas. Cada ponto é uma casa aonde eu chego em um lance."
+  },
+  {
+   "id": "one-move-or-two",
+   "title": "Um lance só?",
+   "question": "Esta torre consegue chegar à casa marcada com um círculo em um lance?",
+   "options": [
+    {
+     "text": "Sim",
+     "why": "A casa f6 não está na coluna nem na fileira da torre, então são necessários dois lances: subir até d6 e depois ir para o lado."
+    },
+    {
+     "text": "Não",
+     "why": "Isso mesmo. A casa f6 não está na coluna d nem na quarta fileira: são dois lances, d6 e depois f6."
+    }
+   ],
+   "narration": "Pergunta rápida. Eu consigo chegar à casa marcada com um círculo em um único lance?"
+  },
+  {
+   "id": "blocked-lines",
+   "title": "O que bloqueia a torre",
+   "text": "A torre não pula. O próprio peão dela em b4 a obriga a parar em c4. Já uma peça inimiga no caminho pode ser capturada: a torre ocupa a casa dela, mas não pode ir além. Aqui, a torre pode capturar o peão de d6 ou o cavalo de g4. Siga a demonstração para ver a captura do cavalo.",
+   "narration": "A torre não pula nada. Meu próprio peão em b4 me bloqueia, então eu paro em c4. Mas e uma peça inimiga no meu caminho? Essa eu posso capturar, parando bem na casa dela. Veja como eu capturo aquele cavalo em g4. [move] Já era! E eu paro bem ali, não dá para continuar."
+  },
+  {
+   "id": "count-the-squares",
+   "title": "Quantas casas esta torre alcança?",
+   "narration": "Conte nas quatro direções. Pare antes do seu próprio peão. Se houver uma peça inimiga que você pode capturar, conte a casa dela e pare."
+  },
+  {
+   "id": "find-a-way-around",
+   "title": "Encontre outro caminho",
+   "narration": "Meus peões bloqueiam o caminho mais rápido, e eu não posso pular. Encontre outro jeito de chegar à bandeira."
+  },
+  {
+   "id": "capture-drill",
+   "title": "Capture!",
+   "narration": "Eu capturo indo até a casa de uma peça inimiga. Só uma destas está ao meu alcance. Capture!"
+  },
+  {
+   "id": "grab-the-bishop",
+   "title": "Ganhe o bispo de graça",
+   "prompt": "Ninguém está defendendo o bispo preto. Capture-o com a torre.",
+   "hint": "Olhe para cima, pela coluna a.",
+   "success": "A coluna a estava livre até a6, então a torre subiu e capturou o bispo. Nada pode recapturar a torre.",
+   "narration": "Olhe que presente. O bispo preto está na mesma coluna que a sua torre, e ninguém o protege. Suba com a torre e capture!"
+  },
+  {
+   "id": "pick-the-safe-capture",
+   "title": "Qual captura é segura?",
+   "prompt": "Sua torre pode capturar duas peças, mas só uma dessas capturas é segura. Qual?",
+   "hint": "Veja ao lado de qual peça está o rei preto.",
+   "success": "O bispo de h4 não tinha defensor, então você o ganhou de graça. Capturar o cavalo de d7 teria custado a sua torre, porque o rei preto está bem ao lado dele.",
+   "narration": "Agora, cuidado. Sua torre pode capturar o cavalo ou o bispo, mas um deles está protegido. Se você capturar uma peça protegida, vai perder a torre logo em seguida. Encontre a peça que está de graça."
+  },
+  {
+   "id": "rook-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Há um peão branco em c4, bem ao lado da torre branca. A torre consegue chegar à casa a4?",
+   "options": [
+    {
+     "text": "Não, o peão de c4 está no caminho",
+     "why": "A torre nunca pula. Uma peça da sua própria cor bloqueia totalmente a passagem."
+    },
+    {
+     "text": "Sim, a torre pode pular as próprias peças",
+     "why": "Só o cavalo pode pular. A torre tem que parar quando o caminho está bloqueado."
+    },
+    {
+     "text": "Sim, mas só se capturar o peão primeiro",
+     "why": "Você nunca pode capturar as próprias peças. O peão simplesmente bloqueia o caminho."
+    }
+   ],
+   "narration": "Última pergunta. Meu próprio peão está bem ao meu lado, em c4. Eu consigo passar por ele e chegar à casa a4? Pense no que você acabou de aprender."
+  }
+ ]
+}

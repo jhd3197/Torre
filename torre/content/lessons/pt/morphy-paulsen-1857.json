@@ -1,0 +1,93 @@
+{
+ "title": "Morphy contra Paulsen",
+ "summary": "Nova York, 1857: aos vinte anos, Morphy entrega a dama por um bispo e sai à caça do rei branco com uma torre e um bispo.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "new-york-1857",
+   "title": "Nova York, 1857",
+   "text": "Em 1857, os melhores jogadores dos Estados Unidos se reúnem em Nova York para o primeiro Congresso Americano de Xadrez. Quem vence é Paul Morphy, vinte anos, de Nova Orleans. Esta partida é do match final contra Louis Paulsen, um jogador cuidadoso e paciente. Você fica do lado das pretas, no lugar de Morphy.",
+   "narration": "Nova York, 1857. O jovem Paul Morphy enfrenta Louis Paulsen na final do primeiro Congresso Americano de Xadrez. Você joga de pretas, no lugar de Morphy. Fique de olho na dama dele: ela não vai durar muito no tabuleiro."
+  },
+  {
+   "id": "the-game",
+   "title": "Paulsen – Morphy, Nova York 1857",
+   "text": "Morphy deixa um peão para trás para pôr as peças em jogo depressa e depois instala a dama bem no fundo do campo das brancas. Quando Paulsen tenta trocá-la, Morphy tem uma ideia muito maior. A partida para nos lances-chave de Morphy: encontre cada um.",
+   "notes": [
+    {
+     "text": "6...Te8: Morphy abre mão do peão de e5 e prefere pôr a torre na coluna e, que está aberta. Ele quer tempo e linhas abertas, não peões."
+    },
+    {
+     "text": "10...Txe4: o peão está de volta, e todas as peças pretas estão ativas."
+    },
+    {
+     "text": "12...Dd3! A dama se instala em d3. Ela bloqueia o peão branco da coluna d, e o bispo de c1 e a torre de a1 ficam com dificuldade para sair."
+    },
+    {
+     "text": "17.Da6: a dama de Paulsen ataca a dama de Morphy em d3. Quase todo mundo trocaria as damas ou recuaria."
+    },
+    {
+     "text": "18.gxf3: Paulsen tem que capturar, e o rei dele perde o peão de g2, que servia de abrigo."
+    },
+    {
+     "text": "22...Bg2+: o bispo dança em volta do rei, xeque atrás de xeque, enquanto a dama e as torres brancas assistem lá da ala da dama."
+    },
+    {
+     "text": "24...Bxf2: o outro bispo entra no ataque, e agora a dama branca precisa voltar correndo para defender."
+    },
+    {
+     "text": "25...Bxf1: Morphy captura a dama. Ele já recuperou mais do que entregou."
+    }
+   ],
+   "narration": "Morphy desenvolve rápido e põe a dama bem no meio da posição das brancas. Quando Paulsen tentar expulsá-la, prepare-se: é você quem vai encontrar os lances-chave de Morphy.",
+   "guesses": [
+    {
+     "prompt": "A dama de Paulsen ataca a sua. Morphy não troca nem recua. O que ele joga?",
+     "hint": "O bispo de f3 é a única peça que protege o rei branco. O que acontece se ele sumir?",
+     "why": "17...Dxf3!! Morphy entrega a dama por um bispo. Depois de 18.gxf3, o rei branco fica sem peão à sua frente na coluna g, e a torre e o bispo das pretas podem atacá-lo com xeque atrás de xeque."
+    },
+    {
+     "prompt": "Paulsen capturou a dama. Comece o ataque ao rei exposto.",
+     "hint": "A coluna g acabou de se abrir. Que peça pode usá-la para dar xeque?",
+     "why": "18...Tg6+ aproveita na hora a coluna g aberta. O rei tem que se esconder no canto, em h1."
+    },
+    {
+     "prompt": "O rei está no canto. Traga mais uma peça, já com ameaça.",
+     "hint": "Seu bispo de casas claras pode chegar a uma casa perto do rei branco.",
+     "why": "19...Bh3! O bispo está a caminho de g2. De lá ele dá xeque no rei e, quando sai, abre o xeque da torre de g6. A dama e as torres brancas estão longe demais para ajudar."
+    },
+    {
+     "prompt": "Com 28.d4, Paulsen abre caminho para o bispo de c1 atacar a sua torre de h6. Morphy não move a torre. O que ele joga?",
+     "hint": "O bispo ataca h6 por uma diagonal. Alguma das suas peças pode entrar no caminho?",
+     "why": "28...Be3! O bispo fecha a diagonal, a torre de h6 fica a salvo e as torres ameaçam invadir por h2. Paulsen abandona."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Uma dama por um rei exposto",
+   "text": "Morphy entrega a dama por um bispo, mas Paulsen nunca chega a aproveitar o material a mais. A troca escancara o rei branco, e a torre e o bispo que sobram fazem o trabalho de um exército inteiro. Material a mais só ajuda se essas peças conseguem chegar à luta, e a dama e as torres de Paulsen estão presas na ala da dama.",
+   "narration": "O sacrifício da dama não tem nada a ver com material. Ele abre o rei branco, e a torre e o bispo de Morphy fazem o resto, enquanto as peças a mais das brancas ficam longe de tudo."
+  },
+  {
+   "id": "quiz",
+   "title": "Por que deu certo",
+   "question": "Por que Morphy pode se dar ao luxo de entregar a dama por um bispo?",
+   "options": [
+    {
+     "text": "O rei branco perde a proteção dos peões, e a dama e as torres brancas estão longe demais para ajudar",
+     "why": "Exatamente. A torre e o bispo de Morphy chegam ao rei muito antes de as peças maiores das brancas conseguirem voltar."
+    },
+    {
+     "text": "A dama de Paulsen ia ficar encurralada de qualquer jeito",
+     "why": "Nada disso. A dama de Paulsen em a6 está perfeitamente segura. Morphy entrega a própria dama de propósito."
+    },
+    {
+     "text": "No meio-jogo, um bispo vale tanto quanto uma dama",
+     "why": "Uma dama vale cerca de três bispos. O que Morphy recebe em troca é ataque, não material."
+    }
+   ],
+   "narration": "Uma pergunta: por que Morphy pode se dar ao luxo de entregar a dama?"
+  }
+ ]
+}

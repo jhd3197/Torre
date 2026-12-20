@@ -1,0 +1,53 @@
+{
+ "title": "Cadeias de peões",
+ "summary": "Peões que se protegem em uma linha diagonal. Aprenda a atacar a cadeia pela base e a jogar no lado para onde ela aponta.",
+ "unit": "Estrutura de peões",
+ "steps": [
+  {
+   "id": "what-is-a-chain",
+   "title": "Cabeça e base",
+   "text": "Nesta posição da Defesa Francesa, os peões brancos em d4 e e5 formam uma cadeia: d4 protege e5. As pretas também têm uma cadeia, com e6 protegendo d5. O peão da frente é a cabeça da cadeia, e o de trás é a base. A cabeça está protegida, mas a base não tem nenhum peão atrás dela. Por isso ela é o ponto fraco da cadeia.",
+   "narration": "Peões que se protegem em diagonal formam uma cadeia. O peão da frente é a cabeça, e o de trás é a base. O segredo é este: nenhum peão protege a base, então é ali que você ataca."
+  },
+  {
+   "id": "attack-the-base",
+   "title": "Ataque a base",
+   "text": "Veja a demonstração lance a lance. As pretas atacam a base da cadeia branca com o peão da coluna c e depois juntam mais peças contra d4: o cavalo em c6 e a dama em b6. Se d4 cair, o peão em e5 perde o apoio e a cadeia inteira balança. As brancas gastam lances para segurar d4 com c3 e o cavalo.",
+   "narration": "Veja as pretas irem atrás da base. O peão da coluna c ataca d4. [move] As brancas reforçam. [move] O cavalo entra no ataque. [move] As brancas trazem o cavalo também. [move] E a dama se junta à pressão. [move] Se a base cai, a cabeça em e5 fica pendurada, então as brancas precisam se esforçar de verdade para defendê-la."
+  },
+  {
+   "id": "which-side",
+   "title": "Jogue para onde sua cadeia aponta",
+   "text": "Nesta estrutura da Defesa Índia do Rei, as cadeias estão travadas. A cadeia branca e4-d5 aponta para a ala da dama, onde as brancas têm mais espaço, então elas atacam ali com o peão da coluna c, contra a base preta em d6. A cadeia preta d6-e5 aponta para a ala do rei, então as pretas avançam o peão da coluna f contra a base branca em e4 e atacam o rei. Cada lado joga na ala para onde sua cadeia aponta.",
+   "narration": "Aqui vai uma regra prática. Uma cadeia de peões aponta como uma flecha, e em geral você ataca no lado para onde ela aponta. A cadeia branca aponta para a ala da dama, então as brancas avançam o peão da coluna c. A preta aponta para a ala do rei, então as pretas avançam o peão da coluna f."
+  },
+  {
+   "id": "kings-attack-the-base",
+   "title": "O rei ataca a base",
+   "prompt": "Os dois reis vão correr para capturar a base do outro lado. Escolha o caminho mais rápido e vença a corrida.",
+   "hint": "A base preta está em e6. Seu rei precisa chegar a ela pelo lado, passando por f6.",
+   "success": "Seu rei capturou a base em e6 enquanto o rei preto capturava a de d4. Mas agora seu peão da coluna e está livre para correr, com seu rei bem ao lado, e vai virar dama primeiro.",
+   "narration": "Neste final, cada rei quer devorar a base da cadeia inimiga. A base preta está em e6, então pegue o caminho mais curto até lá, dando a volta por f6. Chegue primeiro e ninguém mais segura seu peão da coluna e."
+  },
+  {
+   "id": "which-break",
+   "title": "Teste o que aprendeu",
+   "question": "As pretas querem minar a cadeia branca d4-e5. Que lance de peão ataca a base?",
+   "options": [
+    {
+     "text": "O peão da coluna c para c5, atacando d4",
+     "why": "d4 é a base: nenhum peão a protege e, se ela cair, e5 perde o apoio."
+    },
+    {
+     "text": "O peão da coluna f para f6, atacando e5",
+     "why": "Isso ataca a cabeça, que ainda está protegida por d4. Pode ser útil mais tarde, mas a base é o alvo clássico."
+    },
+    {
+     "text": "O peão da coluna h para h5",
+     "why": "Isso não faz nada contra a cadeia branca."
+    }
+   ],
+   "narration": "Pergunta final. As pretas querem minar a cadeia branca. Que lance de peão ataca a base, o único elo que nenhum peão protege? Ótimo trabalho!"
+  }
+ ]
+}

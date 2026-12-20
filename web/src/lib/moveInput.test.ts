@@ -48,3 +48,9 @@ test('Spanish piece letters: C for the knight, D for the queen, R for the king',
   expect(typedMove(promoting, 'e8=T', 'es')).toBe('e7e8r');
   expect(typedMove(promoting, 'Rd1', 'es')).toBe('e1d1');
 });
+
+test('Portuguese piece letters: B stays the bishop', () => {
+  expect(typedMove(POSITION, 'Cxe5', 'pt')).toBe('f3e5');
+  expect(typedMove(POSITION, 'De2', 'pt')).toBe('d1e2');
+  expect(typedMove(POSITION, 'Bxf7', 'pt')).toBe('c4f7');
+});

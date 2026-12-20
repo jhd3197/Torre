@@ -1,0 +1,55 @@
+{
+ "title": "O esquema Colle",
+ "summary": "d4, Cf3, e3, Bd3, Cbd2, c3 e roque: um esquema discreto com uma ideia nada discreta, o avanço e3-e4.",
+ "unit": "Sistema Colle",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Monte o esquema",
+   "text": "O Sistema Colle leva o nome do jogador belga Edgar Colle, que o usava nos anos 1920. As brancas jogam peão para d4, cavalo para f3, peão para e3, bispo para d3, o outro cavalo para d2, peão para c3 e rocam. Parece o Londres, com uma grande diferença: o bispo em c1 fica no lugar, atrás do peão em e3.",
+   "narration": "Conheça o Sistema Colle. Peão para d4. [move] As pretas respondem d5. [move] Cavalo para f3. [move] O cavalo preto também sai. [move] Peão para e3. [move] As pretas jogam e6. [move] Bispo para d3. [move] As pretas avançam c5. [move] Peão para c3. [move] Cavalo para c6. [move] O outro cavalo para d2. [move] Bispo para d6. [move] As brancas rocam. [move] E as pretas também. [move] É como o Londres, só que o bispo de casas escuras fica no lugar por enquanto."
+  },
+  {
+   "id": "the-point",
+   "title": "Tudo aponta para e4",
+   "text": "Por que deixar o bispo em c1? Porque o esquema inteiro é feito para avançar o peão para e4. O cavalo em d2 e o bispo em d3 apoiam essa casa. Quando e4 acontece, o centro se abre, o bispo em c1 finalmente pode sair, e o bispo em d3 fica com a visão livre para h7.",
+   "narration": "Mas por que deixar o bispo preso em c1? Porque o Colle tem uma grande ideia: avançar o peão de e3 para e4. [move] Seu cavalo e seu bispo já apoiam esse lance, e agora tudo se abre."
+  },
+  {
+   "id": "recapture",
+   "title": "Recapture do jeito certo",
+   "prompt": "As pretas capturaram em e4. Recapture com a peça certa.",
+   "hint": "Seu bispo em d3 é seu melhor atacante. Há outra peça que pode recapturar?",
+   "success": "Capturar em e4 com o cavalo mantém o bispo em d3 mirando h7 e leva o cavalo para o centro. Se você captura com o bispo, as pretas podem trocar sua melhor peça de ataque.",
+   "narration": "Você avançou o peão para e4 e as pretas o capturaram. Duas das suas peças podem recapturar. Escolha a que mantém seu bispo atacante na diagonal dele."
+  },
+  {
+   "id": "fork",
+   "title": "Quando as pretas demoram",
+   "prompt": "As pretas ignoraram seu peão em e4. Avance-o de novo e ganhe material.",
+   "hint": "Em e5, um peão ataca d6 e f6.",
+   "success": "e5 dá um garfo no bispo e no cavalo. As pretas podem entregar o bispo por um peão, mas mesmo assim ficam com uma peça a menos em troca de um peão.",
+   "narration": "As pretas deixaram seu peão em paz em e4. Avance-o mais uma casa e veja quais duas peças pretas ele ataca ao mesmo tempo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual é a ideia principal do esquema Colle?",
+   "options": [
+    {
+     "text": "Preparar o avanço do peão de e3 para e4",
+     "why": "Sim. O cavalo em d2 e o bispo em d3 apoiam e4, e o avanço abre o centro para suas peças."
+    },
+    {
+     "text": "Tirar cedo o bispo de c1",
+     "why": "Esse é o Londres. No Colle, o bispo espera em c1 até e4 abrir o caminho."
+    },
+    {
+     "text": "Atacar na ala da dama com a4 e b4",
+     "why": "O jogo do Colle é no centro e na ala do rei, com e4."
+    }
+   ],
+   "narration": "Última pergunta. Qual é a grande ideia por trás do Colle? Essa você sabe. Muito bem!"
+  }
+ ]
+}

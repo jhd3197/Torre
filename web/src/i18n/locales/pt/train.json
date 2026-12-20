@@ -1,0 +1,84 @@
+{
+ "personal": "Seus problemas · {{total}} novos",
+ "byTheme": "Problemas por tema",
+ "reviewMove": "Analisar {{move}}",
+ "page": {
+  "label": "Treine com seus erros"
+ },
+ "counts": {
+  "due": "Para rever",
+  "newToday": "Novas hoje",
+  "learned": "Aprendidas",
+  "ofTotal": "de {{total}}",
+  "mastered": "Corrigidas"
+ },
+ "tryAgain": "Tentar de novo",
+ "loading": "Carregando seus exercícios…",
+ "done": {
+  "title": "Tudo em dia",
+  "nextReview": "Sua próxima revisão é {{when}}.",
+  "comeBack": "Volte amanhã para ver novas posições.",
+  "newWaiting_one": " Há {{count}} posição nova esperando; você recebe {{perDay}} por dia.",
+  "newWaiting_other": " Há {{count}} posições novas esperando; você recebe {{perDay}} por dia."
+ },
+ "empty": {
+  "title": "Nenhum exercício ainda",
+  "body": "Os erros e erros graves das suas partidas analisadas viram exercícios aqui. Analise suas partidas para montar a coleção."
+ },
+ "why": {
+  "best": "É a escolha do motor.",
+  "mate": "Xeque-mate.",
+  "good": "Também é bom. O motor preferia {{move}}."
+ },
+ "source": "contra {{opponent}} · {{date}} · lance {{move}}",
+ "unknownOpponent": "Desconhecido",
+ "prompt": {
+  "whiteToMove": "<strong>As brancas jogam.</strong> Seu lance aqui não foi bom ({{class}}). Encontre um melhor.",
+  "blackToMove": "<strong>As pretas jogam.</strong> Seu lance aqui não foi bom ({{class}}). Encontre um melhor.",
+  "noEngine": " Instale o Stockfish para conferir suas respostas.",
+  "lessonWhite": "<strong>As brancas jogam.</strong> Você resolveu isto em uma lição. Encontre o lance de novo.",
+  "lessonBlack": "<strong>As pretas jogam.</strong> Você resolveu isto em uma lição. Encontre o lance de novo.",
+  "mateWhite_one": "<strong>As brancas jogam.</strong> Você tinha mate em um aqui e não viu. Encontre esse mate.",
+  "mateWhite_other": "<strong>As brancas jogam.</strong> Você tinha um mate forçado em {{count}} aqui e deixou escapar. Encontre o primeiro lance.",
+  "mateBlack_one": "<strong>As pretas jogam.</strong> Você tinha mate em um aqui e não viu. Encontre esse mate.",
+  "mateBlack_other": "<strong>As pretas jogam.</strong> Você tinha um mate forçado em {{count}} aqui e deixou escapar. Encontre o primeiro lance."
+ },
+ "verdict": {
+  "correct": "<strong>{{move}}</strong>, certo! {{why}}",
+  "missedAn": "<strong>{{move}}</strong> ainda não é o ideal ({{verdict}}). O melhor era <best>{{best}}</best>.",
+  "missedA": "<strong>{{move}}</strong> não é bom ({{verdict}}). O melhor era <best>{{best}}</best>."
+ },
+ "detail": "Na partida, você jogou {{played}}. Esta posição volta {{when}}.",
+ "actions": {
+  "next": "Próxima posição",
+  "replay": "Rever a partida",
+  "lesson": "Abrir a lição"
+ },
+ "modes": {
+  "label": "Modos de treino",
+  "openings": "Repertório de aberturas",
+  "endgames": "Treino de finais",
+  "lessonsOnly": "Revisar só as lições",
+  "everything": "Revisar tudo"
+ },
+ "today": {
+  "title_one": "Hoje: {{count}} coisa para corrigir",
+  "title_other": "Hoje: {{count}} coisas para corrigir",
+  "allDone": "Os erros de hoje estão corrigidos",
+  "steps": {
+   "drills": "Posições das suas partidas",
+   "reviews": "Problemas para refazer",
+   "mine": "Novos problemas das suas partidas"
+  },
+  "left_one": "falta {{count}}",
+  "left_other": "faltam {{count}}",
+  "go": "Começar",
+  "drillsDone": "Por hoje é só.",
+  "drillsNone": "Nada ainda. Suas partidas analisadas vão aparecer aqui.",
+  "reviewsDone": "Nada para hoje. Os problemas que você erra voltam aqui.",
+  "mineDone": "Por hoje é só.",
+  "mineNone": "Nada ainda. A análise tira estes problemas das suas partidas."
+ },
+ "lessonSource": "Revisão da lição {{title}}",
+ "lessonDetail": "Este exercício volta {{when}}. Cada vez que você resolve, ele demora mais para voltar."
+}

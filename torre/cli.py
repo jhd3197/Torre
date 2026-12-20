@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 import torre
-from torre import paths
+from torre import paths, translations
 
 ROOT = paths.REPO
 
@@ -88,7 +88,7 @@ def parser():
 
     coach = commands.add_parser('coach', parents=[common], help='print your coaching brief as JSON')
     coach.add_argument('--ask', action='store_true', help='ask the configured AI model and cache its advice')
-    coach.add_argument('--lang', choices=('en', 'es'), default='en')
+    coach.add_argument('--lang', choices=translations.LANGS, default='en')
     coach.add_argument('--model', help='Prompture model override; requires --ask')
     coach.add_argument('--force', action='store_true', help='refresh cached advice; requires --ask')
     coach.set_defaults(handler=run_coach)
@@ -96,7 +96,7 @@ def parser():
     narrate = commands.add_parser('narrate', parents=[common], help="record the coach's voice packs with a local Kokoro server",
                                   description="Record the coach's voice packs with Kokoro, loudness-normalized with ffmpeg, "
                                               'into dist/voice (run from a source checkout).')
-    narrate.add_argument('--lang', default='en', choices=('en', 'es'))
+    narrate.add_argument('--lang', default='en', choices=translations.LANGS)
     narrate.add_argument('--gender', default='female', choices=('female', 'male'), help='the female or the male coach voice')
     narrate.add_argument('--voice', help='Kokoro voice (default: the coach voice for the language and gender)')
     narrate.add_argument('--base-url', help='Kokoro API (default: KOKORO_URL or http://127.0.0.1:8880/v1)')

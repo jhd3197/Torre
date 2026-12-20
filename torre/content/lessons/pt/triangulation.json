@@ -1,0 +1,54 @@
+{
+ "title": "Triangulação",
+ "summary": "Passe a vez para o adversário: dê uma volta com o rei em um pequeno triângulo e retorne à mesma casa, agora com o outro lado para jogar.",
+ "steps": [
+  {
+   "id": "who-moves",
+   "title": "Ah, se fosse a vez das pretas",
+   "text": "O rei preto em b7 está muito apertado. Os peões brancos controlam c7 e b6, e o rei branco controla c6. Se for a vez das pretas, o rei tem que recuar e deixar o rei branco entrar, rumo ao peão de a6 ou dando a volta até d7. Isso é zugzwang: as pretas estariam bem se pudessem passar a vez.",
+   "narration": "Veja como o rei preto está apertado. Os peões tiram dele c7 e b6, e o rei branco vigia c6. Se as pretas tiverem que jogar aqui, o rei precisa recuar, e o rei branco entra. O problema é que, nesta lição, a vez é das brancas."
+  },
+  {
+   "id": "lose-a-move",
+   "title": "Perca um tempo",
+   "prompt": "As brancas jogam, e só um lance ganha. Comece um triângulo.",
+   "hint": "Você quer voltar a d5 em três lances. A primeira ponta do seu triângulo fica ao lado de d5 e ameaça entrar em b6.",
+   "success": "Rei para c5, a primeira ponta do triângulo. Qualquer outro lance deixa o rei preto chegar a c6 e ganhar o seu peão de d6.",
+   "narration": "O truque é este. Você não pode passar a vez, mas o seu rei pode dar a volta em um pequeno triângulo e retornar para casa. O rei preto está apertado demais para fazer o mesmo. Dê o primeiro passo."
+  },
+  {
+   "id": "the-triangle",
+   "title": "A volta no triângulo",
+   "text": "Passe a demonstração lance a lance. O rei branco sai de d5, passa por c5 e d4 e volta a d5: três lances. O rei preto precisa continuar defendendo b6, então só pode ir para a7 e voltar. O tabuleiro fica exatamente como no início, mas agora é a vez das pretas, e elas estão em zugzwang.",
+   "narration": "Observe o triângulo. O rei branco vai para c5. [move] O rei preto está ocupado demais na defesa para imitá-lo, então só vai para o lado. [move] Depois, d4. [move] O rei preto volta. [move] E de novo em casa, em d5. [move] A mesma posição, mas agora as pretas têm que jogar, e isso perde."
+  },
+  {
+   "id": "another-triangle",
+   "title": "Encontre de novo",
+   "prompt": "Se fosse a vez das pretas, elas perderiam. Mas as brancas jogam. Encontre o único lance que ganha.",
+   "hint": "Não vá direto para cima dos peões. Dê um passo para o lado, para depois voltar a e5 com a vez das pretas, sem tirar o olho de c6.",
+   "success": "Rei para d5. Dali ele também mira c6, então o rei preto precisa continuar defendendo essa casa, e as brancas podem voltar a e5 com a vez das pretas. Qualquer outro lance de rei deixa o rei preto chegar a d6, e o peão de e6 cai.",
+   "narration": "A mesma ideia, com outros peões. As pretas perderiam se tivessem que jogar, então entregue a vez a elas. Primeiro, um passo para o lado."
+  },
+  {
+   "id": "why-triangle",
+   "title": "Teste o que aprendeu",
+   "question": "Por que a triangulação só funciona quando o rei que defende está apertado?",
+   "options": [
+    {
+     "text": "Se ele também tivesse espaço para um triângulo, poderia imitar você e devolver a vez",
+     "why": "A triangulação só ganha um tempo quando o outro rei não consegue dar a mesma volta de três passos."
+    },
+    {
+     "text": "Porque um rei apertado não pode dar xeque",
+     "why": "Xeques não têm nada a ver com isso. O que importa é de quem é a vez."
+    },
+    {
+     "text": "Ela funciona em qualquer posição com reis",
+     "why": "Em um tabuleiro aberto, os dois reis podem triangular, e ninguém ganha nada com isso."
+    }
+   ],
+   "narration": "Última pergunta. Por que o truque do triângulo só funciona quando o outro rei está apertado? Responda a esta e você terá entendido uma das ideias mais profundas dos finais de peões. Trabalho magnífico!"
+  }
+ ]
+}

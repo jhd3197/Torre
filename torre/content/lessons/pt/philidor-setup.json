@@ -1,0 +1,55 @@
+{
+ "title": "O esquema Philidor",
+ "summary": "Responda a 1.e4 e5 2.Cf3 com ...d6: uma muralha sólida em torno de e5, e depois ...Cf6, ...Be7, roque e ...c6.",
+ "unit": "Defesa Philidor",
+ "steps": [
+  {
+   "id": "the-move",
+   "title": "Peão em d6",
+   "text": "O cavalo branco de f3 ataca seu peão de e5. Na Defesa Philidor, você o protege com o peão da dama: 2...d6. O nome vem de François-André Danican Philidor, o melhor enxadrista do século XVIII, que também foi um compositor de óperas de sucesso. O lance é sólido: seu peão de e5 está seguro, e seu bispo de casas claras pode sair.",
+   "narration": "Peão em e4. [move] Peão em e5. [move] O cavalo branco ataca seu peão de e5. [move] E você o protege com calma, com o peão da dama. [move] Esta é a Defesa Philidor, que leva o nome de François-André Philidor, o melhor enxadrista do século dezoito e também compositor de óperas."
+  },
+  {
+   "id": "the-wall",
+   "title": "Construa a muralha",
+   "text": "Este é o plano de sempre. Um cavalo vai para f6 para atacar e4, o outro vai para d7 para defender e5 mais uma vez, o bispo vai para e7, e você faz o roque. Depois, o peão em c6 libera a casa c7 para a dama e prepara ...b5 ou ...d5 para mais tarde. Não é chamativo, mas suas peças ficam unidas e e5 se mantém de pé.",
+   "narration": "Esta é a muralha Philidor. As brancas jogam peão em d4. [move] Cavalo em f6. [move] Cavalo em c3. [move] O outro cavalo em d7, para defender e5 mais uma vez. [move] Bispo em c4. [move] Bispo em e7. [move] As brancas fazem o roque. [move] Você também. [move] Torre em e1. [move] E peão em c6. [move] Suas peças ficam ombro a ombro, e e5 não cai."
+  },
+  {
+   "id": "win-it-back",
+   "title": "As brancas capturam em e5",
+   "prompt": "As brancas capturaram em e5. Recupere um peão agora mesmo e depois salve seu cavalo.",
+   "hint": "Seu cavalo de f6 também pode capturar um peão. Se a dama branca atacar o cavalo, recue para uma casa segura.",
+   "success": "Cxe4 recupera o peão e, quando a dama ataca o cavalo, Cc5 o leva para uma casa segura. O material está igual, e suas peças estão prontas para entrar em jogo.",
+   "narration": "As brancas capturaram seu peão de e5. Não se assuste e não recapture com o peão da coluna d. Em vez disso, seu cavalo pode capturar o peão branco da coluna e. Se ele for atacado, vai para uma casa segura."
+  },
+  {
+   "id": "be7-guards-g5",
+   "title": "O cavalo pula cedo demais",
+   "prompt": "O cavalo branco pulou para g5 para mirar em f7. Castigue esse lance.",
+   "hint": "Qual das suas peças já está olhando para g5?",
+   "success": "Seu bispo em e7 controla g5, então o cavalo estava simplesmente pendurado. Mais um motivo para ...Be7 fazer parte do esquema Philidor.",
+   "narration": "O cavalo branco saltou para g5 para atacar f7. Mas olhe o seu bispo em e7. Ele já está vigiando essa casa."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O que o peão em d6 faz na Defesa Philidor?",
+   "options": [
+    {
+     "text": "Protege o peão de e5 e abre caminho para o bispo de casas claras",
+     "why": "Exatamente. O peão de e5 está seguro, e seu bispo de c8 já pode sair."
+    },
+    {
+     "text": "Ataca o peão branco de e4",
+     "why": "Um peão em d6 ataca c5 e e5, não e4. Quem ataca e4 é o cavalo de f6."
+    },
+    {
+     "text": "Prepara o roque grande",
+     "why": "Quem joga a Philidor costuma fazer o roque pequeno, depois de ...Cf6 e ...Be7."
+    }
+   ],
+   "narration": "Última pergunta. O que esse peãozinho em d6 está fazendo por você? Essa você sabe. Que belo trabalho!"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "title": "O esquema do Londres",
+ "summary": "d4, Bf4, e3, Cf3, c3, Bd3, Cbd2: um esquema tranquilo que você pode jogar contra quase tudo.",
+ "unit": "Sistema Londres",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Um esquema para todas as partidas",
+   "text": "O Sistema Londres é mais um esquema do que uma lista de variantes: peão em d4, bispo em f4, peão em e3, cavalo em f3, peão em c3, bispo em d3 e o outro cavalo em d2. Dá para jogar contra quase qualquer resposta das pretas. Costuma-se dizer que o nome vem do torneio de Londres de 1922, depois do qual jogadores fortes passaram a adotá-lo. Avance lance a lance e veja um começo de partida típico.",
+   "narration": "Boas-vindas ao Sistema Londres! Aqui você não precisa decorar um monte de variantes, e sim conhecer um esquema. Peão em d4. [move] As pretas respondem com d5. [move] O bispo sai para f4. [move] O cavalo das pretas entra em jogo. [move] Peão em e3. [move] As pretas jogam e6. [move] Cavalo em f3. [move] As pretas avançam c5. [move] Peão em c3. [move] Cavalo em c6. [move] O outro cavalo vai para d2. [move] Bispo em d6. [move] Seu bispo recua para g3. [move] As pretas rocam. [move] E bispo em d3. [move] Pronto, todas as peças brancas encontraram seu lugar."
+  },
+  {
+   "id": "the-pyramid",
+   "title": "A pirâmide",
+   "text": "Os peões de c3, d4 e e3 formam uma pirâmide. O peão de d4 fica no topo, com duas defesas, e as rupturas das pretas não conseguem derrubá-lo. Atrás da pirâmide, cada peça tem uma tarefa simples: o cavalo de f3 e o bispo de g3 vigiam e5, e o bispo de d3 mira h7. Muita gente que joga o Londres também faz h3 em algum momento: assim o bispo sempre pode recuar para h2 e as peças pretas não podem usar g4.",
+   "narration": "Olhe os peões em c3, d4 e e3. Essa é a pirâmide, e o peão de d4, lá no topo, tem duas defesas, então é muito difícil derrubá-lo. Atrás dela, o cavalo e o bispo de casas escuras ficam de olho na casa e5, e o outro bispo aponta para h7."
+  },
+  {
+   "id": "bishop-first",
+   "title": "Por que o bispo sai antes de e3",
+   "text": "Aqui as brancas jogaram e3 cedo demais. O bispo de c1 ficou preso: o caminho dele até f4 passa por e3, e só sobrou a casa d2, atrás dos próprios peões. No Londres, a ordem é tudo: primeiro o bispo em f4, enquanto o caminho está livre, e só depois o peão em e3 para apoiar d4.",
+   "narration": "Veja por que a ordem importa. As brancas avançaram primeiro o peão do rei, e agora o bispo de c1 está preso atrás dos próprios peões. No Londres, a gente sempre coloca o bispo em f4 primeiro, e só depois joga e3."
+  },
+  {
+   "id": "block-the-check",
+   "title": "Bloqueie com um lance útil",
+   "prompt": "O bispo das pretas dá xeque. Bloqueie com um lance que combine com o seu esquema.",
+   "hint": "Um lance de peão que faz parte da pirâmide pode bloquear na casa certa e atacar o bispo.",
+   "success": "c3 bloqueia o xeque, ataca o bispo e monta a pirâmide, tudo em um lance. Cavalo em d2 também é um bom lance do esquema.",
+   "narration": "O bispo das pretas dá xeque no seu rei. Calma, não precisa mover o rei. Encontre um bloqueio que também seja um lance que você já queria jogar."
+  },
+  {
+   "id": "punish-e5",
+   "title": "As pretas rompem cedo demais",
+   "prompt": "As pretas avançaram um peão para e5, uma casa que as suas peças vigiam. Faça-as pagar por isso.",
+   "hint": "Capture em e5 com o peão e veja o que ele ataca em seguida.",
+   "success": "dxe5 ataca o bispo de d6 e o cavalo de f6 ao mesmo tempo. As pretas recapturam em e5, mas depois das trocas nessa casa ficam com uma peça inteira a menos.",
+   "narration": "As pretas avançaram o peão para e5, mas seu cavalo, seu bispo e seu peão de d4 vigiam essa casa. Capture com o peão e repare nas duas peças que ele ataca."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que quem joga o Londres coloca o bispo em f4 antes de jogar e3?",
+   "options": [
+    {
+     "text": "Depois de e3, o bispo de c1 ficaria preso atrás dos próprios peões",
+     "why": "Isso mesmo. Primeiro sai o bispo, enquanto o caminho está livre, e depois vem e3 para apoiar d4."
+    },
+    {
+     "text": "O bispo em f4 ataca o rei das pretas",
+     "why": "Ele mira a ala da dama e a casa e5, não o rei."
+    },
+    {
+     "text": "e3 é um lance ruim no Londres",
+     "why": "e3 faz parte da pirâmide. Só que vem depois que o bispo já saiu."
+    }
+   ],
+   "narration": "Última pergunta. Por que o bispo vai para f4 antes de o peão ir para e3? Se você acertar esta, já entendeu a alma do Londres. Mandou bem!"
+  }
+ ]
+}

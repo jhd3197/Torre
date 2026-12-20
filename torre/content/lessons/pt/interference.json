@@ -1,0 +1,48 @@
+{
+ "title": "Interferência",
+ "summary": "Coloque uma peça na linha entre um defensor e aquilo que ele defende. Com a linha cortada, a defesa deixa de funcionar.",
+ "steps": [
+  {
+   "id": "cut-the-line",
+   "title": "Corte a linha",
+   "text": "A torre preta de a8 impede que o peão vire dama, porque controla e8 pela última fileira. Torres, bispos e damas defendem de longe, e uma linha comprida pode ser cortada. Coloque uma peça entre o defensor e aquilo que ele defende, e a defesa se desliga. Isso é interferência.",
+   "narration": "A torre preta está defendendo e8 lá de longe, de a8. Defensores de longo alcance têm um ponto fraco: qualquer coisa colocada no meio os bloqueia. Encontre a casa entre a torre e e8, e o peão fica livre."
+  },
+  {
+   "id": "block-the-rook",
+   "title": "Bloqueie o defensor",
+   "prompt": "Corte a linha da torre preta até e8 e faça uma nova dama.",
+   "hint": "Sua torre pode chegar à oitava fileira, entre a8 e e8. O peão protege essa casa.",
+   "success": "Td8! corta a linha da torre até e8. Txd8 exd8=D não dá esperança às pretas e, depois de Rf6, você pode capturar a torre de a8 ou promover o peão.",
+   "narration": "Coloque a sua torre em d8. Ela bloqueia a linha da torre preta até e8 e, se a torre preta a captura, o seu peão retoma e vira dama. As pretas não conseguem segurar as duas coisas."
+  },
+  {
+   "id": "block-the-diagonal",
+   "title": "Bloqueie a diagonal",
+   "prompt": "Você quer dar mate em g7, mas a dama preta defende essa casa de b2. Resolva isso com um só lance.",
+   "hint": "Coloque uma peça protegida na grande diagonal, em uma casa que também controle g7.",
+   "success": "Be5! corta a linha da dama até g7 e, ao mesmo tempo, apoia o mate com Dg7. Se a dama capturar o bispo, a sua torre captura a dama.",
+   "narration": "Sua dama quer ir para g7, mas a dama preta defende essa casa de b2, e nenhuma peça sua apoia a sua dama. Coloque o bispo em e5, bem no caminho da dama preta. Agora o bispo apoia g7 e, se a dama preta capturar o bispo, a sua torre captura a dama."
+  },
+  {
+   "id": "interference-quiz",
+   "title": "Que peças podem ser cortadas?",
+   "question": "A interferência funciona contra que tipo de defensor?",
+   "options": [
+    {
+     "text": "Peças de longo alcance (torres, bispos, damas), que defendem ao longo de uma linha",
+     "why": "Só uma linha pode ser bloqueada. Reis e peões defendem casas bem ao lado deles, e cavalos saltam, então nada pode ficar no meio."
+    },
+    {
+     "text": "Cavalos",
+     "why": "O cavalo salta, então não dá para colocar nada entre ele e a casa que ele defende."
+    },
+    {
+     "text": "Peões",
+     "why": "O peão defende as casas na diagonal logo à frente dele, sem nenhum espaço para bloquear."
+    }
+   ],
+   "narration": "Última pergunta. A interferência funciona contra que tipo de defensor? Pense em quais peças defendem ao longo de uma linha. Você aprendeu uma ideia avançada hoje. Muito bem!"
+  }
+ ]
+}

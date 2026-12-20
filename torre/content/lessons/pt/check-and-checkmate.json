@@ -1,0 +1,108 @@
+{
+ "title": "Xeque e xeque-mate",
+ "summary": "Quando seu rei é atacado, você precisa salvá-lo. Aprenda as três formas de sair do xeque e como dar o xeque-mate que termina a partida.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "what-is-check",
+   "title": "O que é o xeque",
+   "text": "Quando uma peça ataca o rei, o rei está em xeque. Quem está em xeque precisa sair dele já no próximo lance: nenhum outro lance é permitido. Aqui a torre branca dá xeque pela oitava fileira.",
+   "narration": "Quando seu rei é atacado, isso se chama xeque. Você precisa resolver na hora. Não dá para ignorar e fazer outra coisa."
+  },
+  {
+   "id": "three-ways-card",
+   "title": "O que é xeque?",
+   "text": "Quando uma peça ataca o rei, o rei está em **xeque**. Você precisa sair dele na hora, de uma destas três formas:",
+   "points": [
+    {
+     "label": "Mover"
+    },
+    {
+     "label": "Bloquear"
+    },
+    {
+     "label": "Capturar"
+    }
+   ],
+   "narration": "Xeque quer dizer que o rei está sendo atacado. Só existem três saídas: mover o rei, bloquear o ataque ou capturar a peça que ataca."
+  },
+  {
+   "id": "three-ways-out",
+   "title": "Três saídas",
+   "prompt": "Você está em xeque. Pode mover o rei, bloquear com o bispo ou capturar a torre. Escolha a melhor saída.",
+   "hint": "Uma das saídas também ganha a torre das pretas.",
+   "success": "Capturar a peça que dá xeque costuma ser a melhor saída. Você escapou do xeque e ainda ganhou uma torre.",
+   "narration": "Há três formas de sair do xeque: mover o rei, bloquear o ataque ou capturar a peça que ataca. Aqui dá para fazer as três. Qual é a melhor?"
+  },
+  {
+   "id": "what-is-checkmate",
+   "title": "Xeque-mate",
+   "text": "Xeque-mate é um xeque sem saída. O rei não tem casa segura para ir, nada pode bloquear e a peça que ataca não pode ser capturada. Aqui os próprios peões pretos prendem o rei, e não há como parar o xeque da torre. O xeque-mate termina a partida.",
+   "narration": "Xeque-mate é um xeque sem escapatória. O rei não tem para onde fugir, ninguém pode bloquear e a peça que ataca não pode ser capturada. Esse é o objetivo do jogo inteiro."
+  },
+  {
+   "id": "which-is-mate",
+   "title": "Escolha o tabuleiro",
+   "question": "Qual deles é xeque-mate?",
+   "options": [
+    {
+     "text": "A",
+     "why": "Isso! O rei está em xeque e os próprios peões bloqueiam todas as casas de fuga."
+    },
+    {
+     "text": "B",
+     "why": "É xeque, mas o rei consegue escapar por h7."
+    },
+    {
+     "text": "C",
+     "why": "Nem xeque é! As pretas não têm nenhum lance legal, então é afogamento: empate."
+    },
+    {
+     "text": "D",
+     "why": "É xeque, mas ninguém defende a dama, então o rei simplesmente a captura."
+    }
+   ],
+   "narration": "Olhe os quatro tabuleiros. Só um deles é xeque-mate. Qual?"
+  },
+  {
+   "id": "back-rank-mate",
+   "title": "Seu primeiro xeque-mate",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "O rei das pretas está cercado pelos próprios peões. Ataque-o pela última fileira.",
+   "success": "Torre em d8 é xeque-mate. Os peões de f7, g7 e h7 prendem o próprio rei.",
+   "narration": "Agora é com você. O rei das pretas está escondido atrás dos peões, mas esses peões também são a prisão dele. Encontre o lance de torre que termina a partida."
+  },
+  {
+   "id": "queen-and-king-mate",
+   "title": "Dama e rei juntos",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "Seu rei já controla g7 e h7. Dê xeque pela oitava fileira.",
+   "success": "Dama em b8 é xeque-mate. A dama controla a última fileira inteira, e o seu rei vigia as casas de fuga.",
+   "narration": "Aqui o seu rei dá uma ajuda: ele vigia as casas na frente do rei das pretas. Entre com a dama dando xeque, numa casa onde ninguém possa pará-la."
+  },
+  {
+   "id": "check-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual lance deixa o seu rei em xeque?",
+   "options": [
+    {
+     "text": "O bispo captura o peão de a6",
+     "why": "Exato. O bispo ganha um peão, mas a torre continua atacando seu rei pela coluna e."
+    },
+    {
+     "text": "Rei em d1",
+     "why": "O rei sai da coluna da torre. Assim você escapa do xeque."
+    },
+    {
+     "text": "Bispo em e2",
+     "why": "O bispo bloqueia o ataque da torre. Seu rei está seguro."
+    },
+    {
+     "text": "O bispo captura a torre em e8",
+     "why": "Capturar a torre elimina a peça que ataca. O xeque acaba."
+    }
+   ],
+   "narration": "Siga o ataque da torre preta. Qual lance deixa o seu rei em xeque?"
+  }
+ ]
+}

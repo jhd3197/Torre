@@ -1,0 +1,63 @@
+{
+ "title": "Mate do pastor",
+ "summary": "O xeque-mate em quatro lances que todo iniciante encontra, como ele funciona e os lances simples que acabam com ele.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "aim-at-f7",
+   "title": "O alvo: f7",
+   "text": "O mate do pastor é a armadilha mais comum nas partidas de iniciantes. As brancas levam a dama para h5 e o bispo para c4, e os dois miram f7, a casa ao lado do rei preto que só o rei protege. Siga a demonstração para ver as pretas desenvolverem um cavalo, não perceberem a ameaça e perderem em quatro lances.",
+   "narration": "Conheça a armadilha mais famosa do xadrez. A dama branca sai para h5. [move] As pretas desenvolvem um cavalo. [move] O bispo entra em cena em c4. [move] Agora os dois miram uma casinha fraca, f7. As pretas não percebem e desenvolvem o outro cavalo. [move] A dama captura em f7. Xeque-mate! [move]"
+  },
+  {
+   "id": "spot-the-mate",
+   "title": "Do lado das brancas",
+   "prompt": "As pretas acabaram de jogar o cavalo para f6. Encontre o xeque-mate das brancas.",
+   "hint": "Conte as peças brancas que miram f7 e as peças pretas que defendem essa casa.",
+   "success": "Dama captura em f7 é mate. O bispo de c4 protege a dama, então o rei não pode capturá-la, e não sobra nenhuma casa de fuga.",
+   "narration": "Antes de aprender a defender, vamos ver a armadilha do lado das brancas. As pretas acabaram de colocar um cavalo em f6 e se esqueceram de f7. Encontre o xeque-mate."
+  },
+  {
+   "id": "stop-the-mate",
+   "title": "Impeça o mate",
+   "prompt": "Você joga com as pretas. Impeça o xeque-mate em f7.",
+   "hint": "Coloque algo no caminho da dama até f7 ou defenda f7 com mais uma peça.",
+   "success": "O peão em g6 bloqueia a diagonal da dama e ainda a ataca, então as brancas perdem tempo movendo a dama outra vez. Dama em e7 também funciona: defende f7 e mantém seguro o peão da coluna e.",
+   "narration": "Agora você joga com as pretas, e a dama e o bispo estão apontados para f7. Cavalo em f6 não resolve aqui, porque não bloqueia nada. Encontre um lance que realmente impeça o mate."
+  },
+  {
+   "id": "the-knight-blocks",
+   "title": "A dama volta",
+   "text": "Expulsa de h5, a dama branca costuma ir para f3 e mirar f7 de novo. Agora, sim, cavalo em f6 é a resposta perfeita: ele fica na coluna f, bem entre a dama e f7, e ao mesmo tempo desenvolve uma peça em direção ao centro.",
+   "narration": "A dama branca costuma voltar para f3, mirando f7 mais uma vez. [move] Desta vez, cavalo em f6 é perfeito. [move] Ele bloqueia o caminho da dama e desenvolve uma peça no mesmo lance."
+  },
+  {
+   "id": "punish-the-queen",
+   "title": "Castigue a dama passeadora",
+   "prompt": "A dama branca se move pela terceira vez para mirar f7 de novo. Faça as brancas pagarem por isso.",
+   "hint": "Um dos seus cavalos pode saltar para uma casa central de onde ataca a dama e um peão ao lado do rei branco.",
+   "success": "O cavalo em d4 ataca a dama e ameaça capturar em c2 com xeque, dando um garfo no rei e na torre de a1. As brancas gastaram três lances com a dama e agora precisam defender tudo ao mesmo tempo.",
+   "narration": "A dama branca já se moveu três vezes, enquanto as outras peças continuam em casa. Hora de castigar. Um salto de cavalo ataca a dama e ameaça um garfo terrível."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Com a dama branca em h5 e o bispo em c4, por que cavalo em f6 é um erro grave, se era um ótimo lance contra a dama em f3?",
+   "options": [
+    {
+     "text": "Um cavalo em f6 não fica entre h5 e f7, então o mate continua funcionando",
+     "why": "Isso mesmo. A dama chega a f7 pela diagonal que passa por g6, e o cavalo de f6 não está nesse caminho. Contra a dama em f3, o cavalo bloqueia a coluna f."
+    },
+    {
+     "text": "Na abertura, os cavalos nunca devem ir para f6",
+     "why": "Cavalo em f6 é um dos melhores lances de desenvolvimento do xadrez. Só é ruim quando ignora uma ameaça de mate."
+    },
+    {
+     "text": "O bispo pode capturar o cavalo de f6",
+     "why": "O bispo de c4 não alcança f6. O problema é o xeque-mate em f7, não o cavalo."
+    }
+   ],
+   "narration": "Última pergunta. Cavalo em f6 é ótimo em uma posição e um erro grave na outra. Por quê? Pense em qual caminho o cavalo realmente bloqueia."
+  }
+ ]
+}

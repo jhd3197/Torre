@@ -4,7 +4,7 @@
 // other "provider/model" typed in.
 import { useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { priceText, providerModels, type AiModel, type AiProvider } from '../../lib/ai';
+import { priceText, providerModels, shownName, type AiModel, type AiProvider } from '../../lib/ai';
 
 /** What a model costs, in words: its price, "free" on this computer, or "your subscription". */
 function costLabel(model: AiModel, provider: AiProvider, t: (key: string, options?: Record<string, unknown>) => string) {
@@ -42,7 +42,7 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
       .filter(p => everyone || p.ready || p.models.some(m => m.id === value))
       .map(p => {
         const models = full[p.id] ?? p.models;
-        const match = (m: AiModel) => words.every(w => folded(`${m.name} ${m.id} ${p.name}`).includes(w));
+        const match = (m: AiModel) => words.every(w => folded(`${shownName(m)} ${m.id} ${p.name}`).includes(w));
         return { provider: p, models: words.length ? models.filter(match) : models };
       })
       .filter(({ provider, models }) => models.length || (!words.length && !provider.ready));
@@ -94,8 +94,8 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
                 return (
                   <li key={model.id}>
                     <button type="button" className="ai-model-option" aria-pressed={model.id === value} onClick={() => onPick(model.id)}
-                      aria-label={[model.name, model.efforts.length ? t('ai.reasons') : null, cost].filter(Boolean).join(', ')} title={model.id}>
-                      <span className="ai-model-name">{model.name}</span>
+                      aria-label={[shownName(model), model.efforts.length ? t('ai.reasons') : null, cost].filter(Boolean).join(', ')} title={model.id}>
+                      <span className="ai-model-name">{shownName(model)}</span>
                       <span className="ai-model-id">{model.id}</span>
                       <span className="ai-model-tags">
                         {model.efforts.length > 0 && <span className="ai-tag">{t('ai.reasons')}</span>}

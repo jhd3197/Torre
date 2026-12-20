@@ -1,0 +1,162 @@
+{
+ "cocky": {
+  "botCheck": [
+   "Xeque! Vai se acostumando.",
+   "Toc, toc. Sou eu de novo.",
+   "Corre, reizinho, corre."
+  ],
+  "botCapture": [
+   "Passa pra cá.",
+   "Valeu pelo lanchinho.",
+   "Fácil demais."
+  ],
+  "lostBig": [
+   "Tá, essa doeu.",
+   "Sorte. Muita sorte.",
+   "Essa eu deixei você levar. Acho."
+  ],
+  "youBlunder": [
+   "Opa, você jogou isso mesmo?",
+   "Já que você insiste, valeu!",
+   "Essa vai para os meus melhores momentos."
+  ],
+  "youStrong": [
+   "Hum. Nada mal. Para você.",
+   "Tá bom, tá bom, você sabe um truque ou outro.",
+   "Essa eu não vi. Não vai se repetir."
+  ],
+  "draw": [
+   "Empate? Nos pontos, quem ganhou fui eu.",
+   "Beleza. Na próxima eu acabo com você.",
+   "Meio ponto. Você deu sorte."
+  ]
+ },
+ "friendly": {
+  "botCheck": [
+   "Xeque! Cuida bem desse rei.",
+   "Psiu, seu rei está em xeque.",
+   "Xeque! Foi mal, não resisti."
+  ],
+  "botCapture": [
+   "Vou ficar com isso, se você não se importa.",
+   "Opa, lá se vai uma peça.",
+   "Peguei uma!"
+  ],
+  "lostBig": [
+   "Ah, não, coitada da minha peça!",
+   "Ai! Jogou bem.",
+   "Essa você pegou direitinho."
+  ],
+  "youBlunder": [
+   "Epa! Tem certeza desse lance?",
+   "Oba, sobrou uma coisinha para mim!",
+   "Vou aceitar, mas com carinho."
+  ],
+  "youStrong": [
+   "Olha só, que lance bonito!",
+   "Nossa, por essa eu não esperava.",
+   "Essa foi boa!"
+  ],
+  "draw": [
+   "Empate! Foi divertido.",
+   "Ninguém perdeu. Gostei disso.",
+   "Boa partida! Toca aqui?"
+  ]
+ },
+ "nervous": {
+  "botCheck": [
+   "X-xeque? É isso mesmo? Xeque!",
+   "Xeque... eu acho.",
+   "Hã... Xeque. Desculpa."
+  ],
+  "botCapture": [
+   "Capturei alguma coisa! Isso pode?",
+   "Ai! Ganhei uma peça!",
+   "Peraí, eu capturei? Eba?"
+  ],
+  "lostBig": [
+   "Não, não, não, não...",
+   "Essa peça era importante? Era, né?",
+   "Ai, meu Deus. Ai, meu Deus do céu."
+  ],
+  "youBlunder": [
+   "Isso... isso é uma armadilha?",
+   "Será que estou fazendo certo? Acho que sim.",
+   "Que medo de capturar isso. Lá vou eu."
+  ],
+  "youStrong": [
+   "Ah, não. Ah, não, esse é bom.",
+   "Por favor, não faz isso de novo.",
+   "Eu sabia que ia perder essa."
+  ],
+  "draw": [
+   "Empate? Ai, que alívio.",
+   "Ufa. Aceito!",
+   "Eu não perdi! Também não ganhei, mas não perdi!"
+  ]
+ },
+ "grumpy": {
+  "botCheck": [
+   "Xeque. Tira esse rei daí.",
+   "Xeque. Óbvio.",
+   "Xeque. Vê se acompanha."
+  ],
+  "botCapture": [
+   "Capturei. Próximo.",
+   "Essa já era.",
+   "Era só ter defendido."
+  ],
+  "lostBig": [
+   "Hunf. Tá bom.",
+   "Bah. Eu precisava dessa.",
+   "Não vai se acostumando."
+  ],
+  "youBlunder": [
+   "Que desleixo.",
+   "Pronto. Estava demorando.",
+   "Já vi esse erro mil vezes."
+  ],
+  "youStrong": [
+   "Hunf. Lance decente.",
+   "...Tá. Essa foi boa.",
+   "Grr. Não gostei dessa."
+  ],
+  "draw": [
+   "Empate. Hunf.",
+   "Ninguém ganhou. Típico.",
+   "Meio ponto. Podia ser pior."
+  ]
+ },
+ "wise": {
+  "botCheck": [
+   "Xeque. Zele pela segurança do seu rei.",
+   "Xeque. Seu rei tem poucos amigos por perto.",
+   "Xeque. Repare em como ele surgiu."
+  ],
+  "botCapture": [
+   "Peça sem defesa é peça dada.",
+   "No fim das contas, o material pesa.",
+   "Da próxima vez, conte os defensores."
+  ],
+  "lostBig": [
+   "Bem achado. Eu subestimei isso.",
+   "Um preço justo por uma lição.",
+   "Muito bem. Você viu a fraqueza."
+  ],
+  "youBlunder": [
+   "Uma escolha inesperada.",
+   "Antes de cada lance, pergunte: o que ele permite?",
+   "Um lance apressado. Respire."
+  ],
+  "youStrong": [
+   "Um belo lance. Você está aprendendo.",
+   "Esse é o lance que um jogador forte encontra.",
+   "Excelente. Por essa eu não esperava."
+  ],
+  "draw": [
+   "Um empate merecido.",
+   "Equilíbrio. Há sabedoria nisso.",
+   "Empate também é resultado. Você jogou bem."
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Atração",
+ "summary": "Arraste uma peça inimiga, quase sempre o rei, para uma casa onde ela cai em um garfo ou em um mate.",
+ "steps": [
+  {
+   "id": "pull-it-in",
+   "title": "Puxe para a casa certa",
+   "text": "O desvio tira uma peça de uma casa; a atração puxa a peça para uma casa. Aqui, um cavalo em f7 atacaria h8 e d8. O rei preto está em g8, não em h8, então o garfo ainda não funciona. Um sacrifício de torre em h8 pode arrastar o rei para a casa exata que o cavalo quer atacar.",
+   "narration": "De f7, o seu cavalo atacaria h8 e d8 ao mesmo tempo. A dama já está em d8. O rei ainda não está em h8, mas um sacrifício de torre pode atraí-lo para lá. Isso é atração: arrastar a peça para a casa onde você quer que ela esteja."
+  },
+  {
+   "id": "attract-the-king",
+   "title": "Sacrifique e depois dê o garfo",
+   "prompt": "Atraia o rei para h8 e depois dê um garfo no rei e na dama.",
+   "hint": "Entregue a torre com xeque no canto.",
+   "success": "Th8+! Rxh8 é forçado, e Cf7+ dá um garfo no rei e na dama. Depois que o rei sai, Cxd8 deixa você com um cavalo a mais.",
+   "narration": "Jogue a sua torre no canto com xeque. O rei é obrigado a capturá-la, e agora está bem onde o seu cavalo quer. Salte para f7 com xeque, e a dama cai em seguida."
+  },
+  {
+   "id": "smothered",
+   "title": "Atraia a torre",
+   "prompt": "Mate em dois: atraia a torre preta para g8 e deixe o cavalo terminar.",
+   "hint": "Ofereça a dama em g8. O rei não pode capturá-la, porque o cavalo protege g8.",
+   "success": "Dg8+! A torre é obrigada a capturar, e agora bloqueia a última casa do rei. Cf7 é um mate sufocado: o rei fica soterrado pelas próprias peças.",
+   "narration": "O rei não pode capturar em g8 porque o seu cavalo protege essa casa, então um xeque de dama ali obriga a torre a capturar. Agora a torre ocupa a última casa de fuga do rei. Salte com o cavalo para f7 e é xeque-mate."
+  },
+  {
+   "id": "attraction-or-deflection",
+   "title": "Qual é qual",
+   "question": "Você sacrifica em h8 para que o rei tenha que capturar e ficar em h8, onde um xeque de cavalo dá o garfo. Que tática é essa?",
+   "options": [
+    {
+     "text": "Atração: você arrastou o rei para uma casa ruim",
+     "why": "O que importava era onde o rei ia parar. A atração puxa uma peça para uma casa; o desvio tira a peça de uma casa."
+    },
+    {
+     "text": "Desvio",
+     "why": "No desvio, o que conta é o que a peça deixa para trás. Aqui o que importa é a casa para onde o rei é forçado a ir."
+    },
+    {
+     "text": "Um espeto",
+     "why": "Um espeto ataca duas peças na mesma linha. Aqui o sacrifício prepara um garfo de cavalo."
+    }
+   ],
+   "narration": "Última pergunta. Você fez um sacrifício para que o rei tivesse que entrar em h8, direto em um garfo. Isso é atração ou desvio? Acerte esta e as duas ideias são suas. Brilhante!"
+  }
+ ]
+}

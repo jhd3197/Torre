@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { OPENING_STORIES, type OpeningStory as Story } from '../data/openings';
+import { sanText } from '../lib/notation';
 import { lessonPath } from '../lib/routes';
 
 export function OpeningStory({ story, art, titled = true }: { story: Story; art?: string; titled?: boolean }) {
@@ -10,7 +11,7 @@ export function OpeningStory({ story, art, titled = true }: { story: Story; art?
     <div className="opening-story">
       {art && <img className="opening-story-art" src={art} alt="" width="72" height="72" loading="lazy" />}
       <div>
-        {titled && <h3>{story.name} <span className="opening-story-moves">{story.moves}</span></h3>}
+        {titled && <h3>{story.name} <span className="opening-story-moves">{sanText(story.moves)}</span></h3>}
         <p><strong>{t('openings.name')}</strong> {story.origin}</p>
         <p><strong>{t('openings.idea')}</strong> {story.idea}</p>
         {(story.course || story.game) && (
@@ -36,7 +37,7 @@ export function OpeningLibrary() {
           <details key={key} className="opening-library-item">
             <summary>
               <img src={`art/openings/${key}.webp`} alt="" width="48" height="48" loading="lazy" />
-              <span><strong>{story.name}</strong><small>{story.moves}</small></span>
+              <span><strong>{story.name}</strong><small>{sanText(story.moves)}</small></span>
             </summary>
             <OpeningStory story={story} titled={false} />
           </details>

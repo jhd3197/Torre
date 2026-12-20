@@ -2,6 +2,7 @@
 and the engine Arena."""
 import chess.engine
 
+from torre import translations
 from torre.server import appdata
 from torre.games import arena
 from torre.analysis import engines
@@ -18,9 +19,13 @@ def _engine_id(req):
     return str(req.payload.get('engineId') or '')
 
 
+def _catalog(req):
+    return [{**e, 'description': translations.message(e.get('description'), req.lang)} for e in engines.catalog()]
+
+
 @ROUTES.get('/api/engines')
 def catalog(req):
-    return {'engines': engines.catalog()}
+    return {'engines': _catalog(req)}
 
 
 @ROUTES.get('/api/engines/profiles')
@@ -84,14 +89,14 @@ def install_model(req):
 @admin
 def uninstall(req):
     engines.uninstall(_engine_id(req))
-    return {'engines': engines.catalog()}
+    return {'engines': _catalog(req)}
 
 
 @ROUTES.post('/api/engines/models/uninstall')
 @admin
 def uninstall_model(req):
     engines.uninstall_model(_engine_id(req), str(req.payload.get('modelId') or ''))
-    return {'engines': engines.catalog()}
+    return {'engines': _catalog(req)}
 
 
 @ROUTES.post('/api/engines/custom')
@@ -105,7 +110,7 @@ def add_custom(req):
 @admin
 def remove_custom(req):
     engines.remove_custom_engine(_engine_id(req))
-    return {'engines': engines.catalog()}
+    return {'engines': _catalog(req)}
 
 
 def _masters():

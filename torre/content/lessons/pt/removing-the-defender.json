@@ -1,0 +1,48 @@
+{
+ "title": "Eliminação do defensor",
+ "summary": "Se uma peça depende de um único defensor, elimine o defensor. Aí a peça que ele protegia cai.",
+ "steps": [
+  {
+   "id": "one-guard",
+   "title": "Um único defensor",
+   "text": "O bispo preto em e5 está cravado no rei pela torre em e1, então não pode fugir. Só o cavalo em g6 o protege. Sem esse defensor, o bispo é só uma peça solta. Quando você não consegue ganhar uma peça diretamente, olhe para quem a defende.",
+   "narration": "O bispo em e5 não pode se mover, porque sua torre o deixa cravado no rei. A única coisa que o mantém vivo é o cavalo em g6. O plano é simples: livre-se do cavalo, e o bispo cai."
+  },
+  {
+   "id": "take-the-guard",
+   "title": "Capture o defensor",
+   "prompt": "Elimine o único defensor do bispo e depois ganhe o bispo.",
+   "hint": "Seu bispo pode capturar o cavalo, e ainda por cima com xeque.",
+   "success": "Bxg6+ hxg6 troca bispo por cavalo, e Txe5+ ganha o bispo cravado, que ficou sem ninguém para defendê-lo.",
+   "narration": "Capture o cavalo com seu bispo. É xeque, então as pretas precisam recapturar ou mover o rei. De um jeito ou de outro, o bispo em e5 fica sem defensor, e sua torre o captura."
+  },
+  {
+   "id": "back-rank-guard",
+   "title": "O guardião da última fileira",
+   "prompt": "O cavalo em d6 impede sua torre de chegar a e8. Elimine-o.",
+   "hint": "O cavalo está protegido por um peão, mas o que acontece se esse peão recapturar?",
+   "success": "Txd6! Se cxd6, Te8 é xeque-mate: o cavalo era a única peça que controlava e8. Se as pretas não recapturam, você simplesmente fica com um cavalo a mais.",
+   "narration": "O cavalo em d6 tem uma tarefa importante: controlar a casa e8. Capture-o com sua torre. Se as pretas recapturarem, sua outra torre chega a e8 com xeque-mate."
+  },
+  {
+   "id": "what-to-target",
+   "title": "O que atacar",
+   "question": "Uma torre inimiga é atacada uma vez e defendida uma vez, por um cavalo. O que significa aqui eliminar o defensor?",
+   "options": [
+    {
+     "text": "Capturar ou expulsar o cavalo, para que a torre fique sem defesa",
+     "why": "Sem seu único defensor, a torre fica solta, e você pode capturá-la de graça."
+    },
+    {
+     "text": "Capturar a torre já",
+     "why": "Com um atacante e um defensor, capturar a torre só leva a uma troca. Resolva o defensor primeiro."
+    },
+    {
+     "text": "Defender suas próprias peças primeiro",
+     "why": "Segurança é importante, mas esta pergunta é sobre ganhar a torre: vá atrás de quem a protege."
+    }
+   ],
+   "narration": "Pergunta final. Uma torre é protegida por um único cavalo. O que significa eliminar o defensor nessa posição? Acerte esta e você vai começar a ver isso em toda parte. Ótimo trabalho!"
+  }
+ ]
+}

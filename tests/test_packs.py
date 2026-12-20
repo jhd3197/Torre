@@ -8,6 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from torre import translations
 from torre.voice import narrate
 from torre.learning import packs
 class VoiceKeyTests(unittest.TestCase):
@@ -25,6 +26,7 @@ class CommentaryLineTests(unittest.TestCase):
             'en': ['knight takes on f5', 'pawn to a8', '82 percent accuracy.', 'There was mate in 7 here.',
                    '45 seconds', 'on move 80', 'This is the Sicilian Defense.', 'Free knight! Thanks for that.'],
             'es': ['caballo captura en f5', '82 por ciento de precisión.', 'Apertura: Sicilian Defense.'],
+            'pt': ['cavalo captura em f5'],
         }.items():
             lines = set(narrate.commentary_lines(lang))
             for example in examples:
@@ -42,7 +44,7 @@ class CoachVoiceTests(unittest.TestCase):
     """A female and a male coach per language, each its own pack and audio folder."""
 
     def test_each_language_has_both_voices_in_their_own_folders(self):
-        for lang in ('en', 'es'):
+        for lang in translations.LANGS:
             self.assertEqual(set(narrate.VOICES[lang]), {'female', 'male'})
             self.assertNotEqual(narrate.VOICES[lang]['female'], narrate.VOICES[lang]['male'])
         self.assertEqual((narrate.pack_folder('en', 'female'), narrate.pack_folder('es', 'male')), ('en', 'es-male'))

@@ -14,6 +14,7 @@ import { GRADE_INFO, gradeIcon, gradeOf, isBadge } from '../../lib/grades';
 import { describeEval, scoreLabel, startPly } from '../../lib/format';
 import { VerdictText } from './VerdictText';
 import type { AnalyzedMove, Color, EngineLine, Move } from '../../types';
+import { sanText } from '../../lib/notation';
 
 const ROWS = 4; // the engine's top three and the move played: the verdict keeps this height on every move
 
@@ -173,10 +174,10 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
             <div className="review-lines__row" key={line.uci.join('-')}>
               <span>{label}</span>
               <div>
-                {line.moves.slice(0, 4).map((san, j) => j ? <span key={j}>{san}</span> : (
+                {line.moves.slice(0, 4).map((san, j) => j ? <span key={j}>{sanText(san)}</span> : (
                   <button type="button" key={j} title={t('verdict.previewTitle')}
                     onMouseEnter={() => onPreview?.(line.uci[0])} onMouseLeave={() => onPreview?.(null)}
-                    onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>{san}</button>
+                    onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>{sanText(san)}</button>
                 ))}
               </div>
               <b>{moverLabel(line, moverWhite)}</b>
@@ -192,7 +193,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           <li key={line.uci[0]}>
             <button type="button" className={i === rank ? 'played' : undefined} title={t('verdict.previewTitle')}
               onMouseEnter={() => onPreview?.(line.uci[0])} onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>
-              <span>{i === rank ? playedLabel : i + 1}</span><b>{line.moves[0]}</b><em>{moverLabel(line, moverWhite)}</em>
+              <span>{i === rank ? playedLabel : i + 1}</span><b>{sanText(line.moves[0] ?? '')}</b><em>{moverLabel(line, moverWhite)}</em>
             </button>
           </li>
         ))}
@@ -200,7 +201,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           <li>
             <button type="button" className={`played${after && better ? ' worse' : ''}`} title={t('verdict.previewTitle')}
               onMouseEnter={() => onPreview?.(played.uci)} onFocus={() => onPreview?.(played.uci)} onBlur={() => onPreview?.(null)}>
-              <span>{playedLabel}</span><b>{played.san}</b><em>{after ? moverLabel(after, moverWhite) : ''}</em>
+              <span>{playedLabel}</span><b>{sanText(played.san)}</b><em>{after ? moverLabel(after, moverWhite) : ''}</em>
             </button>
           </li>
         )}

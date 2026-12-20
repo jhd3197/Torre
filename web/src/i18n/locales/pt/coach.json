@@ -1,0 +1,141 @@
+{
+ "resumeFrom": "Continuar do passo {{step}}",
+ "resumeLesson": "Continuar {{title}} · passo {{step}} de {{total}}",
+ "inProgress": "Todas as lições em andamento",
+ "strengths": "O que está funcionando",
+ "focus": "Onde focar",
+ "drill": {
+  "puzzles": "Treinar problemas",
+  "lessons": "Abrir a lição",
+  "openings": "Revisar aberturas",
+  "play": "Jogar uma partida"
+ },
+ "stale": "Há atividade nova. Seu plano salvo fica aqui até você atualizar.",
+ "empty": "Importe e analise algumas partidas e depois peça um plano ao seu treinador.",
+ "thinking": "Seu treinador está lendo suas partidas…",
+ "error": "O treinador não conseguiu responder: {{error}}",
+ "model": "Modelo: {{model}}.",
+ "regenerate": "Atualizar plano",
+ "ask": "Perguntar ao treinador",
+ "setup": {
+  "prompture_missing": "O treinador com IA lê suas partidas e monta um plano de treino para você. Ele precisa do Prompture, uma pequena biblioteca Python que se instala uma única vez.",
+  "install": "Instalar o treinador com IA",
+  "installing": "Instalando o Prompture… isso leva um ou dois minutos.",
+  "installFailed": "A instalação falhou: {{error}}",
+  "no_model": "O treinador precisa de um modelo de IA para escrever os conselhos.",
+  "button": "Configurar o treinador com IA"
+ },
+ "modelAuto": "Modelo: {{model}} (encontrado neste computador).",
+ "explain": {
+  "ask": "Por que {{move}} foi um erro?",
+  "thinking": "Seu treinador está olhando a posição…",
+  "title": "Treinador:"
+ },
+ "review": {
+  "ask": "Pedir ao treinador uma análise desta partida",
+  "thinking": "Seu treinador está repassando a partida…",
+  "lesson": "O que levar daqui:"
+ },
+ "saved": "Seu plano salvo está em dia. Não é preciso consultar a IA de novo.",
+ "savedAt": "Salvo em {{date}}",
+ "onDemand": "Os conselhos são gerados quando você pede.",
+ "loading": "Carregando seu plano salvo…",
+ "loadFailed": "Não foi possível carregar seu plano.",
+ "retry": "Tentar de novo",
+ "hub": {
+  "label": "Treinador",
+  "navigation": "Seções do treinador",
+  "plan": "Seu plano",
+  "progress": "Estatísticas",
+  "learn": "Centros de estudo",
+  "planIntro": "Um pequeno plano feito a partir das suas partidas. Treine aqui e veja seu jogo crescer.",
+  "progressIntro": "Como o seu jogo está mudando, partida a partida.",
+  "learnIntro": "Escolha onde aprender, treinar ou rever as suas próprias partidas.",
+  "open": "Explorar",
+  "level": "Nível {{level}}",
+  "levelLabel": "Nível {{level}}: {{xp}} de {{goal}} XP para o próximo nível",
+  "xpLevel": "{{xp}}/{{goal}} XP",
+  "coverage": "{{analyzed}} de {{total}} partidas analisadas",
+  "coverageMoves": "{{analyzed}} de {{total}} partidas analisadas · {{moves}} dos seus lances verificados pelo Stockfish"
+ },
+ "tasks": {
+  "title": "Plano de treino",
+  "complete": "{{count}} de {{total}} concluídas",
+  "progress": "Feito: {{count}} / {{goal}}",
+  "done": "Concluída",
+  "again": "Treinar de novo",
+  "kind": {
+   "puzzles": "Afie sua tática",
+   "lessons": "Aprenda uma ideia útil",
+   "openings": "Treine suas aberturas",
+   "play": "Coloque em prática"
+  },
+  "goal": {
+   "puzzles": "Resolva {{count}} problemas sem dicas nem erros.",
+   "lessons": "Complete {{count}} lição.",
+   "openings": "Acerte {{count}} cartões do seu repertório.",
+   "play": "Termine {{count}} partida em Jogar."
+  }
+ },
+ "centers": {
+  "lessons": {
+   "title": "Lições",
+   "body": "Ideias guiadas, exemplos e posições para resolver."
+  },
+  "puzzles": {
+   "title": "Problemas",
+   "body": "Treine uma tática específica ou um conjunto variado."
+  },
+  "train": {
+   "title": "Seus erros",
+   "body": "Volte a posições das suas próprias partidas."
+  },
+  "openings": {
+   "title": "Aberturas",
+   "body": "Monte e memorize o seu próprio repertório."
+  },
+  "endgames": {
+   "title": "Finais",
+   "body": "Treine como vencer as posições que importam."
+  },
+  "story": {
+   "title": "História",
+   "body": "Siga o caminho guiado pelo xadrez."
+  }
+ },
+ "notes": {
+  "title": "O Rooky reparou"
+ },
+ "menu": {
+  "local": "{{model}} · neste computador",
+  "change": "Trocar o modelo do treinador",
+  "settings": "Configurações de IA"
+ },
+ "stats": {
+  "rangeLabel": "Mostrar",
+  "range": {
+   "month": "Últimos 30 dias",
+   "half": "6 meses",
+   "all": "Desde o início"
+  },
+  "inRange": "Partidas analisadas neste período",
+  "rangeEmpty": "Nenhuma partida analisada neste período.",
+  "read": {
+   "title": "O que o Rooky vê nos seus números",
+   "phase": "Sua fase mais fraca: {{phase}}",
+   "phaseText": "{{accuracy}}% de precisão ali, contra {{bestAccuracy}}% na sua melhor fase ({{best}}).",
+   "peakText": "{{rate}}% dos seus lances ali são imprecisões ou coisa pior."
+  },
+  "peak": "Pico: lances {{bucket}}",
+  "heatNote": "% dos seus lances que foram imprecisões ou coisa pior, por número do lance",
+  "strengthNote": "% dos pontos, pelo rating do adversário em relação ao seu",
+  "timeBlunders": "erros graves",
+  "timeErrors": "outros erros",
+  "colors": "Por cor",
+  "colorGames_one": "{{color}} · {{count}} partida",
+  "colorGames_other": "{{color}} · {{count}} partidas",
+  "colorNote": "ACPL {{acpl}} · {{blunders}} erros graves por partida",
+  "opponentsAll": "Mostrar todos ({{count}})",
+  "opponentsTop": "Mostrar os {{count}} primeiros"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "title": "A Armadilha de Lasker",
+ "summary": "No Contragambito Albin, um peão preto marcha até a primeira fileira e vira cavalo, com xeque.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "albin",
+   "title": "O Contragambito Albin",
+   "text": "Contra o Gambito da Dama, as pretas podem contra-atacar na hora com peão para e5. Depois que as brancas capturam, o peão em d4 aperta a posição delas. A armadilha que você vai aprender leva o nome do campeão mundial Emanuel Lasker.",
+   "narration": "Este é o Contragambito Albin. Peão para d4. [move] Peão para d5. [move] As brancas oferecem o Gambito da Dama. [move] As pretas contra-atacam com peão para e5. [move] As brancas capturam. [move] E o peão preto chega a d4, bem no caminho das brancas. [move]"
+  },
+  {
+   "id": "white-errs",
+   "title": "Uma captura descuidada",
+   "text": "Peão para e3 parece natural, mas dá um alvo às pretas. Depois de bispo para b4 com xeque e bispo para d2, o peão preto captura em e3. As brancas precisam recapturar com o peão da coluna f. Se em vez disso o bispo captura em b4, elas ganham uma peça, mas esquecem o peão em e3.",
+   "narration": "As brancas jogam peão para e3, um lance que parece natural. [move] Bispo para b4, xeque. [move] As brancas bloqueiam com o bispo. [move] Agora o peão preto da coluna d captura e avança na direção do rei branco. [move] Se as brancas pegam o bispo em vez do peão, [move] vem o desastre."
+  },
+  {
+   "id": "the-pawn-runs",
+   "title": "O peão dispara",
+   "prompt": "As brancas acabaram de capturar seu bispo. Leve seu peão até o fim.",
+   "hint": "Primeiro capture com xeque. Quando o peão chegar à última fileira, pense bem em qual peça escolher.",
+   "success": "O peão captura em f2 com xeque e empurra o rei para e2. Depois captura em g1 e vira cavalo, com xeque. Se virasse dama, as brancas trocariam as damas em d8 com xeque e ficariam com tudo.",
+   "narration": "Seu peão em e3 está a dois passos do fim do tabuleiro. Capture com xeque e depois promova. Mas cuidado: desta vez, uma nova dama não é a melhor escolha."
+  },
+  {
+   "id": "why-a-knight",
+   "title": "Por que não uma dama?",
+   "text": "Se o peão vira dama, não dá xeque. As brancas então capturam a dama preta em d8 com xeque e, depois que o rei recaptura, a torre elimina a nova dama. O material fica igual e o ataque das pretas acabou. Já o cavalo em g1 dá xeque, e as brancas não têm tempo para nada disso.",
+   "narration": "Por que um cavalo? Digamos que as pretas façam uma dama em g1. [move] Ela não dá xeque, então as brancas trocam as damas em d8 com xeque. [move] O rei recaptura. [move] E a torre captura a nova dama. [move] O cavalo chega dando xeque, e xeque se responde primeiro."
+  },
+  {
+   "id": "skewer-the-queen",
+   "title": "Ganhe a dama",
+   "prompt": "A torre capturou seu novo cavalo. Agora ganhe a dama branca.",
+   "hint": "O rei e a dama das brancas estão na mesma diagonal. Dê xeque no rei por ela.",
+   "success": "Bispo para g4 com xeque faz um espeto: o rei na frente, a dama atrás. Quando o rei sai, você captura a dama. Se o rei branco tivesse ido para e1, dama para h4 com xeque manteria o ataque.",
+   "narration": "A torre branca capturou seu cavalo. Mas olhe o rei e a dama das brancas, os dois na mesma diagonal. Um único xeque de bispo ganha a dama."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "A maioria dos jogadores nunca joga peão para e3. O lance principal é cavalo para f3. Desenvolva suas peças e vá atrás do peão em e5.",
+   "nudge": "Traga um cavalo que ajude a recuperar seu peão.",
+   "hint": "Cavalo para c6 ataca e5. Depois o outro cavalo vai para e7, a caminho de g6.",
+   "success": "Cavalo para c6 e depois cavalo para e7, a caminho de g6. Os dois cavalos miram e5, e muitas vezes você recupera o peão. Peão para a5 também é bom.",
+   "branches": [
+    {
+     "success": "As brancas querem colocar o bispo em g2. Cavalo para e7 e depois g6 ataca o peão em e5 antes que elas consigam defendê-lo."
+    },
+    {
+     "success": "As brancas querem avançar o peão para b4. Cavalo para e7 e depois g6 continua indo atrás do peão em e5. Peão para a5 ou peão para g6 também são bons."
+    }
+   ],
+   "narration": "Um jogador atento não cai na Armadilha de Lasker. As brancas simplesmente desenvolvem o cavalo para f3. Aí a sua missão é recuperar o peão do gambito em e5."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que aqui promover a cavalo é mais forte do que promover a dama?",
+   "options": [
+    {
+     "text": "O cavalo dá xeque, e as brancas não têm tempo de trocar as damas em d8",
+     "why": "Isso mesmo. Uma dama em g1 não dá xeque, e as brancas capturariam antes em d8, com xeque."
+    },
+    {
+     "text": "Cavalos valem mais que damas no final",
+     "why": "Uma dama vale cerca de três cavalos. O que importa aqui é o xeque."
+    },
+    {
+     "text": "Uma dama em g1 causaria afogamento",
+     "why": "Não há afogamento aqui. O problema é a troca de damas com xeque em d8."
+    }
+   ],
+   "narration": "Última pergunta. Por que escolhemos um cavalo em vez de uma dama? Pense no que as brancas poderiam fazer antes se a nova peça não desse xeque."
+  }
+ ]
+}

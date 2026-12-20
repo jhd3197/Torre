@@ -1,0 +1,48 @@
+{
+ "title": "O quadrado do peão",
+ "summary": "O rei consegue alcançar um peão que disparou? Desenhe um quadrado imaginário e você terá a resposta sem contar um único lance.",
+ "steps": [
+  {
+   "id": "draw-the-square",
+   "title": "Desenhe o quadrado",
+   "text": "Imagine um quadrado com um lado que vai do peão até a casa de promoção. Para o peão de a4, esse lado vai de a4 a a8, então o quadrado se estende até a coluna e. Se o rei que defende consegue entrar nesse quadrado, ele alcança o peão. Se não consegue, o peão vira dama.",
+   "narration": "Este é um truque que poupa muita conta. Trace uma linha do peão até a casa onde ele é promovido e depois monte um quadrado sobre essa linha. Se o rei inimigo consegue entrar no quadrado, ele alcança o peão. Se não consegue, o peão vira dama."
+  },
+  {
+   "id": "outside-the-square",
+   "title": "Corra!",
+   "prompt": "O rei preto está bem na porta do quadrado. Não deixe que ele entre.",
+   "hint": "Cada passo do peão diminui o quadrado. Não dê nenhum lance de graça ao rei.",
+   "success": "O peão corre, e o quadrado encolhe mais rápido do que o rei consegue andar. Com qualquer lance de rei, as pretas entrariam no quadrado por e5 e alcançariam o peão.",
+   "narration": "O rei preto está a um passo do quadrado, então não desperdice nenhum lance. Avance o peão e continue avançando. Cada passo encolhe o quadrado, e o rei nunca consegue entrar."
+  },
+  {
+   "id": "catch-it",
+   "title": "Alcance o peão",
+   "prompt": "Você joga com as pretas. Entre no quadrado do peão da coluna g e fique dentro dele.",
+   "hint": "O quadrado do peão de g4 vai da coluna c à coluna g, e da quarta fileira para cima. Que lance de rei entra nele?",
+   "success": "Cada vez que o peão avança, o quadrado diminui, e cada vez o seu rei entra nele de novo. Agora o seu rei vigia as casas na frente do peão, que nunca vai conseguir virar dama.",
+   "narration": "Agora é você quem defende. Seu rei tem exatamente um caminho para entrar no quadrado do peão da coluna g. Encontre esse caminho e depois siga o peão: cada vez que ele avança, o quadrado encolhe, e você entra de novo."
+  },
+  {
+   "id": "double-step",
+   "title": "Atenção ao primeiro lance",
+   "question": "As brancas jogam. Que lance ganha?",
+   "options": [
+    {
+     "text": "Peão para b4, duas casas de uma vez",
+     "why": "Um peão na casa inicial pode avançar duas casas, então desenhe o quadrado a partir de b3, não de b2. Depois de b4, o quadrado só chega à coluna f, e o rei preto não consegue entrar."
+    },
+    {
+     "text": "Peão para b3",
+     "why": "Lento demais. O quadrado de um peão em b3 chega à coluna g, e o rei preto entra nele com rei para g4."
+    },
+    {
+     "text": "Rei para g2, para manter o rei preto ocupado",
+     "why": "Dali o rei branco não consegue impedir nada, e o rei preto caminha até o peão e o alcança."
+    }
+   ],
+   "narration": "A última, com uma surpresa. Um peão na casa inicial pode avançar duas casas de uma vez, então o quadrado dele é menor do que parece. As brancas jogam: que lance ganha? Acerte esta e nenhum peão em disparada vai enganar você de novo."
+  }
+ ]
+}

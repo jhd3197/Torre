@@ -15,6 +15,7 @@ import { useGameData, useToast } from '../state/AppData';
 import { ExplainMove } from '../components/CoachExplain';
 import type { Color, Judgment, Move } from '../types';
 import { Glyph } from '../components/Glyph';
+import { sanText } from '../lib/notation';
 
 const NO_MOVES: Move[] = [];
 
@@ -225,7 +226,7 @@ function Walk({ data }: { data: Walkthrough }) {
           {cursor < target && <button className="button" type="button" onClick={() => setCursor(target)}>{t('jump')}</button>}
         </> : !answer ? <>
           <p className="train-prompt"><Trans t={t} i18nKey="mistakes.prompt" components={strong}
-            values={{ side: t(side === 'white' ? 'mistakes.white' : 'mistakes.black'), played: stop.played_san, class: stop.class }} />
+            values={{ side: t(side === 'white' ? 'mistakes.white' : 'mistakes.black'), played: stop.played_san, class: t(`board:grades.${stop.class}.short`) }} />
             {!engineAvailable && ` ${t('noEngine')}`}</p>
           <div className="train-actions">
             <button className="text-button" type="button" disabled={busy} onClick={() => settle(false, { kind: 'revealed' })}>{t('mistakes.showAnswer')}</button>
@@ -237,7 +238,7 @@ function Walk({ data }: { data: Walkthrough }) {
             {comparison.map(([label, moves]) => {
               const key = moves.map(move => move.uci).join(' ');
               return <button key={key} type="button" aria-pressed={key === preview.map(move => move.uci).join(' ')}
-                onClick={() => setPreview(moves)}>{label} {moves.at(-1)?.san}</button>;
+                onClick={() => setPreview(moves)}>{label} {sanText(moves.at(-1)?.san ?? '')}</button>;
             })}
           </div>
           {bestLine?.moves.length ? <p className="train-detail">{t('mistakes.bestLine', { line: lineText(bestLine.moves) })}</p> : null}

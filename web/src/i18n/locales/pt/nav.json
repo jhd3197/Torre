@@ -1,0 +1,111 @@
+{
+ "brand": "Torre",
+ "splash": {
+  "games": "Preparando suas partidas"
+ },
+ "titles": {
+  "Home": "Início",
+  "Play": "Jogar",
+  "Bots": "Bots",
+  "Games": "Partidas",
+  "Train": "Treinar",
+  "Puzzles": "Problemas",
+  "Story": "História",
+  "Profile": "Perfil",
+  "Lessons": "Lições",
+  "Awards": "Conquistas",
+  "Settings": "Configurações",
+  "Insights": "Insights",
+  "Import": "Importar",
+  "Arena": "Arena",
+  "Openings": "Aberturas",
+  "Endgames": "Finais",
+  "Coach": "Treinador"
+ },
+ "rail": {
+  "home": "Início",
+  "story": "História",
+  "play": "Jogar",
+  "puzzles": "Problemas",
+  "profile": "Perfil",
+  "settings": "Configurações",
+  "arena": "Arena",
+  "closeMenu": "Fechar menu",
+  "fold": "Recolher navegação",
+  "expand": "Expandir navegação",
+  "brandHome": "Início do Torre",
+  "sections": "Seções do app",
+  "closeNavigation": "Fechar navegação",
+  "openMenu": "Abrir menu",
+  "coach": "Treinador",
+  "games": "Partidas",
+  "train": "Treinar",
+  "openings": "Aberturas",
+  "endgames": "Finais",
+  "insights": "Insights",
+  "awards": "Conquistas",
+  "import": "Importar",
+  "signOut": "Sair",
+  "admin": "Administração"
+ },
+ "workspace": {
+  "label": "Área de trabalho",
+  "labelFor": "Área de trabalho: {{name}}"
+ },
+ "xp": {
+  "title": "Nível {{level}} · {{xp}} de {{goal}} XP para o próximo nível",
+  "total": "{{xp}} XP"
+ },
+ "actions": {
+  "newGame": "Nova partida"
+ },
+ "import": {
+  "title": "Importar partidas"
+ },
+ "help": {
+  "title": "Comandos do tabuleiro",
+  "close": "Fechar ajuda",
+  "items": {
+   "move": {
+    "term": "Mover",
+    "text": "Clique em uma peça ou arraste."
+   },
+   "castle": {
+    "term": "Rocar",
+    "text": "Mova o rei duas casas, ou solte o rei e a torre um sobre o outro."
+   },
+   "plan": {
+    "term": "Planejar",
+    "text": "Arraste com o botão direito para desenhar setas de lances legais; as do cavalo fazem um L. Cada seta vale para a posição atual, não para uma sequência. Clique com o botão direito para circular uma casa. O modo Livre permite anotar a partir de casas vazias. No celular, use Desenhar setas."
+   },
+   "analysis": {
+    "term": "Análise",
+    "text": "Em Partidas, o Stockfish analisa cada posição automaticamente: a barra mostra a avaliação, e a seta, o melhor lance dele. Você pode desligar qualquer um dos dois no painel do Stockfish. Valores positivos favorecem as brancas; a avaliação é uma estimativa, não um resultado garantido."
+   },
+   "moveMarks": {
+    "term": "Símbolos dos lances",
+    "text": "Classificação dos lances: !! brilhante, ! ótimo, estrela: melhor lance, visto: bom, livro: lance de livro, ?! imprecisão, ? erro, ?? erro grave. Cada lance analisado conta uma vez."
+   },
+   "clear": {
+    "term": "Apagar desenhos",
+    "text": "Aperte Esc ou clique em Limpar."
+   },
+   "navigate": {
+    "term": "Navegar",
+    "text": "As setas esquerda e direita do teclado percorrem os lances. F vira o tabuleiro."
+   },
+   "links": {
+    "term": "Links",
+    "text": "Cada tela tem seu próprio endereço, incluindo o lance em que você está. Salve nos favoritos ou use o botão de voltar do navegador."
+   }
+  }
+ },
+ "star": {
+  "label": "Dê uma estrela ao Torre no GitHub",
+  "tip": "Dar uma estrela no GitHub",
+  "title": "Está gostando do Torre?",
+  "body": "O Torre é gratuito e de código aberto. Uma estrela no GitHub ajuda mais jogadores a encontrá-lo.",
+  "go": "Dar uma estrela",
+  "later": "Agora não"
+ }
+}
