@@ -431,7 +431,8 @@
     "saved": "Done: Torre now uses {{model}}.",
     "moreSettings": "More in Settings > AI",
     "later": "Not now",
-    "done": "Done"
+    "done": "Done",
+    "itsDefault": "{{name}} (its default)"
   },
   "phone": {
     "home": "Home",

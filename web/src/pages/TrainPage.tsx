@@ -18,7 +18,7 @@ import type { DrillAnswer, DrillDeck } from '../types';
 const NO_MOVES: never[] = [];
 
 export function TrainPage() {
-  const { t } = useTranslation('train');
+  const { t } = useTranslation(['train', 'board']);
   const toast = useToast();
   const { engineAvailable } = useGameData();
   const [deck, setDeck] = useState<DrillDeck | null>(null);
@@ -95,13 +95,13 @@ export function TrainPage() {
             <p className="train-prompt"><Trans t={t} i18nKey={fromLesson ? (side === 'Black' ? 'prompt.lessonBlack' : 'prompt.lessonWhite')
               : card.mate ? (side === 'Black' ? 'prompt.mateBlack' : 'prompt.mateWhite')
               : side === 'Black' ? 'prompt.blackToMove' : 'prompt.whiteToMove'}
-              values={{ class: card.class, count: card.mate }} components={{ strong: <strong /> }} />
+              values={{ class: t(`board:grades.${card.class}.short`), count: card.mate }} components={{ strong: <strong /> }} />
               {!engineAvailable && t('prompt.noEngine')}</p>
           ) : <>
             {answer.correct
               ? <p className="train-verdict correct"><Trans t={t} i18nKey="verdict.correct" values={{ move: answer.san, why }} components={{ strong: <strong /> }} /></p>
               : <p className="train-verdict missed"><Trans t={t} i18nKey={answer.verdict === 'inaccuracy' ? 'verdict.missedAn' : 'verdict.missedA'}
-                values={{ move: answer.san, verdict: answer.verdict, best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
+                values={{ move: answer.san, verdict: t(`board:grades.${answer.verdict}.short`, t('board:grades.mistake.short')), best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
             <p className="train-detail">{fromLesson ? t('lessonDetail', { when: relativeTime(answer.next_review) }) : t('detail', { played: answer.played, when: relativeTime(answer.next_review) })}</p>
             {answer.played && <ExplainMove fen={card.fen} move={answer.played} />}
             <div className="train-actions">

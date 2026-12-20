@@ -80,7 +80,7 @@ export function BotsHomePage() {
       <header className="bots-header">
         <h1>{t('lobby.title')}</h1>
         <div className="bots-header-actions">
-          <Link className="bots-button" to="/play/960">Chess960</Link>
+          <Link className="bots-button" to="/play/960">{t('chess960')}</Link>
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
           {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>

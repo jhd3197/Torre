@@ -253,7 +253,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
         </nav>
         {starCard && !folded && <GithubStarCard onStarred={starred} onLater={() => { snooze(); setStarCard(false); }} />}
         <div className="rail-foot">
-          <WorkspaceMenu folded={folded} name={account?.name || name || 'Player'} account={account} documentLinks={documentLinks} />
+          <WorkspaceMenu folded={folded} name={account?.name || name || t('common:player')} account={account} documentLinks={documentLinks} />
         </div>
       </aside>}
       {drawer && !phone && <button type="button" className="rail-backdrop" aria-label={t('rail.closeNavigation')} onClick={closeDrawer} />}

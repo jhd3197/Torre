@@ -17,7 +17,7 @@ export async function api<T>(path: string, body?: unknown, signal?: AbortSignal)
   let data: unknown = null;
   try { data = await response.json(); } catch { /* empty or non-JSON body */ }
   if (!response.ok) {
-    const message = (data as { error?: string } | null)?.error ?? 'Something went wrong. Please try again.';
+    const message = (data as { error?: string } | null)?.error ?? i18n.t('common:error');
     throw new ApiError(message, response.status);
   }
   return data as T;

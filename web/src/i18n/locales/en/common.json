@@ -47,5 +47,8 @@
   "celebrate": {
     "brilliant": "Brilliant move!",
     "great": "Great move!"
-  }
+  },
+  "error": "Something went wrong. Please try again.",
+  "stopping": "Stopping after the current game.",
+  "player": "Player"
 }

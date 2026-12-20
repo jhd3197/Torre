@@ -321,5 +321,9 @@
   "phone": {
     "back": "Back",
     "movesEmpty": "Moves appear here. Tap one to look back."
+  },
+  "promotion": {
+    "title": "Promote to",
+    "piece": "Promote to {{piece}}"
   }
 }

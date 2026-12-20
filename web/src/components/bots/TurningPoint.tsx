@@ -9,6 +9,7 @@ import { describeEval, scoreLabel } from '../../lib/format';
 import { whyItFails } from '../../lib/whyItFails';
 import type { Color, EngineLine, Move } from '../../types';
 import { ChessBoard } from '../ChessBoard';
+import { sanText } from '../../lib/notation';
 
 export interface ReviewPoint {
   fen: string; san: string; played: string; line: EngineLine; answer?: EngineLine;
@@ -97,7 +98,7 @@ export function TurningPoint({ point, color, name, onBack }: {
   return <section className="turning-point" aria-labelledby="turning-title">
     <header>
       <button type="button" ref={back} className="text-button" onClick={onBack}>‹ {t('turning.back')}</button>
-      <h2 id="turning-title">{t('turning.title')} · {moveNumber} {offset ? '?' : point.san}</h2>
+      <h2 id="turning-title">{t('turning.title')} · {moveNumber} {offset ? '?' : sanText(point.san)}</h2>
     </header>
     <div className="turning-board">
       <ChessBoard board={board} planning={plan} flipped={color === 'black'}
@@ -116,7 +117,7 @@ export function TurningPoint({ point, color, name, onBack }: {
           <button type="button" key={i} aria-pressed={step === i + 1} onClick={() => {
             setStep(i + 1);
             if (step !== i + 1) sounds.move(move.san);
-          }}>{move.san}</button>
+          }}>{sanText(move.san)}</button>
         ))}
       </div>}
       {attempt && !offset && point.answer && <p className="turning-score">{t('turning.evaluation', {

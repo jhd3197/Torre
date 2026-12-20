@@ -27,6 +27,7 @@ from torre.coaching import coach
 from torre.analysis import motifs
 from torre.analysis import opening_book
 from torre import jsonio
+from torre import translations
 CACHE_FILE = 'explanations.json'
 CACHE_LIMIT = 500
 PROMPT_VERSION = 3
@@ -200,7 +201,8 @@ def answer(data_dir, kind, ident, facts, lang='en', model=None, cached_only=Fals
         raise calls.AiError(runtime.NO_MODEL)
     facts = facts()
     prompt = mistake_prompt(facts, lang) if kind == 'mistake' else game_prompt(facts, lang)
-    out = _clean(kind, _ask(kind, model, prompt))
+    # The model keeps the notation of the facts (English letters); the reader sees their own.
+    out = {field: translations.moves(text, lang) for field, text in _clean(kind, _ask(kind, model, prompt)).items()}
     with LOCK:
         cache = _load(data_dir)
         cache[key] = {'answer': out, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'kind': kind}

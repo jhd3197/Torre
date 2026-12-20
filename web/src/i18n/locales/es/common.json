@@ -47,5 +47,8 @@
  "celebrate": {
   "brilliant": "¡Jugada brillante!",
   "great": "¡Gran jugada!"
- }
+ },
+ "error": "Algo salió mal. Inténtalo de nuevo.",
+ "stopping": "Se detendrá después de la partida actual.",
+ "player": "Jugador"
 }

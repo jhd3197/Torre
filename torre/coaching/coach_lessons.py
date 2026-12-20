@@ -505,13 +505,13 @@ def _render_step(step, plan, lines, cache):
         # on c6 [move] This move left a piece with no defender." Each move plays after its words.
         said_number = lines.t('lesson.onMove', move=number) if lines.in_domain('move', number) else ''
         beats = [spoken(said_number, *lines.move_words(board, played))]
-        text = [f"{lines.t('lesson.onMove', move=number)} {board.san(played)}."]
+        text = [f"{lines.t('lesson.onMove', move=number)} {translations.moves(board.san(played), lines.lang)}."]
         demo = [played.uci()]
         if reply:
             after = board.copy(stack=False)
             after.push(played)
             beats.append(spoken(lines.t('lesson.reply'), *lines.move_words(after, reply)))
-            text.append(f"{lines.t('lesson.reply')} {after.san(reply)}.")
+            text.append(f"{lines.t('lesson.reply')} {translations.moves(after.san(reply), lines.lang)}.")
             demo.append(reply.uci())
         narration = ''.join(f'{beat} {lessons.MOVE_CUE} ' for beat in beats)
         why = lines.skill(skill, step.get('kind')) if skill and step.get('kind') in ('missed', 'allowed') else ''

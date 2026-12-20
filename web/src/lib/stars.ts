@@ -6,7 +6,8 @@ const STARS_KEY = 'chess-jd-stars-v1';
 /** Moves of your own that count as playing a game out, win or lose. */
 export const FULL_GAME_MOVES = 20;
 
-export interface StarGoal { label: string; earned: boolean }
+/** A goal, named as in the `play` locale's result.goals. */
+export interface StarGoal { id: 'last' | 'avoid' | 'win'; earned: boolean }
 
 export type Outcome = 'win' | 'draw' | 'loss';
 
@@ -19,9 +20,9 @@ export function outcomeFor(result: string, you: Color): Outcome {
 export function starGoals(result: string, you: Color, yourMoves: number): StarGoal[] {
   const outcome = outcomeFor(result, you);
   return [
-    { label: `Last ${FULL_GAME_MOVES} moves, or don't lose`, earned: outcome !== 'loss' || yourMoves >= FULL_GAME_MOVES },
-    { label: 'Avoid defeat', earned: outcome !== 'loss' },
-    { label: 'Win the game', earned: outcome === 'win' },
+    { id: 'last', earned: outcome !== 'loss' || yourMoves >= FULL_GAME_MOVES },
+    { id: 'avoid', earned: outcome !== 'loss' },
+    { id: 'win', earned: outcome === 'win' },
   ];
 }
 

@@ -9,6 +9,7 @@ import { BOARD_THEMES, boardTheme, createFlag, dragPieces } from '../../lib/sett
 import { startPly } from '../../lib/format';
 import { GRADE_INFO, gradeIcon, gradeOf, marked } from '../../lib/grades';
 import type { AnalyzedMove, Move } from '../../types';
+import { sanText } from '../../lib/notation';
 
 export interface PhoneHeadProps {
   title: ReactNode;
@@ -145,7 +146,7 @@ export function MoveStrip({ initialFen, moves, cursor, onSelect, judgments }: {
               aria-label={t('moves.goTo', { number: n, san: move.san, grade: kind ? `, ${t(`grades.${kind}.short`)}` : '' })}
               onClick={() => onSelect(i + 1)}>
               {(white || i === 0) && <span className="move-strip-number">{white ? `${n}.` : `${n}…`}</span>}
-              {move.san}
+              {sanText(move.san)}
               {kind && <img src={gradeIcon(kind)} alt={GRADE_INFO[kind].symbol} width="16" height="16" />}
             </button>
           </li>

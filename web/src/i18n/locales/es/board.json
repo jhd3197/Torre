@@ -230,11 +230,11 @@
   "clear": "Borrar"
  },
  "analysis": {
-    "queue_one": "{{count}} partida pendiente",
-    "queue_other": "{{count}} partidas pendientes",
-    "batch_one": "Analizar 1 partida",
-    "batch_other": "Analizar {{count}} más",
-    "hosted": "El servidor reutiliza los análisis guardados. Tú decides cuándo continuar.",
+  "queue_one": "{{count}} partida pendiente",
+  "queue_other": "{{count}} partidas pendientes",
+  "batch_one": "Analizar 1 partida",
+  "batch_other": "Analizar {{count}} más",
+  "hosted": "El servidor reutiliza los análisis guardados. Tú decides cuándo continuar.",
   "running": "Analizando tus partidas",
   "progress": "{{done}} de {{total}}",
   "versus": "contra {{opponent}}",
@@ -321,5 +321,9 @@
  "phone": {
   "back": "Atrás",
   "movesEmpty": "Aquí aparecen las jugadas. Toca una para volver a verla."
+ },
+ "promotion": {
+  "title": "Promover a",
+  "piece": "Promover a {{piece}}"
  }
 }

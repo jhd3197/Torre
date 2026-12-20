@@ -22,6 +22,7 @@ import { gradeOf } from '../lib/grades';
 import { useGameData, useToast } from '../state/AppData';
 import type { AnalyzedMove, BoardState, Color, LessonMark, Move } from '../types';
 import { Glyph } from './Glyph';
+import { sanText } from '../lib/notation';
 
 function focusVerdict() {
   const verdict = document.querySelector<HTMLElement>('.move-verdict');
@@ -396,7 +397,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             </button>
             <button type="button" className="arrow-key next" aria-pressed={showNext} disabled={!next}
               onClick={() => nextArrow.set(!showNext)} title={t('arrows.playedTitle')}>
-              <i aria-hidden="true" />{t('arrows.playedInGame')}{next ? <b>{next.san}</b> : null}
+              <i aria-hidden="true" />{t('arrows.playedInGame')}{next ? <b>{sanText(next.san)}</b> : null}
             </button>
             {next && best && next.uci === best && bestShown && <span className="arrow-match"><Glyph name="check" /> {t('arrows.sameMove')}</span>}
           </div>

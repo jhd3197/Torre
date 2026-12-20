@@ -25,7 +25,7 @@
 
 Torre is an **open-source chess study app**. Import a game from **Chess.com**, **Lichess** or a **PGN** file. Stockfish finds the turning points. Torre puts you back on the board just before a mistake, lets you try again and brings the position back for practice.
 
-New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English or Spanish.
+New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English, Spanish or Brazilian Portuguese.
 
 ## Black just took your queen. Can you mate in two?
 
@@ -116,7 +116,7 @@ Choose **Compact library** to reduce the space used on this device or account. T
 <details>
 <summary><strong>Why the name Torre?</strong></summary>
 
-*Torre* means rook in Spanish. The letters also stand for **Think. Observe. React. Review. Evolve.** The `.sh` in [torre.sh](https://torre.sh) nods to both a study hub for players and a shell for developers.
+*Torre* means rook in Spanish and Portuguese. The letters also stand for **Think. Observe. React. Review. Evolve.** The `.sh` in [torre.sh](https://torre.sh) nods to both a study hub for players and a shell for developers.
 
 </details>
 
@@ -574,7 +574,7 @@ Options: `-Port 1886`, `-UiPort 5173`.
 
 | folder | what is in it |
 |---|---|
-| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish text |
+| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish and Portuguese text |
 | `web/` | the React interface (pages in `web/src/pages`, the board in `web/src/components`), built into `torre/ui/` |
 | `tests/` | the Python tests: `.\dev.ps1 test`, or `.\dev.ps1 test tests.test_coach` for one file |
 | `vela-app/` | the Vela app manifest and icon |

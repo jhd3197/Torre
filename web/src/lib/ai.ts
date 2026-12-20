@@ -2,6 +2,7 @@
 // model each feature uses, and whether a feature can ask one. Settings > AI, the coach and the
 // explanations all read it from here.
 import { useEffect, useState } from 'react';
+import i18n from 'i18next';
 import { api } from './api';
 
 export type AiEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
@@ -75,8 +76,11 @@ export const providerModels = (provider: string) =>
 
 /** A model's name without its provider: "claude/claude-fable-5-1" -> "claude-fable-5-1". */
 export const bareName = (model: string) => model.slice(model.indexOf('/') + 1);
+/** A catalogue model's name. A login's own pick, "Codex (its default)", is said in the reader's language. */
+export const shownName = (model: AiModel) => (model.id.endsWith('/default')
+  ? i18n.t('settings:ai.itsDefault', { name: model.name.replace(/ \(.*\)$/, '') }) : model.name);
 /** The name to show for a model: the catalogue's, else the bare name. */
-export const modelName = (model: string, known?: Record<string, AiModel>) => known?.[model]?.name ?? bareName(model);
+export const modelName = (model: string, known?: Record<string, AiModel>) => (known?.[model] ? shownName(known[model]) : bareName(model));
 /** A price per million tokens, in and out: "$2 / $10". */
 export const priceText = (cost: AiModel['cost']) => (cost ? `$${cost.input} / $${cost.output ?? '?'}` : null);
 

@@ -18,6 +18,7 @@ import { Segments } from '../Segments';
 import { RivalOptions } from './Rivalry';
 import { adaptiveRating, meetings, requiredStars, type RivalMode } from '../../lib/rivalry';
 import { daysUntil } from './EventClock';
+import { sanText } from '../../lib/notation';
 
 type Side = 'White' | 'Black' | 'Random';
 const BOOK_OPTIONS = ['none', 'repertoire', 'drill'] as const;
@@ -220,7 +221,7 @@ function LegendRecord({ master }: { master: MasterInfo }) {
           <i><b className={`record-${kind}`} style={{ width: `${Math.round(count / decided * 100)}%` }} /></i><small>{Math.round(count / decided * 100)}%</small></div>
       ))}
       <p className="legend-openings">{profile
-        ? <>{t('legend.favourite')} <b>{profile.openings?.white.map(([san, share]) => `1.${san} ${share}%`).join(' · ')}</b></>
+        ? <>{t('legend.favourite')} <b>{profile.openings?.white.map(([san, share]) => `1.${sanText(san)} ${share}%`).join(' · ')}</b></>
         : failed ? t('legend.unreadable') : t('legend.reading', { count: master.games, games: master.games.toLocaleString() })}</p>
     </div>
   );

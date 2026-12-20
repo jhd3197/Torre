@@ -69,5 +69,12 @@
  "Paste the link of one chess.com or Lichess game.": "Pega el enlace de una partida de chess.com o Lichess.",
  "That game was not found. It may be private, or the link may be wrong.": "No se encontró esa partida. Puede ser privada, o el enlace puede estar mal.",
  "Only standard chess games can be reviewed.": "Solo se pueden revisar partidas de ajedrez estándar.",
- "Chess.com did not say who played that game. Import your chess.com account first, or paste the game's PGN.": "Chess.com no dijo quién jugó esa partida. Importa primero tu cuenta de chess.com, o pega el PGN de la partida."
+ "Chess.com did not say who played that game. Import your chess.com account first, or paste the game's PGN.": "Chess.com no dijo quién jugó esa partida. Importa primero tu cuenta de chess.com, o pega el PGN de la partida.",
+ "The strongest open-source engine; powers analysis and the sparring bots.": "El motor de código abierto más fuerte. Analiza las partidas y juega por los bots de práctica.",
+ "A top NNUE engine with an aggressive search style. The download is a development build.": "Uno de los mejores motores NNUE, con un estilo de búsqueda agresivo. La descarga es una versión de desarrollo.",
+ "A strong self-taught NNUE engine.": "Un motor NNUE fuerte que aprendió solo.",
+ "A top NNUE engine known for sharp tactical play.": "Uno de los mejores motores NNUE, conocido por su juego táctico y afilado.",
+ "A strong NNUE engine with a clean, modern search.": "Un motor NNUE fuerte, con una búsqueda simple y moderna.",
+ "A strong NNUE engine in a tiny download, with its playing strength options.": "Un motor NNUE fuerte en una descarga muy pequeña, con opciones para ajustar su fuerza de juego.",
+ "A neural-network engine; plays from learned evaluation instead of search depth. The download is the CPU build.": "Un motor de red neuronal: juega por lo que aprendió, no por la profundidad de búsqueda. La descarga es la versión para CPU."
 }

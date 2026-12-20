@@ -1,4 +1,5 @@
 import english from '../i18n/locales/en/commentary.json';
+import portuguese from '../i18n/locales/pt/commentary.json';
 import spanish from '../i18n/locales/es/commentary.json';
 import { language } from '../i18n';
 import {
@@ -405,7 +406,7 @@ test('every line the commentary builds is one narrate.py records, in both langua
     ...(['pawn', 'knight', 'bishop', 'rook', 'queen'] as const).flatMap(piece =>
       [true, false].flatMap(free => ['white', 'black'].map(mover => captureLine({ piece, mover: mover as 'white', free }, 'white')))),
   ];
-  for (const [lang, tree] of [['en', english], ['es', spanish]] as const) {
+  for (const [lang, tree] of [['en', english], ['es', spanish], ['pt', portuguese]] as const) {
     language.set(lang);
     const lines = recorded(tree), built = scenarios();
     expect(built.length).toBeGreaterThan(50);

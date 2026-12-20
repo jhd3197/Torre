@@ -21,6 +21,7 @@ OUT = ROOT / 'dist' / 'packs'
 TITLES = {
     ('en', 'female'): 'Coach voice in English (female)', ('en', 'male'): 'Coach voice in English (male)',
     ('es', 'female'): 'Voz de la entrenadora en español', ('es', 'male'): 'Voz del entrenador en español',
+    ('pt', 'female'): 'Voz da treinadora em português', ('pt', 'male'): 'Voz do treinador em português',
 }
 
 

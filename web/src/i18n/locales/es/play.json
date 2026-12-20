@@ -61,15 +61,15 @@
     }
   },
   "turning": {
-  "defend": "¿Puedes evitar el mate en una?",
-  "finish": "¿Puedes dar mate en una?",
-  "saved": "¡Evitaste todas las amenazas de mate inmediato! Tu rey sobrevive este turno.",
-  "mated": "¡Jaque mate! El rey no tiene escapatoria.",
-  "allows": "{{move}} permite {{reply}}. Intenta defender esa casilla o darle una salida a tu rey.",
-  "another": "Esa jugada permite una respuesta. Busca un jaque sin escapatoria.",
-  "listen": "Escuchar al entrenador",
-  "threat": "En la partida, {{move}} permitió {{reply}}. Encuentra una defensa.",
-  "chance": "Jugaste {{move}}. ¿Qué jaque acaba la partida aquí?",
+    "defend": "¿Puedes evitar el mate en una?",
+    "finish": "¿Puedes dar mate en una?",
+    "saved": "¡Evitaste todas las amenazas de mate inmediato! Tu rey sobrevive este turno.",
+    "mated": "¡Jaque mate! El rey no tiene escapatoria.",
+    "allows": "{{move}} permite {{reply}}. Intenta defender esa casilla o darle una salida a tu rey.",
+    "another": "Esa jugada permite una respuesta. Busca un jaque sin escapatoria.",
+    "listen": "Escuchar al entrenador",
+    "threat": "En la partida, {{move}} permitió {{reply}}. Encuentra una defensa.",
+    "chance": "Jugaste {{move}}. ¿Qué jaque acaba la partida aquí?",
     "next": "Busca la siguiente jugada",
     "continue": "El motor jugó {{move}}. ¿Cómo seguirías?",
     "restart": "Volver al inicio",
@@ -150,7 +150,12 @@
     "review": "Revisa la partida",
     "anotherOpponent": "Otro oponente",
     "eventKept": "{{name}} se queda contigo después de {{title}}: {{count}} de {{need}} para el emblema.",
-    "eventCrest": "¡Ganaste el emblema de {{title}}!"
+    "eventCrest": "¡Ganaste el emblema de {{title}}!",
+    "goals": {
+      "last": "Aguanta {{moves}} jugadas o no pierdas",
+      "avoid": "No pierdas",
+      "win": "Gana la partida"
+    }
   },
   "lobby": {
     "history": "Tus partidas con {{name}}",
@@ -523,5 +528,6 @@
       "hard": "Difícil",
       "boss": "Jefe"
     }
-  }
+  },
+  "chess960": "Ajedrez960"
 }

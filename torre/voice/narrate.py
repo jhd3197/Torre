@@ -47,7 +47,8 @@ OUT_DIR = paths.REPO / 'dist' / 'voice'
 LOCALES = paths.REPO / 'web' / 'src' / 'i18n' / 'locales'
 DEFAULT_BASE_URL = 'http://127.0.0.1:8880/v1'
 # The coach's voices: the player picks a female or a male coach (Settings), each its own pack.
-VOICES = {'en': {'female': 'af_heart', 'male': 'am_michael'}, 'es': {'female': 'ef_dora', 'male': 'em_alex'}}
+VOICES = {'en': {'female': 'af_heart', 'male': 'am_michael'}, 'es': {'female': 'ef_dora', 'male': 'em_alex'},
+          'pt': {'female': 'pf_dora', 'male': 'pm_alex'}}
 GENDERS = ('female', 'male')
 
 

@@ -1,5 +1,6 @@
 // "Promote to" picker, awaited like a function: `const piece = await choose('white')`.
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog } from '../components/Dialog';
 import { pieceNames } from '../lib/boardTools';
 import type { Color } from '../types';
@@ -26,15 +27,16 @@ export function PromotionProvider({ children }: { children: ReactNode }) {
     setColor(null);
   };
 
+  const { t } = useTranslation('board');
   const pieceSet = usePieceSet();
   return (
     <PromotionContext.Provider value={choose}>
       {children}
       <Dialog id="promotion-dialog" open={color !== null} onClose={() => finish(null)}>
-        <h2>Promote to</h2>
+        <h2>{t('promotion.title')}</h2>
         <div id="promotion-options" className={`pieces-${pieceSet}`}>
           {['q', 'r', 'b', 'n'].map(p => (
-            <button key={p} type="button" aria-label={`Promote to ${pieceNames[p]}`} onClick={() => finish(p)}>
+            <button key={p} type="button" aria-label={t('promotion.piece', { piece: pieceNames[p] })} onClick={() => finish(p)}>
               <img alt="" src={pieceSrc(color === 'white' ? p.toUpperCase() : p, pieceSet)} />
             </button>
           ))}

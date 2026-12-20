@@ -21,12 +21,12 @@ test('a good move is the quiet default; the rest get a mark', () => {
   expect(GRADE_INFO.blunder.symbol).toBe('??');
 });
 
-test('every grade has artwork and translated copy in both languages', async () => {
-  const { default: i18n } = await import('../i18n');
+test('every grade has artwork and translated copy in every language', async () => {
+  const { default: i18n, LANGUAGES } = await import('../i18n');
   expect(GRADES).toHaveLength(28);
   for (const grade of GRADES) {
     expect(existsSync(resolve('public', gradeIcon(grade)))).toBe(true);
-    for (const lng of ['en', 'es']) {
+    for (const lng of LANGUAGES) {
       expect(i18n.exists(`board:grades.${grade}.label`, { lng })).toBe(true);
       expect(i18n.exists(`arena:tally.${grade}`, { lng })).toBe(true);
       expect(i18n.exists(`insights:quality.${grade}`, { lng })).toBe(true);

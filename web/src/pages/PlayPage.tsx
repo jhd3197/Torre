@@ -17,7 +17,7 @@ import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
 import { badgeImage, TIER_NAMES, type AwardGain } from '../lib/awards';
 import { gamePath } from '../lib/routes';
-import { loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
+import { FULL_GAME_MOVES, loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
 import { keepEventBot } from '../lib/events';
 import { eventTitle, liveEvent } from '../data/collections';
 import { clearPlay, LEVELS, loadPlay, PHASES, savePlay, type PlaySave } from '../lib/storage';
@@ -315,7 +315,7 @@ export function PlayPage() {
     navigate('/play', { state: { started: Date.now() } });
   }
 
-  const you = insights?.user || 'Player';
+  const you = insights?.user || t('common:player');
   const botName = opponentName;
   if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
@@ -514,12 +514,12 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
           <Stars count={stars} size={54} animate />
           <ul className="result-goals">
             {goals.map(goal => (
-              <li key={goal.label} className={goal.earned ? 'earned' : ''}>
+              <li key={goal.id} className={goal.earned ? 'earned' : ''}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill={goal.earned ? 'currentColor' : 'none'}
                   stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
                   <path d="m12 2 3 6.5 7 .9-5.1 5 1.3 7.1L12 18l-6.2 3.5 1.3-7.1-5.1-5 7-.9z" />
                 </svg>
-                {goal.label}
+                {t(`result.goals.${goal.id}`, { moves: FULL_GAME_MOVES })}
               </li>
             ))}
           </ul>
