@@ -15,7 +15,7 @@
    "text": "Morphy permite que un peón se vaya para sacar sus piezas rápidamente, luego estaciona su dama en el campo blanco. Cuando Paulsen intenta cambiarla, Morphy tiene una idea mucho más grande. El juego se detiene en los movimientos clave de Morphy: encuéntralos.",
    "notes": [
     {
-     "text": "6...Re8: Morphy deja ir el peón e5 y pone su torre en el abierto archivo e. Él quiere tiempo y líneas abiertas, no peones."
+     "text": "6...Re8: Morphy deja ir el peón de e5 y, en su lugar, pone la torre en la columna e abierta. Quiere tiempo y líneas abiertas, no peones."
     },
     {
      "text": "10...Rxe4: el peón está de vuelta, y cada pieza negra está activa."
@@ -54,37 +54,37 @@
     {
      "prompt": "El rey está en la esquina. Trae otra pieza con una amenaza.",
      "hint": "Tu alfil de casillas claras puede alcanzar una casilla al lado del rey blanco.",
-     "why": "1. \"1. \"19...Bh3! El alfil se dirige a g2. Desde allí, el rey está en jaque, y cuando se mueve, descubre un jaque del la torre en g6. La dama y las torres de las blancas están demasiado lejos para ayudar.\""
+     "why": "19...Bh3! El alfil se dirige a g2. Desde allí da jaque al rey, y cuando siga su camino descubrirá un jaque de la torre de g6. La dama y las torres blancas están demasiado lejos para ayudar."
     },
     {
-     "prompt": "2. \"El d4 de Paulsen permite que su alfil en c1 ataque a tu la torre en h6. Morphy no mueve la torre. ¿Qué juega?",
+     "prompt": "Con 28.d4, Paulsen deja que su alfil de c1 ataque a tu torre en h6. Morphy no mueve la torre. ¿Qué juega?",
      "hint": "El alfil ataca h6 a lo largo de una diagonal. ¿Puede una de tus piezas interponerse?",
-     "why": "4. \"4. \"28...Be3! El alfil bloquea la diagonal, así que la torre en h6 está a salvo, y las torres amenazan con abrirse paso en h2. Paulsen renunció.\""
+     "why": "28...Be3! El alfil tapa la diagonal, así que la torre de h6 está a salvo, y las torres amenazan con irrumpir en h2. Paulsen abandonó."
     }
    ]
   },
   {
    "id": "the-lesson",
-   "title": "5. \"Una dama por un rey expuesto",
-   "text": "6. \"Morphy dio su dama por un alfil, pero Paulsen nunca pudo disfrutar del material extra. El cambio abrió el rey blanco, y la torre y el alfil dejaron atrás hicieron el trabajo de todo un ejército. El material extra solo ayuda si esas piezas pueden llegar a la lucha; la dama y las torres de Paulsen estaban atrapadas en el flanco de dama.",
-   "narration": "7. \"El sacrificio de la dama nunca fue sobre material. Abrió el rey blanco, y la torre y el alfil de Morphy terminaron el trabajo mientras las piezas extra de las blancas estaban demasiado lejos."
+   "title": "Una dama por un rey al descubierto",
+   "text": "Morphy dio su dama por un alfil, pero Paulsen nunca llegó a disfrutar del material de más. El cambio dejó al descubierto al rey blanco, y la torre y el alfil que le quedaban a Morphy hicieron el trabajo de todo un ejército. El material de más solo sirve si esas piezas pueden llegar a la lucha; la dama y las torres de Paulsen estaban atascadas en el flanco de dama.",
+   "narration": "El sacrificio de dama nunca fue cuestión de material. Dejó al descubierto al rey blanco, y la torre y el alfil de Morphy hicieron el resto mientras las piezas de más de las blancas estaban lejos."
   },
   {
    "id": "quiz",
    "title": "Por qué funcionó",
-   "question": "9. \"¿Por qué Morphy podía permitirse dar su dama por un alfil?",
+   "question": "¿Por qué Morphy podía permitirse dar su dama por un alfil?",
    "options": [
     {
-     "text": "10. \"El rey de las blancas perdió su protección de peones, y la dama y las torres de las blancas estaban demasiado lejos para ayudar.",
-     "why": "11. \"Exactamente. La torre y el alfil de Morphy llegaron al rey mucho antes de que las piezas grandes de las blancas pudieran volver."
+     "text": "El rey blanco perdió su escudo de peones, y la dama y las torres blancas estaban demasiado lejos para ayudar",
+     "why": "Exacto. La torre y el alfil de Morphy llegaron al rey mucho antes de que las piezas mayores de las blancas pudieran volver."
     },
     {
      "text": "La dama de Paulsen iba a quedar atrapada de todos modos",
      "why": "No es así. La dama de Paulsen en a6 estaba perfectamente segura. Morphy sacrificó su propia dama a propósito."
     },
     {
-     "text": "Un alfil vale tanto como una dama en el medio juego.",
-     "why": "Una dama vale alrededor de tres alfiles. Morphy era pagado en ataque, no en material."
+     "text": "Un alfil vale tanto como una dama en el medio juego",
+     "why": "Una dama vale unos tres alfiles. Morphy cobró en ataque, no en material."
     }
    ],
    "narration": "Una pregunta: ¿por qué Morphy podía permitirse dar su dama?"

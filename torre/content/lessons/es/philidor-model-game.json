@@ -21,7 +21,7 @@
      "text": "7...c5 ahuyenta al caballo del medio del tablero."
     },
     {
-     "text": "12...Re8: La torre se alinea en la columna 'e', contra el peón en e4."
+     "text": "12...Re8: la torre se coloca en la columna e, frente al peón de e4."
     },
     {
      "text": "19...Bxa1: Las negras ganan una torre. El alfil blanco toma la torre en c8, pero las negras recuperan y tienen una pieza de ventaja."
@@ -37,7 +37,7 @@
     {
      "prompt": "El centro está abierto. Tu alfil oscuro tiene una diagonal larga ahora. Úsalo.",
      "hint": "Mira la torre blanca en la esquina en a1.",
-     "why": "1. \"1. \"18...Bf6! apunta a la torre en a1. Las blancas se quedan con peones y la torre de c8, pero Morphy saca una pieza entera de ventaja.\""
+     "why": "18...Bf6! apunta a la torre de a1. Las blancas se llevan peones y la torre de c8, pero Morphy termina con una pieza entera de ventaja."
     },
     {
      "prompt": "Tienes una pieza de más. Intercambia la mejor defensora de las blancas.",
@@ -48,7 +48,7 @@
   },
   {
    "id": "takeaway",
-   "title": "Primero, tranquilidad, luego, ataca.",
+   "title": "Primero con calma, luego ataca",
    "text": "Este es el momento justo antes de ...dxe4. Todas las piezas negras están desarrolladas, la torre en e8 vigila e4, y el peón de d acaba de llegar a d5. Eso es el Filidor en pocas palabras: un comienzo sólido, sin debilidades y una ruptura de peones en el centro una vez que tus piezas están listas.",
    "narration": "Aquí está el momento justo antes de que Morphy capturara en e4. Todo está desarrollado y listo, y la ruptura de peones en el centro abre el juego a su favor. Primero sólido, luego ataca."
   },
@@ -59,15 +59,15 @@
    "options": [
     {
      "text": "Todas sus piezas estaban desarrolladas, así que abrir el centro le ayudó más que a las blancas",
-     "why": "Así es. Las líneas abiertas favorecen al bando cuyas piezas están listas, y las de Morphy lo estaban"
+     "why": "Así es. Las líneas abiertas favorecen al bando cuyas piezas están listas, y las de Morphy lo estaban."
     },
     {
      "text": "Ganó un peón por la fuerza de inmediato",
-     "why": "La idea era abrir líneas, no el peón en sí; el material llegó unos movimientos más tarde"
+     "why": "La idea era abrir líneas, no el peón en sí; el material llegó unas jugadas más tarde."
     },
     {
      "text": "Protegía a su rey de los peones del flanco de rey de las blancas",
-     "why": "...d5 es una ruptura central. Su función era abrir el juego, no defender"
+     "why": "...d5 es una ruptura central. Su función era abrir el juego, no defender."
     }
    ],
    "narration": "Una última pregunta sobre la partida de Morphy. ¿Por qué el empuje a d5 fue tan fuerte justo entonces? Piensa en sus piezas. ¡Excelente trabajo!"
