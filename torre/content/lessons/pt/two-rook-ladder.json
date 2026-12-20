@@ -1,0 +1,55 @@
+{
+ "title": "Mate da escada",
+ "summary": "Duas torres se revezam nos xeques, uma fileira de cada vez, e levam o rei até a borda sem nenhuma ajuda do seu rei.",
+ "unit": "Mates básicos",
+ "steps": [
+  {
+   "id": "two-rooks-climb",
+   "title": "Torres subindo a escada",
+   "text": "A torre de a4 mantém o rei preto fora da quarta fileira. A outra torre dá xeque na quinta, então o rei precisa subir para a sexta. Aí a primeira torre dá xeque na sexta, e assim por diante. Cada xeque empurra o rei uma fileira para cima, como os degraus de uma escada, até o tabuleiro acabar. Há quem chame isso de mate do cortador de grama.",
+   "narration": "Duas torres nem precisam do seu rei. Uma torre segura uma fileira, a outra dá xeque na fileira de cima, e elas vão se revezando. Degrau por degrau, o rei sobe até o topo do tabuleiro, e aí não há mais para onde ir."
+  },
+  {
+   "id": "start-climbing",
+   "title": "Comece a subir",
+   "prompt": "Deixe a torre da quarta fileira onde está, dê xeque com a outra torre e continue subindo.",
+   "hint": "A torre de b1 dá xeque na quinta fileira. Depois que o rei sobe, a torre de a4 dá xeque na sexta.",
+   "success": "Torre em b5, depois torre em a6. Cada xeque vem da torre que estava controlando a fileira de baixo, então o rei nunca pode voltar.",
+   "narration": "Sua vez de subir. Dê xeque na quinta fileira com a torre de trás, enquanto a outra controla a quarta. Depois, reveze: a torre de a4 sobe para a sexta fileira com xeque."
+  },
+  {
+   "id": "top-of-the-ladder",
+   "title": "O topo da escada",
+   "prompt": "Mate em dois. Continue revezando as torres.",
+   "hint": "Dê xeque na sétima fileira e depois na oitava.",
+   "success": "A torre em b7 dá xeque, e a torre em a8 dá mate: uma torre cobre a oitava fileira e a outra cobre a sétima.",
+   "narration": "Faltam dois degraus. Xeque na sétima fileira, depois na oitava, e o rei cai do alto da escada."
+  },
+  {
+   "id": "switch-sides",
+   "title": "Quando o rei chega perto",
+   "text": "Aqui o rei preto ataca a torre de b4. Se você der xeque agora, simplesmente perde uma torre. Siga a demonstração: leve a torre atacada para o outro lado do tabuleiro, na mesma fileira, para manter a cerca de pé. Quando o rei estiver longe das duas torres, a escada continua.",
+   "narration": "Cuidado quando o rei caminha em direção às suas torres. Aqui ele ataca a torre de b4. Sem pânico, e nada de xeque por enquanto. Leve essa torre para o outro lado, na mesma fileira. [move] O rei se aproxima, mas a cerca continua de pé. [move] E agora a escada segue em frente. [move]"
+  },
+  {
+   "id": "queen-and-rook",
+   "title": "Outra escada",
+   "question": "Você tem uma dama e uma torre em vez de duas torres. A escada ainda funciona?",
+   "options": [
+    {
+     "text": "Sim. A dama também se move pelas fileiras, então pode se revezar com a torre",
+     "why": "Nas fileiras e colunas, a dama faz tudo o que a torre faz, então o mesmo revezamento funciona, muitas vezes até mais rápido."
+    },
+    {
+     "text": "Não, é preciso ter exatamente duas torres",
+     "why": "Servem quaisquer duas peças que possam dar xeque pelas fileiras. Dama e torre são ainda mais fortes."
+    },
+    {
+     "text": "Só se o seu rei ajudar",
+     "why": "A escada nunca precisa do seu rei. Cada uma das duas peças maiores controla uma fileira."
+    }
+   ],
+   "narration": "Última pergunta. E se você tivesse uma dama e uma torre em vez de duas torres? Pense em como a dama se move. Acerte esta, e você terá dominado a escada. Ótimo trabalho!"
+  }
+ ]
+}

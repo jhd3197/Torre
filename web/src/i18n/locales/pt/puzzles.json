@@ -1,0 +1,193 @@
+{
+ "personalFresh": "{{total}} inéditos · {{missed}} errados",
+ "reviewKeys": "Use ← e → para rever a linha",
+ "page": {
+  "label": "Problemas"
+ },
+ "groups": {
+  "yours": "Suas partidas",
+  "checkmates": "Xeques-mate",
+  "tactics": "Tática",
+  "endgames": "Finais"
+ },
+ "titles": {
+  "mixed": "Problemas valendo rating",
+  "missed": "Problemas para refazer",
+  "fallback": "Problemas",
+  "weak": "Pontos fracos",
+  "streak": "Sequência de problemas",
+  "storm": "Tempestade de problemas"
+ },
+ "overview": {
+  "tryAgain": "Tentar de novo",
+  "loading": "Carregando problemas…",
+  "notInstalled": "Nenhum problema instalado. Rode <code>python import_puzzles.py</code> para montá-los a partir do banco de dados do Lichess.",
+  "ratingLabel": "Rating de problemas",
+  "provisional": "Provisório · resolva alguns para descobrir seu nível",
+  "solveRated": "Resolver valendo rating",
+  "recentTitle": "Tentativas recentes",
+  "problems_one": "Não foi possível carregar {{count}} problema",
+  "problems_other": "Não foi possível carregar {{count}} problemas",
+  "ratedCount_one": "{{count}} valendo rating",
+  "ratedCount_other": "{{count}} valendo rating",
+  "week": "{{delta}} nesta semana",
+  "firstTry": "de primeira",
+  "avgSolve": "tempo médio",
+  "modesLabel": "Formas de praticar",
+  "solveRatedSub": "Perto de {{rating}}, de todos os temas",
+  "retry": "Refazer",
+  "retryDue_one": "{{count}} para hoje",
+  "retryDue_other": "{{count}} para hoje",
+  "retryNone": "Nada para hoje",
+  "streakSub": "Recorde: {{best}}",
+  "streakNew": "Errou, acabou",
+  "stormSub": "3 min · recorde {{best}}",
+  "stormNew": "3 minutos, quantos você conseguir",
+  "showRules": "Como funciona a pontuação",
+  "hideRules": "Esconder a pontuação",
+  "rules": {
+   "firstTitle": "Vale a primeira tentativa",
+   "firstText": "Só a primeira tentativa em um problema mexe no seu rating, em qualquer tema. Problemas mais difíceis rendem mais, e resolver rápido e sem erro dá um bônus.",
+   "helpTitle": "Ajuda custa pontos",
+   "helpText": "Com um lance errado ou uma dica, você ainda ganha parte dos pontos. Dois lances errados ou ver a solução contam como erro.",
+   "missTitle": "O que você erra volta",
+   "missText": "Um problema errado volta em Refazer depois de alguns minutos, depois de dias e depois de semanas, até você resolver sem erro.",
+   "runsTitle": "Sequência e Tempestade não valem rating",
+   "runsText": "Elas nunca mexem no seu rating. Só seu recorde fica guardado."
+  },
+  "filterLabel": "Mostrar temas",
+  "filterAll": "Todos os temas",
+  "filterStarted": "Começados",
+  "filterNew": "Não começados",
+  "search": "Buscar um tema…",
+  "searchLabel": "Buscar um tema",
+  "themeCount_one": "{{count}} tema",
+  "themeCount_other": "{{count}} temas",
+  "themesShown": "{{shown}} de {{total}} temas",
+  "noMatch": "Nenhum tema encontrado. Tente outra palavra ou mostre todos.",
+  "recentSummary": "{{solved}} resolvidos · {{missed}} errados"
+ },
+ "trend": {
+  "label": "Rating nos últimos {{count}} problemas valendo rating: de {{from}} a {{to}}"
+ },
+ "themeCard": {
+  "status": "{{tried}} tentados · {{percent}}% de primeira",
+  "statusWithMissed": "{{tried}} tentados · {{percent}}% de primeira · {{missed}} errados",
+  "start": "Começar",
+  "meta": "{{count}} problemas · {{low}}–{{high}}",
+  "notStarted": "Não começado",
+  "continue": "Continuar"
+ },
+ "attempt": {
+  "hint": "dica",
+  "solutionShown": "viu a solução",
+  "solved": "Resolvido",
+  "missed": "Errado",
+  "puzzle": "Problema",
+  "tried": "tentou {{moves}}",
+  "seconds": "{{seconds}}s",
+  "unrated": "sem rating"
+ },
+ "stream": {
+  "allPuzzles": "Todos os problemas",
+  "ratedPuzzles": "Problemas valendo rating",
+  "emptyMissedTitle": "Nada mais para refazer",
+  "emptyMissedBody": "Você já resolveu sem erro todos os problemas que tinha errado.",
+  "emptyAllTitle": "Você já tentou todos os problemas daqui",
+  "emptyAllBody": "Escolha outro tema ou refaça os que você errou.",
+  "loading": "Carregando o problema…",
+  "yourRating": "Seu rating {{rating}}"
+ },
+ "coach": {
+  "recovered": [
+   "Você encontrou na segunda tentativa. Consegue repetir?"
+  ],
+  "assisted": [
+   "Você resolveu com uma dica. Tente mais uma vez por conta própria."
+  ],
+  "missed": [
+   "Desta vez não deu. Olhe de novo, uma hora entra na cabeça.",
+   "Quase. Dê mais uma olhada na solução."
+  ]
+ },
+ "toasts": {
+  "awardUnlocked": "Conquista desbloqueada: {{title}}",
+  "tierReached": "{{title}}: nível {{tier}} alcançado"
+ },
+ "solver": {
+  "checking": "Conferindo seu resultado…",
+  "unsaved": "Você completou a linha. Não foi possível salvar seu resultado.",
+  "revisit": "Refazer um problema anterior",
+  "spaced": "Você tentou esta posição há dois problemas. Consegue resolver sem ajuda?",
+  "whiteToMove": "As brancas jogam.",
+  "blackToMove": "As pretas jogam.",
+  "watchOpponent": "Veja o lance do adversário…",
+  "findBest": "Encontre o melhor lance.",
+  "movesSoFar": "Lances até aqui",
+  "wrong": "<strong>{{move}}</strong> não é o lance. Tente de novo.",
+  "hint": "<strong>Dica:</strong> quem faz o lance é a peça com o círculo.",
+  "showMove": "A seta mostra o lance: <strong>{{move}}</strong>. Jogue no tabuleiro.",
+  "hintButton": "Dica",
+  "showSolution": "Mostrar a solução",
+  "solved": "Resolvido",
+  "missed": "Errado",
+  "checkmate": "Xeque-mate.",
+  "wholeLine": "Você encontrou a linha inteira.",
+  "rating": "Rating <strong>{{rating}}</strong> <delta>{{delta}}</delta>",
+  "notRated": "Sem rating: você já tentou este problema antes.",
+  "puzzleRating": "Rating do problema {{rating}}",
+  "nextPuzzle": "Próximo problema",
+  "tryAgain": "Tentar de novo",
+  "lichess": "Partida no Lichess",
+  "partial": "Resolvido com ajuda",
+  "originalGame": "Partida original",
+  "alsoGood": "<strong>{{move}}</strong> também é um lance forte, mas o problema tem outra ideia. Descubra qual é.",
+  "goalMate_one": "Encontre o xeque-mate em um lance.",
+  "goalMate_other": "Encontre o xeque-mate em {{count}} lances.",
+  "goalWin": "Encontre o melhor lance: ele ganha material ou uma grande vantagem.",
+  "goalHold": "Encontre o melhor lance: ele salva a partida.",
+  "goalDefense": "Encontre o único lance que evita o xeque-mate no lance seguinte.",
+  "defenseWrong": "{{move}} permite {{reply}}. Tente outro lance.",
+  "defenseResult": "Na sua partida, {{played}} permitiu {{reply}}. Esta defesa evita esse mate imediato.",
+  "solution": "A solução",
+  "stepBack": "Voltar",
+  "stepForward": "Avançar",
+  "asPlayed": "Voltar à sua partida"
+ },
+ "missText": {
+  "triedFirst": "Você tentou {{moves}} primeiro.",
+  "lookedAtSolution": "Você olhou a solução.",
+  "usedHint": "Você usou uma dica.",
+  "inList": "Ele está na sua lista de problemas para refazer.",
+  "partialCredit": "Pontos parciais: conta como resolvido."
+ },
+ "score": {
+  "score": "Pontuação {{percent}}%",
+  "speedBonus": "bônus de velocidade +{{percent}}%"
+ },
+ "run": {
+  "streakRules": "Não vale errar: cada problema é um pouco mais difícil que o anterior, e um lance errado encerra a sequência. Sem rating.",
+  "stormRules": "Três minutos para resolver quantos problemas você conseguir. Um lance errado pula o problema e custa 10 segundos. Sem rating.",
+  "score": "Pontos {{score}}",
+  "best": "Recorde {{best}}",
+  "penalty": "−{{seconds}}s",
+  "clockLabel": "Tempo restante {{time}}",
+  "end": "Encerrar",
+  "over": "Fim da sequência",
+  "timeUp": "Acabou o tempo",
+  "final_one": "Você resolveu {{count}} problema.",
+  "final_other": "Você resolveu {{count}} problemas.",
+  "missedMove": "Você jogou {{tried}}; o lance era {{answer}}.",
+  "newBest": "Novo recorde!",
+  "again": "Jogar de novo"
+ },
+ "blind": {
+  "on": "Às cegas",
+  "off": "Mostrar as peças",
+  "letters": "RDTBC",
+  "white": "Brancas: {{pieces}}",
+  "black": "Pretas: {{pieces}}",
+  "whitePlayed": "Depois, as brancas jogaram {{move}}.",
+  "blackPlayed": "Depois, as pretas jogaram {{move}}."
+ }
+}

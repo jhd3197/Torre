@@ -1,6 +1,6 @@
 {
  "title": "La torre",
- "summary": "Las torres se mueven en línea recta a lo largo de las filas y columnas. Aprende cómo se mueven, qué las detiene y cómo obtener una pieza gratis.",
+ "summary": "La torre se mueve en línea recta por filas y columnas. Aprende cómo se mueve, qué la detiene y cómo ganar una pieza gratis.",
  "unit": "Reglas del juego",
  "rules": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "straight-lines",
    "title": "Líneas rectas",
-   "text": "La torre se mueve en línea recta: arriba, abajo, izquierda o derecha, tantas casillas como le guste. Las filas de casillas se llaman filas y las columnas se llaman columnas. Desde d4, esta torre puede llegar a cualquier casilla en la columna d o la cuarta fila.",
+   "text": "La torre se mueve en línea recta: arriba, abajo, izquierda o derecha, tantas casillas como quiera. Las líneas horizontales de casillas se llaman filas y las verticales se llaman columnas. Desde d4, esta torre puede llegar a cualquier casilla de la columna d o de la cuarta fila.",
    "narration": "¡Conoce a la torre, ese soy yo! Me muevo en línea recta, hacia arriba y abajo o de lado a lado, tan lejos como me guste. Desde el centro de un tablero vacío, puedo alcanzar catorce casillas diferentes."
   },
   {
@@ -58,7 +58,7 @@
   {
    "id": "count-the-squares",
    "title": "¿A cuántas casillas puede llegar esta torre?",
-   "narration": "Cuenta con cuidado. Mis peones me estorban, pero puedo capturar una pieza enemiga."
+   "narration": "Cuenta en las cuatro direcciones. Detente antes de tu peón. Cuenta la casilla de la pieza rival que puedas capturar y detente ahí."
   },
   {
    "id": "find-a-way-around",
@@ -75,7 +75,7 @@
    "title": "Agarra al alfil gratis",
    "prompt": "El alfil negro no tiene a nadie que lo defienda. ¡Captúralo con tu torre!",
    "hint": "Mira directamente hacia arriba por la columna a.",
-   "success": "La columna 'a' estaba vacía hasta a6, así que la torre se deslizó hacia arriba y capturó al alfil. Nada puede recapturar la torre.",
+   "success": "La columna a estaba vacía hasta a6, así que la torre subió y capturó al alfil. Nada puede recapturar la torre.",
    "narration": "Aquí tienes un regalo. El alfil de las negras está en la misma columna que tu torre y nadie lo protege. ¡Desliza tu torre hacia arriba y caṕturalo!"
   },
   {
@@ -89,7 +89,7 @@
   {
    "id": "rook-quiz",
    "title": "Revisión rápida",
-   "question": "Un peón propio de las blancas está en c4, justo al lado de la torre. ¿Puede la torre alcanzar a4?",
+   "question": "Hay un peón blanco en c4, justo al lado de la torre blanca. ¿Puede la torre llegar a a4?",
    "options": [
     {
      "text": "No, el peón en c4 está en el camino",

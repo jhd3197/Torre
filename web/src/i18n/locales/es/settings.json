@@ -160,7 +160,7 @@
     "review": "Narrar las revisiones",
     "reviewNote": "Al recorrer una partida revisada, el entrenador dice qué fue cada jugada.",
     "quiet": "Entrenador en silencio",
-    "quietNote": "Mientras juegas, el entrenador guarda silencio y solo habla cuando se lo pides: sin comentarios tras capturas o jaques.",
+    "quietNote": "En las partidas con Rooky, el entrenador muestra sus consejos sin leerlos en voz alta.",
     "chatter": "Charla de los bots",
     "chatterNote": "Los bots con personaje hablan durante la partida: una frase en su globo cuando dan jaque, capturan o detectan tu error.",
     "heading": "Paquetes de voz",
@@ -196,9 +196,14 @@
     "playBlindfoldNote": "Las partidas contra bots solo muestran las casillas, hasta que terminan."
   },
   "analysis": {
+    "viewGrades": "Ver estas etiquetas en tus partidas",
     "title": "Análisis",
     "auto": "Analiza las posiciones automáticamente",
-    "autoNote": "Stockfish evalúa cada posición en Juegos y Explora.",
+    "device": "Analizar posiciones en este dispositivo",
+    "deviceNote": "Usa un hilo del navegador para Stockfish si está disponible. Los análisis completos se guardan en el servidor.",
+    "badges": "Insignias de revisión",
+    "badgesNote": "Muestra etiquetas como Tramposa y Salvadora. Desactívalas para ver las calificaciones habituales en este dispositivo.",
+    "autoNote": "Stockfish evalúa cada posición en Partidas.",
     "depth": "Profundidad del análisis",
     "depthNote": "Cuánto piensa el motor cada posición. Profundo es más lento y más fuerte.",
     "depths": {
@@ -219,8 +224,6 @@
     "bestNote": "Una flecha dorada para la elección de Stockfish.",
     "next": "Flecha del siguiente movimiento",
     "nextNote": "Una flecha gris para el movimiento jugado a continuación en la partida.",
-    "control": "Control de casillas en Explora",
-    "controlNote": "Colorea las casillas según qué bando las ataca.",
     "background": "Analizar partidas nuevas en segundo plano",
     "backgroundNote": "Stockfish revisa solo las partidas importadas y tus errores se convierten en ejercicios y puzzles."
   },
@@ -428,7 +431,8 @@
     "saved": "Listo: Torre ahora usa {{model}}.",
     "moreSettings": "Más en Ajustes > IA",
     "later": "Ahora no",
-    "done": "Listo"
+    "done": "Listo",
+    "itsDefault": "{{name}} (su modelo predeterminado)"
   },
   "phone": {
     "home": "Inicio",

@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 16px;
+  margin-block: 16px;
 }
 .import-source {
   display: flex;
@@ -85,6 +85,112 @@
   padding: 10px 12px;
   font-size: $fs-md;
   color: var(--ink);
+}
+.import-field select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: $neutral-50;
+  color: var(--ink);
+}
+.import-local {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+}
+.import-selection {
+  gap: 12px;
+  legend {
+    overflow-wrap: anywhere;
+  }
+}
+@include up(md) {
+  .import-page .game-link {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    .import-players,
+    .import-error {
+      grid-column: 1 / -1;
+    }
+  }
+  .import-local {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 26px;
+    > * {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+    > .import-drop {
+      grid-area: 1 / 1;
+      align-content: center;
+    }
+    > label {
+      grid-area: 1 / 2;
+    }
+    &:has(.import-selection) {
+      > * {
+        grid-column: 2;
+      }
+      > .import-drop {
+        grid-area: 1 / 1;
+      }
+      > label {
+        grid-area: 2 / 1 / span 4;
+      }
+    }
+  }
+}
+.library-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  justify-content: space-between;
+  margin-block: 16px;
+  padding: 16px 18px;
+  background: $neutral-50;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: $fs-sm;
+  color: var(--ink);
+
+  > div:first-child {
+    flex: 1 1 250px;
+  }
+  p {
+    margin: 3px 0 0;
+    line-height: 1.5;
+    color: $sage-600;
+  }
+  > p,
+  .library-confirm {
+    flex-basis: 100%;
+  }
+  p[role="alert"] {
+    color: $red-600;
+  }
+  .library-confirm {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    overflow-wrap: anywhere;
+    p {
+      margin-bottom: 8px;
+    }
+  }
+  .library-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .text-button {
+    min-height: 40px;
+    padding: 0 8px;
+    color: var(--green);
+    font-size: $fs-sm;
+  }
 }
 .import-field textarea {
   min-height: 150px;
@@ -380,4 +486,11 @@
     animation: none;
     left: 35%;
   }
+}
+
+.import-done .imported-game {
+  display: block;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
 }

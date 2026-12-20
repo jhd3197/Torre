@@ -59,10 +59,35 @@ describe('Endgames', () => {
 
     server.on('api/endgames/move', () => ({ status: 'success', reason: 'mate', reply: null, reply_san: null, used: 2, progress: { attempts: 1, completed: 'now', best: 2 } }));
     await move('h5', 'h4');
-    expect(await screen.findByText('✓ Checkmate! Done in 2 moves.')).toBeInTheDocument();
+    expect(await screen.findByText('Checkmate! Done in 2 moves.')).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/endgames/move').at(-1)?.body).toEqual({ id: 'kqk', moves: ['h1h5', 'e5e6', 'h5h4'] });
     expect(screen.getByRole('link', { name: 'Next endgame' })).toHaveAttribute('href', '/endgames/philidor');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
     expect(screen.getByText('20 moves left to win.')).toBeInTheDocument();
   });
+});
+
+test('unfinished endgames narrow by skill and the next link retains the selection', async () => {
+  serve({});
+  renderAt('/endgames');
+  fireEvent.click(await screen.findByRole('button', { name: /Unfinished/ }));
+  expect(screen.queryByText('Philidor position')).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Endgame skill' }), { target: { value: 'rooks' } });
+  expect(screen.getByText(/No unfinished positions/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'mates' } });
+  expect(screen.getByRole('link', { name: /Practice next/ })).toHaveAttribute('href', '/endgames/kqk?unfinished=1&skill=mates');
+});
+
+test('retrying a failed endgame returns to the last decision without resetting the move count', async () => {
+  const server = serve({});
+  renderAt('/endgames/kqk');
+  await screen.findByRole('heading', { name: 'Queen checkmate' });
+  await move('h1', 'h5');
+  await screen.findByText('19 moves left to win.');
+  server.on('api/endgames/move', () => ({ status: 'failed', reason: 'slipped', reply: null, used: 2 }));
+  await move('h5', 'h4');
+  fireEvent.click(await screen.findByRole('button', { name: 'Retry last move' }));
+  expect(await screen.findByText('19 moves left to win.')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: /queen on h5$/ })).toBeInTheDocument();
+  expect(server.calls.filter(c => c.path === 'api/endgames/move')).toHaveLength(2);
 });

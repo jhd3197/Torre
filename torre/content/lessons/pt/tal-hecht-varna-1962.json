@@ -1,0 +1,98 @@
+{
+ "title": "Tal entrega a dama",
+ "summary": "Varna, 1962: Tal deixa que encurralem sua dama e vence com as peças que recebe em troca.",
+ "unit": "Mikhail Tal",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Varna, 1962",
+   "text": "Em 1962, Mikhail Tal já é ex-campeão mundial, e todo mundo conhece o seu estilo: primeiro sacrifica, e o adversário que prove depois que estava errado. Na Olimpíada de Xadrez de Varna, na Bulgária, ele enfrenta o mestre alemão Hans-Joachim Hecht. Nesta partida, Tal leva a própria dama para uma armadilha, de propósito. Aperte o play e encontre os lances dele.",
+   "narration": "Varna, 1962. Mikhail Tal contra Hans-Joachim Hecht. Preste muita atenção, porque Tal está prestes a deixar que encurralem a sua dama. De propósito."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Hecht, Olimpíada de Varna, 1962",
+   "text": "As brancas logo ficam com peões dobrados, mas com um centro enorme. Depois Tal leva a dama para a4, onde ela pode ser encurralada. Ele não se importa: está contando peças e linhas abertas, não pontos.",
+   "notes": [
+    {
+     "text": "8.bxc3: as brancas têm peões dobrados na coluna c, mas a massa de peões no centro é forte."
+    },
+    {
+     "text": "15.Da4+: a dama sai com xeque. Em a4, ela está perto de se complicar."
+    },
+    {
+     "text": "17.Cc4: o cavalo vai em direção a d6. Tal nem liga que seu bispo de h4 pode ser capturado."
+    },
+    {
+     "text": "18...b5: Hecht encurrala a dama. Ela não tem mais nenhuma casa segura."
+    },
+    {
+     "text": "19...bxa4: a dama se foi. Em troca, Tal tem um cavalo e um peão monstruoso em f6."
+    },
+    {
+     "text": "21.Bf5: o bispo ataca a dama preta em e6. Hecht captura antes o bispo de h4."
+    },
+    {
+     "text": "26.Bxa6: a poeira baixa. O material está mais ou menos igual, mas as peças ativas são as de Tal."
+    },
+    {
+     "text": "49.Tg5: depois de um longo final, a atividade das peças de Tal faz a diferença. As pretas abandonam."
+    }
+   ],
+   "narration": "Tal leva a dama para a beirada do tabuleiro, onde ela pode ser encurralada. Ele sabe disso. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "O bispo de h4 está atacado, e ...b5 encurralaria a dama. O que Tal joga?",
+     "hint": "Não salve nada. Ataque o cavalo de f6 com um peão.",
+     "why": "18.e5! Se ...b5 ganhar a dama, exf6 arrebenta a ala do rei preto, e o peão segue para g7. Salvar o bispo com Bg3 também era bom, mas Tal quer briga."
+    },
+    {
+     "prompt": "A dama se foi. Qual captura mantém as pretas ocupadas?",
+     "hint": "Seu peão de f6 pode capturar em g7. E olhe para a torre de h8.",
+     "why": "20.fxg7 ataca a torre de h8 e deixa um peão a um passo de virar dama. As pretas têm que gastar um lance com ...Tg8."
+    },
+    {
+     "prompt": "As pretas acabaram de capturar seu bispo em h4. Seu bispo de f5 tem um alvo dos grandes.",
+     "hint": "O que está parado em e6?",
+     "why": "22.Bxe6 recupera a dama. E com juros: o peão de g7 continua vivo."
+    },
+    {
+     "prompt": "O bispo de a6 ataca seu cavalo em c4. Responda com xeque.",
+     "hint": "O cavalo pode saltar para uma casa perto do rei preto.",
+     "why": "23.Cd6+ tira o cavalo do perigo com xeque. As pretas nunca têm tempo de recolher as peças soltas das brancas."
+    },
+    {
+     "prompt": "O rei preto ataca o cavalo em d6, e o bispo dele está de olho na sua torre em f1. Um lance silencioso resolve as duas coisas.",
+     "hint": "Feche a diagonal a6–f1 e desafie aquele bispo ao mesmo tempo.",
+     "why": "24.Bc4! O bispo sai de e6, fecha a diagonal para f1 e se oferece ao bispo de a6. Logo Tal troca peças e entra num final em que as suas são melhores."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Por que funciona?",
+   "question": "Tal deixa que encurralem sua dama em a4. Por que isso não é um desastre?",
+   "options": [
+    {
+     "text": "Em troca, ele ganha um cavalo, um peão em g7 e um ataque que recupera a dama",
+     "why": "Certo. As pretas gastam cada lance respondendo a ameaças, e logo a dama volta, em e6."
+    },
+    {
+     "text": "Hecht não percebe que pode capturar a dama",
+     "why": "Percebe, sim, e captura no lance 19. Só que não adianta."
+    },
+    {
+     "text": "Damas valem menos do que bispos",
+     "why": "Uma dama vale uns nove peões. Tal a recupera com tática, não porque ela vale pouco."
+    }
+   ],
+   "narration": "Tal perde a dama e mesmo assim ganha. Por quê?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Conte a posição inteira",
+   "text": "Tal não pergunta “quantos pontos eu tenho?”. Ele pergunta “o que as minhas peças podem fazer?”. Quando a dama cai, o peão de g7, o cavalo e os bispos criam ameaças a cada lance, e a dama volta. Um sacrifício funciona quando as ameaças que ele cria são maiores do que o material que ele entrega.",
+   "narration": "Um sacrifício funciona quando as ameaças que ele cria valem mais do que o material entregue. Tal conta ameaças, não pontos."
+  }
+ ]
+}

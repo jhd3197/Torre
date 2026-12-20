@@ -13,7 +13,7 @@ import { completeGauntlet } from '../../lib/story';
 import { useToast } from '../../state/AppData';
 import type { Puzzle, PuzzleAttempt } from '../../types';
 import { moveLabel } from '../../pages/LessonsPage';
-import type { StoryChapter } from '../../data/story';
+import { chapterBoss, type StoryChapter } from '../../data/story';
 
 export const GAUNTLET_SIZE = 3;
 /** Error marker for "no fresh puzzle", translated when shown. */
@@ -64,22 +64,30 @@ export function GauntletNode({ chapter, onProgress }: { chapter: StoryChapter; o
   }
 
   if (done) {
+    const boss = chapterBoss(chapter);
     return (
       <div className="lesson-finished gauntlet-finished">
         <Mascot pose="starry" size={120} />
         <h3 className="icon-text"><img src="art/ui3d/level-complete.webp" alt="" width="30" height="30" />{t('gauntlet.cleared')}</h3>
         <p>{t('gauntlet.clearedBody', { chapter: chapter.title })}</p>
         <div className="lesson-actions">
-          <button type="button" className="button primary squishy" onClick={() => navigate('/story')}>{t('gauntlet.continue')}</button>
+          {boss && <button type="button" className="button primary squishy" onClick={() => navigate('/story/boss/' + chapter.id)}>
+            {t('gauntlet.boss', { name: boss.name })}
+          </button>}
+          <button type="button" className="button" onClick={() => navigate('/story')}>{t('page.return')}</button>
         </div>
       </div>
     );
   }
-  if (error) return <p className="lessons-empty" role="alert">{error === NO_FRESH ? t('gauntlet.noFresh') : error}</p>;
+  if (error) return <div className="lessons-empty">
+    <p role="alert">{error === NO_FRESH ? t('gauntlet.noFresh') : error}</p>
+    <button type="button" className="button" onClick={() => void pick(solved)}>{t('gauntlet.retry')}</button>
+    <button type="button" className="button" onClick={() => navigate('/story')}>{t('page.return')}</button>
+  </div>;
   if (!puzzle) return <p className="lessons-empty" role="status">{t('gauntlet.loading', { number: solved + 1, total: GAUNTLET_SIZE })}</p>;
   return (
     <div className="gauntlet">
-      <p className="guess-score gauntlet-progress" aria-label={t('gauntlet.progress', { number: solved + 1, total: GAUNTLET_SIZE })}>
+      <p className="guess-score gauntlet-progress" aria-label={t('gauntlet.progress', { number: Math.min(solved + 1, GAUNTLET_SIZE), total: GAUNTLET_SIZE })}>
         {Array.from({ length: GAUNTLET_SIZE }, (_, i) => <span key={i} className={i < solved ? 'hit' : i === solved ? 'now' : ''} />)}
         <span className="guess-count">{solved} / {GAUNTLET_SIZE}</span>
       </p>
@@ -133,7 +141,7 @@ function GauntletSolver({ puzzle, onFinished, onNext, last }: {
         <Teacher pose={finished ? (clean ? 'clap' : 'thinking') : wrong ? 'confused' : 'puzzle'}>
           {finished
             ? clean ? t('gauntlet.clean') : t('gauntlet.helped')
-            : <><strong>{t(`gauntlet.toMove.${solver}`)}</strong> {t('gauntlet.findBest')}</>}
+            : <><strong>{t(`gauntlet.toMove.${solver}`)}</strong> {t('gauntlet.findBest')} {wrong && t('gauntlet.retries')}</>}
         </Teacher>
         {showHint && expected && !finished && <p className="lesson-hint"><Trans t={t} i18nKey="gauntlet.hint" components={{ strong: <strong /> }} /></p>}
         {showMove && expected && !finished && <p className="lesson-hint"><Trans t={t} i18nKey="gauntlet.arrow" values={{ san: expected.san }} components={{ strong: <strong /> }} /></p>}

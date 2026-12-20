@@ -22,7 +22,6 @@ test('the rook cheers your captures, checks, castling and promotions', () => {
 test('the rook warns you about the bot’s captures and checks', () => {
   const lost = mood(['e4', 'Bxb2']);
   expect(voice.lostPiece).toContain(lost.line);
-  expect(lost.spoken).toBe(true);
   expect(mood(['e4', 'Qh4+']).pose).toBe('panic');
   expect(mood(['e4', 'e5'], { idle: true }).pose).toBe('bored');
 });
@@ -36,17 +35,16 @@ test('thinking and reviewing take priority', () => {
   expect(mood(['e4'], { reviewing: true }).pose).toBe('detective');
 });
 
-test('captures, checks and mate get a spoken quip; quiet moves stay quiet', () => {
+test('captures, checks and mate get a quip', () => {
   expect(voice.capture).toContain(mood(['exd5']).line);
   expect(voice.check).toContain(mood(['Qh5+']).line);
   const mate = mood(['Qxf7#']);
   expect(voice.mate).toContain(mate.line);
   expect(mate.pose).toBe('trophy');
-  expect(mood(['e4']).spoken).toBeUndefined();
 });
 
-test('a capture names the piece it took, and calls a free one out', () => {
-  expect(mood(['exd5'], { capture: { piece: 'knight', mover: 'white', free: true } }).line).toBe('Free knight! Om nom nom.');
-  expect(mood(['e4', 'Bxb2'], { capture: { piece: 'pawn', mover: 'black', free: false } })).toMatchObject({ line: 'They took a pawn.', spoken: true });
-  expect(mood(['e4', 'Nxe4'], { capture: { piece: 'pawn', mover: 'black', free: true } }).line).toBe('Oops, that pawn was hanging.');
+test('a capture names the piece it took, and leaves whether it was free to the review', () => {
+  expect(mood(['exd5'], { capture: { piece: 'knight', mover: 'white', free: true } }).line).toBe('Got the knight.');
+  expect(mood(['e4', 'Bxb2'], { capture: { piece: 'pawn', mover: 'black', free: false } })).toMatchObject({ line: 'They took a pawn.' });
+  expect(mood(['e4', 'Nxe4'], { capture: { piece: 'pawn', mover: 'black', free: true } }).line).toBe('A pawn is gone.');
 });

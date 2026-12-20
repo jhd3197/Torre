@@ -52,6 +52,23 @@ test('the rail opens the Arena, and its old address still leads there', async ()
   expect(screen.getByRole('link', { name: 'Engines' })).toHaveAttribute('href', '/settings/engines');
 });
 
+test('a recent result reopens without a new match, and its game replays and leads back', async () => {
+  const server = fakeServer();
+  const match = { ...liveMatch(), phase: 'done', current: null, games_played: 1, elo_diff: null };
+  server.on('api/arena', () => ({ running: false, match: null, recent: [match] }));
+  server.on('api/arena/matches/m1', () => match);
+  server.on('api/line', body => ({ moves: (body?.moves as string[]).map(uci => ({ uci, san: uci.slice(2) })) }));
+  const { location } = renderAt('/arena?match=m1');
+  const replay = await screen.findByRole('link', { name: 'Replay' });
+  expect(screen.getByRole('button', { name: 'Rematch' })).toBeDisabled();
+  expect(server.calls.some(c => c.path === 'api/arena/start')).toBe(false);
+  fireEvent.click(replay);
+  fireEvent.click(await screen.findByRole('button', { name: /Go to move 1, e5/ }));
+  expect(location().pathname).toBe('/arena/m1/1');
+  expect(await screen.findByRole('button', { name: 'Black pawn on e5' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Back to the match' })).toHaveAttribute('href', '/arena?match=m1');
+});
+
 test('historical five-grade totals do not invent zeroes for new categories', async () => {
   const match = { ...liveMatch(), current: null, phase: 'finished',
     grades: [{ brilliant: 1, best: 4, inaccuracy: 2, mistake: 0, blunder: 0 },
@@ -87,7 +104,7 @@ test('a legend is seated against Stockfish by default and the match starts with 
   expect(screen.getByLabelText('Match score')).toHaveTextContent('Magnus Carlsen1–0Stockfish 2500');
   expect(screen.getByText(/Magnus Carlsen played this in 666 of 1855 of their games from here, one of them against Viswanathan Anand \(2014\)/)).toBeInTheDocument();
   expect(screen.getByText('9 moves from their games', { exact: false })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Replay' })).toHaveAttribute('href', '/explore?moves=e2e4%2Ce7e5&from=%2Farena');
+  expect(screen.getByRole('link', { name: 'Replay' })).toHaveAttribute('href', '/arena/m1/1');
   expect(screen.getByRole('button', { name: 'Stop match' })).toBeInTheDocument();
   // The judge says White (Stockfish 2500 this game) is a pawn up: 64% for it, shown on Player 2's side.
   expect(screen.getByRole('img', { name: 'Magnus Carlsen 36% · Stockfish 2500 64%' })).toBeInTheDocument();

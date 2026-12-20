@@ -113,6 +113,21 @@ describe('Puzzles', () => {
     expect(server.calls.some(c => c.path === 'api/puzzles/next?theme=fork')).toBe(true);
   });
 
+  test('a private defense explains the refutation and skips engine comparisons', async () => {
+    const server = serve();
+    server.on('api/puzzles/abc12', () => ({
+      ...PUZZLE, moves: PUZZLE.moves.slice(0, 1), defense: { played: 'd5', mates: { d5: 'Qh5#' } },
+    }));
+    renderAt('/puzzles/fork/abc12');
+    await shows('White pawn on e4');
+    expect(await screen.findByText(/only move that prevents checkmate/)).toBeInTheDocument();
+    await move('d7', 'd5');
+    expect(await screen.findByText(/d5 allows Qh5#/)).toBeInTheDocument();
+    expect(server.calls.some(c => c.path === 'api/judge')).toBe(false);
+    await move('e7', 'e5');
+    expect(await screen.findByText(/In your game, d5 allowed Qh5#/)).toBeInTheDocument();
+  });
+
   test('the opponent moves first; a wrong move is tracked and the solve gets partial credit', async () => {
     const server = serve();
     const { location } = renderAt('/puzzles/fork/abc12');
@@ -128,7 +143,7 @@ describe('Puzzles', () => {
     await shows('White knight on f3');
     await move('b8', 'c6');
 
-    expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
+    expect(await screen.findByText('Solved with help')).toBeInTheDocument();
     expect(screen.getByText(/You tried d5 first. Partial credit/)).toBeInTheDocument();
     expect(screen.getByText(/Score 60%/)).toBeInTheDocument();
     expect(server.calls.find(c => c.path === 'api/puzzles/attempt')?.body).toMatchObject({ id: 'abc12', misses: ['d5'], hint: false, revealed: false });
@@ -148,6 +163,11 @@ describe('Puzzles', () => {
     await move('b8', 'c6');
     expect(await screen.findByText('The solution')).toBeInTheDocument();
     await shows('Black knight on c6');
+    const review = screen.getByRole('group', { name: /review the line/ });
+    fireEvent.keyDown(review, { key: 'ArrowLeft' });
+    expect(await shows('Black knight on b8')).toBeInTheDocument();
+    fireEvent.keyDown(review, { key: 'ArrowRight' });
+    expect(await shows('Black knight on c6')).toBeInTheDocument();
     // Back one ply: Nc6 is taken back, the knight is home again.
     fireEvent.click(screen.getByRole('button', { name: /Back$/ }));
     expect(await shows('Black knight on b8')).toBeInTheDocument();
@@ -165,7 +185,7 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved')).toBeInTheDocument();
+    expect(await screen.findByText('Solved')).toBeInTheDocument();
     expect(await screen.findByText('+9')).toBeInTheDocument();
     expect(screen.getByText('Your rating 1498')).toBeInTheDocument();
 
@@ -177,7 +197,7 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
+    expect(await screen.findByText('Solved with help')).toBeInTheDocument();
     expect(screen.getByText(/Score 50%/)).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/puzzles/attempt').at(-1)?.body).toMatchObject({ misses: [], hint: true });
   });
@@ -195,13 +215,13 @@ describe('Puzzles', () => {
     expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect(await screen.findByText('✓ Solved')).toBeInTheDocument();
+    expect(await screen.findByText('Solved')).toBeInTheDocument();
     expect(screen.queryByText('+9')).not.toBeInTheDocument();
     expect(screen.queryByText(/Your rating/)).not.toBeInTheDocument();
     await waitFor(() => expect(location().pathname).toBe('/puzzles/fork/zzz99'), { timeout: 4000 });
   });
 
-  test('the coach reacts out loud: a word on a wrong try, praise on a clean solve', async () => {
+  test('the coach acknowledges a recovered solve after a wrong try', async () => {
     const said: string[] = [];
     vi.stubGlobal('SpeechSynthesisUtterance', class {
       onend: (() => void) | null = null; onerror: (() => void) | null = null; rate = 1; pitch = 1; voice: unknown = null;
@@ -217,9 +237,9 @@ describe('Puzzles', () => {
       await move('e7', 'e5');
       await shows('White knight on f3');
       await move('b8', 'c6');
-      expect(await screen.findByText('✓ Solved with help')).toBeInTheDocument();
-      // A puzzle solved after a wrong try gets a kind word, not praise.
-      await waitFor(() => expect(said.at(-1)).toMatch(/Not this time|Close/));
+      expect(await screen.findByText('Solved with help')).toBeInTheDocument();
+      await waitFor(() => expect(said.at(-1)).toMatch(/You found it on the second try/));
+      expect(screen.getByText(said.at(-1)!)).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
     }
@@ -329,4 +349,51 @@ describe('Puzzles', () => {
     expect(cleanMoment(solve)).toBe('great');
     expect(cleanMoment({ ...solve, clean: false })).toBeNull();
   });
+});
+
+test('personal puzzle practice links to untried positions and theme filters persist in the URL', async () => {
+  const server = serve();
+  server.on('api/puzzles', () => catalog({ themes: [...catalog().themes,
+    theme({ slug: 'from-your-games', title: 'From your games', count: 9, attempted: 4, missed: 1 }),
+  ] }));
+  const { location } = renderAt('/puzzles');
+  expect(await screen.findByRole('link', { name: /From your games.*5 untried/ })).toHaveAttribute('href', '/puzzles/from-your-games');
+  fireEvent.click(screen.getByRole('button', { name: 'Started' }));
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'fork' } });
+  expect(location().search).toBe('?status=started&search=fork');
+});
+
+test('a delayed grade never flashes a miss and cannot overwrite a restarted board', async () => {
+  const server = serve();
+  let resolve!: (a: PuzzleAttempt) => void;
+  server.on('api/puzzles/attempt', () => new Promise<PuzzleAttempt>(done => { resolve = done; }));
+  renderAt('/puzzles/fork/abc12');
+  await shows('White pawn on e4');
+  await move('e7', 'e5');
+  await shows('White knight on f3');
+  await move('b8', 'c6');
+  expect(await screen.findByText('Checking your result…')).toBeInTheDocument();
+  expect(screen.queryByText('Missed')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await act(async () => resolve(attempt()));
+  expect(screen.queryByText('Missed')).toBeNull();
+  expect(screen.queryByText(/Score [0-9]/)).toBeNull();
+});
+
+test('the optional spaced retry links to the saved position and leaves Next available', async () => {
+  serve({ retry_id: 'earlier' });
+  renderAt('/puzzles/fork/abc12');
+  await shows('White pawn on e4');
+  await move('e7', 'e5');
+  await shows('White knight on f3');
+  await move('b8', 'c6');
+  expect(await screen.findByRole('link', { name: 'Retry an earlier puzzle' })).toHaveAttribute('href', '/puzzles/missed/earlier');
+  expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
+});
+
+test('home opens a due position directly', async () => {
+  const server = serve();
+  server.on('api/puzzles', () => catalog({ review_id: 'abc12' }));
+  renderAt('/');
+  expect(await screen.findByRole('link', { name: /One position from your practice/ })).toHaveAttribute('href', '/puzzles/missed/abc12');
 });

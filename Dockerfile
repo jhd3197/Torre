@@ -1,5 +1,13 @@
 # syntax=docker/dockerfile:1.7
 
+# Pinned, optional chess move predictor for large indexed downloads.
+FROM rust:1.90-slim-bookworm AS jdm
+WORKDIR /codec
+ADD --checksum=sha256:4e3bd212c3ce9f1e1aa0042aaa02f17337a7fc09fda273a01b080f514e3a3dbf \
+    https://codeload.github.com/jhd3197/JDM/tar.gz/366893641b958b01b3738924a42703a2d178da9b /tmp/jdm.tar.gz
+RUN tar -xzf /tmp/jdm.tar.gz --strip-components=1 \
+    && cargo build --release --locked
+
 FROM node:22-bookworm-slim AS web
 WORKDIR /src
 COPY web/package.json web/package-lock.json web/
@@ -15,6 +23,9 @@ RUN unzip -q /tmp/art-built.zip -d web/public \
     && npm --prefix web run build
 
 FROM python:3.12-slim-bookworm
+COPY --from=jdm /codec/jdm.py /codec/indexed.py /codec/LICENSE /opt/jdm/
+COPY --from=jdm /codec/target/release/jdm /opt/jdm/target/release/jdm
+ENV TORRE_JDM=/opt/jdm/jdm.py
 ARG TORRE_VERSION=""
 RUN apt-get update && apt-get install -y --no-install-recommends stockfish \
     && rm -rf /var/lib/apt/lists/*

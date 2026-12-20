@@ -8,7 +8,6 @@
     "Play": "Play",
     "Bots": "Bots",
     "Games": "Games",
-    "Explore": "Explore",
     "Train": "Train",
     "Puzzles": "Puzzles",
     "Story": "Story",
@@ -40,7 +39,6 @@
     "openMenu": "Open menu",
     "coach": "Coach",
     "games": "Games",
-    "explore": "Explore",
     "train": "Train",
     "openings": "Openings",
     "endgames": "Endgames",
@@ -80,13 +78,9 @@
         "term": "Plan",
         "text": "Right-drag for legal move arrows; knights bend into an L. Each arrow describes the current position, not a sequence. Right-click circles a square. Freeform allows notes from empty squares. On mobile, use Draw arrows."
       },
-      "squareControl": {
-        "term": "Square control",
-        "text": "In Explore, green means White attacks a square, coral means Black, and gold means both. Uncolored squares are unattacked. Counts include pinned pieces and defended friendly pieces; control does not guarantee a safe move."
-      },
       "analysis": {
         "term": "Analysis",
-        "text": "In Games and Explore, Stockfish analyzes every position automatically: the bar shows the evaluation and the arrow its best move. Turn either off in the Stockfish panel. Positive scores favor White; a score is an estimate, not a guaranteed result."
+        "text": "In Games, Stockfish analyzes every position automatically: the bar shows the evaluation and the arrow its best move. Turn either off in the Stockfish panel. Positive scores favor White; a score is an estimate, not a guaranteed result."
       },
       "moveMarks": {
         "term": "Move marks",

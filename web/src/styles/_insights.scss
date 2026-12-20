@@ -164,7 +164,7 @@
 // Pointer movement selects the nearest game immediately; no easing on data feedback.
 .chart-interaction {
   position: relative;
-  padding-top: 64px;
+  padding-top: 42px;
   border-radius: 4px;
   &:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
   svg { cursor: crosshair; touch-action: pan-y; }
@@ -202,6 +202,29 @@
   font-size: $fs-xs;
   color: $sage-500;
   gap: 15px;
+}
+#insight-chart-detail > span {
+  overflow-wrap: anywhere;
+}
+.chart-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--green);
+    background: $white;
+    font-size: $fs-xl;
+    cursor: pointer;
+    &:disabled { opacity: .45; cursor: default; }
+    &:hover:enabled { background: $neutral-50; }
+  }
+  a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 #insight-chart-detail strong {
   color: var(--ink);
@@ -358,7 +381,7 @@
 }
 .insight-board {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1;
   border-radius: 3px;
@@ -374,6 +397,7 @@
   background: var(--dark-square);
 }
 .insight-board img {
+  object-fit: contain;
   width: 86%;
   height: 86%;
 }
@@ -606,13 +630,12 @@
   .insight-chart {
     padding: 12px;
   }
-  .insight-chart text {
-    font-size: $fs-md;
-  }
-  .insight-chart svg {
-    min-height: 120px;
-  }
   #insight-chart-detail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    .chart-actions { flex-wrap: wrap; }
+    .chart-actions a { margin-left: auto; }
     font-size: $fs-xs;
   }
   #insight-chart-detail small {
@@ -780,70 +803,26 @@
   }
 }
 
-/* Your moves: every analyzed move by grade, one bar for the mix, then a tile per grade. */
-$quality: (brilliant: $mist-600, great: $blue-600, best: $green-600, excellent: $green-400, good: $sage-300,
-  book: $wheat-700, forced: $sage-400, inaccuracy: $gold-400, miss: $plum-600, mistake: $orange-500, blunder: $red-600);
-.quality-bar {
+.insight-sort {
   display: flex;
-  height: 12px;
-  margin: 4px 0 16px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: $neutral-100;
-}
-.quality-bar i {
-  display: block;
-  min-width: 2px;
-}
-.quality-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
-}
-.quality-tile {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "icon label" "count count" "share share";
+  grid-column: 1 / -1;
   align-items: center;
-  gap: 4px 8px;
-  padding: 12px 14px;
-  border: 1px solid $neutral-100;
-  border-radius: 12px;
-  background: $white;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: $fs-sm;
+  color: var(--ink);
+  select { width: auto; min-height: 44px; }
 }
-.quality-tile > :is(img, .quality-dot) {
-  grid-area: icon;
+.insights :is(.insight-position, .insight-lesson, .insight-recent, .blunder-actions) .text-button {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: $fs-sm;
+  white-space: normal;
+  text-align: left;
 }
-.quality-tile span {
-  grid-area: label;
-  font: 600 #{$fs-sm} $font-sans;
-  color: $sage-700;
-}
-.quality-tile strong {
-  grid-area: count;
-  font: 800 #{$fs-3xl}/ 1.1 $font-sans;
-  color: $neutral-950;
-}
-.quality-tile small {
-  grid-area: share;
-  font: 600 #{$fs-xs} $font-mono;
-  color: $sage-600;
-}
-.quality-dot {
-  width: 20px;
-  height: 20px;
-  margin: 2px;
-  border-radius: 50%;
-}
-@each $name, $color in $quality {
-  .quality-bar .q-#{$name},
-  .quality-tile.q-#{$name} .quality-dot {
-    background: $color;
-  }
-  .quality-tile.q-#{$name} strong {
-    color: $color;
-  }
-}
-.quality-tile.q-good strong {
-  color: $sage-700;
-}
+.insight-blunder > div { min-width: 0; overflow-wrap: anywhere; }
+.blunder-actions { gap: 0; }
+.blunder-actions a:first-child { font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }

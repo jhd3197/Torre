@@ -6,7 +6,7 @@ import { duckMusic } from '../lib/music';
 import { speechRate, voiceGain } from '../lib/audio';
 import { clearCaption, showCaption } from '../lib/captions';
 import { coachVoice, recordedLines } from '../lib/voice';
-import i18n from '../i18n';
+import i18n, { languageTag } from '../i18n';
 
 const SOUND_CHOICES = ['on', 'off'] as const;
 type SoundChoice = typeof SOUND_CHOICES[number];
@@ -67,7 +67,8 @@ if (typeof window !== 'undefined' && window.speechSynthesis) void loadVoices();
 const MALE_VOICE = /\b(male|guy|david|mark|james|george|christopher|eric|roger|andrew|brian|ryan|thomas|daniel|alex|fred|jorge|pablo|raul|alvaro|gonzalo|tomas|emilio|diego|juan|carlos|enrique)\b/i;
 export const isMaleVoice = (voice: Pick<SpeechSynthesisVoice, 'name'>) => !/female/i.test(voice.name) && MALE_VOICE.test(voice.name);
 
-/** The browser's best voice for the app's language and the chosen coach: a natural one first; for Spanish, a Latin American one. */
+/** The browser's best voice for the app's language and the chosen coach: a natural one first; for Spanish, a Latin American one, and for Portuguese, a Brazilian one. */
+const REGIONS: Record<string, RegExp> = { es: /-(mx|us|419|co|ar)/i, pt: /[-_]br/i };
 function pickVoice(): SpeechSynthesisVoice | null {
   const lang = (i18n.language || 'en').slice(0, 2);
   const inLanguage = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));
@@ -75,7 +76,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
   const male = coachVoice.get() === 'male';
   const matching = inLanguage.filter(v => isMaleVoice(v) === male);
   const voices = matching.length ? matching : inLanguage;
-  const regional = lang === 'es' ? voices.filter(v => /-(mx|us|419|co|ar)/i.test(v.lang)) : voices;
+  const regional = REGIONS[lang] ? voices.filter(v => REGIONS[lang].test(v.lang)) : voices;
   return regional.find(v => v.name.includes('Natural')) ?? voices.find(v => v.name.includes('Natural'))
     ?? voices.find(v => v.name.includes('Google')) ?? regional[0] ?? voices[0] ?? null;
 }
@@ -87,7 +88,7 @@ export function useNarration() {
   const [speaking, setSpeaking] = useState(false);
   const tokenRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // This narrator's identity for the captions strip.
+  // This narrator's identity for the captions strip and the music.
   const [owner] = useState(() => ({}));
 
   const stop = useCallback(() => {
@@ -133,6 +134,7 @@ export function useNarration() {
       const utterance = new SpeechSynthesisUtterance(text);
       const voice = pickVoice();
       if (voice) utterance.voice = voice;
+      utterance.lang = languageTag(i18n.language || 'en');
       utterance.rate = rate;
       utterance.volume = volume;
       utterance.pitch = 1.05;
@@ -190,8 +192,8 @@ export function useNarration() {
   }, [stop, owner]);
 
   // The background music dips under the coach's voice.
-  useEffect(() => { duckMusic(speaking); }, [speaking]);
-  useEffect(() => () => { stop(); duckMusic(false); }, [stop]);
+  useEffect(() => { duckMusic(owner, speaking); }, [owner, speaking]);
+  useEffect(() => () => { stop(); duckMusic(owner, false); }, [stop, owner]);
 
   return { speak, stop, speaking };
 }

@@ -1,0 +1,72 @@
+{
+ "title": "A Armadilha da Arca de Noé",
+ "summary": "Na Ruy López, os peões pretos da ala da dama prendem o bispo branco em b3 e ganham a peça.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "chasing-the-bishop",
+   "title": "Perseguindo o bispo",
+   "text": "Na Ruy López, as pretas costumam perseguir o bispo branco com os peões em a6 e b5. O bispo para em b3, de onde mira em f7, mas suas casas de fuga vão ficando poucas. A armadilha é tão antiga que ganhou o nome da Arca de Noé.",
+   "narration": "Esta é a Ruy López. As pretas incomodam o bispo com o peão da coluna a. [move] Ele recua para a4. [move] Peão em d6. [move] Peão em d4. [move] Aí o peão da coluna b persegue o bispo de novo. [move] E ele para em b3. [move] Parece tranquilo ali, mas as saídas estão acabando."
+  },
+  {
+   "id": "the-bait",
+   "title": "A dama recaptura",
+   "text": "As pretas trocam em d4, e as brancas recapturam o último peão com a dama. Parece natural, mas agora a dama está em d4, ao alcance do peão preto da coluna c, e o bispo de b3 fica sem saída se um peão preto chegar a c4.",
+   "narration": "As pretas trocam os cavalos em d4. [move] As brancas recapturam. [move] As pretas capturam esse cavalo com o peão. [move] E as brancas capturam o peão com a dama. [move] Essa dama está prestes a ser expulsa, e o bispo atrás dela corre perigo."
+  },
+  {
+   "id": "spring-it",
+   "title": "Prenda o bispo",
+   "prompt": "A dama branca capturou em d4. Prenda o bispo de b3.",
+   "hint": "Um peão pode expulsar a dama agora e fechar a porta para o bispo no próximo lance.",
+   "success": "O peão em c5 expulsa a dama, e depois o peão em c4 prende o bispo. Seus peões cobrem as saídas em a4 e c4, e em a2 e c2 estão os próprios peões brancos. O máximo que as brancas conseguem em troca é um peão ou dois.",
+   "narration": "A dama branca recapturou em d4. Agora expulse-a com um peão e depois use o mesmo peão para bater a porta na cara do bispo."
+  },
+  {
+   "id": "if-queen-d5",
+   "title": "Se a dama for para d5",
+   "prompt": "Desta vez, a dama pula para d5 e ataca sua torre em a8. Encontre a resposta.",
+   "hint": "Defenda ganhando tempo: desenvolva uma peça que ataque a dama.",
+   "success": "O bispo em e6 ataca a dama. Depois de dama em c6, xeque, o bispo em d7 ataca a dama de novo. Quando ela sair, você avança o peão para c4 e o bispo fica preso do mesmo jeito.",
+   "narration": "Que dama esperta. De d5, ela ataca sua torre no canto. Encontre um lance de desenvolvimento que ataque a dama de volta."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "Recapture em d4. Se as brancas não recapturarem com a dama, encontre a melhor resposta.",
+   "nudge": "Primeiro, recapture. Depois, veja o que o lance das brancas ameaça ou oferece.",
+   "hint": "Se as brancas oferecerem um peão com c3, capture. Se o bispo pular para d5, salve sua torre. Se o peão da coluna a atacar b5, desenvolva uma peça que defenda a torre.",
+   "success": "As brancas ofereceram um peão com c3, e você capturou. Peão em d3 ou cavalo em f6 também são bons. Em troca, as brancas se desenvolvem rápido, então coloque suas peças em jogo e faça o roque logo.",
+   "branches": [
+    {
+     "success": "As brancas atacaram seu peão de b5 com o peão em a4. Bispo em b7 desenvolve uma peça e defende a torre de a8, então a troca em b5 não custa nada. Torre em b8 também funciona."
+    },
+    {
+     "success": "O bispo pulou para d5 para atacar sua torre. Torre em b8 tira sua peça do caminho. Hoje não teve armadilha, mas sua posição está boa: desenvolva as peças e faça o roque."
+    }
+   ],
+   "narration": "Quem joga com cuidado não recaptura com a dama. Recapture em d4 e veja o que as brancas fazem. Depois responda com calma e não deixe sua torre pendurada no canto."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois que a dama captura em d4, por que o bispo de b3 corre perigo?",
+   "options": [
+    {
+     "text": "As pretas podem expulsar a dama com o peão em c5 e depois prender o bispo com o peão em c4",
+     "why": "Isso mesmo. Seus peões em b5 e c4 cobrem as saídas, e os próprios peões brancos ocupam a2 e c2."
+    },
+    {
+     "text": "A dama preta pode atacar o bispo de b6",
+     "why": "Isso é lento, e o bispo poderia simplesmente sair. Quem prende o bispo são os peões."
+    },
+    {
+     "text": "O bispo está cravado contra o rei branco",
+     "why": "Nada crava o bispo. O problema é que ele não tem nenhuma casa segura para onde ir."
+    }
+   ],
+   "narration": "Última pergunta. As brancas recapturaram com a dama. Por que, de repente, o bispo de b3 corre perigo?"
+  }
+ ]
+}

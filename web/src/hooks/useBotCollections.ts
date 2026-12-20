@@ -10,11 +10,11 @@ import { useMasters } from './useMasters';
 export function useBotCollections() {
   const { t } = useTranslation('play');
   const { engines } = useEngines();
-  const { games } = useGameData();
+  const { archive } = useGameData();
   const masters = useMasters();
   const engineBots = useMemo(() => mergeEngineBots(engines), [engines]);
   const legends = useMemo(() => legendBots(masters.masters, t), [masters.masters, t]);
-  const rating = Number(games.find(g => g.user_rating)?.user_rating) || null;
+  const rating = Number(archive.rated[0]?.user_rating) || null;
   const collections = useMemo(() => botCollections({ legends, engines: engineBots, rating }), [legends, engineBots, rating]);
   return { collections, rating, masters };
 }

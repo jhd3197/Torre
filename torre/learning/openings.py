@@ -28,6 +28,7 @@ from torre.analysis import analyze
 from torre.analysis import insights
 from torre.learning import drills
 from torre.analysis import scoring
+from torre import translations
 MAX_PLIES = 12  # six moves each
 MIN_SEEN = 2
 MAX_CARDS = 80  # per color, most played first
@@ -141,10 +142,24 @@ def load_state(path):
 save_state = drills.save_state
 
 
-def parse_line(text):
-    """UCI moves for a line typed as SAN or UCI ("1. e4 e5 2. Nf3", "e2e4 e7e5")."""
+def parse_line(text, lang="en"):
+    """UCI moves for a line typed as SAN or UCI ("1. e4 e5 2. Nf3", "e2e4 e7e5"). English letters are
+    tried first, then the language's own ("2. Cf3"), since most of what people paste is English."""
+    own = {letter: english for english, letter in translations.MOVE_LETTERS.get(lang, {}).items()}
+    if own:
+        try:
+            return _parse(text)
+        except ValueError:
+            return _parse(re.sub(r"(?<![A-Za-z])[A-Z](?=[a-hx1-8])|(?<==)[A-Z]", lambda m: own.get(m.group(), m.group()), str(text or "")), text)
+    return _parse(text)
+
+
+def _parse(text, typed=None):
+    """`typed` is the line as the player wrote it, so a mistake is shown in their own letters."""
     board, moves = chess.Board(), []
-    for token in re.sub(r"\d+\.(\.\.)?", " ", str(text or "")).split():
+    written = iter(_tokens(typed if typed is not None else text))
+    for token in _tokens(text):
+        shown = next(written)
         if token in ("*", "1-0", "0-1", "1/2-1/2"):
             continue
         try:
@@ -155,7 +170,7 @@ def parse_line(text):
             except ValueError:
                 move = None
             if move not in board.legal_moves:
-                raise ValueError(f"{token} is not a legal move in this line.")
+                raise ValueError(f"{shown} is not a legal move in this line.")
         moves.append(move.uci())
         board.push(move)
     if not moves:
@@ -163,6 +178,10 @@ def parse_line(text):
     if len(moves) > MAX_LINE_PLIES:
         raise ValueError(f"A line can have at most {MAX_LINE_PLIES // 2} moves each.")
     return moves
+
+
+def _tokens(text):
+    return re.sub(r"\d+\.(\.\.)?", " ", str(text or "")).split()
 
 
 def _sans(moves):
@@ -174,12 +193,12 @@ def _sans(moves):
     return sans
 
 
-def add_line(state, color, text, now):
+def add_line(state, color, text, now, lang="en"):
     """Add a line of your own for `color`; returns it. Every position on it where
     it is your move becomes a card answered with the line's move."""
     if color not in COLORS:
         raise ValueError('"color" must be white or black.')
-    moves = parse_line(text)
+    moves = parse_line(text, lang)
     if len(moves) < (1 if color == "white" else 2):
         raise ValueError("This line has no move of yours to practice.")
     line_id = hashlib.sha1(f"{color}:{' '.join(moves)}".encode(), usedforsecurity=False).hexdigest()[:10]

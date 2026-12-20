@@ -10,6 +10,7 @@ export const AUTO_ADVANCE_DELAY = 900;
 export interface Cinema {
   slug: string;
   autoplay: boolean;
+  pause?: () => void;
   speaking: boolean;
   speak: (request: Narration | null, onEnd?: () => void) => void;
   stop: () => void;

@@ -1,0 +1,122 @@
+"""The archive overview is independent of the visible page and its filters."""
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from torre.server import appdata, studio
+from torre.server.routes import BadRequest, Request
+
+
+def page(method='POST', **params):
+    path = '/api/games'
+    handler, _ = studio.ROUTES.match(method, path)
+    query = {k: [str(v)] for k, v in params.items()} if method == 'GET' else {}
+    return handler(Request(method, path, query, params if method == 'POST' else None))
+
+
+class GameLibraryTests(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.enterContext(patch.object(appdata, 'DATA_DIR', Path(root.name)))
+        self.path = appdata.DATA_DIR / 'games.jsonl'
+        self.games = [{'id': i, 'date': f'2026.10.{i + 1:02}', 'opponent': 'Rook & Pawn' if i < 10 else 'King',
+                       'user_result': (1, 0, .5, None)[i % 4], 'pgn': 'private body' * 200}
+                      for i in range(28)]
+        self.games[16]['user_rating'] = 1450
+        self.games[0].update(date='2026.09.17', user_rating=1370)  # Exactly 30 days earlier.
+        self.games.append({'id': 28, 'date': '2026.08.30', 'user_rating': 1325, 'user_result': 1})
+        self.write()
+
+    def write(self):
+        self.path.write_text(''.join(json.dumps(g) + '\n' for g in self.games), encoding='utf-8')
+
+    def test_small_launch_payload_includes_whole_archive_overview(self):
+        data = page(limit=6)
+        self.assertEqual([g['id'] for g in data['games']], [27, 26, 25, 24, 23, 22])
+        self.assertEqual((data['total'], data['matched']), (29, 29))
+        overview = data['overview']
+        self.assertEqual(overview['counts'], {'win': 8, 'loss': 7, 'draw': 7})
+        self.assertEqual(len(overview['form']), 20)
+        self.assertEqual([g['id'] for g in overview['form'][:4]], [26, 25, 24, 22])
+        self.assertEqual([g['user_rating'] for g in overview['rated']], [1450, 1325])
+        self.assertNotIn('private body', json.dumps(data))
+        self.assertLess(len(json.dumps(data)), 5000)
+
+    def test_get_compatibility_and_page_boundaries(self):
+        full = page('GET')
+        self.assertEqual(set(full), {'games', 'engine'})
+        self.assertEqual(len(full['games']), 29)
+        first = page('GET', limit=6)
+        second = page(offset=6, limit=12)
+        last = page(offset=18, limit=12)
+        self.assertEqual(first['games'] + second['games'] + last['games'], full['games'])
+        self.assertNotIn('overview', second)
+        self.assertEqual(page(offset=200)['games'], [])
+
+    def test_search_and_result_filters_run_before_the_slice(self):
+        data = page(q='ROOK & pawn ', result='loss', offset=1, limit=1)
+        self.assertEqual((data['total'], data['matched']), (29, 3))
+        self.assertEqual([g['id'] for g in data['games']], [5])
+        self.assertEqual(page(result='draw')['matched'], 7)
+        self.assertEqual(page(q='absent')['matched'], 0)
+
+    def test_atomic_replacement_with_equal_size_and_time(self):
+        before = page()
+        timestamp = self.path.stat().st_mtime_ns
+        replacement = self.path.with_suffix('.tmp')
+        replacement.write_bytes(self.path.read_bytes().replace(b'King', b'Pawn'))
+        os.utime(replacement, ns=(timestamp, timestamp))
+        replacement.replace(self.path)
+        after = page()
+        self.assertNotEqual(after['revision'], before['revision'])
+        self.assertEqual(after['games'][0]['opponent'], 'Pawn')
+
+    def test_cached_order_is_rebuilt_after_import(self):
+        with patch.object(appdata, 'records', wraps=appdata.records) as records:
+            old = page()
+            page(result='win')
+            page(q='rook')
+            self.assertEqual(records.call_count, 1)
+            self.games.append({'id': 'new', 'date': '2026.11.01', 'user_result': 0})
+            self.write()
+            fresh = page()
+            self.assertEqual(records.call_count, 2)
+            self.assertNotEqual(fresh['revision'], old['revision'])
+            self.assertEqual(fresh['games'][0]['id'], 'new')
+            self.assertEqual(fresh['overview']['counts']['loss'], 8)
+
+    def test_games_against_bots_are_listed_found_and_counted(self):
+        game = {'date': '2026.10.28', 'user_color': 'black', 'result': '0-1', 'moves': ['e2e4', 'e7e5', 'g1f3']}
+        before = page()
+        (appdata.DATA_DIR / 'played.jsonl').write_text('\n'.join(json.dumps(g) for g in (
+            {**game, 'id': 'older', 'bot_id': 'granny-rose'},
+            {**game, 'id': 'newer', 'bot_id': 'alon', 'bot_name': 'Alon Luz', 'result': '1-0'},
+            {'id': 'broken', 'bot_id': 'alon'})), encoding='utf-8')
+        data = page()
+        self.assertNotEqual(data['revision'], before['revision'])
+        # Games finished on the same day as an imported one come first, the latest of them on top.
+        self.assertEqual([g['id'] for g in data['games'][:3]], ['newer', 'older', 27])
+        self.assertEqual(data['total'], 31)
+        self.assertEqual(data['overview']['counts'], {'win': 9, 'loss': 8, 'draw': 7})
+        newest = data['games'][0]
+        self.assertEqual((newest['opponent'], newest['user_result'], newest['plies'], newest['type']), ('Alon Luz', 0, 3, 'studio'))
+        self.assertEqual([g['id'] for g in page(q='granny rose')['games']], ['older'])
+        self.assertEqual([g['id'] for g in page(q='alon', result='loss')['games']], ['newer'])
+        rose = page(bot='granny-rose')
+        self.assertEqual(([g['id'] for g in rose['games']], rose['matched'], rose['total']), (['older'], 1, 31))
+        self.assertEqual(rose['counts'], {'win': 1, 'loss': 0, 'draw': 0})
+        losses = page(bot='granny-rose', result='loss')
+        self.assertEqual((losses['matched'], losses['counts']['win']), (0, 1))
+        self.assertEqual(page(bot='granny')['matched'], 0)
+        for listed in data['games'][:2]:
+            self.assertIn('e4', appdata.game_record(listed['id'])['pgn'])
+
+    def test_bad_limits_and_filters_do_not_fall_back_to_full_archive(self):
+        for params in ({'limit': 0}, {'limit': 101}, {'limit': True}, {'offset': -2}, {'offset': 1.7},
+                       {'result': 'unknown'}, {'q': []}, {'bot': []}, {'bot': 'x' * 65}):
+            with self.subTest(params=params), self.assertRaises(BadRequest):
+                page(**params)

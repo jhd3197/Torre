@@ -1,6 +1,8 @@
 // /story — the campaign map: seven chapters, each a winding path of its lessons
 // followed by a puzzle gauntlet and a boss game. Locks are hard inside Story.
 // Also home to the focus-mode route wrappers (gate, entry, gauntlet, boss).
+import '../styles/_story.scss';
+import '../styles/_lesson-screen.scss';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -13,6 +15,7 @@ import {
 import { api } from '../lib/api';
 import { lessonArt, STORY_ART, STORY_BIOMES, storyChapterArt } from '../lib/art';
 import { chapterScenery, pathLayout } from '../lib/storyScenery';
+import { resumeStep, storyLessonPath } from '../components/story/lessonResume';
 import { lessonPath } from '../lib/routes';
 import { loadStars } from '../lib/stars';
 import type { Lesson, LessonCard, LessonCatalog } from '../types';
@@ -25,6 +28,7 @@ import { BossNode } from '../components/story/BossNode';
 import { useProfile } from '../hooks/useProfile';
 import { PathTrail, SceneryItem, useReveal, useWidth } from '../components/story/Scenery';
 import { StorySidebar, type StoryTotals } from '../components/story/Sidebar';
+import { Glyph } from '../components/Glyph';
 
 /** Rated puzzles needed before the skip-ahead offer trusts the puzzle rating. */
 const PLACEMENT_MIN_RATED = 10;
@@ -99,6 +103,8 @@ export function StoryPage() {
   if (!catalog) return <p className="lessons-empty" role="status">{t('page.loading')}</p>;
   const botStars = loadStars();
   const storyLessons = catalog.lessons.filter(l => STORY_CHAPTERS.some(c => c.category === l.category));
+  const hasNext = STORY_CHAPTERS.some((chapter, i) => chapterUnlocked(i, STORY_CHAPTERS, botStars)
+    && chapterNodes(chapter, storyLessons.filter(l => l.category === chapter.category), botStars).some(node => !node.done));
   const totals: StoryTotals = {
     lessonsDone: storyLessons.filter(l => l.completed).length, lessons: storyLessons.length,
     stars: Object.values(lessonStars).reduce((sum, n) => sum + n, 0) + STORY_CHAPTERS.reduce((sum, c) => sum + bossStars(c, botStars), 0),
@@ -118,6 +124,11 @@ export function StoryPage() {
           <div className="story-hero-text">
             <h1 className="story-hero-title">{t('page.title')}</h1>
             <p>{t('page.lead')}</p>
+            {hasNext && <button type="button" className="text-button story-jump" onClick={() => {
+              const target = page.current?.querySelector<HTMLAnchorElement>('a.trail-node.current');
+              target?.focus({ preventScroll: true });
+              target?.scrollIntoView?.({ block: 'center' });
+            }}>{t('page.jump')}</button>}
           </div>
           <div className="story-hero-art" aria-hidden="true">
             <img className="hero-cloud a" src={STORY_ART.cloud} alt="" />
@@ -210,7 +221,7 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
 }) {
   const { t } = useTranslation('story');
   const boss = node.kind === 'boss' ? chapterBoss(chapter) : undefined;
-  const to = node.kind === 'lesson' ? `/story/lesson/${node.lesson!.slug}`
+  const to = node.kind === 'lesson' ? storyLessonPath(node.lesson!)
     : node.kind === 'gauntlet' ? `/story/gauntlet/${chapter.id}`
     : `/story/boss/${chapter.id}`;
   const art = node.kind === 'lesson' ? lessonArt(node.lesson!.slug, node.lesson!.unit)
@@ -219,24 +230,26 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
   const title = node.kind === 'lesson' ? node.lesson!.title
     : node.kind === 'gauntlet' ? t('node.gauntlet')
     : t('node.boss', { name: boss?.name ?? chapter.bossBotId });
-  const meta = node.kind === 'lesson' ? t('node.minutes', { count: node.lesson!.minutes })
+  const step = resumeStep(node.lesson);
+  const meta = step ? t('node.resumeStep', { step, total: node.lesson!.steps })
+    : node.kind === 'lesson' ? t('node.minutes', { count: node.lesson!.minutes })
     : node.kind === 'gauntlet' ? t('node.puzzles', { count: GAUNTLET_SIZE })
     : boss ? t('node.rated', { elo: boss.elo }) : '';
   const shown = node.kind === 'boss' ? bossStars(chapter, botStars) : stars;
   const body = (
     <>
-      <span className="trail-number">{node.kind === 'boss' ? '★' : number}</span>
+      <span className="trail-number">{node.kind === 'boss' ? <Glyph name="star" /> : number}</span>
       <span className="trail-circle">
         <img src={art} alt="" width="58" height="58" />
-        {state === 'done' && <span className="trail-badge done" aria-hidden="true">✓</span>}
+        {state === 'done' && <span className="trail-badge done" aria-hidden="true"><Glyph name="check" /></span>}
         {state === 'locked' && <img className="trail-badge" src="art/ui3d/locked.webp" alt="" width="22" height="22" />}
       </span>
       <span className="trail-label">
         <strong>{title}</strong>
-        {meta && <span className="trail-meta">{node.kind === 'lesson' && <ClockIcon />}{meta}</span>}
+        {meta && <span className="trail-meta">{node.kind === 'lesson' && !step && <ClockIcon />}{meta}</span>}
         {shown !== undefined && <Stars count={shown} size={16} label={t('node.stars', { stars: shown })} />}
       </span>
-      {state === 'current' && <span className="trail-start">{t('node.start')}</span>}
+      {state === 'current' && <span className="trail-start">{t(step ? 'node.resume' : 'node.start')}</span>}
     </>
   );
   const className = `trail-node ${state}${node.kind !== 'lesson' ? ` ${node.kind}` : ''} reveal`;

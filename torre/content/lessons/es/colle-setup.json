@@ -28,7 +28,7 @@
    "title": "Cuando tu oponente va lento",
    "prompt": "Tu oponente ignoró tu peón en e4. Empújalo de nuevo y gana material.",
    "hint": "Desde e5, un peón ataca d6 y f6.",
-   "success": "e5 hace una horquilla al alfil y al caballo. Tu oponente puede devolver el alfil por un peón, pero aún pierde una pieza por un peón.",
+   "success": "e5 hace una horquilla al alfil y al caballo. Tu oponente puede tomar el peón con el alfil, pero tras los cambios en e5 solo tiene dos peones por una pieza.",
    "narration": "Tu oponente dejó que tu peón se quedara en e4. Empújalo una casilla más y observa qué dos piezas negras ataca a la vez."
   },
   {

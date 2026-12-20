@@ -1,6 +1,6 @@
 """Move scoring: Lichess win%, accuracy and move judgments, plus Brilliant.
 
-Everything except `is_brilliant` follows Lichess's published method:
+Accuracy and base judgments follow Lichess. Contextual badges are defined in badges.py.
 
   win%          50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1), cp clamped to
                 +/-1000 and mate scores treated as +/-1000.
@@ -294,11 +294,14 @@ def is_brilliant(board, move, win_before, win_after):
     return material_offered(board, move) >= BRILLIANT_MIN_OFFER
 
 
-GRADES = ("brilliant", "great", "best", "excellent", "good", "book", "forced",
+BADGES = ("devious", "tricky", "double-edged", "speculative", "clinical", "prophylactic",
+          "suffocating", "patient", "novel", "clutch", "resilient", "resourceful",
+          "greedy", "timid", "hasty", "tunnel-visioned", "slip")
+GRADES = ("brilliant", "great", *BADGES, "best", "excellent", "good", "book", "forced",
           "inaccuracy", "miss", "mistake", "blunder")
 
 
-def grade(move):
+def grade(move, *, badges=True):
     """One exclusive display/count category. Book provenance never hides an error."""
     if move.get("forced"):
         return "forced"
@@ -306,6 +309,8 @@ def grade(move):
         return "brilliant"
     if move.get("miss"):
         return "miss"
+    if badges and move.get("badge") in BADGES and move.get("class") != BLUNDER:
+        return move["badge"]
     if move.get("class"):
         return move["class"]
     if move.get("book"):
@@ -319,6 +324,17 @@ def grade(move):
     return "good"
 
 
+def engine_verdict(infos):
+    """Two UCI engine lines as a verdict for archive and Arena classification."""
+    info = infos[0]
+    score, pv = info['score'].white(), info.get('pv') or []
+    runner = infos[1]['score'].white() if len(infos) > 1 else None
+    other = infos[1].get('pv') if len(infos) > 1 else None
+    return {'cp': score.score(), 'mate': score.mate(), 'best': pv[0].uci() if pv else None,
+            'pv': [m.uci() for m in pv[:4]], 'second': other[0].uci() if other else None,
+            'alternative': [runner.score(), runner.mate()] if runner is not None else None}
+
+
 def verdict(board, result):
     """Normalize UI engine lines into White-POV scores; terminal results are exact."""
     outcome = board.outcome(claim_draw=True)
@@ -330,12 +346,14 @@ def verdict(board, result):
         return None
     first = lines[0]
     out = {'cp': first['cp'], 'mate': first.get('mate'), 'best': result.get('best')}
+    out['pv'] = first.get('uci') or []
     if len(lines) > 1:
+        out['second'] = next(iter(lines[1].get('uci') or []), None)
         out['alternative'] = (lines[1]['cp'], lines[1].get('mate'))
     return out
 
 
-def classify(board, move, before, after, earlier=None):
+def classify(board, move, before, after, earlier=None, *, elapsed=None, novel=False):
     """Shared grading for saved analysis, interactive review, Arena and exports.
 
     Great is our conservative definition: the engine's best move preserves winning
@@ -348,7 +366,7 @@ def classify(board, move, before, after, earlier=None):
     """
     if before is None or after is None:
         return None
-    from torre.analysis import opening_book
+    from torre.analysis import badges, opening_book
     sign = 1 if board.turn else -1
     def chances(ev):
         value = win_pct(ev['cp'], ev.get('mate'))
@@ -372,9 +390,17 @@ def classify(board, move, before, after, earlier=None):
         runner = win_pct(*alternative)
         runner = runner if sign == 1 else 100 - runner
         great = (min(prev, nxt) >= 70 and runner <= 55) or (min(prev, nxt) >= 45 and runner <= 30)
-    return {'class': cls, 'best': best, 'brilliant': brilliant, 'great': great,
+    flags = {'class': cls, 'best': best, 'brilliant': brilliant, 'great': great,
             'book': not mating and opening_book.is_book_move(board, move),
             'excellent': excellent, 'miss': miss, 'forced': False, 'accuracy': round(move_accuracy(prev, nxt), 1)}
+
+    if novel:
+        flags['novel'] = True
+    if not (mating or brilliant or miss or cls == BLUNDER):
+        badge = badges.identify(board, move, following, before, after, flags, prev, nxt, elapsed, novel)
+        if badge:
+            flags['badge'] = badge
+    return flags
 
 
 def key_moments(moves, limit=5):

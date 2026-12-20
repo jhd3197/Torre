@@ -2,18 +2,20 @@
 import grading from '../../../torre/content/grading.json';
 import i18n from '../i18n';
 import type { PlyEval } from '../hooks/useChess';
+import { BADGES } from '../types';
 import type { AnalyzedMove, Grade, Judgment, Move } from '../types';
 
 export type { Grade } from '../types';
 
 /** analyze.SCORING_VERSION: a saved analysis from another version is graded again. */
-export const SCORING_VERSION = 4;
+export const SCORING_VERSION = 5;
 
 /** The grade of an analysed move (scoring.grade). A move with no flag that was not Stockfish's choice is "good". */
 export function gradeOf(move: AnalyzedMove): Grade {
   if (move.forced) return 'forced';
   if (move.brilliant) return 'brilliant';
   if (move.miss) return 'miss';
+  if (move.badge && move.class !== 'blunder') return move.badge;
   if (move.class) return move.class;
   if (move.book) return 'book';
   if (move.great) return 'great';
@@ -21,9 +23,11 @@ export function gradeOf(move: AnalyzedMove): Grade {
   return move.excellent ? 'excellent' : 'good';
 }
 
-export const GRADES: Grade[] = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'forced', 'inaccuracy', 'miss', 'mistake', 'blunder'];
+export const GRADES: Grade[] = ['brilliant', 'great', ...BADGES, 'best', 'excellent', 'good', 'book', 'forced', 'inaccuracy', 'miss', 'mistake', 'blunder'];
 export const emptyGrades = () => Object.fromEntries(GRADES.map(g => [g, 0])) as Record<Grade, number>;
-const SYMBOLS: Record<Grade, string> = {
+export const isBadge = (grade: Grade) => BADGES.some(b => b === grade);
+const SYMBOLS: Partial<Record<Grade, string>> = {
+  tricky: '!?', novel: 'N',
   brilliant: '!!', great: '!', best: '', excellent: '', good: '', book: '', forced: '□', inaccuracy: '?!', miss: '×', mistake: '?', blunder: '??',
 };
 /** Grades without coins of their own yet borrow the nearest one. */
@@ -31,7 +35,7 @@ const ART: Partial<Record<Grade, Grade>> = { excellent: 'good', forced: 'book', 
 
 // The words are read from the translation files each time, so they follow the chosen language.
 export const GRADE_INFO = Object.fromEntries(GRADES.map(grade => [grade, {
-  symbol: SYMBOLS[grade],
+  symbol: SYMBOLS[grade] ?? '',
   get label() { return i18n.t(`board:grades.${grade}.label`); },
   get message() { return i18n.t(`board:grades.${grade}.message`); },
 }])) as Record<Grade, { readonly label: string; readonly symbol: string; readonly message: string }>;
@@ -40,7 +44,7 @@ export const GRADE_INFO = Object.fromEntries(GRADES.map(grade => [grade, {
 export const marked = (grade: Grade) => grade !== 'good';
 
 /** The plain coin, for small marks: the board badge and the move list. */
-export const gradeIcon = (grade: Grade) => `art/grades/icon/${ART[grade] ?? grade}.webp`;
+export const gradeIcon = (grade: Grade) => isBadge(grade) ? `badges/${grade}.svg` : `art/grades/icon/${ART[grade] ?? grade}.webp`;
 
 // ---- Grading from the in-page review: scoring.py's Lichess rules, both reading content/grading.json ----
 // (grading-cases.json pins the outputs of both sides to the same answers.)
@@ -62,7 +66,7 @@ export const winPct = (cp: number) => 50 + 50 * chances(cp);
 type Eval = Pick<PlyEval, 'cp' | 'mate'> & Partial<PlyEval>;
 const povCp = (e: Eval, sign: number) => forcedCp(e.cp == null ? null : e.cp * sign, e.mate == null ? null : e.mate * sign);
 /** scoring.mover_win(): the mover's win%. */
-const moverWin = (e: Eval, moverIsWhite: boolean) => winPct(povCp(e, moverIsWhite ? 1 : -1));
+export const moverWin = (e: Eval, moverIsWhite: boolean) => winPct(povCp(e, moverIsWhite ? 1 : -1));
 
 /** scoring.chances_drop(): how much the mover's winning chances (-1..1) fell with the move. */
 export const chancesDrop = (before: Eval, after: Eval, moverIsWhite: boolean) =>
@@ -116,14 +120,17 @@ export function moveAccuracy(before: number, after: number) {
 }
 
 /** Grades for every move whose position before and after the review has evaluated. `only` limits them to one side. */
-export function gradeLine(moves: Move[], evals: (PlyEval | null)[], whiteFirst: boolean, only?: 'white' | 'black'): Map<number, AnalyzedMove> {
+export function gradeLine(moves: Move[], evals: (PlyEval | null)[], whiteFirst: boolean, only?: 'white' | 'black', times?: (number | null)[]): Map<number, AnalyzedMove> {
   const graded = new Map<number, AnalyzedMove>();
   moves.forEach((move, i) => {
     const before = evals[i], after = evals[i + 1];
     const moverIsWhite = (i % 2 === 0) === whiteFirst;
     if (!before || !after || (only && (only === 'white') !== moverIsWhite)) return;
     if (after.grade) {
-      graded.set(i + 1, { ply: i + 1, san: move.san, ...after.grade });
+      const seconds = move.elapsed ?? times?.[i];
+      const hasty = after.grade.tactical_reply && !after.grade.badge && (after.grade.class === 'mistake' || after.grade.class === 'inaccuracy')
+        && seconds != null && seconds >= 0 && seconds <= grading.clock.hastySeconds;
+      graded.set(i + 1, { ply: i + 1, san: move.san, ...after.grade, ...(hasty ? { badge: 'hasty' } : {}) });
       return;
     }
     // Without the server's grade there is no board here: brilliant and forced need one, so they are left out.

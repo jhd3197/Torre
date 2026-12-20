@@ -1,0 +1,57 @@
+{
+ "title": "Mate com dois bispos",
+ "summary": "Dois bispos e um rei conseguem forçar o mate, mas só perto de um canto. Aprenda a ideia e treine os lances finais, que pedem precisão.",
+ "unit": "Mates básicos",
+ "steps": [
+  {
+   "id": "the-wall",
+   "title": "Um muro de diagonais",
+   "text": "Um bispo sozinho só enxerga uma cor, mas um bispo de casas claras e um de casas escuras, lado a lado, cobrem uma faixa de diagonais que o rei não consegue atravessar. Com a ajuda do seu rei, os bispos vão empurrando o rei inimigo para trás. Este mate só é possível no canto do tabuleiro ou perto dele, e o trabalho todo pode levar uns vinte lances, então aqui vamos treinar a última fase.",
+   "narration": "Dois bispos trabalhando juntos são um muro que o rei não consegue atravessar: um nas casas claras, outro nas escuras. Este mate só funciona perto de um canto, e levar o rei até lá demora um pouco, então vamos nos concentrar nos lances finais."
+  },
+  {
+   "id": "corner-check",
+   "title": "Para o canto",
+   "prompt": "Mate em dois. Dê xeque com o bispo de casas claras para empurrar o rei para o canto.",
+   "hint": "De d3, o bispo de casas claras dá xeque pela diagonal que chega a b1. Depois, use a grande diagonal escura.",
+   "success": "Bispo para d3 com xeque só deixa a casa a1. Depois, bispo para e5 dá xeque pela grande diagonal, e todas as casas de fuga estão cobertas.",
+   "narration": "O rei está a um passo do canto. Dê xeque com o bispo de casas claras para que o canto seja a única casa dele. Depois, o bispo de casas escuras entra na grande diagonal e dá mate."
+  },
+  {
+   "id": "beside-the-corner",
+   "title": "Perto do canto",
+   "prompt": "Mate em dois. Comece com um xeque do bispo de casas escuras.",
+   "hint": "O bispo de casas escuras pode dar xeque bem ao lado do rei, onde o seu próprio rei o protege.",
+   "success": "Bispo para f2 dá xeque, com a proteção do seu rei. O rei preto vai para f1, e bispo para c4 fecha a última diagonal. O rei nem chegou ao canto, mas estava perto o bastante para as bordas e o seu rei fazerem metade do trabalho.",
+   "narration": "Desta vez, comece com o bispo de casas escuras. Bispo para f2 dá xeque, e o seu rei o protege. Quando o rei preto sai para o lado, o bispo de casas claras dá a volta até c4 e fecha a porta."
+  },
+  {
+   "id": "quiet-first",
+   "title": "Primeiro, um lance silencioso",
+   "prompt": "Mate em três. O primeiro lance não é xeque: tire uma casa do rei e depois dê dois xeques.",
+   "hint": "Leve o bispo de casas claras para a coluna h, para que o rei só possa usar h1 e g1.",
+   "success": "Bispo para h3 tira f1 e g2 sem dar xeque, e não há afogamento, porque h1 está livre. Bispo para g2 com xeque manda o rei de volta, e bispo para e3 é mate.",
+   "narration": "Aqui o lance mais forte é silencioso. Coloque o bispo de casas claras em h3, para que o rei só possa ir e voltar entre g1 e h1. Depois dê xeque com esse mesmo bispo, e o de casas escuras dá o mate."
+  },
+  {
+   "id": "where-to-mate",
+   "title": "Onde tudo termina?",
+   "question": "Com rei e dois bispos contra um rei sozinho, onde esse rei precisa estar para levar mate?",
+   "options": [
+    {
+     "text": "No canto ou perto dele",
+     "why": "Perto do canto, duas bordas tiram casas ao mesmo tempo. Sobram poucas, e dois bispos e um rei dão conta delas."
+    },
+    {
+     "text": "Em qualquer lugar da borda",
+     "why": "No meio de uma borda, o rei tem casas demais das duas cores. Você precisa levá-lo até um canto."
+    },
+    {
+     "text": "No centro",
+     "why": "No centro, o rei tem oito casas em volta, demais para dois bispos e um rei."
+    }
+   ],
+   "narration": "Última pergunta. Em que parte do tabuleiro os dois bispos conseguem terminar o serviço? Acerte esta e você saberá o objetivo do final inteiro. Excelente trabalho!"
+  }
+ ]
+}

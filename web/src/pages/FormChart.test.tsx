@@ -41,6 +41,21 @@ test('the chart selects the nearest game directly, clamps edges, and keeps Repla
   expect(screen.getByText('Last')).toBeInTheDocument();
 });
 
+test('step buttons keep the game, count and replay in sync through missing evaluations', async () => {
+  chart(games);
+  const back = await screen.findByRole('button', { name: 'Previous game' });
+  const next = screen.getByRole('button', { name: 'Next game' });
+  expect(next).toBeDisabled();
+  fireEvent.click(back);
+  expect(screen.getByText('2 / 3')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Replay' })).toHaveAttribute('href', '/games/2');
+  fireEvent.click(back);
+  expect(back).toBeDisabled();
+  expect(screen.getByText('First')).toBeInTheDocument();
+  fireEvent.click(next);
+  expect(screen.getByText('Middle')).toBeInTheDocument();
+});
+
 test('keyboard navigation supports arrows and endpoints without connecting missing values', async () => {
   chart(games);
   const group = await screen.findByRole('group', { name: 'Explore game history' });
@@ -59,6 +74,7 @@ test('keyboard navigation supports arrows and endpoints without connecting missi
 test('a single game supports touch and keyboard without invalid coordinates', async () => {
   chart([games[0]]);
   const group = await screen.findByRole('group', { name: 'Explore game history' });
+  expect(screen.queryByRole('button', { name: 'Next game' })).toBeNull();
   const svg = group.querySelector('svg')!;
   vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({ left: 0, width: 480 } as DOMRect);
   const capture = vi.fn();

@@ -26,7 +26,7 @@
       padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
       background: radial-gradient(ellipse at 50% 46%, rgba(241, 227, 184, .9), transparent 62%), #f8f6ee;
       font-family: Nunito, system-ui, sans-serif; color: #1f4a3e;
-      transition: opacity .35s ease;
+      transition: opacity .15s ease;
     }
     #splash .splash-mark { position: relative; display: grid; place-items: center; }
     #splash .splash-tile, #splash .splash-ring { grid-area: 1 / 1; width: 132px; height: 132px; }
@@ -50,7 +50,7 @@
     }
     #splash .splash-status.on { opacity: 1; }
     #splash.leaving { opacity: 0; pointer-events: none; }
-    #splash.leaving .splash-tile { animation: splash-leave .35s ease-in both; }
+    #splash.leaving .splash-tile { animation: splash-leave .15s ease-in both; }
     @keyframes splash-drop {
       0% { opacity: 0; transform: translateY(-46vh) scale(.92, 1.08); }
       85% { opacity: 1; transform: translateY(0) scale(1.1, .88); }
@@ -66,6 +66,7 @@
     @media (prefers-reduced-motion: reduce) {
       #splash .splash-tile, #splash .splash-ring, #splash .splash-name { animation: none; }
       #splash .splash-ring { display: none; }
+      html[data-splash] #splash, #splash.leaving .splash-tile { transition: none; animation: none; }
     }
   </style>
   <script>

@@ -1,4 +1,4 @@
-import { DEFAULT_NAV, hiddenNavItems, moveNavItem, navOrder, NAV_ITEMS, placeNavItem } from './nav';
+import { DEFAULT_NAV, hiddenNavItems, moveNavItem, navKeys, navOrder, NAV_ITEMS, placeNavItem } from './nav';
 
 test('moving a link steps it one place, and stops at either end', () => {
   expect(moveNavItem(['a', 'b', 'c'], 'c', -1)).toEqual(['a', 'c', 'b']);
@@ -15,9 +15,15 @@ test('a dropped link lands before the one it was dropped on, or at the end', () 
 
 test('the sidebar starts with the seven main pages; the rest wait to be added', () => {
   expect(navOrder.get()).toBe(DEFAULT_NAV.join(','));
-  expect(hiddenNavItems(DEFAULT_NAV).map(item => item.key)).toEqual(['games', 'explore', 'train', 'openings', 'endgames', 'insights', 'awards', 'import', 'settings']);
+  expect(hiddenNavItems(DEFAULT_NAV).map(item => item.key)).toEqual(['games', 'train', 'openings', 'endgames', 'insights', 'awards', 'import', 'settings']);
   expect(new Set(NAV_ITEMS.map(item => item.key)).size).toBe(NAV_ITEMS.length);
   localStorage.setItem('chess-jd-nav', 'home,nope');
   navOrder.reset();
   expect(navOrder.get()).toBe(DEFAULT_NAV.join(','));
+});
+
+test('a sidebar saved with a page that is gone keeps its other links in order', () => {
+  localStorage.setItem('chess-jd-nav', 'profile,explore,play');
+  navOrder.reset();
+  expect(navKeys(navOrder.get())).toEqual(['profile', 'play']);
 });

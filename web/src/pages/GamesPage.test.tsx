@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { boardAfter, fakeServer, renderAt, START } from '../test/harness';
+import { reviewBadges } from '../lib/settings';
 import { SCORING_VERSION } from '../lib/grades';
 import type { GameDetail, Grade } from '../types';
 
@@ -51,6 +52,7 @@ test('archive offers a portable game-data download alongside PGN, under More', a
   fireEvent.click(await screen.findByRole('button', { name: 'More' }));
   expect(screen.getByRole('menuitem', { name: 'Export game data' })).toHaveAttribute('href', 'api/games/190/export');
   expect(screen.getByRole('menuitem', { name: 'Export PGN' })).toHaveAttribute('href', 'api/games/190/pgn');
+  expect(screen.getByRole('menuitem', { name: 'Export JDM' })).toHaveAttribute('href', 'api/games/190/jdm');
 });
 
 function serve(id: number, detail = game(id)) {
@@ -163,6 +165,28 @@ test('analysis judgments are marked in the move list', async () => {
   expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%');
 });
 
+test('the first bot review shows the newly saved accuracy and jumps to the actual mistake', async () => {
+  const detail = game(205, { initialFen: START.replace(' 0 1', ' 19 1'),
+    record: { id: 205, type: 'studio', user_color: 'white', opponent: 'granny-rose' } });
+  const server = serve(205);
+  let saved = false;
+  server.on('api/games/205', () => saved ? detail : { ...detail, analysis: null });
+  server.on('api/review', body => {
+    saved = true;
+    return { saved: true, plies: Array.from({ length: MOVES.length + 1 }, (_, ply) => ({
+      ply, state: boardAfter((body?.moves as string[]).slice(0, ply)), best: 'f1c4',
+      lines: [{ cp: 30, mate: null, moves: ['Bc4'], uci: ['f1c4'] }],
+    })) };
+  });
+  const { location } = renderAt('/games/205');
+  await waitFor(() => expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%'));
+  const row = screen.getByRole('button', { name: /Move 2: Nf3/ });
+  expect(row).toHaveTextContent('Blunder · Try Bc4 instead');
+  fireEvent.click(row);
+  await waitFor(() => expect(location().pathname).toBe('/games/205/3'));
+  expect(document.querySelector('.move-verdict')).toHaveTextContent('Stockfish preferred Bc4');
+});
+
 test('the accuracy cards say how each side played in rating points, or why not', async () => {
   serve(147, game(147, { rating: { user: 1650, opp: null, speed: 'blitz' } }));
   renderAt('/games/147/0');
@@ -170,17 +194,14 @@ test('the accuracy cards say how each side played in rating points, or why not',
   expect(screen.getByText('Rating: –')).toHaveAttribute('title', 'Too short to estimate a rating.');
 });
 
-test('moving a piece in a replay opens Explore with the move, and Back returns to the same move', async () => {
+test('the pieces of a replay stay put', async () => {
   serve(106);
   const { location } = renderAt('/games/106/0');
   const e2 = await screen.findByLabelText('White pawn on e2');
   await act(async () => { fireEvent.click(e2); });
   await act(async () => { fireEvent.click(screen.getByLabelText('Empty e4')); });
-  await waitFor(() => expect(location().pathname).toBe('/explore'));
-  const params = new URLSearchParams(location().search);
-  expect(params.get('moves')).toBe('e2e4');
-  expect(params.get('from')).toBe('/games/106/0');
-  expect(params.get('base')).toBeNull();
+  expect(screen.getByLabelText('White pawn on e2')).toBeInTheDocument();
+  expect(location().pathname).toBe('/games/106/0');
 });
 
 test('an unknown game explains itself instead of showing a blank board', async () => {
@@ -205,7 +226,7 @@ test('a grey arrow shows the move played next, next to the gold best move', asyn
 
   // From the start the game's move was the engine's: one gold arrow and a match.
   await act(async () => { await router.navigate('/games/107/0', { replace: true }); });
-  expect(await screen.findByText('✓ Same move')).toBeInTheDocument();
+  expect(await screen.findByText('Same move')).toBeInTheDocument();
   expect(document.querySelector('#next-arrow')).not.toBeInTheDocument();
 });
 
@@ -279,6 +300,65 @@ test('stepping onto a blunder shows its verdict, the better move, and a badge on
   fireEvent.click(screen.getByRole('button', { name: /Show the position before it/ }));
   await waitFor(() => expect(screen.queryByText('2. Nf3 is a blunder', { exact: false })).toBeNull());
 }, 15000);
+
+test('a contextual badge reaches the board and verdict while the mistake remains reviewable', async () => {
+  const detail = game(812);
+  detail.analysis!.moves![1] = { ...detail.analysis!.moves![1], class: 'mistake', badge: 'hasty' };
+  serve(812, detail);
+  renderAt('/games/812/3');
+  expect(await screen.findByText('2. Nf3 is hasty', { exact: false })).toBeVisible();
+  expect(document.querySelector('[data-square="f3"] .grade-mark')).toHaveAttribute('src', 'badges/hasty.svg');
+  expect(document.querySelector('.move-verdict')).toHaveClass('grade-mistake');
+  fireEvent.click(screen.getByRole('button', { name: 'Summary' }));
+  expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-hasty')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-devious')).toBeNull();
+  fireEvent.click(within(document.querySelector<HTMLElement>('.grade-chips')!).getByRole('button', { name: 'Review Hasty moves' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Moves' })).toHaveAttribute('aria-pressed', 'true'));
+  expect(document.querySelector('.review-lines')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Explain Hasty' }));
+  const definition = await screen.findByRole('dialog');
+  expect(definition).toHaveTextContent('Precipitada');
+  fireEvent.click(within(definition).getByRole('button', { name: 'Close' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Summary' }));
+  act(() => reviewBadges.set(false));
+  expect(await screen.findByText('1 Mistake')).toBeInTheDocument();
+  expect(document.querySelector('.grade-table .move-hasty')).toBeNull();
+  act(() => reviewBadges.set(true));
+  expect(await screen.findByText('1 Hasty')).toBeInTheDocument();
+});
+
+test('a repeated badge visits both moves and branches from before the selected move', async () => {
+  const detail = unseen(813, 'd2d4', 'd7d5', 'c2c4', 'c7c6');
+  detail.analysis!.moves = [1, 3].map(ply => ({
+    ply, san: ply === 1 ? 'd4' : 'c4', class: null, best: true, brilliant: false, accuracy: 100,
+    badge: 'tricky', trap: { bait: 'dxc4', defense: 'e6' },
+  }));
+  const server = serve(813, detail);
+  const picks = [
+    { cp: 40, mate: null, moves: ['c4', 'e6'], uci: ['c2c4', 'e7e6'] },
+    { cp: 12, mate: null, moves: ['Nf3', 'Nf6'], uci: ['g1f3', 'g8f6'] },
+  ];
+  server.on('api/review', body => {
+    const moves = body?.moves as string[];
+    return { plies: Array.from({ length: 5 }, (_, ply) => ({
+      ply, state: boardAfter(moves.slice(0, ply)), best: ply === 2 ? 'c2c4' : 'd2d4',
+      lines: ply === 2 ? picks : [{ cp: 25, mate: null, moves: ['d4'], uci: ['d2d4'] }],
+    })) };
+  });
+  const { location } = renderAt('/games/813');
+  fireEvent.click((await screen.findByText('2 Tricky')).closest('button')!);
+  await waitFor(() => expect(location().pathname).toBe('/games/813/1'));
+  fireEvent.click(await screen.findByRole('button', { name: /Next Tricky/ }));
+  await waitFor(() => expect(location().pathname).toBe('/games/813/3'));
+  expect(await screen.findByText(/dxc4.*e6/)).toBeVisible();
+  expect(screen.getByText('+0.12')).toBeVisible();
+  expect(within(document.querySelector<HTMLElement>('.review-lines')!).getByText('Roughly even')).toBeVisible();
+  // The other line is there to read; nothing in it leaves the review.
+  const lines = document.querySelector<HTMLElement>('.review-lines')!;
+  expect(within(lines).getByText('Nf6')).toBeVisible();
+  expect(within(lines).queryByRole('link')).toBeNull();
+});
 
 test('a game reviewed before opens without the play-through, already graded', async () => {
   const detail = unseen(132, 'e2e4', 'e7e5', 'd1h5');

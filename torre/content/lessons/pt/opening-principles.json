@@ -1,0 +1,90 @@
+{
+ "title": "Princípios da abertura",
+ "summary": "Ocupe o centro, desenvolva suas peças, faça o roque e deixe a dama em casa até ser seguro sair.",
+ "steps": [
+  {
+   "id": "the-center",
+   "title": "O centro",
+   "text": "As quatro casas marcadas com um círculo são o centro. As peças colocadas ali alcançam mais casas, e as que miram o centro passam rapidamente de um lado do tabuleiro para o outro. Quase todo bom lance de abertura ocupa o centro ou o ataca.",
+   "narration": "Está vendo aquelas quatro casas no meio do tabuleiro? Esse é o centro, o terreno mais valioso do xadrez. Uma peça ali alcança mais casas do que em qualquer outro lugar, por isso quase todo bom lance de abertura ocupa o centro ou briga por ele."
+  },
+  {
+   "id": "claim-the-center",
+   "title": "Seu primeiro lance",
+   "prompt": "Faça um lance que coloque um peão no centro.",
+   "hint": "Avance duas casas com o peão do rei ou com o peão da dama.",
+   "success": "Esse peão ocupa uma casa central e abre caminho para um bispo e para a dama.",
+   "narration": "Sua vez! Coloque um peão bem no centro. Avance duas casas com o peão do rei ou com o peão da dama: qualquer um dos dois é um excelente primeiro lance."
+  },
+  {
+   "id": "develop-toward-the-center",
+   "title": "Desenvolvimento",
+   "question": "Depois de 1. e4 e5, qual lance desenvolve melhor?",
+   "options": [
+    {
+     "text": "Cf3",
+     "why": "Leva uma peça em direção ao centro e já ataca o peão de e5."
+    },
+    {
+     "text": "Ca3",
+     "why": "Um cavalo na beirada alcança só quatro casas. Guarde esta rima: “Cavalo na beirada não vale nada”."
+    },
+    {
+     "text": "Dh5",
+     "why": "A dama sai cedo demais e vira alvo: as pretas ganham tempo atacando-a enquanto desenvolvem as peças."
+    },
+    {
+     "text": "h4",
+     "why": "Um lance de peão na lateral não ajuda nem no centro nem no seu desenvolvimento."
+    }
+   ],
+   "narration": "As brancas jogaram peão em e4, e as pretas responderam com peão em e5. E agora, qual lance desenvolve melhor? Pense em levar uma peça para perto do centro, onde ela já faça algo útil."
+  },
+  {
+   "id": "develop-and-castle",
+   "title": "Cavalo, bispo e roque",
+   "prompt": "Desenvolva o cavalo da ala do rei, depois o bispo da ala do rei e então faça o roque. As pretas respondem a cada lance.",
+   "hint": "Cavalo em f3, bispo em c4 e roque pequeno: mova o rei duas casas em direção à torre.",
+   "success": "Em três lances, você tem duas peças ativas e o rei bem protegido atrás dos peões. Essa é a Abertura Italiana.",
+   "narration": "Vamos montar uma abertura de verdade, juntos. Leve o cavalo para f3, depois o bispo para c4, e então faça o roque para deixar o rei em segurança. As pretas vão responder a cada lance seu."
+  },
+  {
+   "id": "early-queen-threat",
+   "title": "Quando a dama sai cedo",
+   "text": "Aqui as brancas fizeram o contrário: 2. Dh5 e 3. Bc4. A dama e o bispo miram f7, uma casa que só o rei das pretas defende. Se as pretas ignorarem a ameaça, Dxf7 é xeque-mate. Esse é o mate do pastor.",
+   "narration": "Cuidado! As brancas correram com a dama para h5 e com o bispo para c4, e os dois miram f7: uma casa que só o seu rei defende. Se as pretas ignorarem isso, a dama captura em f7 e é xeque-mate. Esse truque traiçoeiro se chama mate do pastor."
+  },
+  {
+   "id": "stop-scholars-mate",
+   "title": "Defenda f7",
+   "prompt": "Você joga com as pretas. Impeça o mate em f7.",
+   "hint": "Defenda f7 com a dama, ou bloqueie o caminho da dama branca até f7 com um peão que também a ataque.",
+   "success": "Você evitou o mate. A dama branca saiu cedo e vai perder ainda mais tempo fugindo das suas peças.",
+   "narration": "Evite esse mate! Aqui você joga com as pretas. Defenda f7 com a dama, ou avance o peão para g6 e espante a dama branca. Qualquer uma dessas defesas resolve."
+  },
+  {
+   "id": "principles-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual destes NÃO é um bom hábito na abertura?",
+   "options": [
+    {
+     "text": "Mover a mesma peça várias vezes para ganhar um peão",
+     "why": "Cada lance a mais com uma peça é um lance em que as outras ficam em casa. Só vá atrás de material quando for seguro e o resto do seu exército estiver pronto."
+    },
+    {
+     "text": "Rocar cedo",
+     "why": "Rocar é um bom hábito: protege o rei e conecta as torres."
+    },
+    {
+     "text": "Desenvolver os cavalos antes dos bispos",
+     "why": "Essa é uma boa regra prática: os cavalos têm menos casas boas, então fica claro para onde devem ir."
+    },
+    {
+     "text": "Lutar pelo centro com os peões",
+     "why": "Esse é o primeiro princípio da abertura."
+    }
+   ],
+   "narration": "Última pergunta! Três destes são bons hábitos na abertura, e um não é. Descubra qual é o mau hábito. E parabéns por terminar a sua primeira lição!"
+  }
+ ]
+}

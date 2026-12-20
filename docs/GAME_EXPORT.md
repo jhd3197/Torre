@@ -67,18 +67,27 @@ archive's ACPL scale. `win_chance_loss` is a drop in percentage points, not an
 empirical probability that a particular player will win.
 
 `judgment: null` means no error classification only when `analyzed` is true.
-`grade` is the exclusive category used in the app: `brilliant`, `great`, `best`,
-`good`, `book`, `inaccuracy`, `mistake`, or `blunder`. The additive `great` and
-`book` flags retain detection/provenance; an error takes priority over Book in
-`grade`. Brilliant takes priority over Book, followed by Book, Great, Best, Good.
-Checkmating moves are Best or Great rather than Book. Great requires a runner-up
-evaluation; missing alternative evidence never produces a Great label. These
-fields are null when quality is unavailable. See RELEASE_NOTES.md for the rules.
+Each move counts once under `grade`. Standard grades include `brilliant`, `great`,
+`best`, `excellent`, `good`, `book`, `forced`, `inaccuracy`, `miss`, `mistake` and
+`blunder`. The review can also show a more specific badge.
+
+- Tactical moves can be `tricky`, `devious`, `double-edged`, `speculative` or `clinical`.
+- Positional moves can be `prophylactic`, `suffocating`, `patient` or `novel`.
+  Novel compares the exact move order with [installed master games](MASTER_STORAGE.md) at review time.
+  A different order can reach a known position.
+- Defensive moves can be `clutch`, `resilient` or `resourceful`.
+- Errors can be `greedy`, `timid`, `hasty`, `tunnel-visioned` or `slip`.
+  Hasty requires a recorded time of at most two seconds and a forcing reply.
+
+These are estimates based on engine lines and board features. The original
+`judgment` determines error severity even when a badge describes the move.
+Forced moves, brilliancies, missed chances and blunders keep their own grades.
+The `great` and `book` flags retain their independent meanings.
 When a preferred move is unavailable, `best_uci` and `played_best` are both null.
 Quality summaries report analyzed sample counts; their mean centipawn loss is
 not game accuracy.
 
-Phase uses the existing archive heuristic: moves 1–10 opening, 11–30 middlegame,
+Phase uses the existing archive heuristic: moves 1â€“10 opening, 11â€“30 middlegame,
 31 onward endgame. The file records this method explicitly; it does not infer a
 material-based endgame. Legal move count is a factual position feature, not a
 measure of difficulty. `capture` includes en passant.

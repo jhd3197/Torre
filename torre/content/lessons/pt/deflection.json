@@ -1,0 +1,48 @@
+{
+ "title": "Desvio",
+ "summary": "Tire um defensor do seu posto. Quando ele é arrastado para longe, o que ele protegia cai.",
+ "steps": [
+  {
+   "id": "the-guard",
+   "title": "Um guarda com uma só tarefa",
+   "text": "As damas estão frente a frente na grande diagonal. Só o rei defende a dama preta. Trocar as damas não rende nada, mas, se desse para forçar o rei a sair de g7, a dama preta ficaria pendurada. Desviar é forçar um defensor a deixar a casa onde ele faz o seu trabalho, geralmente com um xeque ou uma captura que ele não pode recusar.",
+   "narration": "Sua dama ataca a dama preta, mas o rei em g7 a protege. Se você conseguisse tirar esse rei dali, a dama seria sua. Isso é o desvio: force o defensor a sair do posto e depois capture o que ele protegia."
+  },
+  {
+   "id": "deflect-the-king",
+   "title": "Arraste o rei",
+   "prompt": "Obrigue o rei preto a se afastar da dama e depois capture-a.",
+   "hint": "Seu bispo pode dar xeque em uma casa ao lado do rei. Se o rei capturar, onde ele vai parar?",
+   "success": "Bh6+! Se Rxh6, o rei saiu de g7, e Dxf6 ganha a dama. Se o rei for para g8 ou h8, a dama cai do mesmo jeito.",
+   "narration": "Dê xeque ao rei com o bispo em h6. Você está oferecendo o bispo, mas, se o rei capturar, ele se afasta da própria dama. Aí sua dama captura a dama preta. Um bispo por uma dama é um ótimo negócio."
+  },
+  {
+   "id": "deflect-the-rook",
+   "title": "Abra caminho para um peão",
+   "prompt": "Seu peão de b2 quer virar dama, mas a torre branca controla b1. Desvie a torre.",
+   "hint": "Um xeque de torre na quinta fileira só tem uma resposta que faz sentido.",
+   "success": "Tc5+! A torre precisa capturar (mover o rei perde ainda mais) e, assim que ela sai da coluna b, b1=D dá a você uma nova dama.",
+   "narration": "A torre branca de b5 é a única coisa que segura o seu peão. Dê xeque com a sua torre em c5, bem ao lado da torre branca. Quando ela captura, sai da coluna b, e seu peão avança para virar dama."
+  },
+  {
+   "id": "deflection-quiz",
+   "title": "Reconheça a ideia",
+   "question": "O que faz um desvio funcionar?",
+   "options": [
+    {
+     "text": "O defensor é forçado (por um xeque, uma captura ou uma grande ameaça) a deixar a casa ou a linha que protegia",
+     "why": "Um desvio só funciona se o defensor não puder recusar. Xeques e capturas são as formas mais comuns de forçá-lo."
+    },
+    {
+     "text": "Você ataca o defensor com uma peça mais valiosa",
+     "why": "A isca costuma ser uma peça de menor valor, oferecida para que o defensor tenha que capturar ou sair."
+    },
+    {
+     "text": "O defensor está cravado",
+     "why": "Um defensor cravado é outro tipo de fraqueza. O desvio tira do trabalho um defensor que está livre."
+    }
+   ],
+   "narration": "Última pergunta. O que faz um desvio funcionar? Pense em por que o defensor não tem escolha. Você está mandando muito bem!"
+  }
+ ]
+}

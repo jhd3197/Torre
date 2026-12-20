@@ -1,0 +1,48 @@
+{
+ "title": "Raio-x",
+ "summary": "Uma torre, um bispo ou uma dama continua agindo através de uma peça inimiga no caminho. Quando essa peça sai ou é trocada, a força escondida aparece.",
+ "steps": [
+  {
+   "id": "seeing-through",
+   "title": "Enxergando através de uma peça",
+   "text": "Sua torre em d1 parece bloqueada pela torre preta em d7, mas mesmo assim enxerga d8, como um raio-x. Capture a dama em d8 com a sua: se a torre em d7 recaptura, sua torre captura em d8 com xeque-mate. O raio-x é um ataque ou uma defesa em linha que atravessa uma peça inimiga.",
+   "narration": "Sua torre em d1 parece estar olhando para uma parede, a torre preta em d7. Mas pense um lance à frente. Dama captura dama em d8, xeque! [move] A torre preta recaptura. [move] E sua torre enxerga direto até a última fileira. Xeque-mate! [move] Isso é um raio-x."
+  },
+  {
+   "id": "x-ray-mate",
+   "title": "Troque e dê mate",
+   "prompt": "Mate em dois. Sua torre em f1 enxerga através da torre preta em f6.",
+   "hint": "Troque as damas em f8. Qual peça preta precisa recapturar?",
+   "success": "Dxf8+ Txf8 Txf8#. A torre preta teve que recapturar, o que abriu a coluna f para sua torre, e o rei não tinha como fugir da última fileira.",
+   "narration": "Sua torre em f1 mira f8 através da torre preta em f6. Capture a dama em f8 com xeque. A torre preta precisa recapturar, e agora sua torre voa pela coluna aberta e dá mate."
+  },
+  {
+   "id": "x-ray-material",
+   "title": "Ganhe uma torre",
+   "prompt": "Use o raio-x na coluna e para ganhar uma torre.",
+   "hint": "Sua torre em e1 enxerga e8 através da torre preta em e3.",
+   "success": "Dxe8+ Txe8 Txe8+. As damas saem do tabuleiro e, quando a torre preta recaptura em e8, ela entra no raio-x da sua torre. Você ganha uma torre inteira, e agora sua torre só tem um cavalo pela frente.",
+   "narration": "A torre preta em e3 está entre sua torre e a dama preta. Capture a dama com a sua. Quando a torre preta recapturar em e8, sua torre em e1 a captura na hora."
+  },
+  {
+   "id": "x-ray-quiz",
+   "title": "Confira a linha",
+   "question": "Antes de trocar em uma casa, por que você deve olhar a linha inteira atrás das peças?",
+   "options": [
+    {
+     "text": "Uma torre, um bispo ou uma dama atrás de uma peça inimiga pode entrar no jogo assim que essa peça sai ou recaptura",
+     "why": "Esse atacante ou defensor escondido muda a conta. Um raio-x transforma uma troca igual em uma troca vantajosa."
+    },
+    {
+     "text": "Peças atrás de outras peças nunca importam",
+     "why": "Importam muito: assim que a peça da frente sai, a de trás volta ao jogo."
+    },
+    {
+     "text": "Só cavalos podem atacar através de outras peças",
+     "why": "Cavalos pulam por cima das peças, o que é diferente. O raio-x é das peças de longo alcance, que enxergam ao longo de uma linha."
+    }
+   ],
+   "narration": "Pergunta final. Quando você calcula uma troca, por que deve conferir a linha inteira, e não só as peças que já atacam a casa? Este assunto é avançado, e você deu conta. Bravo!"
+  }
+ ]
+}

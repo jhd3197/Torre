@@ -25,11 +25,11 @@
 
 Torre is an **open-source chess study app**. Import a game from **Chess.com**, **Lichess** or a **PGN** file. Stockfish finds the turning points. Torre puts you back on the board just before a mistake, lets you try again and brings the position back for practice.
 
-New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English or Spanish.
+New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English, Spanish or Brazilian Portuguese.
 
 ## Black just took your queen. Can you mate in two?
 
-White to move after **6...Bxd1**. [**Try the position in Torre →**](https://torre.sh/explore?moves=e2e4,e7e5,g1f3,d7d6,f1c4,c8g4,b1c3,b8c6,h2h3,g4h5,f3e5,h5d1&base=12) (sign in on the web).
+White to move after **6...Bxd1**.
 
 <a href="docs/screenshots/review.png"><img src="docs/screenshots/review.png" width="100%" alt="Torre game review after Black's bishop captures White's queen on d1. White has a bishop on c4 and knights on c3 and e5." /></a>
 
@@ -47,7 +47,7 @@ White to move after **6...Bxd1**. [**Try the position in Torre →**](https://to
 <details>
 <summary><strong>Play the game offline with a PGN</strong></summary>
 
-Paste this game into **Import**. In the replay, select **6...Bxd1** and open **Explore**. Turn off the engine arrow to try the position yourself.
+Paste this game into **Import**. In the replay, select **6...Bxd1**. Turn off the engine arrow and look for the mate yourself.
 
 ```pgn
 [Event "Club League"]
@@ -81,7 +81,7 @@ Paste this game into **Import**. In the replay, select **6...Bxd1** and open **E
 | Your question | Where to look |
 |---|---|
 | **When did I lose the advantage?** | **Games** shows move grades, the evaluation bar and Stockfish's top lines as you replay. |
-| **What if I had played something else?** | **Explore** lets you play both sides, draw arrows and see which squares each side controls. |
+| **What if I had played something else?** | The review shows the engine's other lines beside your move. **Learn from mistakes** lets you try again. |
 | **Why do I keep missing that tactic?** | **Train** turns your mistakes into drills. Miss one and it comes back soon. Solve it and the interval grows. |
 | **Which openings cost me points?** | **Coach → Stats** breaks down your results by opening, game phase, opponent and color. |
 | **Can I take my analysis with me?** | **Export PGN** keeps clock comments, move evaluations and suggested variations. [Game data export](docs/GAME_EXPORT.md) includes timing and decision quality. |
@@ -107,12 +107,16 @@ Paste this game into **Import**. In the replay, select **6...Bxd1** and open **E
 
 Torre's master collection inspired [**JDM · Just Decode Moves**](https://github.com/jhd3197/JDM). In a test with 109,145 game records across 46 PGN files, JDM reduced **76.00 MB to 3.64 MB** and recovered every original byte. The **4.19 MB** indexed version lets you retrieve just one scoresheet.
 
-Use the [JDM command line](https://github.com/jhd3197/JDM#quick-start) to extract a PGN and import it into Torre. [See the comparison with gzip, Zstandard and XZ](https://github.com/jhd3197/JDM#jdm-vs-pgn-and-general-compression).
+**Import** accepts PGN and JDM. Open an indexed archive to pick one game, a PGN file or the entire collection. In **Games**, download a single annotated game or export your whole standard library, including games against bots.
+
+Choose **Compact library** to reduce the space used on this device or account. Torre verifies the records before replacing a file and shows how many bytes you saved. On the same 46 master files, Torre's portable storage used **17.71 MB** with a separate archive per player. The dense and indexed figures above come from the standalone codec on the combined collection.
+
+[Import, export and restore games](docs/JDM.md) · [Master game storage](docs/MASTER_STORAGE.md) · [Compare JDM with gzip, Zstandard and XZ](https://github.com/jhd3197/JDM#jdm-vs-pgn-and-general-compression)
 
 <details>
 <summary><strong>Why the name Torre?</strong></summary>
 
-*Torre* means rook in Spanish. The letters also stand for **Think. Observe. React. Review. Evolve.** The `.sh` in [torre.sh](https://torre.sh) nods to both a study hub for players and a shell for developers.
+*Torre* means rook in Spanish and Portuguese. The letters also stand for **Think. Observe. React. Review. Evolve.** The `.sh` in [torre.sh](https://torre.sh) nods to both a study hub for players and a shell for developers.
 
 </details>
 
@@ -236,8 +240,8 @@ every check and builds the interface before packaging.
 
 - **Home:** the default landing screen shows archive statistics, a chart of the
   latest 20 analyzed games, a position to revisit, and five recent games. Continue
-  restores your saved Stockfish game only when selected. Review and Explore open
-  actual archived games and positions. Statistics label their sample sizes;
+  restores your saved Stockfish game only when selected. Review opens
+  actual archived games. Statistics label their sample sizes;
   missing analysis has an empty state or a retry action. The featured position is
   the most recent blunder among the archive's twelve largest recorded mistakes.
 - **Every screen has its own address**, so reloading, bookmarking and the browser's
@@ -247,8 +251,8 @@ every check and builds the interface before packaging.
   | --- | --- |
   | `/` | Home |
   | `/play`, `/play/bots` | your game against Stockfish; choosing a bot |
+  | `/play/960`, `/play/960?seed=3` | Chess960 with a shuffled or chosen start |
   | `/games/<id>/<move>` | a saved game, at a move (`/games` opens the latest) |
-  | `/explore?moves=e2e4,e7e5` | a free board; the whole line is in the address |
   | `/train` | drills from your mistakes |
   | `/puzzles/<theme>/<id>` | rated puzzles by theme (`mixed`, `missed`); `/puzzles` is the overview |
   | `/coach` | saved practice plan, task progress, and daily XP |
@@ -259,7 +263,7 @@ every check and builds the interface before packaging.
 </details>
 
 <details>
-<summary><strong>Solve puzzles by theme and retry the ones you missed</strong></summary>
+<summary><strong>Solve puzzles and practice defending against mate</strong></summary>
 
 - **Puzzles** include positions from the Lichess puzzle database (CC0) in 36
   themes: checkmates (mate in 1–3, back-rank, smothered), tactics (forks, pins,
@@ -272,6 +276,10 @@ every check and builds the interface before packaging.
   Progress is saved in `data/puzzles.json`. To rebuild the packs from a newer
   database: `pip install zstandard`, then `python -m torre.tools.import_puzzles` (downloads
   ~300 MB once into `data/`).
+- **Personal defenses** come from games you analyze. When a move allowed mate
+  on the next turn and only one legal move avoided it, try that decision again.
+  An incorrect answer shows how the opponent can give mate. Surviving this
+  turn can still leave you in a losing position.
 
 </details>
 
@@ -279,8 +287,7 @@ every check and builds the interface before packaging.
 <summary><strong>Review games, recognize openings and export your analysis</strong></summary>
 
 - **Game library** lets you filter your games, step through a replay or use autoplay.
-  Torre grades moves consistently across reviews, exports and Insights. Move a piece
-  during a replay to try an alternative in Explore.
+  Torre grades moves consistently across reviews, exports and Insights.
   Reviews recognize openings and variations from the actual board positions using
   a bundled [Lichess opening index](https://github.com/lichess-org/chess-openings)
   (CC0), including transpositions. The opening name, played move order and a jump
@@ -318,20 +325,23 @@ every check and builds the interface before packaging.
 </details>
 
 <details>
-<summary><strong>Choose a Stockfish opponent and resume a game</strong></summary>
+<summary><strong>Play Stockfish and try Chess960</strong></summary>
 
-In **Play**, filter bots by category or rating. Choose Stockfish, pick a color
-and set a skill level. Select **Back to game** to resume your last game.
+- **Play** lets you filter bots by category or rating. Choose Stockfish, pick a color
+  and set a skill level. Select **Back to game** to resume your last game.
+- **Chess960** is available from the bot lobby. Play an unrated game against
+  Stockfish or take turns on one device. Choose a number from 0 to 959 or
+  shuffle the back rank. Try start 3 and move the king from f1 onto the
+  rook on g1 to castle immediately. Start 518 uses the familiar arrangement.
+  The board shows where both pieces will land. Use **Saved** to resume,
+  **Analyze** to check a position or **PGN** to exchange games. The local
+  library keeps these games separately in `chess960.jsonl`.
 
 </details>
 
 <details>
-<summary><strong>Explore variations, mark squares and use keyboard shortcuts</strong></summary>
+<summary><strong>Draw on the board and use keyboard shortcuts</strong></summary>
 
-- **Explore this position:** open a separate copy of your current board and try
-  moves for both sides. Your live game pauses and its saved moves stay intact.
-  **Back to game** (or **Back to replay**) restores the source board; **Reset line**
-  restarts just the exploration.
 - **Plan on the board:** right-drag to draw legal move arrows, with L-shaped
   knight paths. Each arrow describes this position independently, including
   possible moves for either side; it does not simulate a sequence. Illegal paths,
@@ -339,11 +349,7 @@ and set a skill level. Select **Back to game** to resume your last game.
   allows dashed notes from empty squares; it never permits illegal piece moves.
   Right-click for circles, repeat a drawing to remove it, or use **Clear** / **Esc**.
   **Draw arrows** supports two taps on mobile. Drawings rotate with the board.
-- **Square control:** Explore can tint squares by White's attacks (green),
-  Black's attacks (coral), or both (striped gold). Uncolored squares are unattacked.
-  Hover or focus a square for its attackers. This includes pinned attackers and
-  defended friendly pieces: control is not a guarantee that a move is safe.
-- **Automatic analysis:** in Games and Explore, Stockfish analyzes every position
+- **Automatic analysis:** in Games, Stockfish analyzes every position
   as you step through it: the evaluation bar, its top three lines and an arrow for
   its best move update on their own. **Analysis on/off** and **Show/Hide best move**
   are remembered. Pending analysis is striped, never shown as an even position.
@@ -356,7 +362,7 @@ and set a skill level. Select **Back to game** to resume your last game.
   copy the current position.
 - **Insights:** Overview includes progress, results, phase analysis, and
   opponent/color breakdowns; Openings, Learn, and Blunders retain the existing
-  analysis. Replay and Explore links open games and positions on Studio's board.
+  analysis. Replay links open games on Studio's board.
 
 </details>
 
@@ -470,7 +476,9 @@ run `python -m torre` from the project folder on Windows, macOS, or Linux.
 
 | Command | What it does |
 | --- | --- |
-| `import FILE [--username NAME] [--dry-run]` | Import PGN games, skipping duplicates. Repeat `--username` for multiple names; omit it to use accounts and aliases saved in the app. An explicit name overrides saved names for this import. |
+| `import FILE [--username NAME] [--dry-run]` | Import PGN or JDM, skipping duplicates. Repeat `--username` for multiple names or omit it to use saved accounts and aliases. |
+| `export FILE [--compact]` | Write imported and saved standard bot games to a new `.pgn` or `.jdm` file. See [JDM options](docs/JDM.md). |
+| `compact [--dry-run] [--restore]` | Measure space savings, compact existing game records or restore plain JSONL for older versions. |
 | `analyze [--limit N] [--depth 12] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, then mine personal puzzles. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
 | `report [--output FILE]` | Write the existing mistakes report to `report.md` in the selected data folder, or to the specified file. |
 | `coach [--ask] [--lang en\|es] [--model MODEL] [--force]` | Print the local coaching brief as JSON. `--ask` uses the configured AI model and shared advice cache; `--model` and `--force` require `--ask`. |
@@ -566,7 +574,7 @@ Options: `-Port 1886`, `-UiPort 5173`.
 
 | folder | what is in it |
 |---|---|
-| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish text |
+| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish and Portuguese text |
 | `web/` | the React interface (pages in `web/src/pages`, the board in `web/src/components`), built into `torre/ui/` |
 | `tests/` | the Python tests: `.\dev.ps1 test`, or `.\dev.ps1 test tests.test_coach` for one file |
 | `vela-app/` | the Vela app manifest and icon |

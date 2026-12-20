@@ -65,7 +65,7 @@ $board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .aren
 }
 
 // One page title: every page that owns its <h1> sets it the same size, weight and colour.
-$page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profile-who h1, .coach-head-main > h1, #settings > h1, #bot-lobby .bots-header h1";
+$page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profile-who h1, .coach-hub:not([data-view='progress']) .coach-head-main > h1, #settings > h1, #bot-lobby .bots-header h1";
 .shell main :is(#{$page-titles}) {
   margin: 0;
   font: 900 #{$fs-display}/ 1 $font-sans;
@@ -79,7 +79,7 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
   }
 }
 
-// The same board/panel proportions for review, Explore, Play, and every practice screen (puzzles,
+// The same board/panel proportions for review, Play, and every practice screen (puzzles,
 // lessons, trainers). The board is sized from whatever the window gives it: its height less the
 // chrome around the board, or its width less the rail, gutters and panel, whichever is smaller.
 // The Story focus screen is intentionally outside the shell.
@@ -102,9 +102,87 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
   max-width: none;
   margin-left: var(--rail-offset);
 }
-// Explore adds its tool row above the board and the square-control key below it.
-body[data-mode="explore"] .shell {
-  --board-extra: 130px;
+// A review has a single toolbar. Size the board and the panel from the same
+// remaining space, even when the sidebar is folded or the UI is zoomed.
+@media (min-width: $bp-lg + 1px) {
+  .shell[data-rail] main:has(> .workspace[data-mode="replay"]) {
+    --panel-w: clamp(340px, 30vw, 570px);
+    --page-gutter: clamp(12px, 1.8vw, 36px);
+    --review-width: min(100%, calc(var(--app-vh) - 172px + var(--panel-w) + var(--board-gap)));
+    display: flex;
+    flex-direction: column;
+    height: var(--app-vh);
+    padding-block: 0 10px;
+
+    > .topbar, > .workspace {
+      width: var(--review-width);
+      margin-inline: auto;
+      flex: none;
+    }
+    > .workspace {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr) var(--panel-w);
+      padding-bottom: 0;
+      align-items: stretch;
+      container-type: size;
+    }
+    .board-column {
+      width: min(100%, calc(100cqh - 96px));
+      justify-self: center;
+      align-self: center;
+    }
+    // Keep the board and player strips in the same coordinate space on large displays.
+    .player, .arrow-legend, .analysis-panel { zoom: 1 !important; }
+    .player {
+      margin: 0 0 0 26px;
+      height: 42px;
+      padding: 0;
+      gap: 9px;
+      .player-avatar { width: 30px; height: 30px; flex: none; border-radius: 7px; }
+      img { width: 26px; height: 26px; object-fit: contain; }
+      > div { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+      strong, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      strong { font-size: $fs-base; }
+      small { font-size: $fs-xs; }
+    }
+    .arrow-legend {
+      height: 34px;
+      margin-top: 0;
+      gap: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .analysis-panel { overflow: hidden; contain: size; }
+    .analysis-panel[data-tab="summary"] .playback { display: none; }
+    .panel-moves {
+      overflow-y: auto;
+      overflow-x: hidden;
+      > * { flex: none; }
+      > .move-list { height: auto; max-height: none; overflow: visible; }
+    }
+    .panel-page, .panel-summary-body { overscroll-behavior: contain; }
+    .panel-tabs { margin: 8px 8px 0; }
+    .move-verdict { margin: 8px; padding: 10px 12px; border-radius: 10px; }
+    .panel-summary-body { gap: 12px; padding: 12px; }
+    .result-banner { padding: 12px 14px; border-radius: 10px; }
+    .key-moment { padding-block: 8px; }
+    .review-lines__row small { font-family: inherit; }
+    .review-lines__row b { white-space: nowrap; }
+  }
+}
+
+@include down(lg) {
+  .shell main > .workspace[data-mode="replay"]:not(.phone-workspace) {
+    .analysis-panel[data-tab] > .panel-page, .panel-summary-body { flex: none; overflow: visible; }
+    .analysis-panel[data-tab="summary"] .playback { display: none; }
+    .analysis-panel, .panel-summary-body, .panel-moves, .panel-moves > .move-list {
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+  }
 }
 // Practice screens carry a header above the board.
 .shell main:has(.train-layout, .lesson-layout:not(.no-board)) {
@@ -161,10 +239,7 @@ body[data-mode="explore"] .shell {
       .train-panel,
       .lesson-panel,
       .player,
-      .arrow-legend,
-      #explore-context,
-      #heat-legend,
-      #square-info
+      .arrow-legend
     ) {
     zoom: 1.15;
   }
@@ -183,10 +258,7 @@ body[data-mode="explore"] .shell {
       .train-panel,
       .lesson-panel,
       .player,
-      .arrow-legend,
-      #explore-context,
-      #heat-legend,
-      #square-info
+      .arrow-legend
     ) {
     zoom: 1.35;
   }

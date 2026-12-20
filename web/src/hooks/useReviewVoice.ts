@@ -8,6 +8,7 @@ import { reviewVoice } from '../lib/settings';
 import { captureOf, clockEventOf, evalEventOf, hangsOf, openingFamily, reviewLines, sacrificeOf, themeOf, type MoveReview } from '../lib/commentary';
 import { startPly } from '../lib/format';
 import { gradeOf } from '../lib/grades';
+import { openingName } from '../lib/openingNames';
 import type { AnalyzedMove, BoardState, Grade, Move } from '../types';
 
 const COSTLY: Grade[] = ['miss', 'mistake', 'blunder'];
@@ -75,14 +76,14 @@ export function useReviewVoice({ enabled, initialFen, moves, cursor, judgments, 
     const mate = top?.mate != null && top.mate * sign > 0 ? top.mate * sign : null;
     const kept = played.san.includes('#') || top?.uci[0] === played.uci || (next?.mate != null && next.mate * sign > 0);
     return {
-      san: played.san, grade: gradeOf(judged!), capture: captureOf(before!, after!, played.uci),
+      san: played.san, grade: judged!.miss ? 'miss' : judged!.class ?? gradeOf(judged!), capture: captureOf(before!, after!, played.uci),
       theme: themeOf(played.san, played.uci, before!, after!, moves[cursor - 2], startPly(initialFen) + cursor, moves[cursor - 3]),
       sacrifice: sacrificeOf(before!, after!, played.uci),
       repetition: repetitions(initialFen, moves, cursor, after!),
       hangs: hangsOf(before!, after!, played.uci),
       evalEvent: top && next ? evalEventOf(top, next, sign > 0, reviewedResult(initialFen, moves, cursor - 2, engineId)?.lines[0]) : null,
       moverWhite: sign > 0,
-      answersSlip: !!previous && COSTLY.includes(gradeOf(previous)),
+      answersSlip: !!previous && COSTLY.includes(previous.class ?? gradeOf(previous)),
       // The first capture is worth a word only after eight quiet moves each.
       firstCapture: played.san.includes('x') && cursor > FIRST_CAPTURE_PLY && !moves.slice(0, cursor - 1).some(m => m.san.includes('x')),
       result: cursor === moves.length ? result : null,
@@ -90,7 +91,7 @@ export function useReviewVoice({ enabled, initialFen, moves, cursor, judgments, 
       clockEvent: clockEventOf(played.clock, cursor >= 3 ? moves[cursor - 3].clock : startClock),
       bestSan: top && top.uci[0] !== played.uci ? top.moves[0] : null,
       missedMate: mate && !kept ? mate : null,
-      opening: opening && opening.ply === cursor ? openingFamily(opening.name) : null,
+      opening: opening && opening.ply === cursor ? openingFamily(openingName(opening.name)) : null,
       outOfBook: cursor === outOfBook,
       thinkSeconds: thinkTimes?.[cursor - 1] ?? null, longThink,
     };

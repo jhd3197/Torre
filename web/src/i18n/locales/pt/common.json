@@ -1,0 +1,54 @@
+{
+ "date": {
+  "undated": "Sem data"
+ },
+ "result": {
+  "win": "Vitória",
+  "loss": "Derrota",
+  "draw": "Empate",
+  "unknown": "Desconhecido"
+ },
+ "eval": {
+  "whiteMate": "As brancas têm mate em {{count}}",
+  "blackMate": "As pretas têm mate em {{count}}",
+  "even": "Mais ou menos igual",
+  "whiteSlightly": "As brancas estão um pouco melhor",
+  "whiteBetter": "As brancas estão melhor",
+  "blackSlightly": "As pretas estão um pouco melhor",
+  "blackBetter": "As pretas estão melhor"
+ },
+ "relative": {
+  "moment": "daqui a pouco",
+  "minutes_one": "em {{value}} min",
+  "minutes_other": "em {{value}} min",
+  "hours_one": "em {{value}} h",
+  "hours_other": "em {{value}} h",
+  "days_one": "em {{value}} dia",
+  "days_other": "em {{value}} dias"
+ },
+ "page": {
+  "loading": "Carregando…"
+ },
+ "share": {
+  "copied": "Link copiado",
+  "signedOut": "Entre para compartilhar partidas",
+  "notFound": "Esta partida não pode ser compartilhada",
+  "tooMany": "Links demais por enquanto. Tente de novo daqui a pouco.",
+  "failed": "Não foi possível criar o link",
+  "game": "Compartilhar",
+  "gameTitle": "Compartilhar um link desta partida",
+  "move": "Compartilhar este lance",
+  "moveTitle": "Compartilhar um link que abre neste lance",
+  "brilliant": "Compartilhar este lance brilhante",
+  "great": "Compartilhar este ótimo lance",
+  "moveText": "{{move}} ({{grade}}) em {{game}}",
+  "plainMoveText": "{{move}} em {{game}}"
+ },
+ "celebrate": {
+  "brilliant": "Lance brilhante!",
+  "great": "Ótimo lance!"
+ },
+ "error": "Algo deu errado. Tente de novo.",
+ "stopping": "A análise vai parar depois da partida atual.",
+ "player": "Jogador"
+}

@@ -1,6 +1,7 @@
 {
   "label": "What to do right now",
   "hero": {
+    "resumeStep": "Resume step {{step}} of {{total}}",
     "label": "Continue your journey",
     "failedTitle": "The story map is unreachable.",
     "failedText": "Your progress is safe. Try opening the map directly.",
@@ -25,6 +26,13 @@
     }
   },
   "practice": {
+    "remember": "One position from your practice",
+    "recall": "Can you solve it without help this time?",
+    "reviewOne": "Try it again",
+    "returnLesson": "Continue {{title}}",
+    "returnStep": "Pick up at step {{step}} of {{total}}",
+    "again": "Ready for another challenge?",
+    "fresh": "Try a new position from {{theme}}",
     "puzzles": {
       "title": "Puzzles",
       "rating": "Rating {{rating}}",

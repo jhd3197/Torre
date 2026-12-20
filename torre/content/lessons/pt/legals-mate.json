@@ -1,0 +1,77 @@
+{
+ "title": "Mate de Légal",
+ "summary": "Entregue a dama e dê xeque-mate com três peças menores: a falsa cravada mais famosa do xadrez.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Um começo tranquilo",
+   "text": "Esta armadilha leva o nome do jogador francês Kermur de Legall, do século 18. As pretas desenvolvem o bispo de casas claras em g4, cravando o cavalo branco de f3 na dama, e depois fazem um lance lento: peão em g6. Avance lance a lance.",
+   "narration": "Esta armadilha tem quase trezentos anos e ainda pega gente todos os dias. Cavalo em f3. [move] Peão em d6. [move] Bispo em c4. [move] As pretas cravam o cavalo na dama. [move] Cavalo em c3. [move] E as pretas fazem um lance lento de peão. [move]"
+  },
+  {
+   "id": "a-fake-pin",
+   "title": "Uma cravada que não é cravada",
+   "text": "O cavalo de f3 parece preso: se ele sair, o bispo captura a dama em d1. Mas uma cravada na dama não é uma lei. O cavalo pode se mover mesmo assim, desde que as brancas ganhem em troca algo que valha mais do que uma dama. Aqui, esse algo é o xeque-mate.",
+   "narration": "Esse cavalo parece cravado. Se ele sair, as pretas capturam a dama. Mas uma cravada na dama é só um aviso, não uma regra. Se mover o cavalo leva ao xeque-mate, quem liga para a dama?"
+  },
+  {
+   "id": "spring-the-trap",
+   "title": "Acione a armadilha",
+   "prompt": "Ignore a cravada. Ofereça a dama e dê xeque-mate.",
+   "hint": "Comece capturando o peão de e5 com o cavalo que as pretas acham que está cravado.",
+   "success": "O cavalo captura em e5, o bispo captura a dama, o bispo captura em f7 com xeque, o rei vai para e7 e o cavalo dá mate em d5. Três peças menores controlam todas as casas em volta do rei.",
+   "narration": "Agora é hora de ousar. Mova o cavalo cravado, deixe as pretas capturarem sua dama e dê mate com as suas três pecinhas."
+  },
+  {
+   "id": "if-black-says-no",
+   "title": "Se as pretas recusarem",
+   "prompt": "As pretas perceberam o truque e capturaram seu cavalo. Pegue a sua recompensa.",
+   "hint": "Sem o cavalo, nada mais bloqueia a sua dama. Qual peça preta ficou sem defesa?",
+   "success": "A dama captura em g4. Você trocou um cavalo por um peão e um bispo, então fica com um peão a mais e uma ótima posição.",
+   "narration": "Nem todo mundo cai. Aqui as pretas foram espertas e capturaram o cavalo. Não se preocupe, sua dama agora está livre. Descubra o que ela pode capturar."
+  },
+  {
+   "id": "the-picture",
+   "title": "O quadro final",
+   "text": "Veja a rede de mate completa. O cavalo de d5 dá xeque e controla f6. O bispo de f7 controla e6 e e8. O cavalo de e5 defende o bispo e controla d7. As próprias peças pretas bloqueiam d6, d8 e f8. O cavalo de c3 foi a chave: sem ele, nada chegaria a d5.",
+   "narration": "Olhe só essa rede de mate. Dois cavalos e um bispo controlam todas as casas de fuga, e as próprias peças pretas bloqueiam o resto. Repare no cavalo que saiu de c3. Sem ele, não tem mate."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se o adversário não cair",
+   "prompt": "O bispo capturou seu cavalo em f3. Qual recaptura mantém seus peões juntos?",
+   "afterReply": "As pretas desenvolveram um cavalo em f6. Como você pode colocar o rei em segurança?",
+   "nudge": "Compare como fica a estrutura de peões depois de cada recaptura.",
+   "hint": "Capture com a dama para o peão de g2 ficar no lugar. Depois, pense no roque.",
+   "success": "A dama captura em f3, mantém seus peões saudáveis e fica de olho em f7. Depois do cavalo em f6, faça o roque ou leve um cavalo para o centro. Você tem o par de bispos e um jogo fácil.",
+   "branches": [
+    {
+     "afterReply": "A dama das pretas defende f7 a partir de d7. Como você pode colocar o rei em segurança?",
+     "success": "A dama captura em f3, e a dama das pretas foi para d7 para defender f7. Faça o roque ou leve o cavalo para e2. Você tem o par de bispos e um jogo fácil."
+    }
+   ],
+   "narration": "O bispo capturou seu cavalo em f3. Qual recaptura mantém seus peões juntos?"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Na posição inicial da armadilha, qual peça branca faz o sacrifício da dama funcionar?",
+   "options": [
+    {
+     "text": "A dama de d1",
+     "why": "A dama é a peça que as brancas entregam. O mate acontece sem ela."
+    },
+    {
+     "text": "O cavalo de c3",
+     "why": "Isso. É ele que salta para d5 e dá o xeque final. Sem ele, o sacrifício só perde a dama."
+    },
+    {
+     "text": "A torre de h1",
+     "why": "A torre não se move nenhuma vez nesta armadilha."
+    }
+   ],
+   "narration": "Última pergunta. Uma peça branca, bem discreta, é o que faz o truque funcionar. Qual é? Pense em quem dá o xeque final."
+  }
+ ]
+}

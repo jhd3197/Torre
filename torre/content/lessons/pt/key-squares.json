@@ -1,0 +1,62 @@
+{
+ "title": "Casas-chave",
+ "summary": "Todo peão tem algumas casas-chave. Coloque seu rei em uma delas e o peão vira dama, não importa de quem seja a vez.",
+ "steps": [
+  {
+   "id": "what-are-key-squares",
+   "title": "Duas fileiras à frente",
+   "text": "Para um peão que ainda está na própria metade do tabuleiro, as casas-chave são as três casas duas fileiras à frente dele. Para o peão em e4, são d6, e6 e f6. Se o rei branco chega a qualquer uma delas, o peão vira dama, não importa de quem seja a vez. Assim, um cálculo difícil vira uma simples corrida: meu rei consegue chegar lá?",
+   "narration": "Todo peão tem algumas casas mágicas, chamadas casas-chave. Para um peão que ainda está na própria metade do tabuleiro, são as três casas duas fileiras à frente dele. Coloque seu rei em uma delas e o peão vai virar dama, não importa de quem seja a vez."
+  },
+  {
+   "id": "far-behind",
+   "title": "O peão pode esperar",
+   "prompt": "O peão em f2 tem casas-chave em e4, f4 e g4. Chegue a uma delas.",
+   "hint": "Uma delas está a um só passo do seu rei.",
+   "success": "Rei para e4 ocupa uma casa-chave, e a partida está ganha mesmo que o peão ainda não tenha saído do lugar. Um lance de peão aqui deixaria o rei preto tomar as casas-chave de você.",
+   "narration": "O peão ainda nem saiu do lugar, mas isso não importa. As casas-chave dele são e4, f4 e g4. Seu rei está a um passo de uma delas. Ocupe essa casa e a vitória está no papo."
+  },
+  {
+   "id": "beat-the-king-there",
+   "title": "Chegue antes do rei",
+   "prompt": "As casas-chave do peão em c3 são b5, c5 e d5. Chegue primeiro.",
+   "hint": "A qual casa-chave seu rei consegue chegar agora mesmo?",
+   "success": "Rei para b5 ocupa uma casa-chave antes que o rei preto consiga controlá-la. Dali seu rei conduz o peão até o fim.",
+   "narration": "Aqui o rei preto está perto, e você precisa ser rápido. As casas-chave do peão em c3 são b5, c5 e d5. Ocupe uma agora mesmo."
+  },
+  {
+   "id": "further-up",
+   "title": "Mais adiante no tabuleiro",
+   "text": "Quando o peão entra na metade do adversário, ele ganha mais casas-chave: as três casas uma fileira à frente e as três casas duas fileiras à frente. Para o peão em e5, são d6, e6, f6, d7, e7 e f7. Quanto mais o peão avançou, mais fácil é ganhar.",
+   "narration": "Quando o peão cruza o meio do tabuleiro, ele ganha mais casas-chave: as três logo à frente dele e as três à frente dessas. Para um peão em e5, são seis casas ao todo."
+  },
+  {
+   "id": "six-squares",
+   "title": "Seis casas para escolher",
+   "prompt": "Coloque seu rei em uma casa-chave do peão em e5.",
+   "hint": "Seu rei alcança duas casas-chave, mas uma delas está ao lado do rei preto.",
+   "success": "Rei para d6. Dali seu rei escolta o peão: para onde quer que o rei preto vá, o peão avança com seu rei ao lado.",
+   "narration": "Seu rei já pode chegar às casas-chave, mas uma delas está proibida, porque o rei preto a controla. Escolha a segura."
+  },
+  {
+   "id": "name-them",
+   "title": "Teste o que aprendeu",
+   "question": "Quais são as casas-chave de um peão branco em d3?",
+   "options": [
+    {
+     "text": "c5, d5 e e5",
+     "why": "O peão está na metade branca do tabuleiro, então as casas-chave são as três casas duas fileiras à frente dele."
+    },
+    {
+     "text": "c4, d4 e e4",
+     "why": "Essas estão só uma fileira à frente. Dali o rei preto ainda pode ganhar a oposição e segurar o empate."
+    },
+    {
+     "text": "Só d8",
+     "why": "Essa é a casa onde o peão é promovido. As casas-chave são aquelas onde seu rei precisa estar para garantir a passagem dele."
+    }
+   ],
+   "narration": "A última! Quais são as casas-chave de um peão branco em d3? Sabendo isso, os finais de rei e peão viram simples corridas. Muito bem!"
+  }
+ ]
+}

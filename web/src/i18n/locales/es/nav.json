@@ -8,7 +8,6 @@
     "Play": "Jugar",
     "Bots": "Bots",
     "Games": "Partidas",
-    "Explore": "Explorar",
     "Train": "Entrenar",
     "Puzzles": "Problemas",
     "Story": "Historia",
@@ -40,7 +39,6 @@
     "openMenu": "Abrir menú",
     "coach": "Entrenador",
     "games": "Partidas",
-    "explore": "Explorar",
     "train": "Entrenar",
     "openings": "Aperturas",
     "endgames": "Finales",
@@ -80,13 +78,9 @@
         "term": "Plan",
         "text": "Mueve el cursor para mostrar posibles movimientos; los caballos se curvan en forma de L. Cada flecha describe la posición actual, no una secuencia. Haz clic derecho para resaltar una casilla. El modo libre te permite agregar notas desde casillas vacías. En dispositivos móviles, usa la herramienta Dibujar flechas."
       },
-      "squareControl": {
-        "term": "Control de casillas",
-        "text": "En Explorar, el verde indica que Blancas ataca una casilla, el coral que Negras la atacan y el dorado que ambos la atacan. Las casillas sin color no están atacadas. Los conteos incluyen piezas clavadas y piezas amigas defendidas; el control no garantiza un movimiento seguro."
-      },
       "analysis": {
         "term": "Análisis",
-        "text": "En Juegos y Explorar, Stockfish analiza cada posición automáticamente: la barra muestra la evaluación y la flecha su mejor movimiento. Puedes desactivar cualquiera de estas opciones en el panel de Stockfish. Los valores positivos favorecen a Blancas; una puntuación es una estimación, no un resultado garantizado."
+        "text": "En Partidas, Stockfish analiza cada posición automáticamente: la barra muestra la evaluación y la flecha su mejor movimiento. Puedes desactivar cualquiera de estas opciones en el panel de Stockfish. Los valores positivos favorecen a Blancas; una puntuación es una estimación, no un resultado garantizado."
       },
       "moveMarks": {
         "term": "Marcas de movimiento",

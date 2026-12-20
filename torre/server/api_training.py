@@ -122,7 +122,7 @@ def openings_change(req):
         if req.path == '/api/openings/answer':
             result = openings.answer(opening_deck(progress), progress, str(payload.get('id')), str(payload.get('move')), now)
         elif req.path == '/api/openings/lines':
-            result = {'line': openings.line_view(openings.add_line(progress, payload.get('color'), payload.get('line'), now))}
+            result = {'line': openings.line_view(openings.add_line(progress, payload.get('color'), payload.get('line'), now, req.lang))}
         else:
             openings.delete_line(progress, str(payload.get('id')))
             result = {}
@@ -324,7 +324,7 @@ def awards(req):
 @ROUTES.get('/api/trainer/(?P<rest>.*)')
 def trainer_get(req):
     # Learn from your mistakes and guess the move (trainer.py).
-    return trainer.get(req.path, req.query, appdata.records, appdata.DATA_DIR)
+    return trainer.get(req.path, req.query, appdata.game_record, appdata.analysis_record, appdata.DATA_DIR)
 
 
 @ROUTES.post('/api/trainer/(?P<rest>.*)')

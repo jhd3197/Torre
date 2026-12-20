@@ -1,0 +1,55 @@
+{
+ "title": "Postos avançados",
+ "summary": "Uma casa que nenhum peão inimigo pode atacar é o lar perfeito para um cavalo. Aprenda a encontrar postos avançados e a instalar suas peças ali.",
+ "unit": "Jogo de peças",
+ "steps": [
+  {
+   "id": "what-is-an-outpost",
+   "title": "Uma casa fora do alcance dos peões",
+   "text": "Olhe para d5. As pretas não têm peão na coluna c, e o peão da coluna e já passou, então nenhum peão preto pode atacar essa casa. Além disso, o peão branco de e4 a protege. Uma casa assim, no campo do adversário e a salvo dos peões inimigos, é um posto avançado. Uma peça colocada ali só sai se for trocada, e quem mais gosta de postos avançados são os cavalos, porque eles precisam estar perto da ação para serem fortes.",
+   "narration": "Esta casa, d5, é um posto avançado. Nenhum peão preto pode atacá-la, e o seu próprio peão de e4 a apoia. Um cavalo que se instala ali só sai se for trocado, e vai dominar o tabuleiro."
+  },
+  {
+   "id": "jump-in",
+   "title": "Ocupe o posto avançado",
+   "prompt": "Coloque o seu cavalo na melhor casa.",
+   "hint": "A casa na frente do peão atrasado das pretas nunca pode ser atacada por um peão.",
+   "success": "De d5, o cavalo ataca o bispo e mira c7, e7, b6 e f6. O bispo preto está preso atrás dos próprios peões, e ninguém consegue expulsar o cavalo.",
+   "narration": "Salte para o posto avançado. Dali o seu cavalo ataca o bispo preto, vigia as casas importantes da posição das pretas, e nenhum peão vai tirá-lo de lá."
+  },
+  {
+   "id": "good-knight-bad-bishop",
+   "title": "Cavalo contra bispo",
+   "text": "O material está igual, mas o bispo preto anda pelas casas escuras, a mesma cor dos próprios peões de d6 e e5. Eles o bloqueiam, e ele não pode lutar pela casa clara d5. O cavalo branco está a um salto desse posto avançado. Quando chegar lá, será mais forte que o bispo pelo resto da partida.",
+   "narration": "O material está igual, mas olhe para o bispo preto, preso atrás dos próprios peões. Ele nunca vai alcançar a casa clara d5, e o cavalo branco está a um salto dela."
+  },
+  {
+   "id": "outpost-endgame",
+   "title": "Instale o cavalo",
+   "prompt": "Encontre o lance que deixa as brancas claramente por cima.",
+   "hint": "Que casa o bispo nunca vai poder disputar?",
+   "success": "O cavalo em d5 ataca o bispo e ninguém o tira dali. Em seguida, o rei branco caminha para a ala da dama enquanto as peças pretas só podem assistir.",
+   "narration": "Instale o cavalo no posto avançado. Ele ataca o bispo, controla todas as casas em volta, e nada do que as pretas têm consegue expulsá-lo."
+  },
+  {
+   "id": "best-piece",
+   "title": "Teste o que aprendeu",
+   "question": "Por que os postos avançados são especialmente bons para os cavalos?",
+   "options": [
+    {
+     "text": "O cavalo tem alcance curto, então precisa de uma casa avançada e segura para ser forte",
+     "why": "Nas próprias fileiras de trás, o cavalo faz pouco. Instalado em um posto avançado perto do campo inimigo, ele ataca muitas casas importantes e não pode ser expulso."
+    },
+    {
+     "text": "Cavalos não podem ser capturados por bispos",
+     "why": "Bispos podem, sim, capturar cavalos. Um posto avançado só protege o cavalo dos peões."
+    },
+    {
+     "text": "Cavalos em postos avançados dão xeque com mais frequência",
+     "why": "Não se trata de xeques. O cavalo é valioso porque controla casas a partir de um lugar de onde não pode ser expulso."
+    }
+   ],
+   "narration": "Última pergunta. Por que os postos avançados combinam tanto com os cavalos? Pense até onde um cavalo alcança, em comparação com um bispo ou uma torre. Excelente trabalho!"
+  }
+ ]
+}

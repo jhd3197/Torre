@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { assetUrl } from '../../lib/base';
-import { DEFAULT_NAV, hiddenNavItems, moveNavItem, NAV_ITEMS, navOrder, placeNavItem } from '../../lib/nav';
+import { DEFAULT_NAV, hiddenNavItems, moveNavItem, NAV_ITEMS, navKeys, navOrder, placeNavItem } from '../../lib/nav';
 import { railFolded } from '../../lib/settings';
 import { anchorId, Choices, Row, Subheading } from './controls';
 
@@ -21,7 +21,7 @@ const grip = (
 export function SidebarSection() {
   const { t } = useTranslation('settings');
   const { t: nav } = useTranslation('nav');
-  const order = navOrder.use().split(',');
+  const order = navKeys(navOrder.use());
   const rail = railFolded.use();
   const [dragging, setDragging] = useState<string | null>(null);
   const save = (keys: string[]) => navOrder.set(keys.join(','));

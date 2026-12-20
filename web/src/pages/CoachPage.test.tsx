@@ -33,3 +33,9 @@ describe('Coach hub', () => {
     expect(screen.getByText('12/30 XP')).toBeInTheDocument();
   });
 });
+
+test('learning centers resume the current lesson step', async () => {
+  fakeServer().on('api/lessons', () => ({ lessons: [{ title: 'Forks', step: 1, steps: 4, slug: 'forks' }] }));
+  renderAt('/coach/learn');
+  expect(await screen.findByRole('link', { name: /Continue Forks/ })).toHaveAttribute('href', '/lessons/forks/2');
+});

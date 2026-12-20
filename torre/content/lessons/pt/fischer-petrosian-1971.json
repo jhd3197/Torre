@@ -1,0 +1,96 @@
+{
+ "title": "Fischer troca sua melhor peça",
+ "summary": "Buenos Aires, 1971: Fischer troca um cavalo lindo por um bispo, porque o final que vem depois é mais fácil de ganhar.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Buenos Aires, 1971",
+   "text": "Em 1971, Fischer atropela todo mundo nos matches dos Candidatos: passa por Mark Taimanov e Bent Larsen sem perder uma única partida. Na final, encontra Tigran Petrosian, ex-campeão mundial e um jogador quase impossível de derrotar. Esta é a sétima partida dessa final. Fischer vence o match e conquista o direito de enfrentar Spassky pelo título.",
+   "narration": "Buenos Aires, 1971. Fischer contra o ex-campeão mundial Tigran Petrosian. O prêmio: disputar o título mundial."
+  },
+  {
+   "id": "the-game",
+   "title": "Fischer – Petrosian, final dos Candidatos, Buenos Aires 1971",
+   "text": "As damas saem cedo do tabuleiro. As pretas ficam com dois peões isolados, em a6 e d5, e Fischer começa a pressioná-los. Repare como cada lance parece simples.",
+   "notes": [
+    {
+     "text": "13...Dxa4: as damas são trocadas. As pretas têm peões isolados em a6 e d5: nenhum peão vizinho pode protegê-los."
+    },
+    {
+     "text": "17.Bxe7: Fischer troca os bispos de casas escuras. O bispo que sobra para ele vai ser melhor que o das pretas."
+    },
+    {
+     "text": "19.Cc5: o cavalo chega a uma casa excelente, atacando a6 e o bispo."
+    },
+    {
+     "text": "22.Cxd7+!: Fischer troca seu lindo cavalo pelo bispo das pretas. O bispo dele contra o cavalo preto, com peões nas duas alas, é um final que todo bispo adora."
+    },
+    {
+     "text": "24...Td6: depois de 24.Tc7, uma torre branca já está na sétima fileira."
+    },
+    {
+     "text": "26.Rf2: no final, o rei entra na luta."
+    },
+    {
+     "text": "29...d4+: Petrosian avança o peão, mas agora ele está longe de casa e sem apoio."
+    },
+    {
+     "text": "31.Tee7: as duas torres brancas estão na sétima fileira, coladas no rei preto."
+    },
+    {
+     "text": "34.Bc4: o bispo entra no ataque, e o rei preto está preso na última fileira. Petrosian abandona."
+    }
+   ],
+   "narration": "As damas são trocadas cedo. Veja Fischer pressionar os peões fracos das pretas com lances simples.",
+   "guesses": [
+    {
+     "prompt": "Fischer acabou de trocar o cavalo pelo bispo. A torre de a1 não está fazendo nada. Dê um trabalho para ela.",
+     "hint": "Há uma coluna aberta no meio do tabuleiro que leva até a sétima fileira.",
+     "why": "23.Tc1 toma a coluna c, que está aberta. Em seguida a torre vai para c7, na sétima fileira, onde amarra as peças pretas."
+    },
+    {
+     "prompt": "O peão passado das pretas dá xeque em d4. Para onde o rei deve ir?",
+     "hint": "No final, a melhor peça para parar um peão passado é o rei, bem na frente dele.",
+     "why": "30.Rd2! O rei se coloca na frente do peão de d e o segura de vez. Agora as torres brancas estão livres para atacar."
+    },
+    {
+     "prompt": "Duas torres na sétima. Empurre o rei para trás com xeque.",
+     "hint": "A torre de e7 pode dar um passo para o lado com xeque.",
+     "why": "32.Tf7+ empurra o rei para e8 e o mantém na última fileira, onde as torres podem armar uma rede de mate."
+    },
+    {
+     "prompt": "O rei está em e8. Mantenha as torres trabalhando juntas na sétima fileira.",
+     "hint": "Uma das torres vai para uma casa de onde também fica de olho nos peões pretos e na coluna b.",
+     "why": "33.Tb7 mantém as duas torres na sétima, com o rei encaixotado. Se as pretas capturarem o peão de b4, o bispo entra na caçada."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Cavalo por bispo",
+   "question": "Por que Fischer troca seu cavalo forte pelo bispo das pretas no lance 22?",
+   "options": [
+    {
+     "text": "O bispo costuma ser melhor que o cavalo em um final aberto com peões dos dois lados",
+     "why": "Certo. O bispo alcança as duas alas rapidinho. O cavalo é lento."
+    },
+    {
+     "text": "Cavalos valem menos que bispos em qualquer posição",
+     "why": "Em qualquer posição, não: nas fechadas, o cavalo pode ser melhor. Aqui o tabuleiro está aberto."
+    },
+    {
+     "text": "Ele quer evitar um empate por repetição",
+     "why": "Não há repetição nenhuma. Ele escolhe o final que sabe que é mais fácil de ganhar."
+    }
+   ],
+   "narration": "Por que trocar um cavalo tão bonito?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Troque para chegar ao final certo",
+   "text": "Fischer não se apega à sua peça mais bonita. Ele se pergunta qual final seria o mais fácil de ganhar e troca peças para chegar lá: bispo contra cavalo, torres na sétima, rei no centro. Quem joga bem os finais troca peças com um propósito, não só para simplificar.",
+   "narration": "Não fique com uma peça só porque ela é bonita. Troque peças para chegar ao final que você sabe ganhar."
+  }
+ ]
+}

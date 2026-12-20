@@ -14,8 +14,8 @@ describe('Layout rail', () => {
     const links = within(nav).getAllByRole('link');
     expect(links.map(link => link.textContent)).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Arena', 'Coach', 'Profile']);
     // Everything else keeps its route but is re-homed: Profile carries Games,
-    // Insights, Awards, Settings, Lessons and Train; Explore stays contextual.
-    for (const name of ['Games', 'Train', 'Lessons', 'Explore', 'Insights', 'Settings', 'Awards']) {
+    // Insights, Awards, Settings, Lessons and Train.
+    for (const name of ['Games', 'Train', 'Lessons', 'Insights', 'Settings', 'Awards']) {
       expect(within(nav).queryByRole('link', { name })).toBeNull();
     }
   });

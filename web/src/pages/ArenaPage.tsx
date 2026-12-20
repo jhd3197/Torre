@@ -1,8 +1,9 @@
 // /arena — the Arena: two players fight a match while you watch. Engines, Maia models,
 // legends (a master's own opening moves, then Stockfish at their peak) and AI language models
 // (through Prompture's chess harness, which only lets them pick legal moves) can all take a seat.
+import '../styles/_arena.scss';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
 import { EvalBar } from '../components/workspace/EvalBar';
@@ -12,14 +13,16 @@ import { ERAS, byHistory, hallArt, legendEra, legendFigure, legendPose } from '.
 import { useMasters } from '../hooks/useMasters';
 import { usePlanning } from '../hooks/usePlanning';
 import { usePoll } from '../hooks/usePoll';
+import { openingName } from '../lib/openingNames';
 import { ArenaLadder } from '../components/ArenaLadder';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
-import { explorePath } from '../lib/routes';
-import { GRADES, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
+import { arenaGamePath } from '../lib/routes';
+import { reviewBadges } from '../lib/settings';
+import { GRADES, isBadge, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
 import { useEngines } from '../state/AppData';
 import { eloForNodes, NODE_LEVELS } from '../lib/nodeStrength';
-import type { AnalyzedMove, ArenaAiEffort, ArenaAiModel, ArenaAiProvider, ArenaGame, ArenaPlayer, ArenaTally, BoardState, EngineLine, ArenaMatch, ArenaMoveNote, ArenaPlayerSpec, ArenaSettings, ArenaStatus, ArenaSummary, EngineInfo, MasterInfo } from '../types';
+import type { AnalyzedMove, ArenaAiEffort, ArenaAiModel, ArenaAiProvider, ArenaGame, ArenaPlayer, ArenaTally, BoardState, EngineLine, ArenaMatch, ArenaMoveNote, ArenaPlayerSpec, ArenaSettings, ArenaStatus, EngineInfo, MasterInfo } from '../types';
 import { Segments } from '../components/Segments';
 
 /** A watched match shows each move as it lands; the first check after a start comes a little sooner. */
@@ -39,7 +42,7 @@ const COST_CAPS = [5, 20, 50, 0] as const;
 
 /** A game's opening: a named book line ("Ruy Lopez (C84)") or one of the varied set's own names. */
 function openingLabel(game: { opening: string | null; openingName?: string; eco?: string }, t: (key: string) => string) {
-  if (game.openingName) return game.eco ? `${game.openingName} (${game.eco})` : game.openingName;
+  if (game.openingName) return game.eco ? `${openingName(game.openingName)} (${game.eco})` : openingName(game.openingName);
   return game.opening ? t(`openings.${game.opening}`) : '';
 }
 
@@ -104,7 +107,12 @@ export function ArenaPage() {
   const [seats, setSeats] = useState<[Seat, Seat]>([{ key: '', elo: 0 }, { key: '', elo: 0 }]);
   const [settings, setSettings] = useState<ArenaSettings>({ games: 2, movetime: 0.3, openings: 'start', pace: 'watch', costCap: 20 });
   const [starting, setStarting] = useState(false);
-  const [opened, setOpened] = useState<ArenaMatch | null>(null);
+  const [params, setParams] = useSearchParams();
+  // Only reopen a match from this player's recent list. Changing views never starts a match.
+  const matchId = status?.recent.find(row => row.id === params.get('match'))?.id;
+  const [history, setHistory] = useState<ArenaMatch | null>(null);
+  const opened = matchId && history?.id === matchId ? history : null;
+  const closeMatch = () => { if (params.has('match')) setParams({}, { replace: true }); };
   // After a match, its result stays up until you ask for a new one.
   const [setupOpen, setSetupOpen] = useState(false);
   const { schedule, cancel, signal } = usePoll();
@@ -144,7 +152,7 @@ export function ArenaPage() {
   async function start() {
     setStarting(true);
     setError(null);
-    setOpened(null);
+    closeMatch();
     setSetupOpen(false);
     try {
       // The spending cap only means something with an AI player at the board.
@@ -162,10 +170,16 @@ export function ArenaPage() {
     try { setStatus(await api<ArenaStatus>('api/arena/stop', {})); } catch (problem) { setError((problem as Error).message); }
   }
 
-  async function open(summary: ArenaSummary) {
+  useEffect(() => {
+    if (!matchId) return;
     setSetupOpen(false);
-    try { setOpened(await api<ArenaMatch>(`api/arena/matches/${summary.id}`)); } catch (problem) { setError((problem as Error).message); }
-  }
+    setError(null);
+    const controller = new AbortController();
+    api<ArenaMatch>(`api/arena/matches/${encodeURIComponent(matchId)}`, undefined, controller.signal)
+      .then(match => { if (!controller.signal.aborted) setHistory(match); })
+      .catch(problem => { if (!controller.signal.aborted) setError((problem as Error).message); });
+    return () => controller.abort();
+  }, [matchId]);
 
   const running = !!status?.running;
   const match = opened ?? status?.match ?? null;
@@ -220,11 +234,11 @@ export function ArenaPage() {
         </section>
       )}
       {stage === 'live' && match && (
-        <MatchView match={match} running={running && !opened} onStop={() => void stop()} onClose={opened ? () => setOpened(null) : undefined} />
+        <MatchView match={match} running={running && !opened} onStop={() => void stop()} onClose={opened ? closeMatch : undefined} />
       )}
       {stage === 'result' && match && (
-        <ResultView match={match} canRematch={ready && !starting} onRematch={() => void start()}
-          onNew={() => { setOpened(null); setSetupOpen(true); }} />
+        <ResultView match={match} canRematch={!opened && ready && !running && !starting} onRematch={() => void start()}
+          onNew={() => { closeMatch(); setSetupOpen(true); }} />
       )}
       {stage !== 'live' && (
         <div className="arena-columns">
@@ -236,7 +250,7 @@ export function ArenaPage() {
                   const [a, b] = row.players;
                   return (
                     <li key={row.id}>
-                      <button type="button" onClick={() => void open(row)} aria-pressed={opened?.id === row.id}>
+                      <button type="button" onClick={() => setParams({ match: row.id }, { replace: true })} aria-pressed={opened?.id === row.id}>
                         <img className="arena-tile" src={playerFigure(a)} alt="" />
                         <span className="arena-recent-main">
                           <span className="arena-recent-names">
@@ -573,18 +587,19 @@ const TALLY = GRADES;
 /** Each player's graded moves side by side, with the grade icons; `extra` adds the game in play. */
 function Tally({ match, extra, rows }: { match: ArenaMatch; extra?: [ArenaTally, ArenaTally]; rows?: ReactNode }) {
   const { t } = useTranslation('arena');
-  const totals = match.grades ?? extra;
+  const grades = reviewBadges.use() ? match.grades : match.standardGrades ?? match.grades;
+  const totals = grades ?? extra;
   if (!totals && !rows) return null;
   const sum = (player: 0 | 1, key: keyof ArenaTally) => {
-    if ((match.grades && match.grades[player][key] == null) || (!match.grades && match.games.length)) return null;
-    return (match.grades?.[player][key] ?? 0) + (extra?.[player][key] ?? 0);
+    if ((grades && grades[player][key] == null) || (!grades && match.games.length)) return null;
+    return (grades?.[player][key] ?? 0) + (extra?.[player][key] ?? 0);
   };
   return (
     <table className="arena-tally" aria-label={t('tally.label')}>
       <thead><tr><th /><th>{match.players[0].name}</th><th>{match.players[1].name}</th></tr></thead>
       <tbody>
         {rows}
-        {totals && TALLY.map(key => (
+        {totals && TALLY.filter(key => !isBadge(key) || sum(0, key) || sum(1, key)).map(key => (
           <tr key={key} className={`move-${key}`}>
             <th title={t(`board:grades.${key}.message`)}><img src={gradeIcon(key)} alt="" width="18" height="18" />{t(`tally.${key}`)}</th>
             {([0, 1] as const).map(player => <td key={player} className={sum(player, key) === 0 ? 'zero' : undefined}>{sum(player, key) ?? '–'}</td>)}
@@ -596,12 +611,12 @@ function Tally({ match, extra, rows }: { match: ArenaMatch; extra?: [ArenaTally,
 }
 
 /** The live game's graded moves so far, per player, to add to the finished games' tally. */
-function liveTally(current: NonNullable<ArenaMatch['current']>): [ArenaTally, ArenaTally] {
+function liveTally(current: NonNullable<ArenaMatch['current']>, showBadges: boolean): [ArenaTally, ArenaTally] {
   const tally = [emptyGrades(), emptyGrades()];
   current.notes.forEach((note, ply) => {
     const grade = note.grade;
     if (!grade) return;
-    const name = gradeOf({ ...grade, accuracy: grade.accuracy ?? 0, ply, san: '' });
+    const name = gradeOf({ ...grade, badge: showBadges ? grade.badge : undefined, accuracy: grade.accuracy ?? 0, ply, san: '' });
     const mover = ply % 2 === 0 ? current.white : (1 - current.white) as 0 | 1;
     if (name) tally[mover][name]++;
   });
@@ -624,7 +639,8 @@ function GamesTable({ match }: { match: ArenaMatch }) {
             <td><b>{game.result.replace('1/2', '½').replace('1/2', '½')}</b> <small>({pointsFor(game, 0)}–{pointsFor(game, 1)})</small></td>
             <td>{Math.ceil(game.plies / 2)}</td>
             <td>{t(`endings.${game.termination.replace(/ /g, '_')}`, { defaultValue: game.termination })}{game.opening ? <small> · {openingLabel(game, t)}</small> : null}</td>
-            <td>{game.moves?.length ? <Link to={explorePath({ fen: START_FEN, moves: game.moves, base: 0, from: '/arena' })}>{t('games.replay')}</Link> : null}</td>
+            <td>{game.moves?.length ? <Link to={arenaGamePath(match.id, game.number)}
+              aria-label={match.games.length > 1 ? `${t('games.replay')} ${game.number}` : undefined}>{t('games.replay')}</Link> : null}</td>
           </tr>
         ))}
       </tbody>
@@ -643,9 +659,10 @@ function MatchView({ match, running, onStop, onClose }: { match: ArenaMatch; run
   const spent = match.cost && match.cost[0] + match.cost[1] > 0 ? match.cost : null;
   const lastMover = current ? (current.moves.length % 2 === 1 ? current.white : (1 - current.white) as 0 | 1) : null;
   // The judge's grades as the move list's judgments, so the list marks best moves, brilliancies and slips.
+  const showBadges = reviewBadges.use();
   const judgments = useMemo(() => new Map<number, AnalyzedMove>((current?.notes ?? []).flatMap((note, ply) => note.grade
-    ? [[ply + 1, { ...note.grade, ply: ply + 1, san: current!.moves[ply].san, accuracy: note.grade.accuracy ?? 0 }] as const]
-    : [])), [current]);
+    ? [[ply + 1, { ...note.grade, badge: showBadges ? note.grade.badge : undefined, ply: ply + 1, san: current!.moves[ply].san, accuracy: note.grade.accuracy ?? 0 }] as const]
+    : [])), [current, showBadges]);
   const seat = (player: 0 | 1): ReactNode => {
     const info = match.players[player];
     const color = current ? (current.white === player ? 'white' : 'black') : null;
@@ -706,7 +723,7 @@ function MatchView({ match, running, onStop, onClose }: { match: ArenaMatch; run
             )}
             <div className="moves-heading"><span>{t('moves')}</span></div>
             <MoveList initialFen={START_FEN} moves={current.moves} cursor={current.moves.length} onSelect={() => {}} judgments={judgments} />
-            <Tally match={match} extra={liveTally(current)} />
+            <Tally match={match} extra={liveTally(current, showBadges)} />
           </>
         )}
         <GamesTable match={match} />

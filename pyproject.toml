@@ -17,6 +17,7 @@ classifiers = [
     "Environment :: Web Environment",
     "Intended Audience :: End Users/Desktop",
     "Natural Language :: English",
+    "Natural Language :: Portuguese (Brazilian)",
     "Natural Language :: Spanish",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

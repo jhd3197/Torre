@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 import torre
-from torre import paths
+from torre import paths, translations
 
 ROOT = paths.REPO
 
@@ -56,12 +56,24 @@ def parser():
                        help='stop when standard input closes (how the desktop app says it quit)')
     serve.set_defaults(handler=run_serve)
 
-    imp = commands.add_parser('import', parents=[common], help='import a PGN file')
+    imp = commands.add_parser('import', parents=[common], help='import PGN or a local JDM archive')
     imp.add_argument('file', type=Path)
+    imp.add_argument('--member', help='one PGN file name inside a JDM archive')
+    imp.add_argument('--game', type=positive, help='one game number in an indexed JDM member, starting at 1')
     imp.add_argument('--username', action='append', default=[],
                      help='your player name; repeat for aliases (default: saved accounts/aliases)')
     imp.add_argument('--dry-run', action='store_true', help='show import counts without saving')
     imp.set_defaults(handler=run_import)
+
+    export = commands.add_parser('export', parents=[common], help='export imported and saved bot games to a new PGN or JDM file')
+    export.add_argument('file', type=Path)
+    export.add_argument('--compact', action='store_true', help='use compact JDM when the optional native codec is configured')
+    export.set_defaults(handler=run_export)
+
+    compact = commands.add_parser('compact', parents=[common], help='compact imported and saved bot games in place')
+    compact.add_argument('--dry-run', action='store_true', help='measure storage without replacing files')
+    compact.add_argument('--restore', action='store_true', help='restore ordinary JSONL for older versions of Torre')
+    compact.set_defaults(handler=run_compact)
 
     analysis = commands.add_parser('analyze', parents=[common], help='analyze pending games with Stockfish')
     analysis.add_argument('--depth', type=positive, default=12)
@@ -76,7 +88,7 @@ def parser():
 
     coach = commands.add_parser('coach', parents=[common], help='print your coaching brief as JSON')
     coach.add_argument('--ask', action='store_true', help='ask the configured AI model and cache its advice')
-    coach.add_argument('--lang', choices=('en', 'es'), default='en')
+    coach.add_argument('--lang', choices=translations.LANGS, default='en')
     coach.add_argument('--model', help='Prompture model override; requires --ask')
     coach.add_argument('--force', action='store_true', help='refresh cached advice; requires --ask')
     coach.set_defaults(handler=run_coach)
@@ -84,7 +96,7 @@ def parser():
     narrate = commands.add_parser('narrate', parents=[common], help="record the coach's voice packs with a local Kokoro server",
                                   description="Record the coach's voice packs with Kokoro, loudness-normalized with ffmpeg, "
                                               'into dist/voice (run from a source checkout).')
-    narrate.add_argument('--lang', default='en', choices=('en', 'es'))
+    narrate.add_argument('--lang', default='en', choices=translations.LANGS)
     narrate.add_argument('--gender', default='female', choices=('female', 'male'), help='the female or the male coach voice')
     narrate.add_argument('--voice', help='Kokoro voice (default: the coach voice for the language and gender)')
     narrate.add_argument('--base-url', help='Kokoro API (default: KOKORO_URL or http://127.0.0.1:8880/v1)')
@@ -130,9 +142,19 @@ def run_import(args):
         raise ValueError(f'Invalid accounts or aliases in {settings_file}')
     names = args.username or [*accounts.values(), *(settings.get('aliases') or [])]
     names = {n.strip().lower() for n in names if isinstance(n, str) and n.strip()}
-    if not names:
+    if args.file.suffix.lower() == '.jdm':
+        from torre.games.jdm import scoresheets
+        records, failed = [], []
+        for name, text in scoresheets(args.file, args.member, args.game):
+            games, failures = importer.pgn_games(text, names)
+            records.extend(games)
+            failed.extend({**f, 'where': f"{name} {f['where']}"} for f in failures)
+    else:
+        if args.member is not None or args.game is not None:
+            raise ValueError('--member and --game require a JDM archive.')
+        records, failed = importer.read_file(args.file.name, args.file.read_text(encoding='utf-8-sig'), names)
+    if not names and (failed or not records):
         raise ValueError('Specify --username with your player name, or save your accounts in Torre settings.')
-    records, failed = importer.read_file(args.file.name, args.file.read_text(encoding='utf-8-sig'), names)
     games_file = args.data_dir / 'games.jsonl'
     if args.dry_run:
         have = importer.existing_ids(games_file)
@@ -147,6 +169,21 @@ def run_import(args):
     if not records and not failed:
         raise ValueError('No games found in the file.')
     return 1 if failed else 0
+
+
+def run_compact(args):
+    from torre.games.library_storage import compact
+    size = compact(args.data_dir, restore=args.restore, dry_run=args.dry_run)
+    label = 'Preview' if args.dry_run else 'Restored' if args.restore else 'Compacted'
+    print(f"{label} {size['games']} games, {size['beforeBytes']:,} -> {size['afterBytes']:,} bytes")
+    return 0
+
+
+def run_export(args):
+    from torre.games.jdm import export_library
+    count = export_library(args.data_dir, args.file, args.compact)
+    print(f'Exported {count} games -> {args.file}')
+    return 0
 
 
 def run_analyze(args):
@@ -271,7 +308,8 @@ def main(argv=None):
     try:
         if args.command != 'doctor' and args.data_dir.exists() and not args.data_dir.is_dir():
             raise ValueError(f'Data folder is not a directory: {args.data_dir}')
-        if args.command in ('import', 'analyze', 'report') and args.data_dir.is_dir():
+        if (args.command in ('import', 'analyze', 'report') and args.data_dir.is_dir()
+                and not getattr(args, 'dry_run', False)):
             from torre.games import importer
             importer.migrate_ids(args.data_dir)
         return args.handler(args)

@@ -1,7 +1,8 @@
 // Background music: a quiet loop under the whole app. A track at MUSIC_URL is
 // played when it exists; otherwise a gentle music-box loop is synthesized with
 // WebAudio (soft plucks over slow pad chords), so nothing has to ship. Browsers
-// only allow sound after a click or key, so it starts on the first one. It dips
+// only allow sound after a click or key, so it starts on the first one, and any later
+// one brings it back if the browser held or interrupted it. It dips
 // while the coach speaks (as far as Settings says) and pauses while the tab is hidden.
 import { createLevel, createSetting } from './settings';
 import { duckedShare, mainGain, masterVolume, musicDip, muteAll, quietWhenHidden } from './audio';
@@ -28,23 +29,24 @@ export const backgroundMusic = createSetting('chess-jd-music', 'on', ON_OFF, val
 export const musicLevel = createLevel(LEVEL_KEY, 35, () => applyLevel());
 for (const setting of [masterVolume, muteAll, musicDip]) setting.subscribe(() => applyLevel());
 
-let ducked = false;
+const speakers = new Set<object>(); // the voices talking right now
 let unlocked = false;
 let track: HTMLAudioElement | null = null;
 let trackMissing = false;
 let synth: Synth | null = null;
 
-const level = () => musicLevel.get() / 100 * mainGain() * (ducked ? duckedShare() : 1);
+const level = () => musicLevel.get() / 100 * mainGain() * (speakers.size ? duckedShare() : 1);
 
 function applyLevel() {
   if (track) track.volume = Math.min(1, TRACK_GAIN * level());
   synth?.setLevel(SYNTH_GAIN * level());
 }
 
-/** Lower the music under the coach's voice, and bring it back after. */
-export function duckMusic(on: boolean) {
-  if (ducked === on) return;
-  ducked = on;
+/** Lower the music while `speaker` talks, and bring it back once every voice is done. */
+export function duckMusic(speaker: object, on: boolean) {
+  if (speakers.has(speaker) === on) return;
+  if (on) speakers.add(speaker);
+  else speakers.delete(speaker);
   applyLevel();
 }
 
@@ -56,12 +58,13 @@ function start() {
       track.loop = true;
       track.onerror = () => { trackMissing = true; track = null; start(); };
     }
+    if (!track.paused) return;
     applyLevel();
     track.play().catch(() => undefined);
     return;
   }
   synth ??= Synth.create();
-  synth?.start(SYNTH_GAIN * level());
+  if (!synth?.playing) synth?.start(SYNTH_GAIN * level());
 }
 
 function stop() {
@@ -72,14 +75,11 @@ function stop() {
 /** Call once at start-up: music begins with the first click or key, if it is switched on. */
 export function initMusic() {
   if (typeof window === 'undefined') return;
-  const unlock = () => {
-    unlocked = true;
-    window.removeEventListener('pointerdown', unlock);
-    window.removeEventListener('keydown', unlock);
-    start();
-  };
-  window.addEventListener('pointerdown', unlock);
-  window.addEventListener('keydown', unlock);
+  // These stay on. A finger going down does not allow sound yet, only lifting it does (so a game
+  // opened with a drag starts silent), and a phone can suspend the sound at any time. start() does
+  // nothing while the music is already playing.
+  const wake = () => { unlocked = true; start(); };
+  for (const gesture of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(gesture, wake, { passive: true });
   // A hidden tab pauses the music unless Settings asks to keep it playing.
   document.addEventListener('visibilitychange', () => (document.hidden ? quietWhenHidden.get() && stop() : start()));
 }
@@ -131,6 +131,9 @@ class Synth {
       return null;
     }
   }
+
+  /** Scheduling bars, on a clock the browser is really running. */
+  get playing() { return this.timer !== null && this.ctx.state === 'running'; }
 
   setLevel(value: number) {
     const now = this.ctx.currentTime;

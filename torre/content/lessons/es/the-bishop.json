@@ -1,12 +1,12 @@
 {
  "title": "El alfil",
- "summary": "Los alfiles se deslizan por las diagonales y permanecen en un solo color durante todo el juego. Aprende cómo se mueven y cómo ganar una pieza descuidada.",
+ "summary": "El alfil se desliza por las diagonales y nunca cambia de color en toda la partida. Aprende cómo se mueve y cómo ganar una pieza sin defensa.",
  "unit": "Reglas del juego",
  "steps": [
   {
    "id": "diagonals",
    "title": "Líneas diagonales",
-   "text": "El alfil se mueve diagonalmente, tantas casillas como desee, en cualquiera de las cuatro direcciones. Al igual que la torre, no puede saltar: una pieza en su camino lo detiene, y una pieza enemiga puede ser capturada. Desde el centro del tablero, un alfil alcanza trece casillas.",
+   "text": "El alfil se mueve en diagonal, tantas casillas como quiera, en cualquiera de las cuatro direcciones. Igual que la torre, no puede saltar: una pieza en su camino lo detiene, y si es una pieza rival, puede capturarla. Desde el centro del tablero, un alfil alcanza trece casillas.",
    "narration": "Este es el alfil. Se desliza por las diagonales, de esquina a esquina, tan lejos como le guste. No puede saltar nada, pero puede capturar una pieza enemiga que esté en su camino."
   },
   {
@@ -17,34 +17,34 @@
   {
    "id": "light-and-dark",
    "title": "Un color para siempre",
-   "text": "Un alfil que se mueve diagonalmente siempre aterriza en una casilla del mismo color. El alfil que comienza en c1 vive en casillas oscuras durante todo el juego, y el que está en f1 vive en casillas claras. Es por eso que cada bando obtiene uno de cada: juntos cubren todo el tablero.",
+   "text": "Un alfil que se mueve en diagonal siempre cae en una casilla del mismo color. El alfil que empieza en c1 vive en las casillas oscuras toda la partida, y el que empieza en f1 vive en las claras. Por eso cada bando tiene uno de cada color: juntos cubren todo el tablero.",
    "narration": "Aquí tienes un dato curioso. Un alfil nunca cambia de color. El que empieza en c1 se queda en casillas oscuras para siempre, y el que está en f1 se queda en casillas claras. Por eso tienes uno de cada."
   },
   {
    "id": "count-the-squares",
    "title": "¿A cuántas casillas puede llegar este alfil?",
-   "narration": "Cuenta las diagonales una a una, y para al chocar con una pieza."
+   "narration": "Cuenta una diagonal a la vez. Detente antes de tu propia pieza. Cuenta la casilla de la primera pieza rival que puedas capturar y detente ahí."
   },
   {
    "id": "win-the-rook",
-   "title": "Imagina la torre",
-   "prompt": "Negro dejó una torre en la esquina en la diagonal de tu alfil. Captúrala.",
+   "title": "Captura la torre",
+   "prompt": "Las negras dejaron una torre en la esquina, en la diagonal de tu alfil. Captúrala.",
    "hint": "Sigue la larga diagonal de casillas claras desde e4 hacia la esquina superior izquierda.",
-   "success": "La diagonal desde e4 a a8 estaba abierta, así que el alfil tomó una torre entera.",
+   "success": "La diagonal de e4 a a8 estaba abierta, así que el alfil ganó una torre entera.",
    "narration": "Mira la diagonal larga que va desde tu alfil hasta la esquina. La torre de las negras está al final y no tiene defensa. ¡Vete a capturarla!"
   },
   {
    "id": "safe-target",
-   "title": "Elige el blanco correcto",
-   "prompt": "Tu alfil ataca al peón en h7 y al caballo en a6. Toma el que esté sin defender.",
+   "title": "Elige bien qué capturar",
+   "prompt": "Tu alfil ataca el peón de h7 y el caballo de a6. Captura la pieza que no tiene defensa.",
    "hint": "¿Cuál de los dos puede tomar el rey negro?",
-   "success": "El caballo en a6 estaba sin defender, así que lo ganaste gratis. Capturar en h7 daría jaque, pero el rey simplemente tomaría tu alfil.",
+   "success": "El caballo de a6 no tenía defensa, así que lo ganaste gratis. Capturar en h7 daría jaque, pero el rey simplemente se comería tu alfil.",
    "narration": "Tu alfil está observando dos blancos negros. El peón en h7 parece tentador porque daría jaque, pero el rey está justo al lado. Toma el blanco que nadie puede defender."
   },
   {
    "id": "bishop-quiz",
    "title": "Revisión rápida",
-   "question": "El alfil blanco está en c1, un cuadrado oscuro. ¿Puede alguna vez llegar a e4, un cuadrado claro?",
+   "question": "El alfil blanco está en c1, una casilla oscura. ¿Puede llegar alguna vez a e4, una casilla clara?",
    "options": [
     {
      "text": "No, nunca",

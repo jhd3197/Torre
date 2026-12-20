@@ -1,7 +1,10 @@
 // The drill board (Torre Lesson design): a bare board with one piece of yours, your pawns, Black's
-// pieces, and the goal markers (bobbing stars, a flag). Tapping a square is the only input.
+// pieces, and the goal markers (bobbing stars, a flag). The active piece is already selected.
 import { useTranslation } from 'react-i18next';
-import { squareName, type DrillPiece } from '../../lib/drills';
+import { usePieceDrag } from '../../hooks/usePieceDrag';
+import { useSquareFocus } from '../../hooks/useSquareFocus';
+import { squareIndex, squareName, type DrillPiece } from '../../lib/drills';
+import { dragPieces } from '../../lib/settings';
 import { pieceSrc, usePieceSet } from '../../lib/pieces';
 
 export interface DrillMarks {
@@ -48,6 +51,11 @@ export function DrillBoard({ piece, at, own, enemies, stars, flag, marks, onTap,
 }) {
   const { t } = useTranslation('lessons');
   const set = usePieceSet();
+  const squareFocus = useSquareFocus(squareName(at));
+  const allowDrag = dragPieces.use();
+  const draggable = interactive && allowDrag;
+  // Drills already mark their one movable piece. The drill judges every destination.
+  const drag = usePieceDrag(squareName(at), false, draggable, null, (_, to) => onTap(squareIndex(to)));
   const ownSet = new Set(own);
   const point = (i: number) => [(i & 7) + 0.5, (i >> 3) + 0.5];
   let arrow = null;
@@ -57,7 +65,13 @@ export function DrillBoard({ piece, at, own, enemies, stars, flag, marks, onTap,
     arrow = { x1, y1, x2: bx - (dx / d) * 0.38, y2: by - (dy / d) * 0.38, tone: marks.arrow.tone };
   }
   return (
-    <div className={`drill-board${interactive ? ' interactive' : ''}`} role="group" aria-label={t('drill.board')}>
+    <div className={`drill-board pieces-${set}${interactive ? ' interactive' : ''}`} role="group" aria-label={t('drill.board')}
+      onPointerDown={interactive ? drag.begin : undefined} onPointerMove={drag.move}
+      onPointerCancel={drag.cancel} onLostPointerCapture={drag.cancel}
+      onPointerUp={event => {
+        const tap = drag.end(event);
+        if (interactive && tap) onTap(squareIndex(tap));
+      }}>
       {Array.from({ length: 64 }, (_, i) => {
         const light = ((i >> 3) + (i & 7)) % 2 === 0;
         const symbol = i === at ? piece : ownSet.has(i) ? 'P' : enemies[i];
@@ -72,8 +86,10 @@ export function DrillBoard({ piece, at, own, enemies, stars, flag, marks, onTap,
           ? `${t(`drill.side.${symbol === symbol.toUpperCase() ? 'white' : 'black'}`)} ${t(`drill.piece.${symbol.toUpperCase()}`)} ${name}`
           : isStar ? t('drill.starOn', { square: name }) : isFlag ? t('drill.flagOn', { square: name }) : name;
         return (
-          <button key={i} type="button" className={classes} aria-label={label} tabIndex={interactive ? 0 : -1}
-            onClick={() => onTap(i)}>
+          <button key={i} type="button" className={classes} aria-label={label}
+            {...(interactive ? squareFocus(name, i) : { tabIndex: -1 })}
+            data-square={name} data-grabbable={draggable && i === at || undefined}
+            onClick={event => { if (interactive && !drag.ignoreClick(event.detail)) onTap(i); }}>
             {marks.glow.includes(i) && <span className="drill-glow" />}
             {(i & 7) === 0 && <span className="drill-rank">{8 - (i >> 3)}</span>}
             {i >> 3 === 7 && <span className="drill-file">{name[0]}</span>}

@@ -106,18 +106,19 @@
     {
       "id": "if-they-dont-fall",
       "kind": "play",
+      "afterReply": "Black developed a knight to f6. How can you get your king to safety?",
       "title": "If they don't fall for it",
       "fen": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P3/2N2b1P/PPPP1PP1/R1BQK2R w KQkq - 0 6",
-      "prompt": "Black guarded e5 with knight to c6 instead of playing pawn to g6, so the trick is off. You asked the bishop with pawn to h3, and it took your knight. Take back, then keep developing.",
-      "nudge": "Recapture first. Then look for a calm developing move.",
-      "hint": "Take back with the queen, not the pawn. Then castle or bring the knight to e2 or d5.",
+      "prompt": "The bishop took your knight on f3. Which recapture keeps your pawns together?",
+      "nudge": "Compare the pawn structure after each recapture.",
+      "hint": "Take with the queen so the g-pawn stays in place. Then try castling.",
       "line": [
         "d1f3",
         "g8f6",
         "e1g1|c3e2|c3d5|c4b5|d2d3|a2a3|a2a4"
       ],
       "success": "Queen takes f3 keeps your pawns healthy and eyes f7. After knight to f6, castle or bring a knight to the center. You have the two bishops and an easy game.",
-      "narration": "Strong players don't always walk into the trap. When Black guards e5, put the knight sacrifice away. Take back, castle, and enjoy your two bishops.",
+      "narration": "The bishop took your knight on f3. Which recapture keeps your pawns together?",
       "pose": "thinking",
       "branches": [
         {
@@ -126,6 +127,7 @@
             "d8d7",
             "e1g1|c3e2|c4b5|d2d3|a2a4|f3d1"
           ],
+          "afterReply": "Black’s queen guards f7 from d7. How can you get your king to safety?",
           "success": "Queen takes f3, and Black's queen came to d7 to guard f7. Castle or bring the knight to e2. You have the two bishops and an easy game."
         }
       ]

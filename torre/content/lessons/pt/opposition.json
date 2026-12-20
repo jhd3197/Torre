@@ -1,0 +1,54 @@
+{
+ "title": "A oposição",
+ "summary": "Nos finais de rei e peão, muitas vezes ganha o lado que não precisa jogar. Aprenda a tomar a oposição.",
+ "steps": [
+  {
+   "id": "kings-face-off",
+   "title": "Rei contra rei",
+   "text": "Os reis estão na mesma coluna, com uma casa entre eles. Nenhum dos dois pode pisar em e5, então quem tiver que jogar precisa ceder passagem. Quem tem a oposição é o lado que NÃO está na vez de jogar. Aqui é a vez das pretas, então a oposição é das brancas, e o rei das pretas vai ter que deixar o rei branco passar.",
+   "narration": "Dois reis se encarando, com uma casa entre eles. Nenhum dos dois pode avançar, então quem tiver que jogar primeiro precisa ceder passagem. Ou seja, não ter que jogar é uma arma, e é exatamente isso que se chama oposição."
+  },
+  {
+   "id": "take-the-opposition",
+   "title": "Tome a oposição",
+   "prompt": "Só um lance ganha. Tome a oposição.",
+   "hint": "Coloque seu rei bem na frente do rei das pretas, com uma casa entre eles.",
+   "success": "Re4. Agora as pretas têm que jogar e ceder terreno. Com qualquer outro lance, o rei das pretas é que toma a oposição, e a partida empata.",
+   "narration": "Aqui só um lance ganha. Coloque seu rei bem na frente do rei das pretas, com uma casa de distância: rei em e4. Agora as pretas precisam sair da frente. Qualquer outro lance deixaria a oposição para elas."
+  },
+  {
+   "id": "again",
+   "title": "Mais uma vez",
+   "prompt": "De novo, só um lance ganha.",
+   "hint": "A ideia é a mesma: encare o rei na coluna dele, com uma casa de distância.",
+   "success": "Re3 toma a oposição. Repare que o rei vai na frente e o peão espera: avançar e2-e4 cedo demais jogaria a vitória fora.",
+   "narration": "Mais uma vez! A mesma ideia em outra posição: encare o rei das pretas na coluna dele, com uma casa entre vocês. E lembre-se: o rei vai na frente, o peão espera. Avançar o peão cedo demais jogaria a vitória fora."
+  },
+  {
+   "id": "how-it-wins",
+   "title": "Como a vitória acontece",
+   "text": "Avance lance a lance na demonstração. Quando o rei das pretas sai para o lado, o rei branco passa por ele (o chamado flanqueio) em vez de avançar o peão. O peão só avança quando o rei já controla as casas à frente dele, e aí chega à promoção.",
+   "narration": "Veja como a vitória acontece. O rei das pretas sai para o lado. [move] O rei branco dá a volta, por f5. [move] As pretas voltam. [move] Rei em e5. [move] As pretas vão para o lado. [move] Rei em d6, passando direto por ele. Isso é o flanqueio. [move] As pretas esperam. [move] Só agora o peão marcha. [move] As pretas esperam de novo. [move] Peão em e5. [move] O rei volta para e8. [move] Rei em e6. [move] Ele vai para f8. [move] Rei em d7, controlando a casa de promoção. [move] As pretas esperam. [move] Peão em e6, xeque. [move] O rei sai da frente. [move] E peão em e7. Próxima parada: uma nova dama. [move]"
+  },
+  {
+   "id": "who-has-it",
+   "title": "Teste o que aprendeu",
+   "question": "O rei branco está em e4, o rei preto está em e6, e é a vez das brancas. Quem tem a oposição?",
+   "options": [
+    {
+     "text": "As pretas",
+     "why": "Quem tem a oposição é o lado que não precisa jogar. Agora as brancas têm que ceder passagem."
+    },
+    {
+     "text": "As brancas",
+     "why": "O rei branco está bem colocado, mas o problema é ter que jogar: as brancas precisam ceder passagem."
+    },
+    {
+     "text": "Ninguém, os reis estão longe demais um do outro",
+     "why": "Reis na mesma coluna, com uma casa entre eles, estão em oposição direta."
+    }
+   ],
+   "narration": "Última pergunta! Rei branco em e4, rei preto em e6, e é a vez das brancas. Quem tem a oposição? Se você responder esta, já conhece um dos segredinhos mais profundos dos finais. Parabéns!"
+  }
+ ]
+}

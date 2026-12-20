@@ -71,8 +71,13 @@ describe('Lessons', () => {
     expect(screen.getByText('One lesson file could not be loaded')).toBeInTheDocument();
     // A plain catalog now: Story is the guided route, linked from the top.
     expect(screen.getByRole('link', { name: 'Follow the Story instead' })).toHaveAttribute('href', '/story');
-    expect(screen.getByText('Completed ✓')).toBeInTheDocument();
+    expect(screen.getByText('Completed')).toBeInTheDocument();
     expect(screen.queryByText('START')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'In progress' }));
+    expect(screen.getByRole('link', { name: /Lucena/ })).toHaveAttribute('href', '/lessons/lucena/2');
+    expect(screen.queryByRole('heading', { name: 'Opposition' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'other lesson' } });
+    expect(screen.getByText('No matching lessons.')).toBeInTheDocument();
   });
 
   test('opening a lesson shows the get-ready screen, whose start resumes with the coach on', async () => {
@@ -551,7 +556,7 @@ describe('Lessons', () => {
     fireEvent.click(screen.getByRole('button', { name: String(wrong) }));
     expect(screen.getByText(wrong > layout.answer! ? /Too many/ : /Not enough/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: String(layout.answer) }));
-    expect(await screen.findByText(new RegExp(`Right, ${layout.answer} squares`))).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`Correct, ${layout.answer} squares`))).toBeInTheDocument();
     await waitFor(() => expect(server.calls.find(c => c.path === 'api/lessons/italian/steps/count')?.body)
       .toEqual({ firstTry: false, hintsUsed: 0, revealsUsed: 0, attempts: 2 }));
     expect(screen.getByRole('button', { name: /Finish lesson/ })).toBeEnabled();
@@ -617,4 +622,30 @@ describe('Lessons', () => {
     expect(await screen.findByRole('heading', { name: 'Develop' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'What you learned' })).toBeNull();
   });
+});
+
+test('replaying a correction reads the feedback, not the original quiz', async () => {
+  const said: string[] = [];
+  vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} });
+  vi.stubGlobal('speechSynthesis', { getVoices: () => [], cancel: () => {}, speak: (u: { text: string }) => said.push(u.text) });
+  onTestFinished(() => { vi.unstubAllGlobals(); });
+  setLessonSoundOn(true);
+  fakeServer().on('api/lessons/italian', () => lesson({ step: 1 }));
+  renderAt('/lessons/italian/2');
+  fireEvent.click(await screen.findByRole('button', { name: 'The center' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Listen to the coach' }));
+  await waitFor(() => expect(said).toContain('Too exposed.'), { timeout: 3000 });
+  expect(said).not.toContain('Where does the king go?');
+});
+
+test('home returns to the most recent unfinished lesson, skipping known lessons', async () => {
+  const server = fakeServer();
+  server.on('api/lessons', () => ({ problems: [], lessons: [
+    card({ step: 1, updated: '2026-12-10' }),
+    card({ slug: 'pins', title: 'Pins', steps: 5, step: 2, updated: '2026-12-16' }),
+    card({ slug: 'forks', step: 1, completed: '2026-12-17', updated: '2026-12-17', skipped: true }),
+  ] }));
+  renderAt('/');
+  expect(await screen.findByRole('link', { name: /Continue Pins/ })).toHaveAttribute('href', '/lessons/pins/3');
 });

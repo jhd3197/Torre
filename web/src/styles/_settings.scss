@@ -1,6 +1,7 @@
 // Settings: one section per page (general, board, sound, coach and voice, learning, analysis,
 // engines, accessibility, data), picked from the index. The Engines rows live in _engines.scss.
 @use "sass:map";
+@use "sass:list";
 @use "tokens" as *;
 @use "mixins" as *;
 
@@ -364,6 +365,7 @@
   box-shadow: 0 3px 0 $lobby-line;
 }
 .settings-preview-board .square img {
+  object-fit: contain;
   width: 85%;
   height: 85%;
 }
@@ -442,10 +444,10 @@ $board-swatches: (
 );
 @each $theme, $colours in $board-swatches {
   .settings-board-swatch.board-#{$theme} i {
-    background: nth($colours, 1);
+    background: list.nth($colours, 1);
   }
   .settings-board-swatch.board-#{$theme} i.dark {
-    background: nth($colours, 2);
+    background: list.nth($colours, 2);
   }
 }
 
@@ -722,4 +724,14 @@ $board-swatches: (
   .settings-switch input::after {
     transition: none;
   }
+}
+
+.settings-grade-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font-size: $fs-sm;
+  a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+  a:hover { text-decoration: underline; }
 }

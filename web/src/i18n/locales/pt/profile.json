@@ -1,0 +1,137 @@
+{
+ "label": "Seu perfil",
+ "title": "Seu perfil",
+ "level": "Nível {{level}}",
+ "levelUnknown": "Nível desconhecido",
+ "progress": "Seu progresso",
+ "xp": "{{xp}} XP",
+ "progressLabel": "Progresso até o próximo nível",
+ "toNext": "{{xp}} de {{goal}} XP para o nível {{level}}",
+ "loading": "Carregando seu perfil…",
+ "streak": {
+  "days_one": "{{count}} dia seguido",
+  "days_other": "{{count}} dias seguidos",
+  "goalMet": "Meta de hoje cumprida. Até amanhã!",
+  "progress": "{{xp}} de {{goal}} XP da meta de hoje."
+ },
+ "cards": {
+  "games": {
+   "title": "Arquivo de partidas",
+   "text": "Todas as partidas que você jogou ou importou, para rever lance a lance."
+  },
+  "insights": {
+   "title": "Insights",
+   "text": "Sua forma, suas aberturas e os erros que se repetem nas suas partidas."
+  },
+  "awards": {
+   "title": "Conquistas",
+   "text": "Troféus e medalhas que você ganhou pelo caminho."
+  },
+  "lessons": {
+   "title": "Biblioteca de lições",
+   "text": "Explore todas as lições à vontade, fora do caminho da história."
+  },
+  "train": {
+   "title": "Treino e revisão",
+   "text": "Exercícios de repetição espaçada feitos com os seus próprios erros."
+  },
+  "settings": {
+   "title": "Configurações",
+   "text": "Tabuleiro, peças, sons e preferências do motor."
+  }
+ },
+ "crests": {
+  "title": "Brasões de eventos"
+ },
+ "archive_one": "{{value}} partida no seu arquivo",
+ "archive_other": "{{value}} partidas no seu arquivo",
+ "archiveEmpty": "Ainda não há partidas no seu arquivo",
+ "ratings": {
+  "snapshots": "Histórico de rating",
+  "latest": "Rating mais recente",
+  "baseline": "Rating anterior",
+  "hide": "Fechar histórico",
+  "label": "Seus números",
+  "play": {
+   "title": "Rating de jogo",
+   "month": "{{change}} em 30 dias",
+   "last": "Da sua partida de {{date}}"
+  },
+  "puzzles": {
+   "title": "Rating de problemas",
+   "trend": "{{change}} em {{count}} problemas valendo rating",
+   "count_one": "{{value}} problema valendo rating",
+   "count_other": "{{value}} problemas valendo rating"
+  },
+  "accuracy": {
+   "title": "Precisão",
+   "games_one": "Em {{value}} partida analisada",
+   "games_other": "Em {{value}} partidas analisadas"
+  },
+  "awards": {
+   "title": "Conquistas",
+   "next": "Próxima: {{title}}",
+   "done": "Todas as conquistas no ouro"
+  }
+ },
+ "record": {
+  "title": "Retrospecto",
+  "all": "Todas as estatísticas",
+  "win": "Vitórias",
+  "draw": "Empates",
+  "loss": "Derrotas",
+  "last_one": "Última partida",
+  "last_other": "Últimas {{count}} partidas",
+  "short": {
+   "win": "V",
+   "draw": "E",
+   "loss": "D"
+  },
+  "tip": "{{result}} contra {{opponent}}, {{date}}"
+ },
+ "openings": {
+  "title": "Suas aberturas",
+  "all": "Todas as aberturas",
+  "games_one": "{{value}} partida",
+  "games_other": "{{value}} partidas",
+  "white": "De brancas",
+  "black": "De pretas",
+  "score": "Aproveitamento: {{score}}%",
+  "note": "O quadrado mostra sua cor; a barra mostra seu aproveitamento."
+ },
+ "awards": {
+  "title": "Conquistas",
+  "earned": "{{earned}} de {{total}} desbloqueadas",
+  "all": "Todas as conquistas"
+ },
+ "games": {
+  "title": "Partidas recentes",
+  "all": "Todas as partidas",
+  "vs": "contra {{opponent}}",
+  "moves_one": "{{count}} lance",
+  "moves_other": "{{count}} lances",
+  "replay": "Rever",
+  "replayLabel": "Rever a partida contra {{opponent}}",
+  "result": {
+   "win": "Vitória",
+   "draw": "Empate",
+   "loss": "Derrota"
+  }
+ },
+ "opponents": {
+  "title": "Adversários mais frequentes",
+  "record_one": "{{value}} partida · {{record}}",
+  "record_other": "{{value}} partidas · {{record}}"
+ },
+ "empty": {
+  "title": "Nenhuma partida ainda",
+  "text": "Importe suas partidas ou jogue contra um bot. Seu retrospecto, suas aberturas e seus adversários vão aparecer aqui.",
+  "import": "Importar partidas",
+  "play": "Jogar contra um bot"
+ },
+ "more": "Atalhos",
+ "account": {
+  "label": "Sua conta",
+  "signedIn": "Conta conectada: {{email}}"
+ }
+}

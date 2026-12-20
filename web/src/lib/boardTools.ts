@@ -1,13 +1,45 @@
 // Pure board interactions. Legal moves always come from python-chess.
 import i18n from '../i18n';
-import type { BoardState, SquareControl } from '../types';
+import type { BoardState } from '../types';
 
 type Pieces = Pick<BoardState, 'pieces'>;
-type WithLegal = Pieces & Pick<BoardState, 'legal'>;
+type WithLegal = Pieces & Pick<BoardState, 'legal' | 'castles' | 'variant'>;
 
 export interface Mark { from: string; to: string; kind?: 'move' | 'note' | 'circle' }
 
 const isWhite = (piece: string) => piece === piece.toUpperCase();
+
+/** The second piece that travels during a standard castle. */
+export function castlingRook(piece: string, move: string) {
+  if (piece.toLowerCase() !== 'k' || !/^e([18])[cg]\1$/.test(move)) return null;
+  const rank = move[1];
+  return move[2] === 'g' ? ['h' + rank, 'f' + rank] : ['a' + rank, 'd' + rank];
+}
+
+/** Visual placement only, while the server confirms a move from its legal list. */
+export function placedPieces(board: WithLegal, move: string) {
+  const from = move.slice(0, 2), to = move.slice(2, 4);
+  const piece = board.pieces[from];
+  if (!piece || !board.legal.includes(move)) return board.pieces;
+  const pieces = { ...board.pieces };
+  const castle = board.castles?.find(c => c.uci === move);
+  delete pieces[from];
+  if (castle) {
+    // Lift both pieces before placing either. One can stay put or finish on the other's square.
+    delete pieces[to];
+    pieces[castle.kingTo] = piece;
+    pieces[castle.rookTo] = board.pieces[to];
+    return pieces;
+  }
+  if (piece.toLowerCase() === 'p' && from[0] !== to[0] && !pieces[to]) delete pieces[to[0] + from[1]];
+  pieces[to] = move[4] ? (isWhite(piece) ? move[4].toUpperCase() : move[4]) : piece;
+  const rook = board.variant !== 'chess960' && castlingRook(piece, move);
+  if (rook) {
+    pieces[rook[1]] = pieces[rook[0]];
+    delete pieces[rook[0]];
+  }
+  return pieces;
+}
 
 /** The legal castling move a king/rook drop describes, if any. */
 export function castleMove(board: WithLegal, from: string, to: string): string | null {
@@ -17,6 +49,9 @@ export function castleMove(board: WithLegal, from: string, to: string): string |
   if (pair !== 'kr' && pair !== 'rk') return null;
   const king = a.toLowerCase() === 'k' ? from : to;
   const rook = a.toLowerCase() === 'r' ? from : to;
+  if (board.variant === 'chess960') {
+    return board.castles?.find(c => c.uci === king + rook && board.legal.includes(c.uci))?.uci ?? null;
+  }
   const rank = isWhite(a) ? '1' : '8';
   if (king !== 'e' + rank || !['a' + rank, 'h' + rank].includes(rook)) return null;
   const move = king + (rook[0] === 'h' ? 'g' : 'c') + rank;
@@ -46,7 +81,7 @@ export function plan(board: Partial<BoardState> & Pieces, from: string, to: stri
   if (!board.pieces[from]) return freeform ? { allowed: true, kind: 'note' }
     : { allowed: false, reason: i18n.t('board:plan.startOnPiece') };
   const targets = board.plans?.[from] ?? (board.legal ?? []).filter(m => m.startsWith(from)).map(m => m.slice(2, 4));
-  return targets.includes(to) || castleMove({ pieces: board.pieces, legal: board.legal ?? [] }, from, to)
+  return targets.includes(to) || castleMove({ ...board, legal: board.legal ?? [] }, from, to)
     ? { allowed: true, kind: 'move' }
     : { allowed: false, reason: i18n.t('board:plan.illegal') };
 }
@@ -67,12 +102,6 @@ export function arrowPath(board: Pieces | null, from: string, to: string, flippe
   return knight
     ? `M${a.x},${a.y} L${corner.x},${corner.y} L${round(end.x)},${round(end.y)}`
     : `M${a.x},${a.y} L${round(end.x)},${round(end.y)}`;
-}
-
-export function heat(control: SquareControl | undefined) {
-  const white = control?.white.length ?? 0, black = control?.black.length ?? 0;
-  const kind = white && black ? 'contested' : white ? 'white' : black ? 'black' : 'neutral';
-  return { kind, strength: Math.min(3, Math.max(white, black)), white, black } as const;
 }
 
 /** Board squares in display order (a8…h1, or h1…a8 when flipped). */

@@ -12,6 +12,7 @@ import { Mascot } from '../Reward';
 import { Segments } from '../Segments';
 import { BotPlayPanel, starsKey } from './BotPlayPanel';
 import { Flag } from './Flag';
+import { Glyph } from '../Glyph';
 
 type Sort = 'near' | 'easy';
 interface Pick { bot: Bot; collection: BotCollection }
@@ -25,7 +26,7 @@ function difficulty(elo: number, yours: number | null): 'easy' | 'fair' | 'hard'
 
 const ORDER: Record<BotCollection['kind'], number> = { season: 0, core: 1, theme: 2, country: 3 };
 
-export function PhoneLobby({ collections, rating, hasSaved }: { collections: BotCollection[]; rating: number | null; hasSaved: boolean }) {
+export function PhoneLobby({ collections, rating, savedLabel }: { collections: BotCollection[]; rating: number | null; savedLabel: string | null }) {
   const { t } = useTranslation('play');
   const navigate = useNavigate();
   const [chip, setChip] = useState('all');
@@ -77,12 +78,13 @@ export function PhoneLobby({ collections, rating, hasSaved }: { collections: Bot
         <h1>{t('phone.pickBot')}</h1>
         {rating && <span className="phone-pill">{t('phone.you', { rating })}</span>}
       </header>
-      {hasSaved && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{t('lobby.backToGame')}<span aria-hidden="true">›</span></button>}
+      {savedLabel && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{savedLabel}<span aria-hidden="true">›</span></button>}
       <label className="phone-search">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input id="bot-search" type="search" placeholder={t('phone.search')} aria-label={t('phone.search')} value={query} onChange={e => setQuery(e.target.value)} />
       </label>
       <div className="phone-chips" role="group" aria-label={t('phone.collections')}>
+        <Link className="phone-pill" to="/play/960">{t('chess960')}</Link>
         {[{ id: 'all', title: t('phone.all') } as Pick['collection'], ...chips].map(c => (
           <button key={c.id} type="button" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>
             {c.kind === 'season' && c.status === 'live' && <i className="live-dot" />}
@@ -124,7 +126,7 @@ export function PhoneLobby({ collections, rating, hasSaved }: { collections: Bot
               <span className="phone-bot-picture">
                 <img src={botPicture(bot)} alt="" loading="lazy" />
                 <span className="phone-bot-rating">{bot.id === 'sf18' ? `L${level}` : ratingOf(bot)}</span>
-                {won && <span className="phone-bot-won" aria-label={t('phone.beaten')}>★</span>}
+                {won && <span className="phone-bot-won" aria-label={t('phone.beaten')}><Glyph name="star" /></span>}
               </span>
               <span className="phone-bot-text">
                 <strong>{bot.name}</strong>

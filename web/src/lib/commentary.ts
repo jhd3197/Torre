@@ -399,6 +399,8 @@ export const openingFamily = (name: string) => name.split(/[:,]/)[0].trim();
 export function thinkTimes(moves: Move[], timeControl?: string): (number | null)[] {
   const [base, increment] = (timeControl ?? '').split('+').map(Number);
   return moves.map((move, i) => {
+    if (move.elapsed != null) return move.elapsed;
+    if (!timeControl || !/^\d+(?:\+\d+)?$/.test(timeControl)) return null;
     const left = move.clock, before = i >= 2 ? moves[i - 2].clock : Number.isFinite(base) && base > 0 ? base : undefined;
     if (left == null || before == null) return null;
     const spent = before - left + (Number.isFinite(increment) ? increment : 0);
@@ -572,8 +574,7 @@ export function recapLines(recap: GameRecap): string[] {
   return lines.filter(Boolean);
 }
 
-/** The play-along coach's line for a capture: yours ("Free knight!") or theirs ("You left your rook hanging."). */
+/** The play-along coach's line for a capture, yours or theirs. Whether it was free waits for the review. */
 export function captureLine(capture: Capture, you: Color): string {
-  const mine = capture.mover === you;
-  return pick(`live.${mine ? (capture.free ? 'free' : 'took') : (capture.free ? 'hung' : 'lost')}.${capture.piece}`);
+  return pick(`live.${capture.mover === you ? 'took' : 'lost'}.${capture.piece}`);
 }

@@ -1,4 +1,9 @@
 {
+  "findLesson": "Search lessons",
+  "unfinishedOnly": "Unfinished",
+  "resumeOnly": "In progress",
+  "noLesson": "No matching lessons.",
+  "clearFilters": "Clear filters",
   "categories": {
     "basics": "Basics",
     "openings": "Openings",
@@ -46,11 +51,11 @@
     "videosNote": "Watch the game, then play through it in the lesson."
   },
   "tile": {
-    "completed": "Completed ✓",
+    "completed": "Completed",
     "continue": "Continue · step {{step}} of {{total}}",
     "start": "Start",
     "bestAfter": "Best after: {{lessons}}",
-    "known": "Known ✓",
+    "known": "Known",
     "video": "Video"
   },
   "view": {
@@ -107,8 +112,8 @@
     "skipToEnd": "Skip to the end",
     "score": "Found {{score}} of {{total}} key moves",
     "findPlayed": "<strong>{{toMove}}</strong> Find the move that was played.",
-    "notGameMove": "<strong>✗ {{san}}</strong> was not the game move.",
-    "notGameMoveTryAgain": "<strong>✗ {{san}}</strong> was not the game move. Try again.",
+    "notGameMove": "<strong>{{san}}</strong> was not the game move.",
+    "notGameMoveTryAgain": "<strong>{{san}}</strong> was not the game move. Try again.",
     "arrow": "The arrow shows the game move: <strong>{{san}}</strong>. Play it on the board.",
     "watching": "Watching…"
   },
@@ -120,7 +125,7 @@
     "notThisIdea": "Good move, but not this lesson's idea.",
     "strongToo": "<strong>{{san}}</strong> is strong too. This lesson is about a different move, so try to find it.",
     "tryAgain": "Try again",
-    "notTheMove": "<strong>✗ {{san}}</strong> is not the move here.",
+    "notTheMove": "<strong>{{san}}</strong> is not the move here.",
     "answers": "{{opponent}} answers <strong>{{reply}}</strong>.",
     "answersLine": "{{opponent}} answers <strong>{{reply}}</strong>, and after {{next}} comes <strong>{{then}}</strong>.",
     "startOver": "Start the line over",
@@ -201,7 +206,7 @@
     "title": "Hints",
     "used": "{{used}} of {{total}} used",
     "waiting": "Press Hint when you want it",
-    "revealCost": "Reveal · −1 ★"
+    "revealCost": "Reveal · −1 star"
   },
   "why": {
     "mate": "That lets {{opponent}} give checkmate.",
@@ -264,9 +269,9 @@
     "hintLine": "Look along the glowing squares: that is the way to go.",
     "hintArrow": "Follow the arrow.",
     "hintTag": "Hint {{rung}} of {{total}}",
-    "countHint1": "Count one direction at a time, and stop when you hit a piece.",
+    "countHint1": "Stop before a friendly piece. Count a reachable enemy square, then stop.",
     "countHint2": "Here are some of the squares. Now add the rest.",
-    "countHint3": "Every dot is a square it can reach. Count them!",
+    "countHint3": "Count each dot and each ring around a piece you can capture.",
     "notQuite": "Not quite",
     "greatJob": "Great job",
     "own": "That is your own pawn. You can never land on your own pieces.",
@@ -286,7 +291,7 @@
     "starsOverPar": "All stars in {{moves}} moves! The fastest way takes {{par}}. Try a new board to beat it.",
     "reachDone": "You found the way around in {{moves}} moves.",
     "captureDone": "Captured! Nothing stood between you and that {{target}}.",
-    "countRight": "Right, {{count}} squares. Pieces in the way cut a line short, and an enemy piece counts because you can capture it.",
+    "countRight": "Correct, {{count}} squares. Count the dots and the rings around pieces you can capture.",
     "countHigh": "Too many. Remember it stops before your own pieces.",
     "countLow": "Not enough. Do not forget the squares where it can capture.",
     "watchMove": "The {{piece}} goes to {{square}}.",

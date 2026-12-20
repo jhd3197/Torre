@@ -6,6 +6,109 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Use Torre in Brazilian Portuguese.** Pick **Português** on the welcome screen or in
+  Settings. Lessons, puzzles, bots, game reviews and the coach's advice are all in Portuguese,
+  and moves use Brazilian piece letters (R, D, T, B, C) on the board, in move lists and in
+  lessons. You can type an opening line with those letters too. The coach speaks with your
+  browser's Portuguese voice for now; there is no recorded voice to download yet. Opening names
+  are in Portuguese too.
+- **Read opening names in Spanish and Portuguese.** Game reviews, Insights, Profile, opening
+  drills, the Arena and the coach now say "Defensa Siciliana: Variante Najdorf" or "Defesa
+  Siciliana: Variante Najdorf" instead of the English name. Players' and places' names stay as
+  they are. Until the Spanish voice pack is recorded again, your browser's voice says the
+  opening's name in reviews.
+- **Find your games against bots in your history.** They now sit beside your imported
+  games in Profile, Home and Games, including the ones you already played. **Review the
+  game** opens the full review, with every move graded, instead of an empty board.
+  A bot's card links to your games with it, on the same Games page.
+- **Drag pieces in lesson drills.** Use a mouse or finger, or keep tapping
+  your destination. On playable boards, use the arrow keys to focus a square
+  and Enter or Space to select it. Staunton pieces now fill the same amount
+  of each square in games, drills and previews.
+- **Try one more move after a bot game.** Find a missed checkmate or stop an
+  immediate mate. Every move that meets the goal counts. Your game stays intact.
+- **Pick up a lesson or revisit a puzzle from Home.** After two other puzzles,
+  you can also try a missed position again without changing your rating.
+- **Hear the same feedback you see in English and Spanish.** The coach recognizes
+  assisted solves and reads corrections aloud. Piece drills explain captures,
+  and opening exercises give a cue after your opponent replies.
+
+- **Import and export PGN or JDM from Games.** Download one annotated game or
+  your whole standard chess library, including games against bots. Open an
+  indexed JDM archive to pick a game or a collection before importing.
+- **Save space without losing your games.** New batches of imported games and
+  new master collections compress automatically when smaller. Choose
+  **Compact library** to shrink existing records. Run `torre compact --restore`
+  before opening a compacted library with an older version of Torre.
+
+- **Find the only way to avoid mate next turn.** Newly mined personal puzzles
+  can replay a missed defense from your games and show the reply to a mistake.
+
+- **Open your game library without waiting for the full archive to download.**
+  Filters and summary counts still cover all your games.
+
+- **See the bot's reply sooner.** The move and resulting board arrive together.
+
+- **Play Chess960 against Stockfish or a friend on one device.** Pick a start or shuffle the back rank.
+  Move the king onto its rook to castle. Save and resume games, review moves, or exchange PGNs.
+
+- **Install Torre with a maskable icon.** The app loads extra screen styles as you visit them.
+
+- **Find the games behind a badge.** In Coach → Stats, sort your moves by frequency or name.
+  Select a grade to replay each example, compare what happened with Stockfish’s saved
+  suggestions, and open the full review at that move.
+- **Revisit a game without running the engine again.** Torre saves a game's lines and
+  move counts together. When the grading rules change, it can score those lines again.
+  On torre.sh, live analysis in Games runs on your device when supported. Coach
+  handles up to five games at a time. You can change the device setting in Analysis.
+- **Keep the whole board in view.** Game details now share the review toolbar.
+  Pieces keep their proportions, and Coach puts the numbers above the commentary.
+- **See why a move stood out with 17 new review badges.** Spot traps, quiet defenses and
+  rushed mistakes on the board and in the move list. Hasty needs recorded move times.
+  Novel marks a departure from the move orders in your downloaded master games.
+  Tap a badge for its meaning in English and Spanish. Turn off Review badges under
+  Settings → Analysis to see standard grades.
+
+### Changed
+
+- **Watch Arena games again on their own page.** **Replay** steps through the game with
+  autoplay and takes you back to the match.
+- **Icons look the same on every device.** Check marks, locks, stars and arrows are now
+  drawn by Torre, so your phone no longer swaps them for emoji.
+
+### Removed
+
+- **The Explore page is gone.** Game reviews still show the engine's other lines and best
+  moves, and **Learn from mistakes** lets you try again. Old Explore links open Home. The
+  square control colors left with it.
+
+### Fixed
+
+- **More of Torre follows the language you chose.** In Spanish, the goals after a bot game, the
+  grades in mistake practice, the engine descriptions, the promotion window and a few messages
+  were still in English. The second language in a badge's help now loads in the installed app.
+- **Spanish lessons use the names Spanish-speaking players know.** Scholar's Mate is now
+  *el mate del pastor*, skewers are *enfiladas*, Legal's Mate is *el mate de Légal*, the
+  Evergreen Game is *la Siempreviva* (no longer mixed up with the Immortal Game) and Bird's
+  Opening is *la Apertura Bird*. The rules, checkmate, tactics, opening and endgame lessons
+  read more naturally, including the ones on each piece, draws and the Philidor position, and
+  leftover English words are gone. Stray numbers and quote marks are gone from the good and
+  bad bishops lesson and the games of Lasker, Steinitz, Anderssen and four of Morphy's. The
+  Steinitz lesson now calls 1886 a match, not a single game, and a Kasparov–Topalov note
+  names the right piece. Some corrected lines use your device's voice until the Spanish voice
+  packs are recorded again.
+- **Lesson notes now match the moves on the board.** Ten lessons got a move wrong, such as
+  which piece Black takes in the Evergreen Game or whether Smyslov's queen gives check against
+  Tal. They are fixed in English, Spanish and Portuguese. The fixed lines use your device's
+  voice until the voice packs are recorded again.
+- **Play a bot without hearing the review early.** Rooky no longer talks over your game or
+  says that a piece was free or left hanging. That waits for the review. Games with Rooky as
+  your coach still give advice aloud, unless **Quiet coach** is on.
+- **Background music starts when you touch the board.** It could stay silent if your first
+  touch dragged a piece, or after a call or another app took over the sound.
+
 ## 0.5.7 - 2026-10-14
 
 ### Added

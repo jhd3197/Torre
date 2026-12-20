@@ -14,12 +14,15 @@ English is the source. Each source writes an overlay the app reads (see translat
   messages  content/<lang>/messages.json
 
 Every translation is checked before it is kept: the [move] cues, {{placeholders}}, <tags>, square
-names and move notation must survive, and no em dash may appear. A batch that fails is retried line
+names and move notation must survive (in the language's own piece letters where its text uses
+them), and no em dash may appear. A batch that fails is retried line
 by line; a line that still fails keeps its English text and is reported. Results are cached in
 translations/<lang>.json by a hash of the English text and the glossary, so a re-run only sends
-what changed. The glossary and style rules are in torre/tools/glossary_es.json. Lines that need a
+what changed. The glossary and style rules are in torre/tools/glossary_<lang>.json. Lines that need a
 hand-written translation (puns, song lines) go in translations/overrides/<lang>.json, keyed by the
-English text; they always win over the model.
+English text; they always win over the model. Where one English text needs different wording in two
+places ("Black" a side, "Black" a label), translations/places/<lang>.json holds it by place:
+{"ui/common": {"side.black": "..."}}.
 """
 import argparse
 import hashlib
@@ -29,6 +32,7 @@ import sys
 from pathlib import Path
 
 from torre import paths
+from torre import translations
 from torre.learning import achievements
 from torre.learning import lessons
 from torre.learning import puzzles
@@ -39,12 +43,14 @@ UI_DIR = ROOT / 'web' / 'src' / 'i18n' / 'locales'
 CONTENT_DIR = paths.CONTENT
 CACHE_DIR = Path(__file__).resolve().parent / 'translations'
 DEFAULT_MODEL = 'ollama/gemma3:12b'  # fits beside other GPU work and runs ~80 tok/s with good Spanish
-LANGUAGE_NAMES = {'es': 'Spanish'}
+LANGUAGE_NAMES = {lang: name for lang, name in translations.NAMES.items() if lang != translations.DEFAULT}
 BATCH_ITEMS = 12
 BATCH_CHARS = 1800
 
 SQUARE = re.compile(r'\b[a-h][1-8]\b')
 SAN = re.compile(r'\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|O-O(?:-O)?)[+#]?')
+SAN_IN = {lang: re.compile(SAN.pattern.replace('KQRBN', ''.join(letters.values())))
+          for lang, letters in translations.MOVE_LETTERS.items()}
 PLACEHOLDER = re.compile(r'\{\{\s*\w+\s*\}\}')
 TAG = re.compile(r'</?\w+\s*/?>')
 
@@ -175,19 +181,30 @@ class Awards(Source):
 class Messages(Source):
     """Literal error messages the API sends (f-strings with values stay English)."""
     name = 'messages'
-    FILES = ('studio.py', 'api_board.py', 'api_coach.py', 'api_engines.py', 'api_games.py', 'api_training.py',
-             'board_view.py', 'lessons.py', 'puzzles.py', 'story.py', 'drills.py')
-    LITERAL = re.compile(r"""(?:'error':\s*|(?:Value|Lesson|Puzzle)Error\(|(?:BadRequest|NotFound|Conflict|Unavailable)\()'([^'{}\\]{6,})'""")
+    SKIP = {'cli.py', 'download_masters.py', 'translate_content.py'}  # said in a terminal, never by the API
+    LITERAL = re.compile(r"""(?:["']error["']:\s*|(?:Value|Lesson|Puzzle|Install)Error\(|(?:BadRequest|NotFound|Conflict|Unavailable)\()"""
+                         r"""(?:'([^'{}\\]{6,})'|"([^"{}\\]{6,})")""")
 
     def groups(self, lang):
         found = {}
-        for name in self.FILES:
-            path = ROOT / name
-            if path.exists():
-                for text in self.LITERAL.findall(path.read_text(encoding='utf-8')):
-                    found[(text,)] = text
+        for path in sorted(paths.PACKAGE.rglob('*.py')):
+            if path.name not in self.SKIP:
+                for single, double in self.LITERAL.findall(path.read_text(encoding='utf-8')):
+                    found[(single or double,)] = single or double
+        # Messages put together in other ways are added to a language's file by hand; keep them.
+        for text in (_read(CONTENT_DIR / code / 'messages.json') for code in translations.LANGS if code != 'en'):
+            found.update({(english,): english for english in text})
         yield ('messages', 'short error messages shown by a chess app', found,
                lambda done: _write_json(CONTENT_DIR / lang / 'messages.json', {k[0]: v for k, v in done.items()}))
+
+
+def place(key):
+    """A text's place within its group, as translations/places/<lang>.json writes it."""
+    return '.'.join(map(str, key))
+
+
+def _read(path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 
 def _keyed(done):
@@ -208,8 +225,9 @@ SOURCES = {s.name: s for s in (Lessons(), JsonFolder('ui', UI_DIR, 'the text of 
 
 # ── Checks ──────────────────────────────────────────────────────────────────────────────────────
 
-def problems(english, translated):
-    """Why a translation cannot be kept ([] when it is fine)."""
+def problems(english, translated, lang='es'):
+    """Why a translation cannot be kept ([] when it is fine). Moves must come out with the letters the
+    language writes them with (translations.MOVE_LETTERS)."""
     issues = []
     if not translated or not translated.strip():
         return ['empty']
@@ -223,17 +241,21 @@ def problems(english, translated):
         issues.append('<tags>')
     if not set(SQUARE.findall(english)) <= set(SQUARE.findall(translated)):
         issues.append('square names')
-    if not set(SAN.findall(english)) <= set(SAN.findall(translated)):
+    moves = {translations.moves(move, lang) for move in SAN.findall(english)}
+    if not moves <= set(SAN_IN.get(lang, SAN).findall(translated)):
         issues.append('move notation')
-    if SPAIN_MARKERS.search(translated):
-        issues.append('Spain Spanish')
+    label, markers = DIALECT[lang]
+    if any(found.group() not in english for found in markers.finditer(translated)):
+        issues.append(label)
     return issues
 
 
-def tidy(text):
+def tidy(text, lang='es'):
     """Small fixes a model often needs: stray em dashes become commas, doubled spaces collapse, a
     sentence opened with ¡ closes with ! (not a full stop), and the accent of captúralo is put back."""
     text = re.sub(r'\s*—\s*', ', ', text)
+    if lang != 'es':
+        return re.sub(r'  +', ' ', text).strip()
     text = re.sub(r'¡([^!¡.?¿]*)\.', lambda m: f'¡{m.group(1)}!', text)
     text = text.replace('Cáptur', 'Captúr').replace('cáptur', 'captúr')
     text = latin_american(text)
@@ -257,6 +279,15 @@ SPAIN_MARKERS = re.compile(r'\b(cog[eéií]\w*|coj[ao]\w*|vosotr[oa]s|guay|móvi
                            r'|\ba por\b|(^|[.!?¡¿] )Vale[.,!]', re.IGNORECASE)
 
 
+# European Portuguese, and words of Spanish that slip in. "Rainha" is the title of a series, never the piece.
+PORTUGAL_MARKERS = re.compile(
+    r'\b(ecrãs?|equipas?|telem[óo]ve(l|is)|utilizador\w*|factos?|ficheiros?|autocarros?|pequeno[- ]almoço|'
+    r'tu|teus?|tuas?|contigo|vosso\w*|convosco|jogas|podes|queres|sabes|consegues|'
+    r'jaque\w*|tablas|caballos?|peones|alfil\w*|jugad\w*|torneio?s? abiertos?)\b'
+    r'|\best(á|ão|ava|avam|ou|amos)s? a (?!um)\w+(ar|er|ir)\b|[¿¡ñ]|(?<!Gambito da )\b[Rr]ainhas?\b', re.IGNORECASE)
+DIALECT = {'es': ('Spain Spanish', SPAIN_MARKERS), 'pt': ('not Brazilian Portuguese', PORTUGAL_MARKERS)}
+
+
 def latin_american(text):
     """Rewrite the clear Spain-only forms into Latin American ones."""
     for pattern, replacement in SPAIN_FIXES:
@@ -264,14 +295,66 @@ def latin_american(text):
     return text
 
 
+# A model copies the prompt's shape around its answer: the item's number ("4. ") and quote marks,
+# sometimes several deep (1. "2. «19.Rf3: ...»"). A move number the English has, like the 19. of
+# 19.Rf3, belongs to the text instead.
+MOVE = r'(?:[A-Z]?[a-h]?[1-8]?x?[a-h][1-8]|O-O(?:-O)?)'  # in any language's piece letters
+MOVE_NUMBER = re.compile(rf'(?<![\d.])(\d+)\.[.\s]*(?={MOVE})')  # 12.Nf3, 12...Nf6, 1. e4
+ITEM_NUMBER = re.compile(r'\d+\.\s+')
+OPENING_QUOTE = re.compile(r'''["'«“‘]\s*''')
+QUOTE_PAIRS = {'"': '"', "'": "'", '«': '»', '“': '”', '‘': '’'}
+CLOSING_MARKS = {'"': '"”', "'": "'’", '«': '»', '“': '”“"', '‘': '’\''}  # what a model closes each with
+
+
+def _wrappers(text, numbers):
+    """The item numbers and opening quotes at the start of `text`, outermost first, and the text after
+    them. A move number in `numbers` ends them, and is written the way the English writes it."""
+    layers = []
+    while True:
+        move = MOVE_NUMBER.match(text)
+        if move and move.group(1) in numbers:
+            return layers, numbers[move.group(1)] + text[move.end():]
+        layer = ITEM_NUMBER.match(text) or OPENING_QUOTE.match(text)
+        if not layer:
+            return layers, text
+        layers.append(layer.group())
+        text = text[layer.end():]
+
+
+def _quotes_a_phrase(quote, body):
+    """Whether an opening quote is closed inside `body`, so it quotes a phrase instead of the whole line."""
+    inside = re.sub(r'''[\s.!?…"'»”’“]+$''', '', body)
+    close = QUOTE_PAIRS[quote]
+    return inside.count(close) % 2 == 1 if close == quote else inside.count(close) > inside.count(quote)
+
+
 def strip_artifacts(english, text):
-    """Remove what a model adds from the prompt's shape: the item number ("4. "), quotes around the
-    whole answer, and *markdown* emphasis (the proofreader marks its fixes), unless the English has them."""
-    text = text.strip()
-    if re.match(r'^\d+\.\s', text) and not re.match(r'^\d+\.', english):
-        text = re.sub(r'^\d+\.\s+', '', text)
-    if len(text) > 1 and text[0] == text[-1] == '"' and not english.startswith('"'):
-        text = text[1:-1].strip()
+    """Remove what a model adds from the prompt's shape: item numbers ("4. "), quotes around the whole
+    answer, and *markdown* emphasis (the proofreader marks its fixes), unless the English has them.
+    A line that starts with a move keeps the English move number ("18.Bd6!!", "19...e5")."""
+    numbers = {}
+    for move in MOVE_NUMBER.finditer(english):
+        numbers.setdefault(move.group(1), move.group())
+    own = len(_wrappers(english, numbers)[0])
+    layers, body = _wrappers(text.strip(), numbers)
+    extra = len(layers) - min(own, len(layers))
+    body = ''.join(layers[extra:]) + body
+    closing = []
+    for layer in reversed(layers[:extra]):  # innermost first
+        quote = layer[0]
+        if quote not in QUOTE_PAIRS:
+            continue  # an item number
+        if _quotes_a_phrase(quote, body):
+            body = layer + body
+        else:
+            closing.insert(0, CLOSING_MARKS[quote])
+    for marks in closing:  # outermost first: its mark is the last one
+        end = re.search(rf'\s*[{marks}](\.?)\s*$', body)
+        if end:
+            body = body[:end.start()]
+            if end.group(1) and not body.endswith(('.', '!', '?', '…')):
+                body += '.'
+    text = body.strip()
     if '*' in text and '*' not in english:
         text = text.replace('*', '')
     return text
@@ -394,7 +477,11 @@ def main():
     for english, wording in overrides.items():
         cache[digest(english)] = wording
 
+    places = _read(CACHE_DIR / 'places' / f'{args.lang}.json')
+
     if args.proofread:
+        if args.lang != 'es':
+            parser.error('--proofread knows Spanish only')
         print(f'{proofread(args.model, cache, cache_path)} translations corrected.')
 
     missing_total, failed, groups_done = 0, [], 0
@@ -418,21 +505,23 @@ def main():
                 if len(results) != len(texts):
                     results = [None] * len(texts)
                 for key, english, translated in zip(batch, texts, results):
-                    attempt = strip_artifacts(english, tidy(translated)) if translated else ''
+                    attempt = strip_artifacts(english, tidy(translated, args.lang)) if translated else ''
                     tries = 0
-                    while problems(english, attempt) and tries < 2:
+                    while problems(english, attempt, args.lang) and tries < 2:
                         tries += 1
                         try:
-                            attempt = strip_artifacts(english, tidy(translate_batch(args.model, glossary, args.lang, context, [english])[0]))
+                            attempt = strip_artifacts(english, tidy(translate_batch(args.model, glossary, args.lang, context, [english])[0], args.lang))
                         except Exception:
                             attempt = ''
-                    if problems(english, attempt):
-                        failed.append((label, english[:70], problems(english, attempt)))
+                    if problems(english, attempt, args.lang):
+                        failed.append((label, english[:70], problems(english, attempt, args.lang)))
                         continue
                     cache[digest(english)] = attempt
                 CACHE_DIR.mkdir(exist_ok=True)
                 cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding='utf-8')
             done = {key: cache[digest(text)] for key, text in items.items() if digest(text) in cache}
+            here = places.get(label, {})
+            done.update({key: here[place(key)] for key in items if place(key) in here})
             if done:
                 write(done)
             groups_done += 1

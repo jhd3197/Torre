@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mascot, type MascotPose } from '../../components/Reward';
 
@@ -9,19 +9,20 @@ export type BubbleTone = 'neutral' | 'good' | 'bad' | 'hint';
 export function TeacherRow({ pose, speaking, onListen, tone = 'neutral', tag, children }: {
   pose: MascotPose;
   speaking: boolean;
-  onListen: () => void;
+  onListen: (text: string) => void;
   tone?: BubbleTone;
   tag?: ReactNode;
   children: ReactNode;
 }) {
+  const bubble = useRef<HTMLDivElement>(null);
   const { t } = useTranslation('lessons');
   return (
     <div className="coach-row">
       <span className="coach-avatar"><Mascot pose={pose} size={72} /></span>
       <div className={`coach-bubble tone-${tone}`} role={tone === 'neutral' && !tag ? undefined : 'status'}>
         {tag && <strong className="bubble-tag">{tag}</strong>}
-        <div className="bubble-text">{children}</div>
-        <button type="button" className={`teacher-listen${speaking ? ' speaking' : ''}`} aria-label={t('teacher.listen')} title={t('teacher.listen')} onClick={onListen}>
+        <div ref={bubble} className="bubble-text">{children}</div>
+        <button type="button" className={`teacher-listen${speaking ? ' speaking' : ''}`} aria-label={t('teacher.listen')} title={t('teacher.listen')} onClick={() => onListen(bubble.current?.textContent ?? '')}>
           <img src="art/ui3d/sound.webp" alt="" width="16" height="16" />
         </button>
       </div>

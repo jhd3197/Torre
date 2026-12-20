@@ -131,13 +131,6 @@ $panel-radius: 22px;
   color: $sage-600;
 }
 
-.flame {
-  color: $sage-300;
-}
-.flame.lit {
-  color: $orange-500;
-}
-
 // ---- Rating tiles ----
 .profile-ratings {
   display: grid;
@@ -456,6 +449,12 @@ span.profile-num {
   padding: 8px 0;
   border-top: 1.5px solid $lobby-track;
 }
+.profile-snapshot {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  .button { min-height: 44px; }
+}
+.profile-rating:only-child { grid-column: 1 / -1; }
+.profile-rating[aria-expanded="true"] { border-color: var(--green); }
 .profile-game {
   grid-template-columns: 34px minmax(0, 1fr) auto auto;
 }

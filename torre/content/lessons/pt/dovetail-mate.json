@@ -1,0 +1,49 @@
+{
+ "title": "O mate de Cozio",
+ "summary": "Uma dama protegida, colada ao rei na diagonal, dá mate quando as próprias peças do rei bloqueiam as casas atrás dele.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "the-shape",
+   "title": "O desenho da cauda de pomba",
+   "text": "Uma dama em d6 ficaria na diagonal, colada ao rei preto e protegida pelo peão de e5. Dali ela cobre todas as casas em volta do rei, menos duas: e8 e f7. As duas estão ocupadas pela torre e pelo peão das próprias pretas. O desenho da dama com as duas casas bloqueadas lembra a cauda de uma pomba, e daí vem o nome do mate em inglês, “dovetail”.",
+   "narration": "Este é bem traiçoeiro. Se a sua dama chega bem ao lado do rei, na diagonal, e alguma coisa a protege, ela cobre quase todas as casas. As duas que ela não alcança, e8 e f7, estão bloqueadas pelas próprias peças pretas."
+  },
+  {
+   "id": "queen-to-d6",
+   "title": "Coloque a dama",
+   "prompt": "Xeque-mate em um lance.",
+   "hint": "Seu peão de e5 protege uma casa colada ao rei na diagonal.",
+   "success": "Dama para d6 é mate. O peão de e5 a protege, ela cobre d7, d8, e6, f6 e f8, e a torre e o peão das pretas bloqueiam e8 e f7.",
+   "narration": "É a sua vez. Suba a dama pela coluna d até d6. O peão a protege, e a torre e o peão das próprias pretas fazem o resto."
+  },
+  {
+   "id": "drive-it-out",
+   "title": "Leve o rei até a cauda de pomba",
+   "prompt": "Mate em dois. Primeiro, dê xeque com o bispo.",
+   "hint": "O bispo pode dar xeque de h6. Se o rei vai para e7, a dama tem uma casa bem ao lado dele.",
+   "success": "Bispo para h6 com xeque empurra o rei para e7, e dama para d6 é o mate de Cozio.",
+   "narration": "Comece com um xeque de bispo em h6. O rei sai para e7, direto para a cauda de pomba, e a sua dama chega a d6 com mate."
+  },
+  {
+   "id": "what-blocks",
+   "title": "O que faz ser mate?",
+   "question": "No mate de Cozio, o que impede o rei de escapar para as duas casas que a dama não cobre?",
+   "options": [
+    {
+     "text": "As próprias peças do rei estão nelas",
+     "why": "A dama cobre todo o resto. As próprias peças de quem defende fecham as duas últimas portas."
+    },
+    {
+     "text": "A dama cobre essas casas de longe",
+     "why": "Colada ao rei na diagonal, a dama deixa duas casas descobertas. Outra coisa precisa ocupá-las."
+    },
+    {
+     "text": "O peão que protege a dama cobre essas casas",
+     "why": "O trabalho desse peão é proteger a dama, para que o rei não possa capturá-la."
+    }
+   ],
+   "narration": "Última pergunta. Neste mate, a dama não alcança duas casas. O que fecha essas casas? Responda a esta e você terá concluído os padrões de mate. Trabalho maravilhoso!"
+  }
+ ]
+}

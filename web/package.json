@@ -12,12 +12,14 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "chess.js": "1.4.0",
     "country-flag-icons": "^1.6.20",
     "i18next": "^26.4.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.16",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.4",
+    "stockfish": "19.0.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -41,6 +43,7 @@
     "vitest": "^5.0.3"
   },
   "overrides": {
-    "typescript": "$typescript"
+    "typescript": "$typescript",
+    "minimatch": "11.0.8"
   }
 }

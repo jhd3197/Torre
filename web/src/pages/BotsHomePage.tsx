@@ -34,7 +34,8 @@ export function BotsHomePage() {
   const [themeCount, setThemeCount] = useState(THEME_PAGE);
   const stars = loadStars();
   const progress = loadEvents();
-  const hasSaved = !!loadPlay();
+  const saved = loadPlay();
+  const savedLabel = saved && t(saved.result ? 'lobby.finished' : 'lobby.playing');
   const phone = usePhone();
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export function BotsHomePage() {
     .filter(({ bot }) => `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 36) : [];
   const date = (time: number) => new Date(time - 1).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' });
 
-  if (phone) return <PhoneLobby collections={collections} rating={rating} hasSaved={hasSaved} />;
+  if (phone) return <PhoneLobby collections={collections} rating={rating} savedLabel={savedLabel} />;
 
   function surprise() {
     const pool = people.filter(p => Math.abs(p.bot.elo - target) <= 200);
@@ -79,8 +80,9 @@ export function BotsHomePage() {
       <header className="bots-header">
         <h1>{t('lobby.title')}</h1>
         <div className="bots-header-actions">
+          <Link className="bots-button" to="/play/960">{t('chess960')}</Link>
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
-          {hasSaved && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{t('lobby.backToGame')}</button>}
+          {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>
           <button id="train-bot" type="button" className="bots-button solid" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>
         </div>

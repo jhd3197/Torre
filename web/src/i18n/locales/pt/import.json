@@ -1,0 +1,130 @@
+{
+ "label": "Importar partidas",
+ "link": {
+  "title": "Analise uma partida pelo link",
+  "placeholder": "https://lichess.org/… ou https://www.chess.com/game/…",
+  "open": "Abrir a análise",
+  "busy": "Buscando a partida…",
+  "choose": "Qual dos jogadores era você?"
+ },
+ "sourceLabel": "Onde estão suas partidas",
+ "sources": {
+  "chesscom": {
+   "name": "Chess.com",
+   "note": "Partidas ao vivo e diárias da sua conta"
+  },
+  "lichess": {
+   "name": "Lichess",
+   "note": "Todas as partidas da sua conta"
+  },
+  "file": {
+   "name": "Arquivo PGN ou JDM",
+   "note": "Abra arquivos ou cole uma partida"
+  }
+ },
+ "account": {
+  "username": "Seu nome de usuário no {{site}}",
+  "placeholder": "nome de usuário",
+  "range": "Período",
+  "ranges": {
+   "month": "Último mês",
+   "quarter": "Últimos 3 meses",
+   "year": "Último ano",
+   "all": "Desde o início"
+  },
+  "fetch": "Buscar partidas",
+  "botsNote": "As partidas contra os bots do chess.com não estão na API pública, por isso não são importadas."
+ },
+ "file": {
+  "oneArchive": "Abra um arquivo JDM indexado por vez.",
+  "tooLarge": "Escolha menos partidas. A prévia aceita até 20 MB de JDM comprimido e 30 MB de texto de partidas, incluindo a formatação. Use a linha de comando do Torre para arquivos maiores.",
+  "secure": "Abra o Torre por HTTPS ou em localhost para ler arquivos JDM compactos, densos ou indexados.",
+  "timeout": "Este arquivo demorou demais para abrir. Tente um menor ou use a linha de comando do Torre.",
+  "portable": "Ler partidas envia os arquivos escolhidos ao seu servidor do Torre para a prévia. No próximo passo, você escolhe quais partidas salvar.",
+  "reading": "Lendo a partida {{done}} de {{total}}…",
+  "working": "Lendo as partidas…",
+  "emptyArchive": "Este arquivo não tem partidas.",
+  "invalidArchive": "Não foi possível ler este arquivo JDM. Verifique o arquivo e tente de novo.",
+  "cannotRead": "Não foi possível abrir o arquivo escolhido.",
+  "pick": "Escolha partidas de {{name}}",
+  "member": "Arquivo PGN",
+  "number": "Número da partida (1–{{max}})",
+  "local": "O arquivo fica neste dispositivo. Só as partidas que você adicionar vão para a prévia quando você clicar em Ler partidas.",
+  "add": "Adicionar partida à lista",
+  "addMember": "Adicionar o PGN escolhido",
+  "addAll": "Adicionar o arquivo inteiro",
+  "close": "Fechar arquivo",
+  "drop": "Solte arquivos PGN ou JDM aqui, ou",
+  "browse": "escolha arquivos",
+  "kinds": "Abra arquivos JDM portáteis, compactos ou densos, ou escolha partidas de um arquivo indexado.",
+  "remove": "Remover {{name}}",
+  "paste": "Ou cole partidas",
+  "pasteLabel": "Notação PGN da partida",
+  "read": "Ler partidas"
+ },
+ "choose": {
+  "title": "Qual jogador é você?",
+  "note": "Nenhum dos nomes destas partidas é de uma conta sua. Escolha o seu, para que vitórias e derrotas contem do seu lado.",
+  "games_one": "{{count}} partida",
+  "games_other": "{{count}} partidas",
+  "continue": "Continuar"
+ },
+ "fetching": {
+  "title": "Buscando as partidas de {{username}} no {{site}}",
+  "label": "Progresso da importação",
+  "month": "Lendo {{month}} · mês {{done}} de {{total}}",
+  "count_one": "{{count}} partida até agora",
+  "count_other": "{{count}} partidas até agora",
+  "finishing": "Quase pronto…",
+  "cancel": "Cancelar",
+  "cancelled": "Importação cancelada."
+ },
+ "preview": {
+  "title_one": "{{count}} partida encontrada",
+  "title_other": "{{count}} partidas encontradas",
+  "fresh_one": "{{count}} nova",
+  "fresh_other": "{{count}} novas",
+  "have_one": "{{count}} já está na sua biblioteca",
+  "have_other": "{{count}} já estão na sua biblioteca",
+  "selectNew": "Marcar as novas",
+  "selectNone": "Desmarcar todas",
+  "nothing": "Nenhuma partida encontrada. Tente um período maior.",
+  "columns": {
+   "pick": "Importar",
+   "date": "Data",
+   "opponent": "Adversário",
+   "color": "Sua cor",
+   "result": "Resultado",
+   "moves": "Lances"
+  },
+  "pick": "Importar a partida contra {{opponent}}, {{date}}",
+  "inLibrary": "Na biblioteca",
+  "white": "Brancas",
+  "black": "Pretas",
+  "results": {
+   "win": "Vitória",
+   "loss": "Derrota",
+   "draw": "Empate",
+   "unknown": "?"
+  },
+  "showMore_one": "Mostrar mais {{count}}",
+  "showMore_other": "Mostrar mais (faltam {{count}})",
+  "unreadable_one": "Não foi possível ler {{count}} partida",
+  "unreadable_other": "Não foi possível ler {{count}} partidas",
+  "startOver": "Começar de novo",
+  "import_one": "Importar {{count}} partida",
+  "import_other": "Importar {{count}} partidas"
+ },
+ "done": {
+  "review": "Analisar a partida contra {{name}}",
+  "added_one": "{{count}} partida adicionada à sua biblioteca",
+  "added_other": "{{count}} partidas adicionadas à sua biblioteca",
+  "duplicates_one": "{{count}} já estava lá.",
+  "duplicates_other": "{{count}} já estavam lá.",
+  "analyze": "Analisar as novas",
+  "running": "Análise em andamento…",
+  "analyzing": "A análise começou. Seus insights são atualizados a cada partida concluída.",
+  "open": "Abrir partidas",
+  "more": "Importar mais"
+ }
+}

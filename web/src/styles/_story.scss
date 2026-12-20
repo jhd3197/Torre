@@ -10,7 +10,7 @@
   gap: clamp(28px, 2.2vw, 44px);
   align-items: start;
   max-width: none;
-  padding: 0 0 48px;
+  padding-bottom: 48px;
 }
 .story-main {
   min-width: 0;
@@ -38,6 +38,10 @@
   font: 800 #{$fs-display}/ 1 $font-sans;
   letter-spacing: -2px;
   color: $moss-900;
+}
+.story-jump {
+  margin-top: 4px;
+  min-height: 44px;
 }
 .story-hero-text p {
   font-size: $fs-md;

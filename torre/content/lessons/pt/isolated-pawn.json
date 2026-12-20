@@ -1,0 +1,73 @@
+{
+ "title": "O peão da dama isolado",
+ "summary": "Um peão da coluna d sem vizinhos é alvo e arma ao mesmo tempo. Aprenda quando bloqueá-lo e quando aproveitar o espaço que ele dá.",
+ "unit": "Estrutura de peões",
+ "steps": [
+  {
+   "id": "the-isolani",
+   "title": "Um peão sem amigos",
+   "text": "O peão branco da coluna d não tem nenhum peão ao lado, nem na coluna c nem na coluna e. Um peão assim se chama isolado, e este de d4 é tão comum que tem nome próprio: peão da dama isolado, ou isolani. Nenhum outro peão vai poder defendê-lo, então quem faz esse serviço são as peças. Essa estrutura aparece em muitas aberturas, do Gambito da Dama à Caro-Kann.",
+   "narration": "Conheça o isolani, o peão da dama isolado. O peão branco da coluna d não tem nenhum peão vizinho, então nenhum peão vai poder protegê-lo. Isso é uma fraqueza, mas, como vamos ver, também é uma fonte de energia."
+  },
+  {
+   "id": "the-weakness",
+   "title": "A fraqueza: a casa da frente",
+   "text": "Nenhum peão branco consegue atacar a casa que fica na frente do peão isolado. O cavalo preto pulou para d5 e está seguro ali, travando o peão, que não pode avançar. Travar um peão desse jeito se chama bloqueio. Por trás do cavalo, as peças pretas podem mirar em d4, que as brancas precisam ficar defendendo com peças.",
+   "narration": "Este é o lado ruim. A casa na frente do peão isolado é perfeita para um cavalo preto, porque nenhum peão branco consegue expulsá-lo dali. O cavalo trava o peão, e as outras peças pretas podem se juntar contra ele."
+  },
+  {
+   "id": "the-strength",
+   "title": "A força: espaço e linhas abertas",
+   "text": "Agora olhe pelo lado das brancas. O peão controla e5 e c5, então um cavalo branco pode se instalar em e5, de onde é difícil tirá-lo. A coluna c e a coluna e, semiabertas, estão prontas para as torres brancas, e o bispo de d3 mira no rei preto. As brancas também têm a ideia de avançar o peão para d5, romper o bloqueio e abrir a posição. Com muitas peças no tabuleiro, o isolani costuma dar um jogo ativo.",
+   "narration": "Agora veja o outro lado da moeda. O peão isolado dá às brancas espaço, um posto avançado para o cavalo em e5, colunas abertas para as torres e a chance de avançar de d4 para d5 na hora certa. No meio-jogo, o isolani muitas vezes é uma arma."
+  },
+  {
+   "id": "tarrasch-break",
+   "title": "O isolani ataca",
+   "prompt": "Desta vez, o peão isolado é das pretas. Use-o para ganhar material.",
+   "hint": "Um peão isolado que avança ataca duas casas de uma vez. Quais peças brancas estão nessas casas?",
+   "success": "Ao avançar para d4, o isolani atacou ao mesmo tempo o cavalo de c3 e o bispo de e3. O cavalo fugiu, e o peão capturou o bispo.",
+   "narration": "Aqui são as pretas que têm o peão isolado, e as brancas acabaram de colocar um bispo em e3. Avance o peão e veja as duas peças brancas que ele ataca. É isso que um isolani ativo faz quando o adversário se descuida."
+  },
+  {
+   "id": "blockade-square",
+   "title": "Onde fica o bloqueador?",
+   "question": "As pretas querem lutar contra o peão isolado das brancas. Qual é a melhor casa para um cavalo preto?",
+   "options": [
+    {
+     "text": "d5, bem na frente do peão",
+     "why": "Nenhum peão branco consegue atacar d5, e um cavalo ali trava o isolani e controla casas importantes."
+    },
+    {
+     "text": "e4, lá dentro do campo das brancas",
+     "why": "As brancas podem expulsá-lo com f2-f3 ou trocá-lo, e ele não faz nada para segurar o peão da coluna d."
+    },
+    {
+     "text": "b4, atacando o bispo",
+     "why": "Ele pode ser expulso com a2-a3 e não trava o peão. Incomoda, mas não é uma casa para ficar."
+    }
+   ],
+   "narration": "Vamos conferir a ideia principal. Se você está lutando contra um peão isolado, onde o seu cavalo deve morar? Pense em qual casa nenhum peão consegue atacar."
+  },
+  {
+   "id": "when-is-it-weak",
+   "title": "Teste o que aprendeu",
+   "question": "Quando o peão da dama isolado costuma virar uma fraqueza de verdade?",
+   "options": [
+    {
+     "text": "Depois que muitas peças são trocadas, principalmente no final",
+     "why": "Com menos peças, sobra menos ataque para compensar, e o peão solitário vira um alvo fácil."
+    },
+    {
+     "text": "Logo depois da abertura, com todas as peças ainda no tabuleiro",
+     "why": "É nessa hora que o isolani está mais forte: espaço, colunas abertas e chances de ataque."
+    },
+    {
+     "text": "Nunca, porque ele está no centro",
+     "why": "Estar no centro ajuda, mas um peão que nenhum peão pode defender ainda pode cair quando restam poucas peças."
+    }
+   ],
+   "narration": "Última pergunta. Quando o isolani deixa de ser arma e vira fraqueza? Pense no que acontece conforme as peças saem do tabuleiro. Ótimo trabalho!"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "remaining": "Próximo nível: {{tier}} (mais {{value}})",
+ "completeTier": "Todos os níveis conquistados",
+ "families": {
+  "milestones": "Marcos",
+  "tactics": "Tática",
+  "strategy": "Estratégia"
+ },
+ "tiers": {
+  "locked": "Bloqueada",
+  "unlocked": "Desbloqueada",
+  "bronze": "Bronze",
+  "silver": "Prata",
+  "gold": "Ouro"
+ },
+ "loading": "Contando suas conquistas…",
+ "label": "Conquistas",
+ "earned_one": "{{count}} de {{total}} conquistas desbloqueadas",
+ "earned_other": "{{count}} de {{total}} conquistas desbloqueadas",
+ "intro": "Cada partida que você joga e cada problema que você resolve contam. Desbloqueie uma conquista e siga em frente até o bronze, a prata e o ouro.",
+ "maxed": "{{value}} {{unit}} · nível máximo",
+ "toNext": "{{value}} / {{next}} {{unit}}"
+}

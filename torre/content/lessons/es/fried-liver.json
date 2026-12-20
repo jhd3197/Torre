@@ -1,6 +1,6 @@
 {
  "title": "El Ataque del Hígado Frito",
- "summary": "En la Defensa de los Dos Caballos, una recaptura natural permite a las Blancas sacrificar un caballo en f7 y arrastrar al rey de las Negras a la posición abierta.",
+ "summary": "En la defensa de los dos caballos, una recaptura natural permite a las blancas sacrificar un caballo en f7 y sacar al rey negro a campo abierto.",
  "unit": "Trampas de apertura",
  "steps": [
   {
@@ -12,14 +12,16 @@
   {
    "id": "the-wrong-recapture",
    "title": "El error natural",
-   "text": "Recaptar con el caballo en d5 parece obvio, pero abre el camino a un famoso sacrificio. El caballo de las Blancas toma f7, atacando la dama y la torre, y el rey de las Negras tiene que tomarlo y avanzar. Las Blancas también tienen una jugada fuerte más tranquila aquí, peón a d4, pero el sacrificio es el que todo el mundo recuerda.",
+   "text": "Recapturar con el caballo en d5 parece obvio, pero abre el camino a un famoso sacrificio. El caballo blanco toma f7, atacando la dama y la torre, y el rey negro tiene que tomarlo y salir al descubierto. Las blancas también tienen aquí una jugada fuerte más tranquila, peón a d4, pero el sacrificio es el que todo el mundo recuerda.",
    "narration": "Caballo toma d5 se siente natural. [move] Pero eso permite una idea salvaje. ¡Las Blancas lanzan el caballo a f7! [move] El rey de las Negras tiene que salir para tomarlo. [move] Ahora comienza la persecución."
   },
   {
    "id": "chase-the-king",
+   "nudge": "Busca la diagonal que lleva al caballo de d5.",
+   "afterReply": "El rey protege d5. Trae otra pieza desde la primera fila para atacar d5.",
    "title": "Persigue al rey",
    "prompt": "Estás un caballo abajo, pero el rey de las Negras está a la vista. Mantén la presión.",
-   "hint": "Da un jaque que también ataca al caballo en d5.",
+   "hint": "Lleva tu dama a la columna f para que también ataque d5.",
    "success": "Dama a f3 jaque obliga al rey a e6 para seguir protegiendo d5. Caballo a c3 añade un tercer atacante a ese caballo, que está clavado al rey por tu alfil.",
    "narration": "Has sacrificado un caballo, así que cada movimiento debe doler. Pon jaque al rey y ataca al caballo en d5 al mismo tiempo, luego trae otra pieza para atacarlo."
   },
@@ -28,28 +30,31 @@
    "title": "Si el rey corre a casa",
    "prompt": "El negro retrocedió a e8 en lugar de proteger d5. Ataca.",
    "hint": "¿Qué pieza negra perdió su protector cuando el rey regresó?",
-   "success": "El alfil toma d5 recupera el caballo con el alfil ahora apuntando a f7 de nuevo. Tienes un peón de ventaja, el negro ya no puede enrocar, y tu ataque sigue adelante.",
+   "success": "Alfil toma d5 recupera la pieza y el alfil vuelve a apuntar a f7. Tienes un peón de ventaja, las negras ya no pueden enrocar y tu ataque sigue adelante.",
    "narration": "El negro intentó correr a casa en cambio. Pero el rey era el único guardián de ese caballo en el medio. Aprovecha la situación."
   },
   {
    "id": "the-safe-way",
-   "title": "Cómo el negro se mantiene seguro",
-   "text": "El negro no tiene que recapturar en absoluto. El caballo va a a5 atacando al alfil en c4. Después, el alfil va a b5, jaque, el peón va a c6, y el peón toma c6, el peón toma c6. El negro pierde un peón, pero se desarrolla rápidamente y persigue las piezas de las blancas. Esta es la opción fiable para el negro.",
+   "title": "Cómo se defienden las negras",
+   "text": "Las negras no tienen que recapturar. El caballo va a a5 y ataca al alfil en c4. Después, alfil a b5 con jaque, peón a c6, peón toma c6, peón toma c6. Las negras pierden un peón, pero se desarrollan rápido y persiguen las piezas blancas. Es la opción fiable para las negras.",
    "narration": "Aquí tienes la forma segura para el negro. En lugar de tomar el peón, el caballo salta a a5 y ataca al alfil. [move] El alfil va a b5, jaque. [move] El peón va a c6 bloqueando. [move] Las blancas toman. [move] El negro recupera. [move] El negro pierde un peón, pero obtiene un desarrollo rápido y fácil."
   },
   {
    "id": "if-they-dont-fall",
+   "afterReply": "El caballo de a5 ataca tu alfil. ¿Puedes retirar el alfil dando jaque?",
    "title": "Si no cae en la trampa",
    "prompt": "Toma el peón en d5. Si las negras no recapturan con el caballo, encuentra la respuesta correcta.",
    "nudge": "Primero captura. Después busca una jugada con ganancia de tiempo: un jaque o un ataque a una pieza.",
    "hint": "Si el caballo salta a a5, el jaque en b5 salva tu alfil. Si salta a d4, avanza tu peón c para echarlo.",
    "success": "Las negras jugaron el seguro caballo a a5. Da jaque en b5, captura en c6 y retira el alfil a e2. Te quedas con un peón de más. Las negras se desarrollan rápido a cambio, así que termina tu desarrollo y enroca.",
-   "narration": "No todos recapturan con el caballo. Los jugadores fuertes saltan a a5. Entonces necesitas jugadas sólidas, no sacrificios.",
+   "narration": "Captura el peón de d5. Fíjate en adónde va el caballo negro antes de elegir tu próxima jugada.",
    "branches": [
     {
+     "afterReply": "El caballo llegó a d4. ¿Qué peón puede expulsarlo?",
      "success": "Caballo a d4 es una defensa con truco. Peón a c3 echa al caballo de inmediato, antes de que cause problemas. Avanzar el peón a d6 también es bueno."
     },
     {
+     "afterReply": "El caballo de a5 ataca tu alfil. ¿Puedes retirar el alfil dando jaque?",
      "success": "Las negras taparon el jaque con el alfil. Dama a e2 protege tu alfil de b5 y ataca el peón de e5. Mantén el peón de más y sigue desarrollando."
     }
    ]
@@ -57,7 +62,7 @@
   {
    "id": "quiz",
    "title": "¡Revísate!",
-   "question": "Después de que las blancas tomen en d5, ¿qué movimiento mantiene al negro fuera de problemas?",
+   "question": "Después de que las blancas toman en d5, ¿qué jugada mantiene a las negras fuera de problemas?",
    "options": [
     {
      "text": "El caballo toma d5",

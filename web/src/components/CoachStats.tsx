@@ -5,13 +5,13 @@
 // older layout of the same data.
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { pieceSrc, usePieceSet } from '../lib/pieces';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BlindSpots } from './BlindSpots';
 import { OpponentFace } from './CoachHome';
-import { CursorRook } from './CursorRook';
 import { Segments } from './Segments';
 import { api } from '../lib/api';
-import { GRADES, gradeIcon } from '../lib/grades';
+import { MoveBrowser } from './MoveBrowser';
 import { PUZZLE_WEAK, puzzlePath } from '../lib/routes';
 import { FormChart } from '../pages/InsightsPage';
 import type { GameStatsData, InsightsData, SeriesPoint, StatsWdl } from '../types';
@@ -57,7 +57,9 @@ export function CoachStats({ data }: { data: InsightsData }) {
   const { t } = useTranslation('coach');
   const ti = useTranslation('insights').t;
   const stats = useGameStats();
-  const [range, setRange] = useState<Range>('all');
+  const [params] = useSearchParams();
+  const [range, setRange] = useState<Range>(() =>
+    RANGES.find(value => String(RANGE_DAYS[value]) === params.get('days')) ?? 'all');
   const series = inRange(data.series, range);
 
   // The headline figures: all of your games, or the analyzed ones in the chosen range.
@@ -94,13 +96,12 @@ export function CoachStats({ data }: { data: InsightsData }) {
         </Segments>
       </div>
 
-      {stats && <RookyRead stats={stats} />}
-
       <div className="coach-kpis">{kpis.map(([label, value, note]) => (
         <div key={label} className="coach-kpi"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
       ))}</div>
 
-      {data.grades && <Moves grades={data.grades} coverage={data.gradeCoverage} />}
+      <MoveBrowser data={data} days={RANGE_DAYS[range]} />
+      {stats && range === 'all' && <RookyRead stats={stats} />}
 
       <section className="coach-stat-card" aria-labelledby="coach-form-title">
         <div className="coach-stat-head"><h2 id="coach-form-title">{ti('form.title')}</h2>
@@ -135,36 +136,10 @@ function RookyRead({ stats }: { stats: GameStatsData }) {
   if (!notes.length) return null;
   return (
     <section className="coach-read" aria-labelledby="coach-read-title">
-      <span className="coach-read-figure"><CursorRook size={92} /></span>
       <div>
         <h2 id="coach-read-title">{t('stats.read.title')}</h2>
         <ul>{notes.map(note => <li key={note.head}><strong>{note.head}</strong>{note.text && <span>{note.text}</span>}</li>)}</ul>
       </div>
-    </section>
-  );
-}
-
-function Moves({ grades, coverage }: { grades: NonNullable<InsightsData['grades']>; coverage?: InsightsData['gradeCoverage'] }) {
-  const ti = useTranslation('insights').t;
-  const total = GRADES.reduce((sum, key) => sum + (grades[key] ?? 0), 0);
-  if (!total) return null;
-  const share = (key: typeof GRADES[number]) => (grades[key] ?? 0) / total * 100;
-  return (
-    <section className="coach-moves" aria-labelledby="coach-moves-title">
-      <div className="coach-stat-head"><h2 id="coach-moves-title">{ti('quality.title')}</h2><span>{ti('quality.note', { moves: total.toLocaleString() })}</span></div>
-      {coverage && coverage.current < coverage.total && <p className="coach-stat-empty">
-        {ti('quality.updating', { current: coverage.current.toLocaleString(), total: coverage.total.toLocaleString() })}</p>}
-      <div className="quality-bar" aria-hidden="true">
-        {GRADES.map(key => grades[key] ? <i key={key} className={`q-${key}`} style={{ width: `${share(key)}%` }} /> : null)}
-      </div>
-      <ul className="coach-moves-legend">{GRADES.map(key => (
-        <li key={key} title={ti(`board:grades.${key}.message`)}>
-          <img src={gradeIcon(key)} alt="" width="20" height="20" />
-          {ti(`quality.${key}`)}
-          <b>{(grades[key] ?? 0).toLocaleString()}</b>
-          <small>{share(key) < 0.1 && grades[key] ? '<0.1' : share(key).toFixed(1)}%</small>
-        </li>
-      ))}</ul>
     </section>
   );
 }
@@ -189,7 +164,7 @@ function StatsSections({ stats, colors }: { stats: GameStatsData; colors: ReactN
             <div><strong>{ts(`phases.${phase}`)}</strong><small>{ts('counts', { blunders: row.blunder, mistakes: row.mistake, moves: row.moves })}</small>
               <b>{fmt(row.accuracy, '%')}</b></div>
             <span className="coach-track"><i style={{ width: `${row.accuracy ?? 0}%` }} /></span>
-            <Link className="coach-stat-act" to={PHASE_TRAINING[phase]}>{ts('phases.train')} →</Link>
+            <Link className="coach-stat-act" to={PHASE_TRAINING[phase]}>{ts('phases.train')}</Link>
           </div>;
         })}
         <small className="coach-stat-note">{ts('phases.note', { accuracy: fmt(stats.accuracy.overall?.accuracy, '%') })}</small>
@@ -245,12 +220,13 @@ function StatsSections({ stats, colors }: { stats: GameStatsData; colors: ReactN
 function Colors({ data }: { data: InsightsData }) {
   const { t } = useTranslation('coach');
   const ti = useTranslation('insights').t;
+  const pieceSet = usePieceSet();
   return (
     <section className="coach-stat-card" aria-labelledby="coach-colors-title">
       <h2 id="coach-colors-title">{t('stats.colors')}</h2>
       {data.colors.map(c => (
         <div key={c.color} className="coach-color">
-          <span className={`coach-color-king is-${c.color}`} aria-hidden="true">♚</span>
+          <span className={`coach-color-king is-${c.color}`} aria-hidden="true"><img src={pieceSrc(c.color === 'white' ? 'K' : 'k', pieceSet)} alt="" width="34" height="34" /></span>
           <span><strong>{t('stats.colorGames', { color: ti(`colors.${c.color}`), count: c.games })}</strong>
             <small>{t('stats.colorNote', { acpl: fmt(c.acpl), blunders: fmt(c.bl_per_game) })}</small></span>
           <b>{fmt(c.winrate, '%')}</b>
@@ -279,7 +255,7 @@ function Opponents({ data }: { data: InsightsData }) {
         </div>
         {rows.map(o => (
           <div key={o.opp} className="coach-opponent-row" role="row">
-            <span role="cell" className="coach-opponent-name"><OpponentFace name={o.opp} size={32} /><span>{o.opp}</span></span>
+            <span role="cell"><Link className="coach-opponent-name" to={`/games?q=${encodeURIComponent(o.opp)}`}><OpponentFace name={o.opp} size={32} /><span>{o.opp}</span> ›</Link></span>
             <span role="cell" className="is-num">{o.games}</span>
             <span role="cell" className="coach-wdl">
               <span className="coach-wdl-bar" aria-hidden="true">

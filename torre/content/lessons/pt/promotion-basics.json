@@ -1,0 +1,49 @@
+{
+ "title": "Promoção",
+ "summary": "O peão que chega à última fileira vira dama, torre, bispo ou cavalo. Aprenda como funciona a promoção e por que quase sempre se escolhe a dama.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "reach-the-end",
+   "title": "De peão a dama",
+   "text": "Quando um peão chega ao outro lado do tabuleiro, ele precisa ser promovido: você o troca por uma dama, uma torre, um bispo ou um cavalo da sua cor. Dá até para ter duas ou três damas ao mesmo tempo. Quase sempre se escolhe a dama, porque ela é a peça mais forte.",
+   "narration": "Todo peão sonha em chegar ao outro lado do tabuleiro. Quando consegue, ele se transforma em dama, torre, bispo ou cavalo, e quase sempre a escolha é uma dama novinha em folha. [move]"
+  },
+  {
+   "id": "make-a-queen",
+   "title": "Coroe seu peão",
+   "prompt": "Seu peão está a um passo do fim. Promova-o a dama.",
+   "hint": "Avance o peão para e8 e escolha a dama.",
+   "success": "Uma dama nova, e ainda por cima com xeque. A torre das pretas não é páreo para ela.",
+   "narration": "Seu peão de e7 está a um passo da glória, e nada pode detê-lo. Avance e escolha a dama."
+  },
+  {
+   "id": "capture-to-promote",
+   "title": "Promova capturando",
+   "prompt": "A casa na frente do seu peão está bloqueada. Encontre outro jeito de promover.",
+   "hint": "Os peões capturam na diagonal, e capturar na última fileira também promove.",
+   "success": "O peão captura a torre e vira dama no mesmo lance. Você ganhou uma torre e ainda uma dama nova.",
+   "narration": "O cavalo das pretas bloqueia o caminho do seu peão. Mas o peão também pode ser promovido ao capturar na diagonal, na última fileira. Tem alguma coisa para capturar?"
+  },
+  {
+   "id": "promotion-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Seu peão chega à última fileira. Em qual destas peças ele NÃO pode se transformar?",
+   "options": [
+    {
+     "text": "Em rei",
+     "why": "Cada lado tem exatamente um rei. Um peão pode virar dama, torre, bispo ou cavalo."
+    },
+    {
+     "text": "Em uma segunda dama",
+     "why": "Você pode ter mais de uma dama. Promover a dama é a escolha mais comum."
+    },
+    {
+     "text": "Em cavalo",
+     "why": "Promover a cavalo é permitido e, de vez em quando, é a melhor escolha, por exemplo quando dá um xeque que ganha a partida."
+    }
+   ],
+   "narration": "Última pergunta. Ao chegar ao fim, o peão pode virar quase qualquer peça. Quase. Qual delas não pode?"
+  }
+ ]
+}

@@ -1,15 +1,11 @@
 // Typed moves (Settings → Accessibility → Type moves): SAN as people write it ("e4", "Nf3", "exd5",
 // "Rad1", "e8=Q", "O-O") or a UCI pair ("e2e4"), matched against the position's legal moves.
 import type { BoardState } from '../types';
+import { PIECE_LETTERS } from './notation';
 
-type Position = Pick<BoardState, 'pieces' | 'legal' | 'turn'>;
+type Position = Pick<BoardState, 'pieces' | 'legal' | 'turn' | 'variant' | 'castles'>;
 
 const SAN = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/;
-
-/** Piece letters as written in a language, where they differ from English (Spanish: Cf3, Dxd5, R for the king). */
-export const PIECE_LETTERS: Record<string, Record<string, string>> = {
-  es: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
-};
 
 /** The legal UCI move the text names, or null when it names none or more than one. */
 export function typedMove(board: Position, input: string, lang = 'en'): string | null {
@@ -23,6 +19,10 @@ export function typedMove(board: Position, input: string, lang = 'en'): string |
     return uci.length === 4 && board.legal.includes(`${uci}q`) ? `${uci}q` : null;
   }
   if (/^O-O(-O)?$/i.test(text)) {
+    if (board.variant === 'chess960') {
+      const target = text.length > 3 ? 'c' : 'g';
+      return board.castles?.find(c => c.kingTo[0] === target && board.legal.includes(c.uci))?.uci ?? null;
+    }
     const rank = board.turn === 'white' ? '1' : '8';
     const move = `e${rank}${text.length > 3 ? 'c' : 'g'}${rank}`;
     return board.pieces[`e${rank}`]?.toLowerCase() === 'k' && board.legal.includes(move) ? move : null;

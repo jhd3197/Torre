@@ -42,12 +42,14 @@ from torre import paths
 from torre.coaching import coach_lessons
 from torre.learning import lessons
 from torre import net
+from torre import translations
 
 OUT_DIR = paths.REPO / 'dist' / 'voice'
 LOCALES = paths.REPO / 'web' / 'src' / 'i18n' / 'locales'
 DEFAULT_BASE_URL = 'http://127.0.0.1:8880/v1'
 # The coach's voices: the player picks a female or a male coach (Settings), each its own pack.
-VOICES = {'en': {'female': 'af_heart', 'male': 'am_michael'}, 'es': {'female': 'ef_dora', 'male': 'em_alex'}}
+VOICES = {'en': {'female': 'af_heart', 'male': 'am_michael'}, 'es': {'female': 'ef_dora', 'male': 'em_alex'},
+          'pt': {'female': 'pf_dora', 'male': 'pm_alex'}}
 GENDERS = ('female', 'male')
 
 
@@ -131,9 +133,13 @@ def lesson_lines(lesson):
             pieces = [p.strip() for p in narration.split(MOVE_CUE)]
             yield from (p for p in pieces if p)
             yield ' '.join(p for p in pieces if p)  # the Listen button reads the whole line
-        for key in ('text', 'prompt', 'question', 'success'):
-            if step.get(key) and (key == 'success' or not narration):
+        for key in ('text', 'prompt', 'question'):
+            if step.get(key) and not narration:
                 yield step[key]
+        for line in [step, *step.get('branches', [])]:
+            for key in ('afterReply', 'success'):
+                if line.get(key):
+                    yield line[key]
         for option in step.get('options', []):
             if option.get('why'):
                 yield option['why']
@@ -155,6 +161,13 @@ def all_lines(lang):
     for key in ('intro.soundCheck', 'play.wellDone', 'choose.right', 'guess.thatWasTheMove'):
         if ui_line(lang, 'lessons', key):
             lines.add(ui_line(lang, 'lessons', key))
+    for key in ('countHint1', 'countHint2', 'countHint3', 'countLow', 'countHigh'):
+        lines.add(ui_line(lang, 'lessons', 'drill.' + key))
+    for key in ('saved', 'mated', 'another', 'finish', 'defend'):
+        lines.add(ui_line(lang, 'play', 'turning.' + key))
+    count_right = ui_line(lang, 'lessons', 'drill.countRight')
+    if count_right:
+        lines.update(fill(count_right, count=n) for n in range(1, 28))
     summary = ui_line(lang, 'lessons', 'guess.summary')
     if summary:
         lines.update(fill(summary, score=score, total=total) for total in range(1, MAX_GUESSES + 1) for score in range(total + 1))
@@ -171,10 +184,12 @@ def all_lines(lang):
     return sorted(spoken_form(line) for line in lines if line and line.strip())
 
 
-def opening_families():
-    """The openings as the review names them: the family, as web/src/lib/commentary.ts openingFamily()."""
+def opening_families(lang=translations.DEFAULT):
+    """The openings as the review names them: the family in `lang`, as web/src/lib/commentary.ts
+    openingFamily() of web/src/lib/openingNames.ts openingName()."""
     book = json.loads(OPENING_BOOK.read_text(encoding='utf-8'))
-    return sorted({re.split(r'[:,]', entry['name'])[0].strip() for entry in book['positions'].values()})
+    families = {re.split(r'[:,]', entry['name'])[0].strip() for entry in book['positions'].values()}
+    return sorted({translations.opening_name(family, lang) for family in families})
 
 
 def _merged(english, translated):
@@ -191,7 +206,7 @@ def commentary_lines(lang):
     # A domain is [low, high] or [low, high, step] (ratings go by 50).
     domains = {name: [str(n) for n in range(span[0], span[1] + 1, span[2] if len(span) > 2 else 1)]
                for name, span in tree.pop('_domains').items()}
-    domains.update(square=SQUARES, opening=opening_families())
+    domains.update(square=SQUARES, opening=opening_families(lang))
     for _, template in _strings(tree):
         names = sorted(set(re.findall(r'\{\{\s*(\w+)\s*\}\}', template)))
         unknown = [name for name in names if name not in domains]

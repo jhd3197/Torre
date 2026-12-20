@@ -1,0 +1,48 @@
+{
+ "title": "Sobrecarga",
+ "summary": "Um defensor, duas tarefas. Obrigue-o a cumprir uma delas, e a outra fica sem ninguém.",
+ "steps": [
+  {
+   "id": "two-jobs",
+   "title": "Duas tarefas, uma peça",
+   "text": "A torre preta de d8 tem duas tarefas. Ela protege a dama de d4 e vigia a última fileira para a sua torre não entrar em e8. Uma peça com duas tarefas está sobrecarregada: se cumpre uma, abandona a outra. Procure defensores que precisariam estar em dois lugares ao mesmo tempo.",
+   "narration": "Olhe a torre preta em d8. Ela está protegendo a dama e também impede sua torre de entrar em e8. São duas tarefas para uma peça só. Obrigue-a a cumprir uma, e a outra fica sem ninguém."
+  },
+  {
+   "id": "overload-the-rook",
+   "title": "Obrigue a torre a escolher",
+   "prompt": "Faça a torre de d8 escolher entre suas duas tarefas.",
+   "hint": "Ofereça uma troca de damas. Se a torre recapturar, o que acontece em e8?",
+   "success": "Dxd4! Se Txd4, Te8 é mate, porque a torre saiu da última fileira. Se as pretas não recapturarem, você simplesmente ganhou a dama.",
+   "narration": "Capture a dama preta com a sua. Se a torre recaptura, ela sai da última fileira, e sua torre entra em e8 com xeque-mate. Se ela não recaptura, você tem uma dama a mais. De qualquer jeito, as pretas perdem."
+  },
+  {
+   "id": "overload-again",
+   "title": "De olho no cavalo e na fileira",
+   "prompt": "A torre preta de e8 protege o cavalo de e5 e também a última fileira. Aproveite.",
+   "hint": "Capture o cavalo. Se a torre recapturar, sua outra torre vai para a oitava fileira.",
+   "success": "Txe5! Txe5 Td8+ Te8 Txe8 é mate. A torre não conseguia segurar o cavalo e a última fileira ao mesmo tempo, então o melhor para as pretas é entregar o cavalo.",
+   "narration": "Essa torre de e8 está no limite. Capture o cavalo. Se a torre recaptura, ela não consegue mais vigiar a última fileira, e sua outra torre dá xeque em d8 e mate em e8."
+  },
+  {
+   "id": "overload-quiz",
+   "title": "Encontre a sobrecarga",
+   "question": "Qual peça está sobrecarregada?",
+   "options": [
+    {
+     "text": "Um cavalo que é o único defensor de uma torre e de um bispo que você ataca",
+     "why": "Ele só pode recapturar uma vez. Capture uma peça, ele recaptura, e a outra fica pendurada."
+    },
+    {
+     "text": "Uma dama atacada por um peão",
+     "why": "Isso é só uma ameaça à dama. Na sobrecarga, um único defensor segura duas coisas ao mesmo tempo."
+    },
+    {
+     "text": "Uma torre defendida pelos seus dois cavalos",
+     "why": "Essa torre tem ajuda de sobra. Sobrecarga é quando uma peça tem tarefas demais, e não defensores demais."
+    }
+   ],
+   "narration": "Última pergunta. Qual destas peças está sobrecarregada? Procure a que precisa cumprir duas tarefas ao mesmo tempo. Você mandou muito bem hoje!"
+  }
+ ]
+}

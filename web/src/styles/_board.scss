@@ -1,0 +1,584 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// One continuous texture under the pieces. It never handles pointer events.
+:root[data-board-theme="walnut"] .board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./walnut-grain.svg") repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.46;
+  pointer-events: none;
+}
+
+// Keep the 64 hit areas fixed even when artwork extends past an edge.
+.board {
+  position: relative;
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+
+  .square {
+    min-width: 0;
+    min-height: 0;
+    transition: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  .square img:not(.grade-mark) {
+    position: absolute;
+    max-width: none;
+  }
+  // Keep the original proportions, including the artist's common baseline.
+  &:is(.pieces-staunton, .pieces-clay, .pieces-classic) .square img:not(.grade-mark) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .coordinate {
+    font-weight: 700;
+  }
+  .square.last-move:not(.check) {
+    background-color: color-mix(in srgb, var(--light-square), $gold-300 44%);
+    &.dark {
+      background-color: color-mix(in srgb, var(--dark-square), $gold-300 47%);
+    }
+  }
+  .square:is(.selected, [data-grabbable]:active):not(.check) {
+    background-color: $green-300;
+  }
+  .square.legal::after {
+    background-color: rgba($sage-900, 0.34);
+  }
+  .square.legal:has(img)::after {
+    background: none;
+    border: 4px solid rgba($sage-900, 0.42);
+  }
+}
+
+// The same square artwork, including its built-in padding, in drills and previews.
+.drill-board.pieces-staunton .drill-piece,
+.insight-board.pieces-staunton img,
+.settings-preview-board.pieces-staunton .square img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// Both interactive boards use the same captured-pointer states.
+.board,
+.drill-board {
+  [data-grabbable] {
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  &[data-dragging] {
+    overflow: visible;
+    z-index: 6;
+    [data-square] {
+      cursor: grabbing;
+    }
+    [data-lifted] {
+      z-index: 5;
+      img {
+        filter: drop-shadow(0 5px 3px rgba($sage-900, 0.32));
+        will-change: transform;
+      }
+    }
+    [data-drop] {
+      box-shadow: inset 0 0 0 3px rgba($sage-900, 0.5);
+      &.legal {
+        box-shadow: inset 0 0 0 4px $gold-300, inset 0 0 0 5px rgba($sage-900, 0.38);
+      }
+    }
+  }
+}
+
+@include down(md) {
+  .shell:has(.phone-workspace[data-mode="play"]) #toast {
+    width: max-content;
+    bottom: calc(90px + env(safe-area-inset-bottom));
+    @media (max-height: 700px) {
+      bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+// Play keeps both players and the board together. The move list takes the
+// remaining panel space, so a coach message cannot push a rank off screen.
+.shell main .workspace[data-mode="play"] {
+  .player {
+    gap: 9px;
+    > div {
+      min-width: 0;
+    }
+    strong, small {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    strong {
+      font-size: $fs-base;
+      font-weight: 750;
+    }
+    small {
+      color: $sage-600;
+      font-size: $fs-xs;
+    }
+  }
+  .player-avatar {
+    flex: none;
+    border-radius: 9px;
+  }
+  .board-wrap {
+    padding-left: 0;
+    > svg {
+      left: 0;
+      width: 100%;
+    }
+  }
+  &.phone-workspace {
+    --table-ink: #{$lobby-ink};
+    --table-detail: #{$sage-600};
+    --table-active: #{$forest};
+    --table-on-active: #{$white};
+    --table-line: #{$lobby-line};
+    --table-dock: #{$neutral-50};
+    --table-pressed: #{rgba($forest, 0.1)};
+    overflow-x: clip;
+    &[data-dark] {
+      --table-ink: #{$rail-ink};
+      --table-detail: #{$sage-300};
+      --table-active: #{$sage-200};
+      --table-on-active: #{$sage-900};
+      --table-line: #{rgba($sage-200, 0.13)};
+      --table-dock: #{$charcoal};
+      --table-pressed: #{rgba($sage-200, 0.12)};
+      background: $charcoal;
+      .player-avatar:not(.portrait) {
+        border-color: transparent;
+      }
+      .dark-piece {
+        background: $sage-300;
+      }
+      .player-lead {
+        color: $sage-200;
+      }
+      .phone-say {
+        color: $lobby-ink;
+      }
+    }
+    .phone-head, .phone-head h1, .phone-icon-button, .player strong {
+      color: var(--table-ink);
+    }
+    .phone-icon-button:active {
+      background: var(--table-pressed);
+    }
+    .player small {
+      color: var(--table-detail);
+    }
+    .player-avatar.portrait {
+      border-radius: 50%;
+    }
+    // Keep the board fixed during replies. Long descriptions can scroll in
+    // their own space and small screens put the speaker after the moves.
+    .phone-talk {
+      flex: none;
+      overscroll-behavior: contain;
+      height: clamp(46px, (var(--app-vh) - 100vw) / 2 - 105px - env(safe-area-inset-bottom), 174px);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-inline: 14px;
+      scrollbar-width: thin;
+      > * {
+        flex: none;
+        margin-block: auto;
+      }
+      .coach-rook {
+        border: 0;
+        padding: 2px 0;
+        gap: 10px;
+        img {
+          width: 54px;
+          height: 54px;
+        }
+      }
+      .opponent-line {
+        align-self: flex-start;
+        margin-bottom: 3px;
+        background: $neutral-50;
+        border: 1px solid $lobby-line;
+        border-radius: 17px 17px 17px 4px;
+        color: $lobby-ink;
+        font-size: $fs-base;
+        font-weight: 650;
+        line-height: 1.35;
+        padding: 10px 14px;
+      }
+      @media (orientation: portrait) and (min-aspect-ratio: 3/5), (orientation: portrait) and (max-height: 620px) {
+        order: 1;
+        height: auto;
+        padding-block: 6px;
+      }
+      @media (orientation: landscape) {
+        height: 58px;
+      }
+    }
+    .phone-head {
+      padding: 4px 8px;
+    }
+    .phone-board {
+      padding: 0;
+      @media (orientation: portrait) {
+        max-width: max(280px, var(--app-vh) - 235px - env(safe-area-inset-bottom));
+        align-self: center;
+      }
+      .board {
+        border-radius: 0;
+      }
+    }
+    .player {
+      padding: 6px 12px;
+    }
+    .phone-moves {
+      padding: 6px 8px;
+      border-top: 1px solid var(--table-line);
+    }
+    .phone-say {
+      padding-block: 6px;
+      &:empty {
+        display: none;
+      }
+    }
+    .phone-dock {
+      order: 2;
+      padding-inline: 6px;
+      border-top: 1px solid var(--table-line);
+      background: var(--table-dock);
+      gap: 2px;
+    }
+    .move-strip.empty {
+      font-size: $fs-xs;
+      font-weight: 600;
+      justify-content: center;
+      color: var(--table-detail);
+    }
+    .phone-action, .phone-moves button {
+      color: var(--table-ink);
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: none;
+      transition: none;
+      &:active:not(:disabled) {
+        background: var(--table-pressed);
+        transform: scale(0.96);
+      }
+    }
+    .phone-action {
+      font-weight: 700;
+      gap: 5px;
+      overflow-wrap: anywhere;
+      svg {
+        width: 23px;
+        height: 23px;
+        stroke-width: 1.9;
+      }
+      &.danger {
+        color: $white;
+        background: $red-600;
+      }
+    }
+    .move-strip button {
+      font-weight: 700;
+      font-size: $fs-md;
+      border-radius: 8px;
+      .move-strip-number {
+        color: var(--table-detail);
+      }
+      &[aria-current="step"] {
+        background: var(--table-active);
+        color: var(--table-on-active);
+        .move-strip-number {
+          color: inherit;
+        }
+      }
+    }
+    @media (max-height: 760px) {
+      @media (orientation: portrait) and (min-height: 621px) and (max-aspect-ratio: 3/5) {
+        .phone-talk {
+          height: clamp(46px, var(--app-vh) - 100vw - 248px - env(safe-area-inset-bottom), 88px);
+        }
+      }
+      .player-avatar.portrait {
+        width: 36px;
+        height: 36px;
+      }
+      .phone-dock {
+        padding-top: 6px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      }
+      .phone-action {
+        gap: 3px;
+        min-height: 48px;
+        padding-block: 2px;
+      }
+      .phone-say {
+        padding-block: 4px;
+      }
+      .phone-moves, .player {
+        padding-block: 2px;
+      }
+      .player {
+        line-height: 1.15;
+      }
+      .phone-head {
+        padding-block: 0;
+      }
+      .phone-talk .coach-rook img {
+        height: 38px;
+        width: 38px;
+      }
+    }
+  }
+}
+
+#table-preferences {
+  max-width: min(94vw, 390px);
+  width: 100%;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 0;
+  border-radius: 22px;
+  color: $lobby-ink;
+  background: $neutral-50;
+  &::backdrop {
+    background: rgba($charcoal, 0.6);
+  }
+  h2 {
+    margin: 0 0 18px;
+    font-size: $fs-xl;
+  }
+  fieldset {
+    padding: 0;
+    border: 0;
+    margin: 0 0 10px;
+  }
+  label, legend {
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+  .sound-choices {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 10px;
+      background: $sage-100;
+      border: 0;
+      color: $lobby-ink;
+      font-size: $fs-md;
+      font-weight: 700;
+      &[aria-pressed="true"] {
+        background: $forest;
+        color: $white;
+      }
+    }
+  }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    gap: 8px;
+    border-top: 1px solid $lobby-line;
+    input {
+      width: 22px;
+      height: 22px;
+      accent-color: $forest;
+    }
+    select {
+      max-width: 55%;
+      height: 44px;
+      font-size: $fs-lg;
+    }
+  }
+  .button {
+    margin-top: 12px;
+    min-height: 46px;
+    width: 100%;
+  }
+}
+
+@include up(md) {
+  .shell main:has(.workspace[data-mode="play"]) {
+    --play-header: 68px;
+    &:has(.rail-menubar) {
+      --play-header: 121px;
+    }
+    .topbar {
+      height: 58px;
+      margin-bottom: 10px;
+    }
+    .workspace[data-mode="play"] {
+      --play-size: max(240px, var(--app-vh) - var(--play-header) - 149px);
+      grid-template-columns: minmax(0, var(--play-size)) clamp(292px, 26vw, 490px);
+      max-width: none;
+      padding: 0;
+      .player {
+        margin: 0;
+        height: 46px;
+        zoom: 1;
+      }
+      .playback {
+        margin: 4px 0 0;
+        padding: 3px 10px;
+        gap: 4px;
+        border-radius: 10px;
+        background: $white;
+        button {
+          min-width: 34px;
+          height: 36px;
+        }
+      }
+      .analysis-panel {
+        display: flex;
+        flex-direction: column;
+        contain: size;
+        overflow-y: auto;
+        > * {
+          flex: none;
+        }
+        .panel-moves {
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 145px;
+          .move-list {
+            flex: 1;
+            min-height: 0;
+            height: auto;
+            overflow-y: auto;
+          }
+        }
+      }
+      .board-footnote {
+        margin: 0;
+        padding: 12px 18px;
+        background: $sage-50;
+        border-bottom: 1px solid var(--line);
+        color: $forest;
+        font-size: $fs-md;
+        font-weight: 750;
+        > span {
+          display: flex;
+        }
+        .online-dot {
+          width: 8px;
+          height: 8px;
+        }
+      }
+      .planning-toolbar {
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 10px 14px;
+        border-top: 1px solid var(--line);
+        select {
+          flex: 1;
+          min-width: 90px;
+        }
+      }
+    }
+  }
+}
+
+@include down(lg) {
+  @media (orientation: portrait) {
+    .shell main:has(.workspace[data-mode="play"]) .workspace[data-mode="play"]:not(.phone-workspace) {
+      grid-template-columns: minmax(0, var(--play-size));
+      .analysis-panel {
+        contain: none;
+        .panel-moves .move-list {
+          flex: none;
+          height: 220px;
+        }
+      }
+    }
+  }
+}
+
+// On a sideways phone put the controls next to the board.
+@media (orientation: landscape) and (max-height: 520px) {
+  .shell main .workspace.phone-workspace[data-mode="play"] {
+    display: grid;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    grid-template-columns: minmax(0, var(--app-vh)) minmax(230px, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    .phone-board {
+      grid-row: 1 / 9;
+      position: sticky;
+      top: 0;
+      grid-column: 1;
+      align-self: center;
+    }
+    > :not(.phone-board) {
+      grid-column: 2;
+    }
+    .phone-dock {
+      align-self: end;
+      grid-row: 8;
+      position: static;
+    }
+  }
+  @include up(md) {
+    .shell main:has(.workspace[data-mode="play"]) {
+      .rail-menubar {
+        float: left;
+        border: 0;
+        padding-right: 12px;
+      }
+      .topbar {
+        height: 52px;
+        margin-bottom: 4px;
+      }
+      .workspace[data-mode="play"] {
+        --play-size: calc(var(--app-vh) - 62px);
+        grid-template-columns: minmax(0, var(--play-size)) minmax(300px, 420px);
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        row-gap: 0;
+        height: var(--play-size);
+        .board-column {
+          display: contents;
+        }
+        .board-wrap {
+          grid-row: 1 / 5;
+        }
+        .player {
+          height: 41px;
+        }
+        .playback {
+          margin: 0 0 4px;
+          button {
+            min-width: 25px;
+          }
+        }
+        .analysis-panel {
+          grid-column: 2;
+          .board-footnote {
+            padding-block: 6px;
+          }
+          .coach-rook {
+            padding-block: 5px;
+            img {
+              width: 44px;
+              height: 44px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

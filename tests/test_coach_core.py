@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
+from torre import translations
 from torre.learning import achievements
 from torre.coaching import coach_focus
 from torre.coaching import coach_home
@@ -208,7 +209,7 @@ class GeneratedLessonTests(unittest.TestCase):
 
     def test_every_word_the_coach_says_is_recorded(self):
         slug = coach_lessons.ensure_game(self.data, '1', coach_ledger.scan_games(self.data)['1'])
-        for lang in ('en', 'es'):
+        for lang in translations.LANGS:
             with self.subTest(lang=lang):
                 recorded = set(narrate.all_lines(lang))
                 lesson = coach_lessons.render(self.data, slug, lang)

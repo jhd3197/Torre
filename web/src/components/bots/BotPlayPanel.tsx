@@ -1,20 +1,24 @@
 // The lobby's play panel: the chosen bot large, how it plays, and the game setup with Start. Event bots
 // that are locked (a coming event, or one that ended before you beat them) say when they are back.
 import { useEffect, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { botPicture, coachRating, isPlayable, type Bot } from '../../data/bots';
 import { legendVenue } from '../../data/legends';
 import type { BotCollection } from '../../data/collections';
 import { api } from '../../lib/api';
 import { START_FEN } from '../../lib/format';
+import { botGamesPath } from '../../lib/routes';
 import { loadStars } from '../../lib/stars';
-import { LEVELS, PHASE_ELO_RANGE, PHASES, savePlay, type PhaseElo } from '../../lib/storage';
+import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, savePlay, type PhaseElo } from '../../lib/storage';
 import { useEngines, useGameData } from '../../state/AppData';
 import type { MasterInfo } from '../../types';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
+import { RivalOptions } from './Rivalry';
+import { adaptiveRating, meetings, requiredStars, type RivalMode } from '../../lib/rivalry';
 import { daysUntil } from './EventClock';
+import { sanText } from '../../lib/notation';
 
 type Side = 'White' | 'Black' | 'Random';
 const BOOK_OPTIONS = ['none', 'repertoire', 'drill'] as const;
@@ -43,20 +47,24 @@ interface PanelProps {
 export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: PanelProps) {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
-  const { games, engineAvailable } = useGameData();
+  const { archive, engineAvailable } = useGameData();
   const { loaded, installed: installedIds } = useEngines();
   // undefined while the registry loads, so Stockfish keeps its old always-playable behavior.
   const installed = loaded ? installedIds : undefined;
-  const rating = Number(games.find(g => g.user_rating)?.user_rating) || null;
+  const rating = Number(archive.rated[0]?.user_rating) || null;
   const [color, setColor] = useState<Side>('White');
   const [byPhase, setByPhase] = useState(false);
   const [phaseElo, setPhaseElo] = useState<PhaseElo | null>(null);
+  const [choice, setChoice] = useState<{ id: string; mode: RivalMode }>();
   useEffect(() => setPhaseElo(null), [bot.id]);
 
+  const unfinished = resumablePlay();
   const playableBot = isPlayable(bot, installed);
   const playable = !lock && playableBot && (bot.engineId && bot.engineId !== 'stockfish' ? true : engineAvailable);
-  const elo = bot.coach ? coachRating(rating) : bot.elo;
   const stars = loadStars()[starsKey(bot, level, collection)] ?? 0;
+  const rival = !!bot.avatar && !bot.coach && collection?.kind !== 'season' && !bot.engineId && !bot.masterId;
+  const mode = rival && choice?.id === bot.id && stars >= requiredStars[choice.mode] ? choice.mode : 'classic';
+  const elo = bot.coach ? coachRating(rating) : mode === 'adaptive' ? adaptiveRating(bot.elo, meetings(bot.id)) : bot.elo;
   // A strength per phase needs a bot that plays at a rating: not Stockfish's skill levels, not a model.
   const phaseable = bot.id !== 'sf18' && !bot.modelId && bot.elo > 0 && playableBot;
   const phases: PhaseElo = phaseElo ?? { opening: elo, middlegame: elo, endgame: elo };
@@ -74,9 +82,10 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
       ...(bot.avatar || otherEngine || bot.masterId ? { botId: bot.id } : {}),
       ...(bot.masterId ? { masterId: bot.masterId, elo: bot.elo, botName: bot.name } : {}),
       ...(bot.avatar ? { elo, botName: bot.name } : {}),
+      ...(mode !== 'classic' ? { rivalMode: mode } : {}),
       ...(otherEngine ? { engineId: otherEngine, botName: bot.name } : {}),
       ...(bot.modelId ? { modelId: bot.modelId } : {}), ...(bot.nodes ? { nodes: bot.nodes } : {}),
-      ...(phaseable && byPhase ? { phaseElo: phases } : {}), ...(bot.coach ? { coached: true } : {}),
+      ...(phaseable && byPhase && mode !== 'adaptive' ? { phaseElo: phases } : {}), ...(bot.coach ? { coached: true } : {}),
       // An event bot plays in its costume; a win while the event is on keeps it.
       ...(bot.outfit && bot.avatar ? { outfit: bot.avatar } : {}), ...(season?.status === 'live' ? { event: season.id } : {}),
       ...(bot.regular ? { costume: bot.name } : {}),
@@ -119,16 +128,18 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
             <label className="bot-field-label">{t('lobby.engineStrength')}</label>
             <Segments className="bots-segments bot-levels">{LEVELS.map(l => <Pill key={l} active={level === l} onClick={() => onLevel(l)}>{l}</Pill>)}</Segments>
           </>}
-          <label className="bot-field-label">{t('lobby.timeControl')}</label>
-          <Segments>{['10+0', '5+0', '25+10', '∞'].map(time => (
-            <Pill key={time} active={time === '∞'} disabled={time !== '∞'} title={time === '∞' ? undefined : t('lobby.timedNotConnected')}>{time}</Pill>
-          ))}</Segments>
+          <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>
           <Segments>{(['White', 'Black', 'Random'] as Side[]).map(side => <Pill key={side} active={color === side} onClick={() => setColor(side)}>{t(`lobby.sides.${side}`)}</Pill>)}</Segments>
+          {rival && <RivalOptions id={bot.id} mode={mode} stars={stars} onChange={value => setChoice({ id: bot.id, mode: value })} />}
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
           {!playable && <p className="bot-preview-note">{playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
+          {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
+            {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')}</button>
+          </div>}
           <button type="button" className="bots-button solid bot-start" disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</button>
           {!playableBot && <button type="button" className="bot-stockfish-link" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.chooseStockfish')}</button>}
+          {playableBot && <Link className="bot-games-link" to={botGamesPath(bot.id)}>{t('lobby.history', { name: bot.name })}</Link>}
           <details className="bot-more">
             <summary>{t('bots.panel.more')}</summary>
             <p className="bot-desc">{bot.desc}</p>
@@ -144,7 +155,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
             <Segments>{BOOK_OPTIONS.map((option, index) => (
               <Pill key={option} active={index === 0} disabled={index > 0} title={index ? t('lobby.openingNotConnected') : undefined}>{t(`lobby.openings.${option}`)}</Pill>
             ))}</Segments>
-            {phaseable && <>
+            {phaseable && mode !== 'adaptive' && <>
               <label className="bot-field-label">{t('lobby.strengthByPhase')}</label>
               <Segments>
                 <Pill active={!byPhase} onClick={() => setByPhase(false)}>{t('lobby.sameStrength', { elo })}</Pill>
@@ -174,12 +185,12 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
 export function BotTraining({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('play');
   const navigate = useNavigate();
-  const { games } = useGameData();
+  const { archive } = useGameData();
   return (
     <aside id="bot-setup" className="bot-panel bot-training" aria-label={t('lobby.trainBot')}>
       <div className="bot-panel-title"><strong>{t('lobby.trainBot')}</strong><button type="button" className="bots-button" onClick={onClose}>{t('lobby.close')}</button></div>
       <p>{t('lobby.trainingIntro')}</p>
-      <div className="bot-training-source"><Trans t={t} i18nKey="lobby.trainingSource" count={games.length} components={{ strong: <strong /> }} /></div>
+      <div className="bot-training-source"><Trans t={t} i18nKey="lobby.trainingSource" count={archive.total} components={{ strong: <strong /> }} /></div>
       <p>{t('lobby.trainingNote')}</p>
       <button type="button" className="bots-button solid" disabled>{t('lobby.trainingNotConnected')}</button>
       <button type="button" className="bots-button" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.playStockfishInstead')}</button>
@@ -210,7 +221,7 @@ function LegendRecord({ master }: { master: MasterInfo }) {
           <i><b className={`record-${kind}`} style={{ width: `${Math.round(count / decided * 100)}%` }} /></i><small>{Math.round(count / decided * 100)}%</small></div>
       ))}
       <p className="legend-openings">{profile
-        ? <>{t('legend.favourite')} <b>{profile.openings?.white.map(([san, share]) => `1.${san} ${share}%`).join(' · ')}</b></>
+        ? <>{t('legend.favourite')} <b>{profile.openings?.white.map(([san, share]) => `1.${sanText(san)} ${share}%`).join(' · ')}</b></>
         : failed ? t('legend.unreadable') : t('legend.reading', { count: master.games, games: master.games.toLocaleString() })}</p>
     </div>
   );

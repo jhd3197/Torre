@@ -1,0 +1,55 @@
+{
+ "title": "Peões dobrados e atrasados",
+ "summary": "Dois peões na mesma coluna e um peão deixado para trás pelos vizinhos. Aprenda por que eles são fracos e como atacá-los.",
+ "unit": "Estrutura de peões",
+ "steps": [
+  {
+   "id": "doubled",
+   "title": "Peões dobrados",
+   "text": "O bispo branco capturou o cavalo em c6 e as pretas recapturaram com o peão da coluna b. Agora elas têm dois peões na coluna c: são peões dobrados. Eles não se protegem, o de trás fica preso atrás do da frente, e juntos valem menos que dois peões saudáveis. Peões dobrados nem sempre são ruins: aqui as pretas ganharam em troca o par de bispos e a coluna b semiaberta. Mas, em um final, a fraqueza costuma aparecer.",
+   "narration": "Está vendo os dois peões pretos empilhados na coluna c? São peões dobrados. Um não defende o outro, e o de trás fica preso atrás do da frente. As pretas ganharam o par de bispos em troca, mas em um final os peões dobrados costumam custar caro."
+  },
+  {
+   "id": "doubled-ending",
+   "title": "Dois peões saudáveis vencem dois dobrados",
+   "prompt": "O número de peões é igual, mas os das pretas estão dobrados. Encontre o único plano que ganha.",
+   "hint": "Use seu peão da coluna h para paralisar os dois peões pretos da coluna g antes que eles se organizem.",
+   "success": "Com o peão em h5, os peões dobrados das pretas ficam paralisados: nenhum dos dois consegue progredir, e o rei branco está livre para ir atrás deles. Qualquer lance mais lento deixa as pretas se organizarem e segurarem a posição.",
+   "narration": "Dois peões para cada lado, mas os das pretas estão dobrados. Avance seu peão da coluna h para travar os dois de uma vez. Paralisados, eles valem menos que seus dois peões saudáveis."
+  },
+  {
+   "id": "backward",
+   "title": "O peão atrasado",
+   "text": "O peão preto em d6 é um peão atrasado. O vizinho em e5 já avançou e não há peão na coluna c, então nenhum peão poderá defendê-lo. Ele também não consegue avançar para d5 com segurança, porque o cavalo branco e o peão em e4 controlam essa casa. Além disso, está em uma coluna semiaberta, bem na frente da torre branca. A casa d5, na frente dele, é um buraco que as peças brancas podem usar.",
+   "narration": "Agora conheça o peão atrasado em d6. Os vizinhos o deixaram para trás, então nenhum peão pode protegê-lo, e ele não pode avançar porque as brancas controlam d5. Está preso em uma coluna semiaberta, bem na mira da torre."
+  },
+  {
+   "id": "hit-the-backward-pawn",
+   "title": "Todos contra ele",
+   "prompt": "Traga mais um atacante contra o peão atrasado e capture-o.",
+   "hint": "A torre já ataca d6. Que salto de cavalo ataca o peão pela segunda vez, e a7 também?",
+   "success": "O cavalo em b5 atacou d6 e a7 ao mesmo tempo. O peão em d6 tinha só um defensor contra dois atacantes, e caiu.",
+   "narration": "A torre já está de olho no peão atrasado. Traga o cavalo para que ele seja atacado duas vezes. Como nenhum peão pode vir ajudar, ele cai."
+  },
+  {
+   "id": "why-weak",
+   "title": "Teste o que aprendeu",
+   "question": "O que faz de um peão atrasado um bom alvo?",
+   "options": [
+    {
+     "text": "Nenhum peão pode defendê-lo, e a casa na frente dele é um posto seguro para as peças inimigas",
+     "why": "Por isso quem defende precisa deixar peças presas à defesa dele, enquanto quem ataca ganha uma ótima casa para ocupar."
+    },
+    {
+     "text": "Está longe do próprio rei",
+     "why": "A distância do rei não tem nada a ver com isso. O problema é a estrutura de peões ao redor dele."
+    },
+    {
+     "text": "Pode ser capturado en passant",
+     "why": "O en passant só é possível logo depois que um peão avança duas casas. Não é isso que torna um peão atrasado."
+    }
+   ],
+   "narration": "Última pergunta. Por que os jogadores fortes adoram atacar peões atrasados? Pense em quem pode defendê-lo e em quem pode usar a casa na frente dele. Muito bem!"
+  }
+ ]
+}

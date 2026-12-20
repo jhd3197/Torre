@@ -119,11 +119,57 @@ describe('Insights', () => {
     expect(await screen.findByRole('heading', { name: 'Your moves' })).toBeInTheDocument();
     expect(screen.getByText('39 analyzed moves')).toBeInTheDocument();
     expect(screen.getByText(/Updated ratings: 20 of 39 moves/)).toBeInTheDocument();
-    const tiles = document.querySelectorAll('.quality-tile');
-    expect(tiles).toHaveLength(11);
-    expect([...tiles].reduce((sum, tile) => sum + Number(tile.querySelector('strong')!.textContent), 0)).toBe(39);
-    expect(document.querySelector('.q-great img')).toHaveAttribute('src', 'art/grades/icon/great.webp');
-    expect(document.querySelector('.q-book img')).toHaveAttribute('src', 'art/grades/icon/book.webp');
+    const rows = document.querySelectorAll('.coach-moves-legend button');
+    expect([...rows].map(row => Number(row.querySelector('b')!.textContent))).toEqual([8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1]);
+    expect(screen.getByRole('button', { name: /^Great / }).querySelector('img')).toHaveAttribute('src', 'art/grades/icon/great.webp');
+    expect(screen.getByRole('button', { name: /^Book / }).querySelector('img')).toHaveAttribute('src', 'art/grades/icon/book.webp');
+  });
+
+  test('Insights opens saved examples at the played move without running analysis', async () => {
+    const server = fakeServer();
+    server.on('api/insights', () => insights({ grades: { greedy: 1 } }));
+    server.on(/^api\/insights\/moves/, () => ({
+      total: 1, offset: 0, limit: 5, examples: [{
+        id: 'first', ply: 9, number: 5, color: 'white', san: 'Nxd4', opponent: 'Rival', date: '2026.09.04',
+        reason: 'check', piece: 'pawn', before: { fen: START }, played: { fen: START, san: 'Nxd4', uci: 'f3d4' },
+        reply: { fen: START, san: 'Qa5+', uci: 'd8a5' },
+      }],
+    }));
+    const { location } = renderAt('/insights');
+    fireEvent.click(await screen.findByRole('button', { name: /^Greedy / }));
+    expect(await screen.findByText(/took their pawn on d4/)).toHaveTextContent('Qa5+');
+    expect(location().search).toContain('grade=greedy');
+    expect(screen.getByRole('dialog').querySelector('a')).toHaveAttribute('href', '/games/first/9');
+    expect(server.calls.some(call => ['api/engine', 'api/review', 'api/analysis/start'].includes(call.path))).toBe(false);
+  });
+
+  test('blunders opens the move itself and offers another try at the game’s mistakes', async () => {
+    const move = { id: 'A', ply: 5, fen: START, san: 'Nd4', cpl: 200, move_number: 3, date: '2026.01.01', opp: 'Rival' };
+    fakeServer().on('api/insights', () => insights({ worstBlunders: [
+      move, { ...move, id: 'B', cpl: 160, date: '2026.02.01' },
+    ] }));
+    renderAt('/coach/progress/blunders');
+    const links = () => screen.getAllByRole('link', { name: 'Review played move' });
+    const sort = await screen.findByRole('combobox', { name: 'Sort mistakes' });
+    expect(links()[0]).toHaveAttribute('href', '/games/A/5');
+    fireEvent.change(sort, { target: { value: 'recent' } });
+    expect(links()[0]).toHaveAttribute('href', '/games/B/5');
+    expect(screen.getAllByRole('link', { name: 'Learn from this game' })[0]).toHaveAttribute('href', '/train/mistakes/B');
+  });
+
+  test('an opening keeps its rank and selected side through exploration', async () => {
+    const opening = { eco: 'B01', name: 'Scandinavian', games: 8, color: 'white', winrate: 75,
+      w: 6, d: 0, l: 2, fen: START, line: 'e4 d5', acpl: 42, analyzed: 8, recent: [] };
+    fakeServer().on('api/insights', () => insights({ openings: [
+      opening, { ...opening, name: 'Italian', eco: 'C50', games: 4, winrate: 25, color: 'black' },
+    ] }));
+    const { location } = renderAt('/insights/openings');
+    fireEvent.change(await screen.findByRole('combobox', { name: 'Sort openings' }), { target: { value: 'weak' } });
+    const first = document.querySelector('summary')!;
+    expect(first).toHaveTextContent('Italian');
+    fireEvent.click(first);
+    expect(first.parentElement).toHaveAttribute('open');
+    expect(location().search).toContain('opening=C50-black');
   });
 
   test('each section has its own URL', async () => {

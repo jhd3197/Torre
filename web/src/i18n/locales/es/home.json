@@ -1,6 +1,7 @@
 {
  "label": "Qué hacer ahora mismo",
  "hero": {
+  "resumeStep": "Continuar en el paso {{step}} de {{total}}",
   "label": "Continúa tu camino",
   "failedTitle": "El mapa de la historia no está disponible.",
   "failedText": "Tu progreso está a salvo. Intenta abrir el mapa directamente.",
@@ -25,6 +26,13 @@
   }
  },
  "practice": {
+  "remember": "Una posición de tu práctica",
+  "recall": "¿Puedes resolverla sin ayuda esta vez?",
+  "reviewOne": "Volver a intentarlo",
+  "returnLesson": "Continuar con {{title}}",
+  "returnStep": "Retoma el paso {{step}} de {{total}}",
+  "again": "¿Listo para otro reto?",
+  "fresh": "Prueba otra posición de {{theme}}",
   "puzzles": {
    "title": "Problemas",
    "rating": "Puntuación {{rating}}",

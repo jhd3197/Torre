@@ -1,0 +1,62 @@
+{
+ "title": "Rei e peão contra rei",
+ "summary": "O final mais básico de todos: quando um peão ganha, quando só empata e por que o peão de torre é especial.",
+ "steps": [
+  {
+   "id": "king-in-front",
+   "title": "O rei vai na frente",
+   "text": "Com um único peão, quem trabalha é o rei, e o peão vai atrás. Aqui o rei branco está na sexta fileira, bem na frente do seu peão, e controla as casas por onde ele precisa passar. Assim as brancas ganham, não importa de quem seja a vez. Já um peão que avança na frente do próprio rei é fácil de parar.",
+   "narration": "Um peão contra um rei sozinho. A regra de ouro: o rei vai na frente e o peão vai atrás. Com o rei branco plantado na frente do peão, na sexta fileira, a vitória é certa, não importa de quem seja a vez."
+  },
+  {
+   "id": "step-in-front",
+   "title": "Vá para a frente",
+   "prompt": "Só um lance ganha. Coloque seu rei na frente do peão.",
+   "hint": "A casa bem na frente do peão está livre, e ao ocupá-la você também ganha a oposição.",
+   "success": "Rei para e5. Seu rei fica na frente do peão e cara a cara com o rei preto. As pretas precisam ceder, e seu rei sobe até a sexta fileira. Se você avançasse o peão, o rei preto o bloquearia e a partida terminaria empatada.",
+   "narration": "Sua vez. Um lance ganha, todos os outros empatam. Coloque seu rei na frente do peão, cara a cara com o rei preto, e as pretas vão ter que ceder."
+  },
+  {
+   "id": "rook-pawn",
+   "title": "O peão de torre é diferente",
+   "text": "Um peão na coluna a ou na coluna h se chama peão de torre, e ele tem um defeito: o canto. Quando o rei defensor chega ao canto na frente do peão, não há como tirá-lo de lá, porque o rei atacante não tem casas do outro lado do peão para dar a volta. Veja a demonstração lance a lance: ela termina em afogamento.",
+   "narration": "Agora conheça a exceção. Um peão na borda do tabuleiro se chama peão de torre. Se o rei defensor entra no canto na frente dele, ninguém mais o tira de lá. O peão avança. [move] O rei espera em b8. [move] O peão dá xeque. [move] De volta ao canto. [move] E rei para a6 deixa as pretas sem nenhum lance. [move] Afogamento."
+  },
+  {
+   "id": "run-to-the-corner",
+   "title": "Corra para o canto",
+   "prompt": "Você joga com as pretas. Salve a partida indo para o canto.",
+   "hint": "O canto é a8. Seu rei precisa chegar à casa c8 antes que o rei branco consiga impedir.",
+   "success": "Rei para d7 e depois c8. Seu rei entra na região do canto, e dali as brancas nunca conseguem tirá-lo. Qualquer outro primeiro lance seria lento demais.",
+   "narration": "Agora é você quem defende. O empate está esperando no canto, mas só um caminho chega a tempo. Vá para c8 e você estará a salvo."
+  },
+  {
+   "id": "shut-the-door",
+   "title": "Feche a porta",
+   "prompt": "Agora você joga com as brancas. Não deixe o rei preto chegar ao canto.",
+   "hint": "O rei preto quer c8. Que lance de rei tira essa casa dele?",
+   "success": "Rei para b7 controla c8 e c7. O rei preto fica trancado fora do canto, e o peão caminha tranquilo até a promoção. Qualquer outro lance deixa as pretas chegarem a c8 e empatarem.",
+   "narration": "Troque de lado. O rei preto está correndo para o canto. Use seu rei como uma porta e feche na cara dele."
+  },
+  {
+   "id": "which-draws",
+   "title": "Teste o que aprendeu",
+   "question": "O rei preto chegou ao canto na frente do peão de torre das brancas. Qual é o resultado com o melhor jogo dos dois lados?",
+   "options": [
+    {
+     "text": "Empate",
+     "why": "O rei defensor não pode ser expulso do canto. Ou as brancas o deixam sair, ou ele fica afogado."
+    },
+    {
+     "text": "As brancas ganham aproximando o rei",
+     "why": "O rei branco não tem como dar a volta no peão na borda. Ele só consegue tirar casas até o rei preto ficar afogado."
+    },
+    {
+     "text": "As brancas ganham avançando o peão já",
+     "why": "O peão chega à sétima fileira e fica preso na frente do rei preto, ou a posição é de afogamento."
+    }
+   ],
+   "narration": "Última pergunta. O rei defensor chegou ao canto na frente de um peão de torre. Qual é o resultado? Guarde bem essa, ela vai salvar muitos meios pontos seus. Você jogou muito bem hoje!"
+  }
+ ]
+}

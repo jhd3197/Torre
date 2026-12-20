@@ -1,0 +1,83 @@
+{
+ "title": "Ataque Fegatello (Fígado Frito)",
+ "summary": "Na Defesa dos Dois Cavalos, uma recaptura natural permite que as brancas sacrifiquem um cavalo em f7 e arrastem o rei preto para campo aberto.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "knight-to-g5",
+   "title": "Cavalo em g5",
+   "text": "Esta é a Defesa dos Dois Cavalos. O cavalo branco salta para g5 e se junta ao bispo no ataque a f7. A melhor resposta das pretas é avançar o peão para d5, bloqueando a diagonal do bispo, e as brancas capturam esse peão.",
+   "narration": "Esta é a Defesa dos Dois Cavalos. O cavalo branco salta para g5 e se junta ao bispo contra f7. [move] As pretas bloqueiam com o peão em d5. [move] E as brancas capturam. [move]"
+  },
+  {
+   "id": "the-wrong-recapture",
+   "title": "O erro natural",
+   "text": "Recapturar em d5 com o cavalo parece óbvio, mas abre caminho para um sacrifício famoso. O cavalo branco captura em f7, atacando a dama e a torre, e o rei preto precisa capturá-lo e sair do abrigo. As brancas também têm aqui um lance forte e mais tranquilo, o peão para d4, mas é do sacrifício que todo mundo se lembra.",
+   "narration": "Capturar em d5 com o cavalo parece natural. [move] Mas isso permite uma ideia maluca. As brancas sacrificam o cavalo em f7! [move] O rei preto tem que sair para capturá-lo. [move] Agora começa a caçada."
+  },
+  {
+   "id": "chase-the-king",
+   "title": "Persiga o rei",
+   "prompt": "Você está com um cavalo a menos, mas o rei preto está exposto. Mantenha a pressão.",
+   "afterReply": "O rei protege d5. Traga mais um atacante da primeira fileira.",
+   "nudge": "Encontre a diagonal que leva ao cavalo de d5.",
+   "hint": "Leve a dama para a coluna f, em uma casa de onde ela também ataque d5.",
+   "success": "A dama em f3 dá xeque e obriga o rei a ir para e6, para continuar defendendo d5. O cavalo em c3 é o terceiro atacante do cavalo preto, que o seu bispo está cravando contra o rei.",
+   "narration": "Você entregou um cavalo, então cada lance precisa doer. Dê xeque e ataque o cavalo de d5 ao mesmo tempo. Depois, traga mais uma peça para atacá-lo."
+  },
+  {
+   "id": "punish-the-retreat",
+   "title": "Se o rei voltar para casa",
+   "prompt": "O rei preto voltou para e8 em vez de proteger d5. Aproveite.",
+   "hint": "Qual peça preta ficou sem defesa quando o rei voltou?",
+   "success": "O bispo captura em d5, recupera o cavalo e volta a mirar f7. Você tem um peão a mais, as pretas não podem mais rocar e o seu ataque continua.",
+   "narration": "Desta vez, o rei preto tentou fugir para casa. Mas ele era o único defensor daquele cavalo no centro. Aproveite."
+  },
+  {
+   "id": "the-safe-way",
+   "title": "O caminho seguro das pretas",
+   "text": "As pretas nem precisam recapturar. O cavalo em a5 ataca o bispo de c4. O bispo dá xeque em b5, as pretas bloqueiam com o peão em c6, as brancas capturam e as pretas recapturam. Elas ficam com um peão a menos, mas se desenvolvem rápido e perseguem as peças brancas. É a escolha confiável para as pretas.",
+   "narration": "Este é o caminho seguro para as pretas. Em vez de capturar o peão, o cavalo salta para a5 e ataca o bispo. [move] Bispo em b5, xeque. [move] O peão em c6 bloqueia. [move] As brancas capturam. [move] As pretas recapturam. [move] Elas têm um peão a menos, mas conseguem um desenvolvimento rápido e fácil."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "Capture o peão de d5. Se as pretas não recapturarem com o cavalo, encontre a resposta certa.",
+   "afterReply": "O cavalo em a5 ataca o seu bispo. Dá para o bispo escapar com xeque?",
+   "nudge": "Primeiro, capture. Depois, procure um lance que ganhe tempo: um xeque ou um ataque a uma peça.",
+   "hint": "Se o cavalo saltar para a5, o xeque em b5 salva o seu bispo. Se ele saltar para d4, avance o peão da coluna c para expulsá-lo.",
+   "success": "As pretas escolheram o lance seguro, cavalo em a5. Dê xeque em b5, capture em c6 e recue o bispo para e2. Você fica com um peão a mais. Em troca, as pretas se desenvolvem rápido, então complete o seu desenvolvimento e faça o roque.",
+   "branches": [
+    {
+     "afterReply": "O cavalo foi para d4. Qual peão pode expulsá-lo?",
+     "success": "Cavalo em d4 é uma defesa traiçoeira. O peão em c3 expulsa o cavalo na hora, antes que ele crie problemas. Avançar o peão para d6 também é bom."
+    },
+    {
+     "afterReply": "O cavalo em a5 ataca o seu bispo. Dá para o bispo escapar com xeque?",
+     "success": "As pretas bloquearam o xeque com o bispo. A dama em e2 defende o seu bispo de b5 e ataca o peão de e5. Mantenha o peão a mais e continue desenvolvendo as peças."
+    }
+   ],
+   "narration": "Capture o peão de d5. Veja para onde vai o cavalo preto antes de escolher o próximo lance."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois que as brancas capturam em d5, qual lance mantém as pretas longe de problemas?",
+   "options": [
+    {
+     "text": "Cavalo captura em d5",
+     "why": "Esse é o lance que permite o sacrifício do Fegatello em f7."
+    },
+    {
+     "text": "Cavalo em a5",
+     "why": "Isso mesmo. Ele ataca o bispo e mantém o rei seguro em casa. As pretas entregam um peão em troca de um desenvolvimento rápido."
+    },
+    {
+     "text": "Bispo em c5",
+     "why": "Esse lance ignora a ameaça em f7. As brancas simplesmente capturam em f7 e dão um garfo na dama e na torre."
+    }
+   ],
+   "narration": "Última pergunta. As brancas acabaram de capturar em d5. Qual lance mantém o rei preto seguro? Lembre-se do salto de cavalo que ataca o bispo."
+  }
+ ]
+}

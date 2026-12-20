@@ -1,5 +1,7 @@
 {
  "page": {
+  "jump": "Ir a la siguiente actividad",
+  "return": "Volver al mapa",
   "label": "Historia",
   "loading": "Cargando tu aventura…",
   "title": "Historia",
@@ -17,6 +19,8 @@
   "boss": "Jefe: {{name}}"
  },
  "node": {
+  "resume": "Continuar",
+  "resumeStep": "Paso {{step}} de {{total}}",
   "gauntlet": "Desafío de problemas",
   "boss": "Jefe: {{name}}",
   "minutes": "{{count}} min",
@@ -44,6 +48,7 @@
   "leave": "Salir"
  },
  "boss": {
+  "resume": "Continuar contra {{name}}",
   "unavailable": "El jefe de este capítulo aún no está disponible. El desafío de arriba sí cuenta.",
   "kicker": "{{chapter}} · Jefe",
   "meta": "{{elo}} de valoración · {{kind}}",
@@ -56,6 +61,8 @@
   "note": "La partida se abre en el tablero de Juego. Tu resultado se registra en el momento en que termina, así que regresa aquí después."
  },
  "gauntlet": {
+  "boss": "Desafiar a {{name}}",
+  "retries": "Puedes intentarlo tantas veces como quieras.",
   "noFresh": "No hay más problemas nuevos en los temas de este capítulo. Inténtalo de nuevo más tarde.",
   "cleared": "Desafío superado",
   "clearedBody": "Ya resolviste tres problemas. El jefe de {{chapter}} te espera al final del camino.",
@@ -67,7 +74,7 @@
   "finish": "Termina el desafío",
   "next": "Siguiente problema",
   "tryAgain": "Inténtalo de nuevo.",
-  "notTheMove": "Falso, <strong>✗ {{san}}</strong> no es la jugada en este caso.",
+  "notTheMove": "Falso, <strong>{{san}}</strong> no es la jugada en este caso.",
   "retry": "Reintentar",
   "check": "Jaque",
   "showHint": "Muestra una pista",

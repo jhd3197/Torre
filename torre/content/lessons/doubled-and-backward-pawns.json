@@ -39,7 +39,7 @@
       "fen": "6k1/pp1r1ppp/3p1b2/4p3/4P3/2N5/PPPR1PPP/6K1 w - - 0 1",
       "marks": [["d6"], ["d5"], ["c3", "d5"], ["d2", "d6"]],
       "text": "Black's pawn on d6 is backward. Its neighbour on e5 has moved ahead and there is no c-pawn, so no pawn can ever defend it. It cannot safely step to d5 either, because White's knight and e4 pawn control that square. It also sits on a half-open file, right in front of White's rook. The square d5 in front of it is a hole that White's pieces can use.",
-      "narration": "Now meet the backward pawn on d6. Its neighbours have left it behind, so no pawn can protect it, and it can't move forward because White controls d5. It's stuck on an open file, right in the rook's sights.",
+      "narration": "Now meet the backward pawn on d6. Its neighbours have left it behind, so no pawn can protect it, and it can't move forward because White controls d5. It's stuck on a half-open file, right in the rook's sights.",
       "pose": "alarm"
     },
     {

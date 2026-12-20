@@ -1,4 +1,4 @@
-import { arrowPath, castleMove, center, heat, isCastleGesture, plan, toggleMark } from './boardTools';
+import { arrowPath, castleMove, center, isCastleGesture, placedPieces, plan, toggleMark } from './boardTools';
 
 const board = {
   pieces: { e1: 'K', a1: 'R', h1: 'R', e8: 'k', a8: 'r', h8: 'r' } as Record<string, string>,
@@ -12,6 +12,17 @@ test('both pieces can initiate castling on either side for either color', () => 
     expect(castleMove(board, 'e' + rank, 'a' + rank)).toBe('e' + rank + 'c' + rank);
     expect(castleMove(board, 'a' + rank, 'e' + rank)).toBe('e' + rank + 'c' + rank);
   }
+});
+
+test('pending placements cover captures, en passant, underpromotion and castling without changing the position', () => {
+  expect(placedPieces(board, 'e1c1')).toEqual({ c1: 'K', d1: 'R', h1: 'R', e8: 'k', a8: 'r', h8: 'r' });
+  expect(placedPieces(board, 'e8g8')).toEqual({ e1: 'K', a1: 'R', h1: 'R', g8: 'k', a8: 'r', f8: 'r' });
+  const pieces = { e5: 'P', d5: 'p', a2: 'p', b1: 'R' };
+  const legal = ['e5d6', 'a2b1n', 'b1b5'];
+  expect(placedPieces({ pieces, legal }, 'e5d6')).toEqual({ d6: 'P', a2: 'p', b1: 'R' });
+  expect(placedPieces({ pieces, legal }, 'a2b1n')).toEqual({ e5: 'P', d5: 'p', b1: 'n' });
+  expect(placedPieces({ pieces, legal }, 'a2a1q')).toBe(pieces);
+  expect(pieces.b1).toBe('R');
 });
 
 test('shortcuts cannot bypass the engine legal-move list', () => {
@@ -62,11 +73,4 @@ test('planning uses legal destinations; freeform only relaxes drawing from empty
   expect(plan(b, 'c3', 'e4').allowed).toBe(false);
   expect(plan(b, 'c3', 'e4', true)).toEqual({ allowed: true, kind: 'note' });
   expect(plan(b, 'c3', 'c3').allowed).toBe(true);
-});
-
-test('heat map distinguishes control, contested squares, and no attacks', () => {
-  expect(heat({ white: ['e2'], black: [] }).kind).toBe('white');
-  expect(heat({ white: [], black: ['d5'] }).kind).toBe('black');
-  expect(heat({ white: ['e2'], black: ['d5'] }).kind).toBe('contested');
-  expect(heat({ white: [], black: [] }).kind).toBe('neutral');
 });

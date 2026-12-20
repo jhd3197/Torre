@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import type { BoardState, BookHit, EngineResult, Move } from '../types';
 import type { Phase, PhaseElo } from '../lib/storage';
-import type { AnalysisDepth } from '../lib/settings';
+import { browserEngine, type AnalysisDepth } from '../lib/settings';
 import type { BotStyle } from '../data/botQuirks';
 
 const positionCache = new Map<string, BoardState>();
@@ -27,7 +27,7 @@ export function fetchPosition(initialFen: string, moves: string[], signal?: Abor
   const cached = positionCache.get(key);
   if (cached) return Promise.resolve(cached);
   return api<BoardState>('api/position', { initialFen, moves }, signal).then(board => {
-    remember(positionCache, key, board);
+    if (!signal?.aborted) remember(positionCache, key, board);
     return board;
   });
 }
@@ -42,16 +42,24 @@ export function usePosition(initialFen: string, moves: Move[], enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     const cached = positionCache.get(key);
-    if (cached) { setState({ key, board: cached, error: null }); return; }
+    if (cached) {
+      // Keep the last visible board as the fallback for the next uncached position.
+      setState(s => s.key === key && s.board === cached && s.error === null ? s : { key, board: cached, error: null });
+      return;
+    }
     const controller = new AbortController();
     fetchPosition(initialFen, splitMoves(line), controller.signal)
-      .then(board => setState({ key, board, error: null }))
+      .then(board => { if (!controller.signal.aborted) setState({ key, board, error: null }); })
       .catch(error => { if (!controller.signal.aborted) setState(s => ({ ...s, key, error: (error as Error).message })); });
     return () => controller.abort();
   }, [key, initialFen, line, enabled]);
 
   if (!enabled) return { board: null, current: false, error: null };
-  return { board: state.board, current: state.key === key && !!state.board, error: state.error };
+  // Show a validated move or takeback on the first render, before effects run.
+  const cached = positionCache.get(key);
+  if (cached) return { board: cached, current: true, error: null };
+  const matches = state.key === key;
+  return { board: state.board, current: matches && !!state.board && state.error === null, error: matches ? state.error : null };
 }
 
 export type EngineStatus = 'off' | 'pending' | 'ready' | 'error';
@@ -62,6 +70,7 @@ export type EngineStatus = 'off' | 'pending' | 'ready' | 'error';
  */
 export function useEngine(initialFen: string, moves: Move[], enabled: boolean, delay = 250, engineId = 'stockfish', depth: AnalysisDepth = 'normal') {
   const line = joinMoves(moves);
+  const local = browserEngine.use() && engineId === 'stockfish' && typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined';
   // Lines from a quick or deep search are kept apart; the normal search shares the review's cache.
   const key = engineKeyOf(engineId, initialFen, splitMoves(line)) + (depth === 'normal' ? '' : `|${depth}`);
   const [state, setState] = useState<{ key: string; result: EngineResult | null; status: EngineStatus; error?: string }>(
@@ -69,17 +78,34 @@ export function useEngine(initialFen: string, moves: Move[], enabled: boolean, d
 
   useEffect(() => {
     if (!enabled) { setState({ key, result: null, status: 'off' }); return; }
-    const cached = engineCache.get(key);
+    const liveKey = key + (local ? '|browser' : '|live');
+    const cached = engineCache.get(key) ?? engineCache.get(liveKey);
     if (cached) { setState({ key, result: cached, status: 'ready' }); return; }
     setState({ key, result: null, status: 'pending' });
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      api<EngineResult>('api/engine', { initialFen, moves: splitMoves(line), engineId, ...(depth === 'normal' ? {} : { depth }) }, controller.signal)
-        .then(result => { remember(engineCache, key, result); setState({ key, result, status: 'ready' }); })
+      const search = async () => {
+        if (local) {
+          try {
+            const { browserLines } = await import('../lib/browserEngine');
+            return await browserLines(initialFen, splitMoves(line), depth, controller.signal);
+          } catch {
+            // A device may block WebAssembly or fail to load the worker.
+            if (controller.signal.aborted) throw controller.signal.reason;
+          }
+        }
+        return api<EngineResult>('api/engine', { initialFen, moves: splitMoves(line), engineId, ...(depth === 'normal' ? {} : { depth }) }, controller.signal);
+      };
+      search()
+        .then(result => {
+          if (controller.signal.aborted) return;
+          remember(engineCache, liveKey, result);
+          setState({ key, result, status: 'ready' });
+        })
         .catch(error => { if (!controller.signal.aborted) setState({ key, result: null, status: 'error', error: (error as Error).message }); });
     }, delay);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [key, initialFen, line, engineId, enabled, delay, depth]);
+  }, [key, initialFen, line, engineId, enabled, delay, depth, local]);
 
   // Never show lines computed for a different position.
   return state.key === key ? state : { key, result: null, status: enabled ? 'pending' as const : 'off' as const };
@@ -97,15 +123,16 @@ export function isReviewed(initialFen: string, moves: Move[], from: number, to: 
 
 /** Analyze plies `from`..`to` in one request and cache them, so stepping there needs no server call.
  *  With `cachedOnly`, only positions the server has saved from an earlier review come back. */
-export async function reviewPlies(initialFen: string, moves: Move[], from: number, to: number, signal?: AbortSignal, cachedOnly = false, engineId = 'stockfish') {
+export async function reviewPlies(initialFen: string, moves: Move[], from: number, to: number, signal?: AbortSignal, cachedOnly = false, engineId = 'stockfish', gameId?: string) {
   const ucis = moves.map(m => m.uci);
-  const { plies } = await api<{ plies: (EngineResult & { ply: number; state: BoardState })[] }>(
-    'api/review', { initialFen, moves: ucis, from, to, engineId, ...(cachedOnly ? { cachedOnly } : {}) }, signal);
+  const { plies, saved } = await api<{ saved?: boolean; plies: (EngineResult & { ply: number; state: BoardState })[] }>(
+    'api/review', { initialFen, moves: ucis, from, to, engineId, gameId, ...(cachedOnly ? { cachedOnly } : {}) }, signal);
   for (const { ply, state, lines, best, grade } of plies) {
     const key = keyOf(initialFen, ucis.slice(0, ply));
     remember(positionCache, key, state);
     remember(engineCache, engineKeyOf(engineId, initialFen, ucis.slice(0, ply)), { lines, best, grade });
   }
+  return saved;
 }
 
 /** Ask an engine to play a move: Stockfish at a skill level (0–20), a bot at `elo`,
@@ -115,7 +142,7 @@ export async function reviewPlies(initialFen: string, moves: Move[], from: numbe
  *  was a deliberate random slip. `phaseElo` sets a rating per phase instead of `elo`. */
 export const botMove = (initialFen: string, moves: Move[], level: number, signal?: AbortSignal, elo?: number, engineId?: string, modelId?: string, masterId?: string, nodes?: number, phaseElo?: PhaseElo,
   extra: BotMoveExtra = {}) =>
-  api<BotReply>('api/engine', { initialFen, moves: moves.map(m => m.uci), play: true, level,
+  api<BotReply>('api/engine', { initialFen, moves: moves.map(m => m.uci), play: true, includeState: true, level,
     ...(elo ? { elo } : {}), ...(engineId ? { engineId } : {}), ...(modelId ? { modelId } : {}), ...(masterId ? { masterId } : {}), ...(nodes ? { nodes } : {}),
     ...(phaseElo ? { phaseElo } : {}), ...(extra.read ? { read: true } : {}), ...(extra.style ? { style: extra.style } : {}) }, signal);
 
@@ -123,7 +150,8 @@ export const botMove = (initialFen: string, moves: Move[], level: number, signal
  *  `style`, the character's quirk (data/botQuirks.ts). */
 export interface BotMoveExtra { read?: boolean; style?: BotStyle }
 /** `before`/`after`: with `read`, the bot's centipawns for the position it was left and after its move. */
-export interface BotReply { best: string | null; book?: BookHit; phase?: Phase; elo?: number; slip?: boolean; before?: number; after?: number }
+type Played = BoardState & { san: string; uci: string };
+export interface BotReply { best: string | null; played?: Played; book?: BookHit; phase?: Phase; elo?: number; slip?: boolean; before?: number; after?: number }
 
 /** A move the coach talks about: the piece that plays it and the tactics it carries (motifs.py tags). */
 export interface CoachMove { uci: string; san: string; piece: string; motifs: string[] }
@@ -136,8 +164,18 @@ export const coachCheck = (initialFen: string, moves: Move[], move: string) =>
   api<MoveJudgement & { best: { uci: string; san: string } | null }>('api/coach/check', { initialFen, moves: moves.map(m => m.uci), move });
 
 /** Validate and play a move on the server; returns the new state and its SAN. */
-export const playMove = (initialFen: string, moves: Move[], uci: string, signal?: AbortSignal) =>
-  api<BoardState & { san: string; uci: string }>('api/move', { initialFen, moves: moves.map(m => m.uci), move: uci }, signal);
+export async function playMove(initialFen: string, moves: Move[], uci: string, signal?: AbortSignal, reply?: Played) {
+  const line = moves.map(m => m.uci);
+  const played = reply?.uci === uci && reply.san && reply.fen && reply.turn && reply.pieces &&
+    Array.isArray(reply.legal) && reply.plans && reply.control
+    ? reply : await api<Played>('api/move', { initialFen, moves: line, move: uci }, signal);
+  // A full move response already has the next position. Leave partial responses to api/position.
+  if (!signal?.aborted && played?.uci === uci && played.fen && played.turn && played.pieces &&
+      Array.isArray(played.legal) && played.plans && played.control) {
+    remember(positionCache, keyOf(initialFen, [...line, uci]), played);
+  }
+  return played;
+}
 
 /** Stockfish's view of a lesson move that is not the listed one: as good, or worse, with the line that answers it. */
 export interface MoveJudgement {
@@ -150,8 +188,8 @@ export interface MoveJudgement {
   material?: number;
 }
 
-export const judgeMove = (initialFen: string, moves: Move[], uci: string, expected: string) =>
-  api<MoveJudgement>('api/judge', { initialFen, moves: moves.map(m => m.uci), move: uci, expected });
+export const judgeMove = (initialFen: string, moves: Move[], uci: string, expected: string, signal?: AbortSignal) =>
+  api<MoveJudgement>('api/judge', { initialFen, moves: moves.map(m => m.uci), move: uci, expected }, signal);
 
 /** White-POV evaluation of each position the review has cached (index = ply), with the engine's best move there. */
 export interface PlyEval { cp: number | null; mate: number | null; best: string | null; grade?: EngineResult['grade'] }

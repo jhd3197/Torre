@@ -35,10 +35,11 @@ function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
 export const preloadPages = () => Promise.all(pageLoaders.map(load => load()));
 
 const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
+const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
 const AwardsPage = page(() => import('./pages/AwardsPage'), 'AwardsPage');
 const BotsHomePage = page(() => import('./pages/BotsHomePage'), 'BotsHomePage');
 const BotCollectionPage = page(() => import('./pages/BotCollectionPage'), 'BotCollectionPage');
-const ExplorePage = page(() => import('./pages/ExplorePage'), 'ExplorePage');
+const ArenaReplayPage = page(() => import('./pages/ArenaReplayPage'), 'ArenaReplayPage');
 const GamePage = page(() => import('./pages/GamesPage'), 'GamePage');
 const GamesIndex = page(() => import('./pages/GamesPage'), 'GamesIndex');
 const HomePage = page(() => import('./pages/HomePage'), 'HomePage');
@@ -89,10 +90,10 @@ export const routes: RouteObject[] = [{
     { index: true, element: <HomeEntry />, handle: bare('Home') },
     { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
     { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
+    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
     { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
     { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },
     { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(handle('Games', ['import']), false) },
-    { path: 'explore', element: <ExplorePage />, handle: handle('Explore') },
     { path: 'import', element: <ImportPage />, handle: handle('Import') },
     { path: 'train', element: <TrainPage />, handle: handle('Train') },
     { path: 'openings', element: <OpeningsPage />, handle: handle('Openings') },
@@ -102,6 +103,7 @@ export const routes: RouteObject[] = [{
     { path: 'puzzles', element: <PuzzlesPage />, handle: bare('Puzzles') },
     { path: 'puzzles/:theme/:id?', element: <PuzzlesPage />, handle: handle('Puzzles') },
     { path: 'arena', element: <ArenaPage />, handle: bare('Arena') },
+    { path: 'arena/:match/:game', element: <ArenaReplayPage />, handle: phoneBoard(bare('Arena'), false) },
     // The Engine Lab became the Engines section of Settings; the Arena moved to /arena.
     { path: 'engines', element: <Navigate to="/settings/engines" replace /> },
     { path: 'engines/arena', element: <Navigate to="/arena" replace /> },

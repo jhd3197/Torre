@@ -44,6 +44,34 @@ test('before your first move you can leave the game, and it does not count', asy
   expect(server.calls.some(c => c.path === 'api/played')).toBe(false);
 });
 
+test('a bot links to your games against it in the library', async () => {
+  fakeServer();
+  renderAt('/play/bots/always?bot=granny-rose');
+  expect(await screen.findByRole('link', { name: 'Your games with Granny Rose' })).toHaveAttribute('href', '/games?bot=granny-rose');
+});
+
+test('phone review opens your graded moves even before the game save succeeds', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const server = serveMoves();
+  server.on('api/played', () => new Promise(() => {}));
+  savePlay({ initialFen: START, moves: [{ uci: 'd2d4', san: 'd4' }, { uci: 'd7d5', san: 'd5' }],
+    playerColor: 'white', result: '0-1', resigned: true, level: 4, botId: 'granny-rose' });
+  const { location } = renderAt('/play');
+  const review = await screen.findByRole('link', { name: 'Review the game' });
+  const path = '/games/' + loadPlay()?.gameId;
+  expect(review).toHaveAttribute('href', path);
+  expect(document.querySelector('.phone-actions a[href^="/games/"]')).toHaveAttribute('href', path);
+  fireEvent.click(review);
+  const row = await screen.findByRole('button', { name: /Move 1: d4/ });
+  expect(document.querySelector('.phone-summary')).toContainElement(row);
+  expect(document.querySelector('.phone-head a')).toHaveAttribute('href', '/play');
+  expect(screen.queryByText('Game paused')).toBeNull();
+  fireEvent.click(row);
+  await waitFor(() => expect(location().pathname).toBe(path + '/1'));
+  expect(document.querySelector('.phone-verdict .move-verdict')).toHaveTextContent('d4');
+  expect(document.querySelector('.phone-playback')).toBeVisible();
+});
+
 test('a character bot is playable and plays at its rating', async () => {
   const server = serveMoves();
   server.on('api/engine', () => ({ best: 'e2e4', lines: [] }));
@@ -179,8 +207,11 @@ test('a finished game is recorded for awards and the dialog shows what it earned
     result: '1-0', resigned: true, botId: 'marcus-moss', elo: 1180 });
   renderAt('/play');
   expect(await screen.findByText('Bronze reached')).toBeInTheDocument();
+  // The library is read again, so the game is in your history without reloading the app.
+  const order = server.calls.map(c => c.path);
+  expect(order.lastIndexOf('api/games')).toBeGreaterThan(order.indexOf('api/played'));
   const call = server.calls.find(c => c.path === 'api/played')?.body;
-  expect(call).toMatchObject({ result: '1-0', playerColor: 'white', moves: ['e2e4'], botId: 'marcus-moss', elo: 1180 });
+  expect(call).toMatchObject({ result: '1-0', playerColor: 'white', moves: ['e2e4'], botId: 'marcus-moss', botName: 'Marcus Moss', elo: 1180 });
   expect(call?.gameId).toBe(loadPlay()?.gameId);
 });
 
@@ -329,7 +360,7 @@ test('a character bot speaks up in its own voice when your move hands it the gam
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'black', level: 4, result: null,
     botId: 'granny-rose', elo: 2600, botName: 'Granny Rose', botNotes: [{ ply: 1, slip: false, before: 30, after: 20 }] });
   renderAt('/play');
-  expect(await screen.findByText('“Look again at what you just left.”')).toBeInTheDocument();
+  expect(await screen.findByText('“An unexpected choice.”')).toBeInTheDocument();
   // Granny Rose has no quirk of her own and a calm style: no style is sent.
   expect(server.calls.find(c => c.path === 'api/engine')?.body).toMatchObject({ play: true, read: true });
   expect(server.calls.find(c => c.path === 'api/engine')?.body?.style).toBeUndefined();

@@ -8,7 +8,7 @@ Reads data/games.jsonl and the engine analysis in data/analysis.jsonl
 (analyze.py) and writes the "From your games" pack (puzzles.MINE_FILE) in the
 bundled packs' format, so puzzles.load_packs() serves it as the MINE theme.
 
-Two kinds of moment become puzzles. "missed": you were to move, the engine's
+Two kinds of moment use the engine. "missed": you were to move, the engine's
 move was clearly winning and yours threw it away, or you let a forced mate or
 your opponent's slip go (scoring.is_miss); you solve it from the position after your
 opponent's previous move. "punish": your move was a
@@ -18,6 +18,10 @@ The stored evals only pick candidates; each one is re-checked with a two-line
 search and kept when the first move is winning and the only good move. The
 line then follows the engine while the solver's move stays the only good one
 (or mates), ending on the solver's move. Ratings and themes are heuristics.
+
+"defense" is a shorter exercise. If your move allowed mate in one and just one
+alternative avoided it, replay that decision. The proof is exhaustive for one
+reply only, independent of engine depth and the eventual result of the game.
 
 Games are mined once: the pack remembers their ids, so later runs only look
 at newly analyzed games.
@@ -217,12 +221,82 @@ def rating_of(board, line, tags):
     return max(400, min(2600, round(rating, -1)))
 
 
+def _mate_in_one(board):
+    """One concrete refutation, if any. Restore the caller's board."""
+    for reply in board.legal_moves:
+        board.push(reply)
+        mate = board.is_checkmate()
+        board.pop()
+        if mate:
+            return reply
+    return None
+
+
+def missed_defense(board, played):
+    """Return (only safe move, SAN refutations) for a missed one-turn defense."""
+    # Look at the actual choice first. Most game positions need no further search.
+    if played not in board.legal_moves or board.is_game_over():
+        return None
+    work = board.copy()
+    work.push(played)
+    mate = _mate_in_one(work)
+    if mate is None or work.is_game_over():
+        return None
+    refutations = {board.san(played): work.san(mate)}
+    work.pop()
+    safe = None
+    for choice in board.legal_moves:
+        if choice == played:
+            continue
+        work.push(choice)
+        if work.is_game_over():
+            return None  # A terminal first move belongs in a different exercise.
+        mate = _mate_in_one(work)
+        if mate is None:
+            if safe is not None:
+                return None
+            safe = choice
+        else:
+            refutations[board.san(choice)] = work.san(mate)
+        work.pop()
+    return (safe, refutations) if safe else None
+
+
+def _defenses(rec, board, moves):
+    """Use the opponent's preceding move as setup, just like a missed win."""
+    if board.chess960 or type(board) is not chess.Board or rec.get('user_color') not in ('white', 'black'):
+        return
+    user = rec['user_color'] == 'white'
+    for setup, move in enumerate(moves[:-1]):
+        board.push(move)
+        if board.turn != user:
+            continue
+        played = moves[setup + 1]
+        proof = missed_defense(board, played)
+        if not proof:
+            continue
+        safe, mates = proof
+        before = board.copy()
+        before.pop()
+        tags = ['myGames', 'defensiveMove']
+        item = {'id': f'my{rec["id"]}-{setup + 1}', 'fen': before.fen(), 'moves': [move.uci(), safe.uci()],
+                'rating': rating_of(board, [safe.uci()], tags), 'themes': tags,
+                'origin': {'game_id': rec['id'], 'kind': 'defense', 'ply': setup + 2, 'played': board.san(played)},
+                'defense': {'played': board.san(played), 'mates': mates}}
+        puzzles.view(item)
+        yield item
+
+
 def mine_game(engine, rec, analysis, depth=DEPTH):
     """The puzzles from one game, each already checked by puzzles.view()."""
     game = chess.pgn.read_game(io.StringIO(rec['pgn']))
     moves = list(game.mainline_moves())
-    found = []
+    found = list(_defenses(rec, game.board(), moves)) if not game.errors else []
+    # The same move may also be an engine candidate. Give it one puzzle and one review history.
+    defensive_plies = {item['origin']['ply'] for item in found}
     for kind, setup in candidates(rec, analysis):
+        if (setup + 2 if kind == 'missed' else setup + 1) in defensive_plies:
+            continue
         board = game.board()
         for move in moves[:setup]:
             board.push(move)
@@ -275,7 +349,7 @@ def _jsonl(path):
 
 
 def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engine=None, depth=DEPTH,
-        rebuild=False, progress=None, engine_path=None, threads=4):
+        rebuild=False, progress=None, engine_path=None, threads=4, limit=None):
     """Mine every analyzed game not mined yet into the pack; returns (pack, games mined now).
 
     `engine` is an open UCI engine (when None, Stockfish at `engine_path` is started with
@@ -289,6 +363,8 @@ def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engi
     games = {r.get('id'): r for r in _jsonl(games_file)}
     todo = [(games[a['id']], a) for a in _jsonl(analysis_file)
             if a.get('scoring_version') == analyze.SCORING_VERSION and a.get('id') in games and a['id'] not in done]
+    if limit is not None:
+        todo = todo[:limit]
     if not todo:
         if rebuild:
             save_pack(pack_file, pack)

@@ -71,7 +71,7 @@ def installed(data_dir):
     return out
 
 
-VOICES = ('en', 'en-male', 'es', 'es-male')
+VOICES = ('en', 'en-male', 'es', 'es-male', 'pt', 'pt-male')
 
 
 def audio_file(data_dir, voice, name):

@@ -3,14 +3,18 @@
 // shows the position before the move with that row's move drawn on it.
 import { useEffect, useState, type ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { cachedBoard, reviewedResult } from '../../hooks/useChess';
+import { cachedBoard, reviewedResult, useEngine } from '../../hooks/useChess';
+import { useGameData } from '../../state/AppData';
+import { autoAnalysis } from '../../lib/settings';
 import { Mascot, type MascotPose } from '../Reward';
+import { BadgeHelp } from '../BadgeHelp';
 import { CursorRook } from '../CursorRook';
 import { api } from '../../lib/api';
-import { GRADE_INFO, gradeIcon, gradeOf } from '../../lib/grades';
-import { scoreLabel, startPly } from '../../lib/format';
-import { whyItWorks } from '../../lib/whyItWorks';
+import { GRADE_INFO, gradeIcon, gradeOf, isBadge } from '../../lib/grades';
+import { describeEval, scoreLabel, startPly } from '../../lib/format';
+import { VerdictText } from './VerdictText';
 import type { AnalyzedMove, Color, EngineLine, Move } from '../../types';
+import { sanText } from '../../lib/notation';
 
 const ROWS = 4; // the engine's top three and the move played: the verdict keeps this height on every move
 
@@ -46,7 +50,7 @@ const forMover = (line: EngineLine, white: boolean) =>
 const moverLabel = (line: EngineLine, white: boolean) =>
   scoreLabel(white ? line : { ...line, cp: -line.cp, mate: line.mate == null ? null : -line.mate });
 
-export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note }: {
+export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engineId, onGo, onPreview, voice, you, action, note, focused, onReviewNext }: {
   initialFen: string;
   moves: Move[];
   cursor: number;
@@ -66,11 +70,12 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   action?: ReactNode;
   /** A line under the grade (the game page's celebration of a brilliant move). */
   note?: ReactNode;
+  focused?: boolean;
+  onReviewNext?: () => void;
 }) {
   const { t } = useTranslation('board');
   const grade = gradeOf(judged);
-  const info = GRADE_INFO[grade];
-  const slipped = grade === 'inaccuracy' || grade === 'mistake' || grade === 'blunder';
+  const slipped = !!judged.class;
   const [bestSan, setBestSan] = useState<string | null>(null);
 
   const ply = startPly(initialFen) + cursor - 1;
@@ -79,15 +84,36 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
   const playedLabel = !you || (you === 'white') === moverWhite ? t('verdict.you') : t('verdict.played');
   const played = moves[cursor - 1];
   // The review's top lines before the move, and its score after it, ranked for the side that moved.
-  const picks = reviewedResult(initialFen, moves, cursor - 1, engineId)?.lines.slice(0, 3) ?? [];
-  const after = reviewedResult(initialFen, moves, cursor, engineId)?.lines[0];
+  const compare = focused || isBadge(grade);
+  const { engineAvailable } = useGameData();
+  const auto = autoAnalysis.use();
+  const previous = reviewedResult(initialFen, moves, cursor - 1, engineId);
+  const search = useEngine(initialFen, moves.slice(0, cursor - 1), compare && !previous && auto && engineAvailable, 150, engineId);
+  const picks = (previous ?? search.result)?.lines.slice(0, 3) ?? [];
+  const replies = reviewedResult(initialFen, moves, cursor, engineId)?.lines ?? [];
+  const after = replies[0];
   const rank = picks.findIndex(line => line.uci[0] === played?.uci);
+  const actual = picks[rank] ?? (after && {
+    ...after, moves: [played.san, ...after.moves], uci: [played.uci, ...after.uci],
+  });
+  const alternatives = picks.filter(line => line.uci[0] && line.uci[0] !== played?.uci);
+  const bait = judged.trap && replies.find(line => line.moves[0] === judged.trap?.bait);
+  const comparison = [
+    { label: t('reviewLine.played'), line: actual },
+    ...alternatives.slice(0, bait ? 1 : 2).map(line => ({ label: t('reviewLine.instead'), line })),
+  ];
+  if (bait && played) comparison.push({ label: t('reviewLine.bait'), line: {
+    ...bait, moves: [played.san, ...bait.moves], uci: [played.uci, ...bait.uci],
+  } });
+  const outcomes = new Set(comparison.flatMap(({ line }) => line ? [describeEval(line)] : []));
   const better = rank >= 0 ? rank : after ? picks.filter(line => forMover(line, moverWhite) > forMover(after, moverWhite)).length : picks.length;
-  const why = whyItWorks(t, {
-    grade, picks, moverWhite, played,
+  const mateReply = after?.moves[0];
+  const preferred = picks.length ? (focused && slipped && rank !== 0 ? picks[0].moves[0] : null) : bestSan;
+  const context = {
+    grade, picks, moverWhite, played, judged,
     before: cachedBoard(initialFen, moves, cursor - 1), after: cachedBoard(initialFen, moves, cursor),
     previous: cursor > 1 ? moves[cursor - 2] : undefined, earlier: cursor > 1 ? cachedBoard(initialFen, moves, cursor - 2) : undefined,
-  });
+  };
 
   // Without review lines, name the better move from the saved best move instead.
   useEffect(() => {
@@ -96,22 +122,28 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
     const controller = new AbortController();
     const line = [...moves.slice(0, cursor - 1).map(m => m.uci), bestUci];
     api<{ moves: Move[] }>('api/line', { initialFen, moves: line }, controller.signal)
-      .then(result => { if (result.moves.length === line.length) setBestSan(result.moves.at(-1)!.san); }, () => {});
+      .then(result => {
+        if (!controller.signal.aborted && result?.moves.length === line.length) setBestSan(result.moves.at(-1)!.san);
+      }, () => {});
     return () => controller.abort();
   }, [initialFen, moves, cursor, bestUci, slipped, picks.length]);
 
   return (
-    <div className={`move-verdict grade-${grade}`} role="status" aria-live="polite">
+    <div tabIndex={-1} data-comparing={compare || undefined} className={`move-verdict grade-${grade}${judged.badge && judged.class ? ` grade-${judged.class}` : ''}`} role="status" aria-live="polite">
       <div className="verdict-head">
-        <img key={`${grade}-${cursor}`} src={gradeIcon(grade)} alt="" width="36" height="36" />
+        <BadgeHelp key={`${grade}-${cursor}`} grade={grade}>
+          <img src={gradeIcon(grade)} alt="" width="36" height="36" />
+        </BadgeHelp>
         <div>
-          <strong>{t('verdict.is', { number, san: judged.san, grade: info.label })}</strong>
-          <p>{why ?? info.message}</p>
+          <VerdictText number={number} san={judged.san} context={context} mateReply={played && slipped ? mateReply : undefined} />
+          {judged.novel && grade !== 'novel' && (
+            <p><BadgeHelp grade="novel"><img src={gradeIcon('novel')} alt="" width="16" height="16" /></BadgeHelp> {GRADE_INFO.novel.message}</p>
+          )}
           {(picks.length > 0 || slipped) && (
             <p className="verdict-better">
-              {picks.length > 0
-                ? <>{rank >= 0 ? t('verdict.pick', { rank: rank + 1 }) : t('verdict.better', { count: better })}{' '}</>
-                : bestSan ? <><Trans t={t} i18nKey="verdict.preferred" values={{ san: bestSan }} components={{ b: <b /> }} />{' '}</> : null}
+              {preferred
+                ? <><Trans t={t} i18nKey="verdict.preferred" values={{ san: preferred }} components={{ b: <b /> }} />{' '}</>
+                : picks.length > 0 && <>{rank >= 0 ? t('verdict.pick', { rank: rank + 1 }) : t('verdict.better', { count: better })}{' '}</>}
               {slipped && <button type="button" className="text-button" aria-label={t('verdict.showBefore')} title={t('verdict.showBefore')}
                 onClick={() => onGo(cursor - 1)}>{t('verdict.seeBefore')}</button>}
             </p>
@@ -120,18 +152,48 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
         {voice && (
           <button type="button" className="icon-button verdict-voice" aria-pressed={voice.on} onClick={voice.onToggle}
             title={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')} aria-label={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')}>
-            {voice.on ? '🔊' : '🔇'}
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path d={voice.on ? 'M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12' : 'm16 10 5 5m0-5-5 5'} />
+            </svg>
           </button>
         )}
         {action}
       </div>
       {note}
-      <ol className="verdict-picks" onMouseLeave={() => onPreview?.(null)}>
+      {compare && played ? (
+        <div className="review-lines">
+          <div className="review-lines__head">
+            <span>{t(moverWhite ? 'reviewLine.white' : 'reviewLine.black')}</span>
+            {onReviewNext && <button type="button" className="text-button" onClick={onReviewNext}>
+              {t('reviewLine.next', { grade: t(`games:game.gradeTable.${grade}`) })} ›
+            </button>}
+          </div>
+          {comparison.map(({ line, label }) => line && (
+            <div className="review-lines__row" key={line.uci.join('-')}>
+              <span>{label}</span>
+              <div>
+                {line.moves.slice(0, 4).map((san, j) => j ? <span key={j}>{sanText(san)}</span> : (
+                  <button type="button" key={j} title={t('verdict.previewTitle')}
+                    onMouseEnter={() => onPreview?.(line.uci[0])} onMouseLeave={() => onPreview?.(null)}
+                    onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>{sanText(san)}</button>
+                ))}
+              </div>
+              <b>{moverLabel(line, moverWhite)}</b>
+              {outcomes.size > 1 && <small>{describeEval(line)}</small>}
+            </div>
+          ))}
+          {outcomes.size === 1 && <small>{[...outcomes][0]}</small>}
+          {!alternatives.length && <p>{t(judged.forced ? 'verdict.why.forced'
+            : search.status === 'pending' ? 'reviewLine.loading' : 'reviewLine.unavailable')}</p>}
+        </div>
+      ) : <ol className="verdict-picks" onMouseLeave={() => onPreview?.(null)}>
         {picks.map((line, i) => (
           <li key={line.uci[0]}>
             <button type="button" className={i === rank ? 'played' : undefined} title={t('verdict.previewTitle')}
               onMouseEnter={() => onPreview?.(line.uci[0])} onFocus={() => onPreview?.(line.uci[0])} onBlur={() => onPreview?.(null)}>
-              <span>{i === rank ? playedLabel : i + 1}</span><b>{line.moves[0]}</b><em>{moverLabel(line, moverWhite)}</em>
+              <span>{i === rank ? playedLabel : i + 1}</span><b>{sanText(line.moves[0] ?? '')}</b><em>{moverLabel(line, moverWhite)}</em>
             </button>
           </li>
         ))}
@@ -139,12 +201,12 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           <li>
             <button type="button" className={`played${after && better ? ' worse' : ''}`} title={t('verdict.previewTitle')}
               onMouseEnter={() => onPreview?.(played.uci)} onFocus={() => onPreview?.(played.uci)} onBlur={() => onPreview?.(null)}>
-              <span>{playedLabel}</span><b>{played.san}</b><em>{after ? moverLabel(after, moverWhite) : ''}</em>
+              <span>{playedLabel}</span><b>{sanText(played.san)}</b><em>{after ? moverLabel(after, moverWhite) : ''}</em>
             </button>
           </li>
         )}
         {blanks(ROWS - picks.length - (rank < 0 && played ? 1 : 0))}
-      </ol>
+      </ol>}
     </div>
   );
 }

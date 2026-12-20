@@ -16,7 +16,6 @@ the whole pipeline (analysis, then puzzles mined from the new analyses) behind
 Usage: .venv/Scripts/python analyze.py [--depth 12] [--limit N]  (the same as torre analyze)
 """
 
-import io
 import json
 import logging
 import sys
@@ -25,9 +24,8 @@ from pathlib import Path
 
 import chess
 import chess.engine
-import chess.pgn
 
-from torre.analysis import scoring
+from torre.analysis import scoring, review_cache
 from torre.analysis import engines
 from torre.analysis import limits
 from torre.analysis import phases
@@ -37,7 +35,8 @@ ANALYSIS_FILE = Path("data/analysis.jsonl")
 
 # v3: shared eight-grade classification, opening provenance and runner-up evaluations.
 # v4: excellent, miss and forced.
-SCORING_VERSION = 4
+# v5: contextual move badges.
+SCORING_VERSION = 5
 EVAL_CAP = 1500
 DEFAULT_DEPTH = 12
 MATED_CP = 100_000  # stored cp for a checkmated side (White POV sign)
@@ -46,27 +45,13 @@ ANALYSIS_LOCK = threading.Lock()
 log = logging.getLogger(__name__)
 
 
-def evaluate(engine, board: chess.Board, depth: int, alternatives=None):
-    """White-POV [cp, mate] for `board`, plus the engine's best move (uci)."""
+def evaluate(engine, board: chess.Board, depth: int):
+    """White-POV verdict plus the short variations needed to explain a move."""
     if board.is_checkmate():
-        if alternatives is not None:
-            alternatives.append(None)
-        return [-MATED_CP if board.turn == chess.WHITE else MATED_CP, None], None
+        return {'cp': -MATED_CP if board.turn else MATED_CP, 'mate': None, 'best': None}
     if board.is_stalemate() or board.is_insufficient_material():
-        if alternatives is not None:
-            alternatives.append(None)
-        return [0, None], None
-    infos = engine.analyse(board, chess.engine.Limit(depth=depth), multipv=2)
-    info = infos[0]
-    if alternatives is not None:
-        runner = infos[1]['score'].white() if len(infos) > 1 else None
-        alternatives.append([runner.score(), runner.mate()] if runner is not None else None)
-    score = info["score"].white()
-    pv = info.get("pv") or []
-    best = pv[0].uci() if pv else None
-    if score.is_mate():
-        return [None, score.mate()], best
-    return [score.score(), None], best
+        return {'cp': 0, 'mate': None, 'best': None}
+    return scoring.engine_verdict(engine.analyse(board, chess.engine.Limit(depth=depth), multipv=2))
 
 
 def legacy_cp(ev, pov: chess.Color) -> int:
@@ -94,37 +79,70 @@ def judge_ply(board: chess.Board, move: chess.Move, before, after):
     return win_before, win_after, cls, brilliant
 
 
-def analyze_game(engine, rec: dict, depth: int) -> dict:
-    game = chess.pgn.read_game(io.StringIO(rec["pgn"]))
-    user_color = chess.WHITE if rec["user_color"] == "white" else chess.BLACK
-    standard_start = game.board().fen() == chess.STARTING_FEN
+def analyze_game(engine, rec: dict, depth: int, *, folder=None, positions=None, profile=None) -> dict:
+    from torre.analysis import game_stats, novelty
+    from torre.analysis.game_moves import parse_game
 
-    # Evaluate the start position and the position after every ply.
-    moves = list(game.mainline_moves())
-    board = game.board()
-    evals, best_moves, alternatives = [], [], []
-    for mv in moves:
-        ev, best = evaluate(engine, board, depth, alternatives)
-        evals.append(ev)
-        best_moves.append(best)
-        board.push(mv)
-    final_ev, _ = evaluate(engine, board, depth)
-    evals.append(final_ev)
+    parsed = parse_game(rec)
+    if parsed is None:
+        raise ValueError("Cannot analyze an invalid game.")
+    user_color = chess.WHITE if rec["user_color"] == "white" else chess.BLACK
+    board, moves = parsed["board"].copy(), parsed["moves"]
+    standard_start = board.fen() == chess.STARTING_FEN
+    times = game_stats.move_times(parsed, rec)
+    novel = novelty.novel_ply(board, moves)
+    game = review_cache.game_key(board, moves)
+    profile = profile or f'depth-{depth}-pv2'
+    if positions is None and folder is not None:
+        positions = review_cache.load(folder, game, profile, len(moves) + 1)
+        if positions is None and depth == DEFAULT_DEPTH:
+            positions = review_cache.load(folder, game, 'review-150ms', len(moves) + 1)
+            if positions:
+                profile = 'review-150ms'
+    verdicts, fresh = [], []
+    for index in range(len(moves) + 1):
+        if positions is not None:
+            result = positions[index]
+        elif folder is not None:
+            from torre.analysis.engine_service import format_lines
+            result = {'lines': [], 'best': None}
+            if not board.outcome(claim_draw=True):
+                infos = engine().analyse(board, chess.engine.Limit(depth=depth), multipv=2)
+                result = format_lines(board, infos)
+            fresh.append(result)
+        else:
+            result = None
+        if result is None:
+            verdict = evaluate(engine, board, depth)
+        else:
+            verdict = scoring.verdict(board, result)
+            if not verdict:
+                raise ValueError('Missing engine evaluation.')
+            if verdict.get('mate') is not None:
+                verdict['cp'] = None
+            if verdict.get('alternative') and verdict['alternative'][1] is not None:
+                verdict['alternative'] = [None, verdict['alternative'][1]]
+        verdicts.append(verdict)
+        if index < len(moves):
+            board.push(moves[index])
+    if fresh:
+        review_cache.save(folder, game, profile, fresh)
+    evals = [[v['cp'], v['mate']] for v in verdicts]
+    best_moves = [v['best'] for v in verdicts[:-1]]
+    alternatives = [v.get('alternative') for v in verdicts[:-1]]
 
     win = [scoring.win_pct(*ev) for ev in evals]
     acc_timeline = [scoring.win_pct(scoring.STANDARD_START_CP)] + win[1:] if standard_start else win
-    accuracy = scoring.game_accuracy(acc_timeline, white_starts=game.board().turn == chess.WHITE)
+    accuracy = scoring.game_accuracy(acc_timeline, white_starts=parsed["board"].turn == chess.WHITE)
 
     user_moves, all_grades = [], []
-    board = game.board()
+    board = parsed["board"]
     phase = None
     for i, mv in enumerate(moves):
         mover = board.turn
         phase = phases.position_phase(board, phase)
-        graded = scoring.classify(board, mv,
-            {'cp': evals[i][0], 'mate': evals[i][1], 'best': best_moves[i], 'alternative': alternatives[i]},
-            {'cp': evals[i + 1][0], 'mate': evals[i + 1][1]},
-            {'cp': evals[i - 1][0], 'mate': evals[i - 1][1]} if i > 0 else None)
+        graded = scoring.classify(board, mv, verdicts[i], verdicts[i + 1], verdicts[i - 1] if i else None,
+                                  elapsed=times[i]['elapsed_s'], novel=novel == i + 1)
         all_grades.append(graded)
         if mover == user_color:
             win_before, win_after, cls, brilliant = judge_ply(board, mv, evals[i], evals[i + 1])
@@ -156,6 +174,12 @@ def analyze_game(engine, rec: dict, depth: int) -> dict:
     return {
         "id": rec["id"],
         "scoring_version": SCORING_VERSION,
+        "game_sha256": game,
+        "source_sha256": review_cache.source_key(rec),
+        "engine_version": review_cache.VERSION,
+        "engine_profile": profile,
+        "analysis_sha256": review_cache.digest([review_cache.search_key(game, profile),
+                                                 SCORING_VERSION, rec["user_color"], times, novel]),
         "move_grades": all_grades,
         "alternatives": alternatives,
         "grades": {name: sum(scoring.grade(m) == name for m in user_moves) for name in scoring.GRADES},
@@ -185,8 +209,7 @@ def analyze_game(engine, rec: dict, depth: int) -> dict:
         },
         "worst_moves": worst,
         "key_moments": scoring.key_moments(user_moves),
-        "moves": [{k: m[k] for k in ("ply", "san", "class", "best", "brilliant", "great", "book",
-                                         "excellent", "miss", "forced", "accuracy")} for m in user_moves],
+        "moves": [{"ply": m["ply"], "san": m["san"], **all_grades[m["ply"] - 1]} for m in user_moves],
         "evals": evals,
         "best_moves": best_moves,
     }
@@ -245,14 +268,29 @@ def compact(analysis_file: Path = ANALYSIS_FILE) -> dict:
     return records
 
 
+def current(analysis, game):
+    # Keep compatible records predating fingerprints usable until the next scoring change.
+    return (analysis.get('scoring_version') == SCORING_VERSION
+            and analysis.get('engine_version', review_cache.VERSION) == review_cache.VERSION
+            and ('source_sha256' not in analysis or analysis['source_sha256'] == review_cache.source_key(game)))
+
+
 def pending(games_file: Path = GAMES_FILE, analysis_file: Path = ANALYSIS_FILE):
     """Games still to analyze (outdated records first), and how many are current. Read-only:
     the analysis file is compacted by the analysis run, never here."""
     records = latest(analysis_file)
-    done = {gid for gid, rec in records.items() if rec.get("scoring_version") == SCORING_VERSION}
-    outdated = set(records) - done
-    games = [rec for rec in jsonio.read_jsonl(Path(games_file))
-             if isinstance(rec, dict) and "id" in rec and rec["id"] not in done]
+    games, done, outdated = [], set(), set()
+    for rec in jsonio.read_jsonl(Path(games_file)):
+        if not isinstance(rec, dict) or "id" not in rec:
+            continue
+        gid = rec["id"]
+        old = records.get(gid)
+        if old and current(old, rec):
+            done.add(gid)
+            continue
+        if old:
+            outdated.add(gid)
+        games.append(rec)
     # Outdated records first, then the newest games: recent mistakes are the ones worth drilling.
     games.sort(key=lambda r: r.get("date") or "", reverse=True)
     games.sort(key=lambda r: r["id"] not in outdated)
@@ -263,14 +301,22 @@ def run(games, engine_path, analysis_file: Path = ANALYSIS_FILE, depth=DEFAULT_D
         progress=None, should_stop=lambda: False):
     """Analyze `games`, appending each record as it finishes. `progress` is
     called as progress(index, game, result_or_None, error_or_None)."""
-    engine = chess.engine.SimpleEngine.popen_uci(str(engine_path))
-    engine.configure(limits.cap({"Threads": threads, "Hash": 512}))
+    engine = None
+
+    def acquire():
+        nonlocal engine
+        if engine is None:
+            engine = chess.engine.SimpleEngine.popen_uci(str(engine_path))
+            engine.configure(limits.cap({"Threads": threads, "Hash": 512}))
+        return engine
+
+    folder = Path(analysis_file).parent
     try:
         for i, rec in enumerate(games, 1):
             if should_stop():
                 break
             try:
-                result = analyze_game(engine, rec, depth)
+                result = analyze_game(acquire, rec, depth, folder=folder)
             except Exception as e:  # one unreadable game must not stop the run
                 if progress:
                     progress(i, rec, None, e)
@@ -281,12 +327,13 @@ def run(games, engine_path, analysis_file: Path = ANALYSIS_FILE, depth=DEFAULT_D
             if progress:
                 progress(i, rec, result, None)
     finally:
-        engine.quit()
+        if engine is not None:
+            engine.quit()
         compact(analysis_file)
 
 
 def analyze_archive(games, engine_path, games_file, analysis_file, pack_file, *, depth=DEFAULT_DEPTH, threads=8,
-                    batch=None, mine=True, progress=None, mine_progress=None, on_mine=None, should_stop=lambda: False):
+                    batch=None, mine=True, mine_limit=None, progress=None, mine_progress=None, on_mine=None, should_stop=lambda: False):
     """Analyze `games` (pending()'s list), then mine the new analyses into the "From your games"
     puzzles in `pack_file` (my_puzzles.py). Returns (pack, games mined), the pack being None
     when nothing was mined.
@@ -307,13 +354,13 @@ def analyze_archive(games, engine_path, games_file, analysis_file, pack_file, *,
             with engines.POOL.budget.reserve(threads) as granted:
                 run(chunk, engine_path, analysis_file, depth=depth, threads=granted, should_stop=should_stop,
                     progress=progress and (lambda i, *rest, at=start: progress(at + i, *rest)))
-        if mine:
+        if mine and not (mine_limit and should_stop()):
             if on_mine:
                 on_mine('start', None)
             try:
                 with engines.POOL.budget.reserve(threads) as granted:
                     pack, mined = my_puzzles.run(games_file, analysis_file, pack_file=pack_file, engine_path=engine_path,
-                                                 threads=granted, progress=mine_progress)
+                                                 threads=granted, progress=mine_progress, limit=mine_limit)
             except Exception as exc:  # a failed mine never hides the analysis itself
                 if not on_mine:
                     raise

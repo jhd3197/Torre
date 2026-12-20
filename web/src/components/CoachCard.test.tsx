@@ -32,9 +32,9 @@ describe('CoachCard', () => {
     show();
     expect(await screen.findByText('Your openings leak points.')).toBeInTheDocument();
     expect(screen.getByText('You convert won endgames.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Practice puzzles →' })).toHaveAttribute('href', '/puzzles/fork');
-    expect(screen.getByRole('link', { name: 'Open the lesson →' })).toHaveAttribute('href', '/lessons/back-rank-mate');
-    expect(screen.getByRole('link', { name: 'Play a game →' })).toHaveAttribute('href', '/play/bots');
+    expect(screen.getByRole('link', { name: 'Practice puzzles' })).toHaveAttribute('href', '/puzzles/fork');
+    expect(screen.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute('href', '/lessons/back-rank-mate');
+    expect(screen.getByRole('link', { name: 'Play a game' })).toHaveAttribute('href', '/play/bots');
     // The week's plan is Rooky's to say (CoachHome), not this card's.
     expect(screen.queryByText('Tue: one rapid game')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'qwen3:8b · on this computer' })).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe('CoachCard', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'qwen3:8b · on this computer' }));
     expect(screen.getByText(/Model: qwen3:8b \(found on this computer\)/)).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: 'qwen3:8b, Free' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: 'AI settings →' })).toHaveAttribute('href', '/settings/ai');
+    expect(screen.getByRole('link', { name: 'AI settings' })).toHaveAttribute('href', '/settings/ai');
     fireEvent.click(screen.getByRole('button', { name: 'mistral:latest, Free' }));
     expect(await screen.findByRole('button', { name: 'mistral:latest · on this computer' })).toHaveAttribute('aria-expanded', 'false');
     expect(server.calls.find(c => c.path === 'api/ai/settings')?.body).toEqual({ features: { coach: 'ollama/mistral:latest' } });
@@ -145,8 +145,8 @@ describe('CoachCard', () => {
     ] }));
     const first = show();
     expect(await screen.findByText('2 / 5 completed')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Practice puzzles →' })).toHaveAttribute('href', '/puzzles/fork');
-    expect(screen.getByRole('link', { name: 'Practice again →' })).toHaveAttribute('href', '/lessons/back-rank-mate');
+    expect(screen.getByRole('link', { name: 'Practice puzzles' })).toHaveAttribute('href', '/puzzles/fork');
+    expect(screen.getByRole('link', { name: 'Practice again' })).toHaveAttribute('href', '/lessons/back-rank-mate');
     first.unmount();
     show();
     expect(await screen.findByText('2 / 5 completed')).toBeInTheDocument();

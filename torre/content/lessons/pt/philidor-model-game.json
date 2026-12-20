@@ -1,0 +1,76 @@
+{
+ "title": "Morphy joga a Philidor",
+ "summary": "Londres, 1858: Paul Morphy captura em d4, desenvolve com calma, depois ataca no centro com ...d5 e ganha material.",
+ "unit": "Defesa Philidor",
+ "steps": [
+  {
+   "id": "the-scene",
+   "title": "Londres, 1858",
+   "text": "Em 1858, o jovem americano Paul Morphy viajou para a Europa e venceu os melhores jogadores que encontrou. Em Londres, jogou de pretas contra Thomas Wilson Barnes e escolheu a Philidor. Veja com que calma ele se organiza e como a partida vira depressa quando ele abre o centro. A partida faz uma pausa quando Morphy precisa tomar uma decisão: encontre o lance dele.",
+   "narration": "Londres, 1858. O jovem americano Paul Morphy está de pretas e responde com a Philidor. Veja a preparação tranquila, depois o golpe no centro, e adivinhe os lances de Morphy quando a partida parar."
+  },
+  {
+   "id": "the-game",
+   "title": "Barnes – Morphy, Londres 1858",
+   "text": "Morphy captura em d4, desenvolve, roca e espera a hora certa de abrir o centro.",
+   "notes": [
+    {
+     "text": "3...exd4: Morphy abre mão do centro e planeja lutar por ele com as peças."
+    },
+    {
+     "text": "7...c5 expulsa o cavalo do meio do tabuleiro."
+    },
+    {
+     "text": "12...Te8: a torre vai para a coluna e, contra o peão em e4."
+    },
+    {
+     "text": "19...Bxa1: as pretas ganham uma torre. O bispo branco captura a torre em c8, mas as pretas recapturam e ficam com uma peça a mais."
+    }
+   ],
+   "narration": "Esta é a partida. Quando ela parar, faça o lance de Morphy no tabuleiro.",
+   "guesses": [
+    {
+     "prompt": "Todas as suas peças estão desenvolvidas, e as brancas avançaram peões na ala do rei. Ataque no centro.",
+     "hint": "Seu peão da coluna d passou a partida inteira esperando em d6.",
+     "why": "15...d5! abre o centro enquanto o rei branco está exposto e as peças brancas estão espalhadas."
+    },
+    {
+     "prompt": "O centro está aberto. Seu bispo de casas escuras agora tem uma diagonal longa. Use-a.",
+     "hint": "Olhe para a torre branca no canto, em a1.",
+     "why": "18...Bf6! mira a torre em a1. As brancas ganham alguns peões e a torre em c8, mas Morphy sai com uma peça inteira a mais."
+    },
+    {
+     "prompt": "Você tem uma peça a mais. Troque o melhor defensor das brancas.",
+     "hint": "Ofereça uma troca de bispos no meio do tabuleiro.",
+     "why": "22...Bd4 oferece a troca do último bispo branco. Quando você está na frente, trocar peças faz sua peça a mais pesar ainda mais. Este foi o último lance da partida."
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "title": "Primeiro calma, depois o golpe",
+   "text": "Este é o momento antes de ...dxe4. Todas as peças pretas estão desenvolvidas, a torre em e8 mira e4, e o peão da coluna d acabou de chegar a d5. Essa é a Philidor em poucas palavras: um começo sólido, sem fraquezas, e uma ruptura no centro quando suas peças estão prontas.",
+   "narration": "Este é o momento logo antes de Morphy capturar em e4. Tudo está desenvolvido e pronto, e a ruptura no centro abre a partida do jeito que ele quer. Primeiro solidez, depois o golpe."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que 15...d5 foi um lance tão forte para Morphy naquele momento?",
+   "options": [
+    {
+     "text": "Todas as peças dele estavam desenvolvidas, então abrir o centro ajudava mais a ele do que às brancas",
+     "why": "Sim. Linhas abertas favorecem o lado que tem as peças prontas, e as de Morphy estavam."
+    },
+    {
+     "text": "Ganhou um peão à força na mesma hora",
+     "why": "O objetivo era abrir linhas, não o peão em si. O material veio alguns lances depois."
+    },
+    {
+     "text": "Protegeu o rei dele dos peões brancos na ala do rei",
+     "why": "...d5 é uma ruptura central. A função dela era abrir a partida, não defender."
+    }
+   ],
+   "narration": "Uma última pergunta sobre a partida de Morphy. Por que o avanço para d5 foi tão forte justamente naquela hora? Pense nas peças dele. Trabalho maravilhoso!"
+  }
+ ]
+}

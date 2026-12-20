@@ -1,4 +1,7 @@
 {
+  "personal": "Your puzzles · {{total}} new",
+  "byTheme": "Puzzles by theme",
+  "reviewMove": "Review {{move}}",
   "page": {
     "label": "Train on your mistakes"
   },
@@ -41,15 +44,14 @@
     "mateBlack_other": "<strong>Black to move.</strong> You had a forced mate in {{count}} here and let it go. Find the first move."
   },
   "verdict": {
-    "correct": "<strong>✓ {{move}}</strong> {{why}}",
-    "missedAn": "<strong>✗ {{move}}</strong> would be an {{verdict}}. <best>{{best}}</best> was best.",
-    "missedA": "<strong>✗ {{move}}</strong> would be a {{verdict}}. <best>{{best}}</best> was best."
+    "correct": "<strong>{{move}}</strong> is right. {{why}}",
+    "missedAn": "<strong>{{move}}</strong> would be an {{verdict}}. <best>{{best}}</best> was best.",
+    "missedA": "<strong>{{move}}</strong> would be a {{verdict}}. <best>{{best}}</best> was best."
   },
   "detail": "In the game you played {{played}}. This position returns {{when}}.",
   "actions": {
     "next": "Next position",
     "replay": "Replay game",
-    "explore": "Explore position",
     "lesson": "Open the lesson"
   },
   "modes": {

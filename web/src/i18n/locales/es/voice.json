@@ -32,17 +32,10 @@
     "Telón."
   ],
   "wrong": [
-    "Casi, pero no.",
-    "Mmm, esa deja algo colgado.",
-    "El tablero dice que no.",
-    "Buen intento, pillo.",
-    "Mira otra vez: jaques, capturas, amenazas.",
-    "Esa jugada se fue de vacaciones.",
-    "Frío, frío.",
-    "Plot twist: no era esa.",
-    "¿Sacrificio o se te resbaló?",
-    "¡Gambito Botez en vivo!"
-  ],
+  "Mira otra vez. ¿Qué puede jugar tu rival después?",
+  "Inténtalo de nuevo. Busca jaques, capturas y amenazas.",
+  "Prueba otra jugada. ¿Qué amenaza tu rival?"
+ ],
   "great": [
     "¡Jugadón!",
     "¡Brillante, con dos signos de admiración!",
@@ -64,14 +57,8 @@
     "Alguien desayunó bien hoy."
   ],
   "hint": [
-    "Una ayudita no le hace daño a nadie.",
-    "Hasta los campeones tienen entrenador.",
-    "Pista desbloqueada. ¿Ya lo ves?",
-    "Llamada a un amigo: yo.",
-    "Pedir ayuda es de sabios.",
-    "Un empujoncito y listo.",
-    "La próxima, sin espiar."
-  ],
+  "Fíjate en la pieza marcada. ¿Adónde puede ir?"
+ ],
   "streak": [
     "¡Estás que ardes!",
     "¡Racha imparable!",

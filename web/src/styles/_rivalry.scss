@@ -1,0 +1,200 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.rival-options {
+  margin: 4px 0 12px;
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: $sage-700;
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+  select {
+    min-height: 44px;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: $fs-lg;
+    background: var(--cream);
+    color: var(--ink);
+  }
+}
+
+.rivalry-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: $sage-700;
+  font-size: $fs-sm;
+  font-weight: 700;
+  ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    width: 24px;
+    border-radius: 6px;
+    background: $neutral-200;
+    color: $ink;
+    font-weight: 850;
+  }
+  li[data-outcome="win"] {
+    background: $moss-200;
+    color: $moss-800;
+  }
+  li[data-outcome="loss"] {
+    background: $sand-200;
+  }
+}
+
+// The extra rows of the report must remain reachable on short screens.
+#result-dialog[open] {
+  overflow-y: auto;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  .rival-unlocked {
+    color: $moss-800;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+  .bot-report {
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .turning-open {
+    width: 100%;
+    min-height: 44px;
+    margin: 4px 0 12px;
+    white-space: normal;
+  }
+}
+
+.turning-point {
+  display: grid;
+  gap: 18px;
+  margin: 0 auto;
+  width: min(100%, 1020px);
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 33%);
+  header {
+    grid-column: 1 / -1;
+  }
+  header button {
+    min-height: 44px;
+  }
+  h2 {
+    margin: 0;
+    font-size: $fs-3xl;
+  }
+  .turning-board {
+    min-width: 0;
+    width: min(100%, 72dvh);
+    justify-self: center;
+  }
+  .board-wrap {
+    padding: 0;
+  }
+  .board-wrap > svg {
+    left: 0;
+    width: 100%;
+  }
+  .turning-notes {
+    align-self: center;
+    display: grid;
+    gap: 14px;
+  }
+  p {
+    margin: 0;
+    color: var(--ink);
+    font-size: $fs-lg;
+    font-weight: 650;
+  }
+  p[data-kind="best"], p[data-kind="alternative"] {
+    color: $moss-700;
+  }
+  .turning-score {
+    font-size: $fs-sm;
+    font-weight: 500;
+  }
+  .turning-line, .turning-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .turning-line button {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    padding: 0 9px;
+    min-width: 44px;
+    background: $neutral-50;
+    color: $ink;
+    font-weight: 750;
+    font-size: $fs-base;
+  }
+  .turning-line button[aria-pressed="true"] {
+    background: $forest;
+    color: $paper;
+  }
+  .turning-notes button {
+    min-height: 44px;
+  }
+  @include down(md) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    header, .turning-notes { padding: 0 8px; }
+    h2 { font-size: $fs-2xl; }
+    .turning-notes { gap: 8px; }
+  }
+}
+
+@include motion-ok {
+  .rival-unlocked, .result-card .rivalry-form li:last-child {
+    animation: rival-pop 380ms 180ms both;
+  }
+  .opponent-line, .bot-speech {
+    animation: rival-answer 180ms ease-out both;
+  }
+  .result-card[data-outcome="win"]::before {
+    content: "";
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    border-radius: 50%;
+    box-shadow: -82px -28px $brand-gold, 90px 12px $moss-400, 66px -52px $brand-gold,
+      -64px 48px $moss-400, 54px 56px $brand-gold, -34px -60px $moss-400;
+    animation: rival-sparks 800ms 180ms ease-out both;
+  }
+}
+
+@keyframes rival-pop {
+  from { opacity: 0; transform: scale(.8); }
+  70% { transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rival-answer {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rival-sparks {
+  from { opacity: 0; transform: scale(.65) rotate(-15deg); }
+  40% { opacity: 1; }
+  to { opacity: 0; transform: scale(1.45) rotate(12deg); }
+}

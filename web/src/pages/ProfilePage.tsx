@@ -1,7 +1,8 @@
 // /profile — the player at a glance: name, level and streak, the ratings, the record and openings
 // from the archive, awards, recent games and the opponents met most, then doorways to the rest.
+import '../styles/_profile.scss';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../hooks/useProfile';
 import { useHostedAccount } from '../hooks/useHostedAccount';
@@ -9,6 +10,7 @@ import { usePhone } from '../hooks/usePhone';
 import { FlameIcon } from '../components/story/Streak';
 import { ALL_BOTS, botPicture } from '../data/bots';
 import { botCollections } from '../data/collections';
+import { openingName } from '../lib/openingNames';
 import { api } from '../lib/api';
 import { badgeImage, progress, TIER_NAMES, type Award } from '../lib/awards';
 import { loadEvents } from '../lib/events';
@@ -63,7 +65,7 @@ function useAwards() {
 export function ProfilePage() {
   const { t } = useTranslation('profile');
   const profile = useProfile();
-  const { games, gamesLoaded } = useGameData();
+  const { games, archive, gamesLoaded } = useGameData();
   const { insights } = useInsights();
   const puzzles = usePuzzles();
   const awards = useAwards();
@@ -81,12 +83,12 @@ export function ProfilePage() {
         {initials && <span className="profile-avatar" aria-hidden="true">{initials}</span>}
         <div className="profile-who">
           <h1>{name || t('title')}</h1>
-          {gamesLoaded && <p>{games.length ? t('archive', { count: games.length, value: formatNumber(games.length) }) : t('archiveEmpty')}</p>}
+          {gamesLoaded && <p>{archive.total ? t('archive', { count: archive.total, value: formatNumber(archive.total) }) : t('archiveEmpty')}</p>}
         </div>
         <LevelCard profile={profile} />
       </header>
 
-      <Ratings games={games} insights={insights} puzzles={puzzles} awards={awards} />
+      <Ratings games={archive.rated} insights={insights} puzzles={puzzles} awards={awards} />
 
       {gamesLoaded && !games.length ? (
         <section className="profile-panel profile-empty" aria-labelledby="profile-empty-title">
@@ -99,7 +101,7 @@ export function ProfilePage() {
         </section>
       ) : games.length > 0 && (
         <div className="profile-pair">
-          <Record games={games} />
+          <Record />
           {insights && insights.openings.length > 0 && <Openings insights={insights} />}
         </div>
       )}
@@ -182,18 +184,23 @@ function Ratings({ games, insights, puzzles, awards }: {
   games: GameSummary[]; insights: InsightsData | null | undefined; puzzles: PuzzleCatalog | null; awards: Award[] | null;
 }) {
   const { t } = useTranslation('profile');
+  const [params] = useSearchParams();
+  const showRating = params.get('rating') === 'play';
   const tiles: Tile[] = [];
   const trend = (delta: number) => (delta > 0 ? 'up' : delta < 0 ? 'down' : undefined);
 
   // Play rating: your rating in the newest rated game, and its change over 30 days.
   const rated = games.filter(g => Number(g.user_rating) > 0);
+  const snapshots: GameSummary[] = [];
   if (rated.length) {
     const latest = rated[0], current = Number(latest.user_rating);
     const since = gameTime(latest.date) - 30 * DAY;
     const before = rated.find(g => gameTime(g.date) < since);
     const recent = Date.now() - gameTime(latest.date) <= 30 * DAY;
     const delta = before && recent ? current - Number(before.user_rating) : null;
-    tiles.push({ key: 'play', to: '/play/bots', value: formatNumber(current),
+    snapshots.push(latest);
+    if (before) snapshots.push(before);
+    tiles.push({ key: 'play', to: showRating ? '/profile' : '/profile?rating=play', value: formatNumber(current),
       sub: delta === null ? t('ratings.play.last', { date: displayDate(latest.date) }) : t('ratings.play.month', { change: change(delta) }),
       trend: delta === null ? undefined : trend(delta) });
   }
@@ -217,15 +224,32 @@ function Ratings({ games, insights, puzzles, awards }: {
   if (!tiles.length) return null;
 
   return (
+    <>
     <nav className="profile-ratings" aria-label={t('ratings.label')}>
       {tiles.map(tile => (
-        <Link key={tile.key} className="profile-rating" to={tile.to}>
+        <Link key={tile.key} className="profile-rating" to={tile.to} preventScrollReset
+          aria-expanded={tile.key === 'play' ? showRating : undefined}>
           <span className="profile-rating-label">{t(`ratings.${tile.key}.title`)}</span>
           <strong>{tile.value}</strong>
           <small className={tile.trend ? `trend-${tile.trend}` : undefined}>{tile.sub}</small>
         </Link>
       ))}
     </nav>
+    {showRating && snapshots.length > 0 && (
+      <Panel id="rating-games" title={t('ratings.snapshots')} link={{ to: '/profile', label: t('ratings.hide') }}>
+        <ul className="profile-rows">
+          {snapshots.map((game, i) => <li key={game.id} className="profile-snapshot">
+            <span className="profile-row-text">
+              <strong>{t(i === 0 ? 'ratings.latest' : 'ratings.baseline')}</strong>
+              <small>{displayDate(game.date)}</small>
+            </span>
+            <b>{formatNumber(Number(game.user_rating))}</b>
+            <Link className="button" to={gamePath(game.id)} aria-label={t('games.replay') + ' ' + displayDate(game.date)}>{t('games.replay')}</Link>
+          </li>)}
+        </ul>
+      </Panel>
+    )}
+    </>
   );
 }
 
@@ -237,7 +261,7 @@ function Panel({ id, title, link, className = '', children }: {
     <section className={`profile-panel ${className}`} aria-labelledby={id}>
       <div className="profile-panel-head">
         <h2 id={id}>{title}</h2>
-        {link && <Link to={link.to}>{link.label} →</Link>}
+        {link && <Link to={link.to}>{link.label}</Link>}
       </div>
       {children}
     </section>
@@ -245,12 +269,12 @@ function Panel({ id, title, link, className = '', children }: {
 }
 
 /** Wins, draws and losses across the archive, and the last 20 games as a strip (oldest first). */
-function Record({ games }: { games: GameSummary[] }) {
+function Record() {
   const { t } = useTranslation('profile');
-  const scored = games.filter(g => resultOf(g.user_result));
-  const counts = { win: 0, draw: 0, loss: 0 };
-  for (const g of scored) counts[resultOf(g.user_result)!]++;
-  const form = scored.slice(0, 20).reverse();
+  const { archive } = useGameData();
+  const counts = archive.counts;
+  const scored = counts.win + counts.draw + counts.loss;
+  const form = [...archive.form].reverse();
   const results: Result[] = ['win', 'draw', 'loss'];
   return (
     <Panel id="profile-record-title" title={t('record.title')} link={{ to: '/coach/progress', label: t('record.all') }}>
@@ -262,7 +286,7 @@ function Record({ games }: { games: GameSummary[] }) {
           <div key={r} className={`profile-record-cell is-${r}`}>
             <span>{t(`record.${r}`)}</span>
             <strong>{formatNumber(counts[r])}</strong>
-            <small>{percent(counts[r], scored.length)}%</small>
+            <small>{percent(counts[r], scored)}%</small>
           </div>
         ))}
       </div>
@@ -298,7 +322,7 @@ function Openings({ insights }: { insights: InsightsData }) {
               <span className={`profile-side is-${o.color === 'black' ? 'black' : 'white'}`}
                 title={o.color === 'black' ? t('openings.black') : t('openings.white')} />
               <span className="profile-row-text">
-                <strong>{o.name}</strong>
+                <strong>{openingName(o.name)}</strong>
                 <small>{t('openings.games', { count: o.games, value: formatNumber(o.games) })}</small>
               </span>
               <span className="profile-meter" aria-hidden="true">
@@ -325,7 +349,7 @@ function Milestones({ awards }: { awards: Award[] }) {
       <div className="profile-section-head">
         <h2 id="profile-milestones-title">{t('awards.title')}</h2>
         <span>{t('awards.earned', { earned: earned.length, total: awards.length })}</span>
-        <Link to="/awards">{t('awards.all')} →</Link>
+        <Link to="/awards">{t('awards.all')}</Link>
       </div>
       <ul className="profile-award-grid">
         {shown.map(award => (

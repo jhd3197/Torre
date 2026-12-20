@@ -1,14 +1,17 @@
 // The game's evaluation over time, from the review: a strip in the panel that opens into a larger
 // graph along the bottom of the window. White's share is the light area; your slips are dots on
 // the line. Clicking either jumps the board to that move.
+import { createPortal } from 'react-dom';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { scoreLabel, startPly } from '../lib/format';
 import type { Grade } from '../lib/grades';
+import { Glyph } from './Glyph';
+import { sanText } from '../lib/notation';
 
 /** A White-POV score per ply (0 = the start), null where the review has none yet. */
 export type EvalPoint = { cp: number | null; mate: number | null } | null;
-export interface EvalMark { ply: number; grade: Grade; white: boolean; yours: boolean }
+export interface EvalMark { ply: number; grade: Grade; severity?: Grade | null; white: boolean; yours: boolean }
 
 const SLIPS: Grade[] = ['inaccuracy', 'miss', 'mistake', 'blunder'];
 const CAP = 5; // pawns: the graph's top and bottom
@@ -63,7 +66,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
   const first = startPly(initialFen);
   const moveName = (ply: number) => {
     const n = first + ply - 1;
-    return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${sans[ply - 1]}`;
+    return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${sanText(sans[ply - 1])}`;
   };
   const shown = hover ?? cursor;
   const point = points[shown];
@@ -76,23 +79,23 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
   const ticks = Array.from({ length: Math.floor(moves / step) + 1 }, (_, i) => Math.max(1, i * step))
     .map(move => ({ move, ply: move * 2 - 1 - first }))
     .filter(tick => tick.ply >= 0 && tick.ply <= total);
-  const slips = marks.filter(mark => SLIPS.includes(mark.grade));
+  const slips = marks.filter(mark => SLIPS.includes(mark.severity ?? mark.grade));
 
   return (
     <>
       <button type="button" className="eval-strip" onClick={() => setOpen(true)} aria-expanded={open} aria-label={t('graph.open')} title={t('graph.open')}>
-        <span className="eval-strip-label">⤢ {t('graph.expand')}</span>
+        <span className="eval-strip-label"><Glyph name="expand" /> {t('graph.expand')}</span>
         <svg viewBox={`0 0 ${total} 100`} preserveAspectRatio="none" aria-hidden="true">
           <path d={area(values)} />
           <line x1="0" x2={total} y1="50" y2="50" />
         </svg>
         {slips.filter(mark => mark.yours).map(mark => (
-          <i key={mark.ply} className={`eval-dot dot-${mark.grade}`} style={{ left: x(mark.ply), top: top(values[mark.ply]) }} />
+          <i key={mark.ply} className={`eval-dot dot-${mark.severity ?? mark.grade}`} style={{ left: x(mark.ply), top: top(values[mark.ply]) }} />
         ))}
         {bookExit != null && bookExit <= total && <b className="eval-book" style={{ left: x(bookExit) }} />}
         <b className="eval-cursor" style={{ left: x(cursor) }} />
       </button>
-      {open && (
+      {open && createPortal(
         <section className="eval-sheet" aria-label={t('graph.title')}>
           <div className="eval-sheet-head">
             <h2>{t('graph.title')}</h2>
@@ -117,7 +120,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
                 <b className="eval-cursor" style={{ left: x(cursor) }} />
                 {hover != null && <b className="eval-hover" style={{ left: x(hover) }} />}
                 {slips.map(mark => (
-                  <i key={mark.ply} className={`eval-dot dot-${mark.grade}${mark.white ? '' : ' by-black'}`}
+                  <i key={mark.ply} className={`eval-dot dot-${mark.severity ?? mark.grade}${mark.white ? '' : ' by-black'}`}
                     style={{ left: x(mark.ply), top: top(values[mark.ply]) }} title={`${moveName(mark.ply)} · ${t(`game.gradeTable.${mark.grade}`)}`} />
                 ))}
               </div>
@@ -126,7 +129,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
               </div>
             </div>
           </div>
-        </section>
+        </section>, document.body
       )}
     </>
   );

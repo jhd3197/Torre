@@ -7,7 +7,7 @@ from pathlib import Path
 
 from torre.ai import runtime
 from torre.learning import achievements
-from torre.games import arena
+from torre.games import arena, scoresheets
 from torre.coaching import coach_home
 from torre.analysis import engines
 from torre.analysis import game_stats
@@ -49,16 +49,34 @@ def _by_id(path):
     return index
 
 
+def _played_summary(row):
+    """A game against a bot with the fields the library lists, named as the player saw the bot."""
+    game = game_stats.normalize_game(row)
+    return {**game, 'opponent': row.get('bot_name') or game.get('opponent'), 'plies': len(row['moves'])}
+
+
+def played_games():
+    """The finished games against bots, newest first. Their scoresheets are only built when one is opened."""
+    return [_played_summary(row) for row in reversed(jsonio.read_records(DATA_DIR / 'played.jsonl'))
+            if row.get('id') and isinstance(row.get('moves'), list)]
+
+
 def game_record(game_id):
-    """The archived game with this id, or None."""
+    """Open imported and played games through the same review and export APIs."""
     found = jsonio.cached(DATA_DIR / 'games.jsonl', _by_id).get(game_id)
-    return found[0] if found else None
+    if found:
+        return found[0]
+    played = jsonio.cached(DATA_DIR / 'played.jsonl', _by_id).get(game_id)
+    if not played:
+        return None
+    row = played[0]
+    return {**_played_summary(row), 'pgn': scoresheets.bot_pgn(row)}
 
 
 def analysis_record(game_id, scoring_version=None):
-    """The game's first analysis record (of `scoring_version` when given), or None."""
+    """The game's latest analysis record (of `scoring_version` when given), or None."""
     found = jsonio.cached(DATA_DIR / 'analysis.jsonl', _by_id).get(game_id, [])
-    return next((a for a in found if scoring_version is None or a.get('scoring_version') == scoring_version), None)
+    return next((a for a in reversed(found) if scoring_version is None or a.get('scoring_version') == scoring_version), None)
 
 
 def stamps(*names):

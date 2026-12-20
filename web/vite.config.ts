@@ -17,6 +17,11 @@ const shipLocales: Plugin = {
   name: 'torre-ship-locales',
   apply: 'build',
   closeBundle() {
+    for (const ext of ['js', 'wasm']) {
+      cpSync(resolve(__dirname, 'node_modules/stockfish/bin/stockfish-19-lite-single.' + ext),
+        resolve(__dirname, '../torre/ui/assets/stockfish-lite-v1900200.' + ext));
+    }
+    cpSync(resolve(__dirname, 'node_modules/stockfish/Copying.txt'), resolve(__dirname, '../torre/ui/assets/stockfish-license.txt'));
     cpSync(resolve(__dirname, 'src/i18n/locales'), resolve(__dirname, '../torre/ui/locales'), { recursive: true });
   },
 };
@@ -30,6 +35,7 @@ const devBase: Plugin = {
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? './' : '/',
   plugins: [react(), devBase, shipLocales],
+  resolve: { alias: { '#jdm-reader': resolve(import.meta.dirname, 'src/vendor/jdm/jdm.js') } },
   build: {
     outDir: '../torre/ui',
     emptyOutDir: true,
@@ -57,7 +63,7 @@ export default defineConfig(({ command }) => ({
   // changeOrigin off: the string shorthand rewrites Host to the studio's port, which then no longer
   // matches the page's Origin, and studio.py refuses every POST as cross-origin.
   // /audio is the installed voice packs (studio.py serves them from the data folder).
-  // content/grading.json sits beside the Python that reads it too; the dev server may serve it.
-  server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../content/grading.json'] }, proxy: { '/api': { target: studio, changeOrigin: false }, '/pieces': { target: studio, changeOrigin: false }, '/audio': { target: studio, changeOrigin: false } } },
+  // torre/content (grading.json, the opening names) sits beside the Python that reads it too; the dev server may serve it.
+  server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../torre/content'] }, proxy: { '/api': { target: studio, changeOrigin: false }, '/pieces': { target: studio, changeOrigin: false }, '/audio': { target: studio, changeOrigin: false } } },
   test: { environment: 'jsdom', globals: true, setupFiles: ['./src/test/setup.ts'], css: false },
 }));

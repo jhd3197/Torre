@@ -1,15 +1,19 @@
 """Routes for the game archive: listing and opening games, downloads, importing, the background
 analysis, Insights and Stats, and the first-run setup."""
+import base64
 import contextlib
+import hashlib
 import io
 import json
 import logging
+from datetime import date
 
 import chess
 import chess.pgn
 
 import torre
 from torre.analysis import analyze
+from torre.ai import keys
 from torre.server import appdata
 from torre.analysis import board_view
 from torre.analysis import bot_report
@@ -18,7 +22,8 @@ from torre.analysis import engine_service
 from torre.analysis import limits
 from torre.analysis import game_export
 from torre.analysis import game_rating
-from torre.games import importer
+from torre.games import importer, jdm, scoresheets
+from torre.games.jdm_portable import MAX_FILES
 from torre.server import jobs
 from torre import jsonio
 from torre.analysis import pgn_export
@@ -28,18 +33,132 @@ from torre.server.routes import BadRequest, NotFound, Response, Routes
 
 ROUTES = Routes()
 IMPORT_JOB = importer.JOB
+HOSTED_BATCH = 5
 MINE_EVERY = 10  # games analyzed between two mining passes
 # The background analysis asks for half the cores (the engine budget may give it fewer while
 # the board's own engines are busy), leaving the rest for them and the browser.
 BACKGROUND_THREADS = max(1, limits.total_threads() // 2)
-SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type')
+SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type', 'bot_id')
+RESULTS = {1: 'win', .5: 'draw', 0: 'loss'}
+FIRST_PAGE = 6
+MAX_PAGE = 100
+MAX_JDM_BYTES = 20_000_000  # Leave space for base64 under the studio's 30 MB JSON body limit.
+MAX_PGN_BYTES = 30_000_000  # Cumulative across all files, after archive decompression.
+
+
+def _result(game):
+    score = game.get('user_result')
+    return RESULTS.get(score) if type(score) in (float, int) else None
+
+
+def _game_day(game):
+    try:
+        return date.fromisoformat(str(game.get('date')).replace('.', '-')).toordinal()
+    except ValueError:
+        return None
+
+
+def _library():
+    """(records, overview, revision) of every saved game: imported ones and those against bots."""
+    paths = [appdata.DATA_DIR / name for name in ('games.jsonl', 'played.jsonl')]
+    revision = tuple(jsonio.stamp(path) for path in paths)
+    return jsonio.memo(('library', str(appdata.DATA_DIR)), revision, lambda: _library_snapshot(revision))
+
+
+def _library_snapshot(revision):
+    """Sort references once per archive revision. Only the visible games need full summaries."""
+    # Dates have no time of day, so a game just finished here leads the day's imported ones.
+    records = sorted([*appdata.played_games(), *appdata.records('games.jsonl')],
+                     key=lambda g: g.get('date') or '', reverse=True)
+    counts = dict.fromkeys(RESULTS.values(), 0)
+    form, rated = [], []
+    newest = None
+    for game in records:
+        result = _result(game)
+        if result:
+            counts[result] += 1
+            if len(form) < 20:
+                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result', 'type')})
+        if len(rated) < 2:
+            try:
+                rating = int(game.get('user_rating') or 0)
+            except (ValueError, TypeError, OverflowError):
+                continue
+            if rating > 0:
+                # The profile compares the newest rating to the first one over 30 days older.
+                day = _game_day(game)
+                if not rated:
+                    newest = day
+                if not rated or (day and newest and day < newest - 30):
+                    rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
+    token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if any(revision) else '0'
+    return records, {'counts': counts, 'form': form, 'rated': rated}, token
+
+
+def _plain(name):
+    """Older bot games only kept the bot's id, so "Granny Rose" also has to find granny-rose."""
+    return (name or '').strip().casefold().replace('-', ' ')
+
+
+def _page_arg(params, key, default, minimum, maximum=None):
+    raw = params.get(key, default)
+    try:
+        if type(raw) is int or (isinstance(raw, str) and raw.isdecimal()):
+            value = int(raw)
+            if value >= minimum and (maximum is None or value <= maximum):
+                return value
+    except ValueError:
+        pass
+    raise BadRequest('Invalid game library page.')
 
 
 @ROUTES.get('/api/games')
+@ROUTES.post('/api/games')
 def games(req):
-    summaries = [{k: g.get(k) for k in SUMMARY_FIELDS} for g in appdata.records('games.jsonl')]
-    summaries.sort(key=lambda g: g.get('date') or '', reverse=True)
-    return {'games': summaries, 'engine': engine_service.ENGINE_PATH.exists()}
+    """Plain GET keeps the complete legacy listing. The app posts page and filter parameters."""
+    params = req.payload if req.method == 'POST' else {key: req.arg(key) for key in req.query}
+    offset = _page_arg(params, 'offset', 0, 0)
+    limit = _page_arg(params, 'limit', FIRST_PAGE, 1, MAX_PAGE)
+    if not isinstance(params.get('q', ''), str):
+        raise BadRequest('Invalid opponent search.')
+    bot = params.get('bot', '')
+    if not isinstance(bot, str) or len(bot) > 64:
+        raise BadRequest('Invalid bot filter.')
+    query = _plain(params.get('q', ''))
+    result = params.get('result', 'all')
+    if result not in ('all', 'win', 'loss', 'draw'):
+        raise BadRequest('Invalid game result filter.')
+    records, overview, revision = _library()
+    engine = engine_service.ENGINE_PATH.exists()
+    if req.method == 'GET' and not params:
+        return {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in records], 'engine': engine}
+    counts = dict.fromkeys(RESULTS.values(), 0)
+    if bot or query or result != 'all':
+        page = []
+        matched = 0
+        for game in records:
+            if bot:
+                if game.get('bot_id') != bot:
+                    continue
+                if _result(game):
+                    counts[_result(game)] += 1
+            if result != 'all' and _result(game) != result:
+                continue
+            if query and query not in _plain(game.get('opponent')):
+                continue
+            if offset <= matched < offset + limit:
+                page.append(game)
+            matched += 1
+    else:
+        page = records[offset:offset + limit]
+        matched = len(records)
+    data = {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in page], 'engine': engine,
+            'total': len(records), 'matched': matched, 'revision': revision}
+    if bot:
+        data['counts'] = counts  # the whole record against this bot, whatever the other filters
+    elif not offset and not query and result == 'all':
+        data['overview'] = overview
+    return data
 
 
 def _game(game_id):
@@ -64,13 +183,41 @@ def game_download(req):
                          disposition=f'attachment; filename="{game_export.filename(report)}"')
 
 
-@ROUTES.get('/api/games/(?P<rest>.*)/pgn')
+def _scoresheet_download(data, name, compressed, *, library=False):
+    size = len(data)
+    content_type = 'application/x-chess-pgn; charset=utf-8'
+    if compressed:
+        data = jdm.pack_library(data) if library else jdm.pack_pgn(data, name)
+        name = name.removesuffix('.pgn') + '.jdm'
+        content_type = 'application/x-chess-jdm'
+    response = Response.file(data, content_type, disposition=f'attachment; filename="{name}"')
+    response.headers.append(('X-Torre-Pgn-Bytes', str(size)))
+    return response
+
+
+@ROUTES.get('/api/library/export.pgn', '/api/library/export.jdm')
+def library_export(req):
+    """Back up all saved standard games, independent of pagination or search filters."""
+    data, _ = scoresheets.library_pgn(appdata.DATA_DIR)
+    return _scoresheet_download(data, 'games.pgn', req.path.endswith('.jdm'), library=True)
+
+
+@ROUTES.post('/api/library/compact')
+def library_compact(req):
+    from torre.games import library_storage
+    try:
+        return library_storage.compact(appdata.DATA_DIR)
+    except ValueError as exc:
+        raise BadRequest('The library could not be compacted. Check your game files.') from exc
+
+
+@ROUTES.get('/api/games/(?P<rest>.*)/pgn', '/api/games/(?P<rest>.*)/jdm')
 def game_pgn(req):
     game_id = req.path.split('/')[-2]
     game = _game(game_id)
     text = pgn_export.annotated_pgn(game['pgn'], appdata.analysis_record(game_id))
     name = pgn_export.filename(chess.pgn.read_game(io.StringIO(text)).headers)
-    return Response.file(text.encode(), 'application/x-chess-pgn; charset=utf-8', disposition=f'attachment; filename="{name}"')
+    return _scoresheet_download(text.encode(), name, req.path.endswith('/jdm'))
 
 
 @ROUTES.get('/api/games/(?P<rest>.*)')
@@ -78,6 +225,8 @@ def game_detail(req):
     game_id = req.path.rsplit('/', 1)[-1]
     game = _game(game_id)
     analysis = appdata.analysis_record(game_id)
+    if analysis and not analyze.current(analysis, game):
+        analysis = None
     detail = board_view.with_clocks(board_view.parse_pgn(game['pgn']), game)
     card = _phase_card(detail, game, analysis)
     return {**detail, 'record': game, 'analysis': analysis, 'phases': card and card['phases'],
@@ -100,6 +249,19 @@ def _phase_card(detail, game, analysis):
 @ROUTES.get('/api/insights')
 def insights(req):
     return appdata.current_insights()
+
+
+@ROUTES.get('/api/insights/moves')
+def move_examples(req):
+    from torre.analysis import move_examples as examples, scoring
+    grade = req.arg('grade')
+    if grade and grade not in scoring.GRADES:
+        raise BadRequest('Unknown move grade.')
+    days = req.arg('days', '0')
+    if days not in ('0', '30', '183'):
+        raise BadRequest('Invalid date range.')
+    offset = _page_arg({'offset': req.arg('offset', '0')}, 'offset', 0, 0)
+    return examples.page(appdata.DATA_DIR, grade, int(days), req.arg('standard') != '1', offset)
 
 
 @ROUTES.get('/api/stats')
@@ -149,12 +311,19 @@ class AnalysisJob(jobs.BackgroundJob):
             games, _, outdated = analyze.pending(*_archive())
             state.update(remaining=len(games), outdated=outdated)
         state['engine'] = engine_service.ENGINE_PATH.exists()
+        if keys.hosted():
+            state['batchLimit'] = HOSTED_BATCH
         return state
 
     def start(self):
         if not engine_service.ENGINE_PATH.exists():
             raise ValueError('Stockfish is not installed.')
         games, _, _ = analyze.pending(*_archive())
+        if keys.hosted():
+            # The bound is enforced here even for old clients or direct API requests.
+            games = games[:HOSTED_BATCH]
+        if not games:
+            return
         self.launch({'running': True, 'total': len(games), 'done': 0, 'failed': 0, 'current': None, 'error': None}, games)
         self.stopped_by_user = False
 
@@ -164,7 +333,8 @@ class AnalysisJob(jobs.BackgroundJob):
 
     def work(self, games):
         analyze.analyze_archive(games, engine_service.ENGINE_PATH, *_archive(), puzzles.MINE_FILE,
-                                threads=BACKGROUND_THREADS, batch=MINE_EVERY, progress=self._progress,
+                                threads=1 if keys.hosted() else BACKGROUND_THREADS, batch=MINE_EVERY, progress=self._progress,
+                                mine_limit=HOSTED_BATCH if keys.hosted() else None,
                                 on_mine=self._mined, should_stop=lambda: self.stopping)
 
     def finished(self):
@@ -234,32 +404,78 @@ def import_fetch(req):
     return import_view(IMPORT_JOB.status(), req.lang)
 
 
+def _import_files(files):
+    """Validate the entire batch before changing aliases or replacing a previous preview."""
+    choose = 'Choose a PGN or JDM file or paste a game.'
+    if not isinstance(files, list) or not files:
+        raise importer.ImportProblem(choose)
+    remaining, compressed, members = MAX_PGN_BYTES, MAX_JDM_BYTES, MAX_FILES
+    for item in files:
+        if not isinstance(item, dict) or ('text' in item) == ('jdm' in item):
+            raise importer.ImportProblem(choose)
+        if 'text' in item:
+            text = item['text']
+            if not isinstance(text, str):
+                raise importer.ImportProblem(choose)
+            remaining -= len(text.encode('utf-8'))
+            if remaining < 0:
+                raise importer.ImportProblem('Import at most 30 MB of game text at a time.')
+            yield str(item.get('name') or 'file'), text, False
+            continue
+        encoded = item['jdm']
+        if not isinstance(encoded, str) or not encoded:
+            raise importer.ImportProblem('Invalid or damaged JDM archive.')
+        if len(encoded) > 4 * ((compressed + 2) // 3):
+            raise importer.ImportProblem('Import at most 20 MB of JDM files at a time.')
+        try:
+            data = base64.b64decode(encoded, validate=True)
+        except ValueError:
+            raise importer.ImportProblem('Invalid or damaged JDM archive.') from None
+        compressed -= len(data)
+        if compressed < 0:
+            raise importer.ImportProblem('Import at most 20 MB of JDM files at a time.')
+        # Tiny or empty PGNs still carry a filename and a table entry per member.
+        decoded = jdm.read_archive(data, remaining)
+        members -= len(decoded)
+        if members < 0:
+            raise importer.ImportProblem('JDM archive is too large.')
+        for name, raw in decoded.items():
+            remaining -= len(raw)
+            if remaining < 0:
+                raise importer.ImportProblem('Import at most 30 MB of game text at a time.')
+            yield name, jdm._pgn_text(raw), True
+
+
 @ROUTES.post('/api/import/files')
 def import_files(req):
     """Parse uploaded files into the import preview, or ask which player you are."""
-    payload = req.payload
-    files = payload.get('files')
-    if not isinstance(files, list) or not files or not all(isinstance(f, dict) and isinstance(f.get('text'), str) for f in files):
-        raise importer.ImportProblem('Choose a PGN file or paste a game.')
     if IMPORT_JOB.busy():
         raise jobs.JobBusy(IMPORT_JOB.busy_message)
-    me = payload.get('me')
-    if isinstance(me, str) and me.strip():
-        appdata.remember_alias(me.strip())
+    files = list(_import_files(req.payload.get('files')))
+    me = req.payload.get('me')
+    alias = me.strip() if isinstance(me, str) else ''
     names = appdata.my_names()
-    pgn_text = '\n'.join(f['text'] for f in files if not f['text'].lstrip().startswith('{'))
+    if alias:
+        names.add(alias.lower())
+    pgn_text = '\n'.join(text for _, text, archive in files if archive or not text.lstrip().startswith('{'))
     players = importer.pgn_players(pgn_text)
     if players and not any(name.lower() in names for name, _ in players):
         status = {**IMPORT_JOB.status(), 'phase': 'choose', 'players': [{'name': n, 'games': c} for n, c in players[:12]]}
         return import_view(status, req.lang)
     records, failed = [], []
-    for f in files:
-        found, broken = importer.read_file(str(f.get('name') or 'file'), f['text'], names)
+    for name, text, archive in files:
+        if archive:
+            found, broken = importer.pgn_games(text, names)
+            broken = [{**f, 'where': f"{name} {f['where']}"} for f in broken]
+        else:
+            found, broken = importer.read_file(name, text, names)
         records += found
         failed += broken
     if not records and not failed:
         raise importer.ImportProblem('No games were found in this file.')
     IMPORT_JOB.load(records, failed, _archive()[0], source='file')
+    if alias and records:
+        appdata.remember_alias(alias)
     return import_view(IMPORT_JOB.status(), req.lang)
 
 

@@ -1,6 +1,7 @@
 // / — a router, not a dashboard: resume a game in progress, the next story
 // node as the hero, quick practice islands, this week's streak and the journey
 // so far, in a little clay world (art/prompts/home.md) scattered around them.
+import '../styles/_home.scss';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -15,6 +16,7 @@ import { chapterNodes, chapterUnlocked, nodeStates, type StoryNode } from '../li
 import { loadStars } from '../lib/stars';
 import { resumablePlay } from '../lib/storage';
 import type { LessonCatalog, PuzzleCatalog, TodayPlan } from '../types';
+import { resumeStep, storyLessonPath } from '../components/story/lessonResume';
 import { FlameIcon } from '../components/story/Streak';
 import { streakWeek } from '../components/story/Sidebar';
 import { Mascot } from '../components/Reward';
@@ -23,7 +25,7 @@ import { usePosition } from '../hooks/useChess';
 import { useHostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
 import { PAGE_ART } from '../lib/art';
-import { gamePath } from '../lib/routes';
+import { gamePath, lessonPath, puzzlePath, PUZZLE_MISSED } from '../lib/routes';
 import { sideToMove } from '../lib/format';
 import { useGameData } from '../state/AppData';
 import type { GameSummary } from '../types';
@@ -45,7 +47,7 @@ export function continueNode(catalog: LessonCatalog, stars: Record<string, numbe
 }
 
 const nodePath = ({ chapter, node }: ContinueNode) =>
-  node.kind === 'lesson' ? `/story/lesson/${node.lesson!.slug}`
+  node.kind === 'lesson' ? storyLessonPath(node.lesson!)
     : node.kind === 'gauntlet' ? `/story/gauntlet/${chapter.id}`
       : `/story/boss/${chapter.id}`;
 
@@ -55,6 +57,11 @@ const nodeTitle = ({ chapter, node }: ContinueNode, t: TFunction<'home'>) =>
       : t('hero.bossTitle', { name: chapterBoss(chapter)?.name ?? chapter.bossBotId });
 
 const nodeKind = (node: StoryNode) => node.kind === 'lesson' ? 'lesson' : node.kind === 'gauntlet' ? 'gauntlet' : 'boss';
+
+function actionLabel(node: StoryNode, t: TFunction<'home'>) {
+  const step = resumeStep(node.lesson);
+  return step ? t('hero.resumeStep', { step, total: node.lesson!.steps }) : t(`hero.start.${nodeKind(node)}`);
+}
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -133,7 +140,7 @@ function ContinueHero({ catalog }: { catalog: CatalogState }) {
         <p className="home-hero-chapter">{t('hero.chapter', { number: current.index + 1, title: current.chapter.title, kind: t(`hero.kind.${kind}`) })}</p>
         <h1>{nodeTitle(current, t)}</h1>
         <p className="home-hero-sub">{current.node.lesson?.summary ?? current.chapter.tagline}</p>
-        <Link className="home-start-btn" to={to} onClick={start}>{t(`hero.start.${kind}`)}</Link>
+        <Link className="home-start-btn" to={to} onClick={start}>{actionLabel(current.node, t)}</Link>
       </div>
       <div className="home-hero-art">
         <img className="home-hero-scene" src={kind === 'gauntlet' ? STORY_ART.gauntlet : kind === 'boss' ? STORY_ART.bossGate : storyChapterArt(current.chapter.id)} alt="" />
@@ -145,13 +152,11 @@ function ContinueHero({ catalog }: { catalog: CatalogState }) {
 }
 
 /** Three quick doors for the drill user, as islands along a trail: puzzles, review, a bot game. */
-function PracticeRow() {
+function PracticeRow({ rating }: { rating?: number }) {
   const { t } = useTranslation('home');
-  const [rating, setRating] = useState<number | null>(null);
   const [due, setDue] = useState<number | null>(null);
   useEffect(() => {
     let live = true;
-    api<PuzzleCatalog>('api/puzzles').then(c => { if (live) setRating(c.rating); }, () => { /* stat stays hidden */ });
     api<TodayPlan>('api/today').then(p => { if (live) setDue(p.todo); }, () => { /* stat stays hidden */ });
     return () => { live = false; };
   }, []);
@@ -272,7 +277,7 @@ function PhoneHero({ catalog, name }: { catalog: CatalogState; name: string | nu
   const [title, say, to, button] = catalog === 'failed' ? [t('hero.failedTitle'), t('hero.failedText'), '/story', t('hero.openStory')]
     : !catalog ? [t('hero.loading'), null, null, null]
       : !current ? [t('hero.doneTitle'), t('hero.doneText'), '/story', t('hero.revisit')]
-        : [t(`phone.ready.${kind}`), <><strong>{nodeTitle(current, t)}</strong> {current.node.lesson?.summary ?? current.chapter.tagline}</>, nodePath(current), t(`hero.start.${kind}`)];
+        : [t(`phone.ready.${kind}`), <><strong>{nodeTitle(current, t)}</strong> {current.node.lesson?.summary ?? current.chapter.tagline}</>, nodePath(current), actionLabel(current.node, t)];
   return (
     <section className={`phone-hero${current ? ` unit-${current.chapter.category}` : ''}`} aria-label={t('hero.label')} aria-busy={!catalog}>
       <span className="phone-hero-hello">{hello}</span>
@@ -340,17 +345,12 @@ function PhoneRecent({ games }: { games: GameSummary[] }) {
 }
 
 /** Home on a phone: hello, today's step, the game you left, four doors, and your last games. */
-function PhoneHome({ catalog }: { catalog: CatalogState }) {
+function PhoneHome({ catalog, puzzles }: { catalog: CatalogState; puzzles: PuzzleCatalog | null }) {
   const { t } = useTranslation('home');
   const profile = useProfile();
   const account = useHostedAccount();
   const { insights, games } = useGameData();
-  const [rating, setRating] = useState<number | null>(null);
-  useEffect(() => {
-    let live = true;
-    api<PuzzleCatalog>('api/puzzles').then(c => { if (live) setRating(c.rating); }, () => { /* the tile keeps its plain line */ });
-    return () => { live = false; };
-  }, []);
+  const rating = puzzles?.rating;
   const name = account?.name || insights?.user || null;
   const streak = profile?.streak?.count ?? 0;
   const last = [...games].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
@@ -373,6 +373,7 @@ function PhoneHome({ catalog }: { catalog: CatalogState }) {
       </header>
       <PhoneHero catalog={catalog} name={name} />
       <PhoneResume />
+      <ReturnPractice catalog={catalog} puzzles={puzzles} />
       <nav className="phone-doors" aria-label={t('practice.label')}>
         {doors.map(door => (
           <Link key={door.title} className="phone-door" to={door.to} viewTransition>
@@ -382,9 +383,34 @@ function PhoneHome({ catalog }: { catalog: CatalogState }) {
           </Link>
         ))}
       </nav>
+      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
       <PhoneRecent games={games} />
     </section>
   );
+}
+
+/** One specific next step from saved progress, even when the story map points elsewhere. */
+function ReturnPractice({ catalog, puzzles }: { catalog: CatalogState; puzzles: PuzzleCatalog | null }) {
+  const { t } = useTranslation('home');
+  const lesson = catalog && catalog !== 'failed' ? catalog.lessons.filter(l => resumeStep(l) && l.updated)
+    .sort((a, b) => b.updated!.localeCompare(a.updated!))[0] : null;
+  const due = puzzles?.review_id;
+  const theme = puzzles?.themes?.filter(th => th.attempted > 0 && th.attempted < th.count)
+    .sort((a, b) => b.attempted - a.attempted)[0];
+  const task = due ? {
+    to: puzzlePath(PUZZLE_MISSED, due), title: t('practice.remember'), detail: t('practice.recall'), action: t('practice.reviewOne'),
+  } : lesson ? {
+    to: lessonPath(lesson.slug, lesson.step), title: t('practice.returnLesson', { title: lesson.title }),
+    detail: t('practice.returnStep', { step: lesson.step + 1, total: lesson.steps }), action: t('resume.continue'),
+  } : theme ? {
+    to: puzzlePath(theme.slug), title: t('practice.again'), detail: t('practice.fresh', { theme: theme.title }), action: t('resume.continue'),
+  } : null;
+  if (!task) return null;
+  return <Link to={task.to} className="home-resume home-recall">
+    <Mascot pose="idea" size={46} />
+    <span><strong>{task.title}</strong><br />{task.detail}</span>
+    <span className="home-resume-go">{task.action}</span>
+  </Link>;
 }
 
 export function HomePage() {
@@ -392,9 +418,15 @@ export function HomePage() {
   useEffect(() => { document.body.dataset.page = 'home'; }, []);
   const catalog = useLessonCatalog();
   const phone = usePhone();
+  const [puzzles, setPuzzles] = useState<PuzzleCatalog | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<PuzzleCatalog>('api/puzzles', undefined, controller.signal).then(setPuzzles, () => {});
+    return () => controller.abort();
+  }, []);
   const saved = resumablePlay();
   const savedBot = saved?.botId ? botById(saved.botId)?.name : undefined;
-  if (phone) return <PhoneHome catalog={catalog} />;
+  if (phone) return <PhoneHome catalog={catalog} puzzles={puzzles} />;
 
   return (
     <section id="home" className="home" aria-label={t('label')}>
@@ -408,12 +440,14 @@ export function HomePage() {
         <Link className="home-resume" to="/play">
           <img src={HOME_ART.break} alt="" width="52" height="52" />
           <span><Trans t={t} i18nKey={saved.moves.length <= 2 ? 'resume.oneMove' : 'resume.moves'} components={{ strong: <strong /> }}
-            values={{ bot: savedBot ?? 'Stockfish', count: Math.ceil(saved.moves.length / 2) }} /></span>
+            values={{ bot: savedBot ?? saved.botName ?? 'Stockfish', count: Math.ceil(saved.moves.length / 2) }} /></span>
           <span className="home-resume-go">{t('resume.continue')}</span>
         </Link>
       )}
       <ContinueHero catalog={catalog} />
-      <PracticeRow />
+      <ReturnPractice catalog={catalog} puzzles={puzzles} />
+      <PracticeRow rating={puzzles?.rating} />
+      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
       <div className="home-below">
         <TodayStrip />
         <JourneyStrip catalog={catalog} />

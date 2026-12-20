@@ -1,15 +1,18 @@
 // /settings/:section: one section at a time, picked from the index on the left, or found with the
 // search box above it. /settings opens the first; /engines lands on Engines. The bigger sections
 // live in ./settings/, and ./settings/search.ts lists every row for the search.
+import '../styles/_engines.scss';
+import '../styles/_settings.scss';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { language, LANGUAGE_NAMES, LANGUAGES } from '../i18n';
 import {
-  ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
+  ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, browserEngine, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
-  settingNotes, showRatings, squareControl, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
+  reviewBadges, settingNotes, showRatings, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
+import { gradeIcon, type Grade } from '../lib/grades';
 import { AnalysisEngineChoice, EngineSettings } from '../components/EngineSettings';
 import { Flag } from '../components/Flag';
 import { useAnalysis, useToast } from '../state/AppData';
@@ -190,20 +193,30 @@ function LearningSection() {
 
 function AnalysisSection() {
   const { analysis, setAutoAnalysis } = useAnalysis();
+  const { t: grades } = useTranslation('insights');
+  const examples: Grade[] = reviewBadges.use() ? ['tricky', 'clutch', 'greedy'] : ['best', 'good', 'mistake'];
   const toast = useToast();
   const { t } = useTranslation('settings');
   return (
     <>
-      <Switch id={anchorId('analysis.background')} label={t('analysis.background')} note={t('analysis.backgroundNote')} checked={analysis?.auto ?? true}
-        onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />
+      {!analysis?.batchLimit && <Switch id={anchorId('analysis.background')} label={t('analysis.background')} note={t('analysis.backgroundNote')} checked={analysis?.auto ?? true}
+        onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />}
       <FlagSwitch setting={autoAnalysis} text="analysis.auto" />
+      <FlagSwitch setting={browserEngine} text="analysis.device" />
+      <small><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noreferrer">Stockfish.js 19.0.2</a> · <a href="assets/stockfish-license.txt" target="_blank" rel="noreferrer">GPL v3</a></small>
+      <FlagSwitch setting={reviewBadges} text="analysis.badges" />
+      <div className="settings-grade-preview" aria-live="polite">
+        {examples.map(grade => <Link key={grade} to={`/coach/progress?grade=${grade}`}>
+          <img src={gradeIcon(grade)} alt="" width="22" height="22" />{grades(`quality.${grade}`)}
+        </Link>)}
+        <Link className="text-button" to="/coach/progress">{t('analysis.viewGrades')}</Link>
+      </div>
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />
       <ChoiceRow setting={engineLines} values={ENGINE_LINES} text="analysis.lines" group="analysis.lineCounts" />
       <FlagSwitch setting={evalBar} text="analysis.evalBar" />
       <FlagSwitch setting={bestArrow} text="analysis.best" />
       <FlagSwitch setting={nextArrow} text="analysis.next" />
-      <FlagSwitch setting={squareControl} text="analysis.control" />
     </>
   );
 }

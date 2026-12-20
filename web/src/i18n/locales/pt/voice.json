@@ -1,0 +1,78 @@
+{
+ "capture": [
+  "Capturou! Que delícia.",
+  "Nhac, nhac, nhac.",
+  "Já pra caixinha!",
+  "Toma, toma, toma!",
+  "Tá de graça? Eu levo!",
+  "Valeu pela doação!",
+  "Essa peça tirou férias bem longas.",
+  "Mais uma que foi pro beleléu!",
+  "Lanchinho garantido.",
+  "Tá na conta. Próxima!"
+ ],
+ "check": [
+  "Toc, toc. É o xeque!",
+  "Majestade, queira circular, por favor.",
+  "Corre, rei, corre!",
+  "Xeque, e o rei já tá suando.",
+  "Se liga, rei!",
+  "Din-don! Xeque na porta.",
+  "Olha a pressão!",
+  "Não tem onde se esconder... quase."
+ ],
+ "mate": [
+  "Xeque-mate! Fim de papo.",
+  "Apita o juiz: acabou!",
+  "Mate! Pode agradecer à plateia.",
+  "O rei pegou o boné e foi embora.",
+  "Cai o pano para o rei.",
+  "É isso, pode guardar as peças.",
+  "Mate de manual.",
+  "Falou e disse!"
+ ],
+ "wrong": [
+  "Olhe de novo. O que o adversário pode fazer depois?",
+  "Tente de novo. Procure xeques, capturas e ameaças.",
+  "Tente outro lance. O que o adversário está ameaçando?"
+ ],
+ "great": [
+  "Brilhante!",
+  "Você sabia o tempo todo.",
+  "O Magnus assinaria embaixo.",
+  "Esse merece duas exclamações!",
+  "Que pintura!",
+  "Coisa de grande mestre.",
+  "Esse vai pros melhores momentos.",
+  "Aí já é se exibir!"
+ ],
+ "fast": [
+  "Que speedrun!",
+  "Tem gente aqui que joga bullet.",
+  "Isso foi premove?",
+  "Piscou, perdeu.",
+  "Mais rápido que um raio!",
+  "Nem o relógio acompanhou.",
+  "Vapt-vupt!",
+  "Alguém caprichou no café hoje."
+ ],
+ "hint": [
+  "Olhe a peça com o círculo. Para onde ela pode ir?"
+ ],
+ "streak": [
+  "Sequência pegando fogo!",
+  "Você está com tudo.",
+  "Ninguém segura!",
+  "Combo triplo!",
+  "Segue o baile.",
+  "Alguém pare essa fera!"
+ ],
+ "lostPiece": [
+  "Ai! Levaram uma.",
+  "Ei, eu precisava dessa peça!",
+  "Essa doeu.",
+  "Tá, morderam. Morda de volta.",
+  "Uma peça a menos. Hora da malandragem.",
+  "Respire. Procure o contra-ataque."
+ ]
+}

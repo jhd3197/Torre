@@ -1,0 +1,90 @@
+{
+ "title": "Carlsen espreme o final",
+ "summary": "Chennai, 2013: na disputa do título mundial, Carlsen pressiona durante horas em um final igual, até Anand ceder.",
+ "unit": "Magnus Carlsen",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Chennai, 2013",
+   "text": "Em 2013, Magnus Carlsen, de vinte e dois anos, desafia o campeão mundial Viswanathan Anand em Chennai, na Índia, o país de Anand. As quatro primeiras partidas terminam empatadas. Na quinta, Carlsen entra em um final tranquilo, quase igual, e continua pressionando. Ele vence a partida e, mais tarde, o match, e se torna campeão mundial.",
+   "narration": "Chennai, 2013. Magnus Carlsen desafia o campeão mundial Viswanathan Anand. Quinta partida: um final igual, e Carlsen não larga o osso."
+  },
+  {
+   "id": "the-game",
+   "title": "Carlsen – Anand, Campeonato Mundial, partida 5, 2013",
+   "text": "As damas saem cedo do tabuleiro, e a posição está perto da igualdade. A maioria dos jogadores aceitaria o empate. Carlsen continua fazendo pequenas perguntas e, já no fim da partida, Anand enfim escorrega.",
+   "notes": [
+    {
+     "text": "15.Dxd8+: as damas saem cedo do tabuleiro. Carlsen adora jogar um final."
+    },
+    {
+     "text": "29.e4: a posição está quase igual, mas Carlsen continua melhorando as peças."
+    },
+    {
+     "text": "40.Txg5: Carlsen captura um peão; Anand dá o troco em b3."
+    },
+    {
+     "text": "50...Txg2: Anand recupera um peão. Parece empate."
+    },
+    {
+     "text": "51...Re6?: um lance natural, mas é este o erro. Levar a torre para e2 na hora era a melhor defesa."
+    },
+    {
+     "text": "52.a4!: Carlsen abre mão do peão da coluna e. O que conta é o peão passado da coluna a."
+    },
+    {
+     "text": "58.h4: o peão da coluna a está prestes a ser promovido, e a torre preta está amarrada. Anand abandona."
+    }
+   ],
+   "narration": "Um final igual e um Carlsen muito paciente. Repare no momento em que Anand escorrega e depois encontre o plano vencedor.",
+   "guesses": [
+    {
+     "prompt": "Encontre um xeque que leva à troca dos bispos.",
+     "hint": "Seu bispo pode dar xeque em g8 e, mais tarde, atacar b3.",
+     "why": "47.Bg8+ faz o rei recuar, e logo Bxb3 troca os bispos. É nos finais de torres que Carlsen espreme melhor."
+    },
+    {
+     "prompt": "O rei preto acabou de capturar o peão de e5. O que importa agora?",
+     "hint": "Seu peão da coluna a é passado e está longe do rei preto. Corra!",
+     "why": "53.a5: o peão da coluna a está longe do rei preto, e cada passo dele é mais um problema para as pretas."
+    },
+    {
+     "prompt": "O peão está em a5. O rei preto quer correr para a ala da dama. Não deixe.",
+     "hint": "Sua torre pode cortar o caminho do rei ao longo de uma fileira.",
+     "why": "54.Th7 corta o caminho do rei preto na sétima fileira, e ele não consegue chegar a tempo ao peão da coluna a."
+    },
+    {
+     "prompt": "O rei está cortado. E agora?",
+     "hint": "Cada tempo conta. Avance!",
+     "why": "55.a6: o peão corre para a6 e depois para a7. A torre preta vai ter que ficar na frente dele."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Paciência no final",
+   "question": "O final fica quase igual por muito tempo. O que Carlsen faz?",
+   "options": [
+    {
+     "text": "Vai fazendo pequenas melhorias, sem risco, até Anand errar",
+     "why": "Isso. Carlsen não corre riscos: só continua fazendo perguntas, e uma resposta errada basta."
+    },
+    {
+     "text": "Oferece empate",
+     "why": "Ele continua jogando por quase sessenta lances. É aí que está a graça da partida."
+    },
+    {
+     "text": "Sacrifica material para atacar o rei",
+     "why": "Não há ataque nenhum. O que ganha a partida é um peão passado em um final de torres."
+    }
+   ],
+   "narration": "A posição fica igual por horas. Qual é o segredo de Carlsen?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Peão passado distante",
+   "text": "Em finais de torres, um peão passado longe do rei inimigo é um trunfo enorme. Carlsen entrega o peão da coluna e para liberar o da coluna a, corta o caminho do rei preto com a torre e avança. Tão importante quanto isso: ele continua jogando uma posição igual, porque os finais premiam quem não para de fazer perguntas.",
+   "narration": "Não aceite o empate só porque a posição está igual. Continue pressionando e, quando a chance aparecer, avance o peão passado."
+  }
+ ]
+}

@@ -28,7 +28,7 @@
    "title": "Las negras avanzan.",
    "prompt": "Las negras empujaron el peón de c para golpear tu dama. ¿A dónde debería ir?",
    "hint": "Cambiar en b6 ayuda a las negras. Encuentra una casilla donde la dama siga protegiendo b2 y mire al flanco de rey.",
-   "success": "La dama a c2 mantiene b2 protegido y vigila f5, así que el alfil de las negras no puede salir a f5 sin ser tomado. Tomar en b6 enderezaría los peones de las negras y le daría a la torre de las negras la columna a.",
+   "success": "La dama a c2 mantiene b2 protegido y vigila f5, así que el alfil de las negras no puede salir a f5 sin ser tomado. Tomar en b6 le daría a la torre de las negras la columna a, y sus peones doblados en la columna b podrían avanzar con ...b5 y ...b4.",
    "narration": "Las negras patean tu dama con el peón de c. No te apresures a cambiar. Encuentra la casilla donde la dama siga siendo útil."
   },
   {

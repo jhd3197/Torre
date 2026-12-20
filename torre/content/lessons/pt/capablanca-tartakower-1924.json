@@ -1,0 +1,96 @@
+{
+ "title": "O passeio do rei de Capablanca",
+ "summary": "Nova York, 1924: Capablanca entrega dois peões para que seu rei marche tabuleiro acima e ganhe um final de torres.",
+ "unit": "José Raúl Capablanca",
+ "steps": [
+  {
+   "id": "new-york-1924",
+   "title": "Nova York, 1924",
+   "text": "Em 1924, Capablanca é o campeão mundial: tirou o título de Lasker em 1921. No grande torneio de Nova York de 1924, ele enfrenta Savielly Tartakower, um mestre criativo e espirituoso. O meio-jogo é tranquilo. Depois vem um final de torres, e Capablanca o joga de um jeito que os enxadristas estudam até hoje: seu rei vai andando direto tabuleiro acima.",
+   "narration": "Nova York, 1924. O campeão mundial Capablanca chega a um final de torres contra Savielly Tartakower. Fique de olho no rei dele: ele está prestes a sair para um passeio."
+  },
+  {
+   "id": "the-game",
+   "title": "Capablanca – Tartakower, Nova York 1924",
+   "text": "Saem as damas, depois as peças menores, e sobra um final de torres. As pretas ganham dois peões, mas o rei, a torre e o peão de g de Capablanca trabalham juntos contra o rei preto. A partida para nos lances-chave de Capablanca.",
+   "notes": [
+    {
+     "text": "25.Dxe8+: as damas saem do tabuleiro, e um par de torres vai junto."
+    },
+    {
+     "text": "27.h5: o peão de h avança para abrir uma coluna para a torre branca."
+    },
+    {
+     "text": "30.Th7: a torre chega à sétima fileira e prende o rei preto na última."
+    },
+    {
+     "text": "34.Bxf5: trocam-se as últimas peças menores. Agora é um final só de torres."
+    },
+    {
+     "text": "35...Txc3+: Tartakower captura um peão com xeque. Capablanca nem liga."
+    },
+    {
+     "text": "37...Txf4+: cai mais um peão, e o rei branco continua andando."
+    },
+    {
+     "text": "41.Txc7: agora é a torre branca que pega um peão."
+    },
+    {
+     "text": "45.g7+: o peão de g está a um passo de virar dama."
+    },
+    {
+     "text": "52.d6: o último peão marcha. Tartakower abandona."
+    }
+   ],
+   "narration": "Uma partida tranquila vira um final de torres. Capablanca entrega peões para deixar o rei ativo. Encontre os lances-chave dele.",
+   "guesses": [
+    {
+     "prompt": "A torre preta pode capturar seu peão de c3. Capablanca não o defende. O que ele joga?",
+     "hint": "No final de torres, um rei ativo vale mais do que um peão. Vá na direção dos peões pretos da ala do rei.",
+     "why": "35.Rg3! O rei segue para h4 e g5. O peão de c3 cai, mas logo o rei branco vai estar no meio da posição das pretas."
+    },
+    {
+     "prompt": "A torre preta está atacando seu peão de f4. Deixe cair e siga em frente.",
+     "hint": "Seu peão de g pode avançar, com a torre de h7 bem ao lado.",
+     "why": "37.g6! O peão agora está a dois passos de virar dama, e o rei preto está encaixotado na última fileira. O peão de f4 não importa."
+    },
+    {
+     "prompt": "Seu rei chegou a g5. Continue andando.",
+     "hint": "O rei pode chegar bem perto do rei preto.",
+     "why": "39.Rf6! Rei, torre e peão trabalham juntos. O rei preto está preso na última fileira, e as ameaças de mate obrigam Tartakower a ceder terreno."
+    },
+    {
+     "prompt": "As pretas estão dando xeque no seu rei. Em que casa ele continua ativo?",
+     "hint": "Vá na direção dos peões do centro, não de volta para a beirada.",
+     "why": "44.Re5! O rei caminha para d5 para pegar mais um peão, e logo as pretas ficam sem xeques úteis."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "O rei é uma peça de luta",
+   "text": "No final, o rei é uma peça de luta. Capablanca abre mão de dois peões para levar o rei a g5 e f6, onde ele apoia o próprio peão e ajuda a prender o rei preto. Em finais de torres, conte as peças ativas, não só os peões.",
+   "narration": "Este é o caminho que o rei percorre. Capablanca paga dois peões por ele, e vale cada um. No final, o rei luta."
+  },
+  {
+   "id": "quiz",
+   "title": "Dois peões por um passeio do rei",
+   "question": "Por que Capablanca deixa as pretas ganharem seus peões de c3 e f4?",
+   "options": [
+    {
+     "text": "O rei ativo, a torre e o peão de g, juntos, valem mais do que os dois peões",
+     "why": "Exatamente. Os peões são o preço da atividade, e é a atividade que ganha a partida."
+    },
+    {
+     "text": "Ele errou a conta dos peões",
+     "why": "Não. Ele paga esses peões de propósito, para levar o rei à frente."
+    },
+    {
+     "text": "Peões nunca importam em finais de torres",
+     "why": "Quase sempre importam muito. Aqui, a atividade importa mais ainda."
+    }
+   ],
+   "narration": "Última pergunta: por que entregar dois peões?"
+  }
+ ]
+}

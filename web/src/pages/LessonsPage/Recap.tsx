@@ -7,6 +7,7 @@ import { CardIcon } from './CardView';
 import { LessonFooter, SectionChip } from './LessonChrome';
 import { TeacherRow } from './TeacherRow';
 import type { Cinema } from './cinema';
+import { Glyph } from '../../components/Glyph';
 
 /** Practice replays at most this many steps. */
 export const PRACTICE_STEPS = 3;
@@ -54,7 +55,7 @@ export function Recap({ lesson, runs, cinema, onPractise, onFinish }: {
               <li key={rule.id} className={slips ? 'weak' : 'good'}>
                 <span className="recap-icon"><CardIcon icon={rule.icon} /></span>
                 <span className="recap-rule"><strong>{rule.title}</strong>{rule.text}</span>
-                <span className="recap-mark" aria-label={slips ? t('recap.weak') : t('recap.good')}>{slips ? '!' : '✓'}</span>
+                <span className="recap-mark" aria-label={slips ? t('recap.weak') : t('recap.good')}>{slips ? '!' : <Glyph name="check" />}</span>
               </li>
             ))}
           </ul>

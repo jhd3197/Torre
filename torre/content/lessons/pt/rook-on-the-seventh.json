@@ -1,0 +1,55 @@
+{
+ "title": "Torre na sétima",
+ "summary": "Uma torre na segunda fileira do adversário ataca os peões de lado e prende o rei. Aprenda a chegar lá e veja o que duas torres podem fazer ali.",
+ "unit": "Jogo de peças",
+ "steps": [
+  {
+   "id": "why-the-seventh",
+   "title": "A fileira preferida da torre",
+   "text": "Para as brancas, a sétima fileira é a segunda fileira das pretas, onde os peões pretos começam. Ali a torre ataca os peões de lado, por onde eles não podem se defender uns aos outros, e mantém o rei preto preso na última fileira. A torre preta foi obrigada a ir para a8 para defender o peão da coluna a, um trabalho triste para uma torre.",
+   "narration": "É na sétima fileira que a sua torre trabalha melhor. Dali ela ataca de lado os peões do adversário e mantém o rei inimigo trancado na última fileira. Repare que a torre preta virou um simples guarda de peão."
+  },
+  {
+   "id": "get-there",
+   "title": "Invada",
+   "prompt": "Use a coluna aberta para colocar a sua torre na sétima fileira.",
+   "hint": "Suba direto pela coluna d aberta.",
+   "success": "A torre em d7 ataca os peões de b7 e f7 ao mesmo tempo, e a torre preta em a8 e o rei em h8 não conseguem defender os dois. Um peão cai, e a torre continua ativa.",
+   "narration": "A coluna d está aberta e leva direto ao campo das pretas. Leve a sua torre até a sétima fileira, e ela ataca dois peões de uma vez."
+  },
+  {
+   "id": "two-rooks",
+   "title": "Duas torres na sétima",
+   "text": "Uma torre na sétima é forte. Duas torres ali costumam ser decisivas: elas se protegem ao longo da fileira, limpam os peões na frente do rei e podem montar uma rede de mate. Aqui o rei preto só tem os peões das colunas g e h como escudo, e a própria torre bloqueia a casa de fuga f8.",
+   "narration": "Agora há duas torres brancas na sétima fileira. Juntas, elas se protegem e varrem a fileira, e o rei preto, encurralado pela própria torre, está em sérios apuros."
+  },
+  {
+   "id": "pigs-on-the-seventh",
+   "title": "Varra a fileira",
+   "prompt": "Dê xeque-mate nas pretas com as suas duas torres.",
+   "hint": "Comece capturando em g7 com xeque. A outra torre mantém a primeira protegida.",
+   "success": "Cada captura veio com xeque e com a proteção da outra torre ao longo da fileira. O rei, encurralado pela própria torre em f8, levou mate em g8.",
+   "narration": "Duas torres na sétima fileira adoram trabalhar juntas. Capture com xeque os peões na frente do rei, um depois do outro, e mantenha cada torre protegida pela parceira. O mate vem rápido."
+  },
+  {
+   "id": "why-seventh",
+   "title": "Teste o que aprendeu",
+   "question": "Por que uma torre na sétima fileira é tão forte?",
+   "options": [
+    {
+     "text": "Ela ataca os peões do adversário de lado e prende o rei na última fileira",
+     "why": "Peões não podem se proteger de lado, e o rei não pode avançar para ajudar, então as peças de quem defende ficam amarradas."
+    },
+    {
+     "text": "As torres ganham força extra quando chegam perto das casas de promoção",
+     "why": "A torre não muda conforme o lugar. A sétima é forte por causa do que ela ataca ali."
+    },
+    {
+     "text": "A torre do adversário não consegue chegar à sétima fileira",
+     "why": "Consegue, e muitas vezes tenta disputar a fileira com a sua. A torre é forte ali por causa dos peões e do rei que ela amarra."
+    }
+   ],
+   "narration": "Última pergunta. O que torna a sétima fileira tão especial para uma torre? Pense nos peões e no rei. Muito bem jogado!"
+  }
+ ]
+}

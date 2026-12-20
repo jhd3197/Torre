@@ -1,6 +1,7 @@
 // Browser-local state. Every read and write tolerates private browsing or full storage.
 import type { Color, Move } from '../types';
 import type { MoveTiming } from '../hooks/useMoveTiming';
+import { modes, type RivalMode } from './rivalry';
 
 export const PLAY_SAVE_KEY = 'chess-jd-play-v1';
 
@@ -16,6 +17,8 @@ export interface PlaySave {
   result: string | null;
   /** The bot you are playing; Stockfish at `level` when absent. */
   botId?: string;
+  /** Optional match format for a character outside an event. */
+  rivalMode?: RivalMode;
   /** The registry engine the bot plays with (engines.py id); Stockfish when absent. */
   engineId?: string;
   /** A model running on that engine (Maia on Lc0). */
@@ -88,6 +91,7 @@ export function loadPlay(): PlaySave | null {
     level: (LEVELS as readonly number[]).includes(level) ? level : 4,
     result: saved.result ?? null,
     ...(typeof saved.botId === 'string' ? { botId: saved.botId } : {}),
+    ...(saved.rivalMode && modes.includes(saved.rivalMode) ? { rivalMode: saved.rivalMode } : {}),
     ...(typeof saved.engineId === 'string' ? { engineId: saved.engineId } : {}),
     ...(typeof saved.modelId === 'string' ? { modelId: saved.modelId } : {}),
     ...(Number.isInteger(saved.nodes) && Number(saved.nodes) > 0 ? { nodes: Number(saved.nodes) } : {}),

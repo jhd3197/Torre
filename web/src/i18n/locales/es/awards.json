@@ -1,4 +1,6 @@
 {
+ "remaining": "Faltan {{value}} para {{tier}}",
+ "completeTier": "Todos los niveles conseguidos",
  "families": {
   "milestones": "Hitos",
   "tactics": "Tácticas",

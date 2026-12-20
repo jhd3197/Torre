@@ -28,7 +28,7 @@
       "pose": "playing",
       "notes": [
         { "ply": 7, "text": "4.Bb2: the bishop takes the long diagonal toward g7." },
-        { "ply": 9, "text": "5.Bd3: the other bishop aims at h7. Both now point at Black's castled king." },
+        { "ply": 9, "text": "5.Bd3: the other bishop aims at h7. Both now point at the kingside, where Black's king will castle." },
         { "ply": 23, "text": "12.Bxe5: the bishop is back on the long diagonal, right in front of g7." },
         { "ply": 31, "text": "16.Qxh5+: the queen takes the knight back with check. One bishop is gone, and the king is exposed." },
         { "ply": 35, "text": "18.Qg4+: the queen keeps checking so the king cannot run, while a rook gets ready to join." },

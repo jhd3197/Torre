@@ -10,7 +10,7 @@ export const PROGRESS_ART = {
 
 /** Page header art, by route title. */
 export const PAGE_ART: Record<string, string> = {
-  Play: topic('new-game'), Bots: topic('bots'), Games: topic('games'), Explore: topic('explore'), Train: topic('train'),
+  Play: topic('new-game'), Bots: topic('bots'), Games: topic('games'), Train: topic('train'),
   Puzzles: badge('tactician'), Lessons: PROGRESS_ART.study, Story: 'art/story/hero-flag.webp', Insights: topic('insights'), Awards: 'art/ui3d/achievement.webp', Settings: 'art/ui3d/settings.webp',
   Coach: PROGRESS_ART.study, Profile: 'art/mascot/trophy.webp', Import: topic('import'), Engines: topic('analysis'), Arena: topic('bots'),
 };

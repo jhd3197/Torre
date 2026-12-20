@@ -1,0 +1,450 @@
+{
+ "label": "Configurações",
+ "title": "Configurações",
+ "index": "Seções das configurações",
+ "info": "Sobre {{setting}}",
+ "search": {
+  "label": "Buscar nas configurações",
+  "placeholder": "Buscar nas configurações",
+  "section": "Seção",
+  "found_one": "{{count}} configuração para “{{query}}”",
+  "found_other": "{{count}} configurações para “{{query}}”",
+  "none": "Nenhuma configuração para “{{query}}”."
+ },
+ "general": {
+  "title": "Geral",
+  "startPage": "Página inicial",
+  "startPageNote": "A página que aparece quando você abre o Torre.",
+  "start": {
+   "home": "Início",
+   "story": "História",
+   "play": "Jogar",
+   "puzzles": "Problemas",
+   "coach": "Treinador"
+  },
+  "notes": "Mostrar descrições",
+  "notesNote": "Mostra o que cada opção faz logo abaixo do nome, em vez de deixar no (i)."
+ },
+ "sidebar": {
+  "title": "Barra lateral",
+  "shown": "Na barra lateral",
+  "shownNote": "Arraste para mudar a ordem ou use as setas. As configurações continuam no menu da conta, no pé da barra lateral.",
+  "hidden": "Outras páginas",
+  "allShown": "Todas as páginas estão na barra lateral.",
+  "up": "Mover {{name}} para cima",
+  "down": "Mover {{name}} para baixo",
+  "hide": "Ocultar",
+  "hideNamed": "Ocultar {{name}}",
+  "add": "Adicionar",
+  "addNamed": "Adicionar {{name}}",
+  "behaviour": "Recolher",
+  "rail": "Barra lateral",
+  "railNote": "No automático, ela se recolhe em telas do tamanho de um notebook. Aperte [ para recolher ou abrir quando quiser.",
+  "rails": {
+   "auto": "Automática",
+   "open": "Aberta",
+   "folded": "Recolhida"
+  },
+  "reset": "Restaurar barra lateral",
+  "resetNote": "Volta para Início, História, Jogar, Problemas, Arena, Treinador e Perfil, nessa ordem."
+ },
+ "language": {
+  "title": "Idioma",
+  "note": "O idioma dos menus, botões e mensagens. O texto das lições acompanha quando existe tradução."
+ },
+ "display": {
+  "title": "Tabuleiro e peças",
+  "preview": "Prévia do tabuleiro com as suas configurações"
+ },
+ "pieces": {
+  "label": "Jogo de peças",
+  "sets": {
+   "staunton": {
+    "name": "Staunton",
+    "note": "Peças de torneio bem-acabadas, feitas para o Torre."
+   },
+   "clay": {
+    "name": "Argila",
+    "note": "Peças macias e arredondadas, com contorno desenhado."
+   },
+   "classic": {
+    "name": "Clássico",
+    "note": "Peças planas e de alto contraste. As mais fáceis de ver em tamanho pequeno."
+   }
+  }
+ },
+ "board": {
+  "title": "Cores do tabuleiro",
+  "themes": {
+   "forest": "Floresta",
+   "stone": "Pedra",
+   "walnut": "Nogueira",
+   "contrast": "Alto contraste"
+  },
+  "behaviour": "No tabuleiro",
+  "coordinates": "Coordenadas",
+  "coordinatesNote": "Colunas e fileiras marcadas na borda do tabuleiro.",
+  "lastMove": "Destacar o último lance",
+  "lastMoveNote": "Colore as duas casas do lance que acabou de ser jogado.",
+  "legalDots": "Mostrar lances legais",
+  "legalDotsNote": "Pontos nas casas que a peça escolhida pode alcançar.",
+  "animation": "Animação dos lances",
+  "animationNote": "Como a peça desliza até a casa.",
+  "animations": {
+   "off": "Sem animação",
+   "fast": "Rápida",
+   "normal": "Normal"
+  },
+  "drag": "Arrastar peças",
+  "dragNote": "Se desligar, clique na peça e depois na casa para mover.",
+  "autoQueen": "Sempre promover a dama",
+  "autoQueenNote": "Pula a escolha da promoção. Desligue para fazer uma subpromoção."
+ },
+ "sound": {
+  "title": "Som",
+  "mute": "Silenciar tudo",
+  "muteNote": "Silencia os efeitos sonoros, a música e o treinador.",
+  "master": "Volume geral",
+  "masterNote": "Aumenta ou diminui efeitos, música e treinador de uma vez.",
+  "effectsHeading": "Efeitos sonoros",
+  "effects": "Efeitos sonoros",
+  "effectsNote": "Lances, respostas certas e erradas e a fanfarra quando você termina.",
+  "effectsVolume": "Volume dos efeitos",
+  "effectsVolumeNote": "Acompanha o volume geral.",
+  "sample": "Ouvir um exemplo",
+  "moveSound": "Som do lance",
+  "moveSoundNote": "O som da peça pousando na casa. Com Nenhum, os outros efeitos continuam.",
+  "moveSounds": {
+   "wood": "Madeira",
+   "soft": "Suave",
+   "none": "Nenhum"
+  },
+  "musicHeading": "Música",
+  "music": "Música de fundo",
+  "musicNote": "Uma música tranquila que baixa enquanto o treinador fala.",
+  "musicVolume": "Volume da música",
+  "musicVolumeNote": "Só com a música de fundo ligada.",
+  "hidden": "Silêncio em segundo plano",
+  "hiddenNote": "Quando a aba do Torre não está visível, a música pausa e os efeitos ficam mudos."
+ },
+ "voice": {
+  "title": "Treinador e voz",
+  "speaks": "Voz do treinador",
+  "speaksNote": "O treinador lê as lições em voz alta e reage aos seus problemas.",
+  "coach": "Voz",
+  "coachNote": "Qual voz gravada o treinador usa.",
+  "female": "Feminina",
+  "male": "Masculina",
+  "sample": "Ouvir o treinador",
+  "speed": "Velocidade da fala",
+  "speedNote": "Vale para as gravações e para a voz do navegador.",
+  "speeds": {
+   "slow": "Lenta",
+   "normal": "Normal",
+   "fast": "Rápida"
+  },
+  "volume": "Volume da voz",
+  "volumeNote": "Acompanha o volume geral.",
+  "dip": "Música durante a fala",
+  "dipNote": "Quanto a música de fundo baixa enquanto o treinador fala.",
+  "dips": {
+   "none": "Nada",
+   "some": "Um pouco",
+   "lots": "Bastante"
+  },
+  "captions": "Legendas",
+  "captionsNote": "Mostra no pé da tela o que o treinador está dizendo.",
+  "whenHeading": "Quando o treinador fala",
+  "rooky": "O Rooky fala primeiro",
+  "rookyNote": "O Rooky lê em voz alta o resumo do Treinador e o de cada partida nova assim que eles abrem.",
+  "review": "Narrar as análises de partidas",
+  "reviewNote": "Enquanto você percorre uma partida analisada, o treinador diz como foi cada lance.",
+  "quiet": "Treinador silencioso",
+  "quietNote": "Nas partidas com o Rooky, o treinador mostra os conselhos sem ler em voz alta.",
+  "chatter": "Falas dos bots",
+  "chatterNote": "Os bots personagens falam durante a partida: uma frase no balão quando dão xeque, capturam uma peça ou flagram um erro grave seu.",
+  "heading": "Pacotes de voz",
+  "note": "As vozes gravadas do treinador soam naturais e funcionam offline, em versão feminina ou masculina. Sem o pacote da voz escolhida, o treinador usa a outra voz gravada e, depois, a do seu navegador.",
+  "size_one": "{{mb}} MB · {{count}} fala",
+  "size_other": "{{mb}} MB · {{count}} falas",
+  "download": "Baixar",
+  "update": "Atualizar",
+  "remove": "Remover",
+  "installed": "Instalado",
+  "cancel": "Cancelar",
+  "downloading": "Baixando",
+  "offline": "Não foi possível listar os pacotes de voz agora. Verifique sua conexão.",
+  "none": "Ainda não há pacotes de voz disponíveis."
+ },
+ "learning": {
+  "title": "Aprendizado e problemas",
+  "hard": "Modo difícil",
+  "hardNote": "Lições e problemas não dão dicas e nunca mostram a resposta. Você descobre cada lance por conta própria.",
+  "help": "Ajuda nos problemas",
+  "helpNote": "O que o problema oferece quando você trava. No modo difícil, nada.",
+  "helps": {
+   "full": "Dica e solução",
+   "hint": "Só dica"
+  },
+  "autoNext": "Próximo problema automático",
+  "autoNextNote": "Quando você resolve sem errar, o próximo problema abre sozinho.",
+  "ratings": "Mostrar rating de problemas",
+  "ratingsNote": "Seu rating e quanto cada problema mexeu nele, enquanto você resolve.",
+  "blindfold": "Problemas às cegas",
+  "blindfoldNote": "Os problemas mostram só as casas; você resolve de memória.",
+  "playBlindfold": "Partidas às cegas",
+  "playBlindfoldNote": "As partidas contra bots mostram só as casas até o fim do jogo."
+ },
+ "analysis": {
+  "viewGrades": "Ver esses selos nas suas partidas",
+  "title": "Análise",
+  "auto": "Analisar posições automaticamente",
+  "device": "Analisar posições ao vivo neste aparelho",
+  "deviceNote": "Usa uma thread do navegador para o Stockfish, quando possível. As análises completas de partidas ficam salvas no servidor.",
+  "badges": "Selos da análise",
+  "badgesNote": "Mostra selos extras, como Traiçoeiro e Salvador. Desligue para ver só as notas comuns neste aparelho.",
+  "autoNote": "O Stockfish avalia cada posição em Partidas.",
+  "depth": "Profundidade da análise",
+  "depthNote": "Quanto tempo o motor pensa em cada posição. A profunda é mais lenta e mais forte.",
+  "depths": {
+   "quick": "Rápida",
+   "normal": "Normal",
+   "deep": "Profunda"
+  },
+  "lines": "Linhas do motor",
+  "linesNote": "Quantas linhas aparecem no painel do motor.",
+  "lineCounts": {
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "evalBar": "Barra de avaliação",
+  "evalBarNote": "A barra ao lado do tabuleiro que mostra quem está melhor.",
+  "best": "Seta do melhor lance",
+  "bestNote": "Uma seta dourada para a escolha do Stockfish.",
+  "next": "Seta do próximo lance",
+  "nextNote": "Uma seta cinza para o lance seguinte da partida.",
+  "background": "Analisar novas partidas em segundo plano",
+  "backgroundNote": "O Stockfish analisa sozinho as partidas importadas, e seus erros viram exercícios e problemas."
+ },
+ "engines": {
+  "title": "Motores"
+ },
+ "accessibility": {
+  "title": "Acessibilidade",
+  "size": "Tamanho da interface",
+  "sizeNote": "Deixa os textos, os botões e o tabuleiro maiores.",
+  "sizes": {
+   "normal": "Normal",
+   "large": "Grande",
+   "larger": "Maior"
+  },
+  "motion": "Animações",
+  "motionNote": "Reduzidas deixa as peças e as páginas paradas. Sistema segue a configuração do seu aparelho.",
+  "motions": {
+   "system": "Sistema",
+   "reduce": "Reduzidas",
+   "full": "Completas"
+  },
+  "contrast": "Tabuleiro de alto contraste",
+  "contrastNote": "Casas claras e escuras bem diferentes, para quem tem baixa visão. Também fica em Tabuleiro e peças.",
+  "palette": "Cores das setas e dos destaques",
+  "paletteNote": "A opção para daltônicos usa azul e laranja no lugar de verde e vermelho.",
+  "palettes": {
+   "standard": "Padrão",
+   "colorblind": "Para daltônicos"
+  },
+  "announce": "Anunciar os lances",
+  "announceNote": "Um leitor de tela lê cada lance assim que ele é jogado no tabuleiro.",
+  "typed": "Digitar os lances",
+  "typedNote": "Um campo abaixo do tabuleiro aceita lances como e4, Cf3 ou O-O."
+ },
+ "data": {
+  "title": "Dados",
+  "reset": "Restaurar configurações",
+  "resetNote": "Todas as configurações voltam ao padrão. Seu idioma, partidas, estrelas e progresso continuam como estão.",
+  "resetConfirm": "Sim, restaurar",
+  "resetDone": "As configurações voltaram ao padrão.",
+  "cancel": "Cancelar",
+  "backup": "Fazer backup",
+  "backupNote": "Salva em um arquivo suas configurações, estrelas e progresso deste navegador. As partidas e os problemas ficam guardados no servidor do Torre.",
+  "save": "Salvar backup",
+  "restore": "Restaurar um backup",
+  "restoreNote": "Troca o que está guardado neste navegador por um arquivo de backup. A página recarrega.",
+  "choose": "Escolher arquivo",
+  "notBackup": "Esse arquivo não é um backup do Torre.",
+  "storage": "Guardado neste navegador",
+  "storageNote": "Cerca de {{size}} KB de configurações e progresso."
+ },
+ "progress": {
+  "title": "Progresso",
+  "stars": "Estrelas contra bots",
+  "starsNote_one": "{{count}} estrela ganha contra bots, guardada neste navegador. As conquistas e o progresso nos problemas não mudam.",
+  "starsNote_other": "{{count}} estrelas ganhas contra bots, guardadas neste navegador. As conquistas e o progresso nos problemas não mudam.",
+  "confirm": "Sim, apagar estrelas",
+  "keep": "Manter",
+  "clear": "Apagar estrelas"
+ },
+ "about": {
+  "title": "Sobre",
+  "loading": "Carregando…",
+  "unavailable": "Não foi possível falar com o servidor do Torre, então os detalhes não estão disponíveis.",
+  "version": "Versão",
+  "released": "Lançada em {{date}}",
+  "whatsNew": "Novidades",
+  "data": "Pasta de dados",
+  "dataNote": "Suas partidas, análises, problemas e motores ficam aqui.",
+  "copy": "Copiar caminho",
+  "copied": "Caminho copiado.",
+  "copyBlocked": "O navegador não permitiu copiar.",
+  "engines": "Motores instalados",
+  "noEngines": "Nenhum motor instalado ainda. Adicione um em Motores.",
+  "noVersion": "Versão desconhecida",
+  "shortcuts": "Atalhos do teclado",
+  "keys": {
+   "rail": "Recolher ou abrir a barra lateral",
+   "step": "Voltar e avançar nos lances",
+   "flip": "Girar o tabuleiro",
+   "clear": "Limpar setas e círculos desenhados no tabuleiro"
+  },
+  "credits": "Feito com",
+  "uses": {
+   "pythonChess": "Regras do xadrez, PGN e comunicação com os motores",
+   "puzzles": "Os problemas",
+   "kokoro": "As vozes gravadas do treinador",
+   "fsrs": "Quando os problemas errados e os exercícios voltam"
+  }
+ },
+ "ai": {
+  "title": "IA",
+  "loading": "Carregando sua configuração de IA…",
+  "runtime": "Como funciona a IA do Torre",
+  "prompture": "Prompture",
+  "promptureNote": "Os recursos de IA do Torre rodam no Prompture, uma biblioteca gratuita que conversa com todos os provedores de IA. Ele ainda não está instalado.",
+  "promptureVersion": "Prompture {{version}}",
+  "install": "Instalar o Prompture",
+  "installing": "Instalando o Prompture… isso leva um minuto.",
+  "installFailed": "Não foi possível instalar o Prompture: {{error}}",
+  "deskOpen": "O Prompture Desk está aberto",
+  "deskClosed": "O Prompture Desk está fechado",
+  "deskNote": "O Prompture Desk mostra quanto gasta cada app que usa o Prompture neste computador, incluindo o Torre.",
+  "serverRunning_one": "{{name}}: {{count}} modelo",
+  "serverRunning_other": "{{name}}: {{count}} modelos",
+  "serverOff": "{{name}}: parado",
+  "models": "Modelos",
+  "default": "Modelo padrão",
+  "defaultNote": "O Torre usa este modelo para tudo, a não ser que um recurso abaixo tenha o seu próprio.",
+  "automatic": "Escolher automaticamente",
+  "feature": {
+   "coach": "Conselhos do treinador",
+   "coachNote": "As notas do Rooky sobre suas partidas: o que está dando certo e o que treinar a seguir.",
+   "explain": "Explicações e análises",
+   "explainNote": "Por que um lance foi um erro, e a análise de uma partida inteira."
+  },
+  "useDefault": "Usar o padrão",
+  "sameAsDefault": "igual ao padrão",
+  "more_one": "Mostrar mais {{count}}",
+  "more_other": "Mostrar mais {{count}}",
+  "source": {
+   "feature": "escolhido para isto",
+   "default": "o padrão",
+   "auto": "escolha automática",
+   "none": "nenhum"
+  },
+  "noModel": "Nenhum modelo ainda",
+  "reasons": "Raciocina",
+  "change": "Trocar",
+  "test": "Testar",
+  "testing": "Testando…",
+  "testOk": "Respondeu em {{seconds}} s: “{{reply}}”",
+  "testFailed": "Não respondeu: {{error}}",
+  "pickFor": "Escolha um modelo: {{what}}",
+  "providers": "Serviços na nuvem",
+  "providersNote": "Serviços de IA que você acessa com sua própria chave de API: Anthropic, OpenAI, Google e outros.",
+  "kinds": {
+   "login": "Suas assinaturas",
+   "local": "Neste computador",
+   "cloud": "Serviços na nuvem"
+  },
+  "kindNotes": {
+   "login": "O Claude Code e o Codex usam o plano da sua conta. Sem chave de API e sem cobrança extra.",
+   "local": "Modelos que rodam neste computador: gratuitos, privados e offline.",
+   "cloud": "Sua própria chave de API para cada serviço. Você paga direto ao serviço, em geral alguns centavos por um mês inteiro de Torre."
+  },
+  "detail": {
+   "signed_in": "Pronto",
+   "not_installed": "Não instalado",
+   "running": "Funcionando",
+   "no_models": "Sem modelos ainda",
+   "not_running": "Parado",
+   "key_saved": "Pronto",
+   "needs_key": "Precisa de chave"
+  },
+  "readyNotes": {
+   "login": "Usa a conta em que você já entrou. Cada resposta leva alguns segundos a mais que uma API.",
+   "local_one": "{{count}} modelo pronto.",
+   "local_other": "{{count}} modelos prontos."
+  },
+  "offNotes": {
+   "not_installed": "Instale {{name}}, entre na sua conta e volte aqui.",
+   "not_running": "Abra {{name}} para usar seus modelos.",
+   "no_models": "{{name}} está funcionando, mas sem modelos. Baixe um e volte aqui."
+  },
+  "howTo": "Obter {{name}}",
+  "connect": "Configurar",
+  "keyFor": "Chave de API de {{name}}",
+  "keyPlaceholder": "Cole sua chave",
+  "saveKey": "Salvar chave",
+  "checking": "Verificando…",
+  "cancel": "Cancelar",
+  "keySaved": "Chave salva ({{hint}}). Todos os apps que usam o Prompture neste computador podem usá-la.",
+  "keySavedHosted": "Chave salva ({{hint}}) junto com seus dados do Torre.",
+  "keyFromEnvironment": "Chave encontrada nas variáveis de ambiente deste computador ({{hint}}). Para trocar, mude onde ela foi definida.",
+  "keyUnverified": "Não foi possível falar com o serviço para conferir a chave; ela foi salva como você digitou.",
+  "replaceKey": "Trocar",
+  "removeKey": "Remover",
+  "keyNote": "Sua chave fica neste computador, no arquivo privado de chaves do Prompture, e só vai para esse serviço.",
+  "keyNoteHosted": "Sua chave fica neste servidor, junto com seus dados do Torre, e só vai para esse serviço.",
+  "getKey": "Obter chave de {{name}}",
+  "keyStale": "{{name}} não aceitou a chave salva. Troque por uma nova.",
+  "usage": "Uso",
+  "usageNote": "Quanto os modelos custaram pelo Prompture neste computador, somando todos os apps que o usam.",
+  "usageModel": "Modelo",
+  "usageCalls": "Chamadas",
+  "usageTokens": "Tokens",
+  "usageCost": "Custo",
+  "search": "Buscar modelos",
+  "showAll_one": "Mostrar mais {{count}} provedor para configurar",
+  "showAll_other": "Mostrar mais {{count}} provedores para configurar",
+  "noMatch": "Nenhum modelo encontrado.",
+  "noneReady": "Nada pronto ainda. Entre no Claude Code ou no Codex, abra o Ollama ou adicione uma chave de API em Configurações > IA.",
+  "free": "Grátis",
+  "subscription": "Seu plano",
+  "price": "{{price}} por milhão de tokens",
+  "loadingModels": "Carregando modelos…",
+  "allModels": "Todos os modelos de {{name}}",
+  "typed": "Qualquer outro modelo",
+  "typedPlaceholder": "provedor/modelo, ex.: ollama/llama3.2:3b",
+  "use": "Usar",
+  "dialogTitle": "Configurar a IA",
+  "dialogText": "Os conselhos por escrito do Rooky e as explicações dos lances vêm de um modelo de IA. Escolha um; você pode trocar quando quiser em Configurações > IA.",
+  "saved": "Pronto: agora o Torre usa {{model}}.",
+  "moreSettings": "Mais em Configurações > IA",
+  "later": "Agora não",
+  "done": "Pronto",
+  "itsDefault": "{{name}} (modelo padrão)"
+ },
+ "phone": {
+  "home": "Início",
+  "back": "Configurações",
+  "saved": "As mudanças são salvas automaticamente",
+  "muted": "Sem som",
+  "quiet": "Silencioso",
+  "groups": {
+   "app": "App",
+   "coach": "Treinador",
+   "engine": "Motor",
+   "more": "Mais"
+  }
+ }
+}

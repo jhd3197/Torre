@@ -1,0 +1,48 @@
+{
+ "title": "Espetos",
+ "summary": "Ataque uma peça valiosa de modo que, quando ela sair do caminho, a peça de trás caia. É a cravada ao contrário.",
+ "steps": [
+  {
+   "id": "what-is-a-skewer",
+   "title": "O que é um espeto",
+   "text": "O espeto ataca duas peças na mesma linha, com a mais valiosa na frente. Aqui o bispo dá xeque ao chegar a g2, e a torre está atrás do rei, em a8. O rei precisa sair da linha, e o bispo captura a torre. Na cravada, a peça mais valiosa fica escondida atrás; no espeto, ela fica na frente e é obrigada a se mover.",
+   "narration": "O espeto é uma cravada ao contrário. A peça valiosa fica na frente, e atrás dela, na mesma linha, há algo apetitoso. Dê xeque com o bispo em g2. [move] O rei precisa sair da frente. [move] E o bispo desliza até o fim da diagonal para capturar a torre. [move]"
+  },
+  {
+   "id": "rook-skewer",
+   "title": "Espeto na fileira",
+   "prompt": "O rei e a dama das pretas estão na mesma fileira. Aplique um espeto.",
+   "hint": "Dê xeque na quinta fileira, pela lateral, onde nada possa capturar a sua torre.",
+   "success": "Ta5+ obriga o rei a sair da quinta fileira, e a torre captura a dama em g5. Ganhar uma torre de graça já seria bom; uma dama é melhor ainda.",
+   "narration": "Olhe o rei e a dama das pretas, alinhados na quinta fileira. Coloque a torre nessa fileira com xeque. O rei precisa sair, e a sua torre atravessa o tabuleiro para capturar a dama."
+  },
+  {
+   "id": "bishop-skewer",
+   "title": "Espeto na diagonal",
+   "prompt": "Encontre um xeque de bispo que ganhe a dama preta.",
+   "hint": "O rei em d5 e a dama em f7 estão na mesma diagonal. Dê xeque pela outra ponta.",
+   "success": "Bb3+ dá xeque, o rei sai da diagonal, e Bxf7 ganha a dama.",
+   "narration": "Desta vez, a linha é uma diagonal. O rei preto em d5 e a dama em f7 estão alinhados. Encontre a casa de onde o seu bispo dá xeque pelo outro lado, e a dama atrás do rei vai cair."
+  },
+  {
+   "id": "skewer-or-pin",
+   "title": "Espeto ou cravada?",
+   "question": "Uma torre branca ataca a dama preta, e a torre preta está atrás da dama, na mesma coluna. O que é isso?",
+   "options": [
+    {
+     "text": "Um espeto: a dama, mais valiosa, está na frente e precisa sair, e a torre de trás cai",
+     "why": "A peça mais valiosa está na frente, então é um espeto. Quando a dama sai, a torre de trás fica exposta."
+    },
+    {
+     "text": "Uma cravada: a dama não pode se mover",
+     "why": "Na cravada, a peça mais valiosa está atrás. Aqui a dama está na frente e pode se mover, e é exatamente isso que perde a torre."
+    },
+    {
+     "text": "Um garfo",
+     "why": "O garfo ataca duas peças em direções diferentes. Com duas peças na mesma linha, é cravada ou espeto."
+    }
+   ],
+   "narration": "Última pergunta. Sua torre ataca uma dama, e uma torre se esconde atrás dela, na mesma linha. Cravada, espeto ou garfo? Acerte esta, e você terá dominado o espeto. Ótimo trabalho!"
+  }
+ ]
+}

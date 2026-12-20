@@ -10,6 +10,7 @@ from unittest import mock
 import chess.pgn
 
 from torre.games import importer
+from torre import jsonio
 from torre.tools import lichess_import
 
 PGN = '''[Event "Rated Blitz game"]
@@ -60,7 +61,7 @@ class LichessImportTests(unittest.TestCase):
         return lichess_import.sync('JuanLi', self.games_file, self.state_file, stream=lichess, **kwargs)
 
     def library(self):
-        return [json.loads(line) for line in self.games_file.read_text(encoding='utf-8').splitlines()]
+        return jsonio.read_jsonl(self.games_file, strict=True)
 
     def test_url_asks_for_pgn_clocks_evals_and_openings(self):
         query = urllib.parse.parse_qs(urllib.parse.urlparse(importer.lichess_url(' JuanLi ', 1790000000001)).query)

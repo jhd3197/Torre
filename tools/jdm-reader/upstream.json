@@ -1,0 +1,15 @@
+{
+  "commit": "366893641b958b01b3738924a42703a2d178da9b",
+  "sha256": {
+    "src/model.rs": "95395e0eb1b151d5abb2d7bfdf828fe2c80dbe76e2d3573c9f6f9e881ad3a5ba",
+    "src/model_v5.rs": "5c03eaf0e5805426f7209cef1b34590af6eed98348f5aa65908b11130804ae52",
+    "src/coder.rs": "e9a35ce1d47c0f2496e63738de5ae4d2f2d783b1b7c67afa6c44943e66348c5c",
+    "web/Cargo.toml": "a38bb196c08a72cf4ea80cbf0904787899d02f7e3874f10207b9355fc9c0cf8b",
+    "web/Cargo.lock": "a09dafa2eca83bebca74cc08019eafd14c6b8ae7187aed843a5909e1e863526d",
+    "web/fixture.json": "a816051408fa1771a432611fdd1cf2566af8b6061b3a7e8cb319f07fab768df9",
+    "web/test.mjs": "5413c2efdcc7cafb2e45cdd4768b18fa6bf00eb0f3f6beac100e1b2d3951118c",
+    "web/package.json": "88e2386f688d52736d88d7d64ffa8fa1b47ba5ffd048513ba52289db2ef4e6c7",
+    "web/jdm.js": "603629347b1e0bf11306f6f97d45edd93fc3a0f0d2a00256a39c9696e3434e60",
+    "web/src/lib.rs": "dbfbb32b3ba08c640bdc2e79ab264643612cae13ade8e64604c9dbc941bc7154"
+  }
+}

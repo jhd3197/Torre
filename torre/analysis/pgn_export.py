@@ -40,6 +40,7 @@ def annotated_pgn(pgn_text, analysis):
     evals = (analysis or {}).get("evals")
     best_moves = (analysis or {}).get("best_moves") or []
     alternatives = (analysis or {}).get('alternatives') or []
+    timeline = (analysis or {}).get('move_grades') or []
     nodes = list(game.mainline())
     if evals and len(evals) == len(nodes) + 1:
         game.headers["Annotator"] = "Torre (Stockfish)"
@@ -49,7 +50,8 @@ def annotated_pgn(pgn_text, analysis):
             score = pov_score(evals[i + 1])
             if score is not None:
                 node.set_eval(score)
-            graded = scoring.classify(board, move,
+            # Preserve the actual review's evidence, including clocks and engine lines.
+            graded = timeline[i] if len(timeline) == len(nodes) and timeline[i] else scoring.classify(board, move,
                 {'cp': evals[i][0], 'mate': evals[i][1], 'best': best_moves[i] if i < len(best_moves) else None,
                  'alternative': alternatives[i] if i < len(alternatives) else None},
                 {'cp': evals[i + 1][0], 'mate': evals[i + 1][1]},
@@ -65,11 +67,11 @@ def annotated_pgn(pgn_text, analysis):
                 node.nags.add(chess.pgn.NAG_FORCED_MOVE)
                 node.comment = (node.comment + " Only move.").strip()
             elif not cls:
-                node.comment = (node.comment + f" {name.capitalize()} move.").strip()
+                node.comment = (node.comment + f" {name.title()} move.").strip()
             if not cls:
                 continue
             node.nags.add(NAGS[cls])
-            label = LABELS['miss' if name == 'miss' else cls]
+            label = LABELS.get(name, name.title())
             best = best_moves[i] if i < len(best_moves) else None
             best_move = chess.Move.from_uci(best) if best else None
             if best_move and best_move != move and best_move in board.legal_moves:

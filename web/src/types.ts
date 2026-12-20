@@ -5,7 +5,11 @@ export type Color = 'white' | 'black';
 
 export interface SquareControl { white: string[]; black: string[] }
 
+export interface Castle { uci: string; kingTo: string; rookTo: string }
+
 export interface BoardState {
+  variant?: 'chess960';
+  castles?: Castle[];
   fen: string;
   turn: Color;
   pieces: Record<string, string>;
@@ -18,7 +22,7 @@ export interface BoardState {
 }
 
 /** `clock`: the mover's seconds left after the move, when the game recorded clocks (PGN [%clk]). */
-export interface Move { uci: string; san: string; clock?: number }
+export interface Move { uci: string; san: string; clock?: number; elapsed?: number }
 
 /** A line of play: a start position and the moves played from it. */
 export interface Line { initialFen: string; moves: Move[] }
@@ -26,9 +30,20 @@ export interface Line { initialFen: string; moves: Move[] }
 export interface EngineLine { cp: number; mate: number | null; moves: string[]; uci: string[]; depth?: number }
 export interface EngineResult { lines: EngineLine[]; best: string | null; grade?: MoveGrade | null }
 
-export type Grade = 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book' | 'forced'
+export const BADGES = [
+  'devious', 'tricky', 'double-edged', 'speculative', 'clinical', 'prophylactic', 'suffocating', 'patient', 'novel',
+  'clutch', 'resilient', 'resourceful', 'greedy', 'timid', 'hasty', 'tunnel-visioned', 'slip',
+] as const;
+export type Badge = typeof BADGES[number];
+export type Grade = Badge | 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book' | 'forced'
   | 'inaccuracy' | 'miss' | 'mistake' | 'blunder';
 export interface MoveGrade {
+  badge?: Badge;
+  /** A forcing response. Timing belongs to the actual game, never the position cache. */
+  tactical_reply?: string;
+  trap?: { bait: string; defense: string };
+  mobility?: { before: number; after: number };
+  novel?: boolean;
   class: Judgment | null;
   best: boolean;
   brilliant: boolean;
@@ -56,6 +71,8 @@ export interface GameSummary {
   plies?: number;
   user_accuracy?: number | null;
   type?: string;
+  /** The studio bot played, for games against one. */
+  bot_id?: string | null;
 }
 
 export interface AnalyzedMove extends MoveGrade {
@@ -183,6 +200,7 @@ export interface EngineInstallStatus {
 }
 
 export interface AnalysisStatus {
+  batchLimit?: number;
   running: boolean;
   total: number;
   done: number;
@@ -261,9 +279,9 @@ export interface OpeningStat {
   fen: string; line: string; acpl: number | null; analyzed: number;
   recent: { id: number | string; opp: string; date: string; result: number }[];
 }
-export interface RecurringPosition { fen: string; name: string; count: number; eco: string }
-export interface Concept { tag: string; title: string; evidence: string; text: string; fen?: string; lesson?: string; links?: { label: string; url: string }[] }
-export interface WorstBlunder { id: number | string; ply: number; fen: string; cpl: number; class?: Judgment | null; date: string; opp: string; san: string; move_number: number; board?: string[][] }
+export interface RecurringPosition { id?: string | number; ply?: number; fen: string; name: string; count: number; eco: string }
+export interface Concept { example?: { id: string | number; ply?: number; san?: string; opponent?: string } | null; tag: string; title: string; evidence: string; text: string; fen?: string; lesson?: string; links?: { label: string; url: string }[] }
+export interface WorstBlunder { phase?: string; winBefore?: number; winAfter?: number; id: number | string; ply: number; fen: string; cpl: number; class?: Judgment | null; date: string; opp: string; san: string; move_number: number; board?: string[][] }
 
 export interface InsightsData {
   user?: string;
@@ -271,6 +289,7 @@ export interface InsightsData {
   avgAcc: number | null; avgCpl: number | null; blPerGame: number | null;
   /** Every analyzed move of yours by grade (scoring.grade); older servers send none. */
   grades?: Partial<Record<Grade, number>>;
+  standardGrades?: Partial<Record<Grade, number>>;
   gradeCoverage?: { current: number; total: number };
   totalBlunders: number; mistakes: number; inaccuracies: number;
   coverage: { analyzed: number; total: number };
@@ -306,6 +325,7 @@ export interface ExplainStep extends StepBase {
 }
 /** One line of a play step: the reader's moves and the replies, alternating; the reader moves first and last. */
 export interface PlayLine {
+  afterReply?: string | null;
   moves: Move[];
   /** Other accepted final moves. */
   alternatives: Move[];
@@ -394,7 +414,7 @@ interface LessonInfo {
   skipped?: boolean;
 }
 export interface LessonVideo { youtube: string }
-export interface LessonCard extends LessonInfo { steps: number }
+export interface LessonCard extends LessonInfo { steps: number; updated?: string | null }
 /** One thing the lesson teaches, in a line; the recap shows each with how it went. */
 export interface LessonRule { id: string; title: string; text: string; icon: string | null }
 export interface Lesson extends LessonInfo {
@@ -440,13 +460,14 @@ export interface PuzzleAttempt {
   /** Wrong moves tried before finding the solution, as SAN. */
   misses: string[]; hint: boolean; revealed: boolean; seconds: number | null;
   puzzle_rating: number; rated: boolean; delta: number; rating: number;
-  themes?: string[]; missed_left?: number;
+  themes?: string[]; missed_left?: number; retry_id?: string | null;
   /** Graded score in [0, 1.2]: 1 is a clean solve, partial credit after wrong moves, extra for speed. */
   score?: number; time_bonus?: number;
   /** Awards this attempt unlocked or raised a tier. */
   improved?: { id: string; title: string; tier: string }[];
 }
 export interface PuzzleCatalog {
+  review_id?: string | null;
   rating: number; rated: number; total: number; missed: number;
   /** Rating after each of the last rated attempts. */
   trend: number[];
@@ -471,6 +492,7 @@ export interface Puzzle {
   /** The solution: the solver's moves and the replies, alternating, solver first and last. */
   moves: Move[];
   rating: number; mate: boolean; themes: { slug: string; title: string }[]; game: string | null;
+  defense?: { played: string; mates: Record<string, string> };
   progress: { attempts: number; solved: number; first: 'solved' | 'missed'; last: 'solved' | 'missed'; last_at: string; best_seconds?: number } | null;
 }
 
@@ -625,6 +647,7 @@ export interface ArenaMatch {
   score: [number, number];
   /** Graded moves per player across the match (matches saved before grading have none). */
   grades?: [ArenaTally, ArenaTally];
+  standardGrades?: [ArenaTally, ArenaTally];
   games: ArenaGame[];
   current: {
     number: number;

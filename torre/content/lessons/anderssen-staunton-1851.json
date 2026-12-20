@@ -73,8 +73,8 @@
       "kind": "explain",
       "title": "Pawns as battering rams",
       "marks": [["h7"], ["g7"], ["f5"]],
-      "text": "Anderssen won with a pawn storm: the e-, f-, g- and h-pawns all marched at the black king, with the pieces close behind. When your pieces point at the enemy king, pawns can be battering rams that knock its shelter down. Staunton's queen won pawns on the other wing, but a pawn on a2 does nothing to defend h7.",
-      "narration": "Four pawns marched at the black king with the pieces right behind them. And the pawns Staunton grabbed on the queenside did nothing to defend his king.",
+      "text": "Anderssen won with a pawn storm: the e-, f- and g-pawns all marched at the black king, with the pieces close behind. When your pieces point at the enemy king, pawns can be battering rams that knock its shelter down. Staunton's queen won a pawn on the other wing, but a pawn on a2 does nothing to defend h7.",
+      "narration": "Three pawns marched at the black king with the pieces right behind them. And the pawn Staunton grabbed on the queenside did nothing to defend his king.",
       "pose": "idea",
       "fen": "5r1k/b4pnP/p3pQpB/1pp1PP2/6q1/3P2R1/1P3RKP/8 b - - 8 33"
     },

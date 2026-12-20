@@ -104,15 +104,17 @@
       "id": "check-quiz",
       "kind": "choose",
       "rule": "three-ways",
+      "fen": "4r1k1/8/p7/1B6/8/8/8/4K3 w - - 0 1",
+      "reveal": [["e8", "e1"]],
       "title": "Quick check",
-      "question": "Your king is in check. Which of these is NOT a way out?",
+      "question": "Which move leaves your king in check?",
       "options": [
-        { "text": "Capture one of your opponent's other pieces", "correct": true, "why": "Unless that capture removes the attacker, the king is still in check. You must deal with the check itself." },
-        { "text": "Move the king to a safe square", "why": "That is one of the three ways out." },
-        { "text": "Put a piece between the king and the attacker", "why": "Blocking works against rooks, bishops and queens. It is one of the three ways out." },
-        { "text": "Capture the piece giving check", "why": "Removing the attacker is often the best way out of all." }
+        {"text": "Bishop takes the pawn on a6", "why": "Exactly. The bishop takes a pawn, but the rook still attacks your king down the e-file.", "correct": true},
+        {"text": "King to d1", "why": "The king steps off the rook’s file. That gets you out of check."},
+        {"text": "Bishop to e2", "why": "The bishop blocks the rook’s attack. Your king is safe."},
+        {"text": "Bishop takes the rook on e8", "why": "Taking the rook removes the attacker. That ends the check."}
       ],
-      "narration": "Last question. Remember the three ways out of check. Which of these choices doesn't actually save your king?",
+      "narration": "Follow the black rook’s attack. Which move leaves your king in check?",
       "pose": "thinking"
     }
   ]

@@ -1,0 +1,74 @@
+{
+ "title": "Peças penduradas",
+ "summary": "Peça solta cai. Aprenda a enxergar as peças que ninguém defende e a contar atacantes e defensores antes de capturar.",
+ "steps": [
+  {
+   "id": "loose-pieces",
+   "title": "Peça solta cai",
+   "text": "Uma peça pendurada é aquela que pode ser capturada de graça. Antes de cada lance, olhe cada peça do adversário e pergunte: quem defende essa peça? O cavalo de c6 é protegido pelo peão de b7, mas nada protege o bispo de g4. Peças sem defensor são chamadas de soltas, e as peças soltas são as primeiras a cair.",
+   "narration": "Este é um hábito que ganha mais partidas do que qualquer truque bonito. Antes de mover, olhe cada peça do adversário e pergunte quem a protege. O cavalo de c6 tem um peão cuidando dele, mas o bispo de g4 não tem ninguém. Uma peça solta assim está só esperando alguém capturar."
+  },
+  {
+   "id": "take-the-loose-bishop",
+   "title": "Pode capturar",
+   "prompt": "O bispo preto está atacando sua dama, mas não tem nenhum defensor. Castigue esse descuido.",
+   "hint": "Não fuja com a dama. Veja quem defende o bispo.",
+   "success": "Dxg4 ganha um bispo inteiro. Quando a peça que ataca está solta, capturar é melhor do que recuar.",
+   "narration": "O bispo preto está cutucando sua dama. Seu primeiro impulso pode ser tirar a dama dali, mas olhe melhor: nada protege esse bispo. Então não fuja dele. Capture!"
+  },
+  {
+   "id": "count-them",
+   "title": "Conte atacantes e defensores",
+   "text": "Quando uma peça está defendida, conte. O cavalo preto de d5 é atacado duas vezes (pelo cavalo de c3 e pela dama de d1) e defendido uma vez (pelo bispo de b7). Mais atacantes do que defensores geralmente significa que você ganha alguma coisa. A ordem também importa: capture primeiro com a peça de menor valor.",
+   "narration": "Agora o cavalo de d5 está defendido, então vamos contar. Duas peças suas o atacam, o cavalo e a dama, e só uma peça preta o defende, o bispo. Dois contra um quer dizer que ele deve cair. Só não se esqueça de começar as capturas com a peça de menor valor."
+  },
+  {
+   "id": "cheapest-first",
+   "title": "Dois contra um",
+   "prompt": "Ganhe o cavalo de d5. Comece a troca com a peça certa.",
+   "hint": "Capture com a peça que menos faria falta e depois recapture.",
+   "success": "Cxd5 Bxd5 Dxd5: cavalo por cavalo, e depois a dama captura o bispo de graça. Dois atacantes vencem um defensor.",
+   "narration": "Dois atacantes, um defensor. Comece com o cavalo, porque, se as pretas recapturarem, você só entregou um cavalo por um cavalo. Aí sua dama recaptura, e você fica com uma peça inteira a mais."
+  },
+  {
+   "id": "wrong-order",
+   "title": "Por que o cavalo primeiro?",
+   "question": "O que dá errado se as brancas começarem com a dama, Dxd5?",
+   "options": [
+    {
+     "text": "O bispo captura a dama, e a recaptura do cavalo só traz um bispo de volta",
+     "why": "Dxd5 Bxd5 Cxd5 entrega a dama por um cavalo e um bispo. As mesmas capturas na ordem errada, e as brancas perdem muito material."
+    },
+    {
+     "text": "Nada, o resultado é o mesmo",
+     "why": "A ordem muda tudo. Sua peça mais valiosa deve vir por último, quando o defensor já saiu."
+    },
+    {
+     "text": "A dama leva xeque-mate",
+     "why": "Aqui não tem mate, só uma troca terrível: a dama se perde por duas peças menores."
+    }
+   ],
+   "narration": "Última pergunta. O que acontece se você capturar o cavalo primeiro com a dama? Pense em quem recaptura e no que cada lado acaba perdendo."
+  },
+  {
+   "id": "habit",
+   "title": "O hábito",
+   "question": "Um bispo preto ataca sua dama. O que você deve verificar primeiro?",
+   "options": [
+    {
+     "text": "Se o bispo está defendido, porque, se não estiver, é só capturar",
+     "why": "Uma peça solta que ataca você é um presente. Sempre procure uma captura antes de recuar."
+    },
+    {
+     "text": "Para onde a dama pode fugir em segurança",
+     "why": "Às vezes é preciso fugir, mas primeiro veja se dá para ganhar a peça que está atacando."
+    },
+    {
+     "text": "Se você pode atacar a dama preta de volta",
+     "why": "Um contra-ataque pode funcionar, mas capturar uma peça de graça é mais simples e mais forte."
+    }
+   ],
+   "narration": "Só mais uma. Quando uma peça ataca sua dama, o que você verifica antes de tudo? Crie esse hábito e as peças soltas vão começar a cair no seu colo. Muito bem!"
+  }
+ ]
+}

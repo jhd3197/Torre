@@ -1,12 +1,12 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-/* Game review and Explore: the board workspace in analysis. Loaded last, so it settles the older
-   workspace layers in _studio.scss for these two modes; Play keeps its own layout.
+/* Game review: the board workspace in analysis. Loaded last, so it settles the older
+   workspace layers in _studio.scss for a replay; Play keeps its own layout.
    On a desktop the whole review fits the window: the board is sized from the window's height,
    the panel matches it, and only the move list scrolls. */
 
-$analysis: 'body:is([data-mode="replay"], [data-mode="explore"])';
+$analysis: 'body[data-mode="replay"]';
 // Everything above and below the board: top bar, page padding, heading, both player strips, arrow key.
 $board-chrome: 290px;
 
@@ -57,18 +57,6 @@ $board-chrome: 290px;
   }
   #arrows marker path.next-arrowhead {
     fill: $sage-500;
-  }
-  .square[data-heat="white"] {
-    background-image: linear-gradient(
-      color-mix(in srgb, $blue-600 calc(var(--heat-alpha) * 100%), transparent),
-      color-mix(in srgb, $blue-600 calc(var(--heat-alpha) * 100%), transparent)
-    );
-  }
-  .square[data-heat="black"] {
-    background-image: linear-gradient(
-      color-mix(in srgb, $orange-400 calc(var(--heat-alpha) * 100%), transparent),
-      color-mix(in srgb, $orange-400 calc(var(--heat-alpha) * 100%), transparent)
-    );
   }
 }
 
@@ -129,10 +117,6 @@ $board-chrome: 290px;
     width: 100%;
     max-width: none;
     margin: 0;
-  }
-  // Explore keeps its row of tools, adds its "exploring a copy" banner, and the square-control key below.
-  &[data-mode="explore"] .workspace {
-    grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 150px)) minmax(320px, 400px);
   }
   .board-heading {
     height: auto;
@@ -358,12 +342,6 @@ $board-chrome: 290px;
   }
   #{$analysis} .arrow-key.next i {
     color: $sage-500;
-  }
-  .heat-white-key:before {
-    background: $blue-600;
-  }
-  .heat-black-key:before {
-    background: $orange-400;
   }
 }
 #{$analysis} .arrow-key b {
@@ -782,7 +760,14 @@ $replay: 'body[data-mode="replay"]';
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 0 0 14px;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.review-head :is(h1, p) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .review-head h1 {
   margin: 0;
@@ -796,7 +781,17 @@ $replay: 'body[data-mode="replay"]';
 }
 
 #{$replay} {
-  // The heading above the board takes the place of the workspace's own row.
+  .topbar-lead {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 16px;
+    .board-back { flex: none; }
+    h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
+  }
+  .topbar { height: 60px; margin: 0 0 8px; gap: 14px; }
+  .header-actions { flex: none; }
+  .review-head p { font-size: $fs-xs; }
   .workspace {
     grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 40px + 26px)) minmax(340px, 460px);
     gap: 24px;
@@ -1003,6 +998,89 @@ $replay: 'body[data-mode="replay"]';
 #{$replay} .summary-block summary {
   cursor: pointer;
 }
+.badge-help {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+.badge-help:hover,
+.badge-help:focus-visible {
+  outline: 2px solid $green-600;
+  outline-offset: 3px;
+}
+#{$analysis} .move-verdict[data-comparing] .verdict-head {
+  align-items: flex-start;
+  gap: 8px;
+  strong, p:not(.verdict-better) {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+  }
+}
+.review-lines {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: $fs-sm;
+  color: $sage-700;
+  font-variant-numeric: tabular-nums;
+
+  &__head, &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  &__head { flex-wrap: wrap; }
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(6ch, auto) 1fr auto;
+    row-gap: 0;
+    small { grid-column: 2 / -1; font-size: $fs-sm; }
+  }
+  &__row > div {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    span { padding: 5px; }
+    button {
+      padding: 5px;
+      min-height: 32px;
+      font-weight: 750;
+      border-radius: 6px;
+      color: $lobby-ink;
+      background: $white;
+      border: 1px solid $lobby-line-strong;
+      cursor: pointer;
+      &:is(:hover, :focus-visible) { border-color: $green-600; color: $green-600; }
+    }
+  }
+  &__row b { color: $lobby-ink; }
+  > button { justify-self: start; min-height: 32px; }
+}
+.badge-definition {
+  text-align: center;
+
+  h2 { margin-top: 8px; }
+  p { color: $sage-700; line-height: 1.5; }
+  section {
+    padding-top: 16px;
+    margin: 16px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+}
+
 .grade-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1061,6 +1139,89 @@ $replay: 'body[data-mode="replay"]';
   margin: 0;
   font-size: $fs-xs;
   color: $lobby-muted;
+}
+#{$replay} .review-expand {
+  min-height: 44px;
+  align-self: center;
+}
+
+// Leave room for the move explanation above the sticky playback controls.
+#{$replay} .phone-workspace {
+  @media (max-height: 700px) {
+    .phone-summary { gap: 10px; }
+    .result-banner {
+      flex-direction: row;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 10px 12px;
+      strong { font-size: $fs-xl; }
+    }
+    .accuracy-card {
+      gap: 2px;
+      padding: 8px 12px;
+      b { font-size: $fs-3xl; }
+    }
+    .key-moment { padding-block: 7px; }
+  }
+  .game-recap-rooky {
+    gap: 12px;
+    .mascot { width: clamp(54px, 19vw, 96px); height: auto; }
+    .rook-speaker-actions > * {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+  .player {
+    gap: 8px;
+    min-height: 0;
+    > div {
+      min-width: 0;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      strong, small {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      strong { font-size: $fs-md; }
+      small { font-size: $fs-xs; }
+    }
+  }
+  .player-avatar, .player-avatar img {
+    width: 26px;
+    height: 26px;
+  }
+  .phone-board {
+    width: min(100%, max(280px, calc(100svh - 342px)));
+    align-self: center;
+  }
+  .move-verdict {
+    margin: 0;
+    padding: 12px;
+    .verdict-head {
+      align-items: flex-start;
+      gap: 8px;
+      > div { min-height: 0; }
+      strong, p:not(.verdict-better), .verdict-better {
+        display: block;
+        white-space: normal;
+        overflow: visible;
+      }
+    }
+    &:not(.verdict-idle) .verdict-picks .blank { display: none; }
+  }
+  .review-lines__row {
+    grid-template-columns: 1fr auto;
+    > div {
+      grid-area: 2 / 1 / 3 / -1;
+      margin-block: 4px;
+      button { min-height: 40px; padding-inline: 9px; }
+    }
+    small { grid-column: 1 / -1; }
+  }
 }
 #{$replay} .game-opening p {
   margin: 0;

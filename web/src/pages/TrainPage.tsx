@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import '../styles/_practice-browser.scss';
 import { TrainModes } from '../components/TrainModes';
 import { TodayPlan, useTodayPlan } from '../components/TodayPlan';
 import { ExplainMove } from '../components/CoachExplain';
@@ -10,14 +11,14 @@ import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
 import { displayDate, relativeTime } from '../lib/format';
-import { explorePath, gamePath, lessonPath } from '../lib/routes';
+import { gamePath, lessonPath, puzzlePath } from '../lib/routes';
 import { useGameData, useToast } from '../state/AppData';
 import type { DrillAnswer, DrillDeck } from '../types';
 
 const NO_MOVES: never[] = [];
 
 export function TrainPage() {
-  const { t } = useTranslation('train');
+  const { t } = useTranslation(['train', 'board']);
   const toast = useToast();
   const { engineAvailable } = useGameData();
   const [deck, setDeck] = useState<DrillDeck | null>(null);
@@ -94,13 +95,13 @@ export function TrainPage() {
             <p className="train-prompt"><Trans t={t} i18nKey={fromLesson ? (side === 'Black' ? 'prompt.lessonBlack' : 'prompt.lessonWhite')
               : card.mate ? (side === 'Black' ? 'prompt.mateBlack' : 'prompt.mateWhite')
               : side === 'Black' ? 'prompt.blackToMove' : 'prompt.whiteToMove'}
-              values={{ class: card.class, count: card.mate }} components={{ strong: <strong /> }} />
+              values={{ class: t(`board:grades.${card.class}.short`), count: card.mate }} components={{ strong: <strong /> }} />
               {!engineAvailable && t('prompt.noEngine')}</p>
           ) : <>
             {answer.correct
               ? <p className="train-verdict correct"><Trans t={t} i18nKey="verdict.correct" values={{ move: answer.san, why }} components={{ strong: <strong /> }} /></p>
               : <p className="train-verdict missed"><Trans t={t} i18nKey={answer.verdict === 'inaccuracy' ? 'verdict.missedAn' : 'verdict.missedA'}
-                values={{ move: answer.san, verdict: answer.verdict, best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
+                values={{ move: answer.san, verdict: t(`board:grades.${answer.verdict}.short`, t('board:grades.mistake.short')), best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
             <p className="train-detail">{fromLesson ? t('lessonDetail', { when: relativeTime(answer.next_review) }) : t('detail', { played: answer.played, when: relativeTime(answer.next_review) })}</p>
             {answer.played && <ExplainMove fen={card.fen} move={answer.played} />}
             <div className="train-actions">
@@ -108,7 +109,7 @@ export function TrainPage() {
               {fromLesson
                 ? card.lesson && <Link className="text-button" to={lessonPath(card.lesson)}>{t('actions.lesson')}</Link>
                 : <Link className="text-button" to={gamePath(answer.game_id, Math.max(0, answer.ply - 1))}>{t('actions.replay')}</Link>}
-              <Link className="text-button" to={explorePath({ fen: card.fen, from: '/train' })}>{t('actions.explore')}</Link>
+              {!fromLesson && answer.played && <Link className="text-button" to={gamePath(answer.game_id, answer.ply)} state={{ fromCoach: true }}>{t('reviewMove', { move: answer.played })}</Link>}
             </div>
           </>}
           {counts}
@@ -125,6 +126,8 @@ export function TrainPage() {
           : <Link className="text-button" to="/train?only=lessons">{t('modes.lessonsOnly')}</Link>}
         <Link className="text-button" to="/openings">{t('modes.openings')}</Link>
         <Link className="text-button" to="/endgames">{t('modes.endgames')}</Link>
+        {today && today.mine.fresh > 0 && <Link className="text-button" to={puzzlePath('from-your-games')}>{t('personal', { total: today.mine.fresh })}</Link>}
+        <Link className="text-button" to={puzzlePath()}>{t('byTheme')}</Link>
       </nav>
       {content}
       {today && <TodayPlan plan={today} here />}

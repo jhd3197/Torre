@@ -1,15 +1,19 @@
 // /openings — drill your opening repertoire (openings.py) on the drills' FSRS schedule.
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import '../styles/_practice-browser.scss';
+import { Chess } from 'chess.js';
+import { OPENING_STORIES, type OpeningStory } from '../data/openings';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
 import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
-import { relativeTime } from '../lib/format';
-import { explorePath } from '../lib/routes';
+import { openingName } from '../lib/openingNames';
+import { START_FEN, relativeTime } from '../lib/format';
 import { useToast } from '../state/AppData';
 import type { Color } from '../types';
+import { sanText } from '../lib/notation';
 
 export interface OpeningCard {
   id: string;
@@ -59,6 +63,8 @@ export const numbered = (sans: string[]) =>
 export function OpeningsPage() {
   const { t } = useTranslation('openings');
   const toast = useToast();
+  const [browse, setBrowse] = useState(false);
+  const [practice, setPractice] = useState<{ story: OpeningStory; side: Color } | null>(null);
   const [deck, setDeck] = useState<OpeningDeck | null>(null);
   const [answer, setAnswer] = useState<OpeningAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -167,8 +173,8 @@ export function OpeningsPage() {
         </div>
         <aside className="train-panel" aria-live="polite">
           <p className="train-source">
-            {card.line.length ? t('source.after', { line: numbered(card.line) }) : t('source.start')}
-            {card.opening ? ` · ${card.opening}` : ''}
+            {card.line.length ? t('source.after', { line: sanText(numbered(card.line)) }) : t('source.start')}
+            {card.opening ? ` · ${openingName(card.opening)}` : ''}
           </p>
           {!answer ? (
             <p className="train-prompt">
@@ -181,12 +187,11 @@ export function OpeningsPage() {
               : <p className="train-verdict missed"><Trans t={t} i18nKey="verdict.missed" values={{ move: answer.san, best: answer.best_san }} components={{ strong: <strong />, best: <strong /> }} /></p>}
             {answer.corrected && <p className="train-detail">{t('detail.corrected')}</p>}
             <p className="train-detail">
-              {answer.played.length > 0 && `${t('detail.played', { moves: answer.played.map(p => `${p.san} ×${p.count}`).join(', ') })} `}
+              {answer.played.length > 0 && `${t('detail.played', { moves: answer.played.map(p => `${sanText(p.san)} ×${p.count}`).join(', ') })} `}
               {t('detail.returns', { when: relativeTime(answer.next_review) })}
             </p>
             <div className="train-actions">
               <button className="button primary" type="button" onClick={next}>{t('actions.next')}</button>
-              <Link className="text-button" to={explorePath({ fen: card.fen, from: '/openings' })}>{t('actions.explore')}</Link>
             </div>
           </>}
           {counts}
@@ -201,8 +206,88 @@ export function OpeningsPage() {
       <nav className="train-actions" aria-label={t('page.modes')}>
         <Link className="text-button" to="/train">{t('page.drills')}</Link>
         <Link className="text-button" to="/endgames">{t('page.endgames')}</Link>
+        <button type="button" className="text-button" aria-pressed={browse} disabled={busy}
+          onClick={() => { setBrowse(!browse); setPractice(null); }}>{t(browse ? 'returnDeck' : 'browse')}</button>
       </nav>
-      {content}
+      {!browse ? content : <>
+        {practice && <OpeningPractice key={practice.story.name + practice.side} {...practice}
+          switchSides={() => setPractice({ ...practice, side: practice.side === 'white' ? 'black' : 'white' })}
+          leave={() => setPractice(null)} />}
+        <div hidden={!!practice}><OpeningFinder choose={(story, side) => setPractice({ story, side })} /></div>
+      </>}
     </section>
   );
+}
+
+// Family moves use standard algebraic notation in both languages. Drop
+// number prefixes so “e4 c5” matches “1. e4 c5”.
+const movesOnly = (text: string) => text.replace(/\d+\.+/g, '').trim().split(/\s+/);
+const searchable = (text: string) => movesOnly(text).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function OpeningFinder({ choose }: { choose: (story: OpeningStory, side: Color) => void }) {
+  const { t } = useTranslation('openings');
+  const [query, setQuery] = useState('');
+  const term = searchable(query);
+  const matches = Object.entries(OPENING_STORIES).filter(([key, story]) =>
+    key !== 'uncommon' && (searchable(story.name).includes(term) || searchable(story.moves).includes(term) || searchable(sanText(story.moves)).includes(term)));
+  return <section>
+    <div className="practice-tools">
+      <input autoComplete="off" type="search" value={query} onChange={event => setQuery(event.target.value)}
+        aria-label={t('find')} placeholder={t('find')} />
+    </div>
+    <p className="train-detail" role="status">{t(matches.length ? 'choose' : 'noMatch')}</p>
+    {matches.map(([key, story]) => <div className="practice-tools opening-row" key={key}>
+      <div><strong>{story.name}</strong><p className="train-detail">{sanText(story.moves)}</p></div>
+      {(['white', 'black'] as const).map(side => <button type="button" key={side}
+        disabled={side === 'black' && movesOnly(story.moves).length === 1}
+        aria-label={story.name + ' · ' + t('practice', { color: t(`color.${side}`) })}
+        onClick={() => choose(story, side)}>{t(`color.${side}`)}</button>)}
+    </div>)}
+  </section>;
+}
+
+function OpeningPractice({ story, side, leave, switchSides }: {
+  story: OpeningStory; side: Color; leave: () => void; switchSides: () => void;
+}) {
+  const { t } = useTranslation('openings');
+  const start = side === 'white' ? 0 : 1;
+  const [cursor, setCursor] = useState(start);
+  const [hint, setHint] = useState(false);
+  const [miss, setMiss] = useState('');
+  const [line] = useState(() => {
+    const chess = new Chess();
+    return movesOnly(story.moves).map(san => ({ san, uci: chess.move(san).lan }));
+  });
+  const played = line.slice(0, cursor);
+  const { board, current } = usePosition(START_FEN, played);
+  const planning = usePlanning(board);
+  const expected = line[cursor];
+  const play = (uci: string) => {
+    if (!current || !expected) return;
+    if (uci !== expected.uci) { setMiss(uci); return; }
+    setHint(false);
+    setMiss('');
+    setCursor(Math.min(line.length, cursor + 2));
+  };
+  return <div className="train-layout">
+    <div className="train-board-column">
+      <ChessBoard board={board} flipped={side === 'black'} movable={current && expected ? side : false}
+        planning={planning} lastMove={played.at(-1)?.uci ?? null} onMove={play} bestMove={hint ? expected.uci : null} />
+    </div>
+    <aside className="train-panel" aria-live="polite">
+      <h2>{story.name}</h2>
+      <p className="train-prompt">{story.idea}</p>
+      <p className="train-source">{sanText(numbered(played.map(move => move.san)))}</p>
+      {expected
+        ? <p>{t('practice', { color: t(`color.${side}`) })} {hint && <b>· {sanText(expected.san)}</b>}</p>
+        : <p className="train-verdict correct">{t('complete')}</p>}
+      {miss && <p className="train-verdict missed">{t('wrong', { move: miss })}</p>}
+      <div className="practice-tools">
+        {expected && !hint && <button type="button" onClick={() => setHint(true)}>{t('show')}</button>}
+        {!expected && <button type="button" onClick={() => setCursor(start)}>{t('again')}</button>}
+        {line.length > 1 && <button type="button" onClick={switchSides}>{t('switch')}</button>}
+        <button type="button" onClick={leave}>{t('browse')}</button>
+      </div>
+    </aside>
+  </div>;
 }

@@ -1,0 +1,64 @@
+{
+ "title": "Armadilha da Vara de Pescar",
+ "summary": "Na Ruy López, as pretas oferecem um cavalo em g4 como isca. Se as brancas capturam, a coluna h se abre e a dama dá mate em h2.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "cast-the-line",
+   "title": "Lance a linha",
+   "text": "As brancas rocaram na Ruy López. O cavalo preto salta para g4, o que não é um bom lance de desenvolvimento. Quando as brancas o atacam com peão para h3, as pretas o deixam ali e avançam o peão para h5. O cavalo é a isca, e o peão da coluna h é a linha.",
+   "narration": "Esta é a Armadilha da Vara de Pescar. O cavalo preto pula para g4 como isca. [move] As brancas o atacam. [move] Mas as pretas não fogem. Em vez disso, avançam o peão da coluna h. [move]"
+  },
+  {
+   "id": "open-the-h-file",
+   "title": "Abra a coluna",
+   "prompt": "As brancas morderam a isca. Retome.",
+   "hint": "Seu peão da coluna h pode capturar, e o espaço que ele deixa vira uma estrada para a sua torre.",
+   "success": "Capturar em g4 com o peão abre a coluna h para a sua torre de h8 e ataca o cavalo de f3. De repente, há uma torre mirando o rei branco.",
+   "narration": "As brancas engoliram a isca e capturaram o seu cavalo. Agora retome com o peão da coluna h. Veja o que isso abre para a sua torre."
+  },
+  {
+   "id": "reel-it-in",
+   "title": "Puxe a linha",
+   "prompt": "O cavalo branco fugiu para e1. Traga a dama e dê mate.",
+   "hint": "Sua dama chega à coluna h aberta em um lance. Depois, um peão pode cortar a fuga do rei.",
+   "success": "Dama para h4 se alinha com a torre na coluna h. Depois de peão para f3, peão para g3 corta a fuga do rei, e dama para h2 é mate. Cavalo para h2 em vez de e1 também não ajuda: dama para h4 ganha do mesmo jeito.",
+   "narration": "O cavalo branco correu para e1. Agora a coluna h é sua. Traga a dama e termine o serviço."
+  },
+  {
+   "id": "if-white-says-no",
+   "title": "Se as brancas não morderem",
+   "text": "A Vara de Pescar (Fishing Pole) só funciona se as brancas morderem a isca. Um jogador cuidadoso simplesmente desenvolve, por exemplo com peão para c3, e o cavalo preto fica perdido em g4, depois de gastar tempo à toa. Para os motores, as brancas estão claramente melhor. Use a armadilha por diversão em partidas rápidas, mas saiba que é uma aposta.",
+   "narration": "Agora, a parte sincera. Se as brancas ignoram a isca e simplesmente desenvolvem, digamos com peão para c3, [move] o cavalo preto fica fora de jogo e as brancas estão claramente melhor. É um truque divertido, não uma grande abertura."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "As brancas recusaram a isca e atacaram no centro com peão para d4. Não fique esperando que elas capturem o cavalo. Encontre uma resposta sólida.",
+   "nudge": "Seu peão de e5 está atacado. Cuide primeiro do centro.",
+   "hint": "Capture em d4 com o peão de e5 ou segure o centro com peão para d6.",
+   "success": "Capturar em d4 com o peão abre o centro antes que as brancas possam aproveitá-lo, e peão para d6 segura o centro igualmente bem. As brancas ainda estão um pouco melhor, então traga o cavalo de g4 de volta ao jogo e faça logo o roque.",
+   "narration": "Veja o que fazer quando as brancas não mordem. Elas ignoram o seu cavalo e atacam o centro com um peão. Responda no centro também e pare de esperar pelo peixe."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que capturar o cavalo de g4 sai pela culatra para as brancas?",
+   "options": [
+    {
+     "text": "Isso abre a coluna h, e a torre e a dama pretas atacam o rei por ela",
+     "why": "Isso mesmo. Com a retomada de peão, o rei branco perde o escudo do peão da coluna h, e se abre uma avenida até h2."
+    },
+    {
+     "text": "O cavalo estava protegido, então as brancas perdem material na hora",
+     "why": "No primeiro momento, as brancas ganham o cavalo. O problema é o ataque que vem depois, não a troca."
+    },
+    {
+     "text": "Isso permite que as pretas façam o roque grande",
+     "why": "O roque não tem nada a ver com isso. O perigo é a coluna h aberta."
+    }
+   ],
+   "narration": "Última pergunta. Por que pegar esse cavalo é uma ideia tão ruim para as brancas? Pense em qual coluna se abre."
+  }
+ ]
+}

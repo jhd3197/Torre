@@ -4,7 +4,7 @@ write_atomic / write_json replace a file in one step (a temporary file in the sa
 os.replace), so a crash mid-write leaves the old file whole instead of a truncated one.
 
 cached(path, build) runs build(path) once per version of the file, a version being its
-(mtime_ns, size); read_jsonl is the cached reader for the JSONL archives. A cached value is
+timestamps, size and file identity. read_jsonl caches the JSONL archives. A cached value is
 shared by every caller: treat it as read-only.
 """
 import contextlib
@@ -35,10 +35,19 @@ def _replace(source, target):
 
 def write_atomic(path, text, encoding='utf-8'):
     """Replace `path` with `text` all at once."""
+    _atomic(path, text, encoding)
+
+
+def write_bytes(path, data):
+    """Replace a binary archive only after the new bytes are flushed."""
+    _atomic(path, data, None)
+
+
+def _atomic(path, text, encoding):
     path = Path(path)
     fd, temporary = tempfile.mkstemp(prefix=f'.{path.name}.', suffix='.tmp', dir=path.parent)
     try:
-        with os.fdopen(fd, 'w', encoding=encoding) as handle:
+        with os.fdopen(fd, 'wb' if encoding is None else 'w', encoding=encoding) as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
@@ -68,12 +77,12 @@ def read_dict(path):
 
 
 def stamp(path):
-    """(mtime_ns, size) of a file, or None when it does not exist."""
+    """Catch equal-length atomic replacements even within one filesystem clock tick."""
     try:
         info = os.stat(path)
     except (FileNotFoundError, NotADirectoryError):
         return None
-    return info.st_mtime_ns, info.st_size
+    return info.st_mtime_ns, info.st_size, info.st_ino, info.st_ctime_ns
 
 
 _values = {}  # key -> (stamp, value)
@@ -105,25 +114,33 @@ def cached(path, build):
     return memo((os.fspath(path), build), stamp(path), lambda: build(path))
 
 
-def _parse_jsonl(path):
+def _parse_jsonl(path, *, strict=False):
     rows = []
+    library = Path(path).name in ('games.jsonl', 'played.jsonl')
     try:
         with open(path, encoding='utf-8') as handle:
             for line in handle:
                 if not line.strip():
                     continue
                 try:
-                    rows.append(json.loads(line))
+                    row = json.loads(line)
                 except json.JSONDecodeError:
+                    if strict or (library and '"$torre"' in line):
+                        raise
                     continue  # a line cut short by a crash
+                if library and isinstance(row, dict) and '$torre' in row:
+                    from torre.games.library_storage import expand
+                    rows.extend(expand(row))
+                else:
+                    rows.append(row)
     except FileNotFoundError:
         pass
     return rows
 
 
-def read_jsonl(path):
+def read_jsonl(path, *, strict=False):
     """Every record of a JSONL file ([] when it is missing); lines that do not parse are skipped."""
-    return cached(path, _parse_jsonl)
+    return _parse_jsonl(path, strict=True) if strict else cached(path, _parse_jsonl)
 
 
 def _parse_records(path):

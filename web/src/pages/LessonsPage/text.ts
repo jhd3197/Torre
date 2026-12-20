@@ -1,5 +1,6 @@
 // Lesson text helpers: narration beats and move labels.
 import { NARRATION_PART, narrationText } from '../../hooks/useNarration';
+import { sanText } from '../../lib/notation';
 
 /** In explain narration, `[move]` marks where the next demo move plays (lessons.py MOVE_CUE). */
 const MOVE_CUE = /\s*\[move\]\s*/;
@@ -14,7 +15,8 @@ export const listenText = (narration = '') => (narration.includes(NARRATION_PART
   ? narrationBeats(narration).filter(Boolean).join(` ${NARRATION_PART} `) : spokenText(narration));
 
 /** "12. Nf3", "12... Nc6", or plain "Nc6" when it follows White's move. */
-export function moveLabel(fen: string, index: number, san: string) {
+export function moveLabel(fen: string, index: number, english: string) {
+  const san = sanText(english);
   const [, turn, , , , full] = fen.split(' ');
   const ply = index + (turn === 'b' ? 1 : 0);
   const number = (Number(full) || 1) + Math.floor(ply / 2);

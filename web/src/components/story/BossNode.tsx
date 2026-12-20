@@ -8,7 +8,7 @@ import { chapterBoss, type StoryChapter } from '../../data/story';
 import { START_FEN } from '../../lib/format';
 import { bossStars } from '../../lib/story';
 import { loadStars } from '../../lib/stars';
-import { savePlay } from '../../lib/storage';
+import { resumablePlay, savePlay } from '../../lib/storage';
 
 export function BossNode({ chapter }: { chapter: StoryChapter }) {
   const navigate = useNavigate();
@@ -17,6 +17,7 @@ export function BossNode({ chapter }: { chapter: StoryChapter }) {
   if (!boss) {
     return <p className="lessons-empty" role="alert">{t('boss.unavailable')}</p>;
   }
+  const active = resumablePlay();
   const stars = bossStars(chapter, loadStars());
   const beaten = stars > 0;
 
@@ -37,6 +38,9 @@ export function BossNode({ chapter }: { chapter: StoryChapter }) {
       <p className="boss-stakes">{beaten
         ? t('boss.beaten', { name: boss.name })
         : t('boss.stakes')}</p>
+      {active?.botId === boss.id && <button type="button" className="button primary squishy" onClick={() => navigate('/play')}>
+        {t('boss.resume', { name: boss.name })}
+      </button>}
       <button type="button" className="button primary squishy boss-start" onClick={fight}>
         {beaten ? t('boss.fightAgain') : t('boss.start')}
       </button>

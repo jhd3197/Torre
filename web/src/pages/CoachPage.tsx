@@ -8,6 +8,9 @@ import { useProfile } from '../hooks/useProfile';
 import { PROGRESS_ART, PAGE_ART } from '../lib/art';
 import { InsightsPage } from './InsightsPage';
 import { useInsights } from '../state/AppData';
+import '../styles/_practice-browser.scss';
+import { lessonPath } from '../lib/routes';
+import { useCatalog } from './LessonsPage/useCatalog';
 import { GRADES } from '../lib/grades';
 
 type Mode = 'plan' | 'progress' | 'learn';
@@ -30,16 +33,30 @@ const CENTERS = [
 export function CoachPage({ mode = 'plan' }: { mode?: Mode }) {
   const { t } = useTranslation('coach');
   useEffect(() => { document.body.dataset.page = 'coach'; }, []);
-  return <section className="coach-hub" aria-label={t('hub.label')}>
+  return <section className="coach-hub" data-view={mode} aria-label={t('hub.label')}>
     {mode === 'plan' ? <CoachPlan /> : <>
       <CoachHead mode={mode} />
       {mode === 'progress' ? <InsightsPage basePath="/coach/progress" />
-        : <div className="coach-centers">{CENTERS.map(center => <Link className="coach-center" key={center.key} to={center.to}>
+        : <><ContinueLessons /><div className="coach-centers">{CENTERS.map(center => <Link className="coach-center" key={center.key} to={center.to}>
           <img src={center.art} alt="" width="76" height="76" />
-          <div><h3>{t(`centers.${center.key}.title`)}</h3><p>{t(`centers.${center.key}.body`)}</p><span>{t('hub.open')} →</span></div>
-        </Link>)}</div>}
+          <div><h3>{t(`centers.${center.key}.title`)}</h3><p>{t(`centers.${center.key}.body`)}</p><span>{t('hub.open')}</span></div>
+        </Link>)}</div></>}
     </>}
   </section>;
+}
+
+function ContinueLessons() {
+  const { t } = useTranslation('coach');
+  const { catalog } = useCatalog();
+  const active = catalog?.lessons.filter(lesson => !lesson.completed && lesson.step > 0 && lesson.step < lesson.steps);
+  const lesson = active?.[0];
+  if (!active || !lesson) return null;
+  return <div className="practice-tools">
+    <Link to={lessonPath(lesson.slug, lesson.step)}>
+      {t('resumeLesson', { title: lesson.title, step: lesson.step + 1, total: lesson.steps })}
+    </Link>
+    {active.length > 1 && <Link to="/lessons?status=started">{t('inProgress')} · {active.length}</Link>}
+  </div>;
 }
 
 /** The tabs and a line on what this tab is for; the plan adds your level and the coach's model. */

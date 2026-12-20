@@ -1,0 +1,30 @@
+import { useState, type KeyboardEvent } from 'react';
+
+// One Tab stop per playable board. Work in display order so the arrows also
+// make sense from Black's side. Enter and Space keep the native button action.
+export function useSquareFocus(start: string) {
+  const [focused, setFocused] = useState<string | null>(null);
+  return (square: string, index: number) => ({
+    tabIndex: (focused ?? start) === square ? 0 : -1,
+    onFocus: () => setFocused(square),
+    onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const file = index % 8;
+      let next = index;
+      switch (event.key) {
+        case 'ArrowUp': if (index >= 8) next -= 8; break;
+        case 'ArrowDown': if (index < 56) next += 8; break;
+        case 'ArrowLeft': if (file > 0) next--; break;
+        case 'ArrowRight': if (file < 7) next++; break;
+        case 'Home': next -= file; break;
+        case 'End': next += 7 - file; break;
+        default: return;
+      }
+      event.preventDefault();
+      // A focused square owns these keys. Otherwise they step through a replay.
+      event.stopPropagation();
+      const target = event.currentTarget.parentElement?.children[next];
+      if (target instanceof HTMLButtonElement) target.focus();
+    },
+  });
+}

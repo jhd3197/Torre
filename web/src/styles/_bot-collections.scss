@@ -1004,6 +1004,16 @@ $themes: (
   font-weight: 800;
   color: $lobby-muted;
 }
+.bot-games-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: $fs-md;
+  font-weight: 800;
+  color: var(--green);
+  &:hover { text-decoration: underline; }
+}
 .bot-desc {
   font-size: $fs-md;
   line-height: 1.5;
@@ -1045,6 +1055,21 @@ $themes: (
   }
   #bot-lobby .bot-panel {
     max-width: none;
+    gap: 8px;
+    scroll-margin-block-start: 12px;
+    .bot-game-options {
+      padding: 4px 0 0;
+    }
+    .bots-segments button {
+      min-height: 44px;
+    }
+    .bot-stage {
+      height: clamp(92px, 19svh, 184px);
+      aspect-ratio: auto;
+    }
+  }
+  #bot-lobby .phone-sheet-body .bot-panel .bot-stage {
+    height: clamp(80px, 16svh, 150px);
   }
 }
 @include down(sm) {

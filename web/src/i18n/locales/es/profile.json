@@ -47,6 +47,10 @@
   "archive_other": "{{value}} partidas en tu archivo",
   "archiveEmpty": "Aún no hay partidas en tu archivo",
   "ratings": {
+    "snapshots": "Historial de rating",
+    "latest": "Último rating",
+    "baseline": "Rating anterior",
+    "hide": "Cerrar historial",
     "label": "Tus números",
     "play": {
       "title": "Rating de juego",

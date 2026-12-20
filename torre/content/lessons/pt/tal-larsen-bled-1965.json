@@ -1,0 +1,90 @@
+{
+ "title": "O cavalo de Tal em d5",
+ "summary": "Bled, 1965: na última partida de um match dos Candidatos, Tal joga um cavalo no centro e parte para cima do rei de Larsen.",
+ "unit": "Mikhail Tal",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Bled, 1965",
+   "text": "Tal perdeu o título mundial na revanche contra Botvinnik, em 1961, e quer o título de volta. Em 1965, enfrenta o astro dinamarquês Bent Larsen numa semifinal dos Candidatos em Bled, na Iugoslávia. Esta é a décima e última partida do match. Tal vence a partida e, com ela, o match. Aperte o play.",
+   "narration": "Bled, 1965. A última partida de um match dos Candidatos entre Mikhail Tal e Bent Larsen. Tal precisa atacar, e é o que ele vai fazer."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Larsen, semifinal dos Candidatos, Bled 1965",
+   "text": "Uma Siciliana com os reis em lados opostos: as brancas fazem o roque grande, as pretas, o pequeno. Nesse tipo de partida, os dois jogadores avançam peões contra o rei do outro, e a velocidade é tudo.",
+   "notes": [
+    {
+     "text": "9.O-O-O: os reis rocam em lados opostos. Agora os peões podem atacar sem expor o próprio rei."
+    },
+    {
+     "text": "14.g5: o peão expulsa o cavalo que defende o rei preto."
+    },
+    {
+     "text": "16.Cd5!?: Tal coloca o cavalo onde um peão pode capturá-lo. Não é o lance mais seguro, mas abre a coluna e."
+    },
+    {
+     "text": "17.exd5: o cavalo se foi, mas agora a coluna e aponta direto para o bispo de e7."
+    },
+    {
+     "text": "20.Bxf5: Tal entrega o bispo por um peão, e a coluna e fica livre..."
+    },
+    {
+     "text": "26.Dxf3: a torre preta perseguiu a dama por vários lances, e quem acaba caindo é a torre. Tal está claramente na frente."
+    },
+    {
+     "text": "37.Df7: a torre de f8 está atacada duas vezes, e a última fileira está desabando. Larsen abandona."
+    }
+   ],
+   "narration": "Roques opostos. Os dois lados correm para chegar ao rei do outro, e Tal é muito rápido.",
+   "guesses": [
+    {
+     "prompt": "Tal traz mais um peão para o ataque. Qual?",
+     "hint": "O peão de g5 é a ponta de lança. Ele precisa de um companheiro.",
+     "why": "19.h4 apoia o peão de g5 para ele poder continuar avançando, rumo a g6. A ala do rei das pretas segue congelada."
+    },
+    {
+     "prompt": "As pretas capturaram o bispo em f5. Agora a coluna e dá resultado.",
+     "hint": "Qual peça preta está sem defesa na coluna e?",
+     "why": "21.Txe7 captura o bispo. Tal recupera a peça, e a torre chega à sétima fileira, perto do rei preto."
+    },
+    {
+     "prompt": "A torre de f1 dá xeque. Bloquear ou mover o rei?",
+     "hint": "Bloquear com a dama perde a dama. O rei pode dar um passo à frente com segurança.",
+     "why": "32.Rd2! O rei sai do xeque andando para o meio. As pretas não têm mais xeques bons, e a dama e a torre das brancas continuam apontadas para o rei delas."
+    },
+    {
+     "prompt": "Termine o ataque. Comece com um xeque.",
+     "hint": "A dama pode dar xeque em e6 e depois ir atrás da torre de f8.",
+     "why": "36.De6+ Rh8 37.Df7: a torre de f8 está atacada pela dama e pela torre, e só a dama preta a protege. A última fileira não aguenta."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Roques opostos",
+   "question": "Os reis rocaram em lados opostos. O que isso costuma significar?",
+   "options": [
+    {
+     "text": "Os dois lados lançam peões contra o rei do outro, e a velocidade decide",
+     "why": "Isso. Avançar peões contra o rei inimigo não enfraquece o seu quando ele mora do outro lado."
+    },
+    {
+     "text": "A partida vai ser lenta e tranquila",
+     "why": "Com roques opostos, tranquilidade é o que não existe. Cada tempo conta."
+    },
+    {
+     "text": "Nenhum dos lados deve avançar peões",
+     "why": "Atacar com os peões é justamente o plano. Tal avançou g4, g5 e h4."
+    }
+   ],
+   "narration": "Os reis rocaram em lados opostos. O que isso muda no plano?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Linhas abertas até o rei",
+   "text": "Tal entrega um cavalo em d5, e a coluna e se abre. Mais tarde entrega um bispo, e ela se abre até e7. Cada peça entregue compra uma linha aberta direto para o rei de Larsen. Quando os reis estão em lados opostos, colunas abertas até o rei inimigo valem mais do que uma peça parada em casa.",
+   "narration": "Cada peça que Tal entrega compra uma linha aberta até o rei. Muitas vezes, essa troca vale a pena."
+  }
+ ]
+}

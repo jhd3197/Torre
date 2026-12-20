@@ -47,6 +47,10 @@
   "archive_other": "{{value}} games in your archive",
   "archiveEmpty": "No games in your archive yet",
   "ratings": {
+    "snapshots": "Rating history",
+    "latest": "Latest rating",
+    "baseline": "Earlier rating",
+    "hide": "Close history",
     "label": "Your numbers",
     "play": {
       "title": "Play rating",

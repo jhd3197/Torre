@@ -7,9 +7,9 @@ import chess
 import chess.engine
 import chess.svg
 
-from torre.learning import achievements
+from torre.learning import achievements, second_chance
 from torre.server import appdata
-from torre.analysis import board_view
+from torre.analysis import board_view, analyze, review_cache
 from torre.analysis import bot_report
 from torre.analysis import bot_style
 from torre.analysis import engine_service
@@ -17,7 +17,7 @@ from torre.analysis import engines
 from torre.coaching import explain
 from torre.analysis import game_stats
 from torre import jsonio
-from torre.games import masters
+from torre.games import library_storage, masters
 from torre.learning import puzzles
 from torre.analysis import scoring
 from torre.server.routes import BadRequest, Conflict, NotFound, Response, Routes, Unavailable, need
@@ -151,6 +151,18 @@ def coach_check(req):
         return engine_service.coach_check(pooled, board, played)
 
 
+def _reply(board, best, payload, **details):
+    """Attach the validated position for clients that want to display the reply immediately."""
+    result = {'best': best.uci(), 'lines': [], **details}
+    if payload.get('includeState'):
+        if best not in board.legal_moves:
+            raise Unavailable('The engine returned an illegal move.')
+        san = board.san(best)
+        board.push(best)
+        result['played'] = {**board_view.state(board), 'san': san, 'uci': best.uci()}
+    return result
+
+
 @ROUTES.post('/api/engine')
 def engine(req):
     payload = req.payload
@@ -170,14 +182,14 @@ def engine(req):
         # A legend answers from their own games while the position is one they reached.
         hit = masters.book_move(masters.book(str(payload['masterId'])), board)
         if hit:
-            return {'best': hit['move'].uci(), 'lines': [],
-                    'book': {'count': hit['count'], 'total': hit['total'], 'game': hit['game']}}
+            return _reply(board, hit['move'], payload,
+                          book={'count': hit['count'], 'total': hit['total'], 'game': hit['game']})
     if payload.get('play'):
         if model is not None:
             # Pooled per engine+model: Lc0 loads the net once, not per move.
             with engine_service.player(engine_id, model['id']) as pooled:
                 best = engine_service.bot_move(pooled, board, model=model)
-            return {'best': best.uci(), 'lines': []}
+            return _reply(board, best, payload)
         # A node/depth cap gives a smoother strength curve than Skill Level.
         nodes, depth = engines.node_limits(payload)
         # A strength per phase ("phaseElo": {opening, middlegame, endgame}) replaces the one rating
@@ -209,9 +221,9 @@ def engine(req):
             # A character bot talks during the game: "read" asks for its view around the move
             # (Stockfish only, a shallow look; see move_reading).
             reading = engine_service.move_reading(pooled, board, best) if payload.get('read') and engine_id == 'stockfish' else {}
-        return {'best': best.uci(), 'lines': [], 'phase': phase, 'slip': slipped, **reading,
-                **({'styled': True} if styled else {}),
-                **({'elo': _number({'elo': elo}, 'elo')} if elo is not None else {})}
+        return _reply(board, best, payload, phase=phase, slip=slipped, **reading,
+                      **({'styled': True} if styled else {}),
+                      **({'elo': _number({'elo': elo}, 'elo')} if elo is not None else {}))
     # Analysis with a model searches by time like any engine: the
     # model's go_override (one node) is for playing, not for lines.
     depth = str(payload.get('depth') or 'normal')
@@ -225,28 +237,98 @@ def engine(req):
 def review(req):
     # A batch of consecutive plies with one engine process, so opening a
     # game can analyze it front to back and later stepping is instant.
-    return {'plies': reviewed(req.payload)}
+    payload = req.payload
+    plies = reviewed(payload)
+    saved = False
+    if (payload.get('gameId') and payload.get('engineId', 'stockfish') == 'stockfish'
+            and plies and plies[-1]['ply'] == len(payload.get('moves', []))):
+        saved = _save_review(payload)
+    return {'plies': plies, 'saved': saved}
+
+
+def _save_review(payload):
+    """Only persist server evidence for a complete, matching game in this player's archive."""
+    from torre.analysis.game_moves import parse_game
+
+    game = appdata.game_record(str(payload['gameId']))
+    if not game or game.get('user_color') not in ('black', 'white'):
+        return False
+    old = appdata.analysis_record(game['id'])
+    if old and analyze.current(old, game):
+        return False
+    parsed = parse_game(game)
+    if not parsed:
+        return False
+    board, moves = parsed['board'], parsed['moves']
+    full = board_view.position(payload)
+    key = review_cache.game_key(board, moves)
+    if review_cache.game_key(full.root(), full.move_stack) != key:
+        return False
+    profile = f'depth-{analyze.DEFAULT_DEPTH}-pv2'
+    positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
+    if positions is None:
+        profile = 'review-150ms'
+        positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
+    if positions is None:
+        positions = []
+        with engine_service.EVALS_LOCK:
+            known = engine_service.saved_evals()
+            for i in range(len(moves) + 1):
+                if i:
+                    board.push(moves[i - 1])
+                pos = engine_service.eval_key(board)
+                result = known.get('stockfish:' + pos) or known.get(pos)
+                if board.outcome(claim_draw=True):
+                    result = {'lines': [], 'best': None}
+                elif not result or not result['lines']:
+                    return False
+                positions.append(result)
+        review_cache.save(appdata.DATA_DIR, key, profile, positions)
+    row = analyze.analyze_game(None, game, analyze.DEFAULT_DEPTH, positions=positions, profile=profile)
+    path = appdata.DATA_DIR / 'analysis.jsonl'
+    with analyze.ANALYSIS_LOCK:
+        old = analyze.latest(path).get(game['id'])
+        if old and analyze.current(old, game):
+            return False
+        with path.open('a', encoding='utf8') as output:
+            output.write(json.dumps(row) + '\n')
+    if old:
+        analyze.compact(path)
+    return True
 
 
 def reviewed(payload):
     """The engine's result (and the move's grade) for plies from..to of a line, saved results first."""
-    board_view.position(payload)
+    from torre.analysis import novelty
+    full = board_view.position(payload)
     cached_only = bool(payload.get('cachedOnly'))
     engine_id = str(payload.get('engineId') or 'stockfish')
     moves = board_view.moves_of(payload)
     # Check the request before the engine, so a bad request says what is wrong with it.
     start = max(0, _number(payload, 'from', 0))
     stop = min(len(moves), _number(payload, 'to', start))
+    if not cached_only and stop - start + 1 > 6:
+        from torre.ai import keys
+        if keys.hosted():
+            raise BadRequest('Request at most six positions per search.')
     _installed_entry(engine_id, cached_only)
     board = board_view.position({**payload, 'moves': moves[:start]})
     # Saved results come back at once; with cachedOnly, positions never reviewed are
     # left out instead of being sent to the engine.
+    novel = novelty.novel_ply(full.root(), full.move_stack)
     plies, new = [], {}
+    archived = None
+    if engine_id == 'stockfish' and cached_only:
+        key = review_cache.game_key(full.root(), full.move_stack)
+        archived = (review_cache.load(appdata.DATA_DIR, key, f'depth-{analyze.DEFAULT_DEPTH}-pv2', len(moves) + 1)
+                    or review_cache.load(appdata.DATA_DIR, key, 'review-150ms', len(moves) + 1))
     eval_key = engine_service.eval_key
     with engine_service.EVALS_LOCK:
         known = engine_service.saved_evals()
 
         def saved(position):
+            if archived:
+                return archived[len(position.move_stack)]
             found = known.get(f'{engine_id}:{eval_key(position)}')
             return known.get(eval_key(position)) if found is None and engine_id == 'stockfish' else found
 
@@ -256,6 +338,8 @@ def reviewed(payload):
             key = f'{engine_id}:{eval_key(board)}'
             if board.outcome(claim_draw=True):
                 result = {'lines': [], 'best': None}
+            elif archived:
+                result = archived[ply]
             elif key in known:
                 result = known[key]
             elif engine_id == 'stockfish' and eval_key(board) in known:
@@ -277,7 +361,7 @@ def reviewed(payload):
                     two_back.pop()
                     earlier = scoring.verdict(two_back, saved(two_back))
                 graded = scoring.classify(previous, last, scoring.verdict(previous, saved(previous)),
-                                          scoring.verdict(board, result), earlier)
+                                          scoring.verdict(board, result), earlier, novel=ply == novel)
             plies.append({'ply': ply, 'state': board_view.state(board), **result, 'grade': graded})
         engine_service.save_evals(new)
     return plies
@@ -324,13 +408,15 @@ def record_played(payload):
     if not game_id:
         raise ValueError('"gameId" is required.')
     path = appdata.DATA_DIR / 'played.jsonl'
-    with PLAYED_LOCK:
+    with PLAYED_LOCK, library_storage.writer(path.parent):
         if any(row.get('id') == game_id for row in jsonio.read_jsonl(path) if isinstance(row, dict)):
             return False
         record = {'id': game_id, 'date': puzzles.now_utc().strftime('%Y.%m.%d'), 'user_color': payload['playerColor'],
                   'result': result, 'resigned': bool(payload.get('resigned')), 'initialFen': payload.get('initialFen') or chess.STARTING_FEN,
                   'moves': list(payload.get('moves', [])), 'bot_id': str(payload.get('botId') or 'sf18')[:64],
                   'elo': payload.get('elo') if isinstance(payload.get('elo'), int) else None}
+        if payload.get('botName'):
+            record['bot_name'] = str(payload['botName'])[:80]
         if payload.get('engineId'):
             record['engine_id'] = str(payload['engineId'])[:64]
         if payload.get('modelId'):
@@ -340,6 +426,17 @@ def record_played(payload):
         with path.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(record) + '\n')
     return True
+
+
+@ROUTES.post('/api/played/moment')
+def played_moment(req):
+    payload = req.payload
+    if payload.get('playerColor') not in ('white', 'black'):
+        raise ValueError('Invalid player color.')
+    if len(board_view.moves_of(payload)) > 1000:
+        raise ValueError('Game too long for a one-move review.')
+    board = board_view.position(payload)
+    return {'moment': second_chance.second_chance(board, payload['playerColor'] == 'white')}
 
 
 @ROUTES.post('/api/played/report')

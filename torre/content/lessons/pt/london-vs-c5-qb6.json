@@ -1,0 +1,71 @@
+{
+ "title": "Quando as pretas atacam b2",
+ "summary": "A resposta preferida das pretas contra o Londres é ...c5 e ...Db6, de olho no seu peão de b2. Aprenda as respostas calmas e uma bem afiada.",
+ "unit": "Sistema Londres",
+ "steps": [
+  {
+   "id": "the-target",
+   "title": "O buraco que o bispo deixa",
+   "text": "No início, o bispo de c1 protege b2. Quando ele vai para f4, ninguém mais defende esse peão. As pretas sabem disso: o peão vai para c5 para atacar d4, e a dama sai para b6, atacando b2 e aumentando a pressão sobre d4. Passe os lances um a um e veja a dama chegar.",
+   "narration": "O Londres tem um porém. Peão para d4. [move] As pretas respondem d5. [move] O bispo sai de c1 para f4. [move] Cavalo para f6. [move] Peão para e3. [move] As pretas avançam o peão da coluna c. [move] Peão para c3. [move] Cavalo para c6. [move] Cavalo para d2. [move] E a dama vem para b6, mirando direto em b2, que ficou sem defensor. [move]"
+  },
+  {
+   "id": "the-choices",
+   "title": "Três respostas calmas",
+   "text": "Você tem três boas maneiras de resolver isso. Dama para b3 oferece a troca: se as pretas capturam, você retoma com o peão de a2 e a sua torre ganha a coluna a semiaberta. Dama para c2 ou c1 simplesmente defende b2 e mantém as damas no tabuleiro. O que você não pode fazer é continuar montando o seu esquema como se nada tivesse acontecido, porque aí o peão de b2 cai.",
+   "narration": "Você tem três boas respostas. Dama para b3 oferece a troca de damas. Dama para c2 ou c1 só defende o peão, sem alarde. A única coisa que você não pode fazer é ignorar a ameaça."
+  },
+  {
+   "id": "guard-b2",
+   "title": "Cuide de b2",
+   "prompt": "A dama preta ataca b2. Resolva isso.",
+   "hint": "Sua dama pode defender b2 ou encarar a dama preta de frente.",
+   "success": "Muito bem. Dama para b3 é a escolha mais ativa, e dama para c2 ou c1 defende b2 igualmente bem. Seu esquema continua inteiro e o peão está seguro.",
+   "narration": "A dama preta está de olho em b2. Use a sua própria dama para cuidar disso."
+  },
+  {
+   "id": "after-c4",
+   "title": "As pretas avançam mais",
+   "prompt": "As pretas avançaram o peão da coluna c para atacar a sua dama. Para onde ela deve ir?",
+   "hint": "Trocar em b6 ajuda as pretas. Encontre uma casa de onde a dama continue defendendo b2 e olhe para a ala do rei.",
+   "success": "Dama para c2 mantém b2 defendido e vigia f5, então o bispo preto de casas claras não pode sair para f5 sem ser capturado. Capturar em b6 daria a coluna a de presente para a torre preta, e os peões dobrados das pretas na coluna b poderiam avançar com ...b5 e ...b4.",
+   "narration": "As pretas expulsam a sua dama com o peão da coluna c. Não tenha pressa de trocar. Encontre a casa onde a dama continua útil."
+  },
+  {
+   "id": "early-qb6",
+   "title": "Ainda mais cedo",
+   "prompt": "A dama preta saiu já no terceiro lance. Encontre a resposta ativa.",
+   "hint": "Desenvolva um cavalo em direção ao centro e desafie as pretas a capturar em b2.",
+   "success": "Cavalo para c3 desenvolve e ataca d5. O peão de b2 agora é uma isca: se a dama o captura, o seu cavalo salta para a frente com ameaças.",
+   "narration": "Às vezes as pretas trazem a dama ainda mais cedo. Aqui você nem precisa defender. Desenvolva com uma ameaça e deixe que as pretas se preocupem."
+  },
+  {
+   "id": "punish-the-grab",
+   "title": "A dama mordeu a isca",
+   "prompt": "As pretas capturaram em b2. Castigue a dama gulosa.",
+   "hint": "Que peão o seu cavalo pode capturar, e que casa ele atacaria em seguida?",
+   "success": "Cxd5 recupera um peão e ameaça Cc7+, com garfo no rei e na torre de a8. A dama preta está longe, em b2, e a sua torre pode atacá-la de b1.",
+   "narration": "As pretas pegaram o peão. Agora a dama está muito longe de casa. Seu cavalo pode capturar um peão e ameaçar um garfo ao mesmo tempo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que b2 é um alvo comum no Sistema Londres?",
+   "options": [
+    {
+     "text": "O bispo que o defendia foi para f4",
+     "why": "Isso. Em c1 o bispo protegia b2; em f4 não protege mais, então fique de olho nesse peão."
+    },
+    {
+     "text": "O peão de c3 impede a dama de defendê-lo",
+     "why": "A dama ainda pode defender b2 de b3, c2 ou c1."
+    },
+    {
+     "text": "Não é um alvo; as pretas nunca atacam ali",
+     "why": "...c5 e ...Db6 contra b2 é um dos planos mais populares das pretas."
+    }
+   ],
+   "narration": "Uma última pergunta. Por que as pretas miram tanto b2 no Londres? Você sabe essa. Bom trabalho hoje!"
+  }
+ ]
+}

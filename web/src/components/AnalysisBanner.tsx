@@ -27,7 +27,7 @@ export function AnalysisBanner() {
       </div>
     );
   }
-  if (status.error) {
+  if (status.error && !status.batchLimit) {
     return (
       <div className="analysis-runner">
         <div><strong>{t('analysis.stopped')}</strong><span>{status.error}</span></div>
@@ -38,6 +38,16 @@ export function AnalysisBanner() {
   if (!status.remaining) return null;
   if (!status.engine) {
     return <div className="analysis-runner"><div><strong>{t('analysis.notAnalyzed', { count: status.remaining })}</strong><span>{t('analysis.install')}</span></div></div>;
+  }
+  if (status.batchLimit) {
+    const count = Math.min(status.remaining, status.batchLimit);
+    return <div className="analysis-runner">
+      <div><strong>{t('analysis.queue', { count: status.remaining })}</strong>
+        <span>{status.error || t('analysis.hosted', { count })}</span></div>
+      <button type="button" className="analysis-runner-button" disabled={busy} onClick={act(startAnalysis)}>
+        {t('analysis.batch', { count })}
+      </button>
+    </div>;
   }
   const minutes = Math.max(1, Math.round(status.remaining * SECONDS_PER_GAME / 60));
   const what = status.outdated

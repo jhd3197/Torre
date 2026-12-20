@@ -12,7 +12,7 @@
   {
    "id": "rook-to-h3",
    "title": "Por el archivo h",
-   "prompt": "Jaque mate en un movimiento.",
+   "prompt": "Jaque mate en una jugada.",
    "hint": "Tu torre puede alcanzar el archivo h a lo largo de la tercera fila.",
    "success": "La torre a h3 es mate. La torre cubre todo el archivo h, el caballo protege g8 y g6, y el peón en g7 bloquea la última casilla.",
    "narration": "Mueve tu torre al archivo h. El caballo ya protege las casillas de escape, así que el jaque es mate."

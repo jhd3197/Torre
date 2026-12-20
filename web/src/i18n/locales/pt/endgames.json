@@ -1,0 +1,77 @@
+{
+ "skill": "Tipo de final",
+ "allSkills": "Todos os tipos",
+ "unfinished": "Não concluídos",
+ "continueDrill": "Treinar o próximo",
+ "lastMove": "Refazer o último lance",
+ "reply": "O Stockfish jogou {{move}}",
+ "played": "Seu lance",
+ "empty": "Nenhuma posição pendente aqui.",
+ "showAll": "Mostrar tudo",
+ "page": {
+  "label": "Treino de finais",
+  "modes": "Modos de treino",
+  "drills": "Treino dos seus erros",
+  "openings": "Repertório de aberturas"
+ },
+ "tryAgain": "Tentar de novo",
+ "loading": "Carregando os finais…",
+ "notFound": "Este final não existe.",
+ "noEngine": "Instale o Stockfish para jogar estas posições.",
+ "intro": "Finais clássicos para jogar contra o Stockfish. {{completed}} de {{total}} concluídos.",
+ "groups": {
+  "mates": "Mates básicos",
+  "pawns": "Finais de rei e peão",
+  "pieces": "Peças contra peões",
+  "rooks": "Finais de torre"
+ },
+ "goal": {
+  "win": {
+   "white": "As brancas jogam e vencem",
+   "black": "As pretas jogam e vencem"
+  },
+  "draw": {
+   "white": "As brancas jogam e empatam",
+   "black": "As pretas jogam e empatam"
+  }
+ },
+ "meta": {
+  "win_one": "em até {{count}} lance",
+  "win_other": "em até {{count}} lances",
+  "draw_one": "resista por {{count}} lance",
+  "draw_other": "resista por {{count}} lances"
+ },
+ "status": {
+  "new": "Ainda não tentado",
+  "tried_one": "{{count}} tentativa",
+  "tried_other": "{{count}} tentativas",
+  "done_one": "Concluído em {{count}} lance",
+  "done_other": "Concluído em {{count}} lances"
+ },
+ "left": {
+  "win_one": "Falta {{count}} lance para vencer.",
+  "win_other": "Faltam {{count}} lances para vencer.",
+  "draw_one": "Resista por mais {{count}} lance.",
+  "draw_other": "Resista por mais {{count}} lances."
+ },
+ "result": {
+  "success": {
+   "mate": "Xeque-mate! Você conseguiu em {{count}} lances.",
+   "converted": "Vitória: a posição já está claramente ganha.",
+   "held": "Você segurou o empate por {{count}} lances.",
+   "drawn": "Empate. Boa defesa!"
+  },
+  "failed": {
+   "drawn": "A partida terminou empatada. A vitória escapou.",
+   "limit": "Acabaram os lances. Tente vencer de forma mais direta.",
+   "mated": "Você levou xeque-mate.",
+   "lost": "Agora esta posição está perdida.",
+   "slipped": "Segundo as tablebases, a vitória escapou."
+  }
+ },
+ "actions": {
+  "retry": "Tentar de novo",
+  "next": "Próximo final",
+  "all": "Todos os finais"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Os sacrifícios de qualidade de Petrosian",
+ "summary": "Moscou, 1966: o campeão mundial sacrifica a qualidade duas vezes para dominar casas e encerra a partida com um sacrifício de dama.",
+ "unit": "Tigran Petrosian",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Moscou, 1966",
+   "text": "Tigran Petrosian se tornou campeão mundial em 1963 e, em 1966, defende o título contra Boris Spassky em Moscou. Petrosian é famoso por frear os planos do adversário antes mesmo de começarem e por entregar uma torre por uma peça menor, o chamado sacrifício de qualidade, quando isso dá casas melhores às peças dele. Esta partida tem as duas coisas, e ainda um sacrifício de dama.",
+   "narration": "Moscou, 1966. O campeão mundial Tigran Petrosian defende o título contra Boris Spassky. Veja como ele entrega torres em troca de casas."
+  },
+  {
+   "id": "the-game",
+   "title": "Petrosian – Spassky, Campeonato Mundial, partida 10, 1966",
+   "text": "Uma estrutura de Defesa Índia do Rei, com o centro fechado. Spassky ataca na ala do rei, ganha uma torre por um bispo e parece perigoso. Petrosian deixa, porque os cavalos e o bispo dele ficam com as casas claras.",
+   "notes": [
+    {
+     "text": "8.d5: o peão fecha o centro e empurra o cavalo preto para a5, na borda do tabuleiro."
+    },
+    {
+     "text": "15.f3: Petrosian desafia o cavalo de g4 antes que ele cause problemas."
+    },
+    {
+     "text": "20...Bh3: Spassky ataca a torre de f1."
+    },
+    {
+     "text": "21.Ce3: Petrosian abre mão da torre e prefere levar o cavalo para uma bela casa."
+    },
+    {
+     "text": "21...Bxf1: Spassky ganha a qualidade: uma torre por um bispo. Mas as pretas ficam sem o bispo de casas claras."
+    },
+    {
+     "text": "23.Bg4: o bispo vai para e6, bem na frente do rei preto, onde nenhuma peça preta pode desafiá-lo."
+    },
+    {
+     "text": "26.Ce4: o cavalo mira d6 e f6. O cavalo preto de a5 continua longe de tudo."
+    },
+    {
+     "text": "29.Bxf7+: o bispo captura a torre. Depois de ...Txf7, a dama branca e os dois cavalos caçam o rei."
+    }
+   ],
+   "narration": "Spassky ataca e até ganha material. Petrosian deixa, porque está colecionando casas. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "O cavalo de f4 é a melhor peça das pretas. Petrosian o elimina, e paga um preço por isso.",
+     "hint": "Uma torre pode capturar um cavalo quando as casas que você ganha valem mais.",
+     "why": "24.Txf4! entrega a qualidade pela segunda vez. Depois de ...Txf4 25.Be6+, o bispo e os cavalos tomam conta das casas claras em volta do rei preto."
+    },
+    {
+     "prompt": "A torre recapturou em f4. Agora dê xeque.",
+     "hint": "O bispo quer a casa e6.",
+     "why": "25.Be6+: o bispo se instala em e6, corta o caminho do rei, e nenhum peão vai poder expulsá-lo dali."
+    },
+    {
+     "prompt": "Seu cavalo pode capturar um peão e atacar uma torre cravada.",
+     "hint": "A torre de f7 está cravada no rei pelo bispo de e6. Ataque-a de novo.",
+     "why": "27.Cxd6 captura um peão e ataca pela segunda vez a torre cravada em f7. As pretas não conseguem defender tudo."
+    },
+    {
+     "prompt": "Termine com um sacrifício de dama.",
+     "hint": "Um xeque em h8 arrasta o rei para um garfo de cavalo.",
+     "why": "30.Dh8+! Rxh8 31.Cxf7+ dá um garfo no rei e na dama de g5. Spassky abandona."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Torre por peça menor",
+   "question": "Petrosian entrega uma torre por um bispo e depois uma torre por um cavalo. O que ele ganha com isso?",
+   "options": [
+    {
+     "text": "Controle total das casas claras em volta do rei preto",
+     "why": "Isso. Sem o bispo de casas claras das pretas, nada pode desafiar o bispo branco de e6 nem os cavalos."
+    },
+    {
+     "text": "Nada: Spassky é que comete um erro grave",
+     "why": "Spassky captura o material de propósito. As peças de Petrosian é que são melhores do que as torres."
+    },
+    {
+     "text": "Um final mais fácil",
+     "why": "A partida nem chega a um final. Ela acaba com um ataque de mate e um sacrifício de dama."
+    }
+   ],
+   "narration": "A qualidade entregue duas vezes. O que Petrosian recebe em troca?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Casas podem valer mais que material",
+   "text": "No papel, uma torre vale mais do que um bispo ou um cavalo. Mas uma torre sem colunas abertas faz pouco, enquanto um bispo ou um cavalo em uma casa que o inimigo não consegue atacar pode dominar o tabuleiro. Petrosian entrega a qualidade duas vezes e, mesmo assim, fica com as peças mais fortes.",
+   "narration": "No papel, a torre vale mais. Mas, no tabuleiro, um bispo em uma casa onde ninguém consegue atacá-lo pode valer mais do que ela."
+  }
+ ]
+}

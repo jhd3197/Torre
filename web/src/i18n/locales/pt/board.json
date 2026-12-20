@@ -1,0 +1,397 @@
+{
+ "reviewLine": {
+  "jump": "Rever lances: {{grade}}",
+  "player": "Rever lances de {{name}}: {{grade}}",
+  "white": "Linhas do motor · avaliação das brancas",
+  "black": "Linhas do motor · avaliação das pretas",
+  "next": "Próximo: {{grade}}",
+  "played": "Jogado",
+  "bait": "Armadilha",
+  "instead": "Em vez disso",
+  "loading": "Procurando outro lance…",
+  "unavailable": "Não há linha alternativa para esta posição."
+ },
+ "badgeHelp": "O que significa “{{grade}}”",
+ "badgeClose": "Fechar",
+ "grades": {
+  "devious": {
+   "label": "um lance ardiloso",
+   "short": "ardiloso",
+   "message": "Uma captura natural cai na armadilha. Só uma resposta silenciosa mantém o equilíbrio."
+  },
+  "tricky": {
+   "label": "um lance traiçoeiro",
+   "short": "traiçoeiro",
+   "message": "Há um erro tentador aqui. Só uma resposta segura a posição."
+  },
+  "double-edged": {
+   "label": "um lance de dois gumes",
+   "short": "de dois gumes",
+   "message": "Os dois lados precisam calcular. A segunda opção custa mais ou menos o mesmo para cada um."
+  },
+  "speculative": {
+   "label": "um lance especulativo",
+   "short": "especulativo",
+   "message": "O sacrifício expõe o rei, mas o motor ainda prefere quem defende."
+  },
+  "clinical": {
+   "label": "um lance cirúrgico",
+   "short": "cirúrgico",
+   "message": "A linha forçada mantém a vantagem e não dá contrajogo imediato a quem defende."
+  },
+  "prophylactic": {
+   "label": "um lance profilático",
+   "short": "profilático",
+   "message": "Este lance silencioso acaba com uma ameaça ao material antes que ela aconteça."
+  },
+  "suffocating": {
+   "label": "um lance sufocante",
+   "short": "sufocante",
+   "message": "O adversário acaba de perder quase metade das opções e tem pouco espaço para se mexer."
+  },
+  "patient": {
+   "label": "um lance paciente",
+   "short": "paciente",
+   "message": "Com o centro travado, um lance silencioso preserva a vantagem."
+  },
+  "novel": {
+   "label": "uma novidade",
+   "short": "novidade",
+   "message": "Aqui a partida sai pela primeira vez das sequências de lances das partidas de mestres guardadas no Torre."
+  },
+  "clutch": {
+   "label": "um lance salvador",
+   "short": "salvador",
+   "message": "Só este lance mantém a partida equilibrada. A segunda opção deixa uma posição perdida."
+  },
+  "resilient": {
+   "label": "um lance resiliente",
+   "short": "resiliente",
+   "message": "Sob pressão, esta defesa segura uma posição pior."
+  },
+  "resourceful": {
+   "label": "um lance engenhoso",
+   "short": "engenhoso",
+   "message": "Um xeque dá contrajogo a quem defende, quando os outros lances não bastam."
+  },
+  "greedy": {
+   "label": "um lance ganancioso",
+   "short": "ganancioso",
+   "message": "Esse material tem um preço. Olhe a resposta do adversário antes de capturar."
+  },
+  "timid": {
+   "label": "um lance tímido",
+   "short": "tímido",
+   "message": "Um lance forçado teria mantido uma vantagem decisiva. O recuo entrega parte dela."
+  },
+  "hasty": {
+   "label": "um lance apressado",
+   "short": "apressado",
+   "message": "Jogado em dois segundos ou menos, este lance permite uma resposta forçada."
+  },
+  "tunnel-visioned": {
+   "label": "um lance com visão de túnel",
+   "short": "visão de túnel",
+   "message": "O ataque não vê uma ameaça imediata na outra ala."
+  },
+  "slip": {
+   "label": "um deslize",
+   "short": "deslize",
+   "message": "Uma pequena concessão que entrega o controle de uma casa central ou de uma coluna aberta."
+  },
+  "brilliant": {
+   "label": "um lance brilhante",
+   "message": "Um lance brilhante. O Stockfish adora.",
+   "short": "brilhante"
+  },
+  "best": {
+   "label": "o melhor lance",
+   "message": "Exatamente o que o Stockfish jogaria.",
+   "short": "melhor lance"
+  },
+  "good": {
+   "label": "um bom lance",
+   "message": "Um lance sólido. Mantém a posição.",
+   "short": "bom lance"
+  },
+  "inaccuracy": {
+   "label": "uma imprecisão",
+   "message": "Não é um desastre, mas havia algo melhor.",
+   "short": "imprecisão"
+  },
+  "mistake": {
+   "label": "um erro",
+   "message": "Este entrega parte da sua vantagem.",
+   "short": "erro"
+  },
+  "blunder": {
+   "label": "um erro grave",
+   "message": "Ai. Este joga muita coisa fora. Vamos ver o que era melhor.",
+   "short": "erro grave"
+  },
+  "great": {
+   "label": "um ótimo lance",
+   "message": "O melhor lance do motor; as alternativas perdem muito mais.",
+   "short": "ótimo"
+  },
+  "book": {
+   "label": "um lance de livro",
+   "message": "Este lance segue uma linha do livro de aberturas.",
+   "short": "de livro"
+  },
+  "excellent": {
+   "label": "um lance excelente",
+   "message": "Quase tão bom quanto o lance do motor.",
+   "short": "excelente"
+  },
+  "miss": {
+   "label": "uma chance perdida",
+   "message": "Havia uma chance aqui, e ela escapou.",
+   "short": "chance perdida"
+  },
+  "forced": {
+   "label": "um lance forçado",
+   "message": "O único lance legal.",
+   "short": "forçado"
+  }
+ },
+ "plan": {
+  "startOnPiece": "Comece em uma peça ou escolha Livre para desenhar a partir de uma casa vazia.",
+  "illegal": "Nesta posição, essa peça não pode ir para lá."
+ },
+ "pieces": {
+  "pawn": "peão",
+  "knight": "cavalo",
+  "bishop": "bispo",
+  "rook": "torre",
+  "queen": "dama",
+  "king": "rei"
+ },
+ "square": {
+  "empty": "{{square}} vazia",
+  "white": {
+   "pawn": "Peão branco em {{square}}",
+   "knight": "Cavalo branco em {{square}}",
+   "bishop": "Bispo branco em {{square}}",
+   "rook": "Torre branca em {{square}}",
+   "queen": "Dama branca em {{square}}",
+   "king": "Rei branco em {{square}}"
+  },
+  "black": {
+   "pawn": "Peão preto em {{square}}",
+   "knight": "Cavalo preto em {{square}}",
+   "bishop": "Bispo preto em {{square}}",
+   "rook": "Torre preta em {{square}}",
+   "queen": "Dama preta em {{square}}",
+   "king": "Rei preto em {{square}}"
+  }
+ },
+ "engine": {
+  "notInstalled": "O Stockfish não está instalado.",
+  "gameOver": "A partida já acabou nesta posição.",
+  "paused": "A análise está pausada. Ative para ver os melhores lances.",
+  "unavailable": "Análise indisponível. Desative e ative a análise para tentar de novo.",
+  "finding": "Procurando continuações…",
+  "depth": "PROFUNDIDADE {{depth}} · AVALIAÇÃO PARA AS BRANCAS",
+  "thinking": "Pensando…",
+  "on": "Análise ativada",
+  "off": "Análise desativada",
+  "choose": "Motor de análise"
+ },
+ "copy": {
+  "copied": "Posição copiada em FEN.",
+  "blocked": "Não foi possível copiar. O navegador bloqueou o acesso à área de transferência."
+ },
+ "status": {
+  "thinking": "O Stockfish está pensando…",
+  "whiteToMove": "As brancas jogam",
+  "blackToMove": "As pretas jogam",
+  "check": "Xeque",
+  "loading": "Carregando…"
+ },
+ "arrows": {
+  "playedInGame": "Jogado na partida",
+  "label": "Setas do tabuleiro",
+  "bestTitle": "O melhor lance do Stockfish nesta posição",
+  "best": "Melhor lance",
+  "playedTitle": "O lance jogado na partida",
+  "sameMove": "Mesmo lance"
+ },
+ "workspace": {
+  "label": "Área de xadrez",
+  "flipTitle": "Girar o tabuleiro (F)",
+  "flip": "Girar o tabuleiro"
+ },
+ "moves": {
+  "heading": "Lances",
+  "inProgress": "EM ANDAMENTO",
+  "goTo": "Ir para o lance {{number}}, {{san}}{{grade}}",
+  "label": "Lances da partida",
+  "empty": "Nenhum lance ainda.",
+  "progress": "Lance {{number}} de {{total}}",
+  "start": "Posição inicial"
+ },
+ "eval": {
+  "pending": "Avaliação pendente",
+  "title": "{{score}} para as brancas · {{verdict}}",
+  "unavailable": "Avaliação indisponível",
+  "evaluating": "Avaliando…"
+ },
+ "verdict": {
+  "previewTitle": "Mostrar este lance no tabuleiro, a partir da posição anterior",
+  "pick": "A escolha nº {{rank}} do motor",
+  "better_one": "Havia {{count}} lance melhor",
+  "better_other": "Havia {{count}} lances melhores",
+  "you": "Você",
+  "played": "Jogado",
+  "startTitle": "Quando você quiser",
+  "startHint": "Avance com as setas do teclado ou escolha um lance abaixo.",
+  "pendingTitle": "Ainda sem análise",
+  "pendingHint": "Este lance não tem análise. Ative a análise para avaliá-lo.",
+  "is": "{{number}} {{san}} é {{grade}}",
+  "preferred": "O Stockfish preferia <b>{{san}}</b>.",
+  "mateReply": "Depois de {{san}}, {{reply}} é xeque-mate.",
+  "showBefore": "Mostrar a posição anterior ao lance",
+  "seeBefore": "Ver antes",
+  "accuracy": "Precisão do lance: {{value}}%",
+  "voiceOn": "Falar cada lance em voz alta",
+  "voiceOff": "Parar de falar os lances em voz alta",
+  "why": {
+   "trap": "{{bait}} cai na armadilha. Só {{defense}} segura a posição.",
+   "mobility": "Os lances legais do adversário caem de {{before}} para {{after}}.",
+   "hasty": "Jogado em dois segundos ou menos. Cuidado com {{reply}}.",
+   "great": "Único lance bom: a segunda opção perde {{n}}%.",
+   "brilliant": "Sacrifício de {{piece}} em {{square}}, e funciona.",
+   "missMate": "Você tinha mate em {{n}}.",
+   "missHanging": "O último lance do adversário deixou uma peça pendurada: {{piece}} em {{square}}.",
+   "missChance": "O último lance do adversário deu uma chance a você aqui.",
+   "forced": "O único lance legal.",
+   "excellent": "Quase tão bom quanto {{san}}."
+  }
+ },
+ "players": {
+  "white": "BRANCAS",
+  "black": "PRETAS",
+  "ahead_one": "{{count}} peão de vantagem material",
+  "ahead_other": "{{count}} peões de vantagem material"
+ },
+ "playback": {
+  "first": "Primeiro lance",
+  "previous": "Lance anterior",
+  "previousTitle": "Lance anterior (seta para a esquerda)",
+  "pause": "Pausar a reprodução",
+  "autoplay": "Reproduzir a partida",
+  "next": "Próximo lance",
+  "nextTitle": "Próximo lance (seta para a direita)",
+  "last": "Último lance",
+  "copyFen": "Copiar a posição em FEN"
+ },
+ "planning": {
+  "drawTitle": "Desenhe setas com dois cliques ou toques",
+  "draw": "Desenhar setas",
+  "mode": "Modo das setas",
+  "legal": "Lances legais",
+  "freeform": "Livre · casas vazias",
+  "chooseStart": "Escolha a origem e depois o destino",
+  "rightDrag": "Arraste com o botão direito para planejar",
+  "clearTitle": "Limpar os desenhos do tabuleiro (Esc)",
+  "clear": "Limpar"
+ },
+ "analysis": {
+  "queue_one": "{{count}} partida pendente",
+  "queue_other": "{{count}} partidas pendentes",
+  "batch_one": "Analisar 1 partida",
+  "batch_other": "Analisar as próximas {{count}}",
+  "hosted": "O servidor reaproveita as análises salvas. Comece o próximo lote quando quiser.",
+  "running": "Analisando suas partidas",
+  "progress": "{{done}} de {{total}}",
+  "versus": "contra {{opponent}}",
+  "unknown": "Desconhecido",
+  "progressLabel": "Progresso da análise",
+  "stop": "Parar",
+  "stopped": "Análise interrompida",
+  "retry": "Tentar de novo",
+  "notAnalyzed_one": "{{count}} partida sem análise",
+  "notAnalyzed_other": "{{count}} partidas sem análise",
+  "install": "Instale o Stockfish para analisá-las.",
+  "toAnalyze_one": "{{count}} partida para analisar, {{outdated}} com avaliação antiga",
+  "toAnalyze_other": "{{count}} partidas para analisar, {{outdated}} com avaliação antiga",
+  "notAnalyzedYet_one": "{{count}} partida ainda sem análise",
+  "notAnalyzedYet_other": "{{count}} partidas ainda sem análise",
+  "estimate": "O Stockfish analisa cada lance · cerca de {{minutes}} min · você pode continuar usando o Torre",
+  "all": "Analisar todas",
+  "mining": "Transformando seus erros em problemas",
+  "mined_one": "{{count}} problema das suas partidas até agora",
+  "mined_other": "{{count}} problemas das suas partidas até agora"
+ },
+ "coachRook": {
+  "reviewing": "Olhando para trás? Volte à posição atual para continuar jogando.",
+  "botThinking": "{{bot}} está pensando…",
+  "start": "É a sua vez. Boa sorte!",
+  "promoted": "Uma nova dama! Faça valer.",
+  "castled": "Roque feito. Seu rei está mais seguro agora.",
+  "moved": "Sólido. Vamos ver a resposta.",
+  "inCheck": "Xeque! Cuide do seu rei.",
+  "idle": "Sem pressa. Não há relógio.",
+  "yourTurn": "Sua vez. Qual é o plano?",
+  "enPassantYou": "En passant! Quando um peão avança duas casas e passa ao lado do seu, você pode capturá-lo como se ele tivesse avançado só uma.",
+  "enPassantBot": "Isso foi en passant: seu peão avançou duas casas e passou ao lado do peão adversário, então pôde ser capturado como se tivesse avançado só uma. É uma regra de verdade."
+ },
+ "openings": {
+  "name": "O nome.",
+  "idea": "A ideia.",
+  "lesson": "Lição: aprenda esta abertura",
+  "famousGame": "Partida famosa: {{label}}",
+  "library": "Biblioteca de aberturas",
+  "libraryIntro": "De onde vêm os nomes e o que cada abertura tenta fazer."
+ },
+ "stars_one": "{{count}} de 3 estrelas",
+ "stars_other": "{{count}} de 3 estrelas",
+ "chessboard": {
+  "illegalCastle": "Aqui o roque não é legal. O caminho precisa estar livre, nem o rei nem a torre podem ter se movido, e o rei não pode rocar estando em xeque, passar por uma casa atacada nem terminar em xeque.",
+  "label": "Tabuleiro interativo",
+  "castleHere": "Rocar aqui",
+  "announce": "{{piece}}, vindo de {{from}}",
+  "typeMove": "Digite um lance",
+  "typeMovePlaceholder": "Digite um lance: e4, Cf3, O-O",
+  "typeMoveError": "Esse lance não é legal aqui.",
+  "pieces": {
+   "pawn": "peão",
+   "knight": "cavalo",
+   "bishop": "bispo",
+   "rook": "torre",
+   "queen": "dama",
+   "king": "rei"
+  },
+  "illegal": {
+   "pinned": "Peça cravada ({{piece}}): se ela sair dali, a peça em {{attacker}} ataca o seu rei.",
+   "inCheck": "Seu rei está em xeque, e o ataque vem de {{attacker}}. Primeiro saia do xeque: mova o rei, bloqueie ou capture a peça que dá xeque.",
+   "kingAttacked": "Seu rei não pode ir para uma casa atacada pelo adversário.",
+   "exposesKing": "Esse lance deixaria o seu rei em xeque.",
+   "castleInCheck": "Você não pode rocar com o rei em xeque.",
+   "castleThroughCheck": "No roque, o rei não pode passar por uma casa atacada nem terminar nela.",
+   "castleRights": "Você não pode rocar aqui: o rei ou essa torre já se moveu.",
+   "castleBlocked": "Para rocar, todas as casas entre o rei e a torre precisam estar vazias.",
+   "pathBlocked": "Caminho bloqueado ({{piece}}): há uma peça em {{blocker}}, e não dá para pular por cima dela.",
+   "pawnForward": "O peão não captura para a frente, e há uma peça bloqueando o caminho dele.",
+   "pawnDiagonal": "O peão só se move na diagonal para capturar.",
+   "pawnDouble": "O peão só avança duas casas a partir da casa inicial.",
+   "movement": "Esse não é um movimento de {{piece}}."
+  }
+ },
+ "panel": {
+  "label": "Painel da partida",
+  "moves": "Lances",
+  "engine": "Motor",
+  "summary": "Resumo",
+  "stepThrough": "Percorrer a partida"
+ },
+ "phone": {
+  "back": "Voltar",
+  "movesEmpty": "Os lances aparecem aqui. Toque em um para rever."
+ },
+ "promotion": {
+  "title": "Promover a",
+  "piece": "Promover a {{piece}}"
+ }
+}

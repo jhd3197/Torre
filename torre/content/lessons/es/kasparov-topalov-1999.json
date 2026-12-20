@@ -36,7 +36,7 @@
      "text": "35...Kd1: el rey negro ha llegado a la última fila de blancas."
     },
     {
-     "text": "37.Rd7!: otra ofrenda de torre, para quitar el alfil negro del segundo escalón."
+     "text": "37.Rd7!: otra oferta de torre, para desviar a la torre negra de la segunda fila."
     },
     {
      "text": "44.Qa7: la dama y los peones vencen a la torre. Topalov renunció."
@@ -47,7 +47,7 @@
     {
      "prompt": "Kasparov dio una torre entera en d4, y negras lo tomaron. Ahora da jaque con el otro torre.",
      "hint": "La columna 'e' está abierta hasta la séptima fila.",
-     "why": "25.Re7+ aleja al rey de a7. Si la dama toma la torre, Nc6+ horquilla al rey y la dama."
+     "why": "25.Re7+ aleja al rey de a7. Si la dama toma la torre, 26.Qxd4+ da mate: 26...Kb8 27.Qb6+ Bb7 28.Nc6+ Ka8 29.Qa7#."
     },
     {
      "prompt": "El rey tomó tu caballo en a5. ¡Sigue dando jaque!",

@@ -1,0 +1,83 @@
+{
+ "speaker": {
+  "listen": "Ouvir o Rooky",
+  "stop": "Parar",
+  "tap": "Toque para ouvir o Rooky"
+ },
+ "home": {
+  "label": "O plano do Rooky para você",
+  "loading": "O Rooky está olhando suas partidas…",
+  "failed": "O Rooky não conseguiu carregar seu plano.",
+  "retry": "Tentar de novo"
+ },
+ "asks": {
+  "label": "Pergunte ao Rooky sobre",
+  "briefing": "O plano de hoje",
+  "focus": "O que eu devo treinar?",
+  "strengths": "O que eu faço bem?",
+  "week": "Planeje minha semana"
+ },
+ "session": {
+  "title": "O treino de hoje",
+  "meta": "{{steps}} etapas · cerca de {{minutes}} min",
+  "start": "Começar o treino",
+  "resume": "Retomar ({{step}}/{{steps}})",
+  "again": "Fazer de novo",
+  "done": "Por hoje é só",
+  "mix": "Um deslize seu, uma lição rápida e problemas escolhidos para você.",
+  "none": "Jogue ou importe algumas partidas, e o Rooky monta seu primeiro treino.",
+  "progress": "Etapa {{step}} de {{steps}}"
+ },
+ "focus": {
+  "title": "No que estamos trabalhando",
+  "intro": "Escolhido a partir das suas partidas e treinos. Cada habilidade fica aqui até você dominar.",
+  "masteryLabel": "Domínio de {{skill}}",
+  "fresh": "Desde que começamos: {{ok}} de {{count}} sem erro",
+  "freshNone": "Nenhum treino desde que isto virou foco",
+  "goal": "Para dominar: {{count}} respostas, {{pct}}% sem erro",
+  "goalLabel": "Progresso para dominar {{skill}}",
+  "evidence": "Onde isso custou caro",
+  "move": "contra {{opponent}}, lance {{move}}",
+  "moveNoName": "Lance {{move}}",
+  "practice": "Praticar isto",
+  "pin": "Fixar",
+  "unpin": "Desafixar",
+  "skip": "Agora não",
+  "pinned": "Fixado",
+  "trend": {
+   "better": "Melhorando",
+   "worse": "Caindo",
+   "steady": "Estável",
+   "new": "Novo"
+  },
+  "toward": "Rumo ao domínio"
+ },
+ "games": {
+  "title": "Lições das suas partidas",
+  "intro": "O Rooky transforma os deslizes das suas partidas mais novas em lições curtas.",
+  "moments_one": "Um momento-chave",
+  "moments_other": "{{count}} momentos-chave",
+  "open": "Abrir a lição",
+  "review": "Ver a partida",
+  "done": "Feita",
+  "result": {
+   "win": "Vitória",
+   "loss": "Derrota",
+   "draw": "Empate"
+  },
+  "empty": "Nenhuma lição ainda: o Rooky precisa de partidas analisadas com algum deslize para ensinar."
+ },
+ "graduated": {
+  "title": "Já domina",
+  "news": "Você dominou {{skill}}!"
+ },
+ "skills": {
+  "title": "Todas as suas habilidades",
+  "note": "Com base nas suas partidas, problemas, lições, exercícios e finais. Os resultados mais recentes contam mais."
+ },
+ "recap": {
+  "lesson": "Aprender com esta partida",
+  "lessonDone": "Refazer a lição",
+  "coach": "Seu plano no Treinador"
+ }
+}

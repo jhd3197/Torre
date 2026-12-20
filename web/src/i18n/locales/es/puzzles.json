@@ -1,4 +1,6 @@
 {
+ "personalFresh": "{{total}} sin intentar · {{missed}} fallidos",
+ "reviewKeys": "Usa ← y → para repasar la línea",
  "page": {
   "label": "Problemas"
  },
@@ -97,6 +99,8 @@
   "yourRating": "Tu calificación: {{rating}}"
  },
  "coach": {
+  "recovered": ["Lo lograste al segundo intento. ¿Puedes repetirlo?"],
+  "assisted": ["Lo resolviste con una pista. Inténtalo de nuevo sin ayuda."],
   "missed": [
    "No esta vez. Míralo otra vez, te quedará claro.",
    "Cerca. Mira nuevamente la solución."
@@ -107,18 +111,22 @@
   "tierReached": "{{title}} alcanzó el nivel {{tier}}"
  },
  "solver": {
+  "checking": "Comprobando el resultado…",
+  "unsaved": "Completaste la secuencia. No se pudo guardar tu resultado.",
+  "revisit": "Reintentar un problema anterior",
+  "spaced": "Viste esta posición hace dos problemas. ¿Puedes resolverla sin ayuda?",
   "whiteToMove": "Juegan blancas.",
   "blackToMove": "Juegan negras.",
   "watchOpponent": "Observa el movimiento de tu oponente…",
   "findBest": "Encuentra la mejor jugada.",
   "movesSoFar": "Movimientos hasta ahora",
-  "wrong": "<strong>✗ {{move}}</strong> no es la correcta. Intenta de nuevo.",
+  "wrong": "<strong>{{move}}</strong> no es la correcta. Intenta de nuevo.",
   "hint": "<strong>Pista:</strong> la pieza marcada hace la jugada.",
   "showMove": "La flecha indica la jugada: <strong>{{move}}</strong>. Juega ese movimiento en el tablero.",
   "hintButton": "Pista",
   "showSolution": "Mostrar la solución",
-  "solved": "✓ ¡Resuelto!",
-  "missed": "✗ Lo perdiste",
+  "solved": "¡Resuelto!",
+  "missed": "Para repasar",
   "checkmate": "Jaque mate.",
   "wholeLine": "¡Encontraste toda la línea!",
   "rating": "Puntuación <strong>{{rating}}</strong> <delta>{{delta}}</delta>",
@@ -126,15 +134,17 @@
   "puzzleRating": "Clasificación del problema {{rating}}",
   "nextPuzzle": "Siguiente problema",
   "tryAgain": "Intenta de nuevo",
-  "analyze": "Analizar",
   "lichess": "Partida en Lichess",
-  "partial": "✓ Resuelto con ayuda",
+  "partial": "Resuelto con ayuda",
   "originalGame": "Partida original",
   "alsoGood": "<strong>{{move}}</strong> también es una jugada fuerte, pero el problema tiene otra idea. Encuéntrala.",
   "goalMate_one": "Encuentra el jaque mate en una jugada.",
   "goalMate_other": "Encuentra el jaque mate en {{count}} jugadas.",
   "goalWin": "Encuentra la mejor jugada: gana material o una gran ventaja.",
   "goalHold": "Encuentra la mejor jugada: salva la partida.",
+  "goalDefense": "Encuentra la única jugada que evita el mate en el siguiente turno.",
+  "defenseWrong": "{{move}} permite {{reply}}. Prueba otra jugada.",
+  "defenseResult": "En tu partida, {{played}} permitía {{reply}}. Esta defensa evita el mate inmediato.",
   "solution": "La solución",
   "stepBack": "Atrás",
   "stepForward": "Adelante",

@@ -27,6 +27,7 @@ from torre.coaching import coach
 from torre.analysis import motifs
 from torre.analysis import opening_book
 from torre import jsonio
+from torre import translations
 CACHE_FILE = 'explanations.json'
 CACHE_LIMIT = 500
 PROMPT_VERSION = 3
@@ -87,8 +88,9 @@ def mistake_prompt(facts, lang):
     )
 
 
-def game_facts(rec, analysis):
-    """The facts for a game summary: result, accuracy, error counts and the turning points (scoring.key_moments)."""
+def game_facts(rec, analysis, lang=translations.DEFAULT):
+    """The facts for a game summary: result, accuracy, error counts and the turning points (scoring.key_moments).
+    The opening is named in `lang`, so the coach uses the name the rest of the app shows."""
     moves, best, sans = analysis.get('key_moments') or [], analysis.get('best_moves') or [], {}
     game = chess.pgn.read_game(io.StringIO(rec.get('pgn') or ''))
     if game is not None:
@@ -98,9 +100,12 @@ def game_facts(rec, analysis):
                 sans[i + 1] = board.san(chess.Move.from_uci(best[i]))  # the engine's move at ply i + 1
             board.push(mv)
     result = {1: 'won', 0.5: 'drew', 0: 'lost'}.get(rec.get('user_result'), 'played')
+    opening = opening_book.recognize(game)
+    if opening:
+        opening = {**opening, 'name': translations.opening_name(opening['name'], lang)}
     return {
         'player_color': rec.get('user_color'), 'result': f'the player {result}', 'opponent': rec.get('opponent'),
-        'opening': opening_book.recognize(game),
+        'opening': opening,
         'player_accuracy': analysis.get('accuracy'), 'opponent_accuracy': analysis.get('opp_accuracy'),
         'blunders': analysis.get('blunder'), 'mistakes': analysis.get('mistake'), 'inaccuracies': analysis.get('inaccuracy'),
         'turning_points': [{'move_number': m.get('move_number'), 'played': m.get('san'), 'judgment': m.get('class') or 'brilliant',
@@ -200,7 +205,8 @@ def answer(data_dir, kind, ident, facts, lang='en', model=None, cached_only=Fals
         raise calls.AiError(runtime.NO_MODEL)
     facts = facts()
     prompt = mistake_prompt(facts, lang) if kind == 'mistake' else game_prompt(facts, lang)
-    out = _clean(kind, _ask(kind, model, prompt))
+    # The model keeps the notation of the facts (English letters); the reader sees their own.
+    out = {field: translations.moves(text, lang) for field, text in _clean(kind, _ask(kind, model, prompt)).items()}
     with LOCK:
         cache = _load(data_dir)
         cache[key] = {'answer': out, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'kind': kind}

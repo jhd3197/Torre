@@ -1,0 +1,55 @@
+{
+ "title": "A Armadilha Blackburne Shilling",
+ "summary": "As pretas deixam o peão de e5 pendurado de propósito. Descubra por que as brancas não devem capturá-lo e o que acontece se capturarem.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "a-strange-knight",
+   "title": "Um lance de cavalo estranho",
+   "text": "O cavalo preto pula para d4. Ele quebra uma regra da abertura, porque move a mesma peça duas vezes, e deixa o peão de e5 sem defesa. O nome vem do mestre inglês Joseph Blackburne, que, segundo contam, usava a armadilha para ganhar pequenas apostas de um xelim (shilling, em inglês).",
+   "narration": "O cavalo preto salta para d4 e deixa o peão de e5 pendurado. [move] Parece um presente. Não é."
+  },
+  {
+   "id": "what-black-hopes",
+   "title": "O que as pretas querem",
+   "text": "Se as brancas capturam o peão, a dama preta vai para g5 e ataca o cavalo e o peão de g2. Se a gula continua e as brancas capturam em f7, a dama captura em g2, depois captura em e4 com xeque, e o cavalo de d4 dá mate em f3. Veja lance a lance.",
+   "narration": "Este é o sonho das pretas. O cavalo branco captura o peão. [move] A dama preta pula para g5 e ataca o cavalo e g2. [move] A gula continua, e as brancas capturam em f7. [move] A dama captura em g2. [move] A torre corre para f1. [move] Dama captura em e4, xeque! [move] O bispo bloqueia em e2. [move] E cavalo em f3 é xeque-mate. [move]"
+  },
+  {
+   "id": "dont-grab",
+   "title": "Não capture",
+   "prompt": "O cavalo preto está em d4, e o peão de e5 parece de graça. Faça o melhor lance.",
+   "hint": "Livre-se desse cavalo incômodo ou simplesmente coloque seu rei em segurança.",
+   "success": "O cavalo captura em d4 e elimina o intruso. Depois que o peão recaptura, você tem vantagem no desenvolvimento, e as pretas ficam com um peão solto em d4. Fazer o roque é tão bom quanto.",
+   "narration": "O peão de e5 está acenando para você. Ignore! Cuide do cavalo de d4 ou guarde seu rei primeiro."
+  },
+  {
+   "id": "damage-control",
+   "title": "Se você já capturou",
+   "prompt": "Tarde demais, você capturou em e5. A dama preta ataca seu cavalo e g2. Encontre um lance que mantenha você no jogo.",
+   "hint": "Os alvos de verdade são o seu rei e a sua torre. Tire os dois da linha de tiro.",
+   "success": "O roque defende g2 de vez, e você devolve o cavalo. Bispo captura em f7 com xeque primeiro também funciona. O único lance a evitar é cavalo captura em f7, que cai direto no mate.",
+   "narration": "Tudo bem, você capturou o peão. Agora a dama preta ataca duas coisas ao mesmo tempo. Não piore a situação. Primeiro proteja seu rei, mesmo que isso custe o cavalo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois que o cavalo preto pula para d4, por que capturar o peão de e5 é um erro?",
+   "options": [
+    {
+     "text": "A dama preta vai para g5 e ataca o cavalo e g2 ao mesmo tempo",
+     "why": "Isso mesmo. O peão de graça acaba custando um cavalo, ou coisa pior."
+    },
+    {
+     "text": "Capturar peões na abertura é sempre errado",
+     "why": "Muitas vezes vale a pena capturar um peão de graça. Mas este aqui vem com anzol."
+    },
+    {
+     "text": "O peão de e5 está protegido pelo cavalo de d4",
+     "why": "Um cavalo em d4 não protege e5. O peão está mesmo sem defesa. O perigo é o que vem depois."
+    }
+   ],
+   "narration": "Última pergunta. Por que esse peão de e5 está envenenado? Pense na dama preta."
+  }
+ ]
+}

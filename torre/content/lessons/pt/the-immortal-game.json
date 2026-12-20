@@ -1,0 +1,79 @@
+{
+ "title": "A Partida Imortal",
+ "summary": "Londres, 1851: Adolf Anderssen entrega a dama, as duas torres e um bispo, e mesmo assim dá xeque-mate.",
+ "unit": "A era romântica",
+ "steps": [
+  {
+   "id": "london-1851",
+   "title": "Londres, 1851",
+   "text": "O ano é 1851, e os melhores jogadores do mundo estão reunidos em Londres para o primeiro torneio internacional de xadrez. Num intervalo, o mestre alemão Adolf Anderssen se senta para uma partida amistosa contra Lionel Kieseritzky. O que acontece ali vira a partida mais famosa de todos os tempos: a Partida Imortal. Aperte o play e assista.",
+   "narration": "Londres, 1851. O primeiro torneio internacional de xadrez da história. Numa sala ao lado, Adolf Anderssen joga uma partida amistosa que vai se tornar a mais famosa de todos os tempos. Aperte o play e assista."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Kieseritzky, Londres 1851",
+   "text": "Anderssen joga o Gambito do Rei, a arma favorita da era romântica do xadrez, quando o ataque era tudo e o material era só o preço a pagar. As legendas contam a história enquanto a partida corre.",
+   "notes": [
+    {
+     "text": "O Gambito do Rei: as brancas oferecem um peão para sair na frente no desenvolvimento. As pretas aceitam."
+    },
+    {
+     "text": "5.Bxb5: Kieseritzky tentou expulsar o bispo com ...b5. Anderssen simplesmente captura o peão."
+    },
+    {
+     "text": "11.Tg1! A torre entra no ataque. Nessa época, o material não valia nada: só importava o rei inimigo."
+    },
+    {
+     "text": "17.Cd5! Anderssen está em desvantagem de material, mas todas as suas peças estão caçando o rei preto."
+    },
+    {
+     "text": "18.Bd6!! O lance famoso. Anderssen oferece AS DUAS torres."
+    },
+    {
+     "text": "18...Bxg1: as pretas capturam a primeira torre…"
+    },
+    {
+     "text": "19...Dxa1+: …e depois a segunda. Mas agora a dama preta está muito longe do próprio rei."
+    },
+    {
+     "text": "21.Cxg7+ Rd8: o rei preto está preso no meio do tabuleiro."
+    },
+    {
+     "text": "22.Df6+!! Um sacrifício de dama que força o mate. Se o cavalo capturar, o bispo chega a e7."
+    },
+    {
+     "text": "23.Be7# Xeque-mate! Com uma dama, duas torres e um bispo a menos, Anderssen dá mate com as três pecinhas que sobraram. A Partida Imortal."
+    }
+   ],
+   "narration": "Anderssen abre com o Gambito do Rei, a arma mais ousada da era romântica. Veja o que ele faz com ela."
+  },
+  {
+   "id": "the-finish",
+   "title": "Agora você é Anderssen",
+   "prompt": "O rei preto está encurralado, e a dama preta está lá no canto do tabuleiro. Encontre o desfecho imortal de Anderssen.",
+   "hint": "A dama pode se entregar, se isso abrir o caminho até e7 para o bispo de d6.",
+   "success": "Df6+!! Cxf6 Be7#: o xeque-mate mais famoso do século 19. Você encontrou o desfecho imortal.",
+   "narration": "Agora é a sua vez. Esta é a posição exata em que Anderssen deixou o mundo do xadrez de queixo caído. Encontre o desfecho."
+  },
+  {
+   "id": "the-era",
+   "title": "A era romântica",
+   "question": "A Partida Imortal é o símbolo da era romântica do xadrez. O que esse estilo valorizava acima de tudo?",
+   "options": [
+    {
+     "text": "Sacrifícios ousados e ataques diretos ao rei",
+     "why": "Exatamente. Jogadores como Anderssen entregavam torres e damas inteiras com gosto, se isso levasse ao rei inimigo."
+    },
+    {
+     "text": "Manobras lentas de peões e defesa cuidadosa",
+     "why": "Esse estilo veio depois, com Steinitz. Os românticos queriam fogos de artifício, não segurança."
+    },
+    {
+     "text": "Técnica de finais e vantagens minúsculas",
+     "why": "Em 1851, a ciência dos finais mal tinha nascido: o ataque decidia a partida muito antes do final."
+    }
+   ],
+   "narration": "Uma última pergunta sobre a época que esta partida marcou."
+  }
+ ]
+}

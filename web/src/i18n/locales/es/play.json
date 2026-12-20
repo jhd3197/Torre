@@ -1,4 +1,95 @@
 {
+  "rivalry": {
+    "mode": "Estilo de juego",
+    "recent": "Partidas recientes",
+    "order": "Últimas cinco en este dispositivo, de la más antigua a la más reciente",
+    "outcome": {
+      "win": "Victoria",
+      "loss": "Derrota",
+      "draw": "Tablas"
+    },
+    "letter": {
+      "win": "V",
+      "loss": "D",
+      "draw": "T"
+    },
+    "streak": {
+      "win": "{{count}} victorias seguidas",
+      "loss": "{{count}} derrotas seguidas",
+      "draw": "{{count}} tablas seguidas"
+    },
+    "names": {
+      "classic": "Clásico",
+      "adaptive": "Adaptativo",
+      "fortress": "Fortaleza",
+      "attack": "Ataque total"
+    },
+    "notes": {
+      "adaptive": "Sube 75 puntos por victoria y baja 75 por derrota en tus últimas cinco partidas aquí. El nivel se mantiene durante la partida.",
+      "fortress": "Un rey protegido y peones bien unidos. ¿Podrás abrir una brecha?",
+      "attack": "Centro abierto y presión desde el inicio. Cuidado con los jaques y las capturas."
+    },
+    "requires_one": "{{count}} estrella",
+    "requires_other": "{{count}} estrellas",
+    "unlocked": "Nuevo estilo desbloqueado · {{mode}}",
+    "welcome": {
+      "wise": {
+        "win": "Recuerdo tu victoria. ¿Encontrarás otro camino esta vez?",
+        "loss": "Una derrota puede enseñar más que diez victorias. Apliquemos lo aprendido.",
+        "draw": "Nos repartimos el punto. Un solo tiempo puede inclinar la balanza."
+      },
+      "friendly": {
+        "win": "¡Me ganaste la última vez! Tenía ganas de una revancha.",
+        "loss": "¡Qué bueno verte! Veamos qué has practicado.",
+        "draw": "¿Otra partida después de esas tablas? ¡Me apunto!"
+      },
+      "cocky": {
+        "win": "Me ganaste una vez. Espero que traigas un truco nuevo.",
+        "loss": "Te guardé el puesto. ¿Crees que recuperarás el punto?",
+        "draw": "¿Medio punto para cada quien? Vengo por la otra mitad."
+      },
+      "grumpy": {
+        "win": "Sí, sí, ganaste. Ya tapé ese hueco.",
+        "loss": "¿Ya volviste? Haz que me esfuerce esta vez.",
+        "draw": "Todavía me molestan esas tablas. Vamos a resolverlo."
+      },
+      "nervous": {
+        "win": "Me ganaste. Hoy revisé cada pieza dos veces.",
+        "loss": "Gané la última vez. Ahora me preocupa que hayas descubierto mi plan.",
+        "draw": "Uf, tablas. Quizá esta vez pueda respirar."
+      }
+    }
+  },
+  "turning": {
+    "defend": "¿Puedes evitar el mate en una?",
+    "finish": "¿Puedes dar mate en una?",
+    "saved": "¡Evitaste todas las amenazas de mate inmediato! Tu rey sobrevive este turno.",
+    "mated": "¡Jaque mate! El rey no tiene escapatoria.",
+    "allows": "{{move}} permite {{reply}}. Intenta defender esa casilla o darle una salida a tu rey.",
+    "another": "Esa jugada permite una respuesta. Busca un jaque sin escapatoria.",
+    "listen": "Escuchar al entrenador",
+    "threat": "En la partida, {{move}} permitió {{reply}}. Encuentra una defensa.",
+    "chance": "Jugaste {{move}}. ¿Qué jaque acaba la partida aquí?",
+    "next": "Busca la siguiente jugada",
+    "continue": "El motor jugó {{move}}. ¿Cómo seguirías?",
+    "restart": "Volver al inicio",
+    "title": "Momento decisivo",
+    "open": "Busca una jugada mejor que {{san}}",
+    "back": "Volver al resultado",
+    "find": "Aquí jugaste {{san}}. ¿Encuentras una jugada mejor?",
+    "hint": "Pista",
+    "show": "Mostrar la mejor línea",
+    "played": "Tu jugada · {{san}}",
+    "reply": "El motor responde con {{move}}. {{evaluation}}",
+    "before": "Inicio",
+    "correct": "¡Encontraste {{move}}! Recorre la línea para ver cómo sigue.",
+    "alternative": "También funciona. El motor acepta tu jugada.",
+    "line": "Recorrer la variante",
+    "evaluation": "Evaluación para las blancas antes y después de {{san}} · {{before}} → {{after}}",
+    "again": "Reintentar",
+    "failure": "No se pudo comprobar la posición. Inténtalo otra vez o vuelve al resultado.",
+    "thinking": "Analizando tu jugada…"
+  },
   "game": {
     "levels": {
       "1": "Relajado · nivel 1",
@@ -6,7 +97,7 @@
       "10": "Desafiante · nivel 10",
       "20": "A toda fuerza · nivel 20"
     },
-    "earlierPosition": "Esta es una posición anterior. Explórala, o regresa a tu partida actual.",
+    "earlierPosition": "Esta es una posición anterior. Regresa a tu partida actual para jugar.",
     "youBadge": "TÚ",
     "youWhite": "Tú · piezas blancas",
     "youBlack": "Tú · piezas negras",
@@ -16,10 +107,9 @@
     "blackPieces": "Piezas negras",
     "thinking": "{{name}} está pensando…",
     "resigned": "{{result}} · se rindió",
-    "explorePosition": "Explora la posición",
     "exportTorre": "Exportar datos",
     "exportTorreTitle": "Descarga la partida y los tiempos registrados en un archivo .torre.json",
-    "returnToLive": "Regresa a la posición actual ↩",
+    "returnToLive": "Regresa a la posición actual",
     "seeResult": "Ver resultado",
     "rematch": "Venganza",
     "confirmResign": "Sí, abandona",
@@ -60,12 +150,22 @@
     "review": "Revisa la partida",
     "anotherOpponent": "Otro oponente",
     "eventKept": "{{name}} se queda contigo después de {{title}}: {{count}} de {{need}} para el emblema.",
-    "eventCrest": "¡Ganaste el emblema de {{title}}!"
+    "eventCrest": "¡Ganaste el emblema de {{title}}!",
+    "goals": {
+      "last": "Aguanta {{moves}} jugadas o no pierdas",
+      "avoid": "No pierdas",
+      "win": "Gana la partida"
+    }
   },
   "lobby": {
+    "history": "Tus partidas con {{name}}",
+    "finished": "Último resultado",
+    "playing": "Continuar partida",
+    "replace": "Iniciar una partida sustituirá la partida sin terminar de este dispositivo.",
+    "untimed": "Sin reloj",
     "label": "Elige un bot de ajedrez",
     "title": "Bots",
-    "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} ★ obtenidos",
+    "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} estrellas obtenidos",
     "backToGame": "Volver al juego",
     "surprise": "Sorpréndeme",
     "trainBot": "Entrena un bot",
@@ -146,24 +246,6 @@
       "endgame": "Final"
     },
     "perPhaseNote": "El bot juega cada fase con el rating que elijas y nunca lo cambia por su cuenta."
-  },
-  "explore": {
-    "back": {
-      "play": "Volver al juego ↩",
-      "games": "Volver a la repetición ↩",
-      "train": "Volver al entrenamiento ↩",
-      "insights": "Volver a los análisis ↩",
-      "home": "Volver al inicio ↩"
-    },
-    "loading": "Preparando la posición…",
-    "white": "Blancas",
-    "black": "Negras",
-    "whitePieces": "Piezas blancas",
-    "blackPieces": "Piezas negras",
-    "checking": "Verificando la jugada…",
-    "gamePaused": "El juego está pausado.",
-    "exploringCopy": "Explorando una copia.",
-    "resetLine": "Restablecer línea ↩"
   },
   "legend": {
     "kind_one": "leyenda · {{games}} partida",
@@ -417,10 +499,12 @@
     }
   },
   "phone": {
+    "options": "Opciones",
+    "darkTable": "Fondo oscuro",
+    "done": "Listo",
     "review": "Revisar",
     "new": "Nueva",
     "takeBack": "Deshacer",
-    "explore": "Explorar",
     "home": "Inicio",
     "pickBot": "Elige un bot",
     "you": "Tú · {{rating}}",
@@ -444,5 +528,6 @@
       "hard": "Difícil",
       "boss": "Jefe"
     }
-  }
+  },
+  "chess960": "Ajedrez960"
 }

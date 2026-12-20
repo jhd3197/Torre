@@ -193,8 +193,9 @@ def build_data(data_dir):
     # Every analyzed move of yours by grade, brilliant to blunder (scoring.grade).
     grade_counts = Counter(scoring.grade(m) for r in analyzed for m in r.get("moves") or [])
     grades = {name: grade_counts.get(name, 0) for name in scoring.GRADES}
-    grade_coverage = {'current': sum(len(r.get('moves') or []) for r in analyzed
-                                    if r.get('scoring_version') == analyze.SCORING_VERSION),
+    standard_grades = Counter(scoring.grade(m, badges=False) for r in analyzed for m in r.get("moves") or [])
+    grade_coverage = {'current': sum(len(analysis[g['id']].get('moves') or []) for g in games
+                                    if g['id'] in analysis and analyze.current(analysis[g['id']], g)),
                       'total': sum(grade_counts.values())}
 
     analyzed_sorted = sorted(analyzed, key=lambda r: r.get("date") or "")
@@ -254,7 +255,7 @@ def build_data(data_dir):
         opening_groups[(p["eco"], g.get("user_color") or "?")].append((g, p))
         for ply, fen in p["probe_fens"].items():
             fen_counts[fen] += 1
-            fen_sample.setdefault(fen, (g, p))
+            fen_sample.setdefault(fen, (g, p, ply))
 
     openings = []
     for (eco, color), members in sorted(opening_groups.items(), key=lambda kv: -len(kv[1]))[:18]:
@@ -290,9 +291,9 @@ def build_data(data_dir):
     for fen, cnt in fen_counts.most_common(60):
         if cnt < 4:
             break
-        g, p = fen_sample[fen]
+        g, p, ply = fen_sample[fen]
         recurring.append({
-            "fen": fen, "count": cnt,
+            "fen": fen, "count": cnt, "id": g["id"], "ply": ply,
             "board": fen_to_grid(fen),
             "eco": p["eco"], "name": eco_name(p["eco"]),
             "line": p["line4"],
@@ -311,12 +312,20 @@ def build_data(data_dir):
         "id": r["id"], "type": r["type"], "ply": m["ply"], "fen": m["fen"],
         "cpl": cpl, "class": m.get("class"), "date": r["date"], "opp": r["opponent"], "san": m["san"],
         "move_number": m["move_number"], "eval_before": m["eval_before"],
+        "phase": m.get("phase"), "winBefore": m.get("win_before"), "winAfter": m.get("win_after"),
         "board": fen_to_grid(m["fen"]),
         "url": game_url(r),
     } for cpl, r, m in worst[:12]]
 
     # ---- learning concepts (rule-based on YOUR data) ----
     concepts = []
+
+    def phase_example(phase):
+        for _, record, move in worst:
+            if move.get("phase") == phase:
+                return {"id": record["id"], "ply": move["ply"], "san": move["san"],
+                        "opponent": record.get("opponent")}
+        return None
     ph_by_name = {p["phase"]: p for p in phases}
     eg = ph_by_name.get("endgame", {})
 
@@ -324,7 +333,7 @@ def build_data(data_dir):
         worst_phase = max(phases, key=lambda p: p["acpl"])
         if worst_phase["phase"] == "middlegame" and worst_phase["acpl"] > 60:
             concepts.append({
-                "tag": "tactics", "title": "Middlegame calculation", "lesson": lesson_or("hanging-pieces", "knight-fork"),
+                "tag": "tactics", "example": phase_example("middlegame"), "title": "Middlegame calculation", "lesson": lesson_or("hanging-pieces", "knight-fork"),
                 "evidence": f"ACPL {worst_phase['acpl']} in middlegames — {worst_phase['blunders']} blunders across {worst_phase['moves']} moves. Your biggest leak by far.",
                 "text": "Most of your lost points come after the opening: loose pieces and missed tactics. Slow down on every move where material is en prise — run a 10-second 'checks, captures, threats' scan before committing.",
                 "links": [
@@ -335,7 +344,7 @@ def build_data(data_dir):
             })
         if eg.get("blunders", 0) / max(1, n_an) > 0.2:
             concepts.append({
-                "tag": "endgame", "title": "Endgame technique", "lesson": lesson_or("square-of-the-pawn", "opposition"),
+                "tag": "endgame", "example": phase_example("endgame"), "title": "Endgame technique", "lesson": lesson_or("square-of-the-pawn", "opposition"),
                 "evidence": f"{eg.get('blunders', 0)} endgame blunders — ACPL {eg.get('acpl', 0)} when the board clears.",
                 "text": "You're reaching endgames but giving points back there. King activity and pawn races decide most club-level endgames — learn the opposition and the rule of the square first.",
                 "links": [
@@ -351,7 +360,8 @@ def build_data(data_dir):
         fen_url = "https://lichess.org/analysis/standard/" + worst_op["fen"].replace(" ", "_")
         op_label = worst_op["name"] if worst_op["name"] != worst_op["eco"] else f"ECO {worst_op['eco']} lines"
         concepts.append({
-            "tag": "openings", "title": f"Your {op_label}",
+            "tag": "openings", "example": {"id": worst_op["recent"][0]["id"],
+                                           "opponent": worst_op["recent"][0]["opp"]}, "title": f"Your {op_label}",
             "lesson": lesson_or(*[c for w, c in OPENING_COURSES if w in worst_op["name"].lower()], "opening-principles"),
             "evidence": f"{worst_op['games']} games ({worst_op['eco']}), {worst_op['winrate']}% win rate as {worst_op['color']}"
                         + (f", ACPL {worst_op['acpl']}" if worst_op["acpl"] else "") + ". Your most-played line: " + worst_op["line"],
@@ -368,7 +378,7 @@ def build_data(data_dir):
         top = recurring[0]
         fen_url = "https://lichess.org/analysis/standard/" + top["fen"].replace(" ", "_")
         concepts.append({
-            "tag": "patterns", "title": "The position you play most",
+            "tag": "patterns", "example": {"id": top["id"], "ply": top["ply"]}, "title": "The position you play most",
             "evidence": f"You've had this exact position {top['count']} times ({top['name']}, line: {top['line']}).",
             "text": "When a position keeps coming back, it's worth seeing how masters handle it. Open the explorer on this exact position — the database shows every master game that reached it and which moves score best.",
             "fen": top["fen"], "board": top["board"],
@@ -382,7 +392,7 @@ def build_data(data_dir):
         "user": account_name(data_dir),
         "coverage": {"analyzed": n_an, "total": n_all},
         "games": n_all, "wins": wins, "draws": draws, "losses": losses,
-        "moves": tot_moves, "avgCpl": avg_cpl, "avgAcc": avg_acc, "grades": grades, "gradeCoverage": grade_coverage,
+        "moves": tot_moves, "avgCpl": avg_cpl, "avgAcc": avg_acc, "grades": grades, "standardGrades": standard_grades, "gradeCoverage": grade_coverage,
         "totalBlunders": tot_bl, "mistakes": tot_mi, "inaccuracies": tot_in,
         "blPerGame": round(tot_bl / n_an, 2) if n_an else None,
         "series": series, "phases": phases, "opponents": opponents,

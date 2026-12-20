@@ -1,6 +1,6 @@
 // /settings/:section: one section per page, picked from the index; Engines has its own tests (components/EngineSettings.test.tsx).
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import i18n from '../i18n';
+import i18n, { LANGUAGES } from '../i18n';
 import { resetPieceSet } from '../lib/pieces';
 import { boardTheme, settingNotes } from '../lib/settings';
 import { fakeServer, renderAt } from '../test/harness';
@@ -168,6 +168,14 @@ test('Analysis: the helpers the boards read, the depth and the number of lines',
   renderAt('/settings/analysis');
   fireEvent.click(await screen.findByRole('switch', { name: /Best-move arrow/ }));
   expect(localStorage.getItem('chess-jd-best-arrow')).toBe('0');
+  const badges = switchNamed(/Review badges/);
+  expect(badges).toBeChecked();
+  expect(screen.getByRole('link', { name: 'Clutch' })).toHaveAttribute('href', '/coach/progress?grade=clutch');
+  fireEvent.click(badges);
+  expect(screen.queryByText('Clutch')).toBeNull();
+  expect(screen.getByRole('link', { name: 'Mistakes' })).toHaveAttribute('href', '/coach/progress?grade=mistake');
+  expect(screen.getByRole('link', { name: /See these labels/ })).toHaveAttribute('href', '/coach/progress');
+  expect(localStorage.getItem('chess-jd-review-badges')).toBe('0');
   fireEvent.click(choice('Analysis depth', 'Deep'));
   expect(localStorage.getItem('chess-jd-analysis-depth')).toBe('deep');
   fireEvent.click(choice('Engine lines', '1'));
@@ -203,7 +211,7 @@ test('Data: clearing bot stars asks first', async () => {
   expect(localStorage.getItem('chess-jd-stars-v1')).not.toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Yes, clear stars' }));
   expect(localStorage.getItem('chess-jd-stars-v1')).toBeNull();
-  expect(screen.getByText(/0 ★ earned/)).toBeInTheDocument();
+  expect(screen.getByText(/0 stars earned/)).toBeInTheDocument();
 });
 
 test('Data: Reset settings puts every setting back but keeps the language and progress', async () => {
@@ -247,14 +255,14 @@ test('the app opens on the chosen start page once, and Home stays reachable afte
 
 const ABOUT = { name: 'Torre', version: '0.2.0', dataDir: 'C:\\Torre\\data', release: { title: 'Move ratings', date: '2026-10-07', summary: 'Ratings agree everywhere.' } };
 
-test('every setting the search knows has its text in both languages and its row on its section page', async () => {
+test('every setting the search knows has its text in every language and its row on its section page', async () => {
   const server = fakeServer();
   server.on('api/about', () => ABOUT);
   for (const section of SETTINGS_SECTIONS) {
     const view = renderAt(`/settings/${section}`);
     for (const entry of SEARCH_INDEX[section]) {
       const [label, note] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
-      for (const lng of ['en', 'es']) {
+      for (const lng of LANGUAGES) {
         expect(i18n.exists(`settings:${label}`, { lng }), `${lng} ${label}`).toBe(true);
         if (note) expect(i18n.exists(`settings:${note}`, { lng }) || i18n.exists(`settings:${note}_other`, { lng }), `${lng} ${note}`).toBe(true);
       }

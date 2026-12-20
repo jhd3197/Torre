@@ -67,11 +67,18 @@ export function AwardsPage() {
 }
 
 function AwardDetail({ award }: { award: Award }) {
+  const { t } = useTranslation('awards');
   const steps = ['unlocked', 'bronze', 'silver', 'gold'] as const;
   return (
     <div className="award-detail" aria-live="polite">
       {award.level === 4 && <Mascot pose="clap" size={64} />}
-      <div><h4>{award.title}</h4><p>{award.description}.</p></div>
+      <div>
+        <h4>{award.title}</h4>
+        <p>{award.description}.</p>
+        <strong>{award.next === null ? t('completeTier') : t('remaining', {
+          value: formatNumber(Math.max(0, award.next - award.count)), tier: TIER_NAMES[steps[award.level]],
+        })}</strong>
+      </div>
       <ol className="award-steps">
         {steps.map((tier, index) => (
           <li key={tier} className={award.level > index ? 'done' : ''}>

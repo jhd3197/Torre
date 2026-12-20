@@ -1,0 +1,55 @@
+{
+ "title": "En passant",
+ "summary": "Uma captura especial de peão: quando um peão adversário avança duas casas e passa pelo seu, você pode capturá-lo como se ele tivesse andado só uma. Aprenda quando isso é permitido.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "the-rule",
+   "title": "Captura de passagem",
+   "text": "O peão das pretas avança duas casas, de d7 para d5, e para bem ao lado do peão branco de e5. As brancas podem capturá-lo como se ele tivesse andado só uma casa: o peão branco vai na diagonal para d6, e o peão preto de d5 sai do tabuleiro. Isso se chama en passant, “de passagem” em francês.",
+   "narration": "Esta é a regra mais estranha do xadrez. O peão das pretas tenta passar de fininho com um avanço duplo. [move] Mas o peão das brancas pode capturá-lo de passagem: vai para a casa que ele pulou e o tira do tabuleiro. [move]"
+  },
+  {
+   "id": "right-away-only",
+   "title": "Agora ou nunca",
+   "text": "São três condições. Seu peão está na quinta fileira dele, o peão adversário acabou de avançar duas casas e parou bem ao lado, e você captura já no lance seguinte. Se esperar um lance que seja, a chance se perde de vez.",
+   "narration": "O en passant tem prazo de validade. Você só pode fazer isso na hora, já no lance seguinte. Se esperar um lance, a chance some para sempre."
+  },
+  {
+   "id": "en-passant-fork",
+   "title": "Capture de passagem",
+   "prompt": "As pretas acabaram de jogar o peão de d7 para d5. Capture-o en passant e depois ganhe material.",
+   "hint": "Seu peão vai para d6, a casa que o peão preto pulou. De lá, ele ataca c7 e e7.",
+   "success": "A captura en passant levou seu peão para d6, atacando a torre e o cavalo ao mesmo tempo. As pretas salvaram a torre, e o peão capturou o cavalo.",
+   "narration": "O peão das pretas acabou de avançar para d5, bem ao lado do seu. Capture-o en passant. Seu peão vai parar em d6, e veja só o que ele ataca de lá!"
+  },
+  {
+   "id": "black-takes-en-passant",
+   "title": "Agora com as pretas",
+   "prompt": "As brancas acabaram de avançar o peão do rei duas casas. Capture-o en passant e ataque duas peças.",
+   "hint": "Seu peão de d4 captura na diagonal e vai para e3, a casa que o peão branco pulou.",
+   "success": "O peão captura en passant e vai para e3. Agora ele ataca a torre de d2 e o cavalo de f2, e as brancas só podem salvar um dos dois.",
+   "narration": "Agora você joga com as pretas. O peão branco acabou de ir de e2 para e4, passando direto pelo seu peão de d4. Capture-o de passagem, e seu peão vai atacar duas peças brancas de uma vez."
+  },
+  {
+   "id": "en-passant-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O peão das pretas avançou duas casas e parou ao lado do seu, mas você fez outro lance. Dá para capturá-lo en passant no próximo lance?",
+   "options": [
+    {
+     "text": "Não, o en passant só vale na hora",
+     "why": "A captura tem que ser feita já no lance seguinte. Depois disso, a chance acabou."
+    },
+    {
+     "text": "Sim, enquanto os peões estiverem lado a lado",
+     "why": "Só logo depois do avanço duplo. Quem espera um lance perde o direito."
+    },
+    {
+     "text": "Sim, mas só se der xeque",
+     "why": "O xeque não tem nada a ver com isso. O que importa é a hora certa."
+    }
+   ],
+   "narration": "Última pergunta. Você perdeu a chance de capturar de passagem. Ainda dá para fazer isso um lance depois?"
+  }
+ ]
+}

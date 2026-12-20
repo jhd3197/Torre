@@ -1,0 +1,55 @@
+{
+ "title": "Mate de rei e dama",
+ "summary": "Dê xeque-mate em um rei sozinho com o seu rei e a sua dama: diminua a caixa, traga o rei e nunca deixe o adversário sem lances.",
+ "unit": "Mates básicos",
+ "steps": [
+  {
+   "id": "the-box",
+   "title": "Desenhe uma caixa",
+   "text": "O rei preto não pode atravessar a quarta fileira nem a coluna e, porque a dama controla essas duas linhas. Pense nelas como as paredes de uma caixa. Seu plano é diminuir a caixa até o rei ficar preso na borda do tabuleiro e, então, trazer o seu rei para ajudar.",
+   "narration": "A dama sozinha não dá xeque-mate, mas consegue montar uma cerca. Aqui ela controla toda a quarta fileira e toda a coluna e, então o rei preto está trancado no canto superior direito. Vamos diminuindo essa caixa até o rei ficar encurralado na borda."
+  },
+  {
+   "id": "lock-the-edge",
+   "title": "Tranque o rei na borda",
+   "prompt": "Prenda o rei na última fileira com um lance de dama, aproxime o seu rei e dê mate.",
+   "hint": "Uma dama na sétima fileira mantém o rei na oitava. Escolha uma casa que o rei não alcance.",
+   "success": "A dama em f7 ergue uma parede na sétima fileira. Seu rei sobe até c6 para controlar as casas ao lado do rei preto, e a dama dá mate.",
+   "narration": "O rei já está na borda, então tranque a porta. Coloque a dama na sétima fileira, longe o bastante para o rei não encostar nela. Depois, suba com o seu rei e termine o serviço com a dama."
+  },
+  {
+   "id": "king-comes-up",
+   "title": "O rei completa o serviço",
+   "prompt": "Mate em dois: primeiro aproxime o seu rei, depois dê mate com a dama.",
+   "hint": "Coloque o seu rei onde ele controle as casas em frente ao rei preto. Só com xeques, a dama fica apenas correndo atrás do rei.",
+   "success": "O rei em e6 controla d7, e7 e f7. O rei preto só pode ir para f8, e dama em h8 é mate na última fileira.",
+   "narration": "Aqui, só dar xeque não resolve. Leve o seu rei para e6, para que ele controle as casas em frente ao rei preto. As pretas só podem andar de lado, e a sua dama termina tudo na última fileira."
+  },
+  {
+   "id": "stalemate-trap",
+   "title": "Não afogue o rei",
+   "text": "Siga a demonstração. Dama em b6 parece um lance esmagador, mas o rei preto não está em xeque e não tem nenhum lance legal. Isso é afogamento, e a partida termina empatada. Quando o rei estiver quase sem casas, confira se o seu lance dá xeque ou deixa pelo menos uma casa para ele.",
+   "narration": "Agora, cuidado: este é o erro clássico. Dama em b6. [move] Ela tira todas as casas do rei, mas não dá xeque. As pretas não têm nenhum lance legal, e isso é afogamento: empate. Sempre deixe uma casa para o rei ou dê xeque."
+  },
+  {
+   "id": "find-the-mate",
+   "title": "Mate, não afogamento",
+   "question": "As brancas jogam. Qual lance de dama é xeque-mate?",
+   "options": [
+    {
+     "text": "Dama em a6",
+     "why": "Ela dá xeque pela coluna a, e o seu rei controla b7 e b8. O rei preto não tem para onde ir: xeque-mate."
+    },
+    {
+     "text": "Dama em b6",
+     "why": "Não é xeque, e as pretas não têm nenhum lance legal. Isso é afogamento: empate."
+    },
+    {
+     "text": "Dama em c6, xeque",
+     "why": "É xeque, mas o rei escapa para a7. Você ainda ganha, só que não em um lance."
+    }
+   ],
+   "narration": "Mesma posição, sua vez. Um destes lances é xeque-mate, um é a armadilha do afogamento que acabamos de ver e um deixa o rei escapar. Escolha o mate, e você terá dominado o final de rei e dama. Muito bem!"
+  }
+ ]
+}

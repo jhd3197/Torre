@@ -18,8 +18,8 @@
       "note": "Todas las partidas de tu cuenta"
     },
     "file": {
-      "name": "Archivo PGN",
-      "note": "Archivos o partidas pegadas, todas las que quieras"
+      "name": "Archivo PGN o JDM",
+      "note": "Abre archivos o pega una partida"
     }
   },
   "account": {
@@ -36,9 +36,27 @@
     "botsNote": "Las partidas contra los bots de chess.com no están en la API pública, así que no se importan."
   },
   "file": {
-    "drop": "Suelta aquí archivos PGN, o",
+    "oneArchive": "Abre un solo archivo JDM indexado a la vez.",
+    "tooLarge": "Elige menos partidas. La vista previa admite hasta 20 MB de JDM comprimido y 30 MB de texto con formato. Para archivos más grandes usa la línea de comandos de Torre.",
+    "secure": "Abre Torre con HTTPS o en localhost para leer archivos JDM compactos, densos o indexados.",
+    "timeout": "Este archivo tardó demasiado en abrirse. Prueba uno más pequeño o usa la línea de comandos de Torre.",
+    "portable": "Al pulsar Leer partidas se envían los archivos a tu servidor de Torre para la vista previa. Después podrás elegir qué partidas guardar.",
+    "reading": "Leyendo partida {{done}} de {{total}}…",
+    "working": "Leyendo partidas…",
+    "emptyArchive": "El archivo no contiene partidas.",
+    "invalidArchive": "No se pudo leer este archivo JDM. Comprueba el archivo e inténtalo de nuevo.",
+    "cannotRead": "No se pudo abrir el archivo seleccionado.",
+    "pick": "Elige las partidas de {{name}}",
+    "member": "Archivo PGN",
+    "number": "Número de partida (1–{{max}})",
+    "local": "El archivo se queda en este dispositivo. Al pulsar Leer partidas, solo se envían a la vista previa las partidas que añadas.",
+    "add": "Añadir partida a la lista",
+    "addMember": "Añadir PGN seleccionado",
+    "addAll": "Añadir todo el archivo",
+    "close": "Cerrar archivo",
+    "drop": "Suelta aquí archivos PGN o JDM, o",
     "browse": "elige archivos",
-    "kinds": "Archivos .pgn con cualquier número de partidas",
+    "kinds": "Abre archivos JDM portátiles, compactos o densos, o elige partidas de un archivo indexado.",
     "remove": "Quitar {{name}}",
     "paste": "O pega partidas",
     "pasteLabel": "Notación PGN de la partida",
@@ -98,6 +116,7 @@
     "import_other": "Importar {{count}} partidas"
   },
   "done": {
+  "review": "Revisar partida contra {{name}}",
     "added_one": "{{count}} partida añadida a tu biblioteca",
     "added_other": "{{count}} partidas añadidas a tu biblioteca",
     "duplicates_one": "{{count}} ya estaba allí.",

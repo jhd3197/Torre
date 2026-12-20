@@ -1,0 +1,40 @@
+{
+ "title": "Cravadas",
+ "summary": "Uma peça cravada não pode se mover sem expor algo atrás dela. Aprenda a cravar e a ganhar a peça cravada.",
+ "steps": [
+  {
+   "id": "what-is-a-pin",
+   "title": "O que é uma cravada",
+   "text": "O bispo branco em b5 ataca o cavalo em c6, e o rei preto está atrás dele, na mesma diagonal. Se o cavalo se movesse, o rei ficaria em xeque, então ele não pode se mover de jeito nenhum. Essa é a cravada absoluta. Quando a peça de trás não é o rei (é uma dama ou uma torre, por exemplo), o lance é legal, mas custa caro: é a cravada relativa.",
+   "narration": "Olhe o bispo branco em b5. Ele mira o cavalo em c6 pela diagonal, e bem atrás desse cavalo está o rei preto. Se o cavalo sair, o rei fica em xeque, então o cavalo não pode se mover. Essa peça está cravada!"
+  },
+  {
+   "id": "pin-the-queen",
+   "title": "Crave e ganhe",
+   "prompt": "A dama e o rei das pretas estão na mesma diagonal. Crave a dama para ganhá-la.",
+   "hint": "Coloque o bispo nessa diagonal, em uma casa que o seu peão protege.",
+   "success": "Bc4 crava a dama contra o rei. O máximo que ela pode fazer é capturar o bispo, e o peão da coluna b recaptura: uma dama por um bispo.",
+   "narration": "A dama e o rei das pretas estão bem na mesma diagonal. Dá para cravar essa dama e ganhá-la? Leve o bispo para c4. Não se preocupe: o seu peão em b3 protege o bispo, e, se a dama capturar, o peão recaptura na hora."
+  },
+  {
+   "id": "absolute-or-relative",
+   "title": "Absoluta ou relativa",
+   "question": "Um bispo branco em g5 ataca o cavalo preto em f6, e a dama preta está atrás dele, em d8. Que tipo de cravada é esta?",
+   "options": [
+    {
+     "text": "Uma cravada relativa",
+     "why": "Pelas regras, o cavalo pode se mover, mas aí o bispo captura a dama. O lance é permitido, só que sai caro."
+    },
+    {
+     "text": "Uma cravada absoluta",
+     "why": "Só a cravada contra o rei é absoluta. Aqui a peça de trás é a dama."
+    },
+    {
+     "text": "Não é uma cravada",
+     "why": "É, sim: uma peça mais valiosa está atrás do cavalo atacado, na mesma linha."
+    }
+   ],
+   "narration": "Um último teste. Um bispo em g5 ataca um cavalo em f6, e a dama preta está atrás dele, em d8. É uma cravada absoluta, uma cravada relativa ou não é cravada? Acerte esta, e você terá dominado a cravada!"
+  }
+ ]
+}

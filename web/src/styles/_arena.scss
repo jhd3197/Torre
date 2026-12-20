@@ -3,8 +3,7 @@
 
 /* The Arena (/arena), in three screens: setting a match up (two seat cards facing off across the prediction,
    then the match settings and Start), watching it (laid out like a game review: board left, match right, one
-   window high), and its result (the winner up front). Recent matches and the ladder sit side by side below.
-   Legend bits used by the lobby and Play are at the end. */
+   window high), and its result (the winner up front). Recent matches and the ladder sit side by side below. */
 #arena {
   padding-bottom: 48px;
   color: $lobby-ink;
@@ -54,21 +53,120 @@
   color: $lobby-muted;
 }
 .arena-seat-figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 132px;
+  margin: -2px 0 2px;
   width: 100%;
   max-width: 230px;
   aspect-ratio: 1;
   border-radius: 22px;
   background: $lobby-tile;
-  display: grid;
-  place-items: end center;
   overflow: hidden;
 }
+.arena-seat-figure::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 90px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(rgba($black, 0.15), rgba($black, 0) 70%);
+}
 .arena-seat-figure img {
-  width: 100%;
-  height: 100%;
+  position: relative;
+  z-index: 1;
+  height: 128px;
+  width: auto;
   object-fit: contain;
   object-position: 50% 100%;
-  animation: legend-rise 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  animation: legend-rise 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes legend-rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.arena-vs-swords {
+  align-self: center;
+  width: 44px;
+  height: auto;
+  margin: -6px 0;
+}
+.arena-seat .arena-legend-open {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: $moss-700;
+  font-size: $fs-sm;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arena-seat .arena-legend-open:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.arena-legend-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 4px 2px;
+  border-top: 1px solid var(--line);
+}
+.arena-legend-grid h3 {
+  font: 600 #{$fs-xs} $font-sans;
+  color: $sage-500;
+  margin: 6px 0 0;
+}
+.arena-legend-grid section > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+.arena-legend-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: none;
+  font-size: $fs-xs;
+  line-height: 1.2;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+.arena-legend-grid button:hover {
+  background: $sage-100;
+}
+.arena-legend-grid button[aria-pressed="true"] {
+  background: $sage-100;
+  border-color: $moss-300;
+}
+.arena-legend-grid button img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.arena-legend-grid button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .arena-seat-figure .arena-initials {
   align-self: center;
@@ -349,6 +447,7 @@
 }
 #arena .arena-choice .bots-segments button.selected {
   color: $white;
+  font-weight: 700;
 }
 .arena-go {
   display: flex;
@@ -366,11 +465,6 @@
   font-size: $fs-md;
   line-height: 1.5;
   color: $lobby-muted;
-}
-.arena-start {
-  padding: 12px 32px;
-  font-size: $fs-lg;
-  font-weight: 900;
 }
 .arena-more-legends {
   font-size: $fs-sm;
@@ -686,6 +780,12 @@
   color: $sage-500;
 }
 .arena-games a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   color: $moss-700;
   font-weight: 650;
 }
@@ -944,34 +1044,6 @@
   font-size: $fs-xs;
 }
 
-/* Legends in the bot lobby and in Play. */
-.legend-record {
-  display: flex;
-  flex-direction: column;
-}
-.legend-openings {
-  margin: 8px 0 0;
-  font-size: $fs-sm;
-  color: $sage-600;
-}
-.legend-openings b {
-  font: 600 #{$fs-sm} $font-mono;
-  color: $sage-900;
-}
-.legend-book-note {
-  margin: 0;
-  padding: 10px 22px;
-  font-size: $fs-sm;
-  line-height: 1.45;
-  color: $steel-700;
-  background: $neutral-50;
-  border-bottom: 1px solid var(--line);
-}
-.legend-book-note.out {
-  color: $sage-600;
-  background: $neutral-50;
-}
-
 @include down(md) {
   .arena-live {
     grid-template-columns: minmax(0, 1fr);
@@ -1013,7 +1085,12 @@
   .arena-score-name {
     font-size: $fs-sm;
   }
-  .arena-games :is(th, td):nth-child(5) {
-    display: none;
+  .arena-games {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+    :is(th, td) { padding-inline: 3px; }
+    :is(th, td):first-child { width: 24px; }
+    :is(th, td):is(:nth-child(5), :nth-child(6)) { display: none; }
+    :is(th, td):last-child { width: 76px; }
   }
 }

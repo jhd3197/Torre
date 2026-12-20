@@ -202,7 +202,8 @@ def view(raw, lang='en'):
     return {'id': raw['id'], 'fen': fen, 'setup': line[0], 'moves': line[1:], 'rating': raw['rating'],
             'mate': board.is_checkmate(),
             'themes': [{'slug': TAG_TO_SLUG[t], 'title': theme_title(TAG_TO_SLUG[t], lang)} for t in tags if t in TAG_TO_SLUG],
-            'game': raw.get('game')}
+            'game': raw.get('game'),
+            **({'defense': raw['defense']} if 'defense' in raw and 'myGames' in tags else {})}
 
 
 # ── Progress ──────────────────────────────────────────────────────────────
@@ -369,6 +370,17 @@ def grade(raw, misses, hint, revealed, seconds):
     return score, bonus
 
 
+def spaced_retry(packs, history):
+    """Offer one missed board after two other distinct boards. Never change the next pick."""
+    if len(history) < 3:
+        return None
+    missed, first, second = history[-3:]
+    if (missed['result'] == 'missed' and missed['id'] in packs['by_id']
+            and len({missed['id'], first['id'], second['id']}) == 3):
+        return missed['id']
+    return None
+
+
 def record(packs, state, puzzle_id, misses, hint, revealed, seconds, now):
     """Save one finished attempt. Only the first try at a puzzle moves the rating, by its graded score."""
     raw = packs['by_id'].get(puzzle_id)
@@ -401,7 +413,7 @@ def record(packs, state, puzzle_id, misses, hint, revealed, seconds, now):
                'score': round(score, 2), 'time_bonus': round(bonus, 2),
                'puzzle_rating': raw['rating'], 'rated': rated, 'delta': delta, 'rating': state['rating']}
     state['history'] = (state['history'] + [attempt])[-HISTORY_LIMIT:]
-    return {**attempt, 'missed_left': len(_missed(state, now)),
+    return {**attempt, 'retry_id': spaced_retry(packs, state['history']), 'missed_left': len(_missed(state, now)),
             'next_review': entry['review']['due'] if entry.get('review') else None}
 
 
@@ -429,9 +441,11 @@ def catalog(packs, state, lang='en', now=None):
     rated = [a for a in state['history'] if a.get('rated')]
     week_ago = now - timedelta(days=7)
     timed = [a['seconds'] for a in state['history'] if a.get('result') == 'solved' and a.get('seconds') is not None][-AVG_SOLVE_LAST:]
+    due = [pid for pid in _missed(state, now) if pid in packs['by_id']]
     return {'rating': state['rating'], 'rated': state['rated'], 'total': len(packs['by_id']),
-            'missed': len([pid for pid in _missed(state, now) if pid in packs['by_id']]),
+            'missed': len(due),
             'reviews': reviews(packs, state, now),
+            'review_id': due[0] if due else None,
             'trend': [a['rating'] for a in rated[-40:]], 'themes': themes,
             # The rating change from rated attempts in the last seven days, and the mean time of recent solves.
             'week': sum(a.get('delta', 0) for a in rated if a.get('at') and _aware(a['at']) >= week_ago),

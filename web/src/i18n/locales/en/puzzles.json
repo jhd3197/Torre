@@ -1,4 +1,6 @@
 {
+  "personalFresh": "{{total}} untried · {{missed}} missed",
+  "reviewKeys": "Use ← and → to review the line",
   "page": {
     "label": "Puzzles"
   },
@@ -97,6 +99,8 @@
     "yourRating": "Your rating {{rating}}"
   },
   "coach": {
+    "recovered": ["You found it on the second try. Can you do it again?"],
+    "assisted": ["You solved it with a hint. Try once more on your own."],
     "missed": [
       "Not this time. Look at it again, it’ll stick.",
       "Close. Take another look at the solution."
@@ -107,18 +111,22 @@
     "tierReached": "{{title}} reached {{tier}}"
   },
   "solver": {
+    "checking": "Checking your result…",
+    "unsaved": "You finished the line. Your result couldn’t be saved.",
+    "revisit": "Retry an earlier puzzle",
+    "spaced": "You tried this position two puzzles ago. Can you solve it without help?",
     "whiteToMove": "White to move.",
     "blackToMove": "Black to move.",
     "watchOpponent": "Watch your opponent’s move…",
     "findBest": "Find the best move.",
     "movesSoFar": "Moves so far",
-    "wrong": "<strong>✗ {{move}}</strong> is not it. Try again.",
+    "wrong": "<strong>{{move}}</strong> is not it. Try again.",
     "hint": "<strong>Hint:</strong> the circled piece makes the move.",
     "showMove": "The arrow shows the move: <strong>{{move}}</strong>. Play it on the board.",
     "hintButton": "Hint",
     "showSolution": "Show the solution",
-    "solved": "✓ Solved",
-    "missed": "✗ Missed",
+    "solved": "Solved",
+    "missed": "Missed",
     "checkmate": "Checkmate.",
     "wholeLine": "You found the whole line.",
     "rating": "Rating <strong>{{rating}}</strong> <delta>{{delta}}</delta>",
@@ -126,15 +134,17 @@
     "puzzleRating": "Puzzle rating {{rating}}",
     "nextPuzzle": "Next puzzle",
     "tryAgain": "Try again",
-    "analyze": "Analyze",
     "lichess": "Game on Lichess",
-    "partial": "✓ Solved with help",
+    "partial": "Solved with help",
     "originalGame": "Original game",
     "alsoGood": "<strong>{{move}}</strong> is a strong move too, but the puzzle has another idea. Find it.",
     "goalMate_one": "Find the checkmate in one move.",
     "goalMate_other": "Find the checkmate in {{count}} moves.",
     "goalWin": "Find the best move: it wins material or a big advantage.",
     "goalHold": "Find the best move: it saves the game.",
+    "goalDefense": "Find the only move that prevents checkmate on the next turn.",
+    "defenseWrong": "{{move}} allows {{reply}}. Try another move.",
+    "defenseResult": "In your game, {{played}} allowed {{reply}}. This defense avoids that immediate mate.",
     "solution": "The solution",
     "stepBack": "Back",
     "stepForward": "Forward",

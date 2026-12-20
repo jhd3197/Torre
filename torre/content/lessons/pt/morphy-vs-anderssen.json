@@ -1,0 +1,90 @@
+{
+ "title": "Morphy contra Anderssen",
+ "summary": "Paris, 1858: Morphy enfrenta Adolf Anderssen, o herói da Partida Imortal, e desmonta o rei dele em dezenove lances.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "paris-1858",
+   "title": "Paris, 1858",
+   "text": "Em 1858, Morphy cruza o Atlântico em busca dos adversários mais fortes da Europa. Em Paris, joga um match contra o alemão Adolf Anderssen, vencedor do grande torneio de Londres de 1851 e herói da Partida Imortal. Morphy vence o match com folga. Nesta partida ele abre com o Gambito do Rei, bem o tipo de xadrez de que Anderssen gosta.",
+   "narration": "Paris, 1858. Morphy enfrenta Adolf Anderssen, o maior atacante da Europa. E vence o rival no terreno dele: o Gambito do Rei."
+  },
+  {
+   "id": "the-game",
+   "title": "Morphy – Anderssen, Paris 1858",
+   "text": "Anderssen captura um peão e avança os peões da ala do rei, enquanto Morphy põe todas as peças em jogo. Aí começam os sacrifícios. A partida para nos lances-chave de Morphy: encontre cada um.",
+   "notes": [
+    {
+     "text": "2.f4: o Gambito do Rei. As brancas oferecem um peão para abrir a coluna f e desenvolver rápido. É a abertura favorita da época."
+    },
+    {
+     "text": "3...g5: Anderssen segura o peão a mais avançando os peões da ala do rei."
+    },
+    {
+     "text": "7.Db3: a dama e o bispo de c4 miram f7, o ponto fraco ao lado do rei preto."
+    },
+    {
+     "text": "11.Bxf4: as brancas recuperaram um peão, todas as peças brancas estão em jogo e o rei preto está preso em d8."
+    },
+    {
+     "text": "12.Bxg8: mais uma peça preta some sem nunca ter saído do lugar."
+    },
+    {
+     "text": "16.Dxb7: a dama entra no campo das pretas e fica de olho na torre de a8."
+    },
+    {
+     "text": "18.cxd4: Anderssen recuperou um peão com xeque, mas o rei dele continua a céu aberto."
+    }
+   ],
+   "narration": "Anderssen ganha um peão. Morphy ganha tempo. Veja como um rei inseguro desmorona depressa, e encontre os lances-chave de Morphy.",
+   "guesses": [
+    {
+     "prompt": "Todas as peças brancas estão prontas. Encontre o sacrifício que arromba a ala do rei das pretas.",
+     "hint": "A dama preta em e7 defende duas coisas: o peão de g5 e a casa f7. Obrigue-a a escolher.",
+     "why": "9.Cxg5! Se a dama captura, ela sai de e7, de onde defendia f7. E a dama e o bispo das brancas estão mirando justamente f7."
+    },
+    {
+     "prompt": "A dama preta saiu de e7. Aproveite.",
+     "hint": "Sua dama e seu bispo miram o mesmo peão, ao lado do rei preto.",
+     "why": "10.Bxf7+! O rei tem que ir para d8 e nunca mais vai poder rocar. Em seguida, Morphy recaptura em f4 e ataca a dama."
+    },
+    {
+     "prompt": "Sua dama chegou a b7. Encontre a captura que abre de vez o rei preto.",
+     "hint": "O peão de d6 é o último escudo na frente do rei, e seu bispo de f4 pode alcançá-lo.",
+     "why": "17.Bxd6! O bispo elimina o peão da frente do rei e ataca a dama de e7. As pretas não conseguem cobrir tudo ao mesmo tempo."
+    },
+    {
+     "prompt": "As pretas acabaram de capturar seu bispo. Encontre o lance que encerra a partida.",
+     "hint": "Sua torre de f1 tem uma coluna aberta até a sétima fileira.",
+     "why": "19.Tf7+! A torre dá xeque pela sétima fileira. Quando o rei sair, a dama branca captura a torre de a8. Anderssen abandona."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Primeiro desenvolva, depois abra linhas",
+   "text": "Olhe a posição final: as duas torres pretas ainda estão nas casas iniciais, e o rei preto não achou abrigo. Morphy entrega um cavalo e um bispo para abrir linhas, e dá certo porque as peças dele estão em jogo e as de Anderssen não. Abra a posição quando você estiver na frente no desenvolvimento, não antes.",
+   "narration": "As duas torres pretas nem saíram do lugar, e o rei preto não achou abrigo. Morphy abre linhas porque as peças dele estão prontas e as de Anderssen não."
+  },
+  {
+   "id": "quiz",
+   "title": "Por que deu certo",
+   "question": "Por que os sacrifícios de Morphy funcionam contra Anderssen?",
+   "options": [
+    {
+     "text": "As peças dele estão em jogo e o rei preto está preso no centro, então as linhas abertas só ajudam as brancas",
+     "why": "Certo. Abrir linhas é bom para o lado que tem peças prontas para usá-las."
+    },
+    {
+     "text": "Anderssen não conhece o Gambito do Rei",
+     "why": "O próprio Anderssen joga o Gambito do Rei e o conhece bem. O problema é a posição dele, não o conhecimento."
+    },
+    {
+     "text": "Morphy tem mais material a partida inteira",
+     "why": "Não. Morphy entrega material para abrir linhas e depois recupera tudo com juros."
+    }
+   ],
+   "narration": "Pergunta rápida: por que os sacrifícios funcionam?"
+  }
+ ]
+}

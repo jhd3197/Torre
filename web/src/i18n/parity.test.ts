@@ -1,5 +1,7 @@
-// Every Spanish namespace must carry exactly the English keys: a key only in en shows English to
-// Spanish readers, and a key only in es is a leftover from something that was renamed or removed.
+// Every namespace must carry exactly the English keys in each language: a key only in en shows English
+// to everyone else, and a key only in a translation is a leftover from something renamed or removed.
+import { LANGUAGES } from './index';
+
 const files = import.meta.glob<{ default: Record<string, unknown> }>('./locales/*/*.json', { eager: true });
 
 function byLanguage(lang: string): Map<string, Record<string, unknown>> {
@@ -22,19 +24,20 @@ function keys(value: unknown, prefix = '', out: string[] = []): string[] {
 }
 
 const en = byLanguage('en');
-const es = byLanguage('es');
 
-test('en and es have the same namespaces', () => {
-  expect([...es.keys()].sort()).toEqual([...en.keys()].sort());
-});
+describe.each(LANGUAGES.filter(lang => lang !== 'en'))('%s', lang => {
+  const translated = byLanguage(lang);
 
-describe.each([...en.keys()].sort())('the %s namespace', ns => {
-  test('has the same keys in en and es', () => {
+  test('has the same namespaces as en', () => {
+    expect([...translated.keys()].sort()).toEqual([...en.keys()].sort());
+  });
+
+  test.each([...en.keys()].sort())('the %s namespace has the same keys as en', ns => {
     const english = new Set(keys(en.get(ns)));
-    const spanish = new Set(keys(es.get(ns) ?? {}));
+    const own = new Set(keys(translated.get(ns) ?? {}));
     expect({
-      missingInEs: [...english].filter(key => !spanish.has(key)),
-      onlyInEs: [...spanish].filter(key => !english.has(key)),
-    }).toEqual({ missingInEs: [], onlyInEs: [] });
+      missing: [...english].filter(key => !own.has(key)),
+      onlyHere: [...own].filter(key => !english.has(key)),
+    }).toEqual({ missing: [], onlyHere: [] });
   });
 });

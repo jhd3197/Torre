@@ -5,6 +5,7 @@ import { startPly } from '../../lib/format';
 import type { AnalyzedMove, Move } from '../../types';
 import { GRADE_INFO, gradeIcon, gradeOf, marked } from '../../lib/grades';
 import { CursorRook } from '../CursorRook';
+import { sanText } from '../../lib/notation';
 
 
 /** Moves in rows of two, each analyzed move marked with its grade's icon (?!, ?, ??, !!). */
@@ -31,7 +32,7 @@ export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
       <button key={i} type="button" data-ply={i + 1} className={`${cursor === i + 1 ? 'current' : ''}${kind ? ` move-${kind}` : ''}`}
         aria-label={t('moves.goTo', { number: n, san: move.san, grade: description })} aria-current={cursor === i + 1 ? 'step' : undefined}
         onClick={() => onSelect(i + 1)}>
-        {move.san}
+        {sanText(move.san)}
         {kind && <img className="move-grade" src={gradeIcon(kind)} alt={GRADE_INFO[kind].symbol} width="20" height="20" />}
       </button>
     );
@@ -39,8 +40,17 @@ export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
 
   useEffect(() => {
     const list = listRef.current, active = list?.querySelector<HTMLElement>('.current');
-    if (list && active) list.scrollTop = active.offsetTop - list.offsetTop - list.clientHeight / 2;
-    else if (list && cursor === 0) list.scrollTop = 0;
+    if (!list) return;
+    const panel = list.closest<HTMLElement>('.panel-moves');
+    const scroll = panel && getComputedStyle(panel).overflowY === 'auto' ? panel : list;
+    // Keep the verdict visible when stepping from the top. Inside the list,
+    // follow the current move without scrolling the board or the document.
+    if (scroll === panel && scroll.scrollTop < list.offsetTop - panel.offsetTop - 12) {
+      scroll.scrollTop = 0;
+    } else if (active) {
+      const dy = active.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      if (dy < 0 || dy + active.offsetHeight > scroll.clientHeight) scroll.scrollTop += dy - scroll.clientHeight / 2;
+    } else if (!cursor) scroll.scrollTop = 0;
   }, [cursor]);
 
   return (

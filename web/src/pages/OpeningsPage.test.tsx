@@ -56,3 +56,21 @@ describe('Openings', () => {
     await waitFor(() => expect(screen.queryByText(/Black: 1. d4 Nf6/)).not.toBeInTheDocument());
   });
 });
+
+test('find a line by moves and rehearse either side without changing the repertoire', async () => {
+  const server = fakeServer();
+  server.on('api/openings', () => deck({ card: null }));
+  renderAt('/openings');
+  fireEvent.click(await screen.findByRole('button', { name: 'Find an opening' }));
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'd4 d5' } });
+  fireEvent.click(screen.getByRole('button', { name: /London System.*Black/ }));
+  await screen.findByRole('button', { name: /pawn on d4$/ });
+  await move('d7', 'd5');
+  expect(await screen.findByText('Line completed')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Switch sides' }));
+  await move('d2', 'd4');
+  expect(await screen.findByText('1. d4 d5')).toBeInTheDocument();
+  expect(server.calls.some(c => c.path === 'api/openings/answer' || c.path === 'api/openings/lines')).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'Find an opening' }));
+  expect(screen.getByRole('searchbox')).toHaveValue('d4 d5');
+});

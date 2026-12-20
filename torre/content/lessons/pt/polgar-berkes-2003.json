@@ -1,0 +1,92 @@
+{
+ "title": "Polgár abre a coluna h",
+ "summary": "Budapeste, 2003: Judit Polgár entrega um cavalo e uma torre para escancarar a coluna h contra Ferenc Berkes.",
+ "unit": "Judit Polgár",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Budapeste, 2003",
+   "text": "Judit Polgár é a mulher mais forte que já jogou xadrez. Ela se tornou grande mestre aos quinze anos, mais jovem do que Fischer, e chegou a estar entre os dez melhores do mundo. É famosa pelos ataques sem medo. Nesta partida em Budapeste, ela enfrenta o jovem húngaro Ferenc Berkes.",
+   "narration": "Budapeste, 2003. Judit Polgár, a mulher mais forte da história do xadrez, contra Ferenc Berkes. Ela vai direto para cima do rei."
+  },
+  {
+   "id": "the-game",
+   "title": "Polgár – Berkes, Budapeste 2003",
+   "text": "Uma Defesa Francesa. As brancas fazem o roque grande e as pretas, o pequeno, então Polgár pode lançar os peões da ala do rei para a frente. Ela vai entregar um cavalo e uma torre para abrir a coluna h.",
+   "notes": [
+    {
+     "text": "9.O-O-O: roques opostos. Os peões de Polgár na ala do rei estão livres para atacar."
+    },
+    {
+     "text": "12.Bh7+: um xeque para empurrar o rei para o canto."
+    },
+    {
+     "text": "13.Be4: Polgár deixa o cavalo em g5, onde o peão da coluna h pode capturá-lo. O que ela quer é a coluna h."
+    },
+    {
+     "text": "16.hxg5+: a coluna h está aberta, e é xeque."
+    },
+    {
+     "text": "20.Th1: a segunda torre chega à coluna h. As pretas têm que devolver material."
+    },
+    {
+     "text": "24.Dxe4: o material está igual, mas o rei preto não sobrevive à dama e à torre na coluna h. Berkes abandona."
+    }
+   ],
+   "narration": "Polgár faz o roque grande e joga tudo para cima do rei preto. Encontre os lances dela.",
+   "guesses": [
+    {
+     "prompt": "Você está com uma peça a menos. Impeça ...g4 e prepare a abertura da coluna h.",
+     "hint": "Um lance de peão pode fazer as duas coisas de uma vez.",
+     "why": "14.g4! não deixa as pretas avançarem ...g4 para expulsar o cavalo de f3 e já prepara h4."
+    },
+    {
+     "prompt": "Agora abra a coluna h.",
+     "hint": "Ataque o peão de g5 com outro peão.",
+     "why": "15.h4 ataca g5. Quando a coluna h se abrir, a torre branca já vai estar esperando em h1."
+    },
+    {
+     "prompt": "Sacrifício de torre!",
+     "hint": "Xeque na sétima fileira. O rei tem que capturar.",
+     "why": "18.Th7+! Rxh7 19.Dh2+: o rei é arrastado para a frente, e a dama e a outra torre vêm atrás dele pela coluna h."
+    },
+    {
+     "prompt": "O rei capturou a torre. Continue com xeque.",
+     "hint": "A dama também quer a coluna h.",
+     "why": "19.Dh2+ faz o rei voltar para g8. Em seguida, Th1 traz a última torre com ameaça de mate."
+    },
+    {
+     "prompt": "A dama preta dá xeque em g5. Bloqueie com o lance que mais dói.",
+     "hint": "Um peão pode bloquear e atacar a dama ao mesmo tempo.",
+     "why": "22.f4! bloqueia o xeque e ataca a dama, que não tem nenhuma casa boa: recuar para h4 ou h6 é cair na coluna h. As pretas têm que devolver a dama."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "A coluna aberta",
+   "question": "Polgár entrega um cavalo e uma torre. O que ela ganha em troca?",
+   "options": [
+    {
+     "text": "A coluna h aberta, com a dama e a torre apontadas para o rei",
+     "why": "Isso. Cada sacrifício abre ainda mais a coluna h, e o rei não consegue escapar dela."
+    },
+    {
+     "text": "Um final ganho",
+     "why": "O que decide a partida é o ataque ao rei, não um final."
+    },
+    {
+     "text": "Mais peões",
+     "why": "Ela nunca tem mais peões. O que ela tem é mais atacantes."
+    }
+   ],
+   "narration": "O que todos esses sacrifícios compram?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Abra a coluna e depois use-a",
+   "text": "Com os reis em lados opostos, quem ataca e abre uma coluna primeiro geralmente vence. Polgár gasta um cavalo para abrir a coluna h e uma torre para arrastar o rei até ela. Com a dama e a torre na coluna aberta, as pretas têm que devolver tudo.",
+   "narration": "Abra uma coluna em direção ao rei inimigo e ponha nela a dama e a torre. É assim que Polgár ataca."
+  }
+ ]
+}

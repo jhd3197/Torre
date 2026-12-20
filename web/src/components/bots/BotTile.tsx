@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { botPicture, type Bot } from '../../data/bots';
 import { Stars } from '../Reward';
+import { Glyph } from '../Glyph';
 
 export interface TileProps {
   bot: Bot;
@@ -24,7 +25,7 @@ export function BotTile({ bot, rating, stars, starsLabel, selected, beaten, lock
     <button type="button" className={`bot-card${selected ? ' selected' : ''}${locked ? ' locked' : ''}`} aria-pressed={!!selected} title={title} onClick={onClick}>
       <span className="bot-picture"><img src={botPicture(bot)} alt="" loading="lazy" /></span>
       {badge && <span className="bot-card-badge">{badge}</span>}
-      {locked ? <span className="bot-card-mark lock" aria-hidden>🔒︎</span> : beaten && <span className="bot-card-mark beaten" aria-hidden>✓</span>}
+      {locked ? <span className="bot-card-mark lock" aria-hidden><Glyph name="lock" /></span> : beaten && <span className="bot-card-mark beaten" aria-hidden><Glyph name="check" /></span>}
       <span className="bot-card-name"><strong>{bot.name}</strong><span className="bot-rating">{rating}</span></span>
       {stars !== undefined && <Stars count={stars} size={13} label={starsLabel} />}
       {note && <small className="bot-card-note">{note}</small>}

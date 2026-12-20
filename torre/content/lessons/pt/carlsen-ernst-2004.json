@@ -1,0 +1,92 @@
+{
+ "title": "Carlsen ataca aos 13 anos",
+ "summary": "Wijk aan Zee, 2004: com apenas 13 anos, Magnus Carlsen sacrifica um cavalo, um bispo e uma torre e dá mate.",
+ "unit": "Magnus Carlsen",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Wijk aan Zee, 2004",
+   "text": "O norueguês Magnus Carlsen um dia vai ser campeão mundial e o jogador de maior rating da história. Mas em janeiro de 2004 ele tem 13 anos e joga no terceiro grupo do grande torneio de Wijk aan Zee, na Holanda. Contra o holandês Sipke Ernst, ele faz um ataque que chama a atenção de todo mundo.",
+   "narration": "Wijk aan Zee, 2004. Magnus Carlsen tem 13 anos. Veja o que ele faz com o rei do adversário."
+  },
+  {
+   "id": "the-game",
+   "title": "Carlsen – Ernst, Wijk aan Zee 2004",
+   "text": "Uma Caro-Kann. Carlsen leva o peão de h até h5 e faz o roque grande. Aí começam os sacrifícios: um cavalo, um bispo e uma torre, um atrás do outro.",
+   "notes": [
+    {
+     "text": "8.h5: o peão de h ganha espaço na ala do rei e aperta as pretas."
+    },
+    {
+     "text": "12.O-O-O: as brancas fazem o roque grande. As pretas vão fazer o pequeno."
+    },
+    {
+     "text": "16.Ce5: o cavalo ocupa uma casa central forte."
+    },
+    {
+     "text": "19.Dxe6+: a dama captura o peão com xeque. O rei preto corre para h8."
+    },
+    {
+     "text": "23.Dxe7: depois do sacrifício da torre, a dama leva o bispo. O rei preto está sem proteção."
+    },
+    {
+     "text": "24.gxf7: o peão de f7 dá cobertura ao ataque das brancas e ameaça promover."
+    }
+   ],
+   "narration": "Carlsen ganha espaço com o peão de h e faz o roque grande. Depois começa a entregar peças. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "Carlsen sacrifica um cavalo. Onde?",
+     "hint": "Um cavalo em g6 ataca e7 e f8. Se o peão de f7 capturar, alguma coisa se abre.",
+     "why": "18.Cg6! fxg6 19.Dxe6+: a captura abre a diagonal até o rei preto, e o peão de h5 também ataca g6."
+    },
+    {
+     "prompt": "O rei preto correu para h8. Capture com o peão.",
+     "hint": "Seu peão de h pode capturar em g6.",
+     "why": "20.hxg6 coloca um peão em g6, pertinho do rei preto, e abre a coluna h para a torre de h1."
+    },
+    {
+     "prompt": "Arrombe o abrigo do rei. Sacrifique um bispo.",
+     "hint": "O peão de h6 é o último escudo do rei.",
+     "why": "21.Bxh6! gxh6 22.Txh6+: o bispo elimina um peão do escudo, e a torre vem atrás com xeque."
+    },
+    {
+     "prompt": "Continue: a coluna h está aberta.",
+     "hint": "A torre pode dar xeque em h6.",
+     "why": "22.Txh6+ Cxh6 23.Dxe7: a torre também se vai, mas a dama leva o bispo, e o rei preto fica sem nenhuma proteção."
+    },
+    {
+     "prompt": "Termine. Mate em um.",
+     "hint": "A dama pode dar xeque pela sétima fileira. Que casas a torre de g3 controla?",
+     "why": "29.Dd7#: a dama dá xeque pela sétima fileira e controla e8 e e6, enquanto a torre de g3 vigia a coluna g."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Como abrir a posição do rei",
+   "question": "Por que Carlsen entrega um cavalo, um bispo e uma torre?",
+   "options": [
+    {
+     "text": "Cada sacrifício elimina um peão ou uma peça que protegia o rei preto",
+     "why": "Isso. Depois dos sacrifícios, o rei preto fica em campo aberto, com a dama e os peões brancos por perto."
+    },
+    {
+     "text": "Ele quer trocar peças para chegar a um final",
+     "why": "Esta partida nem chega ao final. Acaba em xeque-mate."
+    },
+    {
+     "text": "Ele calculou que as pretas cometeriam um erro grave",
+     "why": "Os sacrifícios funcionam até contra a melhor defesa. O rei preto está exposto demais."
+    }
+   ],
+   "narration": "Três peças entregues. O que Carlsen compra com elas?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Remova o escudo",
+   "text": "Um rei rocado está seguro por causa dos peões na frente dele. Carlsen entrega um cavalo, um bispo e uma torre para eliminar esses peões um por um, e depois a dama e os peões dele fazem o resto. Quando o rei inimigo perde o escudo, conte os atacantes, não o material.",
+   "narration": "Um rei só está seguro enquanto os peões na frente dele estão de pé. Carlsen os elimina, um sacrifício de cada vez."
+  }
+ ]
+}

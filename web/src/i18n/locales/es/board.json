@@ -1,5 +1,36 @@
 {
+ "reviewLine": {
+  "jump": "Ver jugadas de tipo {{grade}}",
+  "player": "Ver jugadas de {{name}} de tipo {{grade}}",
+  "white": "Variantes · Evaluación de blancas",
+  "black": "Variantes · Evaluación de negras",
+  "next": "Siguiente · {{grade}}",
+  "played": "Jugada",
+  "bait": "Trampa",
+  "instead": "Opción",
+  "loading": "Buscando otra jugada…",
+  "unavailable": "No hay otra variante disponible para esta posición."
+ },
+ "badgeHelp": "Explicar {{grade}}",
+ "badgeClose": "Cerrar",
  "grades": {
+  "devious": {"label": "astuta", "short": "astuta", "message": "La captura natural cae en la trampa. Solo una respuesta tranquila mantiene el equilibrio."},
+  "tricky": {"label": "tramposa", "short": "tramposa", "message": "Hay un error tentador. Solo una respuesta sostiene la posición."},
+  "double-edged": {"label": "de doble filo", "short": "de doble filo", "message": "Ambos tienen que calcular. La segunda opción les cuesta casi lo mismo a los dos."},
+  "speculative": {"label": "especulativa", "short": "especulativa", "message": "El sacrificio expone al rey, pero el motor sigue dando ventaja al defensor."},
+  "clinical": {"label": "precisa", "short": "precisa", "message": "La secuencia forzada mantiene la ventaja sin dar contrajuego inmediato."},
+  "prophylactic": {"label": "profiláctica", "short": "profiláctica", "message": "Esta jugada tranquila neutraliza una amenaza de ganar material."},
+  "suffocating": {"label": "asfixiante", "short": "asfixiante", "message": "El rival perdió casi la mitad de sus opciones y tiene poco espacio para moverse."},
+  "patient": {"label": "paciente", "short": "paciente", "message": "Con el centro cerrado, una jugada tranquila mantiene la ventaja."},
+  "novel": {"label": "una novedad", "short": "novedad", "message": "Es la primera desviación de las secuencias de las partidas de maestros guardadas en Torre."},
+  "clutch": {"label": "salvadora", "short": "salvadora", "message": "Solo esta jugada mantiene la lucha. La segunda opción deja una posición perdida."},
+  "resilient": {"label": "tenaz", "short": "tenaz", "message": "Bajo presión, esta defensa sostiene una posición inferior."},
+  "resourceful": {"label": "ingeniosa", "short": "ingeniosa", "message": "Un jaque da contrajuego al bando que se defiende cuando las demás opciones fallan."},
+  "greedy": {"label": "codiciosa", "short": "codiciosa", "message": "El material sale caro. Mira la respuesta del rival antes de capturar."},
+  "timid": {"label": "tímida", "short": "tímida", "message": "Una jugada más agresiva mantenía la ventaja ganadora. El retroceso cede parte de ella."},
+  "hasty": {"label": "precipitada", "short": "precipitada", "message": "Jugada en dos segundos o menos, permite una respuesta contundente."},
+  "tunnel-visioned": {"label": "una jugada con visión de túnel", "short": "visión de túnel", "message": "El ataque pasa por alto una amenaza inmediata en el otro flanco."},
+  "slip": {"label": "un desliz", "short": "desliz", "message": "Una pequeña concesión cede el control de una casilla central o una columna abierta."},
   "brilliant": {
    "label": "brillante",
    "message": "Una jugada brillante. A Stockfish le encanta.",
@@ -88,7 +119,6 @@
   }
  },
  "engine": {
-  "tryMove": "Prueba esta jugada",
   "notInstalled": "Stockfish no está instalado.",
   "gameOver": "La partida termina en esta posición.",
   "paused": "El análisis está en pausa. Actívalo para ver las mejores jugadas.",
@@ -100,25 +130,6 @@
   "off": "Análisis desactivado",
   "choose": "Motor de análisis"
  },
- "heat": {
-  "piece": "pieza",
-  "none": "ninguna",
-  "square": "{{square}} · {{kind}}. Blancas: {{white}}. Negras: {{black}}.",
-  "kind": {
-   "neutral": "Sin ataque",
-   "contested": "Disputada",
-   "white": "Control de blancas",
-   "black": "Control de negras"
-  },
-  "toggle": "Control de casillas",
-  "hint": "Control ahora, no es garantía de seguridad. Apunta a una casilla para ver detalles.",
-  "legend": {
-   "white": "Blancas",
-   "black": "Negras",
-   "both": "Ambos",
-   "neutral": "Sin ataque"
-  }
- },
  "copy": {
   "copied": "Posición copiada como FEN.",
   "blocked": "No se pudo copiar. Tu navegador bloqueó el acceso al portapapeles."
@@ -128,17 +139,14 @@
   "whiteToMove": "Blancas al movimiento",
   "blackToMove": "Negras al movimiento",
   "check": "Jaque",
-  "exploration": "Exploración",
   "loading": "Cargando…"
  },
  "arrows": {
   "playedInGame": "Jugada en la partida",
-  "nextInLine": "Siguiente en esta línea",
   "label": "Flechas del tablero",
   "bestTitle": "Mejor jugada de Stockfish desde esta posición",
   "best": "Mejor jugada",
   "playedTitle": "La jugada que se realizó en la partida",
-  "nextTitle": "La jugada que sigue en esta línea",
   "sameMove": "Misma jugada"
  },
  "workspace": {
@@ -174,12 +182,16 @@
   "pendingHint": "Esta jugada no tiene revisión. Activa el análisis para calificarla.",
   "is": "{{number}} {{san}} es {{grade}}",
   "preferred": "Stockfish prefería <b>{{san}}</b>.",
+  "mateReply": "Después de {{san}}, {{reply}} es jaque mate.",
   "showBefore": "Mostrar la posición anterior",
   "seeBefore": "Ver antes",
   "accuracy": "Precisión de la jugada {{value}}%",
   "voiceOn": "Decir cada jugada en voz alta",
   "voiceOff": "Dejar de decir las jugadas en voz alta",
   "why": {
+   "trap": "{{bait}} cae en la trampa. Solo {{defense}} sostiene la posición.",
+   "mobility": "El rival pasa de tener {{before}} jugadas legales a solo {{after}}.",
+   "hasty": "Jugada en dos segundos o menos. Cuidado con {{reply}}.",
    "great": "La única buena: la siguiente mejor pierde un {{n}}%.",
    "brilliant": "Entrega el {{piece}} en {{square}}, y funciona.",
    "missMate": "Tenías mate en {{n}}.",
@@ -218,6 +230,11 @@
   "clear": "Borrar"
  },
  "analysis": {
+  "queue_one": "{{count}} partida pendiente",
+  "queue_other": "{{count}} partidas pendientes",
+  "batch_one": "Analizar 1 partida",
+  "batch_other": "Analizar {{count}} más",
+  "hosted": "El servidor reutiliza los análisis guardados. Tú decides cuándo continuar.",
   "running": "Analizando tus partidas",
   "progress": "{{done}} de {{total}}",
   "versus": "contra {{opponent}}",
@@ -265,7 +282,6 @@
  "chessboard": {
   "illegalCastle": "Enrocar no es legal aquí. El camino debe estar libre, ninguna pieza debe haberse movido, y el rey no puede enrocar desde, por o hacia un jaque.",
   "label": "Tablero de ajedrez interactivo",
-  "control": "{{square}}: {{white}} atacantes blancos, {{black}} negros",
   "castleHere": "Enroca aquí",
   "announce": "{{piece}}, desde {{from}}",
   "typeMove": "Escribe una jugada",
@@ -305,5 +321,9 @@
  "phone": {
   "back": "Atrás",
   "movesEmpty": "Aquí aparecen las jugadas. Toca una para volver a verla."
+ },
+ "promotion": {
+  "title": "Promover a",
+  "piece": "Promover a {{piece}}"
  }
 }

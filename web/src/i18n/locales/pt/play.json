@@ -1,0 +1,533 @@
+{
+ "rivalry": {
+  "mode": "Estilo de jogo",
+  "recent": "Partidas recentes",
+  "order": "As cinco últimas neste aparelho, da mais antiga à mais nova",
+  "outcome": {
+   "win": "Vitória",
+   "loss": "Derrota",
+   "draw": "Empate"
+  },
+  "letter": {
+   "win": "V",
+   "loss": "D",
+   "draw": "E"
+  },
+  "streak": {
+   "win": "{{count}} vitórias seguidas",
+   "loss": "{{count}} derrotas seguidas",
+   "draw": "{{count}} empates seguidos"
+  },
+  "names": {
+   "classic": "Clássico",
+   "adaptive": "Adaptativo",
+   "fortress": "Fortaleza",
+   "attack": "Ataque total"
+  },
+  "notes": {
+   "adaptive": "O bot sobe 75 pontos de rating a cada vitória sua e desce 75 a cada derrota, contando suas cinco últimas partidas aqui. Durante a partida, o rating não muda.",
+   "fortress": "Um rei protegido e uma estrutura de peões compacta. Você consegue furar a defesa?",
+   "attack": "Centro aberto e pressão no seu rei desde cedo. Fique de olho nos xeques e nas capturas."
+  },
+  "requires_one": "{{count}} estrela",
+  "requires_other": "{{count}} estrelas",
+  "unlocked": "Novo estilo de jogo desbloqueado · {{mode}}",
+  "welcome": {
+   "wise": {
+    "win": "Eu me lembro daquela vitória. Será que você encontra outro caminho desta vez?",
+    "loss": "Uma derrota pode ensinar mais que dez vitórias. Vamos pôr isso em prática.",
+    "draw": "Dividimos o ponto. Um único tempo pode virar a balança."
+   },
+   "friendly": {
+    "win": "Você me pegou na última vez. Eu não via a hora desta revanche!",
+    "loss": "Que bom ver você de volta! Vamos ver o que você andou praticando.",
+    "draw": "Mais uma partida depois daquele empate? Tô dentro."
+   },
+   "cocky": {
+    "win": "Você me venceu uma vez. Espero que tenha trazido um truque novo.",
+    "loss": "Guardei seu lugar. Acha que consegue buscar o ponto de volta?",
+    "draw": "Meio ponto para cada um? Vim buscar a outra metade."
+   },
+   "grumpy": {
+    "win": "Tá, tá, você ganhou. Já tapei aquele buraco.",
+    "loss": "Já voltou? Vê se me dá trabalho desta vez.",
+    "draw": "Aquele empate ainda me incomoda. Vamos resolver isso."
+   },
+   "nervous": {
+    "win": "Você me pegou. Hoje cedo conferi cada peça duas vezes.",
+    "loss": "Da última vez eu ganhei. Agora estou com medo de você ter descoberto meus planos.",
+    "draw": "Ufa. Empate. Quem sabe desta vez eu consiga respirar."
+   }
+  }
+ },
+ "turning": {
+  "defend": "Você consegue evitar o mate em um?",
+  "finish": "Você consegue dar mate em um?",
+  "saved": "Você evitou todos os mates imediatos. Seu rei sobrevive a este lance.",
+  "mated": "Xeque-mate! O rei não tem para onde fugir.",
+  "allows": "{{move}} permite {{reply}}. Tente defender essa casa ou abrir uma fuga para o seu rei.",
+  "another": "Esse lance ainda deixa uma saída. Procure um xeque do qual o rei não consiga escapar.",
+  "listen": "Ouvir o treinador",
+  "threat": "Na partida, {{move}} permitiu {{reply}}. Encontre uma defesa.",
+  "chance": "Você jogou {{move}}. Qual xeque termina a partida aqui?",
+  "next": "Encontrar o próximo lance",
+  "continue": "O motor jogou {{move}}. Como você continuaria?",
+  "restart": "Recomeçar",
+  "title": "Momento decisivo",
+  "open": "Encontrar um lance melhor que {{san}}",
+  "back": "Voltar ao resultado",
+  "find": "Você jogou {{san}} aqui. Consegue encontrar um lance mais forte?",
+  "hint": "Dica",
+  "show": "Mostrar a melhor linha",
+  "played": "Seu lance · {{san}}",
+  "reply": "{{move}} é a resposta do motor. {{evaluation}}",
+  "before": "Início",
+  "correct": "Você encontrou {{move}}! Percorra a linha para ver o que vem depois.",
+  "alternative": "Esse também funciona. O motor aprova seu lance.",
+  "line": "Percorrer a variante",
+  "evaluation": "Avaliação das brancas antes e depois de {{san}} · {{before}} → {{after}}",
+  "again": "Tentar de novo",
+  "failure": "Não foi possível analisar esta posição. Tente de novo ou volte ao resultado.",
+  "thinking": "Conferindo seu lance…"
+ },
+ "game": {
+  "levels": {
+   "1": "Casual · nível 1",
+   "4": "Clube · nível 4",
+   "10": "Desafiador · nível 10",
+   "20": "Força total · nível 20"
+  },
+  "earlierPosition": "Esta é uma posição anterior. Volte à posição atual para jogar.",
+  "youBadge": "VOCÊ",
+  "youWhite": "Você · Peças brancas",
+  "youBlack": "Você · Peças pretas",
+  "botRated": "Rating {{elo}}",
+  "botLevel": "Nível {{level}}",
+  "whitePieces": "Peças brancas",
+  "blackPieces": "Peças pretas",
+  "thinking": "{{name}} está pensando…",
+  "resigned": "{{result}} · por abandono",
+  "exportTorre": "Exportar dados da partida",
+  "exportTorreTitle": "Baixar esta partida, com os tempos de reflexão, em um arquivo .torre.json",
+  "returnToLive": "Voltar à posição atual",
+  "seeResult": "Ver resultado",
+  "rematch": "Revanche",
+  "confirmResign": "Sim, abandonar",
+  "keepPlaying": "Continuar jogando",
+  "resign": "Abandonar",
+  "settings": "Configurações da partida",
+  "settingsOpponent": "Adversário e peças",
+  "settingsStrength": "Força e peças",
+  "opponentStrength": "Força do adversário",
+  "newGame": "Começar nova partida",
+  "engineUnavailable": "Motor indisponível",
+  "botCouldNotReply": "{{name}} não conseguiu responder. ",
+  "installStockfish": "Instale o Stockfish para jogar. ",
+  "retry": "Tentar de novo",
+  "botPhases": "Abertura / meio-jogo / final: {{ratings}}",
+  "copyPgn": "Copiar PGN",
+  "pgnCopied": "PGN copiado. Cole no Lichess, em um estudo ou em uma mensagem.",
+  "pgnCopyFailed": "Não foi possível copiar o PGN. Seu navegador bloqueou a área de transferência.",
+  "leave": "Sair da partida",
+  "leaveNote": "Você ainda não fez nenhum lance, então esta partida não conta."
+ },
+ "result": {
+  "won": "Você venceu!",
+  "draw": "Empate. Boa resistência.",
+  "resigned": "Você abandonou",
+  "botWon": "{{name}} levou esta",
+  "coachWin": "É assim que se faz! A análise mostra seus melhores lances.",
+  "coachDraw": "Meio ponto também é ponto. A análise mostra onde a vitória estava escondida.",
+  "coachResigned": "Abandonar faz parte. A análise mostra onde a partida escapou.",
+  "coachLoss": "Essa foi dura. A análise mostra o momento em que o jogo virou.",
+  "close": "Fechar resultado",
+  "newBest": "Novo recorde contra {{name}}!",
+  "awardsLabel": "Conquistas obtidas",
+  "newAwards": "Novas conquistas",
+  "awardUnlocked": "Conquista desbloqueada",
+  "tierReached": "Nível {{tier}} alcançado",
+  "rematch": "Revanche",
+  "review": "Analisar a partida",
+  "anotherOpponent": "Outro adversário",
+  "eventKept": "{{name}} fica com você depois do evento {{title}}: {{count}} de {{need}} para o brasão.",
+  "eventCrest": "Você ganhou o brasão do evento {{title}}!",
+  "goals": {
+   "last": "Aguente {{moves}} lances ou não perca",
+   "avoid": "Não perca",
+   "win": "Vença a partida"
+  }
+ },
+ "lobby": {
+  "history": "Suas partidas contra {{name}}",
+  "finished": "Último resultado",
+  "playing": "Retomar partida",
+  "replace": "Uma nova partida substitui a que ficou inacabada neste aparelho.",
+  "untimed": "Sem relógio",
+  "label": "Escolha um bot de xadrez",
+  "title": "Bots",
+  "rosterCount": "{{total}} bots · {{shown}} na lista · {{stars}} estrelas ganhas",
+  "backToGame": "Voltar à partida",
+  "surprise": "Me surpreenda",
+  "trainBot": "Treinar um bot",
+  "categoriesLabel": "Categorias de bots",
+  "allCategories": "Todos",
+  "strengthLabel": "Força do bot",
+  "bands": {
+   "any": "Qualquer rating",
+   "below": "Abaixo de mim",
+   "near": "No meu nível",
+   "above": "Acima de mim"
+  },
+  "search": "Buscar bots",
+  "engineLevel": "motor · nível {{level}}",
+  "kindPreview": "{{kind}} · prévia",
+  "kindDesignPreview": "{{kind}} · prévia de design",
+  "bestStars": "Recorde: {{count}} de 3 estrelas",
+  "trainNewBot": "Treinar um novo bot",
+  "trainNewBotDetail": "Com uma parte das suas próprias partidas",
+  "noMatch": "Nenhum bot encontrado. Limpe a busca ou amplie a faixa de rating.",
+  "setupLabel": "Configurações do bot e da partida",
+  "close": "Fechar",
+  "trainingIntro": "Com uma parte das suas próprias partidas.",
+  "trainingSource_one": "Sua coleção <strong>{{count}} partida</strong>",
+  "trainingSource_other": "Sua coleção <strong>{{count}} partidas</strong>",
+  "trainingNote": "O treino de bots pessoais faz parte deste design. Ainda não há um motor de treino conectado.",
+  "trainingNotConnected": "Treino indisponível",
+  "playStockfishInstead": "Jogar contra o Stockfish",
+  "yourBest": "Seu recorde",
+  "stockfishInstalled": "Stockfish 18 · instalado neste computador",
+  "stockfishUnavailable": "Stockfish indisponível",
+  "styles": {
+   "aggression": "Agressividade",
+   "accuracy": "Precisão",
+   "endgame": "Final"
+  },
+  "notes": {
+   "engine": "Força ajustável · sem rating próprio",
+   "character": "Stockfish jogando com rating {{elo}}",
+   "characterSlips": "Stockfish jogando com rating {{elo}}, com um deslize de vez em quando",
+   "preview": "Estilo e rating ilustrativos · ainda sem treino"
+  },
+  "gameSetup": "Opções da partida",
+  "engineStrength": "Força do motor",
+  "level": "Nível {{level}}",
+  "timeControl": "Ritmo de jogo",
+  "timedNotConnected": "Partidas com relógio ainda não estão disponíveis",
+  "opening": "Abertura",
+  "openings": {
+   "none": "Sem livro",
+   "repertoire": "Repertório",
+   "drill": "Treinar uma linha"
+  },
+  "openingNotConnected": "A escolha da abertura ainda não está disponível",
+  "playAs": "Jogar de",
+  "sides": {
+   "White": "Brancas",
+   "Black": "Pretas",
+   "Random": "Sorteio"
+  },
+  "coachCommentary": "Comentários do treinador",
+  "notConnected": "Indisponível",
+  "ladder": "Conta para a classificação",
+  "unrated": "Sem rating",
+  "installStockfish": "Instale o Stockfish para começar uma partida.",
+  "designPreview": "Este bot é só uma prévia. Escolha um personagem ou o Stockfish 18 para jogar.",
+  "start": "Começar partida",
+  "previewOnly": "Só prévia",
+  "startSummary": "∞ · sem livro · {{side}}",
+  "chooseStockfish": "Escolher o Stockfish 18",
+  "coachOnNote": "O Rooky joga perto do seu rating, definido quando a partida começa. Ele fala quando algo importa, dá dicas quando você pede, avisa antes de um erro e deixa você voltar lances. Partidas de treino: sem estrelas.",
+  "strengthByPhase": "Força",
+  "sameStrength": "{{elo}} na partida toda",
+  "perPhase": "Ajustar cada fase",
+  "phases": {
+   "opening": "Abertura",
+   "middlegame": "Meio-jogo",
+   "endgame": "Final"
+  },
+  "perPhaseNote": "O bot joga cada fase com o rating que você definir e nunca muda isso por conta própria."
+ },
+ "legend": {
+  "kind_one": "lenda · {{games}} partida",
+  "kind_other": "lenda · {{games}} partidas",
+  "desc": "Abre com os lances que {{name}} jogou de verdade, tirados das próprias partidas na proporção em que apareciam. Quando o jogo sai das posições dessas partidas, o Stockfish continua com o rating do auge: {{elo}}.",
+  "descUnrated": "Abre com os lances que {{name}} jogou de verdade, tirados das próprias partidas na proporção em que apareciam. Quando o jogo sai das posições dessas partidas, o Stockfish continua com {{elo}}, já que naquela época não existia rating.",
+  "peak": "auge {{elo}}",
+  "preRating": "antes do rating",
+  "note": "Os primeiros 20 lances de cada partida formam o livro. Depois dele, o Stockfish joga com {{elo}}.",
+  "wins": "Vitórias",
+  "draws": "Empates",
+  "losses": "Derrotas",
+  "favourite": "De brancas:",
+  "reading_one": "Lendo {{games}} partida…",
+  "reading_other": "Lendo {{games}} partidas…",
+  "unreadable": "Não foi possível ler as partidas.",
+  "fromGame": "{{name}} jogou isto em {{count}} de {{total}} partidas a partir daqui, uma delas contra {{opponent}} ({{year}}).",
+  "outOfBook": "{{name}} nunca chegou a esta posição: daqui em diante, o Stockfish joga com {{elo}}."
+ },
+ "hall": {
+  "fetching": "Buscando as partidas das lendas… {{done}} de {{total}}",
+  "queued": "Partidas a caminho…",
+  "downloading": "Baixando…",
+  "getGames": "Baixar as partidas",
+  "eras": {
+   "romantic": {
+    "name": "A era romântica",
+    "years": "1750–1900 · cafés, gambitos e ataques ousados"
+   },
+   "golden": {
+    "name": "A era de ouro",
+    "years": "1900–1960 · grandes torneios e novas ideias"
+   },
+   "cold-war": {
+    "name": "A Guerra Fria",
+    "years": "1960–1995 · a escola soviética e seus rivais"
+   },
+   "modern": {
+    "name": "A era moderna",
+    "years": "1995–hoje · motores, preparação e a velocidade do online"
+   }
+  }
+ },
+ "coach": {
+  "ready": "Sua vez. Peça uma dica ou pergunte o que estou ameaçando.",
+  "looking": "O treinador está olhando seu lance…",
+  "hint": "Dica",
+  "whichPiece": "Qual peça?",
+  "showMove": "Mostrar o lance",
+  "threatButton": "O que você está ameaçando?",
+  "hideThreat": "Esconder a ameaça",
+  "takeBack": "Voltar lance",
+  "holdOn": "Calma, {{san}} é um erro.",
+  "thinkAgain": "Vou pensar de novo",
+  "playAnyway": "Jogar mesmo assim",
+  "practiceGame_one": "Partida de treino com o treinador (no máximo um lance desfeito). Não vale estrelas, mas conta para suas conquistas.",
+  "practiceGame_other": "Partida de treino com o treinador ({{count}} lances desfeitos). Não vale estrelas, mas conta para suas conquistas.",
+  "piece": "Mova esta peça: {{piece}}.",
+  "move": "O lance é {{san}}.",
+  "pieces": {
+   "pawn": "peão",
+   "knight": "cavalo",
+   "bishop": "bispo",
+   "rook": "torre",
+   "queen": "dama",
+   "king": "rei"
+  },
+  "nudge": {
+   "mate": "Tem um xeque-mate aqui. Olhe todos os xeques.",
+   "fork": "Uma das suas peças pode atacar duas coisas ao mesmo tempo.",
+   "free": "Tem algo de graça para capturar. Veja o que está sem defesa.",
+   "promotion": "Um peão está perto de virar dama.",
+   "general": "Antes de mover, olhe os xeques, as capturas e as ameaças, suas e do bot."
+  },
+  "threat": {
+   "none": "Não tenho nenhuma ameaça direta agora. A vez é sua.",
+   "mate": "Estou ameaçando xeque-mate com {{san}}!",
+   "fork": "Estou ameaçando um garfo com {{san}}.",
+   "material": "Estou ameaçando {{san}}, e isso ganha material."
+  },
+  "hello": "Oi, eu sou o Rooky. Vou jogar com você e avisar quando algo importar. Peça uma dica quando quiser.",
+  "myMove": "Minha vez. Deixa eu pensar…",
+  "unasked": {
+   "threat": "Cuidado: tenho uma ameaça. Consegue descobrir qual é antes de mover?",
+   "mate": "Tem um xeque-mate para você no tabuleiro. Olhe todos os xeques.",
+   "chance": "Tem algo aqui para você ganhar. Olhe com calma."
+  }
+ },
+ "report": {
+  "loading": "Conferindo como {{name}} jogou…",
+  "title": "Como foi a partida",
+  "phase": "Fase",
+  "you": "Você",
+  "setTo": "Rating do bot",
+  "rating": "Você jogou como ~{{you}}, e {{name}} como ~{{bot}}.",
+  "ratingNote": "Uma estimativa só desta partida, arredondada de 50 em 50.",
+  "accuracyTip": "{{percent}}% de precisão",
+  "tooFew": "Poucos lances para avaliar",
+  "slipCount": {
+   "inaccuracy_one": "{{count}} imprecisão",
+   "inaccuracy_other": "{{count}} imprecisões",
+   "mistake_one": "{{count}} erro",
+   "mistake_other": "{{count}} erros",
+   "blunder_one": "{{count}} erro grave",
+   "blunder_other": "{{count}} erros graves"
+  },
+  "phases": {
+   "opening": "Abertura",
+   "middlegame": "Meio-jogo",
+   "endgame": "Final"
+  },
+  "steady": "{{name}} jogou todos os lances com {{elo}}. Um bot nunca fica mais forte durante a partida.",
+  "byPhase": "{{name}} jogou cada fase com o rating que você definiu e nunca mudou isso por conta própria.",
+  "slips_one": "{{name}} fez de propósito um lance mais fraco, o tipo de deslize de quem está começando.",
+  "slips_other": "{{name}} fez de propósito {{count}} lances mais fracos, o tipo de deslize de quem está começando.",
+  "lucky_one": "Um deles acabou sendo um bom lance: foi sorte, não um bot mais forte.",
+  "lucky_other": "{{count}} deles acabaram sendo bons lances: foi sorte, não um bot mais forte.",
+  "unlucky": "Nenhum deles deu certo.",
+  "retry": "Tentar de novo onde você errou ({{move}} {{san}}), com o treinador"
+ },
+ "drawRule": {
+  "stalemate": "Afogamento: quem tinha a vez não tinha nenhum lance legal e não estava em xeque. É empate, não vitória.",
+  "insufficientMaterial": "Material insuficiente: nenhum dos lados tem peças para dar xeque-mate.",
+  "threefoldRepetition": "A mesma posição apareceu três vezes, então a partida terminou empatada.",
+  "fivefoldRepetition": "A mesma posição apareceu cinco vezes, então a partida terminou empatada.",
+  "fiftyMoves": "Foram cinquenta lances de cada lado sem captura e sem mover peão, então a partida terminou empatada.",
+  "seventyfiveMoves": "Foram setenta e cinco lances de cada lado sem captura e sem mover peão, então a partida terminou empatada.",
+  "lesson": "Aprender as regras de empate"
+ },
+ "bots": {
+  "clock": {
+   "d": "dias",
+   "h": "horas",
+   "m": "min",
+   "s": "seg",
+   "spoken": "{{d}} dias, {{h}} horas, {{m}} minutos"
+  },
+  "groups": {
+   "season": "Eventos de temporada",
+   "country": "Países",
+   "theme": "Coleções",
+   "core": "Sempre aqui"
+  },
+  "home": {
+   "search": "Buscar em todos os bots",
+   "results_one": "{{count}} resultado para “{{query}}”",
+   "results_other": "{{count}} resultados para “{{query}}”",
+   "clear": "Limpar busca",
+   "noResults": "Ninguém com esse nome por aqui ainda.",
+   "matches": "Bons adversários para você",
+   "exact": "Exatamente no seu nível",
+   "above": "{{count}} acima de você",
+   "below": "{{count}} abaixo de você",
+   "world": "Pelo mundo",
+   "neighbour": "{{name}} veio da Venezuela",
+   "homeCrowd": "A turma da casa",
+   "themes": "Coleções",
+   "core": "Sempre aqui",
+   "tileCount": "{{count}} bots · {{won}} vencidos",
+   "tileEmpty": {
+    "legends": "Enfrente os grandes com as partidas deles",
+    "engines": "Do Random Mover ao Stockfish",
+    "yours": "Treinados com suas próprias partidas"
+   },
+   "abroad_one": "+ {{count}} brilhando lá fora",
+   "abroad_other": "+ {{count}} brilhando lá fora",
+   "more_one": "Mostrar mais {{count}}",
+   "more_other": "Mostrar mais {{count}}"
+  },
+  "events": {
+   "live": "No ar",
+   "ended": "Encerrado",
+   "inDays_one": "Em {{count}} dia",
+   "inDays_other": "Em {{count}} dias",
+   "characters_one": "{{count}} personagem",
+   "characters_other": "{{count}} personagens",
+   "keptOf": "Você ficou com {{count}} de {{total}}",
+   "liveKicker": "Evento de temporada · no ar agora",
+   "soonKicker": "Evento de temporada · em breve",
+   "endedKicker": "Evento de temporada · encerrado",
+   "blurbLive": "{{count}} personagens fantasiados, só até {{date}}. Vença {{need}} deles para ganhar o brasão.",
+   "blurbSoon": "{{count}} personagens fantasiados, chegando em {{date}}.",
+   "blurbEnded": "{{count}} personagens fantasiados. Os que você venceu ficam com você o ano todo.",
+   "leavesIn": "Termina em",
+   "arrivesIn": "Começa em",
+   "progress": "{{count}} de {{need}} vencidos para o brasão · {{total}} para jogar",
+   "lockedUntil": "{{count}} personagens · bloqueados até o evento começar",
+   "youKept": "Você ficou com {{count}} de {{total}}",
+   "returnsNote_one": "De volta em {{when}}. Você venceu {{count}} bot e pode jogar contra ele o ano todo.",
+   "returnsNote_other": "De volta em {{when}}. Você venceu {{count}} bots e pode jogar contra eles o ano todo.",
+   "play": "Jogar o evento",
+   "preview": "Dar uma olhada",
+   "seeAll": "Ver todos ({{count}})",
+   "liveMeta": "No ar · {{count}}/{{total}}",
+   "endedMeta": "Encerrado · {{count}} com você",
+   "arrivesMonth": "Chega em {{when}}"
+  },
+  "collection": {
+   "navLabel": "Coleções",
+   "allBots": "Todos os bots",
+   "pickerLabel": "Escolha uma coleção",
+   "pickerSearch": "Buscar uma coleção ou um país",
+   "sortLabel": "Ordem",
+   "sort": {
+    "easy": "Mais fáceis primeiro",
+    "near": "Perto do meu nível",
+    "hard": "Mais difíceis primeiro"
+   },
+   "hideBeaten": "Ocultar vencidos",
+   "count": "Mostrando {{shown}} de {{total}}",
+   "allBeaten": "Você já venceu todo mundo aqui. Desative “Ocultar vencidos” para jogar contra eles de novo.",
+   "beatenMeta": "{{count}} / {{total}} vencidos",
+   "beatenOf": "{{count}} de {{total}} vencidos",
+   "venezuelan": "Da Venezuela",
+   "kicker": {
+    "country": "Coleção de país",
+    "theme": "Coleção",
+    "core": "Sempre disponível"
+   },
+   "blurb": {
+    "country": "{{title}} em {{count}} personagens.",
+    "theme": "{{count}} personagens do mesmo ramo.",
+    "always": "A turma de sempre, da sua primeira partida à mais difícil. Eles nunca saem daqui.",
+    "legends": "Os grandes nomes do xadrez, com as aberturas que jogavam nas próprias partidas.",
+    "engines": "Puro cálculo, do Random Mover ao Stockfish.",
+    "yours": "Bots treinados com suas próprias partidas.",
+    "venezuela": "{{home}} em casa e {{abroad}} brilhando pelo mundo."
+   },
+   "neighbourNote": "{{name}} cresceu na Venezuela e hoje mora aqui: {{title}}.",
+   "from": "De {{from}}",
+   "neighbourMoved": "{{name}} saiu de {{from}}, na Venezuela, e está fazendo sucesso em {{to}}.",
+   "venezuelaNote_one": "{{count}} dos nossos está brilhando pelo mundo. Procure também no novo país.",
+   "venezuelaNote_other": "{{count}} dos nossos estão brilhando pelo mundo. Procure por eles também nos novos países.",
+   "movedFrom": "De {{from}}",
+   "movedTo": "hoje em {{to}}"
+  },
+  "panel": {
+   "plays": "Perfil",
+   "yourLevel": "Seu nível",
+   "vsYou": "{{diff}} vs. você",
+   "wearing": "Com fantasia do evento {{title}}",
+   "more": "Mais opções",
+   "playedBy": "{{name}} com fantasia"
+  },
+  "locked": {
+   "soon_one": "Chega em {{count}} dia",
+   "soon_other": "Chega em {{count}} dias",
+   "soonNote": "Volte quando o evento começar.",
+   "returns": "Volta em {{when}}",
+   "endedNote": "Você não venceu este personagem durante o evento."
+  }
+ },
+ "phone": {
+  "options": "Opções",
+  "darkTable": "Fundo escuro",
+  "done": "Pronto",
+  "review": "Analisar",
+  "new": "Nova",
+  "takeBack": "Desfazer",
+  "home": "Início",
+  "pickBot": "Escolha um bot",
+  "you": "Você · {{rating}}",
+  "search": "Buscar bots",
+  "collections": "Coleções",
+  "all": "Todos",
+  "event": "Evento",
+  "left": "Restam {{days}}d {{hours}}h",
+  "eventGoal_one": "Vença {{count}} deles para ganhar o brasão.",
+  "eventGoal_other": "Vença {{count}} deles para ganhar o brasão.",
+  "count_one": "{{count}} bot",
+  "count_other": "{{count}} bots",
+  "sort": {
+   "near": "No meu nível",
+   "easy": "Mais fáceis"
+  },
+  "beaten": "Vencido",
+  "diff": {
+   "easy": "Fácil",
+   "fair": "Parelho",
+   "hard": "Difícil",
+   "boss": "Chefe"
+  }
+ },
+ "chess960": "Xadrez960"
+}

@@ -200,14 +200,15 @@
   align-items: center;
   justify-content: center;
 }
-.result-goals li span {
+.result-goals li svg {
+  flex: none;
   color: $sand-300;
 }
 .result-goals li.earned {
   color: var(--ink);
   font-weight: 650;
 }
-.result-goals li.earned span {
+.result-goals li.earned svg {
   color: var(--brand-gold);
 }
 .result-best {
@@ -1124,8 +1125,8 @@
 }
 .welcome-languages {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   width: 100%;
 }
 .welcome-language {
@@ -1133,15 +1134,20 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 16px 14px 14px;
+  padding: 16px 2px 14px;
   border: 2px solid var(--line);
   border-radius: 14px;
   background: $neutral-50;
-  font: 800 #{$fs-lg} $font-sans;
+  font: 800 #{$fs-md} $font-sans;
   color: $sage-900;
   transition:
     transform 0.12s,
     border-color 0.12s;
+}
+@media (max-width: 360px) {
+  .welcome-language {
+    font-size: $fs-sm;
+  }
 }
 .welcome-language:hover {
   transform: translateY(-2px);
