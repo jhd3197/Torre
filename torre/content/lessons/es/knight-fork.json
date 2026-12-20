@@ -5,7 +5,7 @@
   {
    "id": "how-a-knight-attacks",
    "title": "Cómo ataca un caballo",
-   "text": "Un caballo en medio del tablero ataca ocho casillas, todas en forma de L. Sus ataques no pueden ser bloqueados, y ninguna otra pieza se mueve igual que él, así que un caballo puede atacar a una dama o torre sin ser atacado a su vez. Una horquilla es un movimiento que ataca a dos piezas a la vez.",
+   "text": "Un caballo en el centro del tablero ataca ocho casillas, todas en forma de L. Sus ataques no se pueden tapar, y ninguna otra pieza se mueve como él, así que un caballo puede atacar a una dama o a una torre sin que ellas lo ataquen a él. Una horquilla (también llamada doble) es una jugada que ataca dos piezas a la vez.",
    "narration": "Observa al caballo. Desde el medio del tablero ataca ocho casillas a la vez, todas con esa forma de L divertida, y nada puede bloquearlo. Cuando un solo movimiento de caballo ataca a dos piezas al mismo tiempo, eso se llama horquilla, y es uno de los trucos más fuertes en ajedrez."
   },
   {
@@ -30,12 +30,12 @@
    "question": "¿Por qué una horquilla que da jaque es especialmente fuerte?",
    "options": [
     {
-     "text": "El oponente debe responder al jaque, así que la otra pieza no puede ser salvada.",
-     "why": "El jaque le quita a tu oponente su elección. No tienen tiempo para mover, defender o contraatacar con la segunda pieza."
+     "text": "El rival debe responder al jaque, así que no puede salvar la otra pieza.",
+     "why": "El jaque le quita a tu rival la elección. No tiene tiempo para mover, defender o contraatacar con la segunda pieza."
     },
     {
      "text": "Un caballo que da jaque no puede ser capturado.",
-     "why": "Un caballo que da jaque puede ser capturado si algo lo ataca. La horquilla funciona por lo que el jaque fuerza."
+     "why": "Un caballo que da jaque puede ser capturado si algo lo ataca. La horquilla funciona por lo que el jaque obliga a hacer."
     },
     {
      "text": "Los jaques valen puntos extra",

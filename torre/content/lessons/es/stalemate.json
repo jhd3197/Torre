@@ -1,31 +1,31 @@
 {
  "title": "Ahogado",
- "summary": "Si tu oponente no tiene movimientos legales y no está en jaque, el juego termina en empate. Aprende a evitar esta trampa cuando estés ganando.",
+ "summary": "Si tu rival no tiene jugadas legales y no está en jaque, la partida termina en tablas. Aprende a evitar esta trampa cuando vas ganando.",
  "unit": "Reglas del juego",
  "steps": [
   {
    "id": "no-legal-moves",
-   "title": "Sin movimientos, sin jaque",
-   "text": "Es el turno de las negras. El rey no está en jaque, pero cada casilla a la que podría ir está atacada por la dama, y las negras no tienen otras piezas. Cuando el bando que debe mover no tiene un movimiento legal y no está en jaque, es ahogado, y el juego termina en empate.",
+   "title": "Sin jugadas y sin jaque",
+   "text": "Es el turno de las negras. El rey no está en jaque, pero la dama ataca todas las casillas a las que podría ir, y las negras no tienen otras piezas. Cuando el bando que debe mover no tiene jugadas legales y no está en jaque, es ahogado, y la partida termina en tablas.",
    "narration": "El rey negro no está en jaque, pero no tiene a dónde ir ni otra pieza para mover. Eso es ahogado, y es un empate. Toda la ventaja extra de las blancas, desperdiciada."
   },
   {
    "id": "the-winners-trap",
    "title": "La trampa del ganador",
-   "text": "El ahogado suele ocurrir al jugador que está ganando. Con una dama contra un rey solo, es tentador apretar al rey cada vez más. Aquí, la dama a f7 parece fuerte, pero las negras no tendrían ningún movimiento. Antes de cada movimiento, pregúntate: ¿mi oponente todavía tendrá un movimiento legal?",
+   "text": "El ahogado suele ocurrirle al jugador que va ganando. Con una dama contra un rey solo, es tentador apretar al rey cada vez más. Aquí, la dama a f7 parece fuerte, pero las negras no tendrían ninguna jugada. Antes de cada jugada, pregúntate: ¿mi rival todavía tendrá una jugada legal?",
    "narration": "El ahogado es una trampa para el ganador. Aquí, la dama a f7 parece una gran presión, pero deja a las negras sin movimientos. Siempre verifica que tu oponente aún pueda mover."
   },
   {
    "id": "leave-a-square",
    "title": "Dale al rey una casilla",
-   "prompt": "¡No provoques el ahogado! Acerca tu rey mientras le dejas un movimiento a las negras, luego intenta el jaque mate.",
+   "prompt": "¡No lo ahogues! Acerca tu rey dejándoles una jugada a las negras, y luego busca el jaque mate.",
    "hint": "Usa tu rey, no el dama. Encuentra un movimiento de rey que deje g8 libre para los negras y te prepare para proteger a la dama.",
-   "success": "El rey a f6 dejó un movimiento para los negras, a g8. Entonces el dama aterrizó en g7, protegida por tu rey: jaque mate.",
+   "success": "El rey a f6 les dejó una jugada a las negras, a g8. Entonces la dama llegó a g7, protegida por tu rey: jaque mate.",
    "narration": "Tu dama ya ha encerrado al rey. Ahora acerca tu propio rey, pero asegúrate de que el rey negro todavía tenga una casilla a la que moverse. Luego termina con jaque mate."
   },
   {
    "id": "other-corner",
-   "title": "La misma idea, en la otra esquina.",
+   "title": "La misma idea, en la otra esquina",
    "prompt": "Jaque mate en dos movimientos sin ahogar a tu oponente.",
    "hint": "La dama a b6 sería un ahogado. Avanza tu rey en su lugar, y deja que el rey negro tenga un movimiento disponible.",
    "success": "El rey a b6 dejó al rey negro solo b8, y luego la dama dio jaque mate en la última fila.",
@@ -34,19 +34,19 @@
   {
    "id": "stalemate-quiz",
    "title": "Revisión rápida",
-   "question": "Es el turno de Negro. Negro no está en jaque pero no tiene ningún movimiento legal. ¿Qué sucede?",
+   "question": "Es el turno de las negras. No están en jaque, pero no tienen ninguna jugada legal. ¿Qué sucede?",
    "options": [
     {
-     "text": "El juego es empate.",
-     "why": "Eso es ahogado. Ninguno de los lados gana, sin importar cuánto material tenga un lado."
+     "text": "La partida termina en tablas.",
+     "why": "Eso es ahogado. Nadie gana, sin importar cuánto material tenga cada bando."
     },
     {
-     "text": "Blanco gana.",
-     "why": "Solo el jaque mate gana. Sin jaque, no tener movimientos es un empate."
+     "text": "Ganan las blancas.",
+     "why": "Solo el jaque mate gana. Sin jaque, no tener jugadas es tablas."
     },
     {
-     "text": "Negro pierde un turno.",
-     "why": "No se puede evitar nada en el ajedrez. Si no tienes movimientos legales y no hay jaque, el juego termina en empate."
+     "text": "Las negras pierden el turno.",
+     "why": "En ajedrez no se puede pasar. Si no tienes jugadas legales y no hay jaque, la partida termina en tablas."
     }
    ],
    "narration": "Última pregunta. Las negras no están en jaque, pero no pueden mover nada. ¿Cuál es el resultado?"

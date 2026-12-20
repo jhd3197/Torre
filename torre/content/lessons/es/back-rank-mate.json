@@ -1,6 +1,6 @@
 {
  "title": "Mate del pasillo",
- "summary": "Un rey enrocado detrás de tres peones sin mover puede ser mateado por una sola torre. Aprende a ejecutarlo y a evitarlo.",
+ "summary": "Un rey enrocado detrás de tres peones sin mover puede recibir mate de una sola torre. Aprende a darlo y a evitarlo.",
  "steps": [
   {
    "id": "trapped-king",
@@ -19,24 +19,24 @@
   {
    "id": "remove-the-guard",
    "title": "Elimina la defensa",
-   "prompt": "La torre negra defiende la última fila. Atrae su atención y luego mate.",
+   "prompt": "La torre negra defiende la última fila. Desvíala y luego da mate.",
    "hint": "Sacrifica la dama en b8. La torre tiene que tomar, y tu propia torre la sigue.",
-   "success": "Qb8+ fuerza a Rxb8, y luego sigue Rxb8#. Sacrificar a la dama es barato cuando lleva al mate.",
+   "success": "Qb8+ fuerza a Rxb8, y luego sigue Rxb8#. Sacrificar la dama sale barato cuando lleva al mate.",
    "narration": "Esta vez, la torre de las negras está protegiendo la última fila, así que la atraemos. ¡Sacrifica tu dama en b8! La torre tiene que tomarla, y entonces tu propia torre aterriza en b8 con jaque mate. Regalar la dama es una ganga cuando termina el juego."
   },
   {
    "id": "make-luft",
    "title": "Darle aire al rey",
-   "text": "Aquí, las negras jugaron ...h6 en algún momento. Sigue los pasos del ejemplo: Rd8+ ya no es mate, porque el rey escapa a h7. El cuadro de escape se llama luft (alemán para aire). Un movimiento de peón tranquilo con anticipación elimina el peligro.",
+   "text": "Aquí, las negras jugaron ...h6 en algún momento. Sigue los pasos del ejemplo: Rd8+ ya no es mate, porque el rey escapa a h7. Esa casilla de escape se llama luft (aire, en alemán). Una tranquila jugada de peón a tiempo elimina el peligro.",
    "narration": "Ahora veamos la defensa. Las negras empujaron el peón de h, creando un pequeño cuadro de escape en h7. Lo llamamos luft, la palabra alemana para aire. Torre a d8, ¡jaque! [move] Pero ya no es mate, porque el rey simplemente se escapa a h7. [move]"
   },
   {
    "id": "your-own-king",
    "title": "Tu propio rey",
-   "question": "Tu rey está en g1 detrás de los peones en f2, g2 y h2, las piezas pesadas están siendo intercambiadas y tu oponente todavía tiene una torre. ¿Qué precaución sería sensata cuando tienes un movimiento libre?",
+   "question": "Tu rey está en g1 detrás de los peones en f2, g2 y h2, se están cambiando las piezas pesadas y tu rival todavía tiene una torre. ¿Qué precaución conviene tomar cuando tienes una jugada libre?",
    "options": [
     {
-     "text": "Juega h3 (o g3) para darle al rey un cuadro de escape",
+     "text": "Jugar h3 (o g3) para darle al rey una casilla de escape",
      "why": "Un tiempo ahora significa que un jaque en la última fila más tarde es solo un jaque."
     },
     {

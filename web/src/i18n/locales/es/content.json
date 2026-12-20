@@ -1949,12 +1949,12 @@
    "win": "¡Meia-lua! ¿No la viste venir?"
   },
   "jaspal-gill": {
-   "desc": "Captura el momento en que tus piezas se alinean para un pincho.",
+   "desc": "Captura el momento en que tus piezas se alinean para una enfilada.",
    "hello": "¡Sat sri akal! Sonríe.",
    "kind": "fotógrafo · India",
    "lose": "Fuera de foco.",
    "tags": [
-    "pinchos",
+    "enfiladas",
     "ojo agudo"
    ],
    "win": "¡Capturado!"
@@ -6068,7 +6068,7 @@
    "title": "El Tablero Silencioso"
   },
   "tricks-of-the-trade": {
-   "tagline": "Horquillas, clavadas y pinchos: los atajos para ganar material.",
+   "tagline": "Horquillas, clavadas y enfiladas: los atajos para ganar material.",
    "title": "Trucos del Oficio"
   }
  },

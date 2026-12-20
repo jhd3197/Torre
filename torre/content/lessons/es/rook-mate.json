@@ -1,6 +1,6 @@
 {
  "title": "Mate con rey y torre",
- "summary": "Una torre puede dar mate a un rey solo, con la ayuda de tu rey. ¡Acota al rey, empújalo hacia el borde y enfréntalo con tu rey!",
+ "summary": "Una torre puede dar mate a un rey solo con la ayuda de tu rey: encierra al rey, empújalo al borde y enfréntalo con el tuyo.",
  "unit": "Mates básicos",
  "steps": [
   {
@@ -12,15 +12,15 @@
   {
    "id": "face-to-face",
    "title": "Cara a cara",
-   "prompt": "Los reyes se enfrentan. Jaque mate en un movimiento.",
+   "prompt": "Los reyes están frente a frente. Jaque mate en una jugada.",
    "hint": "Tu rey ya protege la d7, la e7 y la f7. Da jaque a lo largo de la última fila.",
    "success": "Torre a a8 es mate. La torre cubre toda la octava fila y tu rey cubre la séptima.",
    "narration": "Mira a los dos reyes, enfrentados con un espacio entre ellos. Eso se llama oposición. Tu rey guarda la séptima fila, así que un jaque con la torre en la última fila es jaque mate."
   },
   {
    "id": "take-the-opposition",
-   "title": "Entra en la oposición",
-   "prompt": "Mate en dos movimientos. Mueve tu rey primero.",
+   "title": "Toma la oposición",
+   "prompt": "Mate en dos jugadas. Mueve primero tu rey.",
    "hint": "La torre ya mantiene al rey alejado de la columna g. Coloca tu rey donde el rey negro tendrá que enfrentarla.",
    "success": "Rey a e6 deja al rey negro solo e8, justo delante de tu rey. Entonces la torre a g8 es mate.",
    "narration": "La torre en la columna g ya bloquea un lado. Avanza tu rey a e6. El rey negro tiene solo una casilla disponible, e8, lo que lo pone cara a cara con tu rey, y la torre termina el trabajo."
@@ -28,15 +28,15 @@
   {
    "id": "waiting-move",
    "title": "La jugada de espera",
-   "prompt": "Mate en dos. Usa la torre para quitar casillas para que el rey tenga que avanzar hacia la oposición.",
+   "prompt": "Mate en dos. Usa la torre para quitarle casillas, de modo que el rey tenga que ponerse en oposición.",
    "hint": "Cubre la columna d. Entonces la única jugada del rey es hacia tu rey.",
-   "success": "La torre a d4 toma d7 y d8. La única jugada disponible es rey a f8, enfrentando a tu rey, y la torre a d8 es mate.",
+   "success": "Torre a d4 quita d7 y d8. La única jugada que queda es rey a f8, frente a tu rey, y torre a d8 es mate.",
    "narration": "A veces no das jaque en absoluto. Desliza la torre a la columna d y simplemente espera. El rey negro se ve forzado a moverse a f8, directamente a la oposición, y la torre cae a la última fila para dar mate."
   },
   {
    "id": "when-to-check",
    "title": "¿Cuándo funciona el jaque?",
-   "question": "El rey negro está en la última fila y tu torre puede dar jaque a lo largo de ella. ¿Cuándo es ese jaque jaque mate?",
+   "question": "El rey negro está en la última fila y tu torre puede dar jaque por ella. ¿Cuándo es jaque mate?",
    "options": [
     {
      "text": "Cuando tu rey está directamente delante del rey negro, separado una casilla",

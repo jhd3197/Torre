@@ -10,9 +10,9 @@
   "unit": "clavadas"
  },
  "skewer": {
-  "title": "Pincho",
+  "title": "Enfilada",
   "description": "Golpea una pieza grande y gana la que está detrás",
-  "unit": "pinchos"
+  "unit": "enfiladas"
  },
  "checkmate": {
   "title": "Jaque mate",
