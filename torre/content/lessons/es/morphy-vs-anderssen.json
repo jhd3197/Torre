@@ -56,13 +56,13 @@
     {
      "prompt": "Las negras acaban de capturar tu alfil. Encuentra la jugada que termina el juego.",
      "hint": "Tu torre en f1 tiene una columna abierta hasta la séptima fila.",
-     "why": "1. \"19.Rf7+! La torre da jaque a lo largo de la séptima fila. Cuando el rey se mueve, la dama blanca captura la torre en a8. Anderssen renunció.\""
+     "why": "19.Rf7+! La torre da jaque por la séptima fila. Cuando el rey se mueva, la dama blanca tomará la torre de a8. Anderssen abandonó."
     }
    ]
   },
   {
    "id": "the-lesson",
-   "title": "Primero desarrolla, luego abre líneas.",
+   "title": "Primero desarrolla, luego abre líneas",
    "text": "Mira la posición final: ambas torres negras siguen en sus casillas de salida, y el rey negro nunca encontró refugio. Morphy sacrificó un caballo y un alfil para abrir líneas, y funcionó porque sus piezas estaban fuera y las de Anderssen no. Abre la posición cuando estás por delante en desarrollo, no antes.",
    "narration": "Ambas torres negras nunca se movieron, y el rey negro nunca encontró un hogar. Morphy abrió líneas porque sus piezas estaban listas y las de Anderssen no."
   },
@@ -72,15 +72,15 @@
    "question": "¿Por qué los sacrificios de Morphy funcionaron contra Anderssen?",
    "options": [
     {
-     "text": "Sus piezas estaban fuera y el rey negro estaba atrapado en el centro, así que abrir líneas ayudó sólo a las Blancas.",
+     "text": "Sus piezas estaban fuera y el rey negro estaba atrapado en el centro, así que abrir líneas solo ayudaba a las blancas",
      "why": "Correcto. Abrir líneas es bueno para el bando cuyas piezas pueden aprovecharlas."
     },
     {
-     "text": "Anderssen no conocía el Gambito de Rey.",
+     "text": "Anderssen no conocía el Gambito de Rey",
      "why": "Anderssen jugó el Gambito de Rey él mismo y lo conocía bien. El problema era su posición, no su conocimiento."
     },
     {
-     "text": "Morphy tuvo más material durante todo el juego.",
+     "text": "Morphy tuvo más material durante toda la partida",
      "why": "No. Morphy entregó material para abrir líneas, y lo recuperó con creces."
     }
    ],

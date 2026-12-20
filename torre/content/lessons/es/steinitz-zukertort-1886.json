@@ -1,13 +1,13 @@
 {
  "title": "Steinitz, el primer campeón del mundo",
- "summary": "1886: en la primera partida oficial por el campeonato mundial, Steinitz bloquea un peón aislado y poco a poco presiona a Zukertort.",
+ "summary": "1886: en el primer match oficial por el campeonato del mundo, Steinitz bloquea un peón aislado y poco a poco asfixia a Zukertort.",
  "unit": "Wilhelm Steinitz",
  "steps": [
   {
    "id": "the-first-title-match",
-   "title": "La primera partida por el título",
-   "text": "En 1886, Wilhelm Steinitz y Johannes Zukertort jugaron una partida en los Estados Unidos que cuenta como el primer campeonato mundial oficial. Steinitz la ganó y se convirtió en el primer campeón del mundo. Él enseñó algo nuevo: antes de atacar, recolecta pequeñas ventajas, como un peón débil o una casilla fuerte. En esta partida él tiene las piezas negras. Tú juegas de su lado.",
-   "narration": "1886, la primera partida oficial por el campeonato mundial. Wilhelm Steinitz creía en las pequeñas ventajas: un peón débil aquí, una casilla fuerte allá. Míralas acumularse. Tú juegas con las negras, como Steinitz."
+   "title": "El primer match por el título",
+   "text": "En 1886, Wilhelm Steinitz y Johannes Zukertort jugaron en los Estados Unidos un match que cuenta como el primer campeonato mundial oficial. Steinitz lo ganó y se convirtió en el primer campeón del mundo. Enseñó algo nuevo: antes de atacar, acumula pequeñas ventajas, como un peón débil o una casilla fuerte. En esta partida lleva las negras. Tú juegas con sus piezas.",
+   "narration": "1886, el primer match oficial por el campeonato del mundo. Wilhelm Steinitz creía en las pequeñas ventajas: un peón débil aquí, una casilla fuerte allá. Míralas sumarse. Tú juegas con las negras, como Steinitz."
   },
   {
    "id": "the-game",
@@ -39,7 +39,7 @@
      "text": "33.c5: Blancas empuja un peón para atacar a la dama. Parece fuerte, pero hay una táctica."
     },
     {
-     "text": "38...Qxe4: Negras tienen ventaja de material, el caballo de blancas en d1 está atado, y Zukertort renunció."
+     "text": "38...Qxe4: las negras tienen ventaja material, el caballo blanco de d1 está atado, y Zukertort abandonó."
     }
    ],
    "narration": "Blancas termina con un peón solitario en d4. Steinitz lo bloquea, lo presiona y espera su oportunidad. Encuentra sus movimientos clave.",
@@ -52,23 +52,23 @@
     {
      "prompt": "La torre de Zukertort ha llegado a g6. Encuentra una casilla central fuerte para tu alfil.",
      "hint": "Busca una casilla donde el alfil ataque a la dama blanca y esté protegido por un peón.",
-     "why": "1. \"31...Be4!: El alfil ataca a la dama en d3 y ocupa una excelente casilla central, protegida por el peón f5. El ataque de blancas se agota.\""
+     "why": "31...Be4! El alfil ataca a la dama en d3 y ocupa una excelente casilla central, protegida por el peón de f5. El ataque de las blancas se queda sin fuerza."
     },
     {
-     "prompt": "2. \"33.c5 ataca a tu dama. No la muevas. Encuentra algo más fuerte.\"",
-     "hint": "Si el peón de dama blanca captura en c5, ¿qué ve tu dama por la columna 'd'?",
-     "why": "4. \"33...¡Rxc5! El peón en d4 no puede recapturar: está clavado, porque después de que el peón capture, la dama capturaría la torre en d2. Steinitz gana el peón que había estado presionando todo el juego.\""
+     "prompt": "33.c5 ataca a tu dama. No la muevas. Encuentra algo más fuerte.",
+     "hint": "Si el peón d blanco captura en c5, ¿qué ve tu dama por la columna d?",
+     "why": "33...Rxc5! El peón de d4 no puede retomar: está clavado, porque si el peón captura, la dama tomaría la torre de d2. Steinitz gana el peón que había presionado toda la partida."
     },
     {
-     "prompt": "Blanco capturó en e6. Tu la torre puede unirse al ataque con jaque. ¿Cómo?",
+     "prompt": "Las blancas tomaron en e6. Tu torre puede sumarse al ataque con jaque. ¿Cómo?",
      "hint": "La última fila de blancas no tiene defensores.",
-     "why": "34...¡Rc1+! La torre invade con jaque, y el caballo tiene que bloquear en d1, donde se queda atascado."
+     "why": "34...Rc1+! La torre invade con jaque, y el caballo tiene que interponerse en d1, donde se queda atascado."
     }
    ]
   },
   {
    "id": "the-lesson",
-   "title": "Pequeñas ventajas se acumulan.",
+   "title": "Las pequeñas ventajas se suman",
    "text": "Steinitz nunca atacó al rey a toda prisa en este juego. Bloqueó el peón solitario con un caballo, intercambió piezas y siguió presionando hasta que los peones blancos se agrietaron. Esa era su gran idea: acumular pequeñas ventajas, y las tácticas ganadoras aparecerán por sí solas.",
    "narration": "Sin ataque salvaje. Steinitz bloqueó el peón débil, siguió presionando y las tácticas surgieron por sí solas. Así es como jugó el primer campeón del mundo."
   },
@@ -86,7 +86,7 @@
      "why": "Demasiado pasivo. Desde d8, la pieza no hace nada para detener al peón ni para usar la casilla al frente."
     },
     {
-     "text": "En cualquier lugar, siempre y cuando ataque al rey.",
+     "text": "En cualquier lugar, siempre que ataque al rey",
      "why": "Steinitz enseñó lo contrario: trabaja primero en las debilidades y ataca después."
     }
    ],
