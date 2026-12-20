@@ -80,6 +80,16 @@ def message(text, lang):
     return text
 
 
+def opening_name(name, lang, table=None):
+    """An opening's name in `lang`, part by part: "Sicilian Defense: Najdorf Variation" -> "Defensa Siciliana:
+    Variante Najdorf". The English name stays the key everywhere; content/<lang>/openings.json maps each
+    part (tools/opening_names.py writes it), and a part it does not know stays English."""
+    if not isinstance(name, str) or lang == DEFAULT:
+        return name
+    known = content(lang, 'openings') if table is None else table
+    return ''.join(known.get(part, part) if i % 2 == 0 else part for i, part in enumerate(re.split(r'(: |, )', name)))
+
+
 def entry(lang, name, key, field, fallback):
     """One translated field of a keyed item (a theme's title...), or the English fallback."""
     value = content(lang, name).get(key, {}).get(field) if lang != DEFAULT else None

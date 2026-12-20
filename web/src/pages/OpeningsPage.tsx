@@ -9,6 +9,7 @@ import { ChessBoard } from '../components/ChessBoard';
 import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
+import { openingName } from '../lib/openingNames';
 import { START_FEN, relativeTime } from '../lib/format';
 import { useToast } from '../state/AppData';
 import type { Color } from '../types';
@@ -173,7 +174,7 @@ export function OpeningsPage() {
         <aside className="train-panel" aria-live="polite">
           <p className="train-source">
             {card.line.length ? t('source.after', { line: sanText(numbered(card.line)) }) : t('source.start')}
-            {card.opening ? ` · ${card.opening}` : ''}
+            {card.opening ? ` · ${openingName(card.opening)}` : ''}
           </p>
           {!answer ? (
             <p className="train-prompt">

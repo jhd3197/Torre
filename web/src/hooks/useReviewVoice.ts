@@ -8,6 +8,7 @@ import { reviewVoice } from '../lib/settings';
 import { captureOf, clockEventOf, evalEventOf, hangsOf, openingFamily, reviewLines, sacrificeOf, themeOf, type MoveReview } from '../lib/commentary';
 import { startPly } from '../lib/format';
 import { gradeOf } from '../lib/grades';
+import { openingName } from '../lib/openingNames';
 import type { AnalyzedMove, BoardState, Grade, Move } from '../types';
 
 const COSTLY: Grade[] = ['miss', 'mistake', 'blunder'];
@@ -90,7 +91,7 @@ export function useReviewVoice({ enabled, initialFen, moves, cursor, judgments, 
       clockEvent: clockEventOf(played.clock, cursor >= 3 ? moves[cursor - 3].clock : startClock),
       bestSan: top && top.uci[0] !== played.uci ? top.moves[0] : null,
       missedMate: mate && !kept ? mate : null,
-      opening: opening && opening.ply === cursor ? openingFamily(opening.name) : null,
+      opening: opening && opening.ply === cursor ? openingFamily(openingName(opening.name)) : null,
       outOfBook: cursor === outOfBook,
       thinkSeconds: thinkTimes?.[cursor - 1] ?? null, longThink,
     };

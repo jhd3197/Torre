@@ -28,13 +28,20 @@ export const NAMESPACES = Object.keys(loaders)
 /** The namespace too big to load up front; see requireContent. */
 const CONTENT_NS = 'content';
 
+/** Opening names, part by part ("Najdorf Variation" → "Variante Najdorf"): not UI strings but
+ * torre/content/<lang>/openings.json, which torre/tools/opening_names.py writes and the Python reads
+ * too. English has no file: the names are English. Loaded on demand; see requireOpeningNames. */
+export const OPENING_NAMES_NS = 'openingNames';
+const openingLoaders = import.meta.glob<Record<string, string>>('../../../torre/content/*/openings.json', { import: 'default' });
+
 const lazyLocales: BackendModule = {
   type: 'backend',
   init() { /* nothing to configure */ },
   read(lng: string, ns: string, callback: ReadCallback) {
-    const load = loaders[`./locales/${lng}/${ns}.json`];
+    const openings = ns === OPENING_NAMES_NS;
+    const load = openings ? openingLoaders[`../../../torre/content/${lng}/openings.json`] : loaders[`./locales/${lng}/${ns}.json`];
     if (!load) { callback(null, {}); return; }
-    load().then(data => callback(null, lng === 'pt' ? pluralZero(data) : data), (error: Error) => callback(error, false));
+    load().then(data => callback(null, lng === 'pt' && !openings ? pluralZero(data) : data), (error: Error) => callback(error, false));
   },
 };
 
@@ -85,6 +92,14 @@ let contentLoading: Promise<unknown> | null = null;
 export function requireContent(): Promise<unknown> {
   contentLoading ??= i18nReady.then(() => i18n.loadNamespaces(CONTENT_NS));
   return contentLoading;
+}
+
+let openingNamesLoading: Promise<unknown> | null = null;
+
+/** Start loading the opening names (idempotent); like the content namespace, they then follow language switches. */
+export function requireOpeningNames(): Promise<unknown> {
+  openingNamesLoading ??= i18nReady.then(() => i18n.loadNamespaces(OPENING_NAMES_NS));
+  return openingNamesLoading;
 }
 
 /** Resolves when the content namespace is loaded, if anything has asked for it; otherwise at once. */

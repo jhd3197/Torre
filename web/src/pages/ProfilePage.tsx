@@ -10,6 +10,7 @@ import { usePhone } from '../hooks/usePhone';
 import { FlameIcon } from '../components/story/Streak';
 import { ALL_BOTS, botPicture } from '../data/bots';
 import { botCollections } from '../data/collections';
+import { openingName } from '../lib/openingNames';
 import { api } from '../lib/api';
 import { badgeImage, progress, TIER_NAMES, type Award } from '../lib/awards';
 import { loadEvents } from '../lib/events';
@@ -321,7 +322,7 @@ function Openings({ insights }: { insights: InsightsData }) {
               <span className={`profile-side is-${o.color === 'black' ? 'black' : 'white'}`}
                 title={o.color === 'black' ? t('openings.black') : t('openings.white')} />
               <span className="profile-row-text">
-                <strong>{o.name}</strong>
+                <strong>{openingName(o.name)}</strong>
                 <small>{t('openings.games', { count: o.games, value: formatNumber(o.games) })}</small>
               </span>
               <span className="profile-meter" aria-hidden="true">

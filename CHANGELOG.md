@@ -13,7 +13,12 @@ the GitHub release's notes.
   and moves use Brazilian piece letters (R, D, T, B, C) on the board, in move lists and in
   lessons. You can type an opening line with those letters too. The coach speaks with your
   browser's Portuguese voice for now; there is no recorded voice to download yet. Opening names
-  in game reviews stay in English, as they do in Spanish.
+  are in Portuguese too.
+- **Read opening names in Spanish and Portuguese.** Game reviews, Insights, Profile, opening
+  drills, the Arena and the coach now say "Defensa Siciliana: Variante Najdorf" or "Defesa
+  Siciliana: Variante Najdorf" instead of the English name. Players' and places' names stay as
+  they are. Until the Spanish voice pack is recorded again, your browser's voice says the
+  opening's name in reviews.
 - **Find your games against bots in your history.** They now sit beside your imported
   games in Profile, Home and Games, including the ones you already played. **Review the
   game** opens the full review, with every move graded, instead of an empty board.

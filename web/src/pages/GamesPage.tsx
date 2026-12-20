@@ -20,6 +20,7 @@ import { GameLinkForm } from '../components/GameLinkForm';
 import { Mascot } from '../components/Reward';
 import { cachedBoard, isReviewed, reviewedEvals, reviewedResult, reviewPlies } from '../hooks/useChess';
 import { sideToMove, startPly } from '../lib/format';
+import { openingName } from '../lib/openingNames';
 import { longThink, recapLines, storyLine, storyOf, swingOf, thinkTimes as clockTimes, type Outcome } from '../lib/commentary';
 import { emptyGrades, GRADE_INFO, gradeLine, gradeOf, SCORING_VERSION, type Grade } from '../lib/grades';
 import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
@@ -240,7 +241,7 @@ export function GamePage() {
   const botName = botGame && (location.state?.botName || botById(record?.opponent ?? '')?.name || record?.opponent);
   const whiteName = botName ? (userColor === 'white' ? t('summary.you') : botName) : game.headers.White || t('game.white');
   const blackName = botName ? (userColor === 'black' ? t('summary.you') : botName) : game.headers.Black || t('game.black');
-  const meta = [game.headers.Date, timeControl(game.headers.TimeControl), game.opening?.name, game.opening?.eco ?? game.headers.ECO]
+  const meta = [game.headers.Date, timeControl(game.headers.TimeControl), game.opening && openingName(game.opening.name), game.opening?.eco ?? game.headers.ECO]
     .filter(v => v && v !== '?' && v !== '????.??.??');
   // Your moves only when the game knows your side, like the accuracy beside it; both sides otherwise.
   const whiteFirst = sideToMove(game.initialFen) === 'white';
@@ -461,7 +462,7 @@ export function GamePage() {
           {game.opening && (
             <div className="game-opening summary-block">
               <h3>{t('game.openingPlayed')}</h3>
-              <p>{game.opening.name} · {game.opening.eco}</p>
+              <p>{openingName(game.opening.name)} · {game.opening.eco}</p>
               {game.opening.transposed && <p>{t('game.openingTransposed')}</p>}
               {game.opening.exit && (
                 <p>

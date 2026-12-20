@@ -51,7 +51,7 @@ def game(req):
         raise NotFound('Analyze this game first.')
     try:
         return explain.answer(appdata.DATA_DIR, 'game', {'game': game_id, 'scoring': analyze.SCORING_VERSION},
-                              lambda: explain.game_facts(record, analysis), req.lang,
+                              lambda: explain.game_facts(record, analysis, req.lang), req.lang,
                               cached_only=bool(req.payload.get('cachedOnly')))
     except RuntimeError as exc:  # no coach model to ask
         raise Unavailable(str(exc)) from exc

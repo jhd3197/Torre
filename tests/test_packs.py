@@ -25,8 +25,8 @@ class CommentaryLineTests(unittest.TestCase):
         for lang, examples in {
             'en': ['knight takes on f5', 'pawn to a8', '82 percent accuracy.', 'There was mate in 7 here.',
                    '45 seconds', 'on move 80', 'This is the Sicilian Defense.', 'Free knight! Thanks for that.'],
-            'es': ['caballo captura en f5', '82 por ciento de precisión.', 'Apertura: Sicilian Defense.'],
-            'pt': ['cavalo captura em f5'],
+            'es': ['caballo captura en f5', '82 por ciento de precisión.', 'Ya tiene nombre: Defensa Siciliana.'],
+            'pt': ['cavalo captura em f5', 'Isso aqui é Defesa Siciliana.'],
         }.items():
             lines = set(narrate.commentary_lines(lang))
             for example in examples:
@@ -38,6 +38,8 @@ class CommentaryLineTests(unittest.TestCase):
         families = narrate.opening_families()
         self.assertIn('French Defense', families)
         self.assertFalse([name for name in families if ':' in name or ',' in name])
+        self.assertIn('Defensa Francesa', narrate.opening_families('es'))
+        self.assertIn('Defesa Francesa', narrate.opening_families('pt'))
 
 
 class CoachVoiceTests(unittest.TestCase):

@@ -13,6 +13,7 @@ import { ERAS, byHistory, hallArt, legendEra, legendFigure, legendPose } from '.
 import { useMasters } from '../hooks/useMasters';
 import { usePlanning } from '../hooks/usePlanning';
 import { usePoll } from '../hooks/usePoll';
+import { openingName } from '../lib/openingNames';
 import { ArenaLadder } from '../components/ArenaLadder';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
@@ -41,7 +42,7 @@ const COST_CAPS = [5, 20, 50, 0] as const;
 
 /** A game's opening: a named book line ("Ruy Lopez (C84)") or one of the varied set's own names. */
 function openingLabel(game: { opening: string | null; openingName?: string; eco?: string }, t: (key: string) => string) {
-  if (game.openingName) return game.eco ? `${game.openingName} (${game.eco})` : game.openingName;
+  if (game.openingName) return game.eco ? `${openingName(game.openingName)} (${game.eco})` : openingName(game.openingName);
   return game.opening ? t(`openings.${game.opening}`) : '';
 }
 
