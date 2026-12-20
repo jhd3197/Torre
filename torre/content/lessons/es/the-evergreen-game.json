@@ -27,10 +27,10 @@
      "text": "17.Nf6+! gxf6 18.exf6: el choque de peones abre la guardia del rey, y las torres están llegando."
     },
     {
-     "text": "19.Rad1! Anderssen ignora su dama atacada y simplemente introduce la última pieza en el ataque."
+     "text": "19.Rad1! Anderssen ignora su caballo atacado y simplemente introduce la última pieza en el ataque."
     },
     {
-     "text": "19...Qxf3: Las negras se quedan con la dama. Parece una trampa, pero no lo es."
+     "text": "19...Qxf3: Las negras se llevan el caballo y amenazan mate. Parece que Anderssen se descuidó, pero no."
     },
     {
      "text": "20.Rxe7+: El sacrificio de torre comienza la combinación que hizo que este juego fuera inmortal."
@@ -42,7 +42,7 @@
      "text": "22.Bf5+: ¡Jaque doble! El alfil y la torre en d1 dan jaque al mismo tiempo, así que el rey debe huir."
     },
     {
-     "text": "23.Bd7+! Kf8: el rey no puede tomar el alfil, está protegido por a3."
+     "text": "23.Bd7+! Kf8: el rey no puede tomar el alfil, porque la torre de d1 lo protege. El otro alfil espera en a3."
     },
     {
      "text": "24.Bxe7# ¡Jaque mate! Dos alfiles terminan lo que la dama comenzó. El Juego Inmortal."
@@ -54,7 +54,7 @@
    "id": "the-finish",
    "title": "Mate en dos movimientos",
    "prompt": "La dama se ha ido, pero el rey negro no tiene a dónde esconderse. Encuentra el mate en dos movimientos que termina el Juego Inmortal.",
-   "hint": "Un alfil da jaque desde d7, y no puede ser tomado debido al otro alfil.",
+   "hint": "Un alfil da jaque desde d7, protegido por la torre, y el otro alfil remata.",
    "success": "Bd7+! Kf8 Bxe7#: dos alfiles, sin dama, sin problema. Terminaste el Juego Inmortal.",
    "narration": "Es tu turno. No hay dama en el tablero para las blancas, y aun así es mate en dos movimientos. Encuéntralo."
   },

@@ -47,7 +47,7 @@
     {
      "prompt": "Kasparov dio una torre entera en d4, y negras lo tomaron. Ahora da jaque con el otro torre.",
      "hint": "La columna 'e' está abierta hasta la séptima fila.",
-     "why": "25.Re7+ aleja al rey de a7. Si la dama toma la torre, Nc6+ horquilla al rey y la dama."
+     "why": "25.Re7+ aleja al rey de a7. Si la dama toma la torre, 26.Qxd4+ da mate: 26...Kb8 27.Qb6+ Bb7 28.Nc6+ Ka8 29.Qa7#."
     },
     {
      "prompt": "El rey tomó tu caballo en a5. ¡Sigue dando jaque!",

@@ -51,7 +51,7 @@
       "prompt": "Black pushed the c-pawn to hit your queen. Where should it go?",
       "hint": "Trading on b6 helps Black. Find a square where the queen still guards b2 and looks at the kingside.",
       "line": ["b3c2"],
-      "success": "Queen to c2 keeps b2 guarded and watches f5, so Black's light bishop cannot come out to f5 without being taken. Taking on b6 would straighten Black's pawns and hand Black's rook the a-file.",
+      "success": "Queen to c2 keeps b2 guarded and watches f5, so Black's light bishop cannot come out to f5 without being taken. Taking on b6 would hand Black's rook the a-file, and Black's doubled b-pawns could roll forward with ...b5 and ...b4.",
       "narration": "Black kicks your queen with the c-pawn. Don't rush to trade. Find the square where the queen stays useful.",
       "pose": "thinking"
     },

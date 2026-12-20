@@ -10065,5 +10065,22 @@
 "f0f879c9dd788ad0e0e3538bbc548b0e473ee8ec": "Um motor NNUE forte, com uma busca simples e moderna.",
 "1ae3d338eab580fcda1813343a2f766144351f40": "Um motor NNUE forte em um download bem pequeno, com opções para ajustar a força do jogo.",
 "c4553956e0f6d5a16a82e25ebd3b1948e7cd232c": "Um motor de rede neural: joga pelo que aprendeu, e não pela profundidade da busca. O download é a versão para CPU.",
-"f8ca088def8bbef6841f23118786216dcd2e665f": "Jogador"
+"f8ca088def8bbef6841f23118786216dcd2e665f": "Jogador",
+"f4ccafa54c57c479b51d760040d3e12c36b42368": "19.Tad1! Anderssen ignora o cavalo atacado e simplesmente traz a última peça para o ataque.",
+"b48d548205cf5994573f2ffe266bcebbe27c9d53": "19...Dxf3: as pretas capturam o cavalo e ameaçam mate. Parece que Anderssen cochilou. Não cochilou.",
+"f560ee06bfc92fcf0fdfdbea23e23d224ed78824": "23.Bd7+! Rf8: o rei não pode capturar o bispo, porque a torre de d1 o protege. E o outro bispo espera em a3.",
+"6c5f84592f147838f85ea51141f4be386afdd7bc": "Um bispo dá xeque em d7, protegido pela torre, e o outro termina.",
+"26b4051448b9d2e187e3b306ce747483b4230a2b": "Anderssen vence com uma avalanche de peões: os das colunas e, f e g marcham contra o rei preto, com as peças logo atrás. Quando as suas peças apontam para o rei inimigo, os peões podem ser os aríetes que derrubam o abrigo dele. A dama de Staunton ganha um peão na outra ala, mas capturar em a2 não ajuda em nada a defender h7.",
+"0639e7ad97fd099d70888b16b46a2a1fbcf475f6": "Três peões marcham contra o rei preto, com as peças logo atrás. E o peão que Staunton ganha na ala da dama não faz nada para defender o rei dele.",
+"18e827439b1e8a171cbfa83bdcf1c29a7c7fb5d4": "5.Bd3: o outro bispo mira h7. Agora os dois apontam para o lado em que o rei preto vai rocar.",
+"08da723537a42222d1734f5f43d13503b937f2b9": "17.Dxh5! Tal captura o cavalo. Smyslov captura o peão de a2 e parte para o contra-ataque…",
+"ed42a56415a9fe843060bce177c80d0dd048cb3f": "O cavalo preto acabou de atacar a sua dama, e a dama preta, em a2, está prestes a dar xeque. Qualquer defensor salvaria a dama. Tal faz o contrário: encontre o lance dele e depois siga a combinação.",
+"2fc1fadd351f0a61cc388a85a0e584a337cea3bc": "25.Te7+ expulsa o rei de a7. Se a dama capturar a torre, 26.Dxd4+ dá mate: 26...Rb8 27.Db6+ Bb7 28.Cc6+ Ra8 29.Da7#.",
+"875ec832459cf96689378f5ecda857019fb6c945": "Sua torre em d1 parece bloqueada pela torre preta em d7, mas mesmo assim enxerga d8, como um raio-x. Capture a dama em d8 com a sua: se a torre em d7 recaptura, sua torre captura em d8 com xeque-mate. O raio-x é um ataque ou uma defesa em linha que atravessa uma peça inimiga.",
+"90210f80a40a6e7c76d45d8659e4a41a8aa535ea": "Use o raio-x na coluna e para ganhar uma torre.",
+"5c76643a54c142f33cb8bd98d94ec3932c58c198": "Dxe8+ Txe8 Txe8+. As damas saem do tabuleiro e, quando a torre preta recaptura em e8, ela entra no raio-x da sua torre. Você ganha uma torre inteira, e agora sua torre só tem um cavalo pela frente.",
+"4dca6ad399bf75de5d601fc5b99b7efb8620d777": "A dama em a8 dá um xeque que só a torre em d8 pode bloquear. Com a torre preta ali, sua torre captura em d8 e dá o mate do gancho, protegida pelo cavalo de c6.",
+"c67c1a2b8179991132171c6f37bc791e0c654d7e": "e5 dá um garfo no bispo e no cavalo. As pretas podem capturar o peão com o bispo, mas depois das trocas em e5 ficam com só dois peões pela peça.",
+"82ff0ffbc75887a1dad628ddb5d385bb55ddf792": "Agora conheça o peão atrasado em d6. Os vizinhos o deixaram para trás, então nenhum peão pode protegê-lo, e ele não pode avançar porque as brancas controlam d5. Está preso em uma coluna semiaberta, bem na mira da torre.",
+"83953ea1d3fce7644392dc5981fdb4effb0e4118": "Dama para c2 mantém b2 defendido e vigia f5, então o bispo preto de casas claras não pode sair para f5 sem ser capturado. Capturar em b6 daria a coluna a de presente para a torre preta, e os peões dobrados das pretas na coluna b poderiam avançar com ...b5 e ...b4."
 }

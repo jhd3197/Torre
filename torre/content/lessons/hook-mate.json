@@ -39,7 +39,7 @@
       "prompt": "Black threatens mate on your back rank, but you move first. Mate in two.",
       "hint": "Check along the eighth rank with the queen. Black's only block opens the d-file for you.",
       "line": ["a2a8", "d7d8", "d1d8"],
-      "success": "Queen to a8 check can only be blocked by rook to d8. That rook leaves the d-file, and rook takes d8 is the hook mate, protected by the knight on c6.",
+      "success": "Queen to a8 check can only be blocked by rook to d8. Your rook takes it there, protected by the knight on c6, and that is the hook mate.",
       "narration": "Careful, Black is threatening rook takes d1 mate! But it's your move. Check from a8 with the queen. Black has to block with the rook on d8, which opens the d-file, and your rook captures on d8 for the hook mate.",
       "pose": "alarm"
     },

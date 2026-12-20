@@ -50,7 +50,7 @@
       "prompt": "Black ignored your pawn on e4. Push it again and win material.",
       "hint": "From e5 a pawn attacks d6 and f6.",
       "line": ["e4e5", "d6e5", "f3e5|d4e5"],
-      "success": "e5 forks the bishop and the knight. Black can give back the bishop for a pawn, but still loses a piece for a pawn.",
+      "success": "e5 forks the bishop and the knight. Black can take the pawn with the bishop, but after the trades on e5 Black has only two pawns for a piece.",
       "narration": "Black let your pawn stand on e4. Push it one more square, and see which two black pieces it attacks at once.",
       "pose": "magnify"
     },
