@@ -1,0 +1,48 @@
+{
+ "title": "O lance intermediário",
+ "summary": "Antes de fazer a recaptura óbvia, procure um xeque ou uma captura para jogar primeiro. Em alemão, isso se chama zwischenzug.",
+ "steps": [
+  {
+   "id": "not-so-fast",
+   "title": "Calma lá",
+   "text": "O bispo preto acabou de capturar em d2, e recapturar com o rei parece automático. Mas uma recaptura que ainda vai estar lá no próximo lance pode esperar. Primeiro se pergunte: tenho um xeque ou uma captura que ganha alguma coisa e que ainda me deixa recapturar depois? Esse lance extra é um lance intermediário, ou zwischenzug.",
+   "narration": "As pretas acabaram de capturar em d2, e sua mão já está indo fazer a recaptura. Pare um segundo. Se o bispo não vai a lugar nenhum, talvez você possa ganhar outra coisa antes, com xeque, e recapturar depois."
+  },
+  {
+   "id": "check-first",
+   "title": "Primeiro o xeque, depois a recaptura",
+   "prompt": "Ganhe material antes de recapturar o bispo.",
+   "hint": "A torre preta em g8 não tem defensor, e capturá-la dá xeque.",
+   "success": "Dxg8+ ganha a torre com xeque. As pretas precisam responder ao xeque, e depois Rxd2 ainda recaptura o bispo. Você ganhou uma torre inteira no meio do caminho.",
+   "narration": "Aquela torre em g8 está solta, e capturá-la dá xeque. Pegue-a primeiro. As pretas precisam resolver o xeque, e o bispo em d2 vai continuar ali para seu rei capturar no próximo lance."
+  },
+  {
+   "id": "rook-first",
+   "title": "Primeiro a torre, depois a dama",
+   "prompt": "A dama preta acabou de capturar a sua em d4. Recapture, mas não sem antes ganhar mais.",
+   "hint": "Se o cavalo recapturar agora, a torre preta captura a sua em e1 com mate. Use a coluna e primeiro.",
+   "success": "Txe8+! ganha a torre com xeque, e só então Cxd4 captura a dama. Com o apressado Cxd4, você perderia para Txe1, xeque-mate.",
+   "narration": "As pretas acabaram de capturar sua dama, e o cavalo está pronto para recapturar. Mas olhe as duas torres frente a frente na coluna e. Se você recapturar agora, a torre preta captura a sua com xeque-mate. Então capture a torre primeiro, com xeque, e pegue a dama no próximo lance."
+  },
+  {
+   "id": "zwischenzug-quiz",
+   "title": "Quando procurar",
+   "question": "Quando você deve procurar um lance intermediário?",
+   "options": [
+    {
+     "text": "Sempre que uma recaptura parecer forçada: pergunte se um xeque ou uma captura pode vir antes",
+     "why": "É nas recapturas automáticas que os lances intermediários se escondem. Se a peça que você quer recapturar não pode fugir, talvez você tenha um lance de graça antes."
+    },
+    {
+     "text": "Só quando você está perdendo",
+     "why": "Lances intermediários ganham material em qualquer posição. O que importa são os lances que obrigam uma resposta, não o placar."
+    },
+    {
+     "text": "Nunca: recapture sempre na hora",
+     "why": "Recapturar muitas vezes é o certo, mas dar xeque antes pode ganhar uma torre inteira, como você acabou de ver."
+    }
+   ],
+   "narration": "Pergunta final. Quando você deve sair à caça de um lance intermediário? Pense naquele momento em que a recaptura parece automática. Agora você está pensando como um jogador forte!"
+  }
+ ]
+}

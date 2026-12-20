@@ -1,0 +1,101 @@
+{
+ "title": "A Partida do Século",
+ "summary": "Nova York, 1956: aos treze anos, Bobby Fischer entrega a dama e vence com um moinho de xeques descobertos.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Nova York, 1956",
+   "text": "Bobby Fischer tem treze anos quando se senta diante de Donald Byrne, um dos jogadores mais fortes dos Estados Unidos, em um torneio em Nova York. Fischer joga de pretas. O que ele faz nesta partida está tão além da idade dele que os cronistas de xadrez logo passam a chamá-la de Partida do Século. Você joga do lado de Fischer.",
+   "narration": "Nova York, 1956. Bobby Fischer tem treze anos. Ele joga de pretas contra Donald Byrne e está prestes a criar a Partida do Século. Você é Fischer."
+  },
+  {
+   "id": "the-game",
+   "title": "D. Byrne – Fischer, Nova York 1956",
+   "text": "Byrne tira a dama cedo e ganha espaço. Fischer responde com desenvolvimento rápido e uma série de saltos de cavalo, e depois faz uma das ofertas de dama mais famosas de todos os tempos.",
+   "notes": [
+    {
+     "text": "6.Db3: a dama de Byrne sai cedo para pressionar o centro."
+    },
+    {
+     "text": "12...Cxc3 13.bxc3: a troca de cavalos enfraquece a defesa do peão branco de e4."
+    },
+    {
+     "text": "14.Bxe7: Byrne captura um peão e ataca a torre de f8. Fischer nem liga."
+    },
+    {
+     "text": "14...Db6!: em vez de salvar a torre, Fischer aponta a dama para o peão de f2 e o rei branco."
+    },
+    {
+     "text": "16...Tfe8+: xeque pela coluna e, que está aberta. O rei de Byrne tem que ir para f1 e não pode mais rocar."
+    },
+    {
+     "text": "18.Bxb6: Byrne captura a dama. Agora fique de olho nas peças pretas."
+    },
+    {
+     "text": "23...axb6: o moinho acabou. Fischer já recolheu peões e o bispo, e ainda vai capturar a torre de d1."
+    },
+    {
+     "text": "25...Cxd1: duas torres, dois bispos e um cavalo contra dama, torre e cavalo. O resto é uma caçada."
+    },
+    {
+     "text": "36...Cg3+: as peças pretas perseguem o rei pelo tabuleiro afora."
+    }
+   ],
+   "narration": "A dama de Byrne sai cedo. Os cavalos de Fischer começam a saltar. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "O cavalo de Fischer em b6 tem um salto ousado. Para onde?",
+     "hint": "Ataque o cavalo de c3, a peça que defende o peão de e4.",
+     "why": "11...Ca4! ataca o cavalo de c3. Se ele sumir dali, o peão de e4 perde a defesa e a grande diagonal do bispo de g7 se abre."
+    },
+    {
+     "prompt": "O peão de e4 ficou sem defesa. Capture-o.",
+     "hint": "Seu cavalo de f6 pode capturar no centro.",
+     "why": "13...Cxe4 captura o peão do centro e abre a diagonal do bispo de g7 em direção a c3. O rei de Byrne ainda está no meio do tabuleiro."
+    },
+    {
+     "prompt": "Sua dama em b6 está atacada pelo bispo de c5. Fischer a deixa ali. O que ele joga?",
+     "hint": "Mova o bispo de g4 para enfrentar o bispo de c4.",
+     "why": "17...Be6!! oferece a dama. Se Bxb6, então ...Bxc4+ e uma série de xeques recupera muito mais. Se Byrne não capturar, as pretas ganham material do mesmo jeito."
+    },
+    {
+     "prompt": "Byrne capturou a dama. Comece o moinho com um xeque.",
+     "hint": "O cavalo de c3 pode dar xeque em e2. Depois disso, toda vez que ele sai de e2, o bispo de c4 dá xeque.",
+     "why": "19...Ce2+ 20.Rf1 Cxd4+: o cavalo salta, abre o xeque do bispo e ainda captura um peão. Ele repete o truque para recolher o bispo de b6 e a torre de d1."
+    },
+    {
+     "prompt": "A caçada acabou. Mate em um.",
+     "hint": "A torre de a2 pode pousar bem ao lado do rei, protegida por um bispo.",
+     "why": "41...Tc2#: a torre está protegida pelo bispo de b3, e o cavalo e o outro bispo controlam todas as casas de fuga."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "A oferta da dama",
+   "question": "Por que Fischer pode deixar Byrne capturar a dama com 18.Bxb6?",
+   "options": [
+    {
+     "text": "Com os xeques descobertos, o cavalo dele ganha material a cada lance",
+     "why": "Isso. O bispo de c4 e o cavalo se revezam dando xeque, e as brancas só podem mover o rei."
+    },
+    {
+     "text": "A dama já estava perdida de qualquer jeito",
+     "why": "Ela podia sair dali. Fischer escolhe deixá-la porque o moinho é mais forte."
+    },
+    {
+     "text": "Byrne não podia capturar uma dama com um bispo",
+     "why": "Claro que podia. Ele capturou, e perdeu."
+    }
+   ],
+   "narration": "Por que a oferta da dama é boa?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Xeques ganham tempo",
+   "text": "Depois da oferta da dama, Byrne não tem um lance livre sequer: cada lance de Fischer é um xeque, e cada xeque leva alguma coisa. O xeque descoberto é o tipo de lance mais forte que existe, porque a peça que sai do caminho pode fazer o que quiser enquanto o adversário cuida do xeque.",
+   "narration": "Quando todo lance é xeque, o adversário nunca tem tempo para os planos dele. É isso que o moinho faz."
+  }
+ ]
+}

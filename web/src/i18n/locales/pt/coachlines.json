@@ -1,0 +1,217 @@
+{
+ "_text": {
+  "gameTitle": "Sua partida contra {{opponent}}",
+  "gameTitlePlain": "Sua partida",
+  "gameSummary": "Os momentos que decidiram a sua partida, para você rever e encontrar um lance melhor.",
+  "moveTitle": "Lance {{move}}",
+  "findTitle": "Encontre um lance melhor",
+  "whyTitle": "O que deu errado?",
+  "sessionSummary": "Um deslize seu, uma lição rápida e problemas escolhidos para você.",
+  "placementTitle": "O que você já sabe? {{category}}",
+  "placementIntro": "Aqui está uma posição de cada uma das {{count}} lições que você ainda não fez ({{category}}). Resolva de primeira, sem dica, e você pode marcar aquela lição como conhecida e pular.",
+  "placementSummary": "Um teste rápido para você pular as lições que já sabe."
+ },
+ "_domains": {
+  "count": [
+   2,
+   20
+  ],
+  "move": [
+   1,
+   80
+  ],
+  "percent": [
+   0,
+   100
+  ]
+ },
+ "skills": {
+  "hanging-piece": {
+   "name": "peças penduradas",
+   "title": "Peças penduradas",
+   "option": "Uma peça ficou pendurada",
+   "idea": "Antes de cada lance, veja o que o adversário pode capturar de graça.",
+   "missed": "Tinha uma peça de graça para capturar aqui.",
+   "allowed": "Esse lance deixou uma peça sem defesa."
+  },
+  "defence": {
+   "name": "defesa",
+   "title": "Defesa",
+   "option": "Havia uma ameaça para parar",
+   "idea": "Quando você está sob ataque, encontre o único lance que segura tudo.",
+   "missed": "Havia uma ameaça para resolver primeiro.",
+   "allowed": "Esse lance ignorou a ameaça do adversário."
+  },
+  "fork": {
+   "name": "garfos",
+   "title": "Garfos",
+   "option": "Um garfo",
+   "idea": "Garfo é quando uma peça ataca dois alvos ao mesmo tempo.",
+   "missed": "Você tinha um garfo aqui.",
+   "allowed": "Esse lance permitiu um garfo do adversário."
+  },
+  "pin": {
+   "name": "cravadas",
+   "title": "Cravadas",
+   "option": "Uma cravada",
+   "idea": "Uma peça cravada não pode sair sem expor algo mais valioso atrás dela.",
+   "missed": "Você podia ter cravado uma peça aqui.",
+   "allowed": "Esse lance caiu em uma cravada."
+  },
+  "skewer": {
+   "name": "espetos",
+   "title": "Espetos",
+   "option": "Um espeto",
+   "idea": "O espeto ataca uma peça valiosa e ganha a que está atrás dela.",
+   "missed": "Tinha um espeto aqui.",
+   "allowed": "Esse lance alinhou suas peças para um espeto."
+  },
+  "discovered-attack": {
+   "name": "ataques descobertos",
+   "title": "Ataques descobertos",
+   "option": "Um ataque descoberto",
+   "idea": "Tire uma peça do caminho, e a peça de trás ataca.",
+   "missed": "Um ataque descoberto estava esperando aqui.",
+   "allowed": "Esse lance permitiu um ataque descoberto do adversário."
+  },
+  "deflection": {
+   "name": "desvio",
+   "title": "Desvio",
+   "option": "Um defensor estava sobrecarregado",
+   "idea": "Desvie um defensor, e o que ele protegia cai.",
+   "missed": "Você podia ter desviado um defensor aqui.",
+   "allowed": "Esse lance deixou um defensor com tarefas demais."
+  },
+  "sacrifice": {
+   "name": "sacrifícios",
+   "title": "Sacrifícios",
+   "option": "Um sacrifício",
+   "idea": "Às vezes, entregar material ganha algo muito maior.",
+   "missed": "Um sacrifício teria aberto o caminho aqui.",
+   "allowed": "Esse lance deixou o adversário abrir caminho com um sacrifício."
+  },
+  "mate-in-one": {
+   "name": "mate em um",
+   "title": "Mate em um",
+   "option": "Xeque-mate em um lance",
+   "idea": "Olhe sempre todos os xeques. Um deles pode ser mate.",
+   "missed": "Você tinha xeque-mate em um lance aqui.",
+   "allowed": "Esse lance permitiu mate em um."
+  },
+  "mating-attack": {
+   "name": "ataques de mate",
+   "title": "Ataques de mate",
+   "option": "Um mate forçado",
+   "idea": "Xeques e ameaças, um atrás do outro, até o rei não ter para onde ir.",
+   "missed": "Você tinha um mate forçado aqui.",
+   "allowed": "Esse lance permitiu um mate forçado do adversário."
+  },
+  "back-rank": {
+   "name": "mate do corredor",
+   "title": "Mate do corredor",
+   "option": "Um mate do corredor",
+   "idea": "Um rei preso atrás dos próprios peões pode levar mate na última fileira.",
+   "missed": "A última fileira do adversário estava fraca aqui.",
+   "allowed": "Esse lance deixou a sua primeira fileira aberta para o mate."
+  },
+  "promotion": {
+   "name": "promoção",
+   "title": "Promoção",
+   "option": "Um peão podia promover",
+   "idea": "Um peão que chega à última fileira vira dama. Avance o seu ou pare o do adversário.",
+   "missed": "Você podia ter avançado um peão até a promoção aqui.",
+   "allowed": "Esse lance deixou o peão do adversário passar."
+  },
+  "pawn-endgame": {
+   "name": "finais de peões",
+   "title": "Finais de peões",
+   "option": "Uma ideia de final de peões",
+   "idea": "Nos finais de peões cada tempo conta, então calcule antes de jogar.",
+   "missed": "Tinha um lance de peão vencedor aqui.",
+   "allowed": "Esse lance jogou fora o final de peões."
+  },
+  "piece-endgame": {
+   "name": "finais com peças",
+   "title": "Finais com peças",
+   "option": "Uma técnica de final",
+   "idea": "No final, ative o rei e as peças antes de qualquer outra coisa.",
+   "missed": "Tinha um jeito mais limpo de ganhar o final aqui.",
+   "allowed": "Esse lance deixou o final mais difícil."
+  }
+ },
+ "briefing": {
+  "hello": [
+   "Oi, aqui é o Rooky!",
+   "Que bom ter você de volta! Aqui é o Rooky.",
+   "Que bom ver você! É o Rooky."
+  ],
+  "games": {
+   "1": "Você jogou uma partida desde a última vez.",
+   "other": "Você jogou {{count}} partidas desde a última vez."
+  },
+  "noGames": "Jogue ou importe algumas partidas, e eu descubro no que a gente deve trabalhar.",
+  "focus": "No momento, estamos treinando {{skill}}.",
+  "missedWeek": {
+   "1": "Você deixou passar um caso desses nas suas partidas esta semana.",
+   "other": "Você deixou passar {{count}} casos desses nas suas partidas esta semana."
+  },
+  "cleanWeek": "Nenhum deslize desse tipo nas suas partidas esta semana. Muito bem!",
+  "progress": "Desde que começamos, {{percent}} por cento das suas respostas foram sem erro.",
+  "almost": "Falta pouco para você dominar esse tema.",
+  "graduated": "Tema dominado: {{skill}}! Hora de algo novo.",
+  "added": "Novo foco: {{skill}}.",
+  "session": [
+   "Sua sessão está pronta. Vamos lá!",
+   "Montei a sessão de hoje para você. Vamos começar?",
+   "A sessão de hoje está esperando por você."
+  ],
+  "sessionDone": [
+   "Você terminou a sessão de hoje. Ótimo trabalho!",
+   "Sessão de hoje concluída. Até amanhã!"
+  ]
+ },
+ "recap": {
+  "focus": "Isso tem tudo a ver com o que estamos treinando: {{skill}}.",
+  "lesson": "Fiz uma lição para você com esta partida. Quer ver?",
+  "clean": "Nenhum grande deslize para corrigir nesta partida. Muito bem!"
+ },
+ "lesson": {
+  "gameIntro": [
+   "Vamos ver os momentos que decidiram esta partida.",
+   "Vamos voltar aos momentos-chave desta partida."
+  ],
+  "onMove": "No lance {{move}}, você jogou",
+  "reply": "Agora seu adversário pode jogar",
+  "best": "O melhor lance era",
+  "find": [
+   "Encontre um lance melhor.",
+   "Agora encontre o lance que você deixou passar."
+  ],
+  "whatWentWrong": "O que deu errado aqui?",
+  "gameOutro": [
+   "Esses são os momentos para lembrar desta partida.",
+   "Lembre-se deles, e a próxima partida vai ser melhor."
+  ],
+  "sessionIntro": "A sessão de hoje: {{skill}}.",
+  "yourMoment": [
+   "Este é um momento de uma das suas partidas.",
+   "Primeiro, um momento das suas próprias partidas."
+  ],
+  "practice": [
+   "Agora é com você. Encontre o melhor lance.",
+   "Sua vez. Encontre o lance mais forte.",
+   "Encontre a ideia vencedora."
+  ],
+  "review": "Este já pegou você antes. Tente de novo.",
+  "solved": [
+   "Isso mesmo!",
+   "Bem achado!",
+   "Exato!",
+   "É esse o lance!"
+  ],
+  "sessionOutro": [
+   "Essa foi a sessão de hoje. Ótimo trabalho!",
+   "Sessão concluída. Cada uma delas deixa você mais forte."
+  ]
+ }
+}

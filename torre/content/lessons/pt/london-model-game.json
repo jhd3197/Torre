@@ -1,0 +1,81 @@
+{
+ "title": "Kramnik joga o Londres",
+ "summary": "Um ex-campeão mundial mostra o plano completo do Londres em 22 lances: cavalo em e5, f4, a ruptura e4 e um ataque ao rei.",
+ "unit": "Sistema Londres",
+ "steps": [
+  {
+   "id": "the-scene",
+   "title": "Berlim, 2015",
+   "text": "Campeonato Mundial de Blitz, Berlim, outubro de 2015. Vladimir Kramnik, ex-campeão mundial, joga de brancas contra Allan Rasmussen. Kramnik monta o Londres que você já conhece e segue os dois planos desta unidade, um depois do outro. A partida vai parar quando Kramnik tiver uma decisão importante: encontre o lance dele.",
+   "narration": "Berlim, 2015, Campeonato Mundial de Blitz. O ex-campeão mundial Vladimir Kramnik joga o Londres. Veja como ele usa todos os planos desta unidade e tente adivinhar os lances dele quando a partida parar."
+  },
+  {
+   "id": "the-game",
+   "title": "Kramnik – Rasmussen, Berlim 2015",
+   "text": "Repare como cada lance do plano prepara o seguinte. Quando a partida parar, encontre o lance das brancas no tabuleiro.",
+   "notes": [
+    {
+     "text": "7.Bg3: o bispo recua diante do bispo preto e continua de olho em e5."
+    },
+    {
+     "text": "10...Cd7: o peão de e5 expulsou o cavalo preto de f6."
+    },
+    {
+     "text": "14.O-O: só agora as brancas fazem o roque, e a torre em f1 apoia o peão da coluna f."
+    },
+    {
+     "text": "18.Be4: o bispo ocupa a grande diagonal e mira em b7 e em h7."
+    }
+   ],
+   "narration": "Esta é a partida. Quando ela parar, é a sua vez de fazer o lance do Kramnik.",
+   "guesses": [
+    {
+     "prompt": "A dama preta saiu de d8. Hora do plano um. Para onde vai o cavalo?",
+     "hint": "Para a casa na frente do peão preto de e6.",
+     "why": "9.Ce5 instala o cavalo na casa-chave. As pretas o trocaram, e a recaptura dxe5 expulsou o cavalo preto de f6."
+    },
+    {
+     "prompt": "O peão de e5 está atacado pelo cavalo de d7. Defenda-o no estilo do Londres.",
+     "hint": "O peão da coluna f.",
+     "why": "11.f4 segura e5 e prepara o caminho para a torre entrar depois pela coluna f."
+    },
+    {
+     "prompt": "Os peões pretos na frente do rei estão quebrados. Agora o plano dois: abra o centro.",
+     "hint": "Seu peão da coluna e pode atacar d5.",
+     "why": "16.e4 abre o centro quando o rei preto já não tem a proteção do peão da coluna g. Agora toda linha aberta leva ao rei preto."
+    },
+    {
+     "prompt": "O cavalo preto foi para e5 para bloquear. Conclua o ataque.",
+     "hint": "Seu cavalo de c4 pode capturá-lo. Depois, olhe para f7 e f8.",
+     "why": "22.Cxe5 elimina o bloqueador. A dama, a torre, o cavalo e o bispo das brancas apontam para o rei preto, e este foi o último lance da partida."
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "title": "O que Kramnik fez",
+   "text": "Olhe a posição final. O cavalo está de volta em e5, a torre chegou a f4 pela coluna que o peão da coluna f abriu, a dama está em h5 e o bispo de e4 mira em h7. Nada aqui foi mágica: cavalo em e5, peão em f4 e depois a ruptura e4, nessa ordem.",
+   "narration": "Veja como terminou. Cavalo em e5, torre na coluna f, dama e bispo mirando no rei. Cada uma dessas peças chegou lá seguindo os planos que você aprendeu."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois que as pretas trocaram em e5 e as brancas recapturaram com o peão da coluna d, o que o peão em e5 conseguiu?",
+   "options": [
+    {
+     "text": "Expulsou o cavalo preto de f6, o principal defensor do rei",
+     "why": "Sim. Sem o cavalo em f6, ficou muito mais fácil atacar a ala do rei das pretas."
+    },
+    {
+     "text": "Ganhou um peão",
+     "why": "Foi uma troca simples. O que importava era onde o peão foi parar."
+    },
+    {
+     "text": "Bloqueou o próprio bispo branco",
+     "why": "O bispo de g3 ainda trabalhou bastante depois, em h4 e em f6."
+    }
+   ],
+   "narration": "Última pergunta sobre a partida. O que o peão em e5 fez pelas brancas? Pense em qual peça preta teve que sair. Você estudou muito bem esta partida!"
+  }
+ ]
+}

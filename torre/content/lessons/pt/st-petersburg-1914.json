@@ -1,0 +1,96 @@
+{
+ "title": "São Petersburgo 1914",
+ "summary": "Na fase final, o campeão mundial Lasker enfrenta Capablanca, a estrela em ascensão, e vence com uma abertura tranquila e um avanço de peão ousado.",
+ "unit": "Grandes torneios",
+ "steps": [
+  {
+   "id": "st-petersburg",
+   "title": "São Petersburgo, 1914",
+   "text": "Em 1914, muitos dos melhores jogadores do mundo se reúnem em São Petersburgo. Depois de uma primeira fase, os cinco primeiros se enfrentam de novo em uma final: Emanuel Lasker, José Raúl Capablanca, Alexander Alekhine, Siegbert Tarrasch e Frank Marshall. Capablanca está na liderança, mas nesta partida é derrotado pelo campeão mundial Lasker, que acaba vencendo o torneio por meio ponto.",
+   "narration": "São Petersburgo, 1914. O campeão mundial, Emanuel Lasker, precisa vencer o jovem e brilhante Capablanca. Ele escolhe uma abertura tranquila e, depois, um avanço de peão ousado."
+  },
+  {
+   "id": "the-game",
+   "title": "Lasker – Capablanca, São Petersburgo 1914",
+   "text": "Lasker precisa vencer e escolhe uma linha que parece tranquila, em que as damas saem do tabuleiro no sexto lance. Depois, um único lance de peão dá ao cavalo dele uma casa dos sonhos, e as peças de Capablanca vão ficando sem espaço. A partida para nos lances-chave de Lasker.",
+   "notes": [
+    {
+     "text": "4.Bxc6: a Variante das Trocas. Lasker troca o bispo por um cavalo e busca uma posição tranquila."
+    },
+    {
+     "text": "7.Cxd4: as damas já saíram do tabuleiro. Na ala do rei, as brancas têm quatro peões contra três; as pretas têm peões dobrados na coluna c."
+    },
+    {
+     "text": "14.Bxd6: depois de 14...cxd6, o peão preto de d6 nunca mais vai poder ser defendido por outro peão, e a casa e6 vira um buraco."
+    },
+    {
+     "text": "23.g4: Lasker ganha espaço na ala do rei, onde estão os peões dele."
+    },
+    {
+     "text": "25...axb4: Capablanca abre a coluna a em busca de contrajogo."
+    },
+    {
+     "text": "32.Th3: uma torre branca ocupa a coluna h, que está aberta."
+    },
+    {
+     "text": "34.Tdh1: as duas torres brancas estão na coluna h."
+    },
+    {
+     "text": "39.Th7: uma torre chega à sétima fileira."
+    },
+    {
+     "text": "42.Cc5: a posição das pretas desmorona, e Capablanca abandona."
+    }
+   ],
+   "narration": "As damas saem cedo do tabuleiro, e a partida parece tranquila. Só parece. Encontre os lances-chave de Lasker.",
+   "guesses": [
+    {
+     "prompt": "Encontre o lance de peão ousado de Lasker. Ele cede a casa e5, mas tira a casa e6 das pretas de vez.",
+     "hint": "Que peão passaria a controlar e6 depois de avançar?",
+     "why": "12.f5! O peão tira e6 e g6 das peças pretas. Ele deixa um buraco em e5, mas Lasker calcula que o próprio cavalo em e6 vai valer muito mais."
+    },
+    {
+     "prompt": "O buraco em e6 está pronto. Use-o.",
+     "hint": "Seu cavalo de d4 está a um salto de distância.",
+     "why": "16.Ce6! O cavalo está protegido pelo peão de f5, e nenhum peão preto vai poder expulsá-lo. Ele sufoca toda a posição das pretas."
+    },
+    {
+     "prompt": "Os peões se encontram na ala do rei. Abra uma coluna para as suas torres.",
+     "hint": "Capture de um jeito que abra uma coluna na borda do tabuleiro.",
+     "why": "31.hxg5! Depois de 31...hxg5, a coluna h está aberta, e as torres de Lasker vão ocupá-la em seguida."
+    },
+    {
+     "prompt": "As duas torres brancas estão na coluna h. Agora abra o centro para os seus cavalos.",
+     "hint": "Um avanço entrega um peão, mas libera a casa e4 para o cavalo de c3.",
+     "why": "35.e5! Lasker entrega um peão para o cavalo poder chegar a e4 e, de lá, a c5 ou d6. As peças pretas estão amarradas e não dão conta de todas as ameaças."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Troque uma fraqueza por uma casa melhor",
+   "text": "O 12.f5 de Lasker deixa um buraco em e5, o tipo de fraqueza que todo jogador aprende a evitar. Mas dá às brancas a casa e6, e o cavalo que se instala ali sufoca a posição de Capablanca até o fim da partida. Uma fraqueza só importa se o adversário consegue usá-la, e uma casa forte para você pode valer muito mais.",
+   "narration": "O avanço do peão deixa um buraco em e5, mas dá ao cavalo de Lasker uma casa para morar em e6. Esse cavalo vale mais do que o buraco."
+  },
+  {
+   "id": "quiz",
+   "title": "O avanço do peão",
+   "question": "O que faz do 12.f5 de Lasker um lance forte?",
+   "options": [
+    {
+     "text": "Ele garante ao cavalo um lugar permanente em e6",
+     "why": "Isso. Protegido pelo peão de f5, o cavalo de e6 nunca pode ser expulso."
+    },
+    {
+     "text": "Ele ganha um peão",
+     "why": "Ninguém ganha material aqui. O que conta neste lance são as casas."
+    },
+    {
+     "text": "Ele abre a coluna f para um mate rápido",
+     "why": "Não há mate nenhum. A ideia é um posto avançado em e6 para o resto da partida."
+    }
+   ],
+   "narration": "Última pergunta: o que torna esse avanço de peão tão forte?"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "title": "O cavalo",
+ "summary": "O cavalo salta em L e é a única peça que pula por cima das outras. Aprenda como ele se move e por que detesta os cantos.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "the-l-jump",
+   "title": "O salto em L",
+   "text": "O cavalo se move em L: duas casas em uma direção e depois uma casa para o lado. De d4, ele pode chegar a qualquer uma das oito casas marcadas com um círculo. Repare que ele sempre cai em uma casa de cor oposta à da casa de onde saiu.",
+   "narration": "O cavalo é o diferentão da turma. Ele se move em L: duas casas em uma direção e depois uma casa para o lado. Do meio do tabuleiro, ele tem oito casas para onde saltar."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Pegue as estrelas",
+   "narration": "Leve o cavalo até todas as estrelas. Lembre-se do L: duas casas em uma direção e depois uma para o lado."
+  },
+  {
+   "id": "jumping-over",
+   "title": "Saltando por cima das peças",
+   "text": "O cavalo é a única peça que pode saltar. As peças no meio do caminho não o bloqueiam: só importa a casa onde ele cai. É por isso que o cavalo pode sair logo no primeiro lance, pulando por cima dos próprios peões.",
+   "narration": "Este é o superpoder do cavalo: ele salta. Logo no começo da partida, ele pula por cima dos peões. [move] Nada no caminho consegue bloqueá-lo."
+  },
+  {
+   "id": "reach-the-flag",
+   "title": "Salte até a bandeira",
+   "narration": "Peões por todo lado? Para um cavalo, isso não é problema. Vá saltando até a bandeira."
+  },
+  {
+   "id": "knight-in-the-corner",
+   "title": "Cavalos detestam cantos",
+   "text": "Um cavalo no canto alcança só duas casas, contra oito no centro. Guarde esta rima: “Cavalo na beirada não vale nada”. Mantenha seus cavalos perto do meio do tabuleiro, onde eles controlam mais casas.",
+   "narration": "Coitado do cavalo. Preso no canto, ele só alcança duas casas. Não esqueça: cavalo na beirada não vale nada. Leve seus cavalos para perto do centro."
+  },
+  {
+   "id": "hop-and-capture",
+   "title": "Pegue a invasora",
+   "prompt": "A torre das pretas invadiu a sua segunda fileira. Capture-a com o cavalo.",
+   "hint": "A partir de b1, conte duas casas em uma direção e uma casa para o lado.",
+   "success": "O cavalo vai para d2 e captura a torre. Ela estava atacando seus peões, e agora já era.",
+   "narration": "Uma torre preta invadiu o seu campo em d2. Seu cavalo de b1 está bem perto. Consegue ver o salto em L que a captura?"
+  },
+  {
+   "id": "safe-knight-capture",
+   "title": "Qual captura sai de graça?",
+   "prompt": "Seu cavalo pode capturar o bispo de c5 ou o peão de f6. Escolha a captura que sai de graça.",
+   "hint": "Qual dos dois está defendido por um peão?",
+   "success": "O bispo não tinha defensor, então você ganhou uma peça. Em f6, seu cavalo teria sido capturado pelo peão de g7.",
+   "narration": "Seu cavalo tem duas capturas possíveis. Capturar o peão de f6 dá xeque, mas veja quem o defende. Já o bispo de c5 está completamente sozinho."
+  },
+  {
+   "id": "knight-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Qual destas frases sobre o cavalo é verdadeira?",
+   "options": [
+    {
+     "text": "Ele pode saltar por cima de outras peças",
+     "why": "O cavalo é a única peça que salta. Só a casa onde ele cai não pode ter uma peça sua."
+    },
+    {
+     "text": "Ele é mais forte no canto",
+     "why": "No canto ele alcança só duas casas. No centro, alcança oito."
+    },
+    {
+     "text": "Ele se move em linha reta",
+     "why": "Essa é a torre. O cavalo se move em L: duas casas e depois uma para o lado."
+    }
+   ],
+   "narration": "Última pergunta sobre o cavalo. Qual destas frases é verdadeira?"
+  }
+ ]
+}

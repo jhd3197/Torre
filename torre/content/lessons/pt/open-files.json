@@ -1,0 +1,55 @@
+{
+ "title": "Colunas abertas",
+ "summary": "As torres precisam de estradas livres. Aprenda a ocupar primeiro a coluna aberta e depois a dobrar as torres para dominá-la.",
+ "unit": "Jogo de peças",
+ "steps": [
+  {
+   "id": "what-is-open",
+   "title": "Estradas para as torres",
+   "text": "Uma coluna sem nenhum peão é uma coluna aberta. Aqui só a coluna d está aberta: todas as outras estão bloqueadas por peões. Uma torre em uma coluna aberta pode percorrer o tabuleiro de ponta a ponta e invadir o campo inimigo. Uma coluna que só tem peões inimigos é semiaberta, e também é útil: a sua torre pode pressionar o peão que está no fim dela.",
+   "narration": "As torres são como caminhões: precisam de estrada livre. Uma coluna sem peões é uma coluna aberta, e aqui a única é a coluna d. Quem a controla pode entrar direto na posição inimiga."
+  },
+  {
+   "id": "take-the-file",
+   "title": "Chegue primeiro",
+   "prompt": "As duas torres querem a coluna aberta. Chegue antes.",
+   "hint": "Se você não ocupar a coluna agora, a torre preta vai fazer isso no próximo lance.",
+   "success": "Sua torre é dona da coluna d e ameaça subir até d7, no meio dos peões pretos. Se você tivesse esperado, a torre preta teria ocupado a coluna.",
+   "narration": "Só existe uma coluna aberta, e as duas torres estão a um lance dela. Chegue primeiro. A torre que domina a coluna aberta decide o que acontece depois."
+  },
+  {
+   "id": "the-payoff",
+   "title": "Da coluna até a sétima",
+   "text": "Passe a demonstração lance a lance. Quando as brancas controlam a coluna d, a torre sobe até a sétima fileira, onde ataca os peões pretos de lado. A coluna aberta não é o objetivo em si: ela é a estrada até as casas onde a torre faz estrago.",
+   "narration": "Veja por que a coluna importa. A torre ocupa a coluna d aberta. [move] As pretas jogam na outra ala. [move] E a torre usa a coluna como uma rodovia direto para a sétima fileira, onde começa a caçar peões. [move] A coluna aberta é a estrada, e a sétima fileira é o destino."
+  },
+  {
+   "id": "doubled-rooks",
+   "title": "Duas torres vencem uma",
+   "prompt": "Suas torres estão dobradas na coluna aberta. Use-as para ganhar.",
+   "hint": "Dois atacantes contra um defensor: troque em d8 e veja quem sobra.",
+   "success": "Torres dobradas são duas contra um único defensor. Depois da troca em d8, a sua segunda torre chega à última fileira com xeque-mate.",
+   "narration": "Quando as suas duas torres estão na mesma coluna aberta, elas estão dobradas, e ganham a briga pela coluna porque são duas. Troque em d8, e a segunda torre termina o serviço."
+  },
+  {
+   "id": "why-double",
+   "title": "Teste o que aprendeu",
+   "question": "Os dois lados disputam a única coluna aberta. Por que dobrar as torres nela ajuda?",
+   "options": [
+    {
+     "text": "Duas torres na coluna são mais do que uma, e o adversário não consegue disputá-la",
+     "why": "Se o adversário propõe uma troca, a sua segunda torre retoma e fica com a coluna."
+    },
+    {
+     "text": "Torres dobradas protegem o seu rei dos xeques",
+     "why": "Pode até acontecer, mas não é essa a ideia. Dobrar as torres serve para ganhar o controle da coluna."
+    },
+    {
+     "text": "As torres valem mais quando estão uma ao lado da outra",
+     "why": "O valor de uma torre vem das linhas que ela controla, não de estar ao lado da outra torre."
+    }
+   ],
+   "narration": "Última pergunta. Por que os jogadores fortes dobram as torres em uma coluna aberta? Pense no que acontece quando o adversário tenta disputá-la. Ótimo trabalho!"
+  }
+ ]
+}

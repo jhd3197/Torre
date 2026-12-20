@@ -1,0 +1,69 @@
+{
+ "title": "Profilaxia",
+ "summary": "Antes de fazer o seu plano, pergunte o que o adversário quer. Aprenda a impedir a melhor ideia dele antes que ela aconteça.",
+ "unit": "Planejamento",
+ "steps": [
+  {
+   "id": "ask-the-question",
+   "title": "O que o meu adversário quer?",
+   "text": "Profilaxia é impedir as ideias do adversário antes que elas aconteçam. Antes de escolher um lance, pergunte: se fosse a vez do meu adversário, o que ele jogaria? Aqui as pretas gostariam de cravar o cavalo branco com o bispo em g4 ou de incomodar o forte bispo branco com o cavalo em a5. Quem percebe isso pode primeiro tirar a força desses planos e só depois seguir com o seu.",
+   "narration": "Este é o hábito que separa os jogadores fortes dos demais. Antes de jogar, pergunte: o que o meu adversário quer fazer? Se você consegue impedir a melhor ideia dele gastando pouco, o plano inteiro desmorona."
+  },
+  {
+   "id": "stop-the-pin",
+   "title": "Tire uma casa",
+   "question": "As pretas querem jogar o bispo para g4 e cravar o seu cavalo. Que lance silencioso acaba com essa ideia de vez?",
+   "options": [
+    {
+     "text": "Peão para h3",
+     "why": "O peão em h3 controla g4, então o bispo nunca vai poder se instalar ali. E o seu rei ainda ganha um respiro."
+    },
+    {
+     "text": "Bispo para g5, cravando o cavalo preto",
+     "why": "Essa é uma ideia sua, mas não faz nada contra o plano das pretas: o bispo ainda pode ir para g4."
+    },
+    {
+     "text": "Peão para d4",
+     "why": "Um lance central natural, mas g4 continua disponível para o bispo preto."
+    }
+   ],
+   "narration": "O bispo preto está de olho em g4, de onde cravaria o seu cavalo contra a dama. Que lance pequeno e silencioso tira essa casa dele para sempre?"
+  },
+  {
+   "id": "stop-the-breakthrough",
+   "title": "Veja a ruptura chegando",
+   "prompt": "As pretas ameaçam uma ruptura de peões na ala da dama. Encontre o lance que tira a força dessa ideia e depois responda aos lances de peão das pretas.",
+   "hint": "Se as pretas avançarem um peão para b3, pode surgir um peão passado. Seu rei já precisa estar perto o bastante para cuidar dele. Cada tempo conta.",
+   "success": "Com o seu rei um passo mais perto, a ruptura não dá em nada. Se as pretas retomam em b3, esse último peão preto fica travado na frente do seu peão de b2, e o seu rei vai até lá para ganhá-lo.",
+   "narration": "Lembra da ruptura da lição sobre peões passados? Agora são as pretas que ameaçam fazer uma. Pergunte o que elas querem e leve já o seu rei na direção do perigo. Um lance desperdiçado, e o peão preto viraria dama."
+  },
+  {
+   "id": "into-the-square",
+   "title": "Primeiro o peão inimigo, depois os seus",
+   "prompt": "Você tem dois peões passados ligados, mas o peão preto da coluna b também está correndo. Garanta que ele nunca vire dama.",
+   "hint": "Imagine um quadrado que vai do peão preto até a casa de promoção. Seu rei precisa entrar nele agora.",
+   "success": "Seu rei agora está perto o bastante para alcançar o peão da coluna b, e os seus dois peões ligados da ala do rei vão ganhar. Se você avançasse primeiro os seus peões, o peão preto viraria dama.",
+   "narration": "Dá vontade de avançar os seus peões, mas primeiro pergunte o que as pretas querem: correr com o peão da coluna b. Aproxime o seu rei dele agora. Quando a única esperança delas acabar, os seus peões vão ganhar com toda a calma."
+  },
+  {
+   "id": "first-question",
+   "title": "Teste o que aprendeu",
+   "question": "Qual é a primeira pergunta do pensamento profilático?",
+   "options": [
+    {
+     "text": "O que o meu adversário quer fazer?",
+     "why": "Quando você conhece a melhor ideia do adversário, muitas vezes consegue impedi-la com um lance silencioso, e o seu plano fica muito mais fácil."
+    },
+    {
+     "text": "Quais das minhas peças podem atacar o rei?",
+     "why": "Ideias de ataque importam, mas a profilaxia começa olhando a posição do outro lado do tabuleiro."
+    },
+    {
+     "text": "Como posso ganhar material agora mesmo?",
+     "why": "Sempre vale a pena conferir, mas é outra pergunta. A profilaxia trata dos planos do adversário."
+    }
+   ],
+   "narration": "Última pergunta. O que quem pensa em profilaxia se pergunta antes de tudo? Você sabe essa. E parabéns por terminar a unidade de estratégia!"
+  }
+ ]
+}

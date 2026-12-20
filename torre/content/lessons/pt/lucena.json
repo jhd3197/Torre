@@ -1,0 +1,48 @@
+{
+ "title": "Construindo a ponte (Lucena)",
+ "summary": "A técnica de vitória mais importante dos finais de torres: livre seu rei dos xeques construindo uma ponte com a torre.",
+ "steps": [
+  {
+   "id": "the-position",
+   "title": "A posição de Lucena",
+   "text": "O peão das brancas está a um passo de virar dama, e a torre na coluna c mantém o rei das pretas afastado. O problema é o próprio rei branco: ele bloqueia o peão e, quando sai da frente, a torre preta dá xeques por trás. A solução é levar a torre para a quarta fileira, de onde ela vai poder bloquear esses xeques. Isso se chama construir a ponte.",
+   "narration": "Esta é a famosa posição de Lucena. O peão das brancas está a uma casa de virar dama, mas o próprio rei está preso na frente dele, e a torre preta está pronta para persegui-lo com xeques sem fim. O truque é levar nossa torre até a quarta fileira: é o que chamamos de construir a ponte."
+  },
+  {
+   "id": "cut-and-bridge",
+   "title": "Afaste o rei e construa",
+   "prompt": "Primeiro, dê um xeque que afaste o rei das pretas mais uma coluna. Depois, coloque sua torre na quarta fileira.",
+   "hint": "Dê xeque pela coluna d e depois leve a torre para d4.",
+   "success": "Td1+ empurra o rei para a coluna e. Depois, Td4 constrói a ponte. A torre espera na quarta fileira pelos xeques que vão vir.",
+   "narration": "Vamos construir. Primeiro, dê xeque no rei das pretas pela coluna d, para ele se afastar mais uma coluna. Depois, suba a torre para d4: pronto, a ponte está de pé, à espera."
+  },
+  {
+   "id": "walk-out",
+   "title": "Saia com o rei e bloqueie",
+   "prompt": "Saia com o rei em direção à sua torre e, assim que for possível, bloqueie o xeque com ela.",
+   "hint": "A cada xeque, dê um passo em direção à sua torre, sempre ao lado do peão. Quando o rei chegar a b5, a torre de d4 vai poder bloquear o próximo xeque.",
+   "success": "Tb4. Os xeques acabaram e o peão vira dama. Você construiu a ponte.",
+   "narration": "Agora o rei sai para passear. Cada vez que a torre preta der xeque, dê um passo em direção à sua torre e fique coladinho no peão. Assim que der, bloqueie o xeque com a torre em b4, e o peão segue em frente para virar dama!"
+  },
+  {
+   "id": "which-rank",
+   "title": "Teste o que aprendeu",
+   "question": "Com o peão na sétima fileira, para qual fileira vai a torre na hora de construir a ponte?",
+   "options": [
+    {
+     "text": "A quarta fileira",
+     "why": "Da quarta fileira, a torre pode bloquear um xeque na coluna b assim que o rei descer até b5."
+    },
+    {
+     "text": "A oitava fileira",
+     "why": "Ali, o seu próprio rei e o peão atrapalham, e a torre não protege o rei quando ele sai."
+    },
+    {
+     "text": "A primeira fileira",
+     "why": "Longe demais: o rei teria que descer quase o tabuleiro inteiro até a torre poder bloquear."
+    }
+   ],
+   "narration": "Última pergunta. Com o peão na sétima fileira, qual fileira a torre usa para a ponte? Acerte esta e você domina a técnica mais importante dos finais de torres. Você foi brilhante!"
+  }
+ ]
+}

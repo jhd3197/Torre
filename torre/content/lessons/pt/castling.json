@@ -1,0 +1,55 @@
+{
+ "title": "Roque",
+ "summary": "O roque move o rei e uma torre em um só lance: o rei fica protegido e a torre entra em jogo. Aprenda como e quando você pode rocar.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "two-pieces-one-move",
+   "title": "Duas peças, um lance",
+   "text": "O roque é o único lance em que duas peças se movem ao mesmo tempo. O rei anda duas casas em direção a uma torre, e essa torre salta para a casa do outro lado do rei. As brancas fazem o roque pequeno (na ala do rei), depois as pretas fazem o roque grande (na ala da dama).",
+   "narration": "O roque é um lance especial. O rei desliza duas casas em direção a uma torre, e a torre pula para o outro lado dele. Veja as brancas fazerem o roque pequeno. [move] Agora as pretas fazem o roque grande. [move] Em um único lance, o rei fica seguro e a torre entra em jogo."
+  },
+  {
+   "id": "the-rules",
+   "title": "Quando você pode rocar",
+   "text": "Você só pode rocar se o rei e a torre desse lado nunca se moveram, se as casas entre eles estão vazias, se o rei não está em xeque e se ele não passa por uma casa atacada nem termina em uma. Aqui o bispo preto ataca f1, então as brancas não podem fazer o roque pequeno. O roque grande continua permitido.",
+   "narration": "Há algumas regras. O rei e a torre ainda não podem ter se movido, o caminho precisa estar livre, e o rei não pode estar em xeque, passar por uma casa atacada nem terminar em uma. Aquele bispo de olho em f1 impede o roque pequeno das brancas."
+  },
+  {
+   "id": "castle-short-mate",
+   "title": "Um roque de arrasar",
+   "prompt": "O roque pode até dar xeque-mate. Faça o roque pequeno para terminar a partida.",
+   "hint": "Mova o rei duas casas para a direita. A torre vai para f1, de frente para o rei preto.",
+   "success": "O roque pequeno colocou a torre em f1 com xeque, e o seu rei em g1 cobre g2 e f2. O rei preto não tem para onde ir: xeque-mate.",
+   "narration": "O rei preto caminhou até o seu lado do tabuleiro. Veja o que o roque faz aqui. A torre chega a f1 dando xeque, e o seu rei controla as casas de fuga. Faça o roque pequeno!"
+  },
+  {
+   "id": "castle-long-mate",
+   "title": "Agora, o roque grande",
+   "prompt": "Dê xeque-mate fazendo o roque grande.",
+   "hint": "Mova o rei duas casas para a esquerda. A torre salta para d1.",
+   "success": "O roque grande colocou a torre em d1 com xeque, e o seu rei em c1 cobre c2. Levar só a torre para d1 não seria mate, porque o rei preto poderia escapar para c2.",
+   "narration": "A mesma ideia, do outro lado. Faça o roque grande: o seu rei vai para c1 e a torre chega a d1, bem de frente para o rei preto."
+  },
+  {
+   "id": "castling-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Em qual destas situações você nunca mais pode rocar nesta partida?",
+   "options": [
+    {
+     "text": "Seu rei já se moveu, mesmo que tenha voltado para a casa inicial",
+     "why": "Depois que o rei se move, o roque está perdido de vez, dos dois lados."
+    },
+    {
+     "text": "Seu rei está em xeque agora",
+     "why": "Isso só impede o roque neste lance. Depois de sair do xeque, você ainda pode rocar mais tarde."
+    },
+    {
+     "text": "Um bispo inimigo está atacando a sua torre",
+     "why": "A torre pode estar atacada. Só o caminho do rei precisa estar seguro."
+    }
+   ],
+   "narration": "Última pergunta. Algumas coisas só impedem o roque por um momento, mas uma destas acaba com ele para sempre. Qual?"
+  }
+ ]
+}

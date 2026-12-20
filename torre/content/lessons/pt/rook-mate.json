@@ -1,0 +1,57 @@
+{
+ "title": "Mate de rei e torre",
+ "summary": "A torre também dá mate em um rei sozinho, com a ajuda do seu rei: cerque o rei adversário, empurre-o para a borda e coloque o seu rei de frente para ele.",
+ "unit": "Mates básicos",
+ "steps": [
+  {
+   "id": "the-fence",
+   "title": "A torre monta uma cerca",
+   "text": "A torre na quarta fileira é uma cerca que o rei preto não pode atravessar. A torre cobre menos casas que a dama, então o seu rei precisa trabalhar mais. O objetivo é o mesmo: empurrar o rei até a borda do tabuleiro e dar mate ali.",
+   "narration": "Com uma torre no lugar da dama, a ideia é a mesma, só um pouco mais lenta. A torre é uma cerca de um lado a outro do tabuleiro, e o seu rei é o pastor que vai empurrando o rei preto para a borda."
+  },
+  {
+   "id": "face-to-face",
+   "title": "Frente a frente",
+   "prompt": "Os reis estão frente a frente. Dê xeque-mate em um lance.",
+   "hint": "Seu rei já controla d7, e7 e f7. Dê xeque pela última fileira.",
+   "success": "Torre em a8 é mate. A torre cobre toda a oitava fileira, e o seu rei cobre as casas de fuga na sétima.",
+   "narration": "Olhe os dois reis, frente a frente, com uma casa entre eles. Isso se chama oposição. Seu rei controla as casas de fuga na sétima fileira, então um xeque de torre na última fileira é xeque-mate."
+  },
+  {
+   "id": "take-the-opposition",
+   "title": "Entre em oposição",
+   "prompt": "Mate em dois. Mova o rei primeiro.",
+   "hint": "A torre já impede o rei preto de ir para a coluna g. Coloque o seu rei onde o rei preto tenha que ficar de frente para ele.",
+   "success": "O rei em e6 deixa só a casa e8 para o rei preto, bem em frente ao seu rei. Depois, torre em g8 é mate.",
+   "narration": "A torre na coluna g já bloqueia um lado. Leve o seu rei para e6. O rei preto fica com uma única casa, e8, de frente para o seu rei, e a torre faz o resto."
+  },
+  {
+   "id": "waiting-move",
+   "title": "O lance de espera",
+   "prompt": "Mate em dois. Use a torre para tirar casas do rei preto e obrigá-lo a entrar em oposição.",
+   "hint": "Controle a coluna d. Aí o único lance do rei preto é ir em direção ao seu rei.",
+   "success": "A torre em d4 tira as casas d7 e d8. O único lance que resta é rei em f8, de frente para o seu rei, e torre em d8 é mate.",
+   "narration": "Às vezes, você nem dá xeque. Leve a torre para a coluna d e simplesmente espere. O rei preto é obrigado a ir para f8, direto para a oposição, e a torre vai até a última fileira e dá mate."
+  },
+  {
+   "id": "when-to-check",
+   "title": "Quando o xeque funciona?",
+   "question": "O rei preto está na última fileira, e a sua torre pode dar xeque por ela. Quando esse xeque é mate?",
+   "options": [
+    {
+     "text": "Quando o seu rei está bem em frente ao rei preto, com uma casa entre eles",
+     "why": "Aí o seu rei controla as três casas em frente ao rei preto, e a torre cobre a fileira em que ele está."
+    },
+    {
+     "text": "Sempre que o rei preto está na borda",
+     "why": "Se o seu rei não ajudar, o rei preto simplesmente avança e sai da borda."
+    },
+    {
+     "text": "Quando a sua torre está bem ao lado do rei preto",
+     "why": "Uma torre ao lado do rei pode simplesmente ser capturada, a menos que algo a proteja."
+    }
+   ],
+   "narration": "Aqui está a ideia principal em uma pergunta. Quando um xeque de torre na última fileira vira xeque-mate? Acerte esta, e você saberá dar mate com uma única torre. Muito bem!"
+  }
+ ]
+}

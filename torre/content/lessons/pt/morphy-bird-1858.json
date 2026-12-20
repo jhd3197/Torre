@@ -1,0 +1,97 @@
+{
+ "title": "O sacrifício de torre de Morphy contra Bird",
+ "summary": "Londres, 1858: Henry Bird faz o roque grande, e Morphy entrega uma torre para a dama pousar bem perto do rei branco.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "london-1858",
+   "title": "Londres, 1858",
+   "text": "Antes de Paris, Morphy passa o verão de 1858 em Londres, enfrentando os melhores da Inglaterra. Henry Bird é um forte mestre inglês que adora aberturas incomuns: a que começa avançando duas casas o peão da coluna f se chama até hoje Abertura Bird. Aqui Bird joga de brancas, e Morphy responde a 1.e4 com um ...f5 agressivo logo no começo. Você joga de pretas, no lugar de Morphy.",
+   "narration": "Londres, 1858. Morphy enfrenta Henry Bird, um mestre inglês que adora surpresas. Desta vez, a surpresa vem de Morphy. Você joga de pretas."
+  },
+  {
+   "id": "the-game",
+   "title": "Bird – Morphy, Londres 1858",
+   "text": "A partida esquenta cedo. Bird faz o roque grande, e o rei dele parece seguro atrás dos peões. Morphy entrega uma torre para levar a dama até bem perto dele. A partida para nos lances-chave de Morphy.",
+   "notes": [
+    {
+     "text": "3...f5: Morphy ataca o centro na hora. É arriscado, e deixa a partida afiada desde o começo."
+    },
+    {
+     "text": "12...Dxh5: depois de uma breve escaramuça na ala do rei, Morphy tem um peão a mais."
+    },
+    {
+     "text": "15...bxc6: recapturar assim abre a coluna b para uma torre preta."
+    },
+    {
+     "text": "16...Tb8: a torre ocupa a coluna aberta e mira b2."
+    },
+    {
+     "text": "17.O-O-O: Bird faz o roque grande. O rei dele fica atrás de três peões, em a2, b2 e c2."
+    },
+    {
+     "text": "17...Txf2!? Morphy entrega uma torre em f2 para arrancar o bispo de e3. Os motores modernos preferem um lance mais calmo aqui, mas repare no que o bispo deixa de defender."
+    },
+    {
+     "text": "18.Bxf2: Bird captura a torre. Morphy está com uma torre inteira a menos, mas não por muito tempo."
+    },
+    {
+     "text": "20...Da1+: a dama dá xeque lá do canto, e o rei branco tem que sair andando."
+    },
+    {
+     "text": "23...Txb4+: a coluna b está aberta, e a torre entra no ataque com xeque."
+    },
+    {
+     "text": "26...Bf5+: a última peça preta entra no ataque, também com xeque."
+    },
+    {
+     "text": "29...Db1+: em seguida, a dama vai capturar a torre de h1. Bird abandona."
+    }
+   ],
+   "narration": "Bird faz o roque grande, e o rei dele parece seguro. Veja como Morphy chega até ele mesmo assim, e encontre os lances-chave.",
+   "guesses": [
+    {
+     "prompt": "O bispo de Bird capturou sua torre em f2. Agora encontre o lance de dama que explica o sacrifício.",
+     "hint": "O bispo saiu de e3. Que casa bem perto do rei branco ficou sem defesa?",
+     "why": "18...Da3!! A dama pousa bem perto do rei branco. Se o peão da coluna b captura a dama, o bispo recaptura em a3 e é xeque-mate. Bird tem que jogar 19.c3, e então a dama captura em a2."
+    },
+    {
+     "prompt": "O rei branco fugiu para b2. Entregue mais uma peça para abrir a coluna b.",
+     "hint": "Seu bispo de d6 pode capturar um peão que está na coluna b.",
+     "why": "22...Bxb4! Se o peão da coluna c recaptura, a coluna b se abre e a torre de b8 entra no ataque com xeque."
+    },
+    {
+     "prompt": "As damas ainda estão no tabuleiro, e o rei branco está a céu aberto. Encontre o lance de peão que deixa sua última peça entrar com xeque.",
+     "hint": "Seu bispo quer dar xeque em f5, mas o seu próprio peão de e4 bloqueia essa diagonal.",
+     "why": "25...e3! O peão sai da frente, e o bispo pode dar xeque em f5 com a diagonal toda livre. Bird captura o peão, e vem 26...Bf5+."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "O que o defensor deixa para trás?",
+   "text": "O sacrifício de torre de Morphy tem uma única missão: tirar o bispo de e3 para a dama poder pousar em a3. Antes de sacrificar, pergunte o que a peça que captura vai deixar de defender. Aqui, um único bispo segura toda a defesa do rei branco.",
+   "narration": "O sacrifício de torre tira o bispo de e3, e com isso a dama pode pousar em a3. Pergunte sempre o que um defensor deixa de proteger quando captura."
+  },
+  {
+   "id": "quiz",
+   "title": "A ideia do sacrifício",
+   "question": "Qual é a ideia de Morphy com 17...Txf2?",
+   "options": [
+    {
+     "text": "Tirar o bispo de e3 para a dama preta poder pousar em a3",
+     "why": "Exatamente. Assim que o bispo captura em f2, a3 fica sem defesa e a dama salta para perto do rei."
+    },
+    {
+     "text": "Ganhar o peão de f2 de graça",
+     "why": "Não é de graça: Bird captura a torre. O peão não é o que importa."
+    },
+    {
+     "text": "Trocar as torres e ir para um final",
+     "why": "Nenhuma torre é trocada. Morphy entrega a torre dele para atacar o rei."
+    }
+   ],
+   "narration": "Última pergunta: para que serve, de verdade, o sacrifício de torre?"
+  }
+ ]
+}

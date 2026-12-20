@@ -1,0 +1,158 @@
+{
+ "page": {
+  "jump": "Ir para a próxima atividade",
+  "return": "Voltar ao mapa",
+  "label": "História",
+  "loading": "Carregando sua jornada…",
+  "title": "História",
+  "lead": "Aprenda xadrez passo a passo. Cada capítulo termina com um desafio de problemas e um chefe para vencer. Ganhe dele, e o próximo se abre.",
+  "library": "Só quer dar uma olhada? <library>Abra a biblioteca de lições</library>."
+ },
+ "chapter": {
+  "lockedLabel": "Capítulo {{number}}, bloqueado",
+  "kicker": "Capítulo {{number}}",
+  "steps": "{{done}} / {{total}} etapas",
+  "stars": "{{earned}} de {{available}} estrelas",
+  "locked": "Bloqueado",
+  "beatBoss": "Vença {{boss}} para abrir este capítulo.",
+  "finishPrevious": "Termine o capítulo anterior para abrir este.",
+  "boss": "Chefe: {{name}}"
+ },
+ "node": {
+  "resume": "Retomar",
+  "resumeStep": "Etapa {{step}} de {{total}}",
+  "gauntlet": "Desafio de problemas",
+  "boss": "Chefe: {{name}}",
+  "minutes": "{{count}} min",
+  "puzzles_one": "{{count}} problema",
+  "puzzles_other": "{{count}} problemas",
+  "rated": "Rating {{elo}}",
+  "stars": "{{stars}} de 3 estrelas",
+  "start": "Começar",
+  "locked": "{{title}} (bloqueado)"
+ },
+ "focus": {
+  "lesson": "lição",
+  "gauntlet": "desafio de {{chapter}}",
+  "boss": "chefe de {{chapter}}",
+  "leave": "Sair: {{label}}",
+  "progress": "Progresso: {{label}}",
+  "xpTitle": "Nível {{level}} · {{into}} de {{total}} XP para o próximo nível",
+  "xp": "{{xp}} XP"
+ },
+ "exit": {
+  "title": "Espere, não vá ainda!",
+  "body": "Você vai perder o embalo. O caminho espera por você, mas o treinador prefere que você termine.",
+  "streak": "Sua sequência ainda está em risco hoje. Dias seguidos: {{days}}.",
+  "stay": "Continuar aprendendo",
+  "leave": "Sair"
+ },
+ "boss": {
+  "resume": "Retomar contra {{name}}",
+  "unavailable": "O chefe deste capítulo ainda não está disponível. O desafio acima continua valendo.",
+  "kicker": "{{chapter}} · Chefe",
+  "meta": "Rating {{elo}} · {{kind}}",
+  "quote": "“{{hello}}”",
+  "stars": "Seu melhor contra {{name}}: {{stars}} de 3 estrelas",
+  "beaten": "Você já venceu {{name}}, então o próximo capítulo está aberto. Lute de novo para buscar as estrelas que faltam.",
+  "stakes": "Vença, ou pelo menos sobreviva a vinte lances, para abrir o próximo capítulo. Perder não custa nada, então tente quantas vezes quiser.",
+  "fightAgain": "Lutar de novo",
+  "start": "Começar a luta",
+  "note": "A partida abre no tabuleiro de Jogar. O resultado é registrado assim que ela termina. Depois, volte para cá."
+ },
+ "gauntlet": {
+  "boss": "Desafiar {{name}}",
+  "retries": "Você pode tentar quantas vezes quiser.",
+  "noFresh": "Não há problemas novos nos temas deste capítulo. Tente de novo mais tarde.",
+  "cleared": "Desafio concluído",
+  "clearedBody": "Três problemas resolvidos. O chefe de “{{chapter}}” está esperando no fim do caminho.",
+  "continue": "Continuar",
+  "loading": "Carregando o problema {{number}} de {{total}}…",
+  "progress": "Problema {{number}} de {{total}}",
+  "nicelyDone": "Muito bem!",
+  "withHelp": "Resolvido, com ajuda.",
+  "finish": "Concluir o desafio",
+  "next": "Próximo problema",
+  "tryAgain": "Tente de novo.",
+  "notTheMove": "<strong>{{san}}</strong> não é o lance certo aqui.",
+  "retry": "Tentar de novo",
+  "check": "Verificar",
+  "showHint": "Mostrar uma dica",
+  "showMove": "Mostrar o lance",
+  "clean": "De primeira, sem dicas. O chefe que se cuide.",
+  "helped": "Resolvido. Sem ajuda, a satisfação vale em dobro.",
+  "toMove": {
+   "white": "As brancas jogam.",
+   "black": "As pretas jogam."
+  },
+  "findBest": "Encontre o melhor lance.",
+  "hint": "<strong>Dica:</strong> quem joga é a peça circulada.",
+  "arrow": "A seta mostra o lance: <strong>{{san}}</strong>. Faça-o no tabuleiro.",
+  "movesSoFar": "Lances até agora"
+ },
+ "placement": {
+  "title": "Quer pular etapas?",
+  "body": "Você já resolve táticas como quem tem rating {{rating}}. Os primeiros capítulos seriam só aquecimento. Comece mais perto do seu nível.",
+  "accept": "Liberar até o capítulo {{through}}",
+  "decline": "Começar do início"
+ },
+ "sidebar": {
+  "lines": [
+   [
+    "Todo mestre já foi iniciante.",
+    "Siga em frente!"
+   ],
+   [
+    "Pequenos lances levam a grandes vitórias.",
+    "Uma lição de cada vez."
+   ],
+   [
+    "O tabuleiro recompensa a paciência.",
+    "Vá com calma."
+   ],
+   [
+    "Erros são lições disfarçadas.",
+    "Tente de novo!"
+   ],
+   [
+    "Um jogador forte se faz uma partida de cada vez.",
+    "Você está no caminho certo."
+   ],
+   [
+    "Olhe cada xeque e cada captura.",
+    "Depois, respire."
+   ],
+   [
+    "Um plano vale mais que um palpite.",
+    "Pense um lance mais longe."
+   ]
+  ],
+  "days": {
+   "mon": "Seg",
+   "tue": "Ter",
+   "wed": "Qua",
+   "thu": "Qui",
+   "fri": "Sex",
+   "sat": "Sáb",
+   "sun": "Dom"
+  },
+  "label": "Seu progresso",
+  "title": "Seu progresso",
+  "lessons": "{{done}} / {{total}} lições",
+  "xpEarned": "XP ganho",
+  "stars": "Estrelas",
+  "chapters": "Capítulos",
+  "streak": "Dias seguidos: {{days}}",
+  "startStreak": "Comece uma sequência",
+  "doneToday": "Por hoje é só. Até amanhã!",
+  "meetGoal": "Cumpra a meta de hoje para ela continuar crescendo."
+ },
+ "streak": {
+  "chipTitle": "Dias seguidos: {{days}} · {{xp}}/{{goal}} XP hoje",
+  "goalTitle": "Meta de hoje: {{xp}}/{{goal}} XP",
+  "goalLabel": "Meta de hoje: {{xp}} de {{goal}} XP",
+  "goal": "Meta de hoje: {{xp}}/{{goal}} XP",
+  "freezes_one": "1 proteção de sequência: um dia sem jogar não vai quebrá-la.",
+  "freezes_other": "{{count}} proteções de sequência: cada uma cobre um dia sem jogar."
+ }
+}

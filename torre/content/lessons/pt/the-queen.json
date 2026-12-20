@@ -1,0 +1,65 @@
+{
+ "title": "A dama",
+ "summary": "A dama se move como uma torre e um bispo juntos. Descubra a força dela e aprenda a usá-la para atacar duas coisas ao mesmo tempo.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "rook-plus-bishop",
+   "title": "Torre mais bispo",
+   "text": "A dama se move em linha reta como a torre e nas diagonais como o bispo, até onde quiser. Do centro, ela alcança 27 casas. É a peça mais forte do tabuleiro e vale mais ou menos o mesmo que uma torre e um bispo juntos.",
+   "narration": "Aí vem a dama, a peça mais poderosa do xadrez. Ela é uma torre e um bispo em uma peça só: anda em linha reta e na diagonal, até onde quiser."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Pegue as estrelas",
+   "narration": "A dama anda em linha reta e na diagonal. Pegue todas as estrelas no menor número de lances que conseguir."
+  },
+  {
+   "id": "not-too-early",
+   "title": "Paciência com a dama",
+   "text": "Como vale muito, a dama precisa fugir sempre que uma peça de menor valor a ataca. Não saia com ela cedo demais: na demonstração, as pretas desenvolvem um cavalo atacando a dama, e as brancas precisam gastar mais um lance.",
+   "narration": "Um aviso: não tenha pressa de sair com a dama. Digamos que as brancas a levem para g4 já no segundo lance. [move] As pretas simplesmente desenvolvem um cavalo, e ele ataca a dama. [move] Então ela precisa fugir. [move] Viu? As pretas desenvolveram uma peça de graça, e as brancas desperdiçaram um lance."
+  },
+  {
+   "id": "capture-drill",
+   "title": "Capture!",
+   "narration": "Há muitos alvos, mas só um está com o caminho livre. Encontre esse alvo e capture."
+  },
+  {
+   "id": "long-diagonal-grab",
+   "title": "Capture a torre solta",
+   "prompt": "A torre preta de h5 está sem defesa. Capture-a com a dama.",
+   "hint": "A dama pode se mover como um bispo. Siga a diagonal a partir de d1.",
+   "success": "A diagonal de d1 a h5 estava aberta, então a dama usou seus poderes de bispo para ganhar uma torre.",
+   "narration": "A torre preta de h5 está sem proteção. Sua dama está longe, em d1, mas pode andar na diagonal, como um bispo. Encontre o caminho e capture."
+  },
+  {
+   "id": "check-and-win",
+   "title": "Dois ataques de uma vez",
+   "prompt": "Dê um xeque que também ataque o cavalo de h4 e depois ganhe o cavalo.",
+   "hint": "De a4, a dama mira e8 pela diagonal e h4 pela quarta fileira.",
+   "success": "A dama em a4 deu xeque e atacou o cavalo ao mesmo tempo. As pretas tiveram que responder ao xeque, e o cavalo caiu.",
+   "narration": "Como a dama se move em tantas direções, ela pode atacar duas coisas ao mesmo tempo. Encontre um xeque que também ataque o cavalo. As pretas vão estar ocupadas salvando o rei, e o cavalo será seu."
+  },
+  {
+   "id": "queen-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que costuma ser uma má ideia sair com a dama nos primeiros lances?",
+   "options": [
+    {
+     "text": "Peças de menor valor podem atacá-la, e ela perde tempo fugindo",
+     "why": "Cada vez que ela foge, o adversário desenvolve mais uma peça de graça."
+    },
+    {
+     "text": "A dama não pode se mover antes das outras peças",
+     "why": "Ela pode se mover a qualquer momento. Só não costuma ser uma boa ideia no começo."
+    },
+    {
+     "text": "A dama é fraca no começo da partida",
+     "why": "Ela é sempre a peça mais forte. É justamente por valer tanto que ela é perseguida."
+    }
+   ],
+   "narration": "Última pergunta, e aí você já conhece a dama. Por que é bom ter paciência com ela na abertura?"
+  }
+ ]
+}

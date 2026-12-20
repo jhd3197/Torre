@@ -1,0 +1,99 @@
+{
+ "title": "Os dois bispos de Lasker",
+ "summary": "Amsterdã, 1889: o jovem Emanuel Lasker sacrifica os dois bispos e deixa o rei preto sem nenhuma proteção.",
+ "unit": "Emanuel Lasker",
+ "steps": [
+  {
+   "id": "amsterdam-1889",
+   "title": "Amsterdã, 1889",
+   "text": "Emanuel Lasker foi campeão mundial por 27 anos, de 1894 a 1921, mais tempo do que qualquer outro. Anos antes disso, em Amsterdã, em 1889, o jovem Lasker joga esta partida contra Johann Bauer. Ele começa com 1.f4, a Abertura Bird, aponta os dois bispos para o rei preto e depois entrega os dois.",
+   "narration": "Amsterdã, 1889. O jovem Emanuel Lasker, futuro campeão mundial, aponta os dois bispos para o rei preto. E então entrega os dois."
+  },
+  {
+   "id": "the-game",
+   "title": "Lasker – Bauer, Amsterdã 1889",
+   "text": "Lasker arma o jogo sem pressa, com um bispo na grande diagonal e o outro mirando h7. Aí um lance de cavalo dá início a uma série de sacrifícios. A partida para nos lances-chave de Lasker.",
+   "notes": [
+    {
+     "text": "4.Bb2: o bispo ocupa a grande diagonal, na direção de g7."
+    },
+    {
+     "text": "5.Bd3: o outro bispo mira h7. Agora os dois apontam para o lado em que o rei preto vai rocar."
+    },
+    {
+     "text": "12.Bxe5: o bispo está de volta à grande diagonal, com g7 bem na mira."
+    },
+    {
+     "text": "16.Dxh5+: a dama recupera a peça capturando o cavalo com xeque. Um bispo já se foi, e o rei está exposto."
+    },
+    {
+     "text": "18.Dg4+: a dama continua dando xeque para o rei não fugir, enquanto uma torre se prepara para entrar."
+    },
+    {
+     "text": "19.Tf3: a torre vai para a coluna h. A ameaça é mate em h3."
+    },
+    {
+     "text": "19...e5: Bauer abre caminho para a dama poder bloquear em h6. Isso vai custar a dama."
+    },
+    {
+     "text": "22.Dd7: um ataque duplo. A dama ataca os dois bispos pretos, e um deles vai cair."
+    },
+    {
+     "text": "23.Dxb7: agora as brancas têm vantagem de material, e o rei preto continua sem proteção."
+    },
+    {
+     "text": "38.Dxd3: o peão passado cai, e Bauer abandona."
+    }
+   ],
+   "narration": "Um começo tranquilo, dois bispos apontados para o rei e, de repente, fogos de artifício. Encontre os lances-chave de Lasker.",
+   "guesses": [
+    {
+     "prompt": "Os bispos de Lasker apontam para o rei preto. Primeiro ele oferece um cavalo. Onde?",
+     "hint": "Ataque o cavalo de f6, o principal defensor do rei.",
+     "why": "14.Ch5! O cavalo ataca f6. Bauer captura, e o peão de h7 perde seu defensor."
+    },
+    {
+     "prompt": "Bauer capturou o cavalo. Agora entregue o primeiro bispo.",
+     "hint": "Seu bispo de d3 enxerga o peão na frente do rei.",
+     "why": "15.Bxh7+! O rei tem que capturar, e 16.Dxh5+ recupera a peça com xeque."
+    },
+    {
+     "prompt": "Agora o segundo bispo.",
+     "hint": "O bispo de e5 mira o outro peão na frente do rei.",
+     "why": "17.Bxg7!! Os dois bispos se foram, e o rei preto fica sem peões em volta. Bauer captura, e a dama e a torre partem para a caçada."
+    },
+    {
+     "prompt": "A torre está pronta. Dê o xeque que ganha a dama.",
+     "hint": "A coluna h leva direto ao rei preto.",
+     "why": "20.Th3+ obriga 20...Dh6, e 21.Txh6+ captura a dama. Os dois bispos viraram uma dama em troca de uma torre, e logo vai cair um bispo também."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Dois bispos por um rei sem proteção",
+   "text": "Depois dos dois sacrifícios, o rei preto está em g7 sem nenhum peão em volta, com a dama e a torre das brancas por perto. É isso que faz um sacrifício assim funcionar: depois que o escudo cai, sua dama e uma torre precisam chegar depressa ao rei. Esse sacrifício dos dois bispos já se repetiu em muitas partidas desde então, e continua ligado ao nome de Lasker.",
+   "narration": "Os dois bispos se foram, e o rei preto está sozinho. O sacrifício funciona porque a dama e a torre das brancas chegam logo ao rei."
+  },
+  {
+   "id": "quiz",
+   "title": "Quando funciona",
+   "question": "Quando um sacrifício dos dois bispos, como o de Lasker, funciona?",
+   "options": [
+    {
+     "text": "Quando sua dama e uma torre chegam depressa ao rei depois que os peões dele caem",
+     "why": "Certo. O sacrifício só abre o caminho. A dama e a torre é que terminam o serviço."
+    },
+    {
+     "text": "Sempre que os dois bispos apontam para o rei rocado",
+     "why": "Apontar não basta. Sem a dama e uma torre prontas para continuar o ataque, você só fica com duas peças a menos."
+    },
+    {
+     "text": "Só quando o adversário já perdeu a dama",
+     "why": "Bauer ainda tinha a dama. Lasker só a ganha depois, como resultado do ataque."
+    }
+   ],
+   "narration": "Última pergunta: quando um sacrifício assim funciona?"
+  }
+ ]
+}

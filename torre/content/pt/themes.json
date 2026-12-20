@@ -1,0 +1,150 @@
+{
+ "from-your-games": {
+  "title": "Das suas partidas",
+  "summary": "Momentos das suas partidas em que você cometeu um erro grave ou deixou passar a vitória."
+ },
+ "mate-in-1": {
+  "title": "Mate em 1",
+  "summary": "Encontre o xeque-mate em um lance."
+ },
+ "mate-in-2": {
+  "title": "Mate em 2",
+  "summary": "Force o xeque-mate em dois lances, seja qual for a defesa."
+ },
+ "mate-in-3": {
+  "title": "Mate em 3",
+  "summary": "Sequências forçadas mais longas que terminam em mate."
+ },
+ "back-rank-mate": {
+  "title": "Mate do corredor",
+  "summary": "Dê mate em um rei preso atrás dos próprios peões."
+ },
+ "smothered-mate": {
+  "title": "Mate sufocado",
+  "summary": "Um cavalo dá mate em um rei cercado pelas próprias peças."
+ },
+ "mate-in-4": {
+  "title": "Mate em 4",
+  "summary": "Linhas forçadas e longas: cada lance é um xeque ou uma ameaça."
+ },
+ "arabian-mate": {
+  "title": "Mate árabe",
+  "summary": "Torre e cavalo prendem o rei no canto."
+ },
+ "anastasia-mate": {
+  "title": "Mate de Anastácia",
+  "summary": "Cavalo e torre prendem o rei contra a borda."
+ },
+ "boden-mate": {
+  "title": "Mate de Boden",
+  "summary": "Dois bispos em diagonais cruzadas dão mate no rei."
+ },
+ "hook-mate": {
+  "title": "Mate do gancho",
+  "summary": "Torre, cavalo e peão fisgam o rei."
+ },
+ "fork": {
+  "title": "Garfos",
+  "summary": "Uma peça ataca dois alvos ao mesmo tempo."
+ },
+ "pin": {
+  "title": "Cravadas",
+  "summary": "Crave ou explore uma peça que não pode sair sem expor outra mais valiosa."
+ },
+ "skewer": {
+  "title": "Espetos",
+  "summary": "Ataque uma peça valiosa e ganhe a que está atrás dela."
+ },
+ "discovered-attack": {
+  "title": "Ataques descobertos",
+  "summary": "Mova uma peça para abrir o ataque de outra."
+ },
+ "double-check": {
+  "title": "Xeque duplo",
+  "summary": "Duas peças dão xeque ao mesmo tempo; só o rei pode se mover."
+ },
+ "x-ray": {
+  "title": "Raio-x",
+  "summary": "Uma peça ataca ou defende através de outra."
+ },
+ "interference": {
+  "title": "Interferência",
+  "summary": "Encaixe uma peça entre duas que se protegem."
+ },
+ "clearance": {
+  "title": "Desobstrução",
+  "summary": "Tire uma peça do caminho para abrir uma linha ou uma casa."
+ },
+ "capturing-defender": {
+  "title": "Captura do defensor",
+  "summary": "Capture a peça que protege uma casa importante."
+ },
+ "exposed-king": {
+  "title": "Rei exposto",
+  "summary": "Ataque um rei sem peões para protegê-lo."
+ },
+ "kingside-attack": {
+  "title": "Ataque na ala do rei",
+  "summary": "Parta para cima do rei rocado."
+ },
+ "hanging-piece": {
+  "title": "Peças penduradas",
+  "summary": "Encontre e capture o material que ficou sem defesa."
+ },
+ "trapped-piece": {
+  "title": "Peças encurraladas",
+  "summary": "Ganhe uma peça que não tem para onde ir."
+ },
+ "deflection": {
+  "title": "Desvio",
+  "summary": "Afaste um defensor daquilo que ele protege."
+ },
+ "attraction": {
+  "title": "Atração",
+  "summary": "Arraste uma peça, muitas vezes o rei, para uma casa fatal."
+ },
+ "sacrifice": {
+  "title": "Sacrifícios",
+  "summary": "Entregue material para ganhar algo maior."
+ },
+ "zwischenzug": {
+  "title": "Lance intermediário",
+  "summary": "Um lance inesperado antes da recaptura que todos esperam."
+ },
+ "quiet-move": {
+  "title": "Lances silenciosos",
+  "summary": "O lance que vence não é xeque nem captura."
+ },
+ "defensive-move": {
+  "title": "Lances defensivos",
+  "summary": "Encontre o único lance que segura a posição."
+ },
+ "promotion": {
+  "title": "Promoção",
+  "summary": "Leve um peão até o fim e ganhe uma nova dama."
+ },
+ "underpromotion": {
+  "title": "Subpromoção",
+  "summary": "Promova a cavalo, torre ou bispo quando a dama não serve."
+ },
+ "rook-endgame": {
+  "title": "Finais de torre",
+  "summary": "Os finais mais comuns: use a torre com precisão."
+ },
+ "pawn-endgame": {
+  "title": "Finais de peões",
+  "summary": "Só reis e peões: cada tempo conta."
+ },
+ "bishop-endgame": {
+  "title": "Finais de bispo",
+  "summary": "Bispos da mesma cor ou de cores opostas, e os peões que decidem."
+ },
+ "knight-endgame": {
+  "title": "Finais de cavalo",
+  "summary": "O cavalo tem alcance curto: lute por tempos e corridas de peões."
+ },
+ "queen-endgame": {
+  "title": "Finais de dama",
+  "summary": "Xeques, abrigo para o rei e o avanço do peão passado."
+ }
+}

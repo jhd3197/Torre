@@ -1,0 +1,55 @@
+{
+ "title": "O peão",
+ "summary": "Os peões andam para a frente, mas capturam na diagonal, e podem avançar duas casas no primeiro lance. Conheça as manias deles e um garfo de peão.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "forward-only",
+   "title": "Para a frente, nunca para trás",
+   "text": "O peão anda uma casa para a frente e nunca pode voltar. No primeiro lance dele, pode dar dois passos em vez de um, então este peão pode ir para e3 ou e4.",
+   "narration": "Os peões são os soldadinhos do xadrez. Eles só marcham para a frente, uma casa por vez. Mas, no seu primeiro lance, um peão pode dar um passo duplo. [move]"
+  },
+  {
+   "id": "diagonal-captures",
+   "title": "Captura na diagonal",
+   "text": "Os peões não capturam do mesmo jeito que andam: eles capturam uma casa à frente, na diagonal. O peão de e4 está bloqueado pelo peão de e5, porque um peão não pode capturar em linha reta. Mas ele pode capturar o peão de d5.",
+   "narration": "Aqui está o detalhe que confunde. Os peões andam reto, mas capturam na diagonal. Este peão está travado atrás do peão de e5, mas ainda pode capturar o de d5."
+  },
+  {
+   "id": "pawn-takes-knight",
+   "title": "Escolha a melhor captura",
+   "prompt": "Seu peão da coluna e pode fazer duas capturas. Escolha a mais valiosa.",
+   "hint": "Um cavalo vale cerca de três peões.",
+   "success": "O peão captura o cavalo. Trocar um humilde peão por um cavalo inteiro é um ótimo negócio.",
+   "narration": "Seu peão de e4 pode capturar um peão ou um cavalo. Os dois estão na diagonal, e as duas capturas são possíveis. Qual você prefere?"
+  },
+  {
+   "id": "pawn-fork",
+   "title": "O garfo do passo duplo",
+   "prompt": "As pretas têm um cavalo a mais. Use o passo duplo do seu peão para atacar os dois cavalos ao mesmo tempo.",
+   "hint": "De qual casa um peão ataca c5 e também e5? Seu peão da coluna d chega lá em um lance.",
+   "success": "O peão em d4 atacou os dois cavalos. As pretas entregaram um deles com xeque, e você o capturou. Assim, recuperou o cavalo que faltava.",
+   "narration": "As pretas têm um cavalo a mais, mas olhe aqueles dois cavalos, lado a lado. Se o seu peão da coluna d avançar duas casas, ele ataca os dois. As pretas só podem salvar um!"
+  },
+  {
+   "id": "pawn-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Um peão branco está em e4, e um peão preto está bem na frente dele, em e5. O que o peão branco pode fazer?",
+   "options": [
+    {
+     "text": "Para a frente, nada: ele está bloqueado",
+     "why": "Os peões só capturam na diagonal, então uma peça bem na frente os bloqueia. Ele ainda pode capturar em d5 ou f5, se houver algo ali."
+    },
+    {
+     "text": "Capturar o peão de e5",
+     "why": "Os peões nunca capturam em linha reta. Esse lance não é permitido."
+    },
+    {
+     "text": "Pular por cima dele até e6",
+     "why": "Só o cavalo pode pular. Um peão com algo na frente não pode avançar."
+    }
+   ],
+   "narration": "Última. Dois peões estão cara a cara. Algum deles pode avançar?"
+  }
+ ]
+}

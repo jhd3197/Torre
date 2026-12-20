@@ -1,0 +1,49 @@
+{
+ "title": "Mate de Boden",
+ "summary": "Dois bispos em diagonais cruzadas dão xeque-mate em um rei que fez o roque grande, geralmente depois que um sacrifício abre o caminho.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "crossing-diagonals",
+   "title": "Diagonais cruzadas",
+   "text": "O rei preto fez o roque grande, e a torre e o cavalo dele bloqueiam d8 e d7. O bispo branco de casas escuras em f4 controla b8 e c7. Se o bispo de casas claras der xeque em a6, as duas diagonais se cruzam como um X, e o rei não tem para onde ir. Este é o mate de Boden, que leva o nome do jogador inglês Samuel Boden.",
+   "narration": "Dois bispos podem dar mate sozinhos quando o rei está cercado. O bispo de casas escuras em f4 controla b8 e c7, e a torre e o cavalo do próprio rei bloqueiam a coluna d. Um xeque do outro bispo encerra a partida."
+  },
+  {
+   "id": "bishop-to-a6",
+   "title": "O X",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "A casa b7 está vazia, então um bispo na diagonal de a6 dá xeque no rei.",
+   "success": "Bispo para a6 é mate. Juntos, os bispos controlam b7, b8 e c7, e as próprias peças pretas ocupam d7 e d8.",
+   "narration": "Sua vez. Leve o bispo de casas claras para a6 com xeque e veja como a diagonal dele cruza a do outro bispo. Mate."
+  },
+  {
+   "id": "queen-sacrifice",
+   "title": "Abra a diagonal",
+   "prompt": "Mate em dois. O peão em b7 protege o rei. Entregue sua dama para tirá-lo dali.",
+   "hint": "Capture o cavalo em c6 com xeque. O peão da coluna b precisa recapturar.",
+   "success": "A dama captura em c6 com xeque e obriga o peão a recapturar em c6, já que o bispo em f4 controla b8. A casa b7 fica vazia, e bispo para a6 é o mate de Boden.",
+   "narration": "O peão em b7 é o único obstáculo. Sacrifique sua dama em c6 com xeque! O peão precisa capturar, e isso abre a diagonal. Bispo para a6, e é o mate de Boden."
+  },
+  {
+   "id": "when-to-look",
+   "title": "Quando procurar",
+   "question": "Quando você deve começar a procurar o mate de Boden?",
+   "options": [
+    {
+     "text": "Quando o rei inimigo fez o roque grande e os peões na frente dele sumiram ou podem ser eliminados",
+     "why": "Diagonais abertas na direção de c8 ou b8, mais as próprias peças do rei na coluna d: é exatamente disso que os dois bispos precisam."
+    },
+    {
+     "text": "Sempre que você tiver dois bispos",
+     "why": "Você também precisa de diagonais abertas e de um rei cercado pelas próprias peças. Sem isso, os bispos sozinhos não dão este mate."
+    },
+    {
+     "text": "Só no final",
+     "why": "O mate de Boden costuma acontecer no meio-jogo, com muitas peças ainda no tabuleiro."
+    }
+   ],
+   "narration": "Pergunta final. Quando vale a pena ir atrás deste mate? Pense em onde o rei mora e no que está na frente dele. Acerte e você vai enxergar o mate de Boden nas suas partidas. Fantástico!"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "title": "O mate do gancho",
+ "summary": "Torre, cavalo e peão formam uma corrente: o peão protege o cavalo, o cavalo protege a torre, e a torre dá o mate.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "the-chain",
+   "title": "Uma corrente de proteção",
+   "text": "Olhe a corrente: o peão de b5 protege o cavalo de c6, e o cavalo controla d8 e e7. Se a torre der xeque em d8, o rei não pode capturá-la, não pode ir para e7, e o próprio peão preto de f7 bloqueia a última casa. Um peão, um cavalo e uma torre, cada um segurando o outro, dão o mate.",
+   "narration": "Este mate é puro trabalho em equipe. O peão protege o cavalo, o cavalo controla a casa onde a torre vai chegar e a casa na frente do rei, e o próprio peão preto de f7 faz o resto. Um lance de torre, e o gancho se encaixa."
+  },
+  {
+   "id": "set-the-hook",
+   "title": "Encaixe o gancho",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "A coluna d está aberta até a última fileira.",
+   "success": "Torre em d8 é mate. O cavalo protege a torre e cobre e7, a torre cobre d7 e f8, e o peão de f7 bloqueia o rei.",
+   "narration": "Sua vez. Leve a torre direto pela coluna d aberta. O cavalo protege a torre, e o peão protege o cavalo. Xeque-mate."
+  },
+  {
+   "id": "lure-the-rook",
+   "title": "Atraia o defensor para d8",
+   "prompt": "As pretas ameaçam mate na sua primeira fileira, mas a vez é sua. Mate em dois.",
+   "hint": "Dê xeque com a dama na oitava fileira. O único bloqueio das pretas abre a coluna d para você.",
+   "success": "A dama em a8 dá um xeque que só a torre em d8 pode bloquear. Com a torre preta ali, sua torre captura em d8 e dá o mate do gancho, protegida pelo cavalo de c6.",
+   "narration": "Cuidado, as pretas estão ameaçando capturar em d1 com a torre e dar mate! Mas a vez é sua. Dê xeque com a dama em a8. As pretas precisam bloquear com a torre em d8, o que abre a coluna d, e sua torre captura em d8 com o mate do gancho."
+  },
+  {
+   "id": "weak-link",
+   "title": "O elo fraco",
+   "question": "O peão preto de f7 avança para f6 antes do mate. O que acontece com torre em d8?",
+   "options": [
+    {
+     "text": "Deixa de ser mate, porque o rei pode ir para f7",
+     "why": "Só o próprio peão preto bloqueava a casa f7. Quando ele avança, o rei ganha uma saída."
+    },
+    {
+     "text": "Continua sendo mate, porque o cavalo controla f7",
+     "why": "Um cavalo em c6 não alcança f7. Ele controla d8, e7, b8, a7 e casas mais abaixo no tabuleiro."
+    },
+    {
+     "text": "As pretas podem capturar a torre em d8",
+     "why": "O cavalo continua protegendo d8, então o rei não pode capturar a torre."
+    }
+   ],
+   "narration": "Uma última pergunta. O gancho precisa do próprio peão preto em f7. O que acontece se esse peão sair antes? Acerte esta e você entendeu o padrão inteiro. Ótimo trabalho!"
+  }
+ ]
+}

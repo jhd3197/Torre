@@ -1,0 +1,69 @@
+{
+ "title": "A Armadilha do Elefante",
+ "summary": "No Gambito da Dama Recusado, as brancas capturam o peão de d5 achando que o cavalo preto está cravado. Um xeque traiçoeiro do bispo ganha uma peça.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Uma cravada em f6",
+   "text": "No Gambito da Dama Recusado, o bispo branco de g5 crava o cavalo preto de f6 contra a dama. As pretas trazem o outro cavalo para d7 e, depois da troca em d5, o peão que fica ali é atacado pelo cavalo branco de c3 e parece ter um único defensor: o cavalo cravado.",
+   "narration": "O bispo branco crava o cavalo preto contra a dama. As pretas trazem o outro cavalo para d7. [move] As brancas trocam peões em d5. [move] As pretas retomam. [move] Agora esse peão parece estar de graça, já que o único defensor é o cavalo cravado."
+  },
+  {
+   "id": "take-back-anyway",
+   "title": "Retome mesmo assim",
+   "prompt": "As brancas capturaram o peão de d5. Encontre a melhor resposta.",
+   "hint": "Uma cravada contra a dama não é absoluta. O que acontece se as brancas capturarem a sua dama?",
+   "success": "Cavalo captura em d5! Se as brancas capturarem a sua dama em d8, você tem um xeque que recupera tudo, com juros.",
+   "narration": "As brancas acabaram de capturar o seu peão, achando que o seu cavalo não pode sair dali. Olhe com mais atenção. Uma cravada contra a dama só funciona se perder a dama realmente custar caro."
+  },
+  {
+   "id": "the-greedy-bishop",
+   "title": "A dama cai",
+   "text": "Se as brancas capturam a dama, o bispo preto dá xeque em b4 antes de retomar qualquer coisa. As brancas só podem bloquear com a dama em d2, onde ela fica cravada, e as pretas saem da troca com uma peça a mais.",
+   "narration": "Se as brancas capturarem a sua dama, não entre em pânico. [move] Primeiro, o seu bispo dá xeque em b4. [move] A única resposta das brancas é colocar a dama no caminho, e você sai com uma peça a mais."
+  },
+  {
+   "id": "cash-in",
+   "title": "Hora de cobrar",
+   "prompt": "As brancas bloquearam o xeque com a dama. Recupere o seu material.",
+   "hint": "O bispo branco de d8 não tem como voltar, e a dama de d2 está cravada contra o rei.",
+   "success": "O rei captura em d8, e a dama branca cravada será trocada pelo seu bispo. No total, você ganha um cavalo por um peão. Capturar primeiro a dama em d2 também funciona.",
+   "narration": "A dama branca bloqueou o xeque, e agora o bispo e a dama das brancas estão à sua mercê. Pegue o que é seu."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "As brancas trocaram em d5. Retome e, se elas não capturarem o peão, continue desenvolvendo.",
+   "nudge": "Primeiro retome. Depois pense na cravada do seu cavalo.",
+   "hint": "Bispo para e7 desfaz a cravada e prepara o roque. Peão para c6 e peão para h6 também são bons.",
+   "success": "As brancas jogaram peão para e3 e deixaram d5 em paz. Essa é a defesa correta, e hoje não tem armadilha. Seu peão de d5 está firme, então é só desenvolver: bispo para e7, roque e depois peão para c6.",
+   "branches": [
+    {
+     "success": "As brancas desenvolveram o cavalo para f3 em vez de capturar. Desfaça a cravada com bispo para e7 ou incomode o bispo com peão para h6, e depois faça o roque. Seu peão de d5 está seguro e a sua posição é saudável."
+    }
+   ],
+   "narration": "Um bom jogador não vai capturar o seu peão. Retome em d5 e, se as brancas simplesmente desenvolverem, não fique procurando truques. Desfaça a cravada e faça o roque."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O que deixou o cavalo de f6 livre para retomar em d5?",
+   "options": [
+    {
+     "text": "O xeque em b4 recupera a dama se as brancas a capturarem",
+     "why": "Isso mesmo. Era só uma cravada contra a dama, e o xeque do bispo recupera a dama com material a mais."
+    },
+    {
+     "text": "O cavalo de d7 protegia a dama",
+     "why": "O cavalo de d7 não protege d8. A chave é o xeque do bispo em b4."
+    },
+    {
+     "text": "As brancas não podem capturar a dama enquanto um cavalo está cravado",
+     "why": "Podem, sim. Só que isso perde material."
+    }
+   ],
+   "narration": "Última pergunta. Seu cavalo parecia cravado, mas você o moveu mesmo assim. Por que isso era seguro?"
+  }
+ ]
+}

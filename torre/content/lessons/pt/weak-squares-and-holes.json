@@ -1,0 +1,55 @@
+{
+ "title": "Casas fracas e buracos",
+ "summary": "Todo lance de peão deixa para trás casas que nenhum peão poderá defender de novo. Aprenda a achar esses buracos e a levar suas peças para eles.",
+ "unit": "Planejamento",
+ "steps": [
+  {
+   "id": "what-is-a-hole",
+   "title": "Casas que nenhum peão defende",
+   "text": "Peões só andam para a frente. Depois que um peão passa por uma casa, ele nunca mais pode defendê-la. As pretas avançaram o peão para g6, e o peão da coluna e já não existe, então nenhum peão preto jamais vai controlar f6 ou h6. Uma casa assim se chama buraco, ou casa fraca. As pretas também perderam o bispo de casas escuras, que poderia cobrir essas casas, e elas ficaram abertas para as peças brancas.",
+   "narration": "Peões não andam para trás, então todo lance de peão deixa algumas casas sem defesa para sempre. O peão preto avançou para g6, e agora f6 e h6 são buracos que nenhum peão preto poderá cobrir de novo."
+  },
+  {
+   "id": "land-in-the-hole",
+   "title": "Direto no buraco",
+   "prompt": "Use o buraco em f6 para ganhar material.",
+   "hint": "Nenhum peão pode atacar um cavalo em f6. O que ele atacaria dali?",
+   "success": "O cavalo caiu no buraco com xeque e atacou a dama em d7 ao mesmo tempo. Nenhum peão podia incomodá-lo ali, e a dama caiu.",
+   "narration": "O buraco em f6 fica bem perto do rei preto, e nenhum peão preto pode cobri-lo. Salte para lá com o cavalo, dando xeque, e veja o que mais ele ataca."
+  },
+  {
+   "id": "holes-around-the-king",
+   "title": "Buracos em volta do rei",
+   "text": "Aqui o bispo branco já está no buraco em f6, controlando g7. As pretas não têm bispo de casas escuras para defender as casas escuras em volta do rei. Quando aparecem buracos perto de um rei, a dama e as peças menores do atacante muitas vezes conseguem entrar e dar mate.",
+   "narration": "O bispo branco já está instalado no buraco em f6, de olho em g7. As pretas não têm nada que cubra as casas escuras em volta do rei, e essa é a receita do xeque-mate."
+  },
+  {
+   "id": "queen-to-the-hole",
+   "title": "A dama entra em cena",
+   "prompt": "Use o outro buraco e force o xeque-mate.",
+   "hint": "Coloque a dama em h6. O que ela ameaça junto com o bispo?",
+   "success": "A dama foi para o buraco em h6 e ameaçou mate em g7, protegida pelo bispo. As pretas não tinham peão nem bispo para cobrir g7, e veio o mate.",
+   "narration": "Seu bispo controla g7. Leve a dama para o outro buraco, em h6, e ameace mate. As pretas não têm nenhuma peça que possa cobrir as casas escuras a tempo."
+  },
+  {
+   "id": "why-holes",
+   "title": "Teste o que aprendeu",
+   "question": "O que faz de uma casa um buraco?",
+   "options": [
+    {
+     "text": "Nenhum peão do lado que defende poderá atacá-la de novo",
+     "why": "Como os peões não andam para trás, uma peça inimiga nessa casa só sai dali se for trocada."
+    },
+    {
+     "text": "É uma casa vazia perto do rei",
+     "why": "Casas vazias existem em todo lugar. Um buraco é especial porque nenhum peão defensor poderá controlá-lo."
+    },
+    {
+     "text": "É atacada pelos peões do adversário",
+     "why": "Isso descreve as casas que o adversário controla, não um buraco na sua própria posição."
+    }
+   ],
+   "narration": "Última pergunta. O que transforma uma casa comum em um buraco? Pense em quais peças nunca mais podem cobri-la. Muito bem!"
+  }
+ ]
+}

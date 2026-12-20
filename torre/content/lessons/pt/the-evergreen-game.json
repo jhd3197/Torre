@@ -1,0 +1,82 @@
+{
+ "title": "A Partida Sempre-viva",
+ "summary": "Berlim, 1852: Anderssen de novo, com o Gambito Evans, uma dama sacrificada e um desfecho tão bonito que o próprio Steinitz batizou a partida.",
+ "unit": "A era romântica",
+ "steps": [
+  {
+   "id": "berlin-1852",
+   "title": "Berlim, 1852",
+   "text": "Um ano depois da Partida Imortal, Adolf Anderssen se senta em Berlim diante de Jean Dufresne, jogador forte e autor popular de livros de xadrez. Anderssen cria mais uma obra-prima, tão viva e brilhante que o primeiro campeão mundial, Wilhelm Steinitz, mais tarde a chamou de “a sempre-viva na coroa de louros de Anderssen”. O nome pegou. Aperte o play.",
+   "narration": "Berlim, 1852. Um ano depois da Partida Imortal, Anderssen faz de novo: uma partida tão cheia de vida que um futuro campeão mundial a batizou de Partida Sempre-viva. Aperte o play."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Dufresne, Berlim 1852",
+   "text": "Desta vez, Anderssen abre com o Gambito Evans e sacrifica um peão no quarto lance para atacar com tudo. Veja como um sacrifício puxa o outro até o desfecho espetacular.",
+   "notes": [
+    {
+     "text": "4.b4!? O Gambito Evans: um peão em troca de velocidade e linhas abertas. O jeito favorito de Anderssen de começar um incêndio."
+    },
+    {
+     "text": "7.O-O: as brancas têm dois peões a menos, mas olhe só esse desenvolvimento. Todas as peças estão prontas."
+    },
+    {
+     "text": "16.Bxd3: as peças brancas cercam a dama preta, que já não tem casas boas."
+    },
+    {
+     "text": "17.Cf6+! gxf6 18.exf6: o peão arromba a proteção do rei, e as torres estão chegando."
+    },
+    {
+     "text": "19.Tad1! Anderssen ignora o cavalo atacado e simplesmente traz a última peça para o ataque."
+    },
+    {
+     "text": "19...Dxf3: as pretas capturam o cavalo e ameaçam mate. Parece que Anderssen cochilou. Não cochilou."
+    },
+    {
+     "text": "20.Txe7+! O sacrifício da torre dá início à combinação que fez desta partida uma sempre-viva."
+    },
+    {
+     "text": "21.Dxd7+!! O sacrifício da dama! Rxd7 é forçado, e agora os bispos saem para a caçada."
+    },
+    {
+     "text": "22.Bf5+: xeque duplo! O bispo e a torre de d1 dão xeque ao mesmo tempo, então o rei tem que correr."
+    },
+    {
+     "text": "23.Bd7+! Rf8: o rei não pode capturar o bispo, porque a torre de d1 o protege. E o outro bispo espera em a3."
+    },
+    {
+     "text": "24.Bxe7# Xeque-mate! Dois bispos terminam o que a dama começou. A Partida Sempre-viva."
+    }
+   ],
+   "narration": "Desta vez é o Gambito Evans: um peão sacrificado no quarto lance. Veja como cada sacrifício prepara o seguinte."
+  },
+  {
+   "id": "the-finish",
+   "title": "Mate em dois",
+   "prompt": "A dama se foi, mas o rei preto não tem onde se esconder. Encontre o mate em dois que encerra a Partida Sempre-viva.",
+   "hint": "Um bispo dá xeque em d7, protegido pela torre, e o outro termina.",
+   "success": "Bd7+! Rf8 Bxe7#: dois bispos, nenhuma dama, nenhum problema. Você terminou a Partida Sempre-viva.",
+   "narration": "Sua vez. As brancas não têm mais a dama, e mesmo assim é mate em dois. Encontre."
+  },
+  {
+   "id": "the-name",
+   "title": "Quem deu o nome?",
+   "question": "Quem chamou esta partida de “a sempre-viva na coroa de louros de Anderssen” e deu a ela o nome famoso?",
+   "options": [
+    {
+     "text": "Wilhelm Steinitz, o primeiro campeão mundial",
+     "why": "Certo. Steinitz admirava o gênio de Anderssen no ataque, mesmo ensinando ao mundo um estilo mais científico."
+    },
+    {
+     "text": "Howard Staunton, organizador de Londres 1851",
+     "why": "Staunton organizou o torneio de 1851, mas o nome veio de Steinitz."
+    },
+    {
+     "text": "Paul Morphy, o prodígio americano",
+     "why": "Morphy era adolescente em 1852. O nome Sempre-viva é de Steinitz."
+    }
+   ],
+   "narration": "E uma última pergunta: de onde veio o nome?"
+  }
+ ]
+}

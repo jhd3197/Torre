@@ -1,0 +1,920 @@
+{
+ "_domains": {
+  "percent": [
+   0,
+   100
+  ],
+  "mate": [
+   1,
+   15
+  ],
+  "seconds": [
+   2,
+   59
+  ],
+  "minutes": [
+   2,
+   60
+  ],
+  "move": [
+   1,
+   80
+  ],
+  "count": [
+   2,
+   20
+  ],
+  "rating": [
+   400,
+   3000,
+   50
+  ]
+ },
+ "grade": {
+  "brilliant": [
+   "Brilhante!",
+   "Uau. Que lance brilhante.",
+   "Esse merece duas exclamações!",
+   "Que achado. Brilhante!",
+   "Isso é uma obra-prima.",
+   "Lance incrível.",
+   "Coisa de gênio.",
+   "Isso sim é xadrez!",
+   "Um lance para guardar na memória.",
+   "É esse tipo de lance que ganha partidas.",
+   "Espetacular!",
+   "Por essa ninguém esperava."
+  ],
+  "great": [
+   "Ótimo lance!",
+   "Belo achado.",
+   "O único lance bom, e bem achado.",
+   "Lance único. Bem visto.",
+   "Muito preciso.",
+   "Afiado e forte.",
+   "Excelente.",
+   "Era esse o lance.",
+   "Achou o único lance.",
+   "Na medida certa.",
+   "Esse é forte.",
+   "Lance de primeira."
+  ],
+  "inaccuracy": [
+   "Imprecisão.",
+   "Não é o mais preciso.",
+   "Um pequeno deslize.",
+   "Um pouco impreciso.",
+   "Tinha coisa melhor.",
+   "Não é bem o melhor.",
+   "Um pouco frouxo.",
+   "Hum, uma imprecisão.",
+   "Isso devolve um pouquinho.",
+   "Quase, mas não é o melhor.",
+   "Não é o ideal.",
+   "Um pouco lento.",
+   "Isso deixa passar uma chance.",
+   "A posição tinha mais a oferecer."
+  ],
+  "mistake": [
+   "Erro.",
+   "Esse tem um custo.",
+   "Hum, um erro.",
+   "Isso é um erro de verdade.",
+   "Ai, isso machuca a posição.",
+   "Um erro claro.",
+   "Assim a vantagem escapa.",
+   "Assim não.",
+   "Isso vai doer.",
+   "Agora ficou mais difícil.",
+   "Direção errada.",
+   "Esse foi um belo deslize."
+  ],
+  "blunder": [
+   "Erro grave!",
+   "Ai, um erro grave.",
+   "Ah, não, isso é um erro grave.",
+   "Esse é dos grandes. Erro grave.",
+   "Desastre! Um erro grave.",
+   "Nossa. Isso é um erro grave.",
+   "Isso joga tudo fora.",
+   "Um erro grave e doloroso.",
+   "Erro gravíssimo!",
+   "Isso muda tudo.",
+   "Que erro. Dos grandes mesmo.",
+   "Isso muda a partida, e não para melhor."
+  ],
+  "miss": [
+   "Uma chance perdida.",
+   "Isso deixa a chance ir embora.",
+   "Dava para conseguir mais aqui.",
+   "A chance passou.",
+   "Deixou passar.",
+   "Era a hora do golpe."
+  ],
+  "forced": [
+   "Lance único.",
+   "O único lance legal.",
+   "Forçado."
+  ]
+ },
+ "describe": {
+  "castleShort": [
+   "Roque pequeno. O rei está seguro.",
+   "Roque pequeno, rei bem guardado.",
+   "Rocando na ala do rei.",
+   "Rei em segurança.",
+   "Roque feito. Hora de conectar as torres.",
+   "Guardando bem o rei."
+  ],
+  "castleLong": [
+   "Roque grande.",
+   "Roque grande, o rei vai para a ala da dama.",
+   "Rocando na ala da dama. Ousado.",
+   "Roque grande, a torre salta para o centro.",
+   "Roque na ala da dama. O jogo pode esquentar."
+  ],
+  "promote": {
+   "queen": [
+    "Uma nova dama!",
+    "O peão vira dama!"
+   ],
+   "rook": [
+    "O peão vira torre."
+   ],
+   "bishop": [
+    "O peão vira bispo."
+   ],
+   "knight": [
+    "O peão vira cavalo. Que malandragem!"
+   ]
+  },
+  "mate": [
+   "Xeque-mate!",
+   "E é mate.",
+   "Mate no tabuleiro!",
+   "Xeque-mate. Fim de jogo.",
+   "E assim termina a partida."
+  ],
+  "recapture": [
+   "Recaptura.",
+   "Captura de volta.",
+   "E recaptura.",
+   "Recaptura na hora.",
+   "Vem a recaptura.",
+   "O material volta a ficar igual."
+  ],
+  "trade": {
+   "pawn": [
+    "Troca de peões.",
+    "Saem os peões.",
+    "Peão por peão.",
+    "Trocando peões."
+   ],
+   "knight": [
+    "Troca de cavalos.",
+    "Saem os cavalos.",
+    "Cavalo por cavalo.",
+    "Trocando cavalos."
+   ],
+   "bishop": [
+    "Troca de bispos.",
+    "Saem os bispos.",
+    "Bispo por bispo.",
+    "Trocando bispos."
+   ],
+   "rook": [
+    "Troca de torres.",
+    "Saem as torres.",
+    "Torre por torre.",
+    "Trocando torres."
+   ],
+   "queen": [
+    "Damas fora do tabuleiro!",
+    "Troca de damas.",
+    "Saem as damas. Mais calma agora.",
+    "Troca de damas. O jogo fica mais tranquilo."
+   ]
+  },
+  "takes": {
+   "pawn": [
+    "Captura um peão.",
+    "Leva um peão.",
+    "Ganha um peão.",
+    "Abocanha um peão."
+   ],
+   "knight": [
+    "Captura o cavalo.",
+    "Leva o cavalo.",
+    "Lá se vai o cavalo."
+   ],
+   "bishop": [
+    "Captura o bispo.",
+    "Leva o bispo.",
+    "Lá se vai o bispo."
+   ],
+   "rook": [
+    "Captura a torre!",
+    "Leva a torre!",
+    "Ganha a torre."
+   ],
+   "queen": [
+    "Captura a dama!",
+    "Leva a dama!",
+    "Lá se foi a dama!"
+   ]
+  },
+  "check": {
+   "pawn": [
+    "Xeque com o peão.",
+    "Xeque de peão!"
+   ],
+   "knight": [
+    "Xeque de cavalo!",
+    "Xeque com o cavalo.",
+    "O cavalo dá xeque."
+   ],
+   "bishop": [
+    "Xeque de bispo.",
+    "Xeque com o bispo.",
+    "Xeque na diagonal."
+   ],
+   "rook": [
+    "Xeque de torre.",
+    "Xeque com a torre.",
+    "A torre dá xeque."
+   ],
+   "queen": [
+    "Xeque de dama.",
+    "Xeque com a dama.",
+    "A dama dá xeque."
+   ],
+   "king": [
+    "Xeque descoberto!",
+    "Olha o xeque descoberto!"
+   ]
+  },
+  "develop": {
+   "knight": [
+    "Desenvolvendo o cavalo.",
+    "Sai o cavalo.",
+    "O cavalo entra no jogo.",
+    "Mais uma peça no jogo.",
+    "O cavalo sai para jogar.",
+    "Cavalo em ação."
+   ],
+   "bishop": [
+    "Desenvolvendo o bispo.",
+    "Sai o bispo.",
+    "O bispo entra no jogo.",
+    "O bispo sai para jogar.",
+    "Bispo em ação.",
+    "Mais uma peça desenvolvida."
+   ]
+  },
+  "openFile": [
+   "Torre na coluna aberta.",
+   "A torre toma a coluna aberta.",
+   "Ocupando a coluna aberta.",
+   "A torre vai para a coluna aberta.",
+   "A torre acha uma coluna aberta."
+  ],
+  "passedPawn": [
+   "Avançando o peão passado.",
+   "O peão passado segue em marcha.",
+   "Esse peão está correndo.",
+   "O peão passado não para.",
+   "Um passo mais perto de uma nova dama."
+  ],
+  "center": [
+   "Tomando o centro.",
+   "Um peão no centro.",
+   "Marcando presença no centro.",
+   "Ganhando espaço no centro.",
+   "Um lance de peão central."
+  ],
+  "fork": [
+   "Garfo!",
+   "Ataque duplo!",
+   "Isso é um garfo.",
+   "Duas peças atacadas de uma vez.",
+   "Garfo em duas peças."
+  ],
+  "forkKing": {
+   "queen": [
+    "Garfo! O rei e a dama.",
+    "Garfo real, rei e dama!",
+    "Xeque, e a dama também está atacada."
+   ],
+   "rook": [
+    "Garfo! O rei e a torre.",
+    "Xeque, e a torre também está atacada.",
+    "Rei e torre, os dois atacados."
+   ],
+   "bishop": [
+    "Garfo! O rei e o bispo.",
+    "Xeque, e o bispo também está atacado.",
+    "Rei e bispo, os dois atacados."
+   ],
+   "knight": [
+    "Garfo! O rei e o cavalo.",
+    "Xeque, e o cavalo também está atacado.",
+    "Rei e cavalo, os dois atacados."
+   ]
+  },
+  "attacks": {
+   "knight": [
+    "Atacando o cavalo.",
+    "O cavalo está sob ataque.",
+    "Indo atrás do cavalo."
+   ],
+   "bishop": [
+    "Atacando o bispo.",
+    "O bispo está sob ataque.",
+    "Indo atrás do bispo."
+   ],
+   "rook": [
+    "Atacando a torre.",
+    "A torre está sob ataque.",
+    "Indo atrás da torre.",
+    "Ameaçando a torre."
+   ],
+   "queen": [
+    "Atacando a dama.",
+    "A dama está sob ataque!",
+    "Indo atrás da dama.",
+    "Ameaçando a dama. Ela precisa sair."
+   ]
+  },
+  "tempo": {
+   "knight": [
+    "Desenvolvendo com ganho de tempo.",
+    "O cavalo sai e já ataca.",
+    "Desenvolvimento com ameaça."
+   ],
+   "bishop": [
+    "Desenvolvendo com ganho de tempo.",
+    "O bispo sai e já ataca.",
+    "Desenvolvimento com ameaça."
+   ]
+  },
+  "earlyQueen": [
+   "A dama sai cedo.",
+   "A dama já saiu. Cuidado.",
+   "Um lance de dama bem cedo.",
+   "A dama sai cedo. Ela pode virar alvo."
+  ],
+  "kingWalk": [
+   "O rei sai da toca. Arriscado.",
+   "O rei foi passear!",
+   "O rei está em movimento.",
+   "O rei deixa o abrigo."
+  ],
+  "kingCenter": [
+   "O rei continua no centro.",
+   "Nada de roque ainda, o rei está no meio.",
+   "O rei ainda não rocou."
+  ],
+  "sacrifice": {
+   "pawn": [
+    "Sacrifício de peão!",
+    "Entregando um peão por atividade.",
+    "Oferecendo o peão."
+   ],
+   "knight": [
+    "Sacrifício de cavalo!",
+    "Entregando o cavalo!",
+    "Oferecendo o cavalo."
+   ],
+   "bishop": [
+    "Sacrifício de bispo!",
+    "Entregando o bispo!",
+    "Oferecendo o bispo."
+   ],
+   "rook": [
+    "Sacrifício de torre!",
+    "Entregando a torre!",
+    "Oferecendo a torre. Que coragem!"
+   ],
+   "queen": [
+    "Sacrifício de dama!",
+    "Entregando a dama!",
+    "Oferecendo a dama. Uau!"
+   ]
+  },
+  "pin": {
+   "knight": [
+    "Cravando o cavalo.",
+    "O cavalo está cravado.",
+    "Uma cravada no cavalo."
+   ],
+   "bishop": [
+    "Cravando o bispo.",
+    "O bispo está cravado.",
+    "Uma cravada no bispo."
+   ],
+   "rook": [
+    "Cravando a torre.",
+    "A torre está cravada.",
+    "Uma cravada na torre."
+   ],
+   "queen": [
+    "Cravando a dama!",
+    "A dama está cravada!",
+    "Uma cravada na dama!"
+   ]
+  },
+  "pinKing": {
+   "knight": [
+    "O cavalo está cravado no rei.",
+    "Cravada absoluta no cavalo.",
+    "O cavalo não pode sair, está cravado no rei."
+   ],
+   "bishop": [
+    "O bispo está cravado no rei.",
+    "Cravada absoluta no bispo.",
+    "O bispo não pode sair, está cravado no rei."
+   ],
+   "rook": [
+    "A torre está cravada no rei.",
+    "Cravada absoluta na torre.",
+    "A torre não pode sair, está cravada no rei."
+   ],
+   "queen": [
+    "A dama está cravada no rei!",
+    "Cravada absoluta na dama!",
+    "A dama não pode sair, está cravada no rei!"
+   ]
+  },
+  "checkAgain": [
+   "Mais um xeque!",
+   "Xeque atrás de xeque.",
+   "Os xeques não param.",
+   "Mantendo a pressão com mais um xeque."
+  ],
+  "exchangeSac": [
+   "Sacrifício de qualidade!",
+   "Entregando a qualidade.",
+   "Torre por peça menor. Sacrifício de qualidade!"
+  ]
+ },
+ "reason": {
+  "hangs": {
+   "knight": [
+    "Isso deixa o cavalo pendurado.",
+    "Agora o cavalo está pendurado.",
+    "O cavalo ficou sem defesa."
+   ],
+   "bishop": [
+    "Isso deixa o bispo pendurado.",
+    "Agora o bispo está pendurado.",
+    "O bispo ficou sem defesa."
+   ],
+   "rook": [
+    "Isso deixa a torre pendurada.",
+    "Agora a torre está pendurada.",
+    "A torre ficou sem defesa."
+   ],
+   "queen": [
+    "Isso deixa a dama pendurada!",
+    "Agora a dama está pendurada!",
+    "A dama ficou sem defesa!"
+   ]
+  }
+ },
+ "eval": {
+  "winning": {
+   "white": [
+    "As brancas estão ganhando agora.",
+    "Agora as brancas mandam no jogo.",
+    "As brancas devem ganhar esta posição.",
+    "As brancas têm grande vantagem agora."
+   ],
+   "black": [
+    "As pretas estão ganhando agora.",
+    "Agora as pretas mandam no jogo.",
+    "As pretas devem ganhar esta posição.",
+    "As pretas têm grande vantagem agora."
+   ]
+  },
+  "better": {
+   "white": [
+    "As brancas estão um pouco melhor agora.",
+    "Leve vantagem das brancas.",
+    "As brancas estão pressionando.",
+    "A posição favorece as brancas."
+   ],
+   "black": [
+    "As pretas estão um pouco melhor agora.",
+    "Leve vantagem das pretas.",
+    "As pretas estão pressionando.",
+    "A posição favorece as pretas."
+   ]
+  },
+  "flipped": {
+   "white": [
+    "O jogo virou! As brancas estão melhor agora.",
+    "Que reviravolta, agora são as brancas que estão por cima.",
+    "Virou tudo. As brancas estão melhor."
+   ],
+   "black": [
+    "O jogo virou! As pretas estão melhor agora.",
+    "Que reviravolta, agora são as pretas que estão por cima.",
+    "Virou tudo. As pretas estão melhor."
+   ]
+  },
+  "mate": {
+   "white": [
+    "Agora as brancas podem forçar o mate.",
+    "Há um mate forçado para as brancas.",
+    "As brancas têm mate na posição."
+   ],
+   "black": [
+    "Agora as pretas podem forçar o mate.",
+    "Há um mate forçado para as pretas.",
+    "As pretas têm mate na posição."
+   ]
+  },
+  "equal": [
+   "Tudo igual de novo.",
+   "Voltou a ficar igual.",
+   "O equilíbrio voltou.",
+   "Agora está igual."
+  ],
+  "slipAway": [
+   "Isso deixa a vitória escapar.",
+   "A vantagem decisiva se foi.",
+   "A vantagem evaporou."
+  ]
+ },
+ "momentum": {
+  "blunderBack": [
+   "E devolve na mesma hora!",
+   "Retribuindo o presente!",
+   "Um erro grave em resposta a outro!",
+   "Agora os dois lados estão escorregando.",
+   "O erro é devolvido na hora."
+  ],
+  "firstCapture": [
+   "A primeira captura da partida.",
+   "Primeiro sangue!",
+   "Enfim, a primeira captura.",
+   "A primeira peça sai do tabuleiro."
+  ],
+  "repeat": [
+   "A mesma posição de novo.",
+   "Repetindo lances.",
+   "De volta ao mesmo lugar."
+  ],
+  "threefold": [
+   "Tripla repetição. É empate.",
+   "Repetição, e a partida fica empatada.",
+   "A posição se repete pela terceira vez."
+  ]
+ },
+ "end": {
+  "white": [
+   "E acabou a partida. Vitória das brancas.",
+   "As brancas levam a partida.",
+   "Fim de jogo, as brancas venceram."
+  ],
+  "black": [
+   "E acabou a partida. Vitória das pretas.",
+   "As pretas levam a partida.",
+   "Fim de jogo, as pretas venceram."
+  ],
+  "draw": [
+   "E termina em empate.",
+   "Partida empatada.",
+   "Empate. Meio ponto para cada lado."
+  ]
+ },
+ "free": {
+  "pawn": [
+   "Peão de graça!",
+   "Um peão de graça.",
+   "Esse peão estava pendurado.",
+   "Mais um peão, sem pagar nada."
+  ],
+  "knight": [
+   "Cavalo de graça! Valeu!",
+   "Um cavalo de graça!",
+   "Esse cavalo estava pendurado.",
+   "Um cavalo, sem pagar nada."
+  ],
+  "bishop": [
+   "Bispo de graça! Valeu!",
+   "Um bispo de graça!",
+   "Esse bispo estava pendurado.",
+   "Um bispo, sem pagar nada."
+  ],
+  "rook": [
+   "Uma torre inteira, de graça!",
+   "Torre de graça!",
+   "Essa torre estava pendurada.",
+   "Uma torre, sem pagar nada."
+  ],
+  "queen": [
+   "A dama, de graça! Uau.",
+   "Uma dama de graça!",
+   "A dama estava pendurada!",
+   "Uma dama, sem pagar nada!"
+  ]
+ },
+ "poisoned": {
+  "pawn": [
+   "Cuidado, esse peão estava envenenado.",
+   "Esse peão era isca.",
+   "Capturar o peão é cair numa armadilha."
+  ],
+  "knight": [
+   "Esse cavalo parecia de graça, mas era armadilha.",
+   "Esse cavalo era isca.",
+   "Capturar o cavalo é cair numa armadilha."
+  ],
+  "bishop": [
+   "Esse bispo parecia de graça, mas era armadilha.",
+   "Esse bispo era isca.",
+   "Capturar o bispo é cair numa armadilha."
+  ],
+  "rook": [
+   "Essa torre parecia de graça, mas era armadilha.",
+   "Essa torre era isca.",
+   "Capturar a torre é cair numa armadilha."
+  ],
+  "queen": [
+   "A dama parecia de graça, mas era armadilha.",
+   "Essa dama era isca.",
+   "Capturar a dama é cair numa armadilha."
+  ]
+ },
+ "live": {
+  "took": {
+   "pawn": [
+    "Um peãozinho de lanche.",
+    "Um peão a menos do lado de lá.",
+    "Peão na conta."
+   ],
+   "knight": [
+    "Pegamos o cavalo.",
+    "Cavalo na conta.",
+    "O cavalo é nosso."
+   ],
+   "bishop": [
+    "Bispo na conta.",
+    "Pegamos o bispo.",
+    "O bispo é nosso."
+   ],
+   "rook": [
+    "Torre na caixa.",
+    "Pegamos a torre!",
+    "A torre é nossa!"
+   ],
+   "queen": [
+    "Caiu a dama! Direto para a caixa.",
+    "Pegamos a dama!",
+    "A dama é nossa!"
+   ]
+  },
+  "lost": {
+   "pawn": [
+    "Capturaram um peão.",
+    "Lá se foi um peão.",
+    "Levaram um peão."
+   ],
+   "knight": [
+    "Lá se vai o seu cavalo.",
+    "Capturaram o seu cavalo.",
+    "Você ficou sem esse cavalo."
+   ],
+   "bishop": [
+    "Lá se vai o seu bispo.",
+    "Capturaram o seu bispo.",
+    "Você ficou sem esse bispo."
+   ],
+   "rook": [
+    "Lá se vai a sua torre.",
+    "Capturaram a sua torre.",
+    "Você ficou sem essa torre."
+   ],
+   "queen": [
+    "Lá se vai a sua dama.",
+    "Capturaram a sua dama.",
+    "Você ficou sem a dama."
+   ]
+  }
+ },
+ "better": [
+  "O melhor lance era",
+  "O motor queria",
+  "O lance certo era",
+  "O motor preferia",
+  "A escolha do motor era"
+ ],
+ "move": {
+  "to": {
+   "pawn": "peão para {{square}}",
+   "knight": "cavalo para {{square}}",
+   "bishop": "bispo para {{square}}",
+   "rook": "torre para {{square}}",
+   "queen": "dama para {{square}}",
+   "king": "rei para {{square}}"
+  },
+  "takes": {
+   "pawn": "peão captura em {{square}}",
+   "knight": "cavalo captura em {{square}}",
+   "bishop": "bispo captura em {{square}}",
+   "rook": "torre captura em {{square}}",
+   "queen": "dama captura em {{square}}",
+   "king": "rei captura em {{square}}"
+  },
+  "castleShort": "roque pequeno",
+  "castleLong": "roque grande",
+  "promote": {
+   "queen": "virando dama",
+   "rook": "virando torre",
+   "bishop": "virando bispo",
+   "knight": "virando cavalo"
+  },
+  "check": "com xeque",
+  "mate": "xeque-mate"
+ },
+ "missedMate": {
+  "1": "Tinha mate em um aqui.",
+  "other": "Tinha mate em {{mate}} aqui."
+ },
+ "opening": [
+  "Isso aqui é {{opening}}.",
+  "Estamos em terreno de {{opening}}."
+ ],
+ "outOfBook": [
+  "E agora saímos do livro.",
+  "Aqui acaba a teoria.",
+  "Agora é por nossa conta.",
+  "Já estamos fora do livro de aberturas."
+ ],
+ "clock": {
+  "tookYou": [
+   "Esse lance levou",
+   "Uma pensada de",
+   "Esse aí levou"
+  ],
+  "seconds": {
+   "1": "um segundo",
+   "other": "{{seconds}} segundos"
+  },
+  "minutes": {
+   "1": "um minuto",
+   "other": "{{minutes}} minutos"
+  },
+  "worthIt": [
+   "Valeu a pena.",
+   "Tempo bem gasto.",
+   "E compensou.",
+   "Bom uso do relógio."
+  ],
+  "stillWrong": [
+   "E mesmo assim deu errado.",
+   "Tanto tempo, e mesmo assim um deslize.",
+   "Pensar tanto não ajudou.",
+   "Tempo gasto, e a escolha errada."
+  ],
+  "fastWrong": [
+   "Rápido e errado. Vá com calma em lances assim.",
+   "Rápido demais. Esse pedia mais tempo.",
+   "Jogado às pressas, e teve um custo.",
+   "Um lance rápido, e que saiu caro."
+  ],
+  "lowMinute": [
+   "Menos de um minuto no relógio.",
+   "Resta menos de um minuto.",
+   "O tempo está ficando curto."
+  ],
+  "lowSeconds": [
+   "Só restam segundos!",
+   "Apuro de tempo!",
+   "O relógio está quase zerando!"
+  ]
+ },
+ "recap": {
+  "won": "Você ganhou!",
+  "lost": "Desta vez você perdeu.",
+  "drew": "Deu empate.",
+  "comeback": "Você estava perdendo feio no lance {{move}}, e mesmo assim virou o jogo.",
+  "collapse": "Você estava ganhando no lance {{move}}, mas a vitória escapou.",
+  "slippedToDraw": "Você estava ganhando no lance {{move}}, mas deixou virar empate.",
+  "saved": "Você estava em apuros no lance {{move}}, e salvou o empate.",
+  "control": "Você controlou a partida do começo ao fim.",
+  "accuracy": "{{percent}} por cento de precisão.",
+  "brilliant": {
+   "1": "Um lance brilhante.",
+   "other": "{{count}} lances brilhantes."
+  },
+  "blunder": {
+   "1": "Um erro grave.",
+   "other": "{{count}} erros graves."
+  },
+  "mistake": {
+   "1": "Um erro.",
+   "other": "{{count}} erros."
+  },
+  "noBlunders": "E nem um único erro grave.",
+  "rating": "Você jogou no nível de {{rating}}.",
+  "oppRating": "Seu adversário jogou no nível de {{rating}}.",
+  "longestThink": "Sua pensada mais longa foi de",
+  "onMove": "no lance {{move}}",
+  "paidOff": "e valeu a pena.",
+  "didNotPayOff": "e mesmo assim deu errado."
+ },
+ "story": {
+  "oneBlunder": {
+   "won": [
+    "Um grande erro decidiu esta partida, e não foi seu.",
+    "Um único erro grave resolveu tudo, a seu favor."
+   ],
+   "lost": [
+    "Um grande erro decidiu esta partida.",
+    "Um único erro grave resolveu tudo."
+   ],
+   "drew": [
+    "Uma grande reviravolta, e ainda assim empate.",
+    "Um lance virou a partida, mas ela terminou empatada."
+   ],
+   "none": [
+    "Um grande erro decidiu esta partida.",
+    "Um único erro grave resolveu tudo."
+   ]
+  },
+  "backAndForth": {
+   "won": [
+    "Uma briga de idas e vindas, e você levou a melhor.",
+    "A vantagem trocou de mãos, e terminou nas suas."
+   ],
+   "lost": [
+    "Uma briga de idas e vindas que escapou no final.",
+    "A vantagem trocou de mãos, e terminou com o seu adversário."
+   ],
+   "drew": [
+    "Uma briga de idas e vindas que terminou empatada.",
+    "Os dois lados tiveram suas chances."
+   ],
+   "none": [
+    "Uma briga de idas e vindas.",
+    "A vantagem trocou de mãos mais de uma vez."
+   ]
+  },
+  "control": {
+   "won": [
+    "Você controlou a maior parte da partida.",
+    "Você abriu vantagem cedo e não largou mais."
+   ],
+   "lost": [
+    "Seu adversário controlou a maior parte da partida.",
+    "Seu adversário abriu vantagem cedo."
+   ],
+   "drew": [
+    "Um dos lados controlou a maior parte da partida.",
+    "Um dos lados esteve na frente quase o tempo todo."
+   ],
+   "none": [
+    "Um dos lados controlou a maior parte da partida.",
+    "Um dos lados abriu vantagem cedo."
+   ]
+  },
+  "closeFinish": {
+   "won": [
+    "Um fim de partida apertado, e você chegou primeiro.",
+    "Ficou equilibrado até o fim, e você levou."
+   ],
+   "lost": [
+    "Um fim de partida apertado que foi para o outro lado.",
+    "Ficou equilibrado até o fim, e aí escapou."
+   ],
+   "drew": [
+    "Uma partida equilibrada do começo ao fim.",
+    "Tudo igual até o fim."
+   ],
+   "none": [
+    "Um fim de partida apertado.",
+    "Ficou equilibrado até o fim."
+   ]
+  },
+  "balanced": {
+   "won": [
+    "Uma partida tranquila, e uma vitória.",
+    "Sem grandes reviravoltas, só uma vitória."
+   ],
+   "lost": [
+    "Uma partida tranquila que foi para o outro lado.",
+    "Sem grandes reviravoltas, mas não era o seu dia."
+   ],
+   "drew": [
+    "Uma partida tranquila, e um empate justo.",
+    "Sem grandes reviravoltas, e um empate."
+   ],
+   "none": [
+    "Uma partida tranquila, sem grandes reviravoltas.",
+    "Nenhuma grande reviravolta desta vez."
+   ]
+  }
+ }
+}

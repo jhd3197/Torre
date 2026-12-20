@@ -1,0 +1,17 @@
+{
+ "title": "Perfil de configuração",
+ "note": "Opções UCI salvas, aplicadas toda vez que {{engine}} inicia: na análise, nas partidas e na Arena. O rating de um bot continua definindo a força dele.",
+ "unreported": "Não foi possível consultar as opções do motor, então estes valores são salvos sem verificação.",
+ "loading": "Carregando opções…",
+ "valueOf": "Valor de {{name}}",
+ "default": "padrão: {{value}}",
+ "engineDefault": "padrão do motor",
+ "range": "{{min}}–{{max}}",
+ "on": "ativado",
+ "off": "desativado",
+ "add": "Adicionar uma opção…",
+ "save": "Salvar perfil",
+ "saving": "Salvando…",
+ "saved": "Perfil salvo. Ele será aplicado na próxima vez que o motor iniciar.",
+ "clear": "Limpar perfil"
+}

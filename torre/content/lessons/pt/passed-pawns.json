@@ -1,0 +1,79 @@
+{
+ "title": "Peões passados",
+ "summary": "Um peão sem peões inimigos no caminho é uma futura dama. Aprenda a reconhecer peões passados, a avançá-los e a criar os seus.",
+ "unit": "Estrutura de peões",
+ "steps": [
+  {
+   "id": "what-is-passed",
+   "title": "Um peão com a estrada livre",
+   "text": "Um peão é passado quando não há nenhum peão inimigo à frente dele, nem na própria coluna nem nas duas colunas vizinhas. O peão branco de d5 não tem nenhum peão preto à frente nas colunas c, d e e, então nenhum peão pode bloqueá-lo nem capturá-lo no caminho até d8. Só as peças podem pará-lo. A ideia de que os peões são a alma do xadrez vem de Philidor, e o peão passado é a melhor prova disso.",
+   "narration": "Olhe para o peão branco de d5. Não há peões pretos na frente dele, nem nas colunas ao lado. Isso faz dele um peão passado, e só as peças pretas podem impedir que ele vire dama."
+  },
+  {
+   "id": "spot-it",
+   "title": "Encontre o peão passado",
+   "question": "Qual peão branco é passado?",
+   "options": [
+    {
+     "text": "O peão de h2",
+     "why": "As pretas não têm peões nas colunas g e h, então nenhum peão pode bloqueá-lo nem capturá-lo. Um peão pode ser passado até na casa inicial."
+    },
+    {
+     "text": "O peão de e5",
+     "why": "O peão preto de d6 está na coluna ao lado e à frente dele, então pode capturar em e5 ou ficar de guarda. Não é passado."
+    },
+    {
+     "text": "O peão de c4",
+     "why": "Os peões pretos de b7 e d6 estão nas colunas vizinhas, à frente dele."
+    },
+    {
+     "text": "O peão de a3",
+     "why": "O peão preto de a6 bloqueia o caminho, e o de b7 está de guarda na coluna ao lado."
+    }
+   ],
+   "narration": "Agora é a sua vez de olhar. Confira cada peão branco: há peões pretos na frente dele, na própria coluna ou nas colunas vizinhas? Só um peão tem a estrada totalmente livre."
+  },
+  {
+   "id": "push-it",
+   "title": "Peão passado tem que avançar",
+   "prompt": "O rei preto está correndo para alcançar o seu peão. Vença a corrida.",
+   "hint": "Cada lance gasto em outra coisa é um passo a mais para o rei preto. Conte os passos.",
+   "success": "Avança, avança, dama! Se as brancas gastassem um único lance com o rei, o rei preto chegaria a c7 a tempo e o peão estaria perdido.",
+   "narration": "Aqui vale a regra famosa: peão passado tem que avançar. O rei preto está perto o bastante para alcançar o peão se você desperdiçar um único lance, então não desperdice. Leve o peão direto até o fim do tabuleiro."
+  },
+  {
+   "id": "protected-and-connected",
+   "title": "Protegidos e ligados",
+   "text": "Os peões brancos de c4 e d5 são passados e estão em colunas vizinhas: são peões passados ligados. Eles podem se proteger enquanto avançam, e o rei não precisa ficar de babá. O peão de d5 também é protegido, porque o de c4 o defende. O peão preto de a7 também é passado, mas está sozinho, e um peão passado sozinho precisa da ajuda das peças.",
+   "narration": "Dois peões passados lado a lado são chamados de peões passados ligados, e pará-los é um pesadelo, porque um protege o outro enquanto avançam. Além disso, o peão de d5 está protegido pelo de c4, então as pretas não podem simplesmente ganhá-lo."
+  },
+  {
+   "id": "make-a-passer",
+   "title": "Crie um do nada",
+   "prompt": "Três peões contra três, e ainda nenhum peão passado. Crie um e faça dama.",
+   "hint": "Entregue um peão no meio para que um dos outros fique com a estrada livre.",
+   "success": "Isso é uma ruptura. As brancas entregaram dois peões para abrir caminho para o terceiro, e o rei preto estava longe demais para alcançá-lo.",
+   "narration": "Este é um truque lindo chamado ruptura. Jogue um peão para a frente no meio, depois outro, e de repente um terceiro peão fica com a estrada livre. O rei preto está longe demais para fazer alguma coisa."
+  },
+  {
+   "id": "why-push",
+   "title": "Teste o que aprendeu",
+   "question": "Por que quase sempre é certo avançar um peão passado?",
+   "options": [
+    {
+     "text": "Quanto mais ele avança, mais peças o adversário precisa usar para segurá-lo",
+     "why": "Um peão passado perto do fim do tabuleiro exige vigilância constante. As peças do adversário ficam passivas, e as suas ficam livres."
+    },
+    {
+     "text": "Os peões ficam mais seguros do outro lado do tabuleiro",
+     "why": "Peões avançados também podem ser fracos. O motivo é que o peão passado fica mais perigoso a cada passo."
+    },
+    {
+     "text": "Avançar peões é sempre melhor do que mover peças",
+     "why": "De jeito nenhum. Lances comuns de peão podem criar fraquezas. O peão passado é especial porque só as peças podem pará-lo."
+    }
+   ],
+   "narration": "Última pergunta. Por que os jogadores fortes adoram avançar os peões passados? Pense no que o adversário precisa fazer para parar um deles. Bom trabalho hoje!"
+  }
+ ]
+}

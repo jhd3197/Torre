@@ -1,0 +1,54 @@
+{
+ "title": "O peão passado distante",
+ "summary": "Um peão passado longe dos outros peões é uma isca: o rei adversário precisa correr atrás dele, e o seu rei faz a festa na outra ala.",
+ "steps": [
+  {
+   "id": "far-away",
+   "title": "Longe da ação",
+   "text": "Na ala do rei, os peões estão iguais, dois contra dois. O peão a mais das brancas está na coluna a, longe de todos os outros. Por isso ele é um peão passado distante. O rei preto vai ter que ir até lá para segurá-lo e, enquanto isso, o rei branco caminha até a ala do rei e captura os peões pretos.",
+   "narration": "Conte os peões: dois contra dois na ala do rei, mais um peão branco solitário lá longe, na coluna a. Esse é um peão passado distante, e ele é uma isca. O rei preto precisa correr atrás dele, e isso deixa a ala do rei aberta para o rei branco."
+  },
+  {
+   "id": "the-decoy",
+   "title": "Venda caro o peão",
+   "prompt": "O rei preto está prestes a capturar seu peão da coluna a. Cobre caro por ele e depois vá atrás dos peões da ala do rei.",
+   "hint": "Avance mais uma casa com o peão da coluna a, para o rei ter que ir até a borda. Depois vá em direção a g7.",
+   "success": "O rei preto fica preso na coluna a enquanto o seu captura o peão da coluna g e depois o da coluna h. Seu peão da coluna h vira dama muito antes de o rei preto conseguir voltar.",
+   "narration": "Seu peão da coluna a está perdido de qualquer jeito, então venda-o o mais caro possível. Avance mais uma casa para o rei preto ter que andar até a borda. Depois dê meia-volta e marche até os peões da ala do rei."
+  },
+  {
+   "id": "count-the-moves",
+   "title": "Por que funciona",
+   "text": "Compare os dois reis. O rei preto está na coluna a, a cinco ou seis lances da ala do rei. O rei branco está ao lado dos peões pretos. Quando o rei preto voltar, as brancas já terão capturado esses peões e estarão levando um peão para virar dama. Quanto mais longe está o peão passado distante, mais longe ele arrasta o rei adversário.",
+   "narration": "Olhe os dois reis agora. O rei preto está perdido na borda do tabuleiro, bem longe da ação. O rei branco está ao lado dos peões pretos. Essa diferença de distância é toda a graça do peão passado distante."
+  },
+  {
+   "id": "pick-the-road",
+   "title": "Escolha o caminho certo",
+   "prompt": "A mesma ideia, com mais peões. Atraia o rei e depois escolha o caminho que ganha.",
+   "hint": "Depois que o peão da coluna a cair, o ponto fraco é o peão de f7. Seu rei pode chegar até ele pelo centro, passando por d6 e e7.",
+   "success": "Seu rei vai para d6 e e7 para atacar o peão de f7 por trás, onde os peões pretos não conseguem expulsá-lo. Ir direto para f5 ou g4 esbarra em um muro de peões e só empata.",
+   "narration": "Desta vez há mais peões, então o caminho importa. Depois da isca, não ataque os peões pretos de frente. Caminhe pelo centro e chegue neles por trás."
+  },
+  {
+   "id": "what-makes-it-strong",
+   "title": "Teste o que aprendeu",
+   "question": "Por que um peão passado distante é tão forte em um final de reis e peões?",
+   "options": [
+    {
+     "text": "Ele arrasta o rei adversário para longe dos outros peões",
+     "why": "Enquanto o rei adversário corre atrás da isca, o seu rei fica livre para ganhar os peões da outra ala."
+    },
+    {
+     "text": "Ele sempre vira dama sozinho",
+     "why": "Geralmente ele nem vira dama. O trabalho dele é ser capturado bem longe, fazendo o rei adversário gastar tempo."
+    },
+    {
+     "text": "Ele protege o seu rei",
+     "why": "Ele está longe de tudo, então não protege nada. A força dele é a distância que cria."
+    }
+   ],
+   "narration": "Última pergunta. Por que um peão passado distante é uma arma tão forte? Entenda isso e você vai saber exatamente por que os mestres adoram ter um. Muito bem!"
+  }
+ ]
+}

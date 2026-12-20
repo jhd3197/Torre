@@ -1,0 +1,55 @@
+{
+ "title": "Planos do Londres",
+ "summary": "Seu esquema está montado. E agora? O salto do cavalo para e5 com f4 e a ruptura e4, que abre o centro.",
+ "unit": "Sistema Londres",
+ "steps": [
+  {
+   "id": "plan-one",
+   "title": "Plano um: cavalo para e5, peão para f4",
+   "text": "O plano mais popular do Londres é saltar com o cavalo para e5 e apoiá-lo com o peão em f4. O cavalo em e5 é difícil de expulsar e mira f7, d7 e c6. E, com o peão em f4, se as pretas capturarem o cavalo, um peão pode recapturar. Depois, a dama, a torre pela coluna f e o bispo em d3 podem entrar juntos no ataque ao rei.",
+   "narration": "Este é o plano número um. As pretas fazem um lance tranquilo. [move] O cavalo salta para e5. [move] As pretas desenvolvem. [move] E o peão da coluna f avança para apoiá-lo. [move] Em e5 o cavalo é um monstro, e suas outras peças podem se alinhar atrás dele contra o rei."
+  },
+  {
+   "id": "grab-e5",
+   "title": "Ocupe a casa primeiro",
+   "prompt": "A torre preta em e8 está preparando o avanço do peão da coluna e. Aja primeiro com um dos seus planos.",
+   "hint": "Por qual casa as pretas querem lutar? Coloque uma peça nela.",
+   "success": "Cavalo para e5 ocupa justamente a casa que as pretas queriam para o peão. Agora ...e5 está fora de questão, e seu cavalo está no coração da posição preta. Avançar o peão para e4 também é bom: esse é o segundo plano, que vem a seguir.",
+   "narration": "As pretas acabaram de colocar uma torre em e8 para preparar o avanço do peão. Chegue antes delas. Qual peça pode ocupar essa casa agora mesmo?"
+  },
+  {
+   "id": "knight-eats-c6",
+   "title": "O cavalo encontra c6",
+   "prompt": "O último lance das pretas deixou o cavalo em c6 sem a proteção de um peão. Ganhe material.",
+   "hint": "Capture em c6 e lembre para onde seu bispo em g3 está olhando.",
+   "success": "Cxc6 ataca a dama, então as pretas não têm tempo de recuperar o cavalo, e o bispo em g3 agora também ataca d6. Você fica com uma peça inteira a mais.",
+   "narration": "As pretas avançaram o peão da coluna b, e o cavalo em c6 perdeu seu protetor. Seu cavalo em e5 está de olho nele. Capture-o, e não se esqueça do bispo preto."
+  },
+  {
+   "id": "plan-two",
+   "title": "Plano dois: a ruptura e4",
+   "text": "O segundo plano é avançar o peão para e4, com apoio do cavalo em d2 e do bispo em d3. Ele desafia o peão preto em d5 e abre o centro enquanto as pretas ainda estão se organizando. Aqui, depois das trocas em e4, seu bispo chega a e4 e aponta para o cavalo em c6 e a torre em a8, atrás dele.",
+   "narration": "O plano dois é o avanço e4. Seu cavalo e seu bispo já apoiam esse lance, e você pode abrir o centro sempre que as pretas demorarem um pouco. Peão para e4. [move] As pretas capturam. [move] O cavalo recaptura. [move] Os cavalos são trocados. [move] E olhe onde seu bispo vai parar. [move]"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Por que f4 aparece tantas vezes depois de cavalo para e5?",
+   "options": [
+    {
+     "text": "Apoia o cavalo: se as pretas o capturam, um peão recaptura",
+     "why": "Certo. Com f4 no lugar, trocar em e5 tem um preço para as pretas, e a coluna f pode se abrir depois para sua torre."
+    },
+    {
+     "text": "Libera o bispo em f1",
+     "why": "O peão da coluna f não bloqueia esse bispo. Ele sai de f1 para d3 por outra diagonal."
+    },
+    {
+     "text": "Impede o roque das pretas",
+     "why": "As pretas ainda podem rocar. O peão em f4 serve para segurar e5 e atacar."
+    }
+   ],
+   "narration": "Pergunta final. Por que quem joga o Londres avança o peão da coluna f depois que o cavalo chega a e5? Acerte esta e o plano já é seu. Muito bem!"
+  }
+ ]
+}

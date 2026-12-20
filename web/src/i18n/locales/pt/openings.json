@@ -1,0 +1,76 @@
+{
+ "browse": "Encontre uma abertura",
+ "find": "Nome ou primeiros lances",
+ "noMatch": "Nenhuma linha encontrada.",
+ "returnDeck": "Voltar ao repertório",
+ "practice": "Treinar de {{color}}",
+ "show": "Mostrar o próximo lance",
+ "wrong": "{{move}} é outra linha. Tente de novo.",
+ "complete": "Linha concluída",
+ "again": "Repetir",
+ "switch": "Trocar de lado",
+ "choose": "Escolha uma linha para treinar sem mudar seu repertório.",
+ "page": {
+  "label": "Treino do repertório de aberturas",
+  "modes": "Modos de treino",
+  "drills": "Treino dos seus erros",
+  "endgames": "Treino de finais"
+ },
+ "counts": {
+  "due": "Para revisar",
+  "newToday": "Novas hoje",
+  "learned": "Aprendidas",
+  "ofTotal": "de {{total}}"
+ },
+ "tryAgain": "Tentar de novo",
+ "loading": "Carregando seu repertório…",
+ "done": {
+  "title": "Repertório revisado",
+  "nextReview": "Sua próxima revisão é {{when}}.",
+  "comeBack": "Volte amanhã para ver posições novas.",
+  "newWaiting_one": " Há {{count}} posição nova na fila; você recebe {{perDay}} por dia.",
+  "newWaiting_other": " Há {{count}} posições novas na fila; você recebe {{perDay}} por dia."
+ },
+ "empty": {
+  "title": "Ainda não há repertório",
+  "body": "As posições que sempre aparecem nas aberturas das suas partidas viram cartões aqui. Importe mais partidas ou adicione uma linha sua abaixo."
+ },
+ "source": {
+  "start": "Posição inicial",
+  "after": "Depois de {{line}}"
+ },
+ "prompt": {
+  "white": "<strong>As brancas jogam.</strong> Faça o lance do seu repertório.",
+  "black": "<strong>As pretas jogam.</strong> Faça o lance do seu repertório.",
+  "seen_one": " Você chegou a esta posição em {{count}} partida.",
+  "seen_other": " Você chegou a esta posição em {{count}} partidas.",
+  "custom": " Esta posição vem de uma linha que você adicionou."
+ },
+ "verdict": {
+  "correct": "<strong>{{move}}</strong> Esse é o lance do seu repertório.",
+  "missed": "<strong>{{move}}</strong> não é o lance do seu repertório. Aqui você joga <best>{{best}}</best>."
+ },
+ "detail": {
+  "corrected": "Você ainda não fez um lance sólido aqui, então este cartão pede a escolha do motor.",
+  "played": "Nas suas partidas: {{moves}}.",
+  "returns": "Esta posição volta {{when}}."
+ },
+ "actions": {
+  "next": "Próxima posição"
+ },
+ "color": {
+  "white": "Brancas",
+  "black": "Pretas"
+ },
+ "lines": {
+  "title": "Suas próprias linhas",
+  "body": "Adicione uma linha para treinar. Os lances dela têm prioridade sobre os das suas partidas.",
+  "color": "Jogar a linha de",
+  "moves": "Lances",
+  "placeholder": "1. e4 e5 2. Cf3 Cc6",
+  "add": "Adicionar linha",
+  "added": "Linha adicionada ao seu repertório.",
+  "remove": "Remover",
+  "removeLabel": "Remover {{line}}"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "title": "Planos na Philidor",
+ "summary": "Duas maneiras de jogar a Philidor: segurar e5 com ...c6 e ...Dc7, ou capturar em d4 e pressionar e4 com ...Te8.",
+ "unit": "Defesa Philidor",
+ "steps": [
+  {
+   "id": "hold-e5",
+   "title": "Plano um: segurar e5",
+   "text": "O primeiro plano mantém o peão em e5 a qualquer custo. O peão da coluna d, o cavalo de d7 e, mais tarde, a dama em c7 defendem essa casa, e ...c6 abre espaço para a dama. A posição das pretas é um pouco apertada, mas muito difícil de quebrar. Depois, as pretas podem jogar ...b5 na ala da dama, ou ...exd4 na hora certa.",
+   "narration": "O plano um é manter um ponto forte em e5. As brancas atacam com o peão em d4. [move] Cavalo em f6. [move] Cavalo em c3. [move] O outro cavalo defende e5 a partir de d7. [move] Bispo em c4. [move] Bispo em e7. [move] As brancas fazem o roque. [move] Você também. [move] Torre em e1. [move] Peão em c6 abre espaço. [move] Peão em a4. [move] E a dama defende e5 a partir de c7. [move] É uma fortaleza. Lenta, mas muito difícil de derrubar."
+  },
+  {
+   "id": "calm-vs-ng5",
+   "title": "Mantenha a calma",
+   "prompt": "O cavalo branco pula para g5 de olho em f7. Você já fez o roque, então f7 está segura. Faça um lance calmo e útil.",
+   "hint": "Sua torre e seu rei defendem f7. Siga com o seu plano: alivie a tensão no centro, expulse o bispo ou prepare ...Dc7.",
+   "success": "Boa. Com o roque feito, o cavalo em g5 não é uma ameaça real a f7, e você pode seguir com o seu plano. Capturar em d4, perseguir o bispo com ...Cb6 ou avançar um peão para c6 ou c5: tudo isso serve.",
+   "narration": "O cavalo branco pula para g5 de novo. Mas agora você já fez o roque, e sua torre defende f7. Não precisa se assustar. Faça só um lance útil."
+  },
+  {
+   "id": "take-on-d4",
+   "title": "Plano dois: capturar em d4",
+   "text": "O segundo plano entrega o centro com ...exd4. Em troca, suas peças ganham linhas abertas. O cavalo de f6 e a torre de e8 atacam o peão branco de e4, e as brancas precisam ficar defendendo esse peão. Muita gente continua com ...Bf8, e a torre fica com a coluna e livre.",
+   "narration": "Plano dois: troque em d4 e jogue com as peças. Peão em d4. [move] Você captura. [move] As brancas recapturam. [move] O cavalo em f6 ataca e4. [move] Cavalo em c3. [move] Bispo em e7. [move] Bispo em e2. [move] Você faz o roque. [move] As brancas fazem o roque. [move] E a torre vai para e8. [move] Seu cavalo e sua torre miram no peão branco de e4, e as brancas precisam ficar cuidando dele."
+  },
+  {
+   "id": "grab-e4",
+   "title": "A pressão dá resultado",
+   "prompt": "As brancas cravaram seu cavalo com o bispo, mas se esqueceram da coluna e. Ganhe um peão.",
+   "hint": "Capture em e4. Se as brancas trocarem os bispos em e7, sua torre recaptura.",
+   "success": "Cxe4! Sua torre e sua dama defendiam o bispo de e7, então a troca em e7 não custa nada, e o peão de e4 é seu. Era isso que a torre de e8 estava esperando.",
+   "narration": "O bispo branco crava seu cavalo contra o bispo de e7. Mas sua torre em e8 está defendendo esse bispo. Então o cavalo pode capturar em e4 mesmo assim."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois de ...exd4 e ...Te8, qual é o principal alvo das pretas?",
+   "options": [
+    {
+     "text": "O peão branco de e4, atacado pelo cavalo de f6 e pela torre de e8",
+     "why": "Sim. Entregar o centro abre a coluna e, e o peão de e4 vira o alvo."
+    },
+    {
+     "text": "O rei branco em g1",
+     "why": "Neste plano, as peças pretas não miram no rei. O jogo é no centro."
+    },
+    {
+     "text": "O peão branco de b2",
+     "why": "Nenhuma peça preta ataca b2 aqui. A pressão é pela coluna e."
+    }
+   ],
+   "narration": "Última pergunta. Depois de capturar em d4 e colocar a torre em e8, qual é o seu alvo? Você foi muito bem hoje!"
+  }
+ ]
+}

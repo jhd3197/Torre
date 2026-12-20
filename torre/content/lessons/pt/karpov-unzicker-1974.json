@@ -1,0 +1,91 @@
+{
+ "title": "O aperto de Karpov",
+ "summary": "Nice, 1974: Anatoly Karpov tira todos os lances úteis do adversário, até ele abandonar com material igual.",
+ "unit": "Karpov e Kasparov",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Nice, 1974",
+   "text": "Anatoly Karpov vai se tornar campeão mundial em 1975, quando Bobby Fischer não defende o título, e ficar dez anos no trono. O estilo dele é um aperto lento: ganhar espaço, tirar as boas casas do adversário e esperar. Na Olimpíada de 1974, em Nice, ele enfrenta o grande mestre Wolfgang Unzicker, da Alemanha Ocidental.",
+   "narration": "Nice, 1974. O jovem Anatoly Karpov, que logo será campeão mundial, contra Wolfgang Unzicker. Veja um aperto em câmera lenta."
+  },
+  {
+   "id": "the-game",
+   "title": "Karpov – Unzicker, Olimpíada de Nice 1974",
+   "text": "Uma Ruy López fechada. Por muito tempo não acontece nada de dramático: Karpov tranca o centro, toma a coluna a e vai empurrando as peças pretas para trás, até elas não terem mais o que fazer.",
+   "notes": [
+    {
+     "text": "13.d5: Karpov fecha o centro. Agora a luta passa para as alas."
+    },
+    {
+     "text": "15.axb5: a coluna a se abre. Karpov quer essa coluna para as torres dele."
+    },
+    {
+     "text": "22...c4: Unzicker fecha também a ala da dama. As peças dele estão ficando sem espaço."
+    },
+    {
+     "text": "24.Ba7!: uma casa surpreendente. O bispo se instala fundo no campo das pretas, onde nenhum peão pode expulsá-lo, e a torre preta de a8 fica sem coluna."
+    },
+    {
+     "text": "26.Tea1: as duas torres brancas na coluna a."
+    },
+    {
+     "text": "30.f4: com a ala da dama trancada, Karpov abre uma segunda frente na ala do rei."
+    },
+    {
+     "text": "31.f5: a ala do rei também fica trancada. As brancas têm mais espaço em todo o tabuleiro."
+    },
+    {
+     "text": "41.Bxf7+: os bispos de casas claras saem do tabuleiro. Agora g6 é um buraco."
+    },
+    {
+     "text": "44.Ch5: o material está exatamente igual, mas Unzicker abandona. As peças dele estão travadas, e a dama e os cavalos brancos fecham o cerco ao rei."
+    }
+   ],
+   "narration": "Nada de fogos de artifício aqui. Karpov toma casas, colunas e espaço, um lance silencioso de cada vez.",
+   "guesses": [
+    {
+     "prompt": "Karpov quer trocar a peça preta que melhor defende as casas claras.",
+     "hint": "Seu bispo de casas claras pode oferecer a troca ao bispo de f7.",
+     "why": "35.Bh5 oferece a troca dos bispos de casas claras. Sem eles, g6 e f7, perto do rei preto, viram buracos."
+    },
+    {
+     "prompt": "Os bispos saíram do tabuleiro. Para onde vai a dama?",
+     "hint": "Use a casa que o bispo acabou de deixar.",
+     "why": "42.Dh5 mira g6, o buraco na frente do rei. Depois vêm Dg6 e um cavalo em h5."
+    },
+    {
+     "prompt": "A dama está em h5. Leve-a para dentro do buraco.",
+     "hint": "Que casa na frente do rei preto nenhum peão preto vai poder defender de novo?",
+     "why": "43.Dg6 planta a dama ao lado do rei preto. Nenhum peão pode expulsá-la, e os cavalos estão vindo ajudar."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Por que abandonar?",
+   "question": "No fim, o material está exatamente igual. Por que Unzicker abandona?",
+   "options": [
+    {
+     "text": "As peças dele não têm bons lances e não conseguem deter as ameaças das brancas",
+     "why": "Certo. Karpov tirou todas as casas úteis, então o material não importa."
+    },
+    {
+     "text": "O tempo dele acabou",
+     "why": "Nada na partida mostra isso. A posição é que está perdida."
+    },
+    {
+     "text": "Ele ia levar mate forçado em um lance",
+     "why": "Não há mate em um. As ameaças vêm devagar, mas não há como detê-las."
+    }
+   ],
+   "narration": "O material está igual. Por que as pretas abandonam?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Tire os bons lances do adversário",
+   "text": "Karpov vence sem um único sacrifício. Ele ganha espaço, põe um bispo onde ninguém pode expulsá-lo, domina a coluna a e troca as peças que defendem as casas fracas das pretas. Quando o adversário não tem lances úteis, a posição pode estar perdida mesmo com material igual.",
+   "narration": "Nem sempre você precisa ganhar material. Tire os bons lances do adversário, e a posição se ganha sozinha."
+  }
+ ]
+}

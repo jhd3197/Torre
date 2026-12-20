@@ -1,0 +1,55 @@
+{
+ "title": "Armadilhas do Londres",
+ "summary": "Uma armadilha para evitar (o truque ...c4 contra b2) e uma para armar: o sacrifício do bispo em h7.",
+ "unit": "Sistema Londres",
+ "steps": [
+  {
+   "id": "autopilot",
+   "title": "O perigo do piloto automático",
+   "text": "Como o esquema do Londres é sempre o mesmo, dá vontade de fazer os lances sem olhar. Aqui as brancas jogam bispo para d3 com a dama em b6 já de olho em b2. As pretas respondem ...c4!, atacando o bispo. O bispo precisa sair, e então a dama captura em b2, mirando também sua torre em a1. Veja lance a lance.",
+   "narration": "O maior perigo do Londres é jogar no piloto automático. Peão para d4. [move] As pretas respondem d5. [move] Bispo para f4. [move] Cavalo para f6. [move] Peão para e3. [move] As pretas avançam c5. [move] Cavalo para f3. [move] E a dama preta vem para b6. [move] As brancas colocam o bispo em d3, como sempre. [move] Um avanço de peão o expulsa. [move] O bispo precisa sair. [move] E b2 cai. [move]"
+  },
+  {
+   "id": "limit-the-damage",
+   "title": "Limite o prejuízo",
+   "prompt": "Você caiu na armadilha e perdeu b2. Agora a dama preta está de olho na sua torre em a1. Salve a torre com um lance útil.",
+   "hint": "Sua dama em d1 defenderia a1 pela primeira fileira se uma peça saísse do caminho.",
+   "success": "Cavalo para d2 desenvolve e libera a primeira fileira: agora sua dama protege a torre. Você tem um peão a menos, mas não vai perder mais nada. Da próxima vez, defenda b2 com a dama antes de levar o bispo para d3.",
+   "narration": "Digamos que aconteceu com você. O peão se foi, e a torre em a1 está em perigo. Não perca mais nada. Encontre um lance que desenvolva e proteja a torre."
+  },
+  {
+   "id": "greek-gift-setup",
+   "title": "Uma armadilha para as pretas: o bispo em h7",
+   "text": "Agora a boa notícia. Seu peão em e5 expulsou o cavalo preto de f6, o defensor habitual de h7. A dama preta está em b6 e não alcança g5 nem h5. Quando o bispo em d3, um cavalo que pode saltar para g5 e uma dama pronta para avançar se juntam assim, o sacrifício do bispo em h7 costuma ser mortal. Ele se chama presente de grego.",
+   "narration": "Agora a parte divertida. O cavalo preto foi expulso de f6, e só o rei defende h7. Seu bispo, seu cavalo e sua dama estão prontos. Esse é o cenário de um sacrifício famoso, chamado presente de grego."
+  },
+  {
+   "id": "greek-gift",
+   "title": "O presente de grego",
+   "prompt": "Sacrifique o bispo em h7 e depois traga o cavalo e a dama.",
+   "hint": "Capture em h7 com xeque, salte para g5 com xeque e, quando o rei for para g6, leve a dama para a coluna g.",
+   "success": "Dama para g4 se alinha com o rei em g6, e agora qualquer lance do cavalo daria um xeque descoberto. O rei preto está em apuros, e em geral as pretas precisam devolver material. Se o rei tivesse voltado para g8, dama para h5 levaria ao mate.",
+   "narration": "Vamos lá. O bispo captura em h7 com xeque, o cavalo vai para g5 com xeque e, quando o rei subir para g6, traga a dama para a coluna g, atrás do cavalo."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "O que fez o sacrifício do bispo em h7 funcionar aqui?",
+   "options": [
+    {
+     "text": "Não havia cavalo em f6 para defender h7, e o cavalo e a dama das brancas podiam chegar rápido",
+     "why": "Exatamente. Sem o cavalo em f6, só o rei protege h7, e o xeque do cavalo em g5 junto com a dama termina o serviço."
+    },
+    {
+     "text": "Sempre funciona depois que as pretas rocam",
+     "why": "Ele precisa das condições certas. Com um cavalo em f6, ou com uma peça preta controlando g5, em geral você só perde um bispo."
+    },
+    {
+     "text": "A dama preta estava encurralada em b6",
+     "why": "A dama estava livre, só que longe demais para ajudar o rei."
+    }
+   ],
+   "narration": "Pergunta final. O que fez o presente de grego funcionar nesta posição? Guarde os ingredientes e você vai reconhecê-lo nas suas partidas. Muito bem!"
+  }
+ ]
+}

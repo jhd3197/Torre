@@ -1,0 +1,54 @@
+{
+ "title": "Segurando o empate (Philidor)",
+ "summary": "Está com um peão a menos em um final de torres? Barre o rei adversário com a torre na terceira fileira e depois dê xeques por trás.",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "A posição de Philidor",
+   "text": "As pretas têm um peão a menos, mas a posição é empate. O rei das pretas está na frente do peão, e a torre preta vigia a terceira fileira contada a partir do lado das pretas, ou seja, a sexta fileira do tabuleiro. O rei branco não pode subir para d6 nem e6 sem cair em xeque e, sem a ajuda do rei, o peão não consegue avançar com segurança.",
+   "narration": "Esta é a posição de empate mais importante dos finais de torres, e leva o nome do grande jogador francês Philidor. O rei das pretas bloqueia o peão, e a torre preta fica de guarda na sexta fileira, então o rei branco não consegue chegar mais perto."
+  },
+  {
+   "id": "checks-from-behind",
+   "title": "Quando o peão avança",
+   "text": "A única tentativa das brancas é avançar o peão para e6. Mas aí o peão deixa de proteger o rei branco dos xeques, então a torre preta recua até o fundo do tabuleiro e dá xeque por trás. Avance lance a lance: o rei não tem onde se esconder, e os xeques não acabam nunca.",
+   "narration": "O único jeito de as brancas progredirem é avançar o peão. [move] Assim que ele avança, a torre preta desce para a primeira fileira. [move] O rei dá um passo à frente. [move] Xeque por trás! [move] O rei sobe. [move] Xeque de novo. [move] Sobe mais uma vez. [move] E mais um xeque. [move] Com o peão à frente, o rei branco não tem onde se esconder."
+  },
+  {
+   "id": "stop-the-mate",
+   "title": "Ameaça de mate",
+   "prompt": "As brancas ameaçam torre em h8, xeque-mate. Salve a partida.",
+   "hint": "Um xeque agora não dá às brancas tempo para o mate.",
+   "success": "Xeque! O rei branco tem que se afastar do peão, e os xeques continuam. Qualquer lance tranquilo permitiria torre em h8, xeque-mate.",
+   "narration": "Cuidado, as brancas ameaçam xeque-mate na última fileira. Você não tem tempo a perder: dê um xeque e mantenha o rei ocupado."
+  },
+  {
+   "id": "from-behind",
+   "title": "Xeque por trás",
+   "prompt": "O mate está ameaçado de novo. Só um lance segura.",
+   "hint": "Sua torre está longe, na primeira fileira. Qual xeque vem por trás do rei branco?",
+   "success": "Torre em f1, xeque por trás. O rei branco não consegue fugir dos xeques sem abandonar o peão, então a partida é empate.",
+   "narration": "O mesmo perigo: torre em h8 é mate. Desta vez só um xeque segura: venha por trás do rei, lá do fundo do tabuleiro."
+  },
+  {
+   "id": "where-does-the-rook-go",
+   "title": "Teste o que aprendeu",
+   "question": "É a vez das pretas. O rei branco está na quinta fileira, pronto para subir. Para onde deve ir a torre preta?",
+   "options": [
+    {
+     "text": "Para b6, na sexta fileira",
+     "why": "Essa é a defesa de Philidor. A torre não deixa o rei branco entrar na sexta fileira e, se o peão avançar, ela recua para dar xeques por trás."
+    },
+    {
+     "text": "Para b8, para defender a última fileira",
+     "why": "Uma torre passiva perde aqui. As brancas dão xeque em h8, e a torre de b8 cai."
+    },
+    {
+     "text": "Para d1, para ficar de olho na coluna d",
+     "why": "Lento demais. O rei branco sobe para a sexta fileira e a defesa desmorona."
+    }
+   ],
+   "narration": "Última pergunta. O rei branco está prestes a avançar. Qual é o lugar da torre preta? Lembre-se de Philidor e você vai salvar muitos finais de torres com um peão a menos. Muito bem!"
+  }
+ ]
+}

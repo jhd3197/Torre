@@ -1,0 +1,48 @@
+{
+ "title": "O garfo de cavalo",
+ "summary": "Um cavalo, dois alvos. Aprenda a encontrar casas de onde o cavalo ataca o rei e uma peça valiosa ao mesmo tempo.",
+ "steps": [
+  {
+   "id": "how-a-knight-attacks",
+   "title": "Como o cavalo ataca",
+   "text": "Um cavalo no meio do tabuleiro ataca oito casas, sempre com o movimento em L. Os ataques dele não podem ser bloqueados, e nenhuma outra peça se move assim, então o cavalo pode atacar uma dama ou uma torre sem ser atacado de volta. Um garfo é um único lance que ataca duas peças ao mesmo tempo.",
+   "narration": "Olhe o cavalo. Do meio do tabuleiro, ele ataca oito casas de uma vez, todas naquele L engraçado, e nada pode bloqueá-lo. Quando um único lance de cavalo ataca duas peças ao mesmo tempo, isso se chama garfo, e é um dos truques mais fortes do xadrez."
+  },
+  {
+   "id": "win-the-queen",
+   "title": "Garfo no rei e na dama",
+   "prompt": "Ganhe a dama preta com um garfo de cavalo.",
+   "hint": "Encontre a casa de onde o cavalo ataca g8 e c8 ao mesmo tempo.",
+   "success": "Ce7+ dá xeque e ataca a dama. As pretas precisam responder ao xeque, e a dama cai.",
+   "narration": "Hora da caça! Seu cavalo em d5 pode saltar para uma casa de onde dá xeque no rei em g8 e ataca a dama em c8 ao mesmo tempo. Encontre essa casa, e a dama será sua."
+  },
+  {
+   "id": "royal-fork",
+   "title": "Garfo no rei e na torre",
+   "prompt": "A casa c7 está sem defesa. Use-a para ganhar uma torre.",
+   "hint": "De c7, um cavalo ataca e8 e a8.",
+   "success": "Cc7+ dá um garfo no rei e na torre. Você ganha uma torre inteira de graça.",
+   "narration": "Este é o meu garfo favorito. A casa c7 está totalmente sem defesa: salte com o cavalo para lá, e ele dá xeque enquanto ataca a torre no canto. O rei precisa se mover, e você ganha uma torre inteira de graça!"
+  },
+  {
+   "id": "why-check-matters",
+   "title": "Por que o xeque ajuda",
+   "question": "Por que um garfo com xeque é especialmente forte?",
+   "options": [
+    {
+     "text": "O adversário precisa responder ao xeque, então não consegue salvar a outra peça",
+     "why": "O xeque tira as opções do adversário. Ele não tem tempo de mover a segunda peça, defendê-la ou contra-atacar com ela."
+    },
+    {
+     "text": "Um cavalo que dá xeque não pode ser capturado",
+     "why": "Um cavalo que dá xeque pode ser capturado se algo o atacar. O garfo funciona por causa do que o xeque obriga o adversário a fazer."
+    },
+    {
+     "text": "Xeques valem pontos extras",
+     "why": "Xeques não valem pontos. O que importa é o material que você ganha."
+    }
+   ],
+   "narration": "Última pergunta. Por que um garfo que também dá xeque é tão poderoso? Pense no que o xeque obriga o adversário a fazer. Acerte esta, e você será oficialmente mestre dos garfos. Ótimo trabalho hoje!"
+  }
+ ]
+}

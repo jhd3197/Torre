@@ -1,0 +1,48 @@
+{
+ "title": "Xeque duplo",
+ "summary": "Duas peças dão xeque ao mesmo tempo. Você não pode bloquear dois xeques nem capturar duas peças, então o rei precisa se mover, e muitas vezes não tem para onde ir.",
+ "steps": [
+  {
+   "id": "two-checks",
+   "title": "Dois xeques de uma vez",
+   "text": "Um xeque duplo é um xeque descoberto em que a peça que se move também dá xeque. Depois que o cavalo salta para f6, a torre e o cavalo atacam o rei. Tanto a dama quanto o peão em g7 poderiam capturar o cavalo, mas o xeque da torre continuaria. Um bloqueio também não para dois xeques. Contra um xeque duplo, só um lance de rei resolve.",
+   "narration": "Veja o cavalo saltar para f6. [move] Agora a torre dá xeque no rei, e o cavalo também. As pretas até podem capturar o cavalo, mas a torre continua dando xeque. Com dois xeques de uma vez, a única resposta é mover o rei. [move]"
+  },
+  {
+   "id": "double-check-mate",
+   "title": "Sem ter para onde correr",
+   "prompt": "Dê xeque-mate em um lance com um xeque duplo.",
+   "hint": "Mova o cavalo em e4 para que ele também dê xeque no rei. A torre em e1 faz o resto.",
+   "success": "Cd6 é xeque duplo e mate. O peão preto poderia capturar o cavalo, mas a torre continuaria dando xeque, e o rei está cercado pela própria dama, pelo bispo e pelos peões. Cf6 dá mate do mesmo jeito.",
+   "narration": "O rei preto está cercado pelas próprias peças, e sua torre aponta direto para ele. Salte com o cavalo para uma casa de onde ele também dê xeque no rei. Dois xeques de uma vez, nenhuma casa para fugir: xeque-mate!"
+  },
+  {
+   "id": "reti-queen-sac",
+   "title": "Sacrifício e depois xeque duplo",
+   "prompt": "Sacrifique sua dama e termine com um xeque duplo. Mate em três.",
+   "hint": "Entregue a dama em d8 com xeque. Quando o rei capturar, um lance de bispo abre o caminho da sua torre na coluna d.",
+   "success": "Dd8+ Rxd8, e então Bg5+ é xeque duplo de bispo e torre. Depois de Rc7, o bispo dá mate em d8 (depois de Re8, a torre dá mate em d8). Este desfecho ficou famoso em uma partida em Viena, em 1910.",
+   "narration": "Este é um clássico. Entregue sua dama em d8 com xeque. Quando o rei capturar, tire o bispo do caminho da torre, dando xeque com ele também. Xeque duplo, e as únicas fugas do rei levam direto ao mate."
+  },
+  {
+   "id": "only-defence",
+   "title": "A única defesa",
+   "question": "Seu rei está em xeque duplo. Que resposta pode funcionar?",
+   "options": [
+    {
+     "text": "Mover o rei",
+     "why": "Um lance de rei é a única forma de escapar de dois xeques de uma vez. Se não há casa segura, é xeque-mate."
+    },
+    {
+     "text": "Capturar uma das peças que dão xeque",
+     "why": "A outra peça continuaria dando xeque, então o lance é ilegal (a não ser que o próprio rei faça a captura)."
+    },
+    {
+     "text": "Bloquear um dos xeques",
+     "why": "Um bloqueio deixa o outro xeque de pé. Você não pode bloquear duas linhas com um só lance."
+    }
+   ],
+   "narration": "Pergunta final. Seu rei está em xeque duplo. Qual é o único tipo de lance que pode salvá-lo? Responda esta e os xeques duplos nunca mais vão pegar você de surpresa. Mandou muito bem!"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "title": "Mikhail Tal, o Mago de Riga",
+ "summary": "Iugoslávia, 1959: aos 22 anos, Tal sacrifica a dama contra um ex-campeão mundial e leva o prêmio de partida mais bela.",
+ "unit": "Mikhail Tal",
+ "steps": [
+  {
+   "id": "the-magician",
+   "title": "O Mago de Riga",
+   "text": "Mikhail Tal joga xadrez como um mágico: as peças somem do tabuleiro dele e reaparecem nos seus pesadelos. Em 1959, aos vinte e dois anos, ele enfrenta Vasily Smyslov, ex-campeão mundial famoso pela defesa inexpugnável, no Torneio de Candidatos, que vale uma disputa pelo título mundial. Tal vence esta partida com um sacrifício de dama, leva o prêmio de partida mais bela e, um ano depois, é o campeão mundial mais jovem da história até então. Aperte o play.",
+   "narration": "Mikhail Tal, o Mago de Riga. Em 1959, ele enfrenta Smyslov, ex-campeão mundial, com uma disputa de título em jogo. O que ele faz aqui rende o prêmio de partida mais bela. Aperte o play."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Smyslov, Candidatos 1959",
+   "text": "Smyslov responde a 1.e4 com a sólida Caro-Kann. Tal reage do único jeito que conhece: linhas abertas, peças para a frente e um sacrifício de dama de que o mundo do xadrez fala até hoje.",
+   "notes": [
+    {
+     "text": "5.d4! Tal abre o centro na hora: contra Smyslov, manobrar com calma seria fazer o jogo dele."
+    },
+    {
+     "text": "9.O-O-O: Tal faz o roque grande. Os reis se encaram de lados opostos de um tabuleiro aberto."
+    },
+    {
+     "text": "10.Cd6! O cavalo se planta na posição das pretas, e não há como expulsá-lo."
+    },
+    {
+     "text": "13.Cf5! O cavalo está de olho em h6 e e7. A tempestade se arma sobre o rei preto."
+    },
+    {
+     "text": "14.Dh4! A dama desliza para a ala do rei. Vem coisa por aí, e Smyslov já sente."
+    },
+    {
+     "text": "15.Dg5! Todas as peças brancas agora miram o rei. O cavalo preto salta para h5 para bloquear."
+    },
+    {
+     "text": "16.Ch6+! Um xeque chocante: capturar o cavalo escancararia a coluna g."
+    },
+    {
+     "text": "17.Dxh5! Tal captura o cavalo. Smyslov captura o peão de a2 e parte para o contra-ataque…"
+    },
+    {
+     "text": "19.Dxf7!! O LANCE. Tal sacrifica a dama sem pensar duas vezes: é o raio que tornou esta partida famosa."
+    },
+    {
+     "text": "20.Rd2! O rei sobe uma casa, com toda a calma. As pretas têm que capturar a dama e cair no que Tal preparou."
+    },
+    {
+     "text": "21.Cxf7+! Xeque, e agora a dama preta em a1 está perdida. Era essa a ideia de Tal desde o começo."
+    },
+    {
+     "text": "22.Txa1: a dama está recuperada. Quando a poeira baixa, Tal tem material a mais e uma posição esmagadora."
+    },
+    {
+     "text": "26.Bd4! e Smyslov abandona. Os juízes dão a Tal o prêmio de partida mais bela do torneio."
+    }
+   ],
+   "narration": "Smyslov escolhe a sólida Caro-Kann. Tal responde do único jeito que conhece: linhas abertas, peças para a frente e, de repente, o raio."
+  },
+  {
+   "id": "the-sacrifice",
+   "title": "Solte o raio",
+   "prompt": "O cavalo preto acabou de atacar a sua dama, e a dama preta, em a2, está prestes a dar xeque. Qualquer defensor salvaria a dama. Tal faz o contrário: encontre o lance dele e depois siga a combinação.",
+   "hint": "A dama não vai fugir. Ela tem uma última missão em f7.",
+   "success": "Dxf7!! Da1+ Rd2! Txf7 Cxf7+: a dama volta com juros. Você viu o que Tal viu.",
+   "narration": "Chegou o momento. Sua dama está atacada, e a resposta de Tal tornou esta partida imortal. Encontre esse lance."
+  },
+  {
+   "id": "his-style",
+   "title": "O estilo Tal",
+   "question": "O que torna Mikhail Tal um adversário tão assustador, até para campeões mundiais?",
+   "options": [
+    {
+     "text": "Os sacrifícios dele arrastam os adversários para complicações em que só ele sabe navegar",
+     "why": "Exatamente. Tal dizia que há dois tipos de sacrifício: os corretos e os dele. As complicações fazem o resto."
+    },
+    {
+     "text": "Ele espreme vantagens minúsculas no final durante oitenta lances",
+     "why": "Esse é o território de Smyslov e de Karpov. Tal quer o oposto: o caos, o quanto antes."
+    },
+    {
+     "text": "Ele nunca se arrisca e fica esperando os erros",
+     "why": "Tal se arrisca em quase toda partida: a graça é essa. Os erros dos adversários vêm da pressão."
+    }
+   ],
+   "narration": "Última pergunta: o que, afinal, torna Tal tão assustador?"
+  }
+ ]
+}

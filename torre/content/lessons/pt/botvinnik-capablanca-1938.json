@@ -1,0 +1,98 @@
+{
+ "title": "A oferta de bispo de Botvinnik",
+ "summary": "Amsterdã, 1938: contra Capablanca, Botvinnik leva um peão central até e7 e sacrifica um bispo para ele virar dama.",
+ "unit": "Mikhail Botvinnik",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "AVRO, 1938",
+   "text": "Em 1938, uma emissora de rádio holandesa organiza um torneio com oito dos melhores jogadores do mundo, que fica conhecido como AVRO. Mikhail Botvinnik, jovem campeão soviético e futuro campeão mundial, enfrenta José Raúl Capablanca, o campeão mundial dos anos 1920. Até hoje a partida é ensinada como modelo de um centro de peões que avança sem parar.",
+   "narration": "Amsterdã, 1938. Mikhail Botvinnik, futuro campeão mundial, contra José Raúl Capablanca, ex-campeão mundial. Veja os peões brancos em marcha."
+  },
+  {
+   "id": "the-game",
+   "title": "Botvinnik – Capablanca, AVRO 1938",
+   "text": "As brancas aceitam peões dobrados na coluna c em troca de um centro forte. Capablanca ganha espaço na ala da dama, e até um peão por lá. Botvinnik nem liga e avança pelo meio.",
+   "notes": [
+    {
+     "text": "6.bxc3: as brancas têm peões dobrados, mas também um grande centro de peões e os dois bispos."
+    },
+    {
+     "text": "14...c4: Capablanca tranca a ala da dama. É por ali que as peças dele vão invadir."
+    },
+    {
+     "text": "18...Cb3: o cavalo entra fundo no campo das brancas, longe do próprio rei."
+    },
+    {
+     "text": "19...Dxa4: Capablanca ganha um peão. Botvinnik tem outro objetivo: os peões do centro começam a avançar."
+    },
+    {
+     "text": "20.e5: o peão expulsa o cavalo da ala do rei."
+    },
+    {
+     "text": "27.fxe6: um peão passado em e6, a dois passos de virar dama."
+    },
+    {
+     "text": "30...Dxa3: a dama capturou o bispo e saiu de e7. O peão está livre para avançar."
+    },
+    {
+     "text": "41.Rh5: o rei sobe pelo tabuleiro, e os xeques acabam. Capablanca abandona."
+    }
+   ],
+   "narration": "Capablanca joga na ala da dama. Botvinnik avança os peões do centro contra o rei. Encontre os lances dele.",
+   "guesses": [
+    {
+     "prompt": "Abra linhas na frente do rei preto.",
+     "hint": "Seu peão da coluna f pode avançar e desafiar g6.",
+     "why": "24.f5 arromba a ala do rei. Logo esse peão vai chegar a e6 e virar um peão passado."
+    },
+    {
+     "prompt": "A torre preta controla a coluna e. Desafie essa torre.",
+     "hint": "Ponha sua torre em uma casa na frente da torre preta, onde um peão possa recapturar.",
+     "why": "26.Te6! oferece a troca de torres em uma casa onde o peão de f5 recaptura. Depois de ...Txe6 fxe6, as brancas têm um peão passado em e6."
+    },
+    {
+     "prompt": "A dama preta em e7 bloqueia seu peão. Como tirá-la dali?",
+     "hint": "Um bispo em a3 atacaria e7. Ele está seguro ali? Nem precisa estar.",
+     "why": "30.Ba3!! oferece o bispo. Se a dama o captura, ela sai de e7 e o peão pode correr. Se não captura, perde o posto do mesmo jeito."
+    },
+    {
+     "prompt": "A dama capturou em a3. Agora elimine o cavalo que defende e8.",
+     "hint": "Um xeque de cavalo em h5 arrastaria o peão de g6 para longe.",
+     "why": "31.Ch5+! gxh5 32.Dg5+ Rf8 33.Dxf6+: o cavalo de f6, que defendia e8, sumiu. Agora nada segura o peão da coluna e."
+    },
+    {
+     "prompt": "Sua dama está em f6. Faça o peão valer.",
+     "hint": "A dama cobre e7 e e8.",
+     "why": "34.e7: o peão está a um passo de virar dama. As pretas só podem dar xeques, e o rei de Botvinnik vai escapando deles."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "O sacrifício de bispo",
+   "question": "Por que 30.Ba3 é tão forte?",
+   "options": [
+    {
+     "text": "Tira a dama preta de e7, a casa na frente do peão passado",
+     "why": "Exatamente. Isso se chama desvio: um defensor é arrastado para longe da casa que protege."
+    },
+    {
+     "text": "Ataca o rei preto",
+     "why": "O bispo de a3 mira a dama em e7, não o rei."
+    },
+    {
+     "text": "Protege o rei branco",
+     "why": "Não tem nada a ver com defesa. É um sacrifício de ataque."
+    }
+   ],
+   "narration": "O que o sacrifício de bispo faz de verdade?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Tire o bloqueio da frente",
+   "text": "Um peão passado só é perigoso se puder avançar. O peão de Botvinnik em e6 está parado pela dama preta, então ele entrega um bispo para tirá-la dali e um cavalo para eliminar o defensor de e8. Quando uma única peça bloqueia seu peão passado, procure um jeito de desviá-la.",
+   "narration": "Se uma única peça bloqueia seu peão passado, ache um jeito de tirá-la do caminho. Botvinnik entrega um bispo para isso."
+  }
+ ]
+}

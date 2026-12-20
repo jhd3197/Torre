@@ -1,0 +1,79 @@
+{
+ "title": "A Partida da Ópera",
+ "summary": "Paris, 1858: Paul Morphy vence dois nobres em um camarote da ópera, com o sacrifício de dama mais famoso do xadrez.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "paris-1858",
+   "title": "Paris, 1858",
+   "text": "Paul Morphy tem vinte e um anos, vem de Nova Orleans e está vencendo todo mundo na Europa. Uma noite, na Ópera de Paris, o duque de Brunswick e o conde Isouard o convidam para o camarote deles e o desafiam em pleno espetáculo. Morphy joga a partida da vida dele enquanto a ópera continua. Dezessete lances. Aperte o play.",
+   "narration": "Paris, 1858. Na ópera, dois nobres desafiam Paul Morphy, de vinte e um anos, em pleno espetáculo. Dezessete lances depois, a partida entra para a história do xadrez. Aperte o play."
+  },
+  {
+   "id": "the-game",
+   "title": "Morphy – Duque Karl e Conde Isouard, Paris 1858",
+   "text": "Os dois adversários de Morphy se consultam a cada lance, e não adianta nada. Esta partida é até hoje a lição perfeita de desenvolvimento rápido: cada peça de Morphy sai com uma ameaça.",
+   "notes": [
+    {
+     "text": "3.d4! Morphy abre o centro na hora. Para ele, desenvolvimento é tudo."
+    },
+    {
+     "text": "6.Bc4: todas as peças vão saindo, e cada uma sai com uma ameaça."
+    },
+    {
+     "text": "7.Db3! Ataque duplo em b7 e f7. Os dois nobres já estão sob pressão."
+    },
+    {
+     "text": "9.Bg5: o cavalo está cravado na dama. A pressão não para por um lance sequer."
+    },
+    {
+     "text": "10.Cxb5! Morphy sacrifica um cavalo para rasgar as linhas em direção ao rei."
+    },
+    {
+     "text": "12.O-O-O: o rei fica seguro E a torre cai na coluna aberta. Dois objetivos em um só lance."
+    },
+    {
+     "text": "13.Txd7! O sacrifício de torre. Os defensores das pretas são arrancados das suas casas, um por um."
+    },
+    {
+     "text": "15.Bxd7+ Cxd7, e agora a última fileira quase não tem mais defensores."
+    },
+    {
+     "text": "16.Db8+!! O sacrifício de dama: o cavalo é obrigado a capturar…"
+    },
+    {
+     "text": "17.Td8# Xeque-mate! Talvez o desfecho mais famoso de todo o xadrez, jogado entre um ato e outro da ópera."
+    }
+   ],
+   "narration": "Dois adversários, trocando ideias a cada lance. Não adianta. Assista à lição perfeita de desenvolvimento."
+  },
+  {
+   "id": "the-finish",
+   "title": "O golpe final de Morphy",
+   "prompt": "O rei e a torre das pretas estão alinhados na última fileira. Encontre o famoso mate em dois de Morphy.",
+   "hint": "A dama pode ir para onde vai ser capturada, se essa captura abrir a coluna d.",
+   "success": "Db8+!! Cxb8 Td8#: o desfecho imortal da Partida da Ópera. Você jogou como Morphy.",
+   "narration": "Agora é você que está na ópera. Mate em dois: encontre o golpe final de Morphy."
+  },
+  {
+   "id": "the-lesson",
+   "title": "A grande lição",
+   "question": "Há mais de 160 anos os jogadores estudam a Partida da Ópera. Qual é a grande lição dela?",
+   "options": [
+    {
+     "text": "Desenvolva todas as peças depressa e abra linhas em direção ao rei",
+     "why": "Exatamente. Todas as peças de Morphy entram no ataque, enquanto a torre e o bispo das pretas na ala do rei nem se movem."
+    },
+    {
+     "text": "Deixe a dama em casa até o final",
+     "why": "A dama de Morphy comanda o ataque e até se sacrifica para encerrá-lo."
+    },
+    {
+     "text": "Primeiro ganhe material, depois ataque",
+     "why": "Morphy entrega material. Para ele, tempo e linhas abertas valem mais do que peças."
+    }
+   ],
+   "narration": "Uma pergunta para terminar: qual é a lição desta partida?"
+  }
+ ]
+}

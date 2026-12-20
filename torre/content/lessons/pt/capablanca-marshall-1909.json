@@ -1,0 +1,90 @@
+{
+ "title": "As torres de Capablanca na sétima",
+ "summary": "Nova York, 1909: o jovem José Raúl Capablanca troca as damas e vence Frank Marshall com uma torre na sétima fileira.",
+ "unit": "José Raúl Capablanca",
+ "steps": [
+  {
+   "id": "new-york-1909",
+   "title": "Nova York, 1909",
+   "text": "O cubano José Raúl Capablanca aprendeu xadrez ainda bem pequeno e ficou famoso por fazer tudo parecer fácil. Em 1909, ele joga um match contra Frank Marshall, um dos jogadores mais fortes dos Estados Unidos, e vence por larga vantagem. Esta partida mostra o estilo dele: nada de ataque maluco, só peças melhores, uma troca de damas na hora certa e uma torre na sétima fileira.",
+   "narration": "Nova York, 1909. Um jovem cubano chamado Capablanca enfrenta Frank Marshall. Veja como ele faz tudo parecer simples."
+  },
+  {
+   "id": "the-game",
+   "title": "Capablanca – Marshall, Nova York 1909",
+   "text": "Marshall escolhe uma linha afiada contra a Abertura Espanhola. Capablanca mantém a calma e, quando a dama de Marshall vai atrás de um bispo, ele captura outro em troca e planta uma torre na sétima fileira. A partida para nos lances-chave de Capablanca.",
+   "notes": [
+    {
+     "text": "3...f5: uma linha de gambito afiada. Marshall quer uma partida selvagem."
+    },
+    {
+     "text": "18...De2: a dama de Marshall mergulha no campo das brancas atrás do bispo de d2."
+    },
+    {
+     "text": "19...Dxd2: o bispo cai, mas Capablanca tem a resposta pronta."
+    },
+    {
+     "text": "22.Dxh6: Capablanca troca as damas com prazer. No final, a torre em e7 e o peão em f6 vão mandar no tabuleiro."
+    },
+    {
+     "text": "26.Txa7: mais um peão cai. A torre vai fazendo a limpa na sétima fileira."
+    },
+    {
+     "text": "30.f5: os peões da coluna f vão avançando, e a torre e o bispo das pretas não têm sossego."
+    },
+    {
+     "text": "32.Txc5: as brancas têm três peões a mais. Marshall abandona."
+    }
+   ],
+   "narration": "Marshall quer briga. Capablanca quer um bom final, e consegue. Encontre os lances-chave dele.",
+   "guesses": [
+    {
+     "prompt": "A dama de Marshall acabou de capturar seu bispo em d2. Recupere a peça e, de quebra, ponha sua torre em uma ótima casa.",
+     "hint": "Há um bispo preto na coluna e, bem na frente da sua torre.",
+     "why": "20.Txe7! O material está igual de novo, e a torre agora está na sétima fileira, atacando os peões pretos."
+    },
+    {
+     "prompt": "Sua torre está na sétima. Avance um peão para deixá-la ainda mais forte.",
+     "hint": "Um dos seus peões pode avançar e atacar g7.",
+     "why": "21.f6! O peão ataca g7 e, com a torre em e7 e a dama em h5, o rei preto corre perigo de verdade. Para escapar, Marshall oferece a troca de damas com 21...Dh6."
+    },
+    {
+     "prompt": "As damas saíram do tabuleiro. Traga a outra torre para o jogo.",
+     "hint": "Sua primeira torre está na coluna e. A segunda pode se juntar a ela.",
+     "why": "23.Tfe1! As duas torres agora trabalham juntas na coluna e, e as pretas não conseguem mantê-las longe da sétima fileira."
+    },
+    {
+     "prompt": "O bispo de Marshall capturou o peão de a4. Comece a recolher peões.",
+     "hint": "Sua torre de e7 pode deslizar de lado pela sétima fileira.",
+     "why": "24.Txb7! A torre captura um peão e continua na sétima fileira, pronta para capturar mais."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "As torres adoram a sétima fileira",
+   "text": "Capablanca aceita a troca de damas porque as peças dele são melhores para o final. Uma torre na sétima fileira ataca os peões que ainda estão nas casas iniciais e mantém o rei inimigo preso na última fileira. O peão de f6 deixa a jaula ainda mais apertada.",
+   "narration": "Uma torre na sétima fileira ataca peões que não podem fugir e prende o rei na última fileira. Capablanca troca as damas para conseguir exatamente isso."
+  },
+  {
+   "id": "quiz",
+   "title": "A troca de damas",
+   "question": "Por que Capablanca recebe de braços abertos a troca de damas no lance 22?",
+   "options": [
+    {
+     "text": "A torre na sétima e o peão em f6 deixam o final fácil de ganhar",
+     "why": "Certo. Sem as damas, nada impede a torre de ir recolhendo peões."
+    },
+    {
+     "text": "Ele está com material a menos e quer o empate",
+     "why": "O material está igual, e o final é ganho para as brancas."
+    },
+    {
+     "text": "As damas devem sempre ser trocadas cedo",
+     "why": "Isso não é regra. Capablanca troca porque este final em particular é bom para ele."
+    }
+   ],
+   "narration": "Uma pergunta: por que Capablanca troca as damas com tanto gosto?"
+  }
+ ]
+}

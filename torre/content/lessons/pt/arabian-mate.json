@@ -1,0 +1,49 @@
+{
+ "title": "O mate árabe",
+ "summary": "Torre e cavalo se juntam para prender o rei no canto. É um dos padrões de mate mais antigos que existem.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "the-pattern",
+   "title": "Torre e cavalo no canto",
+   "text": "O rei das pretas está no canto. O cavalo de f6 controla h7 e g8. Se a torre der xeque em h7, o cavalo a defende, então o rei não pode capturá-la, e a própria torre controla g7. Não sobra nenhuma casa. O padrão é muito antigo: já era conhecido no shatranj, o ancestral árabe do xadrez.",
+   "narration": "Esta é uma dupla clássica. O cavalo de f6 controla h7 e g8, bem ao lado do rei encurralado. Coloque a torre em h7, e o cavalo a defende. O rei não pode capturar e não tem mais para onde fugir."
+  },
+  {
+   "id": "rook-to-h7",
+   "title": "Feche o canto",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "Qual casa ao lado do rei o cavalo defende?",
+   "success": "Torre em h7 é mate. O cavalo defende a torre e controla g8, e a torre controla g7.",
+   "narration": "Sua vez. Deslize a torre pela sétima fileira até a casa que o cavalo defende. Esse é o mate árabe."
+  },
+  {
+   "id": "knight-first",
+   "title": "Traga o cavalo com xeque",
+   "prompt": "Mate em dois lances. Primeiro, o cavalo entra no ataque com xeque.",
+   "hint": "De f6, o cavalo dá xeque no rei em g8 e também controla h7.",
+   "success": "Cavalo em f6, com xeque, só deixa a casa h8, porque o próprio bispo das pretas bloqueia f8 e a sua torre controla a sétima fileira. Depois, torre em h7 é o mate árabe.",
+   "narration": "Primeiro, salte com o cavalo para f6, dando xeque. O próprio bispo das pretas atrapalha em f8, então o rei é obrigado a ir para o canto. Aí a torre chega a h7, e é mate."
+  },
+  {
+   "id": "rook-on-seventh",
+   "title": "Por que a sétima fileira?",
+   "question": "Por que uma torre na sétima fileira é tão útil para este mate?",
+   "options": [
+    {
+     "text": "Ela vai direto para h7 e, enquanto isso, não deixa o rei entrar na sétima fileira",
+     "why": "Na sétima fileira, a torre chega a h7 em um lance e controla g7 o tempo todo."
+    },
+    {
+     "text": "Ela defende o cavalo",
+     "why": "Neste mate é o cavalo que defende a torre, e não o contrário."
+    },
+    {
+     "text": "As torres são mais fortes na sétima fileira porque andam mais",
+     "why": "A torre se move do mesmo jeito em qualquer lugar. Aqui, a sétima fileira importa por causa das casas que ela controla ao lado do rei."
+    }
+   ],
+   "narration": "Última pergunta. Por que a torre adora a sétima fileira neste padrão? Pense nas casas que ela controla. Acerte esta, e o mate árabe é seu. Parabéns!"
+  }
+ ]
+}

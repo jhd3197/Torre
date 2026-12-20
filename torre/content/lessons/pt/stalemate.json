@@ -1,0 +1,55 @@
+{
+ "title": "Afogamento",
+ "summary": "Se o adversário não tem nenhum lance legal e não está em xeque, a partida empata. Aprenda a evitar essa armadilha quando você está ganhando.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "no-legal-moves",
+   "title": "Sem lances, sem xeque",
+   "text": "É a vez das pretas. O rei não está em xeque, mas todas as casas para onde ele poderia ir estão atacadas pela dama, e as pretas não têm outras peças. Quando quem está na vez não tem nenhum lance legal e não está em xeque, é afogamento, e a partida termina empatada.",
+   "narration": "O rei das pretas não está em xeque, mas não tem para onde ir, e não há outra peça para mover. Isso é afogamento, e a partida empata. Toda a vantagem das brancas, jogada fora."
+  },
+  {
+   "id": "the-winners-trap",
+   "title": "A armadilha de quem está ganhando",
+   "text": "O afogamento costuma acontecer com quem está ganhando. Com uma dama contra um rei sozinho, dá vontade de apertar o cerco cada vez mais. Aqui, dama em f7 parece forte, mas as pretas ficariam sem nenhum lance. Antes de cada lance, pergunte: meu adversário ainda vai ter um lance legal?",
+   "narration": "O afogamento é uma armadilha para quem está ganhando. Aqui, dama em f7 parece um ótimo jeito de apertar o cerco, mas deixa as pretas sem nenhum lance. Confira sempre se o seu adversário ainda pode jogar."
+  },
+  {
+   "id": "leave-a-square",
+   "title": "Deixe uma casa para o rei",
+   "prompt": "Não afogue o rei! Aproxime o seu rei deixando um lance para as pretas e depois dê xeque-mate.",
+   "hint": "Use o rei, não a dama. Encontre um lance de rei que deixe g8 livre para as pretas e se prepare para defender a dama.",
+   "success": "Rei em f6 deixou um único lance para as pretas: ir para g8. Depois a dama chegou a g7, defendida pelo seu rei: xeque-mate.",
+   "narration": "Sua dama já encurralou o rei. Agora aproxime o seu próprio rei, mas cuide para que as pretas ainda tenham uma casa para onde ir. Depois, termine com o xeque-mate."
+  },
+  {
+   "id": "other-corner",
+   "title": "A mesma ideia em outro canto",
+   "prompt": "Dê xeque-mate em dois lances sem afogar o rei das pretas.",
+   "hint": "Dama em b6 seria afogamento. Em vez disso, aproxime o seu rei e deixe uma casa para o rei das pretas.",
+   "success": "Rei em b6 deixou só b8 para as pretas, e então a dama deu xeque-mate na última fileira.",
+   "narration": "Outro canto, a mesma armadilha. Levar a dama para b6 seria afogamento. Suba primeiro com o rei, deixe as pretas darem um passo e então ataque."
+  },
+  {
+   "id": "stalemate-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "É a vez das pretas. Elas não estão em xeque, mas não têm nenhum lance legal. O que acontece?",
+   "options": [
+    {
+     "text": "A partida empata",
+     "why": "Isso é afogamento. Ninguém ganha, não importa quanto material um dos lados tenha."
+    },
+    {
+     "text": "As brancas ganham",
+     "why": "Só o xeque-mate ganha. Sem xeque, ficar sem lances é empate."
+    },
+    {
+     "text": "As pretas passam a vez",
+     "why": "No xadrez não dá para passar a vez. Sem lance legal e sem xeque, a partida termina empatada."
+    }
+   ],
+   "narration": "Última pergunta. As pretas não estão em xeque, mas não podem mover nada. Qual é o resultado?"
+  }
+ ]
+}

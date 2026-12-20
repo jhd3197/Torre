@@ -1,0 +1,324 @@
+{
+ "findLesson": "Buscar lições",
+ "unfinishedOnly": "Não concluídas",
+ "resumeOnly": "Em andamento",
+ "noLesson": "Nenhuma lição encontrada.",
+ "clearFilters": "Limpar filtros",
+ "categories": {
+  "basics": "Básico",
+  "openings": "Aberturas",
+  "tactics": "Tática",
+  "checkmates": "Xeques-mate",
+  "endgames": "Finais",
+  "strategy": "Estratégia",
+  "history": "História"
+ },
+ "meta": {
+  "minutes": "{{count}} min",
+  "steps_one": "{{count}} etapa",
+  "steps_other": "{{count}} etapas",
+  "stepsAbout_one": "{{count}} etapa · cerca de {{minutes}} min",
+  "stepsAbout_other": "{{count}} etapas · cerca de {{minutes}} min"
+ },
+ "toMove": {
+  "white": "As brancas jogam.",
+  "black": "As pretas jogam."
+ },
+ "side": {
+  "white": "as brancas",
+  "black": "as pretas"
+ },
+ "page": {
+  "label": "Lições"
+ },
+ "teacher": {
+  "listen": "Ouvir o treinador"
+ },
+ "list": {
+  "tryAgain": "Tentar de novo",
+  "loading": "Carregando lições…",
+  "completed": "{{done}} de {{total}} concluídas.",
+  "followStory": "Seguir a História",
+  "empty": "Nenhuma lição instalada.",
+  "groupDone": "{{done}} de {{total}} concluídas",
+  "problems_one": "Não foi possível carregar um arquivo de lição",
+  "problems_other": "Não foi possível carregar {{count}} arquivos de lição",
+  "placement": "Já sabe um pouco? Faça um teste rápido",
+  "reviewDue_one": "Está na hora de revisar um exercício de uma lição que você concluiu.",
+  "reviewDue_other": "Está na hora de revisar {{count}} exercícios de lições que você concluiu.",
+  "reviewNow": "Revisar agora",
+  "videos": "Vídeos",
+  "videosNote": "Assista à partida e depois jogue cada lance na lição."
+ },
+ "tile": {
+  "completed": "Concluída",
+  "continue": "Continuar · etapa {{step}} de {{total}}",
+  "start": "Começar",
+  "bestAfter": "Melhor depois de: {{lessons}}",
+  "known": "Já sei",
+  "video": "Vídeo"
+ },
+ "view": {
+  "allLessons": "Todas as lições",
+  "loading": "Carregando a lição…",
+  "playback": "Reprodução da lição",
+  "pauseLesson": "Pausar a lição",
+  "playLesson": "Reproduzir a lição",
+  "pauseAutoplay": "Pausar a reprodução automática",
+  "autoplay": "Reprodução automática com narração do treinador",
+  "mute": "Silenciar o treinador",
+  "unmute": "Ativar o som do treinador",
+  "steps": "Etapas da lição",
+  "step": "Etapa {{number}}",
+  "stepTitled": "Etapa {{number}}: {{title}}",
+  "stepNotReached": "Etapa {{number}} (você ainda não chegou aqui)",
+  "complete": "Concluída",
+  "stepOf": "Etapa {{number}} de {{count}}",
+  "intro": "Introdução",
+  "leave": "Sair da lição",
+  "inThisLesson": "Nesta lição"
+ },
+ "step": {
+  "finish": "Concluir lição",
+  "continue": "Continuar",
+  "previousMove": "Lance anterior",
+  "nextMove": "Próximo lance",
+  "replay": "Ver a linha desde o começo",
+  "replayTitle": "Ver a linha",
+  "movesSoFar": "Lances até aqui",
+  "check": "Conferir",
+  "retry": "Tentar de novo",
+  "showMove": "Mostrar o lance",
+  "showHint": "Mostrar uma dica",
+  "nicelyDone": "Muito bem!",
+  "tryAgain": "Quase lá",
+  "hint": "<strong>Dica:</strong> {{hint}}"
+ },
+ "reel": {
+  "playback": "Reprodução da partida",
+  "pause": "Pausar",
+  "play": "Reproduzir",
+  "seek": "Percorrer a partida",
+  "speed": "Velocidade de reprodução: {{speed}} vezes; ative para mudar",
+  "speedTitle": "Velocidade de reprodução",
+  "moves": "Lances da partida"
+ },
+ "guess": {
+  "thatWasTheMove": "Foi esse o lance.",
+  "summary": "Você encontrou {{score}} de {{total}} lances-chave.",
+  "itWas": "Era {{san}}.",
+  "keepWatching": "Continuar assistindo",
+  "skipToNext": "Pular para a próxima pergunta",
+  "skipToEnd": "Pular para o fim",
+  "score": "{{score}} de {{total}} lances-chave encontrados",
+  "findPlayed": "<strong>{{toMove}}</strong> Encontre o lance que foi jogado.",
+  "notGameMove": "<strong>{{san}}</strong> não foi o lance da partida.",
+  "notGameMoveTryAgain": "<strong>{{san}}</strong> não foi o lance da partida. Tente de novo.",
+  "arrow": "A seta mostra o lance da partida: <strong>{{san}}</strong>. Jogue no tabuleiro.",
+  "watching": "Assistindo…"
+ },
+ "play": {
+  "wellDone": "Muito bem.",
+  "alsoStrong": "Esse lance também é forte!",
+  "stockfishRates": "Para o Stockfish, <strong>{{san}}</strong> é tão bom quanto <strong>{{lesson}}</strong>, o lance que esta lição ensina.",
+  "playAgain": "Jogar de novo",
+  "notThisIdea": "Bom lance, mas não é a ideia desta lição.",
+  "strongToo": "<strong>{{san}}</strong> também é forte. Mas esta lição é sobre outro lance, então tente encontrá-lo.",
+  "tryAgain": "Tentar de novo",
+  "notTheMove": "<strong>{{san}}</strong> não é o lance aqui.",
+  "answers": "Aí {{opponent}} respondem com <strong>{{reply}}</strong>.",
+  "answersLine": "Aí {{opponent}} respondem com <strong>{{reply}}</strong> e, depois de {{next}}, vem <strong>{{then}}</strong>.",
+  "startOver": "Recomeçar a linha",
+  "arrow": "A seta mostra o lance: <strong>{{san}}</strong>. Jogue no tabuleiro.",
+  "otherDefence": "Tentar a outra defesa",
+  "showMe": "Mostrar por quê",
+  "showingWhy": "Por que {{san}} não funciona",
+  "backToPosition": "Voltar à posição",
+  "watchAgain": "Ver de novo",
+  "backOne": "Voltar um lance",
+  "makeMove": "Faça seu lance"
+ },
+ "choose": {
+  "right": "Certo.",
+  "tryAnother": "Tente outra resposta.",
+  "answers": "Respostas",
+  "pick": "Escolha uma resposta"
+ },
+ "finished": {
+  "closing": "Muito bem! Você concluiu {{title}}.",
+  "kicker": "Lição concluída",
+  "title": "Muito bem!",
+  "youFinished": "Você concluiu <strong>{{title}}</strong>.",
+  "xpEarned": "XP ganho",
+  "firstTry": "De primeira",
+  "dayStreak": "Dias seguidos",
+  "upNext": "A seguir",
+  "next": "Próxima: {{title}}",
+  "backToMap": "Voltar ao mapa",
+  "backToPath": "Voltar à trilha",
+  "backToCoach": "Voltar ao Treinador",
+  "backToGame": "Voltar à partida",
+  "practise": "Praticar com problemas",
+  "again": "Refazer a lição",
+  "reviewLater": "Os exercícios voltam para revisão em Treinar depois de um ou dois dias, e cada vez menos à medida que você os resolve.",
+  "perfect": "Lição perfeita!",
+  "xp": "XP",
+  "hints": "Dicas",
+  "time": "Tempo"
+ },
+ "intro": {
+  "kinds": {
+   "explain": "Aprenda",
+   "play": "Sua vez",
+   "choose": "Quiz",
+   "reel": "Assista",
+   "guess": "Adivinhe o lance",
+   "stars": "Pegue as estrelas",
+   "reach": "Chegue à bandeira",
+   "capture": "Capture!",
+   "count": "Conte as casas",
+   "card": "Conceito"
+  },
+  "kicker": "Lição",
+  "soundCheck": "Oi! Se você está me ouvindo, está tudo certo. Vamos aprender xadrez.",
+  "coachTitle": "O treinador explica tudo em voz alta",
+  "coachBody": "Aumente o volume ou coloque os fones e confira se dá para ouvir.",
+  "playing": "Tocando…",
+  "testSound": "Testar o som",
+  "continueFrom": "Continuar da etapa {{step}}",
+  "start": "Começar lição",
+  "startWithoutSound": "Começar sem som",
+  "startSilently": "Começar em silêncio",
+  "alreadyKnow": "Eu já sei isto",
+  "watch": "Assistir ao vídeo",
+  "markedKnown": "Você marcou esta lição como já sabida. Faça quando quiser para ganhar as estrelas."
+ },
+ "video": {
+  "frame": "{{title}}, vídeo",
+  "close": "Fechar",
+  "openYouTube": "Abrir no YouTube"
+ },
+ "hints": {
+  "nudge": "Antes de mover, olhe todos os xeques, capturas e ameaças.",
+  "whichPiece": "Qual peça?",
+  "pieceCircled": "A peça com o círculo é a que você deve mover.",
+  "hardMode": "Modo difícil: sem dicas e sem respostas. Você pode desligar nas Configurações.",
+  "title": "Dicas",
+  "used": "{{used}} de {{total}} usadas",
+  "waiting": "Toque em Dica quando quiser",
+  "revealCost": "Revelar · −1 estrela"
+ },
+ "why": {
+  "mate": "Isso entrega o xeque-mate para {{opponent}}.",
+  "fork": "Isso permite um garfo para {{opponent}}: duas peças suas atacadas de uma vez.",
+  "hanging": "Isso deixa uma peça de graça para {{opponent}}.",
+  "promotion": "Isso entrega uma promoção de peão para {{opponent}}.",
+  "material_one": "Alguns lances depois, você fica com um peão a menos.",
+  "material_other": "Alguns lances depois, você fica com {{count}} pontos de material a menos.",
+  "missedMate": "O lance da lição ganha à força; este deixa a vitória escapar.",
+  "worse": "Para o Stockfish, este lance é {{pawns}} peões pior que o da lição."
+ },
+ "placement": {
+  "known_one": "Você resolveu um teste sem errar:",
+  "known_other": "Você resolveu {{count}} testes sem errar:",
+  "noneKnown": "Desta vez, nenhum sem erro. Vale a pena fazer estas lições.",
+  "mark_one": "Marcar que já sei",
+  "mark_other": "Marcar que já sei estas {{count}}",
+  "marked_one": "Marcada como já sabida. Ela continua aberta se você quiser fazer.",
+  "marked_other": "{{count}} lições marcadas como já sabidas. Elas continuam abertas se você quiser fazer.",
+  "toTake": "Vale a pena fazer:"
+ },
+ "section": {
+  "learn": "Aprenda",
+  "watch": "Assista",
+  "try": "Tente",
+  "quiz": "Quiz"
+ },
+ "footer": {
+  "hint": "Dica",
+  "enter": "Enter"
+ },
+ "drill": {
+  "board": "Tabuleiro do exercício",
+  "side": {
+   "white": "Brancas:",
+   "black": "Pretas:"
+  },
+  "piece": {
+   "R": "torre",
+   "B": "bispo",
+   "Q": "dama",
+   "N": "cavalo",
+   "K": "rei",
+   "P": "peão"
+  },
+  "starOn": "Estrela em {{square}}",
+  "flagOn": "Bandeira em {{square}}",
+  "prompt": {
+   "stars": "Sua vez! Pegue todas as {{count}} estrelas com sua peça ({{piece}}). Toque em um ponto para mover.",
+   "watch": "Olhe como eu pego as estrelas. Peça da vez: {{piece}}. Ela só se move do jeito dela.",
+   "reach": "Leve sua peça ({{piece}}) até a bandeira. Seus próprios peões estão no caminho, e só o cavalo pula.",
+   "capture": "Uma destas peças está no ponto para você capturar. Qual delas sua peça ({{piece}}) alcança agora?",
+   "count": "Quantas casas esta peça ({{piece}}) alcança em um lance?"
+  },
+  "nudge": {
+   "stars": "Procure uma estrela que dê para pegar em um lance e, de lá, planeje a próxima.",
+   "reach": "O caminho mais rápido está bloqueado. Dê um passo curto primeiro para abrir uma linha livre.",
+   "capture": "Confira cada peça preta: o caminho até ela está livre, sem nada no meio?"
+  },
+  "hintLine": "Siga as casas que brilham: é por ali.",
+  "hintArrow": "Siga a seta.",
+  "hintTag": "Dica {{rung}} de {{total}}",
+  "countHint1": "Pare antes de uma peça sua. Se houver uma peça adversária no caminho, conte a casa dela e pare ali.",
+  "countHint2": "Aqui estão algumas das casas. Agora some as outras.",
+  "countHint3": "Conte cada ponto e cada círculo em volta de uma peça que você pode capturar.",
+  "notQuite": "Quase lá",
+  "greatJob": "Muito bem",
+  "own": "Esse peão é seu. Você nunca pode parar em cima das suas próprias peças.",
+  "blocked": "Tem algo no caminho. Só o cavalo pula por cima das peças.",
+  "noCapture": "Esse lance é legal, mas não captura nada. Qual peça você pode capturar agora?",
+  "rule": {
+   "R": "A torre se move em linha reta: para cima, para baixo, para a esquerda ou para a direita.",
+   "B": "O bispo só se move nas diagonais.",
+   "Q": "A dama se move em linha reta e nas diagonais, nunca em L.",
+   "N": "O cavalo se move em L: duas casas em uma direção e depois uma para o lado.",
+   "K": "O rei se move só uma casa, em qualquer direção."
+  },
+  "gotStar": "Pegou uma! Estrelas que faltam: {{count}}.",
+  "lineUp": "Bom lance. Agora fique na mira de uma estrela.",
+  "keepGoing": "Isso. Continue indo para a bandeira.",
+  "starsDone": "Todas as {{count}} estrelas em {{moves}} lances. É o caminho mais rápido!",
+  "starsOverPar": "Todas as estrelas em {{moves}} lances! O caminho mais rápido leva {{par}}. Tente um novo tabuleiro para chegar lá.",
+  "reachDone": "Você achou o caminho em {{moves}} lances.",
+  "captureDone": "Capturada! Não havia nada entre você e essa peça ({{target}}).",
+  "countRight": "Certo, {{count}} casas. Conte os pontos e os círculos em volta das peças que você pode capturar.",
+  "countHigh": "Casas demais. Lembre que ela para antes das suas próprias peças.",
+  "countLow": "Faltam casas. Não esqueça aquelas em que ela pode capturar.",
+  "watchMove": "Lá vai: {{piece}} para {{square}}.",
+  "watchDone": "{{count}} estrelas em {{moves}} lances. Agora é com você!",
+  "watchAgain": "Ver de novo",
+  "newBoard": "Novo tabuleiro",
+  "completeTask": "Complete a tarefa",
+  "collected": "{{count}} de {{total}} estrelas coletadas",
+  "moves_one": "{{count}} lance · mínimo {{par}}",
+  "moves_other": "{{count}} lances · mínimo {{par}}"
+ },
+ "card": {
+  "next": "Próximo",
+  "back": "Voltar"
+ },
+ "recap": {
+  "chip": "Resumo",
+  "title": "O que você aprendeu",
+  "secondLook": "Vale rever",
+  "slips_one": "{{rule}}: um deslize",
+  "slips_other": "{{rule}}: {{count}} deslizes",
+  "practise_one": "Praticar 1",
+  "practise_other": "Praticar {{count}}",
+  "tricky_one": "Bom trabalho! A parte difícil foi esta: {{rule}}. Mais um rapidinho e você pega o jeito.",
+  "tricky_other": "Bom trabalho! A parte difícil foi esta: {{rule}}. Mais {{count}} rapidinhos e você pega o jeito.",
+  "clean": "Gabaritou! Você domina todas as regras desta lição.",
+  "weak": "Vale rever",
+  "good": "Aprendido"
+ }
+}

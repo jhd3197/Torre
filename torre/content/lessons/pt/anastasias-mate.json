@@ -1,0 +1,49 @@
+{
+ "title": "O mate de Anastácia",
+ "summary": "Um cavalo controla as casas de fuga enquanto uma torre ou dama dá xeque ao rei pela coluna da borda.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "the-pattern",
+   "title": "Cavalo em e7, torre na coluna h",
+   "text": "O rei preto está na coluna h, com o próprio peão de g7 ao lado. O cavalo branco de e7 controla g8 e g6, as únicas casas para onde o rei poderia ir. Se uma torre ou dama der xeque pela coluna h, o rei fica preso na borda. O nome deste padrão vem de um romance em que ele apareceu, Anastasia und das Schachspiel.",
+   "narration": "A posição é esta. O cavalo em e7 controla as duas casas ao lado do rei, g8 e g6, e o próprio peão preto está em g7. Só falta um xeque pela coluna h."
+  },
+  {
+   "id": "rook-to-h3",
+   "title": "Pela coluna h",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "Sua torre pode chegar à coluna h pela terceira fileira.",
+   "success": "Torre em h3 é mate. A torre cobre toda a coluna h, o cavalo cobre g8 e g6, e o peão de g7 bloqueia a última casa.",
+   "narration": "Leve sua torre até a coluna h. O cavalo já controla as casas de fuga, então o xeque é mate."
+  },
+  {
+   "id": "open-the-file",
+   "title": "Primeiro, abra a coluna",
+   "prompt": "Mate em dois. O peão da coluna h está no caminho, então elimine-o com um sacrifício.",
+   "hint": "Capture em h7 com xeque. O rei precisa recapturar, e aí sua torre entra na coluna.",
+   "success": "A dama captura em h7 com xeque e obriga o rei a capturar em h7, porque o cavalo controla g8. Agora a coluna h está aberta, e torre em h3 é o mate de Anastácia.",
+   "narration": "O peão de h7 está bloqueando a coluna. Arrebente esse peão com a dama! O rei precisa capturar, já que o cavalo controla g8. Agora a coluna está aberta, e sua torre vai para h3 e dá mate."
+  },
+  {
+   "id": "job-of-the-knight",
+   "title": "O trabalho do cavalo",
+   "question": "No mate de Anastácia, o que faz o cavalo em e7?",
+   "options": [
+    {
+     "text": "Controla g8 e g6, as casas de fuga do rei",
+     "why": "Com essas casas controladas e o peão de g7 no caminho, o xeque na coluna h deixa o rei sem ter para onde ir."
+    },
+    {
+     "text": "Dá o xeque",
+     "why": "Quem dá o xeque pela coluna h é a torre ou a dama. O cavalo só controla casas."
+    },
+    {
+     "text": "Protege a torre",
+     "why": "A torre em h3 está longe do rei e não precisa de proteção aqui."
+    }
+   ],
+   "narration": "Última pergunta. O que o cavalo está fazendo de verdade neste mate? Descubra o trabalho dele, e você vai reconhecer este padrão sempre que um cavalo chegar a e7. Ótimo trabalho!"
+  }
+ ]
+}

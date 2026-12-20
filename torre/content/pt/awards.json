@@ -1,0 +1,122 @@
+{
+ "fork": {
+  "title": "Garfo",
+  "description": "Ataque duas peças ao mesmo tempo",
+  "unit": "garfos"
+ },
+ "pin": {
+  "title": "Cravada",
+  "description": "Crave uma peça contra o rei",
+  "unit": "cravadas"
+ },
+ "skewer": {
+  "title": "Espeto",
+  "description": "Ataque uma peça valiosa e ganhe a que está atrás dela",
+  "unit": "espetos"
+ },
+ "checkmate": {
+  "title": "Xeque-mate",
+  "description": "Dê xeque-mate",
+  "unit": "xeques-mate"
+ },
+ "promotion": {
+  "title": "Promoção",
+  "description": "Promova um peão",
+  "unit": "promoções"
+ },
+ "deflection": {
+  "title": "Desvio",
+  "description": "Resolva problemas de desvio e atração",
+  "unit": "problemas"
+ },
+ "discovery": {
+  "title": "Ataque descoberto",
+  "description": "Mova uma peça e descubra um xeque ou um ataque à dama",
+  "unit": "ataques descobertos"
+ },
+ "brilliant": {
+  "title": "Brilhante",
+  "description": "Faça um lance brilhante (!!) em uma partida analisada",
+  "unit": "lances brilhantes"
+ },
+ "sacrifice": {
+  "title": "Sacrifício",
+  "description": "Entregue uma peça, siga com material a menos e vença",
+  "unit": "sacrifícios"
+ },
+ "castle": {
+  "title": "Roque",
+  "description": "Leve seu rei para um lugar seguro",
+  "unit": "partidas com roque"
+ },
+ "passed-pawn": {
+  "title": "Peão passado",
+  "description": "Leve um peão passado até a sexta fileira",
+  "unit": "peões passados"
+ },
+ "zugzwang": {
+  "title": "Zugzwang",
+  "description": "Vença depois de deixar o adversário só com lances de rei e peão",
+  "unit": "vitórias por asfixia"
+ },
+ "back-rank": {
+  "title": "Mate do corredor",
+  "description": "Dê mate em um rei preso na última fileira",
+  "unit": "mates do corredor"
+ },
+ "outpost": {
+  "title": "Posto avançado",
+  "description": "Instale um cavalo onde nenhum peão possa expulsá-lo",
+  "unit": "postos avançados"
+ },
+ "endgame": {
+  "title": "Finais",
+  "description": "Vença uma partida que passou do meio-jogo ao final",
+  "unit": "finais vencidos"
+ },
+ "swindle": {
+  "title": "Virada",
+  "description": "Vença depois de estar com uma torre a menos",
+  "unit": "viradas"
+ },
+ "blitz": {
+  "title": "Relâmpago",
+  "description": "Vença em 25 lances ou menos",
+  "unit": "vitórias rápidas"
+ },
+ "scholar": {
+  "title": "Estudioso",
+  "description": "Jogue partidas",
+  "unit": "partidas"
+ },
+ "precision": {
+  "title": "Precisão",
+  "description": "Vença sem perder nenhuma peça",
+  "unit": "vitórias limpas"
+ },
+ "summit": {
+  "title": "Cume",
+  "description": "Alcance um rating",
+  "unit": "de rating"
+ },
+ "patience": {
+  "title": "Paciência",
+  "description": "Vença uma partida de 50 lances ou mais",
+  "unit": "vitórias longas"
+ },
+ "good-sport": {
+  "title": "Espírito esportivo",
+  "description": "Jogue uma partida até o fim, sem abandonar",
+  "unit": "partidas até o fim"
+ },
+ "tactician": {
+  "title": "Olho tático",
+  "description": "Resolva problemas na primeira tentativa",
+  "unit": "problemas resolvidos"
+ },
+ "legend": {
+  "title": "Lenda",
+  "description": "Vença partidas",
+  "unit": "vitórias"
+ }
+}

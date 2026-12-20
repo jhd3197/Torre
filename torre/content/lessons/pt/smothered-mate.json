@@ -1,0 +1,57 @@
+{
+ "title": "Mate sufocado",
+ "summary": "Um cavalo dá xeque-mate em um rei cercado pelas próprias peças, muitas vezes depois de um sacrifício de dama espetacular.",
+ "unit": "Padrões de mate",
+ "steps": [
+  {
+   "id": "no-room",
+   "title": "Soterrado pelo próprio exército",
+   "text": "O rei preto, no canto, está cercado pela própria torre e pelos próprios peões. Ele não tem nenhuma casa livre. Um xeque de cavalo não pode ser bloqueado, então, se o cavalo puder dar xeque e nada puder capturá-lo, é xeque-mate. Isso é o mate sufocado.",
+   "narration": "Olhe o rei preto, escondido no canto. A própria torre e os próprios peões o cobrem como um cobertor, e ele não consegue se mexer. Um xeque de cavalo não pode ser bloqueado, então basta um salto do cavalo."
+  },
+  {
+   "id": "the-knight-hop",
+   "title": "Um salto",
+   "prompt": "Dê xeque-mate em um lance.",
+   "hint": "De qual casa, ao lado dos peões, o cavalo dá xeque no rei em h8?",
+   "success": "Cavalo em f7 é mate. A própria torre e os próprios peões tiram todas as casas do rei, e nenhuma peça preta pode capturar o cavalo.",
+   "narration": "Sua vez. Encontre o salto de cavalo que dá xeque no rei encurralado. Nada pode bloquear o cavalo, e nada pode capturá-lo."
+  },
+  {
+   "id": "chase-back",
+   "title": "De volta para o canto",
+   "prompt": "Dê xeque com o cavalo e depois dê outro xeque, para que o rei tenha que voltar para o canto.",
+   "hint": "Sua dama em c4 mira g8. O segundo xeque do cavalo, em h6, também abre essa diagonal.",
+   "success": "O xeque do cavalo em f7 manda o rei para g8, e cavalo em h6 é xeque duplo, do cavalo e da dama. O rei precisa voltar correndo para h8 (se for para f8, dama em f7 é mate).",
+   "narration": "Dê xeque com o cavalo para tirar o rei do canto e levá-lo até g8. Depois, salte para h6. É xeque duplo, do cavalo e da dama ao mesmo tempo, então não dá para bloquear, e o rei tem que voltar correndo para o canto."
+  },
+  {
+   "id": "queen-sacrifice",
+   "title": "O sacrifício de dama",
+   "prompt": "Sacrifique a dama para bloquear a última casa livre e depois dê mate com o cavalo.",
+   "hint": "Dê xeque em g8. O rei não pode capturar, porque o cavalo controla essa casa.",
+   "success": "O xeque da dama em g8 obriga a torre a capturar, porque o cavalo controla g8. Agora a torre bloqueia o próprio rei, e cavalo em f7 é mate sufocado.",
+   "narration": "Agora vem a parte bonita. Coloque a dama em g8 com xeque. O rei não pode capturá-la, porque o seu cavalo controla essa casa, então a torre é obrigada a capturar. Agora a torre bloqueia o próprio rei, e o cavalo salta para f7: mate sufocado."
+  },
+  {
+   "id": "why-it-works",
+   "title": "Por que o sacrifício?",
+   "question": "No último problema, por que as brancas entregaram a dama em g8?",
+   "options": [
+    {
+     "text": "Para forçar uma peça preta a ocupar g8 e deixar o rei sem nenhuma casa livre",
+     "why": "Quando a torre captura em g8, todas as casas em volta do rei ficam ocupadas pelas próprias peças, e o xeque do cavalo é mate."
+    },
+    {
+     "text": "Para trocar as damas e chegar a um final",
+     "why": "As pretas não tinham dama para trocar ali. A ideia era ocupar a última casa livre do rei."
+    },
+    {
+     "text": "Para tirar a dama do perigo",
+     "why": "A dama estava segura em c4. Ela foi entregue de propósito, para preparar o mate."
+    }
+   ],
+   "narration": "Última pergunta. Por que as brancas entregaram a dama em g8? Pense no que isso causou ao rei preto. Acerte esta, e você terá aprendido um dos mates mais bonitos do xadrez. Brilhante!"
+  }
+ ]
+}

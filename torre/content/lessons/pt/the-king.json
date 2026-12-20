@@ -1,0 +1,60 @@
+{
+ "title": "O rei",
+ "summary": "O rei anda uma casa por vez e nunca pode ficar em xeque. Aprenda como ele se move e as regras que o mantêm seguro.",
+ "unit": "Regras do jogo",
+ "steps": [
+  {
+   "id": "one-square",
+   "title": "Um passo de cada vez",
+   "text": "O rei anda uma casa em qualquer direção: para a frente, para trás, para o lado ou na diagonal. Ele não é a peça mais forte, mas é a mais importante. Se o seu rei for encurralado, você perde a partida.",
+   "narration": "Este é o rei. Ele é lento, só anda uma casa por vez, mas pode ir em qualquer direção. Proteja-o a todo custo, porque, se ele for encurralado, a partida acaba."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Pegue as estrelas",
+   "narration": "O rei dá um passo de cada vez. Leve-o até as duas estrelas."
+  },
+  {
+   "id": "kings-never-touch",
+   "title": "Nunca entre em xeque",
+   "text": "O rei nunca pode ir para uma casa atacada por uma peça inimiga. Isso se chama entrar em xeque, e não é permitido. Os reis também atacam as casas ao redor deles, então os dois nunca podem ficar lado a lado: aqui nenhum dos reis pode pisar em c5, d5 ou e5.",
+   "narration": "Duas regras mantêm o rei vivo. Ele nunca pode pisar em uma casa atacada, e os dois reis nunca podem se encostar. Aquelas três casas no meio são proibidas para os dois."
+  },
+  {
+   "id": "king-grabs-a-pawn",
+   "title": "Um lanchinho seguro",
+   "prompt": "Seu rei alcança dois peões pretos. Capture aquele que as regras permitem.",
+   "hint": "O peão de d5 está bem ao lado do rei preto.",
+   "success": "O rei captura em f5. Você não podia capturar em d5, porque o seu rei ficaria ao lado do rei preto.",
+   "narration": "Seu rei está com fome. Há dois peões pretos ao alcance dele, mas um está defendido pelo rei preto. Os reis não podem se encostar, então escolha o outro."
+  },
+  {
+   "id": "capture-the-checker",
+   "title": "Responda ao xeque",
+   "prompt": "A torre preta está dando xeque. Encontre a melhor saída.",
+   "hint": "Alguma peça protege a torre de e1?",
+   "success": "A torre estava bem ao lado do seu rei e sem proteção, então o rei a capturou. O rei pode capturar uma peça que o ataca, desde que ela não esteja defendida.",
+   "narration": "Xeque! A torre preta está bem ao lado do seu rei. Você poderia fugir, mas olhe com atenção: alguém está protegendo essa torre? Se não, o seu rei pode simplesmente capturá-la."
+  },
+  {
+   "id": "king-quiz",
+   "title": "Teste o que aprendeu",
+   "question": "A torre preta está ao lado do seu rei, e o bispo preto a protege. Seu rei pode capturar a torre?",
+   "options": [
+    {
+     "text": "Não, o rei entraria em xeque",
+     "why": "Depois da captura, o bispo atacaria a nova casa do rei. O rei nunca pode entrar em xeque."
+    },
+    {
+     "text": "Sim, o rei pode capturar qualquer peça ao lado dele",
+     "why": "Só as peças que não estão defendidas. Capturar uma peça defendida coloca o seu rei em xeque."
+    },
+    {
+     "text": "Sim, mas depois você perde a partida",
+     "why": "O lance é simplesmente ilegal, então você nem pode jogá-lo."
+    }
+   ],
+   "narration": "Uma última pergunta. E se aquela torre ao lado do seu rei estivesse protegida por um bispo? O rei ainda poderia capturá-la?"
+  }
+ ]
+}

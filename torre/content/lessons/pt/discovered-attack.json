@@ -1,0 +1,48 @@
+{
+ "title": "Ataques descobertos",
+ "summary": "Tire uma peça do caminho e libere a que está atrás. Quando a peça escondida dá xeque, é um xeque descoberto.",
+ "steps": [
+  {
+   "id": "hidden-attacker",
+   "title": "O atacante escondido",
+   "text": "O bispo branco de b2 mira a torre de h8, mas o próprio cavalo de d4 está no caminho. Quando o cavalo salta, o ataque do bispo aparece. Isso é um ataque descoberto: duas ameaças em um só lance. Aqui o cavalo salta com xeque, então as pretas precisam salvar o rei, e o bispo captura a torre.",
+   "narration": "Está vendo o bispo em b2? Ele quer a torre de h8, mas o seu próprio cavalo está na frente. Então o cavalo salta para c6, com xeque! [move] As pretas têm que salvar o rei. [move] E o ataque escondido do bispo leva a torre. [move]"
+  },
+  {
+   "id": "discovered-check-queen",
+   "title": "Xeque descoberto",
+   "prompt": "Dê xeque tirando o bispo da coluna e. No mesmo lance, ataque a dama.",
+   "hint": "Quando o bispo sai, a torre de e1 dá xeque no rei. De qual casa o bispo também ataca a4?",
+   "success": "Bc2+ descobre o xeque da torre pela coluna e. Agora o bispo mira a dama, passando por b3. As pretas precisam responder ao xeque, então Bxa4 ganha a dama.",
+   "narration": "Seu bispo está entre a sua torre e o rei das pretas. Qualquer lance do bispo é xeque da torre, então aproveite: encontre a casa de onde o bispo também ataca a dama em a4."
+  },
+  {
+   "id": "bishop-sac-check",
+   "title": "Capture com xeque",
+   "prompt": "Sua torre e a dama das pretas estão frente a frente na coluna e. Ganhe a dama.",
+   "hint": "O bispo bloqueia a coluna e. Mova-o com xeque, capturando um peão no caminho.",
+   "success": "Bxh7+ é xeque do bispo e abre o ataque da torre à dama. As pretas têm que cuidar do xeque, e Txe8+ captura a dama.",
+   "narration": "Neste momento, seu bispo está entre a sua torre e a dama das pretas. Capture o peão de h7 com xeque. As pretas ficam ocupadas com o rei, e a torre captura a dama."
+  },
+  {
+   "id": "why-discovered-works",
+   "title": "Por que funciona",
+   "question": "Por que os xeques descobertos são tão fortes?",
+   "options": [
+    {
+     "text": "A peça que se move pode ir quase para qualquer lugar e ganhar alguma coisa, porque o adversário tem que responder primeiro ao xeque",
+     "why": "O xeque vem da peça de trás, então a peça que se move fica livre para atacar, capturar ou até ficar pendurada. O adversário só tem tempo para o rei."
+    },
+    {
+     "text": "Um xeque descoberto nunca pode ser bloqueado",
+     "why": "Pode ser bloqueado como qualquer xeque de torre, bispo ou dama. A força dele é que a outra peça faz uma segunda ameaça ao mesmo tempo."
+    },
+    {
+     "text": "A peça que se move não pode ser capturada",
+     "why": "Ela pode ser capturada, só não enquanto o rei está em xeque. É por isso que ela consegue aprontar tanto."
+    }
+   ],
+   "narration": "Para terminar: o que torna o xeque descoberto tão perigoso? Pense em qual peça dá o xeque e no que a outra pode fazer enquanto isso. Você mandou bem hoje!"
+  }
+ ]
+}

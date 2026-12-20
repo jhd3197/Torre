@@ -1,0 +1,99 @@
+{
+ "title": "Anderssen em Londres, 1851",
+ "summary": "No primeiro torneio internacional da história, Adolf Anderssen derrota Howard Staunton, o organizador, com uma avalanche de peões contra o rei dele.",
+ "unit": "A era romântica",
+ "steps": [
+  {
+   "id": "london-1851",
+   "title": "Londres, 1851",
+   "text": "Em 1851, enquanto a Grande Exposição enche Londres de visitantes, a cidade recebe também o primeiro torneio internacional de xadrez. Quem organiza é Howard Staunton, o principal jogador da Inglaterra. Quem vence é Adolf Anderssen, um professor de matemática de Breslau, que no caminho derrota o próprio Staunton. Esta é uma das partidas entre os dois: Staunton responde a 1.e4 com a Defesa Siciliana.",
+   "narration": "Londres, 1851, o primeiro torneio internacional de xadrez. Um professor de Breslau chamado Adolf Anderssen derrota o organizador, Howard Staunton. Veja os peões dele em marcha."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Staunton, Londres 1851",
+   "text": "Anderssen aponta a dama e o bispo para o rei preto e depois avança os peões da ala do rei, um por um. Staunton procura jogo na ala da dama. A partida para nos lances-chave de Anderssen.",
+   "notes": [
+    {
+     "text": "9.Dh5: a dama vai direto para a ala do rei, em parceria com o bispo de d3. Os dois miram h7."
+    },
+    {
+     "text": "10.e5: o peão ganha espaço e tira do cavalo preto a casa f6, a melhor para a defesa."
+    },
+    {
+     "text": "12.f4: o peão de f apoia e5 e se prepara para marchar."
+    },
+    {
+     "text": "16.g4: agora o peão de g entra na marcha. Os peões brancos vêm buscar o rei."
+    },
+    {
+     "text": "18.Tf3: uma manobra clássica de torre. Ela sobe até a terceira fileira para depois deslizar na direção do rei."
+    },
+    {
+     "text": "20...Dxa2: Staunton captura um peão na ala da dama, longe do próprio rei."
+    },
+    {
+     "text": "22...Txd3: Staunton entrega uma torre pelo bispo perigoso para frear o ataque."
+    },
+    {
+     "text": "26.h7+: agora um peão branco está colado no rei preto."
+    },
+    {
+     "text": "29.f5: o último peão se junta à avalanche."
+    },
+    {
+     "text": "33.Tg3: os xeques acabaram, e nada impede o mate. Staunton abandona."
+    }
+   ],
+   "narration": "Anderssen aponta tudo para o rei preto, e então seus peões começam a marchar. Staunton vai para o outro lado. Encontre os lances-chave de Anderssen.",
+   "guesses": [
+    {
+     "prompt": "A dama de Staunton foi caçar um peão em a2. Traga mais uma peça para o ataque.",
+     "hint": "Sua torre de f3 pode deslizar de lado até uma coluna que aponta para o rei.",
+     "why": "21.Th3! A torre se junta à dama na coluna h, e agora h7 está atacada duas vezes. Staunton tem que enfraquecer o próprio rei com 21...h6."
+    },
+    {
+     "prompt": "O cavalo preto voltou para e7. Arrombe a posição do rei preto.",
+     "hint": "Um dos seus peões pode capturar perto do rei.",
+     "why": "25.gxh6! Se as pretas recapturarem, a coluna g se abre na direção do rei. Staunton tenta 25...g6, mas o peão simplesmente segue para h7 com xeque."
+    },
+    {
+     "prompt": "Encontre o xeque que leva sua dama para bem perto do rei preto.",
+     "hint": "Sua dama de g5 pode ir para uma casa protegida pelo seu peão de e5.",
+     "why": "28.Df6+! O peão de e5 protege a dama, e as pretas têm que bloquear com o cavalo em g7. Esse cavalo agora está cravado no rei de h8."
+    },
+    {
+     "prompt": "O cavalo preto de g7 está cravado. Some mais um atacante.",
+     "hint": "Seu bispo de e3 também pode atacar g7.",
+     "why": "30.Bh6! Agora g7 está atacada pela dama e pelo bispo e defendida só pelo rei. Staunton ainda tem alguns xeques, e depois mais nada."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Peões como aríetes",
+   "text": "Anderssen vence com uma avalanche de peões: os das colunas e, f e g marcham contra o rei preto, com as peças logo atrás. Quando as suas peças apontam para o rei inimigo, os peões podem ser os aríetes que derrubam o abrigo dele. A dama de Staunton ganha peões na outra ala, mas capturar em a2 não ajuda em nada a defender h7.",
+   "narration": "Os peões marcham contra o rei preto, com as peças logo atrás. E os peões que Staunton ganha na ala da dama não fazem nada para defender o rei dele."
+  },
+  {
+   "id": "quiz",
+   "title": "Lento demais",
+   "question": "Por que 20...Dxa2, de Staunton, é lento demais?",
+   "options": [
+    {
+     "text": "A dama vai para longe do rei bem na hora em que o ataque das brancas está chegando",
+     "why": "Certo. O peão a mais é real, mas a dama não consegue voltar a tempo de defender."
+    },
+    {
+     "text": "Capturar peões é sempre errado",
+     "why": "Muitas vezes vale a pena capturar um peão de graça. Aqui, custa tempo demais."
+    },
+    {
+     "text": "A dama fica encurralada em a2",
+     "why": "A dama nunca fica encurralada. O problema é a distância entre ela e o próprio rei."
+    }
+   ],
+   "narration": "Uma pergunta: qual é o problema de capturar o peão de a2?"
+  }
+ ]
+}

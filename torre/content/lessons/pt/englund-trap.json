@@ -1,0 +1,64 @@
+{
+ "title": "A armadilha do Gambito Englund",
+ "summary": "Contra 1.d4, as pretas oferecem um peão e torcem para o bispo branco ir para c3. Aí uma cravada ganha a torre, ou até dá mate.",
+ "unit": "Armadilhas de abertura",
+ "steps": [
+  {
+   "id": "the-gambit",
+   "title": "Um gambito arriscado",
+   "text": "O Gambito Englund responde ao peão em d4 com o peão em e5, entregando um peão. Objetivamente, é uma abertura duvidosa: quem joga de brancas e se preparou bem fica com o peão e continua melhor. Ela sobrevive porque muita gente cai nas suas armadilhas.",
+   "narration": "O Gambito Englund entrega um peão logo no primeiro lance. Peão em d4. [move] As pretas respondem e5! [move] As brancas capturam. [move] Cavalo em c6. [move] Cavalo em f3. [move] Dama em e7. [move] Para ser sincero, não é uma boa abertura contra quem joga com cuidado. Mas vale a pena conhecer as armadilhas, dos dois lados."
+  },
+  {
+   "id": "the-check",
+   "title": "Xeque e captura",
+   "text": "Depois que o bispo em f4 protege o peão de e5, a dama preta dá xeque em b4 e ataca ao mesmo tempo o peão de b2. As brancas bloqueiam com o bispo, e a dama captura em b2, atacando agora a torre de a1. Aqui, cavalo em c3 seria a melhor resposta das brancas, e a dama preta poderia se complicar.",
+   "narration": "O bispo branco defende o peão a mais. [move] Então a dama preta dá xeque em b4. [move] O bispo bloqueia. [move] E a dama captura o peão de b2. [move] Agora a torre do canto está atacada."
+  },
+  {
+   "id": "the-pin",
+   "title": "O bispo que não pode se mover",
+   "prompt": "O bispo branco pulou para c3 para atacar sua dama. Encontre a resposta decisiva.",
+   "hint": "O bispo de c3 está mesmo livre para se mover? Olhe a diagonal que vai do seu bispo em f8 até o rei branco.",
+   "success": "O bispo em b4 crava o bispo de c3 contra o rei branco, e ele não pode mais capturar sua dama. As brancas recuam, e a dama captura em a1 e ganha a torre.",
+   "narration": "O bispo branco foi para c3 para expulsar sua dama. Mas ele está em uma diagonal perigosa. Encontre o lance que o deixa paralisado."
+  },
+  {
+   "id": "mate-on-c1",
+   "title": "Mate na primeira fileira",
+   "prompt": "As brancas defenderam o bispo com a dama. Termine a partida.",
+   "hint": "Elimine o bispo cravado e depois olhe as casas em volta do rei branco na primeira fileira.",
+   "success": "O bispo captura em c3 e, se a dama recapturar, dama em c1 é mate. Se quem recapturar for o cavalo, a dama captura em a1 com xeque e ainda ganha a torre.",
+   "narration": "As brancas defenderam o bispo com a dama. Com isso, a primeira fileira ficou bem desprotegida. Capture o bispo e procure o mate."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Se não caírem na armadilha",
+   "prompt": "As brancas não jogaram bispo em c3. Cavalo em c3 é a resposta forte, e uma torre em b1 perseguiria sua dama. Tire a dama dali em segurança.",
+   "nudge": "Sua dama está com poucas casas. Impeça o cavalo branco de entrar na caçada.",
+   "hint": "O bispo em b4 crava o cavalo de c3 contra o bispo de d2. Se a torre for para b1, a dama escapa para a3.",
+   "success": "O bispo em b4 crava o cavalo e, depois de torre em b1, sua dama escapa para a3. Você ainda está um pouco pior, então pare de procurar truques: desenvolva as peças, faça o roque e lute pelo peão de e5.",
+   "narration": "Quem joga com cuidado responde com cavalo em c3, e agora é a sua dama que corre perigo. Crave esse cavalo e depois fuja. Quando um gambito não dá certo, faça lances seguros, e não mais truques."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste o que aprendeu",
+   "question": "Depois que a dama preta captura em b2, o que as brancas devem jogar em vez de bispo em c3?",
+   "options": [
+    {
+     "text": "Bispo em c3, atacando a dama",
+     "why": "É justamente esse o lance que cai na cravada."
+    },
+    {
+     "text": "Cavalo em c3, desenvolvendo e se preparando para prender a dama com a torre",
+     "why": "Isso mesmo. O cavalo se desenvolve com segurança e, em seguida, torre em b1 pode perseguir ou prender a dama gulosa."
+    },
+    {
+     "text": "Peão em e4, ganhando espaço",
+     "why": "A torre de a1 continua pendurada, então a dama captura em a1 e ganha material."
+    }
+   ],
+   "narration": "Última pergunta, agora pelo lado das brancas. A dama preta acabou de capturar em b2. Qual é a melhor resposta das brancas?"
+  }
+ ]
+}

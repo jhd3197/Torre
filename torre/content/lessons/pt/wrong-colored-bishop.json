@@ -1,0 +1,54 @@
+{
+ "title": "O bispo da cor errada",
+ "summary": "Um bispo e um peão a mais, e mesmo assim só empate: quando o bispo não controla o canto, o rei defensor fica ali para sempre.",
+ "steps": [
+  {
+   "id": "the-wrong-corner",
+   "title": "O canto errado",
+   "text": "As brancas têm um bispo e um peão a mais, mas é um peão de torre, que promove em a8, uma casa clara. O bispo branco só anda pelas casas escuras, então nunca consegue tirar o rei preto do canto. Veja a demonstração lance a lance: as brancas ficam sem lances úteis, e a partida termina em afogamento.",
+   "narration": "Um bispo e um peão a mais, e ainda assim é empate! O peão quer virar dama em a8, uma casa clara, mas este bispo vive nas casas escuras. O peão avança. [move] O rei espera em b8. [move] O peão dá xeque. [move] De volta para o canto. [move] E agora qualquer lance de bispo é afogamento. [move]"
+  },
+  {
+   "id": "right-and-wrong",
+   "title": "Bispo certo, bispo errado",
+   "text": "Olhe a cor da casa de promoção do peão. Se o bispo anda por essa cor, é o bispo certo: ele controla o canto, e o peão vira dama. Se não, é o bispo errado, e quem defende empata levando o rei para o canto. Isso só acontece com peões de torre, porque só eles promovem bem no canto.",
+   "narration": "O teste é este. Olhe a casa onde o peão promove. Se o seu bispo alcança essa cor, você ganha. Se não, o rei defensor simplesmente fica no canto. E isso só acontece com peões na borda do tabuleiro."
+  },
+  {
+   "id": "race-to-a8",
+   "title": "Corrida até o canto",
+   "prompt": "Você joga de pretas. As brancas têm o bispo errado. Leve seu rei até o canto.",
+   "hint": "Seu rei precisa chegar ao canto da ala da dama, e o rei branco vai tentar atrapalhar. Pegue o caminho mais direto.",
+   "success": "Rei em e8 e depois em d7. Em seguida seu rei chega a c8, e dali b7 e a8 estão sempre ao alcance. O bispo não pode ajudar, porque nunca toca em a8.",
+   "narration": "Você está na defesa, com um bispo inteiro a menos. Mas esse bispo é da cor errada para o peão da coluna a! Leve seu rei direto para o canto. Só um caminho chega a tempo."
+  },
+  {
+   "id": "race-to-h8",
+   "title": "O outro lado",
+   "prompt": "Agora o peão está na coluna h. Este bispo também é da cor errada? Vá para o canto.",
+   "hint": "O peão da coluna h promove em h8, uma casa escura, e o bispo branco anda pelas casas claras.",
+   "success": "Seu rei chega à região do canto de h8, e este bispo nunca vai controlar h8, que é uma casa escura. Empate com uma peça inteira a menos.",
+   "narration": "É a mesma ideia, no espelho. O peão da coluna h promove em h8, que é escura, e este bispo só anda pelas casas claras. Vá para esse canto e o empate é seu."
+  },
+  {
+   "id": "which-bishop",
+   "title": "Teste o que aprendeu",
+   "question": "As brancas têm rei, bispo e um peão na coluna h contra um rei sozinho. Qual bispo ganha?",
+   "options": [
+    {
+     "text": "Um bispo de casas escuras",
+     "why": "O peão da coluna h promove em h8, uma casa escura. Um bispo de casas escuras controla essa casa e ajuda a tirar o rei dali."
+    },
+    {
+     "text": "Um bispo de casas claras",
+     "why": "Esse é o bispo errado para um peão na coluna h. Ele nunca controla h8, então o rei no canto garante o empate."
+    },
+    {
+     "text": "Qualquer um, bispo é bispo",
+     "why": "Com um peão de torre, não. A cor da casa de promoção decide tudo."
+    }
+   ],
+   "narration": "Última pergunta. As brancas têm um peão na coluna h e um bispo. Qual bispo ganha? Guarde isso e você vai salvar algumas partidas que parecem totalmente perdidas. Ótimo trabalho!"
+  }
+ ]
+}
