@@ -6,7 +6,7 @@
   {
    "id": "the-l-jump",
    "title": "El salto en forma de L",
-   "text": "El caballo se mueve en L: dos casillas en una dirección, luego una casilla hacia el lado. Desde d4 puede aterrizar en cualquiera de las ocho casillas circundadas. Observa que siempre aterriza en una casilla de color opuesto a la casilla donde comenzó.",
+   "text": "El caballo se mueve en L: dos casillas en una dirección y luego una casilla hacia el lado. Desde d4 puede llegar a cualquiera de las ocho casillas marcadas con un círculo. Fíjate en que siempre cae en una casilla de color opuesto al de la casilla donde empezó.",
    "narration": "El caballo es el diferente. Se mueve en forma de L: dos casillas en una dirección, luego una casilla hacia el lado. Desde el medio del tablero tiene ocho lugares a los que puede llegar."
   },
   {
@@ -17,7 +17,7 @@
   {
    "id": "jumping-over",
    "title": "Saltando sobre piezas",
-   "text": "El caballo es la única pieza que puede saltar. Las piezas de por medio no lo bloquean; solo importa la casilla de destino. Es por eso que un caballo puede moverse en el primer turno, saltando directamente sobre sus propios peones.",
+   "text": "El caballo es la única pieza que puede saltar. Las piezas que están en medio no lo bloquean; solo importa la casilla de destino. Por eso un caballo puede moverse en la primera jugada, saltando por encima de sus propios peones.",
    "narration": "Aquí está el superpoder del caballo: puede saltar. Al comienzo del juego, salta directamente sobre los peones. [move] Nada de por medio puede bloquearlo."
   },
   {
@@ -27,8 +27,8 @@
   },
   {
    "id": "knight-in-the-corner",
-   "title": "A los caballos les disgustan las esquinas",
-   "text": "Un caballo en la esquina solo puede alcanzar dos casillas, en comparación con ocho en el centro. Los jugadores dicen que un caballo en el borde es poco brillante. Mantén tus caballos cerca del medio del tablero, donde controlan la mayor cantidad de casillas.",
+   "title": "El caballo odia las esquinas",
+   "text": "Un caballo en la esquina solo alcanza dos casillas, mientras que en el centro alcanza ocho. Por eso se dice que un caballo en el borde es un caballo pobre. Mantén tus caballos cerca del centro del tablero, donde controlan más casillas.",
    "narration": "Pobre caballo. Atrapado en la esquina, solo puede alcanzar dos casillas. Recuerda esto: un caballo en el borde es poco brillante. Acerca tus caballos hacia el centro."
   },
   {
@@ -41,8 +41,8 @@
   },
   {
    "id": "safe-knight-capture",
-   "title": "¿Qué captura es gratuita?",
-   "prompt": "Tu caballo puede capturar al alfil en c5 o al peón en f6. Toma la gratuita.",
+   "title": "¿Qué pieza está gratis?",
+   "prompt": "Tu caballo puede capturar al alfil en c5 o al peón en f6. Captura la pieza que está gratis.",
    "hint": "¿Cuál de los dos está protegido por un peón?",
    "success": "El alfil no tenía defensor, así que ganaste una pieza. En f6 tu caballo habría sido capturado por el peón de g7.",
    "narration": "Tu caballo puede capturar dos cosas. El peón en f6 da jaque, pero mira quién lo protege. El alfil en c5, por otro lado, está solo."
