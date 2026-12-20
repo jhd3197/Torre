@@ -771,7 +771,7 @@
     "other": "Aquí había mate en {{mate}}."
   },
   "opening": [
-    "Apertura: {{opening}}.",
+    "Ya tiene nombre: {{opening}}.",
     "Sobre el tablero: {{opening}}."
   ],
   "outOfBook": [

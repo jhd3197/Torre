@@ -73,6 +73,12 @@ class ExplainTests(unittest.TestCase):
                 self.assertIn('do not guess an opening name', prompt)
                 self.assertIn('not proof of good play', prompt)
 
+    def test_game_facts_name_the_opening_in_the_readers_language(self):
+        game = {'pgn': '1. e4 e5 2. Nf3 Nc6 3. Bb5 *', 'user_color': 'black'}
+        self.assertEqual(explain.game_facts(game, {}, 'es')['opening']['name'], 'Apertura Española')
+        self.assertEqual(explain.game_facts(game, {}, 'pt')['opening']['name'], 'Ruy López')
+        self.assertIn('defends e5', explain.game_facts(game, {}, 'pt')['opening']['family_idea'])
+
     def test_new_prompt_does_not_reuse_old_review(self):
         key = explain._key('game', {'game': 1}, 'en', 'test-model')
         with mock.patch.object(explain, 'PROMPT_VERSION', explain.PROMPT_VERSION + 1):

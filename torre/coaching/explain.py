@@ -88,8 +88,9 @@ def mistake_prompt(facts, lang):
     )
 
 
-def game_facts(rec, analysis):
-    """The facts for a game summary: result, accuracy, error counts and the turning points (scoring.key_moments)."""
+def game_facts(rec, analysis, lang=translations.DEFAULT):
+    """The facts for a game summary: result, accuracy, error counts and the turning points (scoring.key_moments).
+    The opening is named in `lang`, so the coach uses the name the rest of the app shows."""
     moves, best, sans = analysis.get('key_moments') or [], analysis.get('best_moves') or [], {}
     game = chess.pgn.read_game(io.StringIO(rec.get('pgn') or ''))
     if game is not None:
@@ -99,9 +100,12 @@ def game_facts(rec, analysis):
                 sans[i + 1] = board.san(chess.Move.from_uci(best[i]))  # the engine's move at ply i + 1
             board.push(mv)
     result = {1: 'won', 0.5: 'drew', 0: 'lost'}.get(rec.get('user_result'), 'played')
+    opening = opening_book.recognize(game)
+    if opening:
+        opening = {**opening, 'name': translations.opening_name(opening['name'], lang)}
     return {
         'player_color': rec.get('user_color'), 'result': f'the player {result}', 'opponent': rec.get('opponent'),
-        'opening': opening_book.recognize(game),
+        'opening': opening,
         'player_accuracy': analysis.get('accuracy'), 'opponent_accuracy': analysis.get('opp_accuracy'),
         'blunders': analysis.get('blunder'), 'mistakes': analysis.get('mistake'), 'inaccuracies': analysis.get('inaccuracy'),
         'turning_points': [{'move_number': m.get('move_number'), 'played': m.get('san'), 'judgment': m.get('class') or 'brilliant',

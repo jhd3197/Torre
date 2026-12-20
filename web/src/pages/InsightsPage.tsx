@@ -17,6 +17,7 @@ import { CoachStats } from '../components/CoachStats';
 import { storyFor } from '../data/openings';
 import { Glyph } from '../components/Glyph';
 import { sanText } from '../lib/notation';
+import { openingName } from '../lib/openingNames';
 
 const fmt = (value: unknown) => value == null ? '–' : String(value);
 const resultWord = (r: number, t: TFunction<'insights'>) => t(`result.${r === 1 ? 'win' : r === 0 ? 'loss' : 'draw'}`);
@@ -244,7 +245,7 @@ function Openings({ data }: { data: InsightsData }) {
             <summary onClick={event => { event.preventDefault(); update('opening', selected === keyOf(o) ? '' : keyOf(o)); }}>
               <img className="opening-art" src={openingArt(o.name, o.eco)} alt="" width="52" height="52" loading="lazy" />
               <span className="eco-tag">{o.eco}</span>
-              <span className="opening-name">{o.name}<small>{t('openings.colorGames', { color: o.color === 'black' || o.color === 'white' ? t(`colors.${o.color}`) : o.color, count: o.games })}</small></span>
+              <span className="opening-name">{openingName(o.name)}<small>{t('openings.colorGames', { color: o.color === 'black' || o.color === 'white' ? t(`colors.${o.color}`) : o.color, count: o.games })}</small></span>
               <span className="opening-rate">{o.winrate}%<small>{t('openings.winRate')}</small></span>
               <span className="opening-wdl" aria-label={t('openings.wdl', { w: o.w, d: o.d, l: o.l })}>
                 <i style={{ width: `${o.w / o.games * 100}%` }} /><i style={{ width: `${o.d / o.games * 100}%` }} /><i style={{ width: `${o.l / o.games * 100}%` }} />
@@ -266,7 +267,7 @@ function Openings({ data }: { data: InsightsData }) {
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.recurring} />{t('recurring.title')}</h2>
         <div className="insight-position-grid">
           {data.recurring.length ? data.recurring.map(p => (
-            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{p.name}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p>
+            <article className="insight-position" key={p.fen}><MiniBoard fen={p.fen} /><div><h3><img className="opening-art small" src={openingArt(p.name, p.eco)} alt="" width="34" height="34" loading="lazy" />{openingName(p.name)}</h3><p>{t('recurring.count', { count: p.count, eco: p.eco })}</p>
               {p.id != null && <GameLink id={p.id} ply={p.ply} label={t('learn.example')} />}</div></article>
           )) : <Empty text={t('recurring.empty')} />}
         </div>

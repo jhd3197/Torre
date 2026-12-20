@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
 import { resetSettings } from '../lib/settings';
 import { resetSounds } from '../hooks/useSounds';
-import i18n, { i18nReady, language, LANGUAGES, NAMESPACES } from '../i18n';
+import i18n, { i18nReady, language, LANGUAGES, NAMESPACES, OPENING_NAMES_NS } from '../i18n';
 
 // Role queries over a full board (64 buttons plus the layout) are slow in jsdom.
 configure({ asyncUtilTimeout: 4000 });
@@ -11,7 +11,7 @@ configure({ asyncUtilTimeout: 4000 });
 // and language switches stay synchronous.
 beforeAll(async () => {
   await i18nReady;
-  await i18n.loadNamespaces(NAMESPACES);
+  await i18n.loadNamespaces([...NAMESPACES, OPENING_NAMES_NS]);
   await i18n.loadLanguages([...LANGUAGES]);
 });
 

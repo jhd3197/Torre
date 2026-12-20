@@ -42,6 +42,7 @@ from torre import paths
 from torre.coaching import coach_lessons
 from torre.learning import lessons
 from torre import net
+from torre import translations
 
 OUT_DIR = paths.REPO / 'dist' / 'voice'
 LOCALES = paths.REPO / 'web' / 'src' / 'i18n' / 'locales'
@@ -183,10 +184,12 @@ def all_lines(lang):
     return sorted(spoken_form(line) for line in lines if line and line.strip())
 
 
-def opening_families():
-    """The openings as the review names them: the family, as web/src/lib/commentary.ts openingFamily()."""
+def opening_families(lang=translations.DEFAULT):
+    """The openings as the review names them: the family in `lang`, as web/src/lib/commentary.ts
+    openingFamily() of web/src/lib/openingNames.ts openingName()."""
     book = json.loads(OPENING_BOOK.read_text(encoding='utf-8'))
-    return sorted({re.split(r'[:,]', entry['name'])[0].strip() for entry in book['positions'].values()})
+    families = {re.split(r'[:,]', entry['name'])[0].strip() for entry in book['positions'].values()}
+    return sorted({translations.opening_name(family, lang) for family in families})
 
 
 def _merged(english, translated):
@@ -203,7 +206,7 @@ def commentary_lines(lang):
     # A domain is [low, high] or [low, high, step] (ratings go by 50).
     domains = {name: [str(n) for n in range(span[0], span[1] + 1, span[2] if len(span) > 2 else 1)]
                for name, span in tree.pop('_domains').items()}
-    domains.update(square=SQUARES, opening=opening_families())
+    domains.update(square=SQUARES, opening=opening_families(lang))
     for _, template in _strings(tree):
         names = sorted(set(re.findall(r'\{\{\s*(\w+)\s*\}\}', template)))
         unknown = [name for name in names if name not in domains]
