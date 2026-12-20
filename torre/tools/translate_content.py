@@ -264,14 +264,66 @@ def latin_american(text):
     return text
 
 
+# A model copies the prompt's shape around its answer: the item's number ("4. ") and quote marks,
+# sometimes several deep (1. "2. «19.Rf3: ...»"). A move number the English has, like the 19. of
+# 19.Rf3, belongs to the text instead.
+MOVE = r'(?:[A-Z]?[a-h]?[1-8]?x?[a-h][1-8]|O-O(?:-O)?)'  # in any language's piece letters
+MOVE_NUMBER = re.compile(rf'(?<![\d.])(\d+)\.[.\s]*(?={MOVE})')  # 12.Nf3, 12...Nf6, 1. e4
+ITEM_NUMBER = re.compile(r'\d+\.\s+')
+OPENING_QUOTE = re.compile(r'''["'«“‘]\s*''')
+QUOTE_PAIRS = {'"': '"', "'": "'", '«': '»', '“': '”', '‘': '’'}
+CLOSING_MARKS = {'"': '"”', "'": "'’", '«': '»', '“': '”“"', '‘': '’\''}  # what a model closes each with
+
+
+def _wrappers(text, numbers):
+    """The item numbers and opening quotes at the start of `text`, outermost first, and the text after
+    them. A move number in `numbers` ends them, and is written the way the English writes it."""
+    layers = []
+    while True:
+        move = MOVE_NUMBER.match(text)
+        if move and move.group(1) in numbers:
+            return layers, numbers[move.group(1)] + text[move.end():]
+        layer = ITEM_NUMBER.match(text) or OPENING_QUOTE.match(text)
+        if not layer:
+            return layers, text
+        layers.append(layer.group())
+        text = text[layer.end():]
+
+
+def _quotes_a_phrase(quote, body):
+    """Whether an opening quote is closed inside `body`, so it quotes a phrase instead of the whole line."""
+    inside = re.sub(r'''[\s.!?…"'»”’“]+$''', '', body)
+    close = QUOTE_PAIRS[quote]
+    return inside.count(close) % 2 == 1 if close == quote else inside.count(close) > inside.count(quote)
+
+
 def strip_artifacts(english, text):
-    """Remove what a model adds from the prompt's shape: the item number ("4. "), quotes around the
-    whole answer, and *markdown* emphasis (the proofreader marks its fixes), unless the English has them."""
-    text = text.strip()
-    if re.match(r'^\d+\.\s', text) and not re.match(r'^\d+\.', english):
-        text = re.sub(r'^\d+\.\s+', '', text)
-    if len(text) > 1 and text[0] == text[-1] == '"' and not english.startswith('"'):
-        text = text[1:-1].strip()
+    """Remove what a model adds from the prompt's shape: item numbers ("4. "), quotes around the whole
+    answer, and *markdown* emphasis (the proofreader marks its fixes), unless the English has them.
+    A line that starts with a move keeps the English move number ("18.Bd6!!", "19...e5")."""
+    numbers = {}
+    for move in MOVE_NUMBER.finditer(english):
+        numbers.setdefault(move.group(1), move.group())
+    own = len(_wrappers(english, numbers)[0])
+    layers, body = _wrappers(text.strip(), numbers)
+    extra = len(layers) - min(own, len(layers))
+    body = ''.join(layers[extra:]) + body
+    closing = []
+    for layer in reversed(layers[:extra]):  # innermost first
+        quote = layer[0]
+        if quote not in QUOTE_PAIRS:
+            continue  # an item number
+        if _quotes_a_phrase(quote, body):
+            body = layer + body
+        else:
+            closing.insert(0, CLOSING_MARKS[quote])
+    for marks in closing:  # outermost first: its mark is the last one
+        end = re.search(rf'\s*[{marks}](\.?)\s*$', body)
+        if end:
+            body = body[:end.start()]
+            if end.group(1) and not body.endswith(('.', '!', '?', '…')):
+                body += '.'
+    text = body.strip()
     if '*' in text and '*' not in english:
         text = text.replace('*', '')
     return text
