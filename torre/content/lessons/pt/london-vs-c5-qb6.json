@@ -28,7 +28,7 @@
    "title": "As pretas avançam mais",
    "prompt": "As pretas avançaram o peão da coluna c para atacar a sua dama. Para onde ela deve ir?",
    "hint": "Trocar em b6 ajuda as pretas. Encontre uma casa de onde a dama continue defendendo b2 e olhe para a ala do rei.",
-   "success": "Dama para c2 mantém b2 defendido e vigia f5, então o bispo preto de casas claras não pode sair para f5 sem ser capturado. Capturar em b6 arrumaria os peões pretos e daria a coluna a de presente para a torre preta.",
+   "success": "Dama para c2 mantém b2 defendido e vigia f5, então o bispo preto de casas claras não pode sair para f5 sem ser capturado. Capturar em b6 daria a coluna a de presente para a torre preta, e os peões dobrados das pretas na coluna b poderiam avançar com ...b5 e ...b4.",
    "narration": "As pretas expulsam a sua dama com o peão da coluna c. Não tenha pressa de trocar. Encontre a casa onde a dama continua útil."
   },
   {

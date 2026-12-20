@@ -5,7 +5,7 @@
   {
    "id": "seeing-through",
    "title": "Ver a través de una pieza",
-   "text": "Tu torre en d1 parece estar bloqueada por la torre de Negro en d7, pero aún así realiza rayos X a d8 a través de ella. Captura la dama en d8 con la tuya: si la torre de Negro recaptura, deja el archivo abierto, y tu torre llega a d8 con jaque mate. Un rayo X es un ataque o defensa por línea que pasa a través de una pieza enemiga.",
+   "text": "Tu torre en d1 parece estar bloqueada por la torre de Negro en d7, pero aún así realiza rayos X a d8 a través de ella. Captura la dama en d8 con la tuya: si la torre de Negro recaptura, tu torre la captura en d8 con jaque mate. Un rayo X es un ataque o defensa por línea que pasa a través de una pieza enemiga.",
    "narration": "Tu torre en d1 parece estar mirando a una pared, la torre de Negro en d7. Pero piensa un movimiento adelante. Dama captura dama en d8, ¡jaque! [move] La torre negra recupera. [move] Y tu torre ve claro hasta la última fila. ¡Jaque mate! [move] Eso es un rayo X."
   },
   {
@@ -19,9 +19,9 @@
   {
    "id": "x-ray-material",
    "title": "Gana una torre",
-   "prompt": "Usa el rayo X en el archivo e para salir con una torre adelante.",
+   "prompt": "Usa el rayo X en la columna e para ganar una torre.",
    "hint": "Tu torre en e1 ve a través de la torre negra en e3 hacia e8.",
-   "success": "Qxe8+ Rxe8 Rxe8+. Las damas desaparecen y cuando la torre negra recaptura en e8, camina hacia el rayo X de tu torre. Te quedas un peón arriba.",
+   "success": "Qxe8+ Rxe8 Rxe8+. Las damas desaparecen y cuando la torre negra recaptura en e8, camina hacia el rayo X de tu torre. Ganas una torre entera, y ahora tu torre solo tiene enfrente un caballo.",
    "narration": "La torre negra en e3 está entre tu torre y la dama negra. Toma la dama con la tuya. Cuando la torre negra recaptura en e8, tu torre en e1 la vuelve a tomar al instante."
   },
   {

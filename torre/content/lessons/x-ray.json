@@ -15,7 +15,7 @@
       "fen": "3q2k1/pp1r1ppp/8/8/7Q/8/PP3PPP/3R2K1 w - - 0 1",
       "marks": [["d1", "d8"], ["d7"], ["h4", "d8"]],
       "demo": ["h4d8", "d7d8", "d1d8"],
-      "text": "Your rook on d1 looks blocked by Black's rook on d7, but it still x-rays d8 through it. Take the queen on d8 with yours: if the rook on d7 recaptures, it leaves the file, and your rook reaches d8 with checkmate. An x-ray is a line attack or defence that passes through an enemy piece.",
+      "text": "Your rook on d1 looks blocked by Black's rook on d7, but it still x-rays d8 through it. Take the queen on d8 with yours: if the rook on d7 recaptures, your rook takes it on d8 with checkmate. An x-ray is a line attack or defence that passes through an enemy piece.",
       "narration": "Your rook on d1 seems to be staring at a wall, Black's rook on d7. But think one move ahead. Queen takes queen on d8, check! [move] The black rook takes back. [move] And your rook sees right through to the back rank. Checkmate! [move] That's an x-ray.",
       "pose": "magnify"
     },
@@ -36,10 +36,10 @@
       "kind": "play",
       "title": "Win a rook",
       "fen": "Q3q1k1/p7/3p2p1/5nP1/8/1P2r3/P1P5/1K2R3 w - - 2 33",
-      "prompt": "Use the x-ray on the e-file to come out a rook ahead.",
+      "prompt": "Use the x-ray on the e-file to win a rook.",
       "hint": "Your rook on e1 sees through Black's rook on e3 to e8.",
       "line": ["a8e8", "e3e8", "e1e8"],
-      "success": "Qxe8+ Rxe8 Rxe8+. The queens come off, and when the black rook recaptures on e8 it walks into your rook's x-ray. You are left a rook up.",
+      "success": "Qxe8+ Rxe8 Rxe8+. The queens come off, and when the black rook recaptures on e8 it walks into your rook's x-ray. You win a whole rook, and now your rook faces only a knight.",
       "narration": "Black's rook on e3 is standing between your rook and the black queen. Take the queen with yours. When the black rook recaptures on e8, your rook on e1 takes it right back.",
       "pose": "excited"
     },

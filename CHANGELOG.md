@@ -90,6 +90,10 @@ the GitHub release's notes.
   ones on each piece, draws and the Philidor position, and leftover English words are gone.
   Some corrected lines use your device's voice until the Spanish voice packs are recorded
   again.
+- **Lesson notes now match the moves on the board.** Ten lessons got a move wrong, such as
+  which piece Black takes in the Evergreen Game or whether Smyslov's queen gives check against
+  Tal. They are fixed in English, Spanish and Portuguese. The fixed lines use your device's
+  voice until the voice packs are recorded again.
 - **Play a bot without hearing the review early.** Rooky no longer talks over your game or
   says that a piece was free or left hanging. That waits for the review. Games with Rooky as
   your coach still give advice aloud, unless **Quiet coach** is on.

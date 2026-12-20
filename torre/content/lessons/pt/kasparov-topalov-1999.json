@@ -47,7 +47,7 @@
     {
      "prompt": "Kasparov entregou uma torre inteira em d4, e as pretas capturaram. Agora dê xeque com a outra torre.",
      "hint": "A coluna e está aberta até a sétima fileira.",
-     "why": "25.Te7+ expulsa o rei de a7. Se a dama capturar a torre, Cc6+ dá um garfo no rei e na dama."
+     "why": "25.Te7+ expulsa o rei de a7. Se a dama capturar a torre, 26.Dxd4+ dá mate: 26...Rb8 27.Db6+ Bb7 28.Cc6+ Ra8 29.Da7#."
     },
     {
      "prompt": "O rei capturou seu cavalo em a5. Continue dando xeque!",

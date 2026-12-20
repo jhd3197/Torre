@@ -28,7 +28,7 @@
    "title": "Quando as pretas demoram",
    "prompt": "As pretas ignoraram seu peão em e4. Avance-o de novo e ganhe material.",
    "hint": "Em e5, um peão ataca d6 e f6.",
-   "success": "e5 dá um garfo no bispo e no cavalo. As pretas podem entregar o bispo por um peão, mas mesmo assim ficam com uma peça a menos em troca de um peão.",
+   "success": "e5 dá um garfo no bispo e no cavalo. As pretas podem capturar o peão com o bispo, mas depois das trocas em e5 ficam com só dois peões pela peça.",
    "narration": "As pretas deixaram seu peão em paz em e4. Avance-o mais uma casa e veja quais duas peças pretas ele ataca ao mesmo tempo."
   },
   {

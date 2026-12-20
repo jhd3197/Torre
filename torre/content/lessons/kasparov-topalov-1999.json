@@ -158,7 +158,7 @@
           "ply": 49,
           "prompt": "Kasparov gave a whole rook on d4, and Black took it. Now check with the other rook.",
           "hint": "The e-file is open all the way to the seventh rank.",
-          "why": "25.Re7+ drives the king from a7. If the queen takes the rook, Nc6+ forks king and queen."
+          "why": "25.Re7+ drives the king from a7. If the queen takes the rook, 26.Qxd4+ mates: 26...Kb8 27.Qb6+ Bb7 28.Nc6+ Ka8 29.Qa7#."
         },
         {
           "ply": 53,

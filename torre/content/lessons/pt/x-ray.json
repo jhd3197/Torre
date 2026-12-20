@@ -19,9 +19,9 @@
   {
    "id": "x-ray-material",
    "title": "Ganhe uma torre",
-   "prompt": "Use o raio-x na coluna e para ficar com uma torre a mais.",
+   "prompt": "Use o raio-x na coluna e para ganhar uma torre.",
    "hint": "Sua torre em e1 enxerga e8 através da torre preta em e3.",
-   "success": "Dxe8+ Txe8 Txe8+. As damas saem do tabuleiro e, quando a torre preta recaptura em e8, ela entra no raio-x da sua torre. Você fica com uma torre a mais.",
+   "success": "Dxe8+ Txe8 Txe8+. As damas saem do tabuleiro e, quando a torre preta recaptura em e8, ela entra no raio-x da sua torre. Você ganha uma torre inteira, e agora sua torre só tem um cavalo pela frente.",
    "narration": "A torre preta em e3 está entre sua torre e a dama preta. Capture a dama com a sua. Quando a torre preta recapturar em e8, sua torre em e1 a captura na hora."
   },
   {

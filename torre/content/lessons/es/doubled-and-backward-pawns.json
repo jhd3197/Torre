@@ -21,7 +21,7 @@
    "id": "backward",
    "title": "El peón retrasado",
    "text": "El peón negro en d6 está retrasado. Su vecino en e5 ha avanzado y no hay peón de c, por lo que ningún peón puede defenderlo. Tampoco puede avanzar de forma segura a d5, porque el caballo blanco y el peón de e4 controlan ese casillero. También se sienta en un archivo semiabierto, justo delante de la torre blanca. El casillero d5 en frente de él es un agujero que las piezas blancas pueden utilizar.",
-   "narration": "Ahora conoce este peón retrasado en d6. Sus vecinos lo han dejado atrás, así que ningún peón puede protegerlo, y no puede avanzar porque las blancas controlan d5. Está atascado en una columna abierta, justo en la mira de la torre."
+   "narration": "Ahora conoce este peón retrasado en d6. Sus vecinos lo han dejado atrás, así que ningún peón puede protegerlo, y no puede avanzar porque las blancas controlan d5. Está atascado en una columna semiabierta, justo en la mira de la torre."
   },
   {
    "id": "hit-the-backward-pawn",
