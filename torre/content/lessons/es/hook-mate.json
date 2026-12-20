@@ -12,7 +12,7 @@
   {
    "id": "set-the-hook",
    "title": "Prepara el anzuelo",
-   "prompt": "Jaque mate en un movimiento.",
+   "prompt": "Jaque mate en una jugada.",
    "hint": "La columna 'd' está abierta hasta la última fila.",
    "success": "La torre a d8 da mate. El caballo protege a la torre y cubre e7, la torre cubre d7 y f8, y el peón en f7 bloquea al rey.",
    "narration": "Tu movimiento. Empuja la torre directamente por la columna 'd' abierta. El caballo la protege, y el peón protege al caballo. Jaque mate."

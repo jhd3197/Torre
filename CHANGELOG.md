@@ -85,11 +85,13 @@ the GitHub release's notes.
   grades in mistake practice, the engine descriptions, the promotion window and a few messages
   were still in English. The second language in a badge's help now loads in the installed app.
 - **Spanish lessons use the names Spanish-speaking players know.** Scholar's Mate is now
-  *el mate del pastor*, skewers are *enfiladas* and Legal's Mate is *el mate de Légal*. The
-  rules, checkmate, tactics, opening and endgame lessons read more naturally, including the
-  ones on each piece, draws and the Philidor position, and leftover English words are gone.
-  Some corrected lines use your device's voice until the Spanish voice packs are recorded
-  again.
+  *el mate del pastor*, skewers are *enfiladas*, Legal's Mate is *el mate de Légal*, the
+  Evergreen Game is *la Siempreviva* (no longer mixed up with the Immortal Game) and Bird's
+  Opening is *la Apertura Bird*. The rules, checkmate, tactics, opening and endgame lessons
+  read more naturally, including the ones on each piece, draws and the Philidor position, and
+  leftover English words are gone. The Lasker–Bauer lesson no longer shows stray numbers and
+  quote marks, and a Kasparov–Topalov note names the right piece. Some corrected lines use
+  your device's voice until the Spanish voice packs are recorded again.
 - **Lesson notes now match the moves on the board.** Ten lessons got a move wrong, such as
   which piece Black takes in the Evergreen Game or whether Smyslov's queen gives check against
   Tal. They are fixed in English, Spanish and Portuguese. The fixed lines use your device's

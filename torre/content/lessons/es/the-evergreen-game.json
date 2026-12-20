@@ -1,13 +1,13 @@
 {
- "title": "El Juego Eterno",
+ "title": "La Siempreviva",
  "summary": "Berlín, 1852: Anderssen de nuevo: el Gambito Evans, una dama sacrificada, y un final tan bonito que Steinitz lo nombró él mismo.",
  "unit": "La Era Romántica",
  "steps": [
   {
    "id": "berlin-1852",
    "title": "Berlín, 1852",
-   "text": "Un año después del Juego Inmortal, Adolf Anderssen se sienta en Berlín contra Jean Dufresne, un jugador fuerte y un popular escritor de ajedrez. Anderssen produce otra obra maestra, tan fresca y brillante que el primer campeón del mundo, Wilhelm Steinitz, más tarde la llamó el juego eterno en la corona de laurel de Anderssen. El nombre quedó. Pulsa para empezar.",
-   "narration": "Berlín, 1852. Un año después del Juego Inmortal, Anderssen lo vuelve a hacer: un juego tan fresco que un futuro campeón del mundo lo llamó el Juego Eterno. Pulsa para empezar."
+   "text": "Un año después del Juego Inmortal, Adolf Anderssen se sienta en Berlín contra Jean Dufresne, un jugador fuerte y un popular escritor de ajedrez. Anderssen produce otra obra maestra, tan fresca y brillante que el primer campeón del mundo, Wilhelm Steinitz, más tarde la llamó la siempreviva en la corona de laurel de Anderssen. El nombre quedó. Pulsa para empezar.",
+   "narration": "Berlín, 1852. Un año después del Juego Inmortal, Anderssen lo vuelve a hacer: una partida tan fresca que un futuro campeón del mundo la llamó la Siempreviva. Pulsa para empezar."
   },
   {
    "id": "the-game",
@@ -33,7 +33,7 @@
      "text": "19...Qxf3: Las negras se llevan el caballo y amenazan mate. Parece que Anderssen se descuidó, pero no."
     },
     {
-     "text": "20.Rxe7+: El sacrificio de torre comienza la combinación que hizo que este juego fuera inmortal."
+     "text": "20.Rxe7+! El sacrificio de torre inicia la combinación que hizo de esta partida una siempreviva."
     },
     {
      "text": "21.Qxd7+!! ¡El sacrificio de dama! Kxd7 es forzado, y ahora los alfiles van a cazar."
@@ -45,7 +45,7 @@
      "text": "23.Bd7+! Kf8: el rey no puede tomar el alfil, porque la torre de d1 lo protege. El otro alfil espera en a3."
     },
     {
-     "text": "24.Bxe7# ¡Jaque mate! Dos alfiles terminan lo que la dama comenzó. El Juego Inmortal."
+     "text": "24.Bxe7# ¡Jaque mate! Dos alfiles terminan lo que la dama comenzó. La Siempreviva."
     }
    ],
    "narration": "El Gambito Evans esta vez: un peón sacrificado en el movimiento cuatro. Observa cómo cada sacrificio prepara el siguiente."
@@ -53,15 +53,15 @@
   {
    "id": "the-finish",
    "title": "Mate en dos movimientos",
-   "prompt": "La dama se ha ido, pero el rey negro no tiene a dónde esconderse. Encuentra el mate en dos movimientos que termina el Juego Inmortal.",
+   "prompt": "La dama se ha ido, pero el rey negro no tiene a dónde esconderse. Encuentra el mate en dos movimientos que termina la Siempreviva.",
    "hint": "Un alfil da jaque desde d7, protegido por la torre, y el otro alfil remata.",
-   "success": "Bd7+! Kf8 Bxe7#: dos alfiles, sin dama, sin problema. Terminaste el Juego Inmortal.",
+   "success": "Bd7+! Kf8 Bxe7#: dos alfiles, sin dama, sin problema. Terminaste la Siempreviva.",
    "narration": "Es tu turno. No hay dama en el tablero para las blancas, y aun así es mate en dos movimientos. Encuéntralo."
   },
   {
    "id": "the-name",
    "title": "¿Quién lo nombró?",
-   "question": "¿Quién llamó a este juego 'el siempre verde en la gloria de Anderssen', dándole su famoso nombre?",
+   "question": "¿Quién llamó a esta partida 'la siempreviva en la corona de laurel de Anderssen', dándole su famoso nombre?",
    "options": [
     {
      "text": "Wilhelm Steinitz, el primer campeón del mundo",
@@ -73,7 +73,7 @@
     },
     {
      "text": "Paul Morphy, el prodigio estadounidense",
-     "why": "Morphy era un adolescente en 1852. El nombre de 'siempre verde' es de Steinitz."
+     "why": "Morphy era un adolescente en 1852. El nombre de Siempreviva se lo dio Steinitz."
     }
    ],
    "narration": "Y una última pregunta: ¿de dónde proviene el nombre?"

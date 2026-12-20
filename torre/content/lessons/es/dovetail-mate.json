@@ -12,7 +12,7 @@
   {
    "id": "queen-to-d6",
    "title": "Coloca la dama",
-   "prompt": "Jaque mate en un movimiento.",
+   "prompt": "Jaque mate en una jugada.",
    "hint": "Tu peón en e5 protege un cuadrado diagonalmente al lado del rey.",
    "success": "La dama a d6 da mate. El peón en e5 la protege, ella cubre d7, d8, e6, f6 y f8, y el alfil y peón negros bloquean e8 y f7.",
    "narration": "Tu turno. Mueve la dama hacia arriba por el archivo d a d6. El peón la protege, y el alfil y peón negros hacen el resto."

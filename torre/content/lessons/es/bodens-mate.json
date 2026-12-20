@@ -12,7 +12,7 @@
   {
    "id": "bishop-to-a6",
    "title": "La X",
-   "prompt": "Jaque mate en un movimiento.",
+   "prompt": "Jaque mate en una jugada.",
    "hint": "La casilla b7 está vacía, así que un alfil en la diagonal a6 da jaque al rey.",
    "success": "Alfil a a6 es mate. Entre ellos, los alfiles cubren b7, b8 y c7, y las propias piezas de negras llenan d7 y d8.",
    "narration": "Es tu movimiento. Lleva el alfil claro a a6 con jaque, y observa cómo su diagonal cruza la del alfil oscuro. Mate."
