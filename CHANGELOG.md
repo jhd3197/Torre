@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-20
+
 ### Added
 
 - **Use Torre in Brazilian Portuguese.** Pick **Português** on the welcome screen or in
