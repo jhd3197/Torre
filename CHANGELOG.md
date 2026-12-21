@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.1 - 2026-12-21
+
 ### Added
 
 - **Check your Story level and skip familiar lessons.** Try eight positions in First Moves.
