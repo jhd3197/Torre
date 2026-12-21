@@ -1,9 +1,8 @@
 {
  "leaderboard": {
-  "edit": "Editar",
+  "edit": "Editar perfil",
   "title": "Ranking",
   "shortcut": "Compare pontos, vitórias contra bots, problemas e estrelas da História.",
-  "back": "Jogar contra um bot",
   "scoring": "Pontuação para comparar",
   "private": "A Torre escolhe um apelido para você.",
   "joinNote": "Os jogadores conectados veem seu apelido ou nome de jogador, bandeira, pontos semanais e vitórias anteriores contra bots. O nome da sua conta é privado.",

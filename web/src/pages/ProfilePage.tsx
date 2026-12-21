@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useProfile } from '../hooks/useProfile';
 import { useHostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
+import { PlayerIdentity } from '../components/PlayerIdentity';
 import { FlameIcon } from '../components/story/Streak';
 import { ALL_BOTS, botPicture } from '../data/bots';
 import { botCollections } from '../data/collections';
@@ -74,19 +75,12 @@ export function ProfilePage() {
   const { t: tn } = useTranslation('nav');
   useEffect(() => { document.body.dataset.page = 'profile'; }, []);
 
-  const name = insights?.user?.trim();
-  const initials = name ? name.slice(0, 2).toUpperCase() : null;
-
   return (
     <section id="profile" className="profile-page" aria-label={t('label')}>
-      <header className="profile-hero">
-        {initials && <span className="profile-avatar" aria-hidden="true">{initials}</span>}
-        <div className="profile-who">
-          <h1>{name || t('title')}</h1>
-          {gamesLoaded && <p>{archive.total ? t('archive', { count: archive.total, value: formatNumber(archive.total) }) : t('archiveEmpty')}</p>}
-        </div>
+      <PlayerIdentity hosted={!!account} name={insights?.user?.trim() || ''}
+        archive={gamesLoaded && <p>{archive.total ? t('archive', { count: archive.total, value: formatNumber(archive.total) }) : t('archiveEmpty')}</p>}>
         <LevelCard profile={profile} />
-      </header>
+      </PlayerIdentity>
 
       <Ratings games={archive.rated} insights={insights} puzzles={puzzles} awards={awards} />
 

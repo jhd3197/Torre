@@ -1,9 +1,8 @@
 {
   "leaderboard": {
-    "edit": "Editar",
+    "edit": "Editar perfil",
     "title": "Clasificación",
     "shortcut": "Compara puntos, victorias contra bots, problemas y estrellas de Historia.",
-    "back": "Jugar contra un bot",
     "scoring": "Puntuación para comparar",
     "private": "Torre te asigna un apodo.",
     "joinNote": "Otros jugadores con sesión iniciada ven tu apodo o alias, bandera, puntos semanales y victorias anteriores contra bots. El nombre de tu cuenta es privado.",

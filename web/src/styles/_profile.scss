@@ -60,6 +60,109 @@ $panel-radius: 22px;
   color: $sage-600;
 }
 
+// The public name and optional flag are edited here, alongside the private profile.
+.profile-who .country-flag {
+  vertical-align: middle;
+  margin-left: 10px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px $lobby-line;
+}
+.profile-who .profile-edit { align-self: flex-start; padding: 6px 12px; }
+.profile-country {
+  display: block;
+  position: relative;
+  img {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+}
+
+.standings-choice {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: $lobby-pill;
+  label { font-size: $fs-base; font-weight: 800; }
+  p { margin: 0; line-height: 1.4; font-size: $fs-md; }
+  .standings-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    p { margin-top: 10px; }
+    input:not([type=checkbox]), select { display: block; margin-top: 8px; width: 100%; }
+  }
+  .standings-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-height: 28px;
+    input {
+      appearance: none;
+      flex: none;
+      margin: 0;
+      width: 40px;
+      height: 24px;
+      border-radius: 16px;
+      padding: 3px;
+      background: $lobby-muted;
+      cursor: pointer;
+      @include focus-ring;
+      &::before {
+        content: "";
+        display: block;
+        width: 18px;
+        height: 18px;
+        background: $white;
+        border-radius: 50%;
+      }
+      &:checked { background: $forest; }
+      &:checked::before { transform: translateX(16px); }
+    }
+  }
+  .standings-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+  .standings-actions button:first-child:nth-last-child(3) { margin-right: auto; }
+  select, input:not([type=checkbox]) {
+    border: 1.5px solid $lobby-hover-line;
+    color: $forest;
+    border-radius: 12px;
+    background: $white;
+    padding: 8px 10px;
+    min-height: 42px;
+    min-width: 0;
+    font: 700 #{$fs-lg} $font-sans;
+    @include focus-ring;
+  }
+  .profile-country img + select { padding-left: 48px; }
+  button:not(.button) {
+    @include focus-ring;
+    font: 800 #{$fs-base} $font-sans;
+    cursor: pointer;
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 12px;
+    border: 0;
+    color: $forest;
+    background: transparent;
+    &:disabled { opacity: .55; cursor: default; }
+    &:hover:enabled { background: $lobby-pill; }
+  }
+}
+
+@include down(md) {
+  .standings-choice {
+    padding: 14px;
+    .standings-options { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .standings-actions { gap: 4px; }
+  }
+.standings-tools { gap: 10px; }
+}
+
 .profile-level-card {
   flex: 0 1 360px;
   min-width: 260px;

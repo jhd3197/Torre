@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 
-  header, .standings-tools, .standings-caption, .standings-actions, .standings-scope, .standing-player {
+  header, .standings-tools, .standings-caption, .standings-scope, .standing-player {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -34,7 +34,7 @@
     font-size: $fs-md;
     span { font-size: $fs-xl; font-weight: 900; }
   }
-  select, input:not([type=checkbox]) {
+  input:not([type=checkbox]) {
     border: 1.5px solid $lobby-hover-line;
     color: $forest;
     border-radius: 12px;
@@ -44,53 +44,6 @@
     min-width: 0;
     font: 700 #{$fs-lg} $font-sans;
     @include focus-ring;
-  }
-  .standings-choice {
-    display: grid;
-    gap: 12px;
-    padding: 16px 20px;
-    border-radius: 18px;
-    background: $lobby-pill;
-    label { font-size: $fs-base; font-weight: 800; }
-    p { font-size: $fs-md; }
-    .standings-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      p { margin-top: 10px; }
-      input:not([type=checkbox]), select { display: block; margin-top: 8px; width: 100%; }
-    }
-    .standings-switch {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      min-height: 28px;
-      input {
-        appearance: none;
-        flex: none;
-        margin: 0;
-        width: 40px;
-        height: 24px;
-        border-radius: 16px;
-        padding: 3px;
-        background: $lobby-muted;
-        cursor: pointer;
-        @include focus-ring;
-        &::before {
-          content: "";
-          display: block;
-          width: 18px;
-          height: 18px;
-          background: $white;
-          border-radius: 50%;
-        }
-        &:checked { background: $forest; }
-        &:checked::before { transform: translateX(16px); }
-      }
-    }
-    .standings-actions { justify-content: flex-end; flex-wrap: wrap; }
-    .standings-actions button:first-child:nth-last-child(3) { margin-right: auto; }
   }
   button:not(.button) {
     @include focus-ring;
@@ -133,6 +86,7 @@
     border-radius: 15px;
     gap: 0;
     padding: 3px;
+    .country-flag { margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
     button[aria-pressed=true] { background: $forest; color: $white; }
   }
   .standings-opt-in { justify-self: start; white-space: normal; }
@@ -189,12 +143,6 @@
     header .button { padding: 8px 10px; }
     .standings-caption { gap: 4px; }
     .standings-caption p { font-size: $fs-md; }
-    .standings-choice {
-      padding: 14px;
-      .standings-options { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .standings-actions { gap: 4px; }
-    }
-    .standings-tools { gap: 10px; }
     .standings-tools input { width: 100%; }
     .standings-metric {
       gap: 5px;

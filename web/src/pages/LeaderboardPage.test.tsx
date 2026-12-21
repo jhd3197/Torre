@@ -2,6 +2,11 @@ import { fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
 
 const endpoint = 'auth/bot-leaderboard';
+const preferences = 'auth/leaderboard-profile';
+const edit = async (name = 'Edit profile') => {
+  fireEvent.click(await screen.findByRole('link', { name }));
+  await screen.findByRole('combobox');
+};
 const button = (name: string) => screen.getByRole('button', { name });
 const click = (name: string) => fireEvent.click(button(name));
 const mine = () => screen.getByText('You').closest('tr')!;
@@ -15,60 +20,64 @@ function leaderboard() {
     { alias: 'Sunny Rook 7777', tag: 'ChessPal', country: 'BR', points: 80, wins: 2, following: false },
   ];
   let joined = false;
-  let preferences = {};
-  server.on(endpoint, body => {
-    if (body?.follow) players[1].following = !!body.following;
-    else if (body) {
+  let prefs = {};
+  server.on(preferences, body => {
+    if (body) {
       if ('joined' in body) joined = !!body.joined;
-      preferences = { country: body.country, tag: body.tag,
+      prefs = { country: body.country, tag: body.tag,
         ...(body.shareProgress ? { stars: 6, puzzles: 0 } : {}) };
     }
-    const self = { alias: nickname, points: 20, wins: 4, me: true, ...preferences };
+    return { joined, alias: joined ? nickname : null, shareProgress: 'stars' in prefs, ...prefs };
+  });
+  server.on(endpoint, body => {
+    if (body?.follow) players[1].following = !!body.following;
+    const self = { alias: nickname, points: 20, wins: 4, me: true, ...prefs };
     return { joined, rows: joined ? [...players, self] : players };
   });
-  return () => server.calls.filter(c => c.path === endpoint).map(c => c.body);
+  return () => server.calls.filter(c => c.body && [preferences, endpoint].includes(c.path)).map(c => c.body);
 }
 
 test('opt-in uses an alias by default and never reveals account details', async () => {
   const calls = leaderboard();
   renderAt('/profile');
   fireEvent.click(await within(screen.getByRole('main')).findByRole('link', { name: /Leaderboard/ }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  await edit('Join');
   expect(button('Join leaderboard')).toHaveAccessibleDescription(/past bot wins/);
   for (const control of screen.getAllByRole('switch')) expect(control).not.toBeChecked();
-  expect(calls()).toEqual([undefined]);
+  expect(calls()).toEqual([]);
   click('Join leaderboard');
   await screen.findByText('You');
   expect(mine()).toHaveTextContent(nickname);
   expect(calls().at(-1)).toEqual({ joined: true, country: null, tag: null, shareProgress: false });
   expect(within(screen.getByRole('region', { name: 'Leaderboard' })).queryByText(/Account Name|private@example/)).toBeNull();
-  click('Edit');
+  await edit();
   click('Leave leaderboard');
-  expect(await screen.findByRole('button', { name: 'Join' })).toBeInTheDocument();
-  expect(calls().at(-1)).toEqual({ joined: false });
+  expect(await screen.findByRole('link', { name: 'Join' })).toBeInTheDocument();
+  expect(calls()).toContainEqual({ joined: false });
   expect(screen.queryByText(nickname)).toBeNull();
 });
 
 test('gamer tag is optional, validated, searchable and reversible', async () => {
   const calls = leaderboard();
   renderAt('/leaderboard');
-  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  await edit('Join');
   fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
   const tag = screen.getByRole('textbox', { name: 'Gamer tag' });
   fireEvent.change(tag, { target: { value: 'private@example.org' } });
   click('Join leaderboard');
   expect(screen.getByRole('alert')).toBeInTheDocument();
-  expect(calls()).toEqual([undefined]);
+  expect(calls()).toEqual([]);
   fireEvent.change(tag, { target: { value: 'Rey_22' } });
   click('Join leaderboard');
-  await screen.findByText('Rey_22');
+  await screen.findByText('You');
   expect(calls().at(-1)).toMatchObject({ tag: 'Rey_22', joined: true });
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'rey' } });
   expect(mine().firstChild).toHaveTextContent('3');
-  click('Edit');
+  await edit();
   fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
   click('Save');
-  expect(await screen.findByText(nickname)).toBeInTheDocument();
+  await screen.findByText('You');
+  expect(mine()).toHaveTextContent(nickname);
   expect(calls().at(-1)).toMatchObject({ tag: null });
 });
 
@@ -78,9 +87,9 @@ test('Story and puzzle scores require separate permission, count shared zeros an
   await screen.findByText('Amber King 1234');
   expect(button('Story')).toHaveAttribute('aria-pressed', 'true');
   expect(screen.queryByText('ChessPal')).toBeNull();
-  click('Join');
+  await edit('Join');
   click('Join leaderboard');
-  fireEvent.click(await screen.findByRole('button', { name: 'Share puzzle totals and Story stars' }));
+  await edit('Share puzzle totals and Story stars');
   fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
   click('Save');
   await screen.findByText('You');
@@ -92,25 +101,27 @@ test('Story and puzzle scores require separate permission, count shared zeros an
   expect(mine().firstChild).toHaveTextContent('2');
   expect(mine().lastChild).toHaveTextContent('0');
   expect(screen.queryByText('ChessPal')).toBeNull();
-  click('Edit');
+  await edit();
   fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
   click('Save');
-  await screen.findByRole('button', { name: 'Edit' });
+  await screen.findByRole('link', { name: 'Edit profile' });
   expect(screen.queryByText('You')).toBeNull();
 });
 
 test('an interrupted opt-in can be checked again without submitting twice', async () => {
   const server = fakeServer();
-  server.on(endpoint, body => {
+  server.on('auth/me', () => ({ name: 'Account Name', email: 'private@example.org' }));
+  server.on(endpoint, () => ({ joined: false, rows: [] }));
+  server.on(preferences, body => {
     if (body) throw new Error('connection lost');
     return { joined: false, alias: null, rows: [] };
   });
   renderAt('/leaderboard');
-  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  await edit('Join');
   click('Join leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Check again' }));
-  expect(await screen.findByRole('button', { name: 'Join' })).toBeEnabled();
-  expect(server.calls.filter(c => c.path === endpoint && c.body)).toHaveLength(1);
+  expect(await screen.findByRole('button', { name: 'Join leaderboard' })).toBeEnabled();
+  expect(server.calls.filter(c => c.path === preferences && c.body)).toHaveLength(1);
 });
 
 test('the standalone lobby has no leaderboard shortcut', async () => {
@@ -146,12 +157,12 @@ test('old bookmarks preserve the selected ranking at the new address', async () 
 test('flags, ties and private follows keep stable ranks even after searching', async () => {
   const calls = leaderboard();
   renderAt('/leaderboard');
-  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  await edit('Join');
   const flag = screen.getByRole('combobox');
   expect(flag).toHaveValue('');
   expect(within(flag).getAllByRole('option')).toHaveLength(250);
   fireEvent.change(flag, { target: { value: 'AR' } });
-  expect(calls()).toEqual([undefined]);
+  expect(calls()).toEqual([]);
   click('Join leaderboard');
   await screen.findByText('#3');
   expect(calls().at(-1)).toMatchObject({ joined: true, country: 'AR' });
@@ -173,11 +184,29 @@ test('flags, ties and private follows keep stable ranks even after searching', a
   await screen.findByText('Wins');
   expect(mine().firstChild).toHaveTextContent('1');
   expect(mine().lastChild).toHaveTextContent('4');
-  click('Edit');
+  await edit();
   fireEvent.change(screen.getByRole('combobox'), { target: { value: '' } });
   click('Save');
   await screen.findByText('ChessPal');
   expect(calls().at(-1)).toMatchObject({ country: null });
   expect(button('My country')).toBeDisabled();
   expect(button('World')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Profile owns the public identity and flag, and cancelling a direct edit stays on Profile', async () => {
+  leaderboard();
+  const { location } = renderAt('/profile');
+  fireEvent.click(await screen.findByRole('button', { name: 'Join leaderboard' }));
+  fireEvent.change(await screen.findByRole('combobox'), { target: { value: 'VE' } });
+  fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Gamer tag' }), { target: { value: 'Torre_99' } });
+  click('Join leaderboard');
+  const hero = await screen.findByRole('heading', { name: /Torre_99/ });
+  expect(within(hero).getByRole('img', { name: 'Venezuela' })).toBeVisible();
+  fireEvent.click(await screen.findByRole('button', { name: 'Edit profile' }));
+  fireEvent.change(await screen.findByRole('combobox'), { target: { value: 'AR' } });
+  click('Cancel');
+  await screen.findByRole('button', { name: 'Edit profile' });
+  expect(location().pathname).toBe('/profile');
+  expect(within(hero).getByRole('img', { name: 'Venezuela' })).toBeVisible();
 });
