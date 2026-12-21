@@ -33,8 +33,26 @@
   font: 700 #{$fs-xs} $font-sans;
   color: $moss-600;
 }
-.story-hero-title {
+.story-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
   margin: 2px 0 8px;
+
+  @include down(lg) {
+    .bot-leaderboard-link {
+      padding: 8px;
+      width: 44px;
+      min-height: 44px;
+      span {
+        display: none;
+      }
+    }
+  }
+}
+.story-hero-title {
+  margin: 0;
   font: 800 #{$fs-display}/ 1 $font-sans;
   letter-spacing: -2px;
   color: $moss-900;
@@ -740,6 +758,21 @@ a.trail-node:active .trail-circle {
   }
   .story-side {
     grid-template-columns: 1fr;
+  }
+}
+
+@include down(sm) {
+  .story-hero:has(.bot-leaderboard-link) {
+    gap: 10px;
+    .story-heading {
+      gap: 8px;
+    }
+    .story-hero-art {
+      width: 24vw;
+    }
+    .hero-rook {
+      width: 100%;
+    }
   }
 }
 

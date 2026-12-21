@@ -32,6 +32,24 @@
     color: $lobby-ink;
   }
 }
+.puzzles-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  @include down(sm) {
+    .bot-leaderboard-link {
+      padding: 8px;
+      width: 44px;
+      min-height: 44px;
+      span {
+        display: none;
+      }
+    }
+  }
+}
 .puzzles-overview .puzzles-title {
   margin: 0;
   font: 900 #{$fs-display}/ 1 $font-sans;

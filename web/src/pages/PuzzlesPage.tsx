@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import { BotLeaderboardLink } from '../components/bots/BotLeaderboardLink';
 import { Segments } from '../components/Segments';
 import { usePuzzleSolver, type PuzzleSolve } from '../hooks/usePuzzleSolver';
 import { usePosition } from '../hooks/useChess';
@@ -78,7 +79,10 @@ function Overview() {
   else body = <OverviewBody catalog={catalog} />;
   return (
     <div className="puzzles-overview">
-      <h1 className="puzzles-title">{t('page.label')}</h1>
+      <header className="puzzles-heading">
+        <h1 className="puzzles-title">{t('page.label')}</h1>
+        <BotLeaderboardLink metric="puzzles" />
+      </header>
       {body}
     </div>
   );

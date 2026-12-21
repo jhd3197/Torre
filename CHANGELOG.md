@@ -12,9 +12,10 @@ the GitHub release's notes.
   Each one you solve on the first try without hints lets you skip that lesson. Your score
   stays private. You can return to skipped lessons for stars and XP at any time.
 - **Compare your week with friends on torre.sh.** Join the player leaderboard with a
-  generated nickname and an optional flag. See your rank worldwide, in your country or
-  among players you follow. Earn one point per XP and ten per qualifying bot win. You can
-  also compare all-time bot wins. Leave anytime and keep your games.
+  generated nickname or a gamer tag of your choice and an optional flag. See your rank
+  worldwide, in your country or among players you follow. Earn one point per XP and ten
+  per qualifying bot win. Compare all-time bot wins and opt in separately to share
+  puzzles solved and Story lesson stars. Leave anytime and keep your games.
 
 ### Changed
 

@@ -4,19 +4,19 @@
 .bot-standings {
   max-width: 860px;
   margin: 0 auto;
-  padding: 10px 0 48px;
+  padding: 10px 0 60px;
   color: $lobby-ink;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 
-  header, .standings-choice, .standings-tools, .standings-metric, .standings-scope, .standing-player {
+  header, .standings-tools, .standings-caption, .standings-actions, .standings-scope, .standing-player {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
   }
-  header div, .standings-choice div { flex: 1; }
-  header > img { flex: none; object-fit: contain; }
+  header { flex-wrap: wrap; }
+  header img { flex: none; object-fit: contain; }
   .standings-back {
     justify-self: start;
     color: $forest;
@@ -26,46 +26,80 @@
     @include focus-ring;
     &:hover { text-decoration: underline; }
   }
-  h1, h2, p { margin: 0; }
-  h1, h2 {
+  h1 {
+    flex: 1;
+    margin: 0;
     font: 900 #{$fs-6xl}/1.15 $font-sans;
     letter-spacing: -0.02em;
-    margin-bottom: 6px;
   }
-  h2 { font-size: $fs-2xl; }
-  p { line-height: 1.45; font-size: $fs-base; }
+  p { margin: 0; line-height: 1.4; font-size: $fs-base; }
+  .standings-caption {
+    justify-content: space-between;
+    color: $moss-700;
+    flex-wrap: wrap;
+  }
   .world-place {
-    text-align: center;
-    line-height: 1.2;
     color: $forest;
     font-size: $fs-md;
-    span {
-      display: block;
-      font-size: $fs-5xl;
-      font-weight: 900;
-    }
+    span { font-size: $fs-xl; font-weight: 900; }
   }
-
-  .standings-choice {
-    &[hidden] { display: none; }
-    flex-wrap: wrap;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: $lobby-pill;
-    div { flex-basis: 300px; }
-    label { font-size: $fs-md; font-weight: 800; }
-    select { display: block; margin-top: 4px; width: 178px; }
-    .button { white-space: normal; min-height: 42px; }
-  }
-  select, input {
+  select, input:not([type=checkbox]) {
     border: 1.5px solid $lobby-hover-line;
     color: $forest;
     border-radius: 12px;
     background: $white;
     padding: 8px 10px;
     min-height: 42px;
+    min-width: 0;
     font: 700 #{$fs-lg} $font-sans;
     @include focus-ring;
+  }
+  .standings-choice {
+    display: grid;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: $lobby-pill;
+    label { font-size: $fs-base; font-weight: 800; }
+    p { font-size: $fs-md; }
+    .standings-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      p { margin-top: 10px; }
+      input:not([type=checkbox]), select { display: block; margin-top: 8px; width: 100%; }
+    }
+    .standings-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-height: 28px;
+      input {
+        appearance: none;
+        flex: none;
+        margin: 0;
+        width: 40px;
+        height: 24px;
+        border-radius: 16px;
+        padding: 3px;
+        background: $lobby-muted;
+        cursor: pointer;
+        @include focus-ring;
+        &::before {
+          content: "";
+          display: block;
+          width: 18px;
+          height: 18px;
+          background: $white;
+          border-radius: 50%;
+        }
+        &:checked { background: $forest; }
+        &:checked::before { transform: translateX(16px); }
+      }
+    }
+    .standings-actions { justify-content: flex-end; flex-wrap: wrap; }
+    .standings-actions button:first-child:nth-last-child(3) { margin-right: auto; }
   }
   button:not(.button) {
     @include focus-ring;
@@ -81,15 +115,25 @@
     &:hover:enabled { background: $lobby-pill; }
   }
   .standings-metric {
-    margin-top: 4px;
-    border-bottom: 2px solid $lobby-line-strong;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
     button {
-      font-size: $fs-xl;
-      margin-bottom: -2px;
-      border-radius: 12px 12px 0 0;
-      border-bottom: 3px solid transparent;
-      &[aria-pressed=true] { border-bottom-color: $forest; }
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 4px;
+      font-size: $fs-lg;
+      background: $white;
+      border: 2px solid $lobby-line;
+      box-shadow: 0 3px 0 $lobby-line;
+      img { object-fit: contain; }
+      &[aria-pressed=true] {
+        background: $lobby-pill;
+        border-color: $forest;
+        box-shadow: 0 3px 0 $forest;
+      }
     }
   }
   .standings-tools { flex-wrap: wrap; justify-content: space-between; }
@@ -98,12 +142,9 @@
     border-radius: 15px;
     gap: 0;
     padding: 3px;
-    button[aria-pressed=true] {
-      background: $forest;
-      color: $white;
-    }
+    button[aria-pressed=true] { background: $forest; color: $white; }
   }
-  .standings-help { font-size: $fs-md; color: $moss-700; margin-top: -5px; }
+  .standings-opt-in { justify-self: start; white-space: normal; }
   table, .standings-empty {
     background: $white;
     border: 1.5px solid $lobby-line;
@@ -122,7 +163,7 @@
   th, td {
     padding: 10px 16px;
     font-weight: 800;
-    &:last-child { text-align: right; padding-right: 24px; width: 15%; }
+    &:last-child { text-align: right; padding-right: 24px; width: 18%; }
     &:first-child { text-align: center; width: 10%; }
   }
   thead { background: $forest; color: $white; font-size: $fs-md; }
@@ -144,40 +185,39 @@
     flex-wrap: wrap;
     min-height: 40px;
     img { border-radius: 3px; box-shadow: 0 0 0 1px $lobby-line; }
-    span { overflow-wrap: anywhere; }
+    bdi { overflow-wrap: anywhere; }
     small { font-weight: 900; color: $moss-700; }
-    button {
-      margin-left: auto;
-      background: $lobby-tile;
-      font-size: $fs-md;
-    }
+    button { margin-left: auto; background: $lobby-tile; font-size: $fs-md; }
   }
 
   @include down(md) {
     gap: 12px;
-    header { gap: 10px; flex-wrap: wrap; }
-    header > img { width: 52px; height: 52px; }
-    h1 { font-size: $fs-4xl; }
-    .world-place {
-      width: 100%;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      span { font-size: $fs-3xl; }
+    header { gap: 8px; }
+    header > img { width: 36px; height: 36px; }
+    h1 { font-size: $fs-3xl; }
+    header .button { padding: 8px 10px; }
+    .standings-caption { gap: 4px; }
+    .standings-caption p { font-size: $fs-md; }
+    .standings-choice {
+      padding: 14px;
+      .standings-options { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .standings-actions { gap: 4px; }
     }
-    button.standings-edit {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      text-align: left;
-      background: $lobby-pill;
-      span { flex: none; }
-    }
-    .standings-choice { padding: 16px; gap: 12px; }
-    .standings-choice label, .standings-choice select, .button, input { width: 100%; }
     .standings-tools { gap: 10px; }
-    .standings-metric, .standings-scope {
+    .standings-tools input { width: 100%; }
+    .standings-metric {
+      gap: 5px;
+      button {
+        flex-direction: column;
+        gap: 4px;
+        padding: 6px 2px;
+        font-size: $fs-sm;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+        img { width: 32px; height: 32px; }
+      }
+    }
+    .standings-scope {
       width: 100%;
       button { flex: 1; padding: 8px 4px; font-size: $fs-md; }
     }

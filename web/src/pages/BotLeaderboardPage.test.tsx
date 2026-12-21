@@ -2,34 +2,101 @@ import { fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
 
 const endpoint = 'auth/bot-leaderboard';
+const button = (name: string) => screen.getByRole('button', { name });
+const click = (name: string) => fireEvent.click(button(name));
+const mine = () => screen.getByText('You').closest('tr')!;
+const nickname = 'Merry Knight 1408';
 
-test('visiting from a hosted profile is private until joining, and leaving removes the row', async () => {
+function leaderboard() {
   const server = fakeServer();
   server.on('auth/me', () => ({ name: 'Account Name', email: 'private@example.org' }));
-  server.on(endpoint, body => body?.joined ? {
-    joined: true, alias: 'Merry Knight 1408', rows: [
-      { alias: 'Amber Bishop 0134', wins: 2, rank: 1, points: 20, weekRank: 1, me: false },
-      { alias: 'Merry Knight 1408', wins: 2, rank: 1, points: 20, weekRank: 1, me: true },
-    ],
-  } : { joined: false, alias: null, rows: [{ alias: 'Amber Bishop 0134', wins: 2, rank: 1, points: 20, weekRank: 1, me: false }] });
+  const players = [
+    { alias: 'Amber King 1234', country: 'AR', points: 80, wins: 0, stars: 5, puzzles: 8 },
+    { alias: 'Sunny Rook 7777', tag: 'ChessPal', country: 'BR', points: 80, wins: 2, following: false },
+  ];
+  let joined = false;
+  let preferences = {};
+  server.on(endpoint, body => {
+    if (body?.follow) players[1].following = !!body.following;
+    else if (body) {
+      if ('joined' in body) joined = !!body.joined;
+      preferences = { country: body.country, tag: body.tag,
+        ...(body.shareProgress ? { stars: 6, puzzles: 0 } : {}) };
+    }
+    const self = { alias: nickname, points: 20, wins: 4, me: true, ...preferences };
+    return { joined, rows: joined ? [...players, self] : players };
+  });
+  return () => server.calls.filter(c => c.path === endpoint).map(c => c.body);
+}
 
+test('opt-in uses an alias by default and never reveals account details', async () => {
+  const calls = leaderboard();
   renderAt('/profile');
-  fireEvent.click(await screen.findByRole('link', { name: /Player leaderboard/ }));
-  const join = await screen.findByRole('button', { name: 'Join leaderboard' });
-  expect(join).toHaveAccessibleDescription(/past bot wins/);
-  const calls = () => server.calls.filter(c => c.path === endpoint).map(c => c.body);
+  fireEvent.click(await screen.findByRole('link', { name: /Leaderboard/ }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  expect(button('Join leaderboard')).toHaveAccessibleDescription(/past bot wins/);
+  for (const control of screen.getAllByRole('switch')) expect(control).not.toBeChecked();
   expect(calls()).toEqual([undefined]);
-  fireEvent.click(join);
-  const leave = await screen.findByRole('button', { name: 'Leave leaderboard' });
-  expect(calls()).toEqual([undefined, { joined: true, country: null }]);
-  const table = within(screen.getByRole('table', { name: 'Player leaderboard' }));
-  expect(table.getByText('You').closest('tr')).toHaveTextContent('Merry Knight 1408');
-  expect(table.getAllByText('1')).toHaveLength(2);
-  expect(table.queryByText(/Account Name|private@example/)).toBeNull();
-  fireEvent.click(leave);
-  expect(await screen.findByText('You’re off the leaderboard')).toBeInTheDocument();
-  expect(calls()).toEqual([undefined, { joined: true, country: null }, { joined: false }]);
-  expect(screen.queryByText(/Merry Knight/)).toBeNull();
+  click('Join leaderboard');
+  await screen.findByText('You');
+  expect(mine()).toHaveTextContent(nickname);
+  expect(calls().at(-1)).toEqual({ joined: true, country: null, tag: null, shareProgress: false });
+  expect(within(screen.getByRole('region', { name: 'Leaderboard' })).queryByText(/Account Name|private@example/)).toBeNull();
+  click('Edit');
+  click('Leave leaderboard');
+  expect(await screen.findByRole('button', { name: 'Join' })).toBeInTheDocument();
+  expect(calls().at(-1)).toEqual({ joined: false });
+  expect(screen.queryByText(nickname)).toBeNull();
+});
+
+test('gamer tag is optional, validated, searchable and reversible', async () => {
+  const calls = leaderboard();
+  renderAt('/play/leaderboard');
+  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
+  const tag = screen.getByRole('textbox', { name: 'Gamer tag' });
+  fireEvent.change(tag, { target: { value: 'private@example.org' } });
+  click('Join leaderboard');
+  expect(screen.getByRole('alert')).toBeInTheDocument();
+  expect(calls()).toEqual([undefined]);
+  fireEvent.change(tag, { target: { value: 'Rey_22' } });
+  click('Join leaderboard');
+  await screen.findByText('Rey_22');
+  expect(calls().at(-1)).toMatchObject({ tag: 'Rey_22', joined: true });
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'rey' } });
+  expect(mine().firstChild).toHaveTextContent('3');
+  click('Edit');
+  fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
+  click('Save');
+  expect(await screen.findByText(nickname)).toBeInTheDocument();
+  expect(calls().at(-1)).toMatchObject({ tag: null });
+});
+
+test('Story and puzzle scores require separate permission, count shared zeros and exclude private rows', async () => {
+  const calls = leaderboard();
+  renderAt('/play/leaderboard?metric=stars');
+  await screen.findByText('Amber King 1234');
+  expect(button('Story')).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.queryByText('ChessPal')).toBeNull();
+  click('Join');
+  click('Join leaderboard');
+  fireEvent.click(await screen.findByRole('button', { name: 'Share puzzle totals and Story stars' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
+  click('Save');
+  await screen.findByText('You');
+  expect(calls().at(-1)).toMatchObject({ shareProgress: true });
+  expect(mine().firstChild).toHaveTextContent('1');
+  expect(mine().lastChild).toHaveTextContent('6');
+  click('Puzzles');
+  await screen.findByText('Solved');
+  expect(mine().firstChild).toHaveTextContent('2');
+  expect(mine().lastChild).toHaveTextContent('0');
+  expect(screen.queryByText('ChessPal')).toBeNull();
+  click('Edit');
+  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
+  click('Save');
+  await screen.findByRole('button', { name: 'Edit' });
+  expect(screen.queryByText('You')).toBeNull();
 });
 
 test('an interrupted opt-in can be checked again without submitting twice', async () => {
@@ -39,10 +106,10 @@ test('an interrupted opt-in can be checked again without submitting twice', asyn
     return { joined: false, alias: null, rows: [] };
   });
   renderAt('/play/leaderboard');
-  expect(await screen.findByText(/No one has joined/)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Join leaderboard' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  click('Join leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Check again' }));
-  expect(await screen.findByRole('button', { name: 'Join leaderboard' })).toBeEnabled();
+  expect(await screen.findByRole('button', { name: 'Join' })).toBeEnabled();
   expect(server.calls.filter(c => c.path === endpoint && c.body)).toHaveLength(1);
 });
 
@@ -50,56 +117,44 @@ test('the standalone lobby has no leaderboard shortcut', async () => {
   fakeServer();
   renderAt('/play/bots');
   await screen.findByRole('heading', { level: 1 });
-  expect(screen.queryByRole('link', { name: 'Player leaderboard' })).toBeNull();
+  expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
 });
 
-
-test('country is voluntary, friends are private and search preserves tied and global ranks', async () => {
-  const server = fakeServer();
-  const rows = [
-    { alias: 'Amber King 1234', country: 'AR', points: 80, weekRank: 1, rank: 3, wins: 0 },
-    { alias: 'Sunny Rook 7777', country: 'BR', points: 80, weekRank: 1, rank: 2, wins: 2 },
-    { alias: 'Brave Owl 2345', country: 'AR', points: 20, weekRank: 3, rank: 1, wins: 4, me: true },
-  ];
-  let joined = false;
-  server.on(endpoint, body => {
-    if (body?.joined) joined = true;
-    if (body?.follow) Object.assign(rows[1], { following: body.following });
-    if (body && 'country' in body) Object.assign(rows[2], { country: body.country });
-    return { joined, alias: joined ? rows[2].alias : null, rows: joined ? rows : rows.slice(0, 2) };
-  });
+test('flags, ties and private follows keep stable ranks even after searching', async () => {
+  const calls = leaderboard();
   renderAt('/play/leaderboard');
-  const flag = await screen.findByRole('combobox');
+  fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
+  const flag = screen.getByRole('combobox');
   expect(flag).toHaveValue('');
   expect(within(flag).getAllByRole('option')).toHaveLength(250);
   fireEvent.change(flag, { target: { value: 'AR' } });
-  const changes = () => server.calls.filter(c => c.path === endpoint && c.body).map(c => c.body);
-  expect(changes()).toEqual([]);
-  const button = (name: string) => screen.getByRole('button', { name });
-  fireEvent.click(button('Join leaderboard'));
+  expect(calls()).toEqual([undefined]);
+  click('Join leaderboard');
   await screen.findByText('#3');
-  expect(changes()).toEqual([{ joined: true, country: 'AR' }]);
-  const mine = () => screen.getByText('You').closest('tr')!;
+  expect(calls().at(-1)).toMatchObject({ joined: true, country: 'AR' });
   expect(within(mine()).getByRole('img', { name: 'Argentina' })).toBeVisible();
-  fireEvent.click(button('Follow Sunny Rook 7777'));
-  await screen.findByRole('button', { name: 'Unfollow Sunny Rook 7777' });
-  expect(changes().at(-1)).toEqual({ follow: rows[1].alias, following: true });
-  fireEvent.click(button('Friends'));
-  expect(screen.queryByText(rows[0].alias)).toBeNull();
+  expect(within(screen.getByRole('table')).getAllByText('1')).toHaveLength(2);
+  click('Follow ChessPal');
+  await screen.findByRole('button', { name: 'Unfollow ChessPal' });
+  expect(calls().at(-1)).toEqual({ follow: 'Sunny Rook 7777', following: true });
+  click('Friends');
+  expect(screen.queryByText('Amber King 1234')).toBeNull();
   expect(mine().firstChild).toHaveTextContent('2');
   expect(screen.getByText('#3')).toBeInTheDocument();
-  fireEvent.click(button('My country'));
-  expect(screen.queryByText(rows[1].alias)).toBeNull();
-  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'owl' } });
-  expect(screen.queryByText(rows[0].alias)).toBeNull();
+  click('My country');
+  expect(screen.queryByText('ChessPal')).toBeNull();
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'merry' } });
+  expect(screen.queryByText('Amber King 1234')).toBeNull();
   expect(mine().firstChild).toHaveTextContent('2');
-  fireEvent.click(button('Bot wins'));
+  click('Bot wins');
+  await screen.findByText('Wins');
   expect(mine().firstChild).toHaveTextContent('1');
   expect(mine().lastChild).toHaveTextContent('4');
-  fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
-  fireEvent.change(flag, { target: { value: '' } });
-  await screen.findByText(rows[1].alias);
-  expect(changes().at(-1)).toEqual({ country: null });
+  click('Edit');
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: '' } });
+  click('Save');
+  await screen.findByText('ChessPal');
+  expect(calls().at(-1)).toMatchObject({ country: null });
   expect(button('My country')).toBeDisabled();
   expect(button('World')).toHaveAttribute('aria-pressed', 'true');
 });

@@ -54,11 +54,20 @@ const shows = (name: string) => screen.findByRole('button', { name }, { timeout:
 const move = (from: string, to: string) => playMove(new RegExp(`on ${from}$`), new RegExp(`${to}$`));
 
 describe('Puzzles', () => {
+  test('hosted players can open the puzzle leaderboard from the overview', async () => {
+    const server = serve();
+    server.on('auth/me', () => ({ email: 'player@example.org' }));
+    renderAt('/puzzles');
+    expect(await screen.findByRole('link', { name: 'Leaderboard' }))
+      .toHaveAttribute('href', '/play/leaderboard?metric=puzzles');
+  });
+
   test('the overview shows the rating, ways to practise, themes by group and recent attempts', async () => {
     serve();
     renderAt('/puzzles');
     expect(await screen.findByText('Puzzles', { selector: '.puzzles-title' })).toBeInTheDocument();
     expect(await screen.findByText('1489', { selector: '#puzzle-rating' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
     expect(screen.getByText('12 rated', { exact: false })).toBeInTheDocument();
     expect(screen.getByText('+24 this week')).toHaveClass('up');
     expect(screen.getByText('58%')).toBeInTheDocument();

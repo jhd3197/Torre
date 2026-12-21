@@ -18,12 +18,21 @@ function lessonsServer(lessons: LessonCard[]): FakeServer {
 }
 
 describe('StoryPage', () => {
+  test('hosted players can open the Story stars leaderboard from the map', async () => {
+    const server = lessonsServer([]);
+    server.on('auth/me', () => ({ email: 'player@example.org' }));
+    renderAt('/story');
+    expect(await screen.findByRole('link', { name: 'Leaderboard' }))
+      .toHaveAttribute('href', '/play/leaderboard?metric=stars');
+  });
+
   test('renders every chapter banner in campaign order', async () => {
     lessonsServer([card('the-rook', 'basics'), card('back-rank', 'checkmates')]);
     renderAt('/story');
     await act(async () => {});
     const banners = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
     expect(banners).toEqual(STORY_CHAPTERS.map(chapter => chapter.title));
+    expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
   });
 
   test('chapter 1 is open with a current node; chapter 2 stays locked until the boss falls', async () => {
