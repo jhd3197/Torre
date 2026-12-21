@@ -1,6 +1,6 @@
 // The story map: chapter banners, hard locks, node links; and the boss focus screen.
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { fakeServer, renderAt, type FakeServer } from '../test/harness';
+import { fakeServer, playMove, renderAt, START, type FakeServer } from '../test/harness';
 import { savePlay } from '../lib/storage';
 import { recordStars } from '../lib/stars';
 import { STORY_CHAPTERS } from '../data/story';
@@ -106,6 +106,110 @@ describe('StoryPage', () => {
     renderAt('/story');
     await act(async () => {});
     expect(screen.getByText('Today’s goal 30/30 XP').closest('.daily-goal')).toHaveClass('done');
+  });
+});
+
+describe('Story level check', () => {
+  const lessons = ['the-rook', 'the-bishop', 'the-queen', 'the-knight', 'the-king', 'the-pawn', 'check-and-checkmate', 'stalemate']
+    .map(slug => card(slug, 'basics'));
+  const exercises = lessons.map(({ slug, title }) => ({
+    slug, title,
+    step: { id: slug, kind: 'play', fen: START, title, prompt: 'Push the e-pawn.', hint: 'Two squares.',
+      marks: [], moves: [{ uci: 'e2e4', san: 'e4' }], alternatives: [], mate: false },
+  }));
+  const pass = () => fireEvent.click(screen.getByRole('button', { name: 'Practice this later' }));
+
+  test('a first-time player can check their level and go back to the new suggested bot', async () => {
+    const server = lessonsServer(lessons);
+    const placement = { score: 0, total: 8, band: 'starter' };
+    server.on('api/story/placement', body => {
+      if (!body) return { exercises };
+      server.on('api/profile', () => ({ xp: 0, placement }));
+      return { placement, eligible: [], next: 'The rook' };
+    });
+    renderAt('/play/bots');
+    fireEvent.click(await screen.findByRole('link', { name: 'Check my level' }));
+    await screen.findByRole('button', { name: 'Practice this later' });
+    for (let i = 0; i < 8; i++) pass();
+    await screen.findByText(/at your own pace/);
+    fireEvent.click(screen.getByRole('link', { name: 'Play a bot' }));
+    expect(await screen.findByText(/based on your Story challenge/)).toBeVisible();
+    expect(document.querySelector('.suggested-game strong')).toHaveTextContent(/· 350$/);
+  });
+
+  test('scores the current attempt, leaves hints and passes for practice and asks before skipping', async () => {
+    const server = lessonsServer(lessons);
+    const placement = { score: 1, total: 8, band: 'starter' };
+    server.on('api/story/placement', body => body
+      ? { placement, eligible: ['the-rook'], next: 'The bishop' } : { exercises });
+    server.on('api/lessons/skip', () => {
+      server.on('api/profile', () => ({ xp: 0, placement }));
+      server.on('api/lessons', () => ({ lessons: [{ ...lessons[0], completed: 'today', skipped: true }, ...lessons.slice(1)], problems: [] }));
+      return { skipped: ['the-rook'] };
+    });
+    renderAt('/story');
+    fireEvent.click(await screen.findByRole('link', { name: 'Check my level' }));
+    await playMove(/on e2$/, /e4$/);
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }));
+    await playMove(/on e2$/, /e4$/);
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    for (let i = 2; i < 8; i++) pass();
+    const skip = await screen.findByRole('button', { name: 'Skip 1 lesson' });
+    expect(screen.getByText(/Recommended next lesson .*The bishop/)).toBeInTheDocument();
+    expect(server.calls.filter(c => c.path === 'api/story/placement' && c.body).map(c => c.body)).toEqual([
+      { results: Object.fromEntries(lessons.map(l => [l.slug, l.slug === 'the-rook'])) },
+    ]);
+    expect(server.calls.some(c => c.path.startsWith('api/lessons/'))).toBe(false);
+    fireEvent.click(skip);
+    const skipped = await screen.findByRole('link', { name: /Skipped/ });
+    expect(skipped).toHaveAttribute('href', '/story/lesson/the-rook');
+    expect(within(skipped).queryByRole('img', { name: /stars/ })).toBeNull();
+    expect(screen.getByText('0 / 8 lessons')).toBeInTheDocument();
+    expect(screen.getByText(/Story level .*Learning the pieces .*1\/8/)).toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-bishop');
+    expect(server.calls.find(c => c.path === 'api/lessons/skip')?.body).toEqual({ slugs: ['the-rook'] });
+  });
+
+  test('leaving a check early changes neither the level nor the path', async () => {
+    const server = lessonsServer(lessons);
+    server.on('api/story/placement', () => ({ exercises }));
+    renderAt('/story/placement');
+    fireEvent.click(await screen.findByRole('button', { name: 'Practice this later' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Back to the map' }));
+    expect(await screen.findByText('Start')).toBeInTheDocument();
+    expect(server.calls.some(c => c.path === 'api/story/placement' && c.body || c.path === 'api/lessons/skip')).toBe(false);
+  });
+
+  test('keeping a winning position without solving the task needs a retry and offers practice', async () => {
+    const server = lessonsServer(lessons);
+    server.on('api/story/placement', body => body
+      ? { placement: { score: 0, total: 8, band: 'starter' }, eligible: [], next: 'The rook' } : { exercises });
+    server.on('api/move', () => ({ san: 'd4', termination: null }));
+    server.on('api/judge', () => ({ verdict: 'good', loss: 0, line: [], uci: [] }));
+    renderAt('/story/placement');
+    await playMove(/on d2$/, /d4$/);
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    await playMove(/on e2$/, /e4$/);
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    for (let i = 1; i < 8; i++) pass();
+    expect(await screen.findByText(/at your own pace/)).toBeInTheDocument();
+    expect(server.calls.find(c => c.path === 'api/story/placement' && c.body)?.body?.results).toEqual(
+      Object.fromEntries(lessons.map(l => [l.slug, false])));
+    expect(screen.queryByRole('button', { name: /Skip/ })).toBeNull();
+    fireEvent.click(screen.getByRole('link', { name: 'Back to the map' }));
+    expect((await screen.findByText('Start')).closest('a')).toHaveAttribute('href', '/story/lesson/the-rook');
+  });
+
+  test('after skipping the first eight, Home and Story point to castling with no stars awarded', async () => {
+    lessonsServer([...lessons.map(l => ({ ...l, completed: 'today', skipped: true })), card('castling', 'basics')]);
+    const view = renderAt('/');
+    expect(await screen.findByRole('link', { name: 'Start the lesson' })).toHaveAttribute('href', '/story/lesson/castling');
+    await act(() => view.router.navigate('/story'));
+    expect((await screen.findByText('Start')).closest('a')).toHaveAttribute('href', '/story/lesson/castling');
+    expect(screen.getByLabelText('0 of 30 stars')).toBeInTheDocument();
+    expect(screen.getAllByText('Skipped · Play anytime')).toHaveLength(8);
+    expect(screen.getByLabelText('Chapter 2, locked')).toBeInTheDocument();
   });
 });
 

@@ -204,26 +204,33 @@ def engine(req):
         limit = engines.search_limit(nodes, depth, engine_service.BOT_SECONDS)
         strength, slip = {}, 0.0
         if elo is not None and not (by_phase and nodes):
-            strength, slip = engines.strength_options(entry, _number({'elo': elo}, 'elo'))
+            elo = _number({'elo': elo}, 'elo')
+            strength, slip = engines.strength_options(entry, elo)
         elif entry.get('capabilities', {}).get('skill_level') and not (nodes or depth):
             strength = {'Skill Level': max(0, min(20, _number(payload, 'level', 4)))}
         try:
             style = bot_style.parse(payload.get('style'))
         except ValueError as error:
             raise BadRequest(str(error)) from None
+        # Characters (including Rooky) send a rating without a named engine. Stockfish's
+        # level selector, engine challenges, legends, models and Arena keep their own play.
+        beginner = None
+        if elo is not None and not (payload.get('engineId') or payload.get('masterId') or nodes or depth):
+            beginner = bot_style.beginner_choice(board, elo, slip, style)
         with engine_service.player(engine_id, strength=strength) as pooled:
-            best, slipped = engine_service.bot_choice(pooled, board, slip, limit=limit)
-            # A character's quirk (bot_style): a move that fits it, when it costs little. A slip
-            # is the bot's mistake on purpose, and stays as it is.
-            styled = False
-            if style and not slipped:
-                best, styled = bot_style.styled_move(pooled, board, best, style, None if elo is None else _number({'elo': elo}, 'elo'))
+            if beginner is not None:
+                best, slipped, styled = beginner
+            else:
+                best, slipped = engine_service.bot_choice(pooled, board, slip, limit=limit)
+                styled = False
+                if style and not slipped:
+                    best, styled = bot_style.styled_move(pooled, board, best, style, elo)
             # A character bot talks during the game: "read" asks for its view around the move
             # (Stockfish only, a shallow look; see move_reading).
             reading = engine_service.move_reading(pooled, board, best) if payload.get('read') and engine_id == 'stockfish' else {}
         return _reply(board, best, payload, phase=phase, slip=slipped, **reading,
                       **({'styled': True} if styled else {}),
-                      **({'elo': _number({'elo': elo}, 'elo')} if elo is not None else {}))
+                      **({'elo': elo} if elo is not None else {}))
     # Analysis with a model searches by time like any engine: the
     # model's go_override (one node) is for playing, not for lines.
     depth = str(payload.get('depth') or 'normal')
@@ -414,7 +421,8 @@ def record_played(payload):
         record = {'id': game_id, 'date': puzzles.now_utc().strftime('%Y.%m.%d'), 'user_color': payload['playerColor'],
                   'result': result, 'resigned': bool(payload.get('resigned')), 'initialFen': payload.get('initialFen') or chess.STARTING_FEN,
                   'moves': list(payload.get('moves', [])), 'bot_id': str(payload.get('botId') or 'sf18')[:64],
-                  'elo': payload.get('elo') if isinstance(payload.get('elo'), int) else None}
+                  'elo': payload.get('elo') if isinstance(payload.get('elo'), int) else None,
+                  'coached': bool(payload.get('coached'))}
         if payload.get('botName'):
             record['bot_name'] = str(payload['botName'])[:80]
         if payload.get('engineId'):
@@ -423,6 +431,12 @@ def record_played(payload):
             record['model_id'] = str(payload['modelId'])[:64]
         if payload.get('masterId'):
             record['master_id'] = str(payload['masterId'])[:64]
+        if payload.get('phaseElo') is not None:
+            record['phase_elo'] = _phase_elo(payload)
+        # Stockfish's skill level is not an Elo. Older games have neither.
+        level = payload.get('level')
+        if record['bot_id'] == 'sf18' and type(level) is int and 0 <= level <= 20:
+            record['level'] = level
         with path.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(record) + '\n')
     return True

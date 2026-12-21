@@ -65,10 +65,29 @@ def _library():
     return jsonio.memo(('library', str(appdata.DATA_DIR)), revision, lambda: _library_snapshot(revision))
 
 
+def _bot_form(played):
+    """Recent full games, newest first. Keep practice, custom positions and instant resignations out."""
+    form = []
+    for game in played:
+        result = _result(game)
+        if (not result or game.get('user_color') not in ('white', 'black') or not game.get('bot_id')
+                or game.get('coached') or game['bot_id'] == 'coach-rooky' or game.get('phase_elo')
+                or (game.get('initialFen') or chess.STARTING_FEN) != chess.STARTING_FEN
+                or not game['plies'] or (game.get('resigned') and game['plies'] < 8)):
+            continue
+        elo = game.get('opp_rating')
+        # A level-only engine loss can suggest practice but gives no rating to match.
+        form.append({'result': result, 'elo': elo if type(elo) is int and 250 <= elo <= 3200 else None})
+        if len(form) == 3:
+            break
+    return form
+
+
 def _library_snapshot(revision):
     """Sort references once per archive revision. Only the visible games need full summaries."""
     # Dates have no time of day, so a game just finished here leads the day's imported ones.
-    records = sorted([*appdata.played_games(), *appdata.records('games.jsonl')],
+    played = appdata.played_games()
+    records = sorted([*played, *appdata.records('games.jsonl')],
                      key=lambda g: g.get('date') or '', reverse=True)
     counts = dict.fromkeys(RESULTS.values(), 0)
     form, rated = [], []
@@ -92,7 +111,7 @@ def _library_snapshot(revision):
                 if not rated or (day and newest and day < newest - 30):
                     rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
     token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if any(revision) else '0'
-    return records, {'counts': counts, 'form': form, 'rated': rated}, token
+    return records, {'counts': counts, 'form': form, 'rated': rated, 'bot_form': _bot_form(played)}, token
 
 
 def _plain(name):

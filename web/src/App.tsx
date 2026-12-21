@@ -38,6 +38,7 @@ const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
 const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
 const AwardsPage = page(() => import('./pages/AwardsPage'), 'AwardsPage');
 const BotsHomePage = page(() => import('./pages/BotsHomePage'), 'BotsHomePage');
+const BotLeaderboardPage = page(() => import('./pages/BotLeaderboardPage'), 'BotLeaderboardPage');
 const BotCollectionPage = page(() => import('./pages/BotCollectionPage'), 'BotCollectionPage');
 const ArenaReplayPage = page(() => import('./pages/ArenaReplayPage'), 'ArenaReplayPage');
 const GamePage = page(() => import('./pages/GamesPage'), 'GamePage');
@@ -48,6 +49,7 @@ const CoachPage = page(() => import('./pages/CoachPage'), 'CoachPage');
 const InsightsPage = page(() => import('./pages/InsightsPage'), 'InsightsPage');
 const LessonFocusGate = page(() => import('./pages/StoryPage'), 'LessonFocusGate');
 const StoryBossPage = page(() => import('./pages/StoryPage'), 'StoryBossPage');
+const StoryCheckPage = page(() => import('./pages/StoryPage'), 'StoryCheckPage');
 const StoryGauntletPage = page(() => import('./pages/StoryPage'), 'StoryGauntletPage');
 const StoryLessonEntry = page(() => import('./pages/StoryPage'), 'StoryLessonEntry');
 const StoryPage = page(() => import('./pages/StoryPage'), 'StoryPage');
@@ -90,6 +92,7 @@ export const routes: RouteObject[] = [{
     { index: true, element: <HomeEntry />, handle: bare('Home') },
     { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
     { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
+    { path: 'play/leaderboard', element: <BotLeaderboardPage />, handle: bare('Bots') },
     { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
     { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
     { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },
@@ -124,6 +127,9 @@ export const routes: RouteObject[] = [{
   // Focus mode: story nodes render without the app shell (no rail, no header).
   path: 'story/lesson/:slug/:step?',
   element: bareLoading(<StoryLessonEntry />),
+}, {
+  path: 'story/placement',
+  element: bareLoading(<StoryCheckPage />),
 }, {
   path: 'story/gauntlet/:chapterId',
   element: bareLoading(<StoryGauntletPage />),

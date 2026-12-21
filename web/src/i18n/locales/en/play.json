@@ -1,4 +1,15 @@
 {
+  "suggest": {
+    "start": "A gentle warm-up with no clock.",
+    "story": "A warm-up based on your Story challenge.",
+    "rating": "A match near your latest imported rating.",
+    "win": "Ready for a small step up after your win?",
+    "draw": "Try another game at a similar strength after your draw.",
+    "loss": "Try a fresh start, or practice with Rooky for hints and takebacks.",
+    "try": "Try {{name}}",
+    "coach": "Practice with Rooky",
+    "stockfish": "Even level 1 can be tough. Want hints and takebacks?"
+  },
   "rivalry": {
     "mode": "Match style",
     "recent": "Recent games",
@@ -205,7 +216,7 @@
     "notes": {
       "engine": "Adjustable strength · no rated record",
       "character": "Stockfish playing at {{elo}}",
-      "characterSlips": "Stockfish playing at {{elo}}, with the odd slip",
+      "characterSlips": "Level {{elo}}. Beginner bots look for simple moves and can miss threats.",
       "preview": "Illustrative style and rating · not trained yet"
     },
     "gameSetup": "Game setup",
@@ -236,7 +247,7 @@
     "previewOnly": "Preview only",
     "startSummary": "∞ · no book · {{side}}",
     "chooseStockfish": "Choose Stockfish 18",
-    "coachOnNote": "Rooky plays at about your rating, set when the game starts. It speaks up when something matters, gives hints when you ask, warns you before a mistake, and lets you take moves back. Practice games: no stars.",
+    "coachOnNote": "Rooky offers hints, warns you before mistakes and lets you take moves back. Practice games earn no stars.",
     "strengthByPhase": "Strength",
     "sameStrength": "{{elo}} all game",
     "perPhase": "Set each phase",
@@ -451,7 +462,7 @@
       "sortLabel": "Order",
       "sort": {
         "easy": "Easiest first",
-        "near": "Near my level",
+        "near": "Suggested",
         "hard": "Hardest first"
       },
       "hideBeaten": "Hide beaten",
@@ -518,7 +529,7 @@
     "count_one": "{{count}} bot",
     "count_other": "{{count}} bots",
     "sort": {
-      "near": "Near me",
+      "near": "Suggested",
       "easy": "Easiest"
     },
     "beaten": "Beaten",

@@ -333,7 +333,7 @@ def plan_placement(category, done=()):
     for slug, lesson in loaded.items():
         if lesson['category'] != category or slug in done:
             continue
-        exercise = next((s for s in reversed(lesson['steps']) if s['kind'] == 'play'), None)
+        exercise = lessons.placement_exercise(lesson)
         if exercise:
             picks.append({'lesson': slug, 'step': exercise['id'], 'skill': owners.get(slug)})
         if len(picks) == PLACEMENT:

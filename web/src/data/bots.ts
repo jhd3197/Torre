@@ -253,8 +253,8 @@ export const COACH_BOT: Bot = translatable({
   win: 'Good game. Want to look at the moment it turned?', lose: 'You beat your coach! That is the whole idea.',
 } as Bot, 'bots.coach-rooky', BOT_TEXT);
 
-/** The rating Rooky plays at: yours (from your games), rounded, within what a bot can play. */
-export const coachRating = (rating: number | null) => Math.max(400, Math.min(2400, Math.round((rating ?? 900) / 50) * 50));
+/** Round the practice target for Rooky, within what a bot can play. */
+export const coachRating = (target: number) => Math.max(250, Math.min(2400, Math.round(target / 50) * 50));
 
 const EVERYDAY = [COACH_BOT, ...named(COLLECTIONS.core.flatMap(group => group.bots)).sort((a, b) => a.elo - b.elo)];
 const THIS_WEEK = weeklyCollections().flatMap(group => group.bots);

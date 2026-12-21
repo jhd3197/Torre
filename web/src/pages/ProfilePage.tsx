@@ -120,6 +120,15 @@ export function ProfilePage() {
       <section className="profile-more" aria-labelledby="profile-more-title">
         <h2 id="profile-more-title">{t('more')}</h2>
         <div className="profile-grid">
+          {account && (
+            <Link to="/play/leaderboard" className="profile-card" viewTransition>
+              <img src="art/ui3d/victory.webp" alt="" width="48" height="48" />
+              <div>
+                <h3>{t('leaderboard.title')}</h3>
+                <p>{t('leaderboard.shortcut')}</p>
+              </div>
+            </Link>
+          )}
           {CARDS.map(card => (
             <Link key={card.to} className="profile-card" to={card.to} viewTransition>
               <img src={card.art} alt="" width="48" height="48" />

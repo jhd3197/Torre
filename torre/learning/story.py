@@ -24,6 +24,17 @@ DAILY_GOAL = 30
 FREEZE_EVERY = 7
 MAX_FREEZES = 2
 
+# A private estimate from the same eight First Moves positions on every attempt.
+# Keep it separate from XP, puzzle ratings and the ledger of paid lesson steps.
+PLACEMENT_SIZE = 8
+
+
+def placement(score):
+    if type(score) is not int or not 0 <= score <= PLACEMENT_SIZE:
+        return None
+    band = 'ready' if score >= 7 else 'learning' if score >= 3 else 'starter'
+    return {'score': score, 'total': PLACEMENT_SIZE, 'band': band}
+
 
 def load(path):
     try:
@@ -61,7 +72,10 @@ def load_profile(path):
     history = profile.get('history')
     if not isinstance(history, dict):
         history = {}
-    return {'xp': xp, 'streak': {'count': count, 'lastActiveDate': last, **({'freezes': freezes} if freezes else {})}, 'history': history}
+    result = {'xp': xp, 'streak': {'count': count, 'lastActiveDate': last, **({'freezes': freezes} if freezes else {})}, 'history': history}
+    if placement(profile.get('storyScore')):
+        result['storyScore'] = profile['storyScore']
+    return result
 
 
 def _missed(streak, today):
@@ -136,7 +150,9 @@ def profile_view(profile, now):
     n = level(xp)
     today = now.date().isoformat()
     xp_today = profile.get('history', {}).get(today, {}).get('xp', 0)
+    check = placement(profile.get('storyScore'))
     return {'xp': xp, 'level': n, 'xpIntoLevel': xp - 50 * n * (n - 1), 'xpForLevel': 100 * n,
+            **({'placement': check} if check else {}),
             'streak': {'count': live_streak(profile.get('streak', {}), now.date()), 'doneToday': xp_today >= DAILY_GOAL,
                        'goal': DAILY_GOAL, 'xpToday': xp_today, 'freezes': profile.get('streak', {}).get('freezes', 0)}}
 

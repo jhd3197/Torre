@@ -1,0 +1,195 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.bot-standings {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 0 48px;
+  color: $lobby-ink;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  header, .standings-choice, .standings-tools, .standings-metric, .standings-scope, .standing-player {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  header div, .standings-choice div { flex: 1; }
+  header > img { flex: none; object-fit: contain; }
+  .standings-back {
+    justify-self: start;
+    color: $forest;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 6px 0;
+    @include focus-ring;
+    &:hover { text-decoration: underline; }
+  }
+  h1, h2, p { margin: 0; }
+  h1, h2 {
+    font: 900 #{$fs-6xl}/1.15 $font-sans;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  h2 { font-size: $fs-2xl; }
+  p { line-height: 1.45; font-size: $fs-base; }
+  .world-place {
+    text-align: center;
+    line-height: 1.2;
+    color: $forest;
+    font-size: $fs-md;
+    span {
+      display: block;
+      font-size: $fs-5xl;
+      font-weight: 900;
+    }
+  }
+
+  .standings-choice {
+    &[hidden] { display: none; }
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: $lobby-pill;
+    div { flex-basis: 300px; }
+    label { font-size: $fs-md; font-weight: 800; }
+    select { display: block; margin-top: 4px; width: 178px; }
+    .button { white-space: normal; min-height: 42px; }
+  }
+  select, input {
+    border: 1.5px solid $lobby-hover-line;
+    color: $forest;
+    border-radius: 12px;
+    background: $white;
+    padding: 8px 10px;
+    min-height: 42px;
+    font: 700 #{$fs-lg} $font-sans;
+    @include focus-ring;
+  }
+  button:not(.button) {
+    @include focus-ring;
+    font: 800 #{$fs-base} $font-sans;
+    cursor: pointer;
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 12px;
+    border: 0;
+    color: $forest;
+    background: transparent;
+    &:disabled { opacity: .55; cursor: default; }
+    &:hover:enabled { background: $lobby-pill; }
+  }
+  .standings-metric {
+    margin-top: 4px;
+    border-bottom: 2px solid $lobby-line-strong;
+    gap: 4px;
+    button {
+      font-size: $fs-xl;
+      margin-bottom: -2px;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 3px solid transparent;
+      &[aria-pressed=true] { border-bottom-color: $forest; }
+    }
+  }
+  .standings-tools { flex-wrap: wrap; justify-content: space-between; }
+  .standings-scope {
+    background: $lobby-track;
+    border-radius: 15px;
+    gap: 0;
+    padding: 3px;
+    button[aria-pressed=true] {
+      background: $forest;
+      color: $white;
+    }
+  }
+  .standings-help { font-size: $fs-md; color: $moss-700; margin-top: -5px; }
+  table, .standings-empty {
+    background: $white;
+    border: 1.5px solid $lobby-line;
+    border-radius: 18px;
+    box-shadow: 0 3px 0 $lobby-line;
+  }
+  .standings-empty { padding: 32px 16px; text-align: center; }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+  th, td {
+    padding: 10px 16px;
+    font-weight: 800;
+    &:last-child { text-align: right; padding-right: 24px; width: 15%; }
+    &:first-child { text-align: center; width: 10%; }
+  }
+  thead { background: $forest; color: $white; font-size: $fs-md; }
+  tbody {
+    font-size: $fs-lg;
+    tr + tr > * { border-top: 1px solid $lobby-line; }
+    .mine { background: $lobby-selected; }
+    td span {
+      display: inline-grid;
+      place-items: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+    .first { background: $gold-300; box-shadow: 0 2px 0 $gold-500; font-weight: 900; }
+  }
+  .standing-player {
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 40px;
+    img { border-radius: 3px; box-shadow: 0 0 0 1px $lobby-line; }
+    span { overflow-wrap: anywhere; }
+    small { font-weight: 900; color: $moss-700; }
+    button {
+      margin-left: auto;
+      background: $lobby-tile;
+      font-size: $fs-md;
+    }
+  }
+
+  @include down(md) {
+    gap: 12px;
+    header { gap: 10px; flex-wrap: wrap; }
+    header > img { width: 52px; height: 52px; }
+    h1 { font-size: $fs-4xl; }
+    .world-place {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      span { font-size: $fs-3xl; }
+    }
+    button.standings-edit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      background: $lobby-pill;
+      span { flex: none; }
+    }
+    .standings-choice { padding: 16px; gap: 12px; }
+    .standings-choice label, .standings-choice select, .button, input { width: 100%; }
+    .standings-tools { gap: 10px; }
+    .standings-metric, .standings-scope {
+      width: 100%;
+      button { flex: 1; padding: 8px 4px; font-size: $fs-md; }
+    }
+    .standing-player {
+      gap: 6px;
+      button { margin-left: 0; min-height: 36px; padding: 5px 10px; }
+      img { width: 21px; height: 14px; }
+    }
+    th, td {
+      padding: 10px 5px;
+      font-size: $fs-md;
+      &:last-child { padding-right: 10px; }
+    }
+  }
+}

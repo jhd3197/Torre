@@ -4,7 +4,7 @@
 import '../styles/_story.scss';
 import '../styles/_lesson-screen.scss';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { chapterBoss, chapterById, STORY_CHAPTERS, type StoryChapter } from '../data/story';
 import {
@@ -29,6 +29,7 @@ import { useProfile } from '../hooks/useProfile';
 import { PathTrail, SceneryItem, useReveal, useWidth } from '../components/story/Scenery';
 import { StorySidebar, type StoryTotals } from '../components/story/Sidebar';
 import { Glyph } from '../components/Glyph';
+export { StoryCheckPage } from '../components/story/StoryCheck';
 
 /** Rated puzzles needed before the skip-ahead offer trusts the puzzle rating. */
 const PLACEMENT_MIN_RATED = 10;
@@ -52,7 +53,7 @@ const starsCache = new Map<string, number>();
 
 function useLessonStars(catalog: LessonCatalog | null): Record<string, number> {
   const [stars, setStars] = useState<Record<string, number>>({});
-  const wanted = (catalog?.lessons ?? []).filter(l => l.completed).map(l => l.slug).join(',');
+  const wanted = (catalog?.lessons ?? []).filter(l => l.completed && !l.skipped).map(l => l.slug).join(',');
   useEffect(() => {
     const slugs = wanted ? wanted.split(',') : [];
     const collect = () => Object.fromEntries(slugs.map(s => [s, starsCache.get(s) ?? 0]));
@@ -68,12 +69,22 @@ function useLessonStars(catalog: LessonCatalog | null): Record<string, number> {
   return stars;
 }
 
+function jumpToNext(page: HTMLElement | null) {
+  const target = page?.querySelector<HTMLAnchorElement>('a.trail-node.current');
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView?.({ block: 'center' });
+}
+
 export function StoryPage() {
   const { t } = useTranslation('story');
   const { catalog, error } = useCatalog();
   const lessonStars = useLessonStars(catalog);
   const profile = useProfile();
   const page = useRef<HTMLElement>(null);
+  const location = useLocation();
+  useEffect(() => {
+    if (catalog && location.state?.jumpToNext) jumpToNext(page.current);
+  }, [catalog, location]);
   const [offer, setOffer] = useState<{ rating: number; through: number } | null>(null);
   useReveal(page, [catalog, lessonStars]);
   // Arriving at the map always clears a stale lesson-focus flag.
@@ -103,10 +114,11 @@ export function StoryPage() {
   if (!catalog) return <p className="lessons-empty" role="status">{t('page.loading')}</p>;
   const botStars = loadStars();
   const storyLessons = catalog.lessons.filter(l => STORY_CHAPTERS.some(c => c.category === l.category));
+  const canSkipBasics = storyLessons.filter(l => l.category === 'basics').slice(0, 8).some(l => !l.completed);
   const hasNext = STORY_CHAPTERS.some((chapter, i) => chapterUnlocked(i, STORY_CHAPTERS, botStars)
     && chapterNodes(chapter, storyLessons.filter(l => l.category === chapter.category), botStars).some(node => !node.done));
   const totals: StoryTotals = {
-    lessonsDone: storyLessons.filter(l => l.completed).length, lessons: storyLessons.length,
+    lessonsDone: storyLessons.filter(l => l.completed && !l.skipped).length, lessons: storyLessons.length,
     stars: Object.values(lessonStars).reduce((sum, n) => sum + n, 0) + STORY_CHAPTERS.reduce((sum, c) => sum + bossStars(c, botStars), 0),
     chaptersDone: STORY_CHAPTERS.filter(c => chapterNodes(c, catalog.lessons.filter(l => l.category === c.category), botStars).every(n => n.done)).length,
     chapters: STORY_CHAPTERS.length,
@@ -124,11 +136,7 @@ export function StoryPage() {
           <div className="story-hero-text">
             <h1 className="story-hero-title">{t('page.title')}</h1>
             <p>{t('page.lead')}</p>
-            {hasNext && <button type="button" className="text-button story-jump" onClick={() => {
-              const target = page.current?.querySelector<HTMLAnchorElement>('a.trail-node.current');
-              target?.focus({ preventScroll: true });
-              target?.scrollIntoView?.({ block: 'center' });
-            }}>{t('page.jump')}</button>}
+            {hasNext && <button type="button" className="text-button story-jump" onClick={() => jumpToNext(page.current)}>{t('page.jump')}</button>}
           </div>
           <div className="story-hero-art" aria-hidden="true">
             <img className="hero-cloud a" src={STORY_ART.cloud} alt="" />
@@ -137,6 +145,16 @@ export function StoryPage() {
             <img className="hero-rook" src={STORY_ART.hero} alt="" />
           </div>
         </header>
+        <div className="story-check-offer">
+          <img src="art/mascot/magnify.webp" width="64" height="64" alt="" />
+          <div>
+            <strong>{profile?.placement
+              ? t('check.level', { level: t(`check.${profile.placement.band}`), ...profile.placement })
+              : t(canSkipBasics ? 'check.title' : 'check.review')}</strong>
+            <p>{t(profile?.placement ? 'check.private' : canSkipBasics ? 'check.intro' : 'check.reviewIntro')}</p>
+          </div>
+          <Link className="button squishy" to="/story/placement">{t(profile?.placement ? 'check.again' : 'check.start')}</Link>
+        </div>
         {STORY_CHAPTERS.map((chapter, index) => (
           <ChapterPath key={chapter.id} chapter={chapter} index={index}
             lessons={catalog.lessons.filter(l => l.category === chapter.category)}
@@ -231,7 +249,8 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
     : node.kind === 'gauntlet' ? t('node.gauntlet')
     : t('node.boss', { name: boss?.name ?? chapter.bossBotId });
   const step = resumeStep(node.lesson);
-  const meta = step ? t('node.resumeStep', { step, total: node.lesson!.steps })
+  const meta = node.lesson?.skipped ? t('check.known')
+    : step ? t('node.resumeStep', { step, total: node.lesson!.steps })
     : node.kind === 'lesson' ? t('node.minutes', { count: node.lesson!.minutes })
     : node.kind === 'gauntlet' ? t('node.puzzles', { count: GAUNTLET_SIZE })
     : boss ? t('node.rated', { elo: boss.elo }) : '';
@@ -241,13 +260,13 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
       <span className="trail-number">{node.kind === 'boss' ? <Glyph name="star" /> : number}</span>
       <span className="trail-circle">
         <img src={art} alt="" width="58" height="58" />
-        {state === 'done' && <span className="trail-badge done" aria-hidden="true"><Glyph name="check" /></span>}
+        {state === 'done' && !node.lesson?.skipped && <span className="trail-badge done" aria-hidden="true"><Glyph name="check" /></span>}
         {state === 'locked' && <img className="trail-badge" src="art/ui3d/locked.webp" alt="" width="22" height="22" />}
       </span>
       <span className="trail-label">
         <strong>{title}</strong>
-        {meta && <span className="trail-meta">{node.kind === 'lesson' && !step && <ClockIcon />}{meta}</span>}
-        {shown !== undefined && <Stars count={shown} size={16} label={t('node.stars', { stars: shown })} />}
+        {meta && <span className="trail-meta">{node.kind === 'lesson' && !node.lesson?.skipped && !step && <ClockIcon />}{meta}</span>}
+        {shown !== undefined && !node.lesson?.skipped && <Stars count={shown} size={16} label={t('node.stars', { stars: shown })} />}
       </span>
       {state === 'current' && <span className="trail-start">{t(step ? 'node.resume' : 'node.start')}</span>}
     </>

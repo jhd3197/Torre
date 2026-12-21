@@ -8,6 +8,28 @@
   "lead": "Aprende ajedrez paso a paso. Cada capítulo termina con un desafío de problemas y un jefe para vencer. ¡Gana, y el siguiente se abre!",
   "library": "¿Solo quieres explorar? <library>Abre la biblioteca de lecciones</library>."
  },
+ "check": {
+  "title": "¿Ya conoces las reglas básicas?",
+  "review": "¿Qué tanto dominas las reglas básicas?",
+  "reviewIntro": "Juega ocho posiciones para conocer tu nivel de Historia. Conservarás tu progreso.",
+  "intro": "Prueba ocho posiciones. Si resuelves una al primer intento y sin pistas, podrás saltarte esa lección.",
+  "start": "Medir mi nivel",
+  "again": "Volver a intentarlo",
+  "pass": "Practicar más tarde",
+  "level": "Nivel de Historia · {{level}} · {{score}}/{{total}}",
+  "private": "Tu nivel es privado. Puedes repetir la prueba o volver a las lecciones que te saltaste.",
+  "starter": "Conociendo las piezas",
+  "learning": "Descubriendo tácticas",
+  "ready": "Bases sólidas",
+  "score": "Resolviste {{score}} de {{total}} al primer intento y sin pistas. Tu nivel de Historia es privado y no afecta a tu Elo.",
+    "encourage": "Sigue las lecciones a tu ritmo. Rooky te enseñará cada jugada y podrás pedir pistas cuando las necesites.",
+  "canSkip": "Lecciones que puedes saltarte",
+  "replay": "Puedes volver cuando quieras para ganar las estrellas y los puntos de experiencia.",
+  "next": "Siguiente lección recomendada · {{title}}",
+  "skip_one": "Saltar 1 lección",
+  "skip_other": "Saltar {{count}} lecciones",
+  "known": "Saltada · Disponible"
+ },
  "chapter": {
   "lockedLabel": "Capítulo {{number}}, bloqueado",
   "kicker": "Capítulo {{number}}",

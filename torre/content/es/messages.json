@@ -12,6 +12,8 @@
  "No chess moves were found. Paste PGN headers and move notation.": "No se encontraron jugadas de ajedrez. Pega las cabeceras del PGN y la notación de las jugadas.",
  "Stockfish is not installed.": "Stockfish no está instalado.",
  "Lesson not found.": "Lección no encontrada.",
+ "The Story check is unavailable.": "La prueba de nivel de Historia no está disponible.",
+ "Report one result for every Story position.": "Envía un resultado por cada posición de la prueba de Historia.",
  "Puzzle not found.": "Problema no encontrado.",
  "Game not found.": "Partida no encontrada.",
  "Not found": "No encontrado",

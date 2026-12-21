@@ -221,6 +221,53 @@ def puzzles_attempt(req):
     return {**result, 'improved': achievements.improvements(before, appdata.award_counts(), req.lang)}
 
 
+def _first_moves():
+    loaded, _ = lessons.load_all()
+    basics = [lesson for lesson in loaded.values() if lesson['category'] == 'basics']
+    check = basics[:story.PLACEMENT_SIZE]
+    if len(check) != story.PLACEMENT_SIZE or not all(lessons.placement_exercise(l) for l in check):
+        raise Unavailable('The Story check is unavailable.')
+    return basics, check
+
+
+@ROUTES.get('/api/story/placement')
+def story_check(req):
+    # Unlike the library check, every run covers exactly the same skills. Nothing
+    # writes to a generated lesson or reuses a previous run's best answers.
+    _, check = _first_moves()
+    exercises = []
+    for lesson in check:
+        localized = lessons.localize(lesson, req.lang)
+        step = lessons.placement_exercise(localized)
+        # The normal lesson narration can give the solution away.
+        step.pop('narration', None)
+        exercises.append({'slug': localized['slug'], 'title': localized['title'], 'step': step})
+    return {'exercises': exercises}
+
+
+@ROUTES.post('/api/story/placement')
+def story_result(req):
+    # Each value says whether this exercise was solved on the first try unaided.
+    # This is self-assessment only. The ordinary skip action is a separate choice.
+    basics, check = _first_moves()
+    results = req.payload.get('results')
+    if (not isinstance(results, dict) or results.keys() != {lesson['slug'] for lesson in check}
+            or not all(isinstance(clean, bool) for clean in results.values())):
+        raise BadRequest('Report one result for every Story position.')
+    score = sum(results.values())
+    with lessons.LOCK:
+        progress = lessons.load_state(appdata.DATA_DIR / 'lessons.json')['lessons']
+        profile_path = appdata.DATA_DIR / 'profile.json'
+        profile = story.load_profile(profile_path)
+        profile['storyScore'] = score
+        story.save_profile(profile_path, profile)
+    remaining = [lesson for lesson in basics if not progress.get(lesson['slug'], {}).get('completed')]
+    eligible = [lesson['slug'] for lesson in remaining if results.get(lesson['slug'])]
+    upcoming = next((lesson for lesson in remaining if lesson['slug'] not in eligible), None)
+    return {'placement': story.placement(score), 'eligible': eligible,
+            'next': lessons.localize(upcoming, req.lang)['title'] if upcoming else None}
+
+
 @ROUTES.get('/api/lessons')
 def lessons_catalog(req):
     with lessons.LOCK:

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from torre.server import appdata, studio
+from torre.server import api_board, appdata, studio
 from torre.server.routes import BadRequest, Request
 
 
@@ -120,3 +120,30 @@ class GameLibraryTests(unittest.TestCase):
                        {'result': 'unknown'}, {'q': []}, {'bot': []}, {'bot': 'x' * 65}):
             with self.subTest(params=params), self.assertRaises(BadRequest):
                 page(**params)
+
+    def test_bot_form_uses_only_recent_standard_games_across_the_library(self):
+        game = {'date': '2026.08.01', 'user_color': 'black', 'result': '0-1', 'bot_id': 'toby-bright',
+                'moves': ['e2e4', 'e7e5', 'g1f3', 'b8c6'], 'elo': 450}
+        rows = [
+            {}, {'elo': 380}, {'result': '1/2-1/2'}, {'bot_id': 'sf18', 'result': '1-0', 'elo': None},
+            {'bot_id': 'coach-rooky'}, {'coached': True}, {'resigned': True}, {'initialFen': 'custom'},
+            {'phase_elo': {'opening': 1000}}, {'user_color': None},
+        ]
+        (appdata.DATA_DIR / 'played.jsonl').write_text(''.join(
+            json.dumps({**game, **row, 'id': f'bot-{i}'}) + '\n' for i, row in enumerate(rows)), encoding='utf-8')
+        data = page(limit=1)
+        self.assertEqual(data['games'][0]['id'], 27)  # The latest import hides all the bot games.
+        self.assertEqual(data['overview']['bot_form'], [
+            {'result': 'loss', 'elo': None}, {'result': 'draw', 'elo': 450}, {'result': 'win', 'elo': 380},
+        ])
+
+    def test_stockfish_level_and_practice_are_saved_separately_from_elo(self):
+        payload = {'gameId': 'practice', 'botId': 'sf18', 'level': 1, 'moves': ['f2f3', 'e7e5', 'g2g4', 'd8h4'],
+                   'playerColor': 'white', 'result': '0-1', 'coached': True}
+        self.assertTrue(api_board.record_played(payload))
+        saved = appdata.game_record('practice')
+        self.assertEqual((saved['level'], saved['coached'], saved['elo']), (1, True, None))
+        self.assertEqual(page()['overview']['bot_form'], [])
+        self.assertTrue(api_board.record_played({**payload, 'gameId': 'normal', 'coached': False}))
+        self.assertIs(appdata.game_record('normal')['coached'], False)
+        self.assertEqual(page()['overview']['bot_form'], [{'result': 'loss', 'elo': None}])

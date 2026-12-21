@@ -25,6 +25,12 @@ def fixture():
 
 
 class LevelTests(unittest.TestCase):
+    def test_private_story_levels(self):
+        for score, band in enumerate(['starter'] * 3 + ['learning'] * 4 + ['ready'] * 2):
+            self.assertEqual(story.placement(score), {'score': score, 'total': 8, 'band': band})
+        for invalid in (None, True, -1, 9, '4'):
+            self.assertIsNone(story.placement(invalid))
+
     def test_level_curve_costs_100_more_each_level(self):
         for xp, expected in ((0, 1), (99, 1), (100, 2), (299, 2), (300, 3), (599, 3), (600, 4), (1000, 5)):
             with self.subTest(xp=xp):
@@ -317,6 +323,53 @@ class ServerTests(unittest.TestCase):
         lesson = self.get("/api/lessons/scholars-mate")
         self.post("/api/lessons/progress", {"slug": "scholars-mate", "step": len(lesson["steps"])})
         self.assertEqual(self.get("/api/lessons/scholars-mate")["stars"], 1)
+
+    def test_story_check_is_private_and_skips_only_on_request(self):
+        from urllib.error import HTTPError
+        check = "/api/story/placement"
+        exercises = self.get(check)["exercises"]
+        slugs = [e["slug"] for e in exercises]
+        self.assertEqual(slugs, ["the-rook", "the-bishop", "the-queen", "the-knight", "the-king",
+                                 "the-pawn", "check-and-checkmate", "stalemate"])
+        self.assertTrue(all(e["step"]["kind"] == "play" and "narration" not in e["step"] for e in exercises))
+        self.assertEqual(len(exercises[-1]["step"]["moves"]), 3)  # mate in two
+        self.assertTrue(exercises[-1]["step"]["mate"])
+
+        # A finished lesson and one in progress must both survive the check.
+        profile = self.get("/api/profile")
+        rook = self.get("/api/lessons/the-rook")
+        self.post("/api/lessons/progress", {"slug": "the-rook", "step": len(rook["steps"])})
+        self.post("/api/lessons/progress", {"slug": "the-knight", "step": 2})
+        solved = dict.fromkeys(slugs, True)
+        for invalid in ({}, {**solved, "extra": True}, {**solved, "the-rook": 1}):
+            with self.assertRaises(HTTPError) as bad:
+                self.post(check, {"results": invalid})
+            self.assertEqual(bad.exception.code, 400)
+        self.assertEqual(self.get("/api/profile"), profile)
+
+        result = self.post(check, {"results": {**solved, "the-knight": False}})
+        self.assertEqual(result["placement"], {"score": 7, "total": 8, "band": "ready"})
+        self.assertEqual(self.get("/api/profile"), {**profile, "placement": result["placement"]})
+        self.assertEqual(result["eligible"], [s for s in slugs if s not in ("the-rook", "the-knight")])
+        self.assertEqual(result["next"], "The knight")
+        self.assertIsNone(self.get("/api/lessons/the-bishop")["completed"])
+        self.post("/api/lessons/skip", {"slugs": result["eligible"]})
+        self.assertEqual(self.get("/api/lessons/the-rook")["stars"], 1)
+        self.assertEqual(self.get("/api/lessons/the-knight")["step"], 2)
+        bishop = self.get("/api/lessons/the-bishop")
+        self.assertTrue(bishop["skipped"])
+        self.assertEqual(bishop["stars"], 0)
+        self.assertEqual(self.get("/api/profile")["xp"], profile["xp"])
+
+        # A subsequent clean check sees all eight again and offers only missing lessons.
+        self.assertEqual(self.get(check)["exercises"], exercises)
+        second = self.post(check, {"results": solved})
+        self.assertEqual(second["eligible"], ["the-knight"])
+        self.assertEqual(second["next"], "Castling")
+        third = self.post(check, {"results": dict.fromkeys(slugs, False)})
+        self.assertEqual(third["eligible"], [])
+        self.assertEqual(self.get("/api/profile")["placement"]["band"], "starter")
+        self.assertTrue(self.get("/api/lessons/the-bishop")["skipped"])
 
 
 if __name__ == "__main__":

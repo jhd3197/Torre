@@ -1,4 +1,6 @@
-"""Bot quirks: a character bot plays like its description says, not only at its rating.
+"""Bot quirks and beginner play for characters in the studio.
+
+At the beginner end, choose directly from the board (beginner_choice). Beyond that:
 
 The engine picks a move at the bot's strength (engine_service.bot_choice); a bot with a declared
 quirk (Pip pushes his pawns two squares, Kwame Jr. loves his knights, Mila mirrors your moves,
@@ -132,6 +134,75 @@ def candidates(board, style):
     if quirk is None:
         return []
     return [move for move in board.legal_moves if fits(board, move, quirk)]
+
+
+# Stockfish's weakest level and even its eighth-best line can spot a whole combination.
+# Through 500, a character only looks at the move in front of it. Above 500 the same
+# simple choices taper off linearly, reaching the usual engine at 850. The curve is
+# fixed by the selected strength alone. There is no input from the player's results.
+BEGINNER_ONLY = 500
+ENGINE_ONLY = 850
+
+
+def _beginner_weight(board, move, attention):
+    """Visible reasons to play a move. No search for the opponent's best reply."""
+    piece = board.piece_type_at(move.from_square)
+    captured = chess.PAWN if board.is_en_passant(move) else board.piece_type_at(move.to_square)
+    gain = scoring.PIECE_VALUES.get(captured, 0)
+    weight = 1.0
+    if move.promotion:
+        return 24 if move.promotion == chess.QUEEN else 0.1
+    if board.is_castling(move):
+        return 8
+    if piece == chess.KING and board.fullmove_number <= 10:
+        weight *= 0.25
+    if move.to_square in (chess.D4, chess.D5, chess.E4, chess.E5):
+        weight += 2
+    if piece in (chess.KNIGHT, chess.BISHOP) and _rank_for(board, move.from_square) == 0:
+        weight += 2
+    if board.gives_check(move):
+        weight += 2
+    if gain:
+        weight += gain * (1 + 4 * attention)
+        if board.move_stack and board.peek().to_square == move.to_square:
+            weight *= 2  # Taking back is easier to notice than a capture elsewhere.
+    if len(board.move_stack) >= 2:
+        previous = board.move_stack[-2]
+        if move.from_square == previous.to_square and move.to_square == previous.from_square:
+            weight *= 0.2
+    # Beginners notice a direct attack on the destination more often as they improve.
+    # On a deliberate slip they forget to check whether the piece can be taken.
+    if gain < scoring.PIECE_VALUES[piece] and board.is_attacked_by(not board.turn, move.to_square):
+        weight /= 1 + 10 * attention
+    return weight
+
+
+def beginner_choice(board, elo, slip, style=None, rng=random):
+    """Return (move, slipped, styled), or None to use the normal engine and style."""
+    if elo >= ENGINE_ONLY:
+        return None
+    if elo > BEGINNER_ONLY and rng.random() < (elo - BEGINNER_ONLY) / (ENGINE_ONLY - BEGINNER_ONLY):
+        return None
+    moves = list(board.legal_moves)
+    if not moves:
+        return None
+    if len(moves) == 1:
+        return moves[0], False, False
+    slipped = rng.random() < slip
+    preferred = []
+    if style and not slipped:
+        book = _opening_move(board, style)
+        if book in moves:
+            return book, False, True
+        chance = style.get('chance')
+        if chance is None:
+            chance = DEFAULT_CHANCE.get(style.get('quirk'), QUIRK_CHANCE)
+        if style.get('quirk') and rng.random() < chance:
+            preferred = candidates(board, style)
+    pool = preferred or moves
+    attention = 0 if slipped else max(0.1, min(1, (elo - 250) / 500))
+    weights = [_beginner_weight(board, move, attention) for move in pool]
+    return rng.choices(pool, weights=weights)[0], slipped, bool(preferred)
 
 
 def choose(engine_move, scores, fitting, elo):

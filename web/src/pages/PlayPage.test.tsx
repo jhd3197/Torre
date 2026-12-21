@@ -21,15 +21,66 @@ test('/play without a saved game opens the bot lobby', async () => {
   expect(await screen.findByRole('region', { name: 'Choose a chess bot' })).toBeInTheDocument();
 });
 
-test('starting a game from the lobby saves it and opens /play', async () => {
+test('starting a Stockfish game defaults to level one, with a practice alternative', async () => {
   fakeServer();
   const { location } = renderAt('/play/bots/engines');
   fireEvent.click(botCard(await screen.findByText('Stockfish 18', { selector: '.bot-card strong' })));
+  expect(screen.getByText(/Even level 1/)).toBeInTheDocument();
+  expect(screen.getByText('Practice with Rooky')).toHaveAttribute('href', '/play/bots/always?bot=coach-rooky');
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
   fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
-  expect(loadPlay()).toMatchObject({ moves: [], playerColor: 'black', level: 4, result: null });
+  expect(loadPlay()).toMatchObject({ moves: [], playerColor: 'black', level: 1, result: null });
   expect(loadPlay()?.botId).toBeUndefined();
+});
+
+test('a new player sees an untimed beginner choice without a fictional rating', async () => {
+  fakeServer();
+  const { location } = renderAt('/play/bots');
+  expect(await screen.findByText(/A gentle warm-up/)).toBeVisible();
+  expect(screen.getByText('Check my level')).toHaveAttribute('href', '/story/placement');
+  expect(screen.queryByText('Your exact level')).toBeNull();
+  fireEvent.click(screen.getByText('Try Toby Bright'));
+  await waitFor(() => expect(location().pathname).toBe('/play/bots/schoolyard'));
+  expect(loadPlay()).toBeNull();
+  fireEvent.click(await screen.findByText('Start game', { selector: 'button' }));
+  await waitFor(() => expect(loadPlay()).toMatchObject({ botId: 'toby-bright', elo: 450 }));
+});
+
+test('the lobby reads Story placement without displaying a personal bot rating', async () => {
+  const server = fakeServer();
+  server.on('api/profile', () => ({ placement: { score: 2, total: 8, band: 'starter' } }));
+  renderAt('/play/bots');
+  expect(await screen.findByText(/based on your Story challenge/)).toBeVisible();
+  expect(screen.queryByText('Check my level')).toBeNull();
+  expect(document.querySelector('.suggested-game strong')).toHaveTextContent(/· 350$/);
+  expect(screen.queryByText('Your exact level')).toBeNull();
+});
+
+test('a Stockfish loss saves the level and offers coached practice without replacing the game', async () => {
+  const server = serveMoves();
+  savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }], playerColor: 'white', level: 10,
+    result: '0-1', resigned: true });
+  renderAt('/play');
+  const practice = await screen.findByText('Practice with Rooky');
+  expect(server.calls.find(c => c.path === 'api/played')?.body).toMatchObject({ level: 10, botId: 'sf18' });
+  fireEvent.click(practice);
+  expect(await screen.findByText(/Rooky offers hints/)).toBeVisible();
+  expect(loadPlay()).toMatchObject({ level: 10, result: '0-1' });
+});
+
+test('on phones a Stockfish loss leads to a gentle match or coached practice in the setup sheet', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const server = fakeServer();
+  server.on('api/games', () => ({ games: [], engine: true, overview: {
+    rated: [], form: [], counts: { win: 0, draw: 0, loss: 1 }, bot_form: [{ result: 'loss', elo: null }],
+  } }));
+  renderAt('/play/bots');
+  expect(await screen.findByText(/Try a fresh start/)).toBeVisible();
+  fireEvent.click(screen.getByText('Practice with Rooky'));
+  expect(await screen.findByText(/Rooky offers hints/)).toBeVisible();
+  fireEvent.click(screen.getByText('Start game', { selector: 'button' }));
+  await waitFor(() => expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 350 }));
 });
 
 test('before your first move you can leave the game, and it does not count', async () => {
@@ -306,7 +357,7 @@ test('mid-game, Rooky speaks up unasked when it has a big threat', async () => {
   expect(await screen.findByText('Careful: I have a threat. Can you spot it before you move?')).toBeInTheDocument();
 });
 
-test('Rooky is the one coach: its card starts a coached game at your rating; other bots have no coach option', async () => {
+test('Rooky is the one coach: its card starts a coached game at the suggested strength', async () => {
   fakeServer();
   const { location } = renderAt('/play/bots/always');
   fireEvent.click(botCard(await screen.findByText('Granny Rose', { selector: '.bot-card strong' })));
@@ -314,7 +365,7 @@ test('Rooky is the one coach: its card starts a coached game at your rating; oth
   fireEvent.click(botCard(screen.getByText('Rooky', { selector: '.bot-card strong' })));
   fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
-  expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 900 });
+  expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 450 });
 });
 
 test('the result offers your costliest mistake again, as a practice game with the coach', async () => {

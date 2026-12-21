@@ -13,9 +13,11 @@ import { Segments } from '../Segments';
 import { BotPlayPanel, starsKey } from './BotPlayPanel';
 import { Flag } from './Flag';
 import { Glyph } from '../Glyph';
+import { BotLeaderboardLink } from './BotLeaderboardLink';
+import { SuggestedGame, type BotPick } from './SuggestedGame';
+import type { BotSuggestion } from '../../lib/botSuggestion';
 
 type Sort = 'near' | 'easy';
-interface Pick { bot: Bot; collection: BotCollection }
 
 /** How hard a bot is for you, from the gap between its rating and yours. */
 function difficulty(elo: number, yours: number | null): 'easy' | 'fair' | 'hard' | 'boss' | null {
@@ -26,18 +28,21 @@ function difficulty(elo: number, yours: number | null): 'easy' | 'fair' | 'hard'
 
 const ORDER: Record<BotCollection['kind'], number> = { season: 0, core: 1, theme: 2, country: 3 };
 
-export function PhoneLobby({ collections, rating, savedLabel }: { collections: BotCollection[]; rating: number | null; savedLabel: string | null }) {
+export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, coach }: {
+  collections: BotCollection[]; rating: number | null; savedLabel: string | null;
+  suggestion: BotSuggestion; pick: BotPick; coach: BotPick;
+}) {
   const { t } = useTranslation('play');
   const navigate = useNavigate();
   const [chip, setChip] = useState('all');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('near');
-  const [picked, setPicked] = useState<Pick | null>(null);
-  const [level, setLevel] = useState(4);
+  const [picked, setPicked] = useState<BotPick | null>(null);
+  const [level, setLevel] = useState(1);
   const stars = loadStars();
   const progress = loadEvents();
-  const target = rating ?? 1180;
-  const ratingOf = (bot: Bot) => bot.coach ? coachRating(rating) : bot.elo;
+  const { target, reason } = suggestion;
+  const ratingOf = (bot: Bot) => bot.coach ? coachRating(target) : bot.elo;
 
   // Events that are on (or about to be) come first, then the always-on sets, the themes and the countries.
   const chips = useMemo(() => collections
@@ -47,7 +52,7 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
   const collection = chips.find(c => c.id === chip);
 
   // Everyone, each once, from where they live; or the chosen collection's own.
-  const pool: Pick[] = useMemo(() => collection
+  const pool: BotPick[] = useMemo(() => collection
     ? collection.bots.map(bot => ({ bot, collection }))
     : collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.kind === 'core')
       .flatMap(c => c.bots.filter(b => !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c })))
@@ -58,7 +63,7 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
       ? Math.abs(ratingOf(a.bot) - target) - Math.abs(ratingOf(b.bot) - target)
       : ratingOf(a.bot) - ratingOf(b.bot));
 
-  const beaten = ({ bot, collection: c }: Pick) => c.kind === 'season' ? isKept(c.id, bot.id, progress) : (stars[starsKey(bot, level, c)] ?? 0) >= 3;
+  const beaten = ({ bot, collection: c }: BotPick) => c.kind === 'season' ? isKept(c.id, bot.id, progress) : (stars[starsKey(bot, level, c)] ?? 0) >= 3;
 
   // The sheet closes with Escape, like a dialog.
   useEffect(() => {
@@ -85,7 +90,8 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
       </label>
       <div className="phone-chips" role="group" aria-label={t('phone.collections')}>
         <Link className="phone-pill" to="/play/960">{t('chess960')}</Link>
-        {[{ id: 'all', title: t('phone.all') } as Pick['collection'], ...chips].map(c => (
+        <BotLeaderboardLink />
+        {[{ id: 'all', title: t('phone.all') } as BotCollection, ...chips].map(c => (
           <button key={c.id} type="button" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>
             {c.kind === 'season' && c.status === 'live' && <i className="live-dot" />}
             {c.flag && <Flag code={c.flag} />}
@@ -93,6 +99,8 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
           </button>
         ))}
       </div>
+
+      {!q && chip === 'all' && <SuggestedGame pick={pick} coach={coach} reason={reason} onPick={setPicked} />}
 
       {event && !q && (chip === 'all' || chip === event.id) && (
         <button type="button" className="phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>
@@ -143,7 +151,7 @@ export function PhoneLobby({ collections, rating, savedLabel }: { collections: B
           <button type="button" className="phone-sheet-backdrop" aria-label={t('lobby.close')} onClick={() => setPicked(null)} />
           <div className="phone-sheet-body">
             <span className="phone-sheet-grip" aria-hidden="true" />
-            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={lockOf(picked.collection, picked.bot, progress)} level={level} onLevel={setLevel} />
+            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={lockOf(picked.collection, picked.bot, progress)} target={target} level={level} onLevel={setLevel} />
           </div>
         </div>
       )}

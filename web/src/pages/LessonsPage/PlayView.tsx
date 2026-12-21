@@ -10,6 +10,7 @@ import type { Move, PlayLine, PlayStep } from '../../types';
 import { DEMO_PLY_DELAY, REPLY_DELAY, useAutoplayStart, useSpeakThenContinue } from './cinema';
 import { hintButton, useHintLadder, whyItFails, type Rung } from './hints';
 import { StepLayout, type ScoredProps, type StepBar } from './StepLayout';
+import type { FooterAction } from './LessonChrome';
 import { moveLabel } from './text';
 
 /** Wrong tries before the coach offers the first rung of the hint ladder by itself. */
@@ -21,7 +22,7 @@ const follows = (line: Line, played: Move[]) => line.moves.length > played.lengt
 
 /** Find the lesson's moves on the board; the other side's replies play themselves. Where the
  *  step's lines part at a reply, the opponent picks one, a line not seen yet first. */
-export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps<PlayStep>) {
+export function PlayView({ step, onContinue, last, cinema, report, pass }: ScoredProps<PlayStep> & { pass?: FooterAction }) {
   const { t } = useTranslation('lessons');
   const toast = useToast();
   const lines = useMemo<Line[]>(() => [
@@ -132,7 +133,10 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
       if (verdict?.verdict === 'good') {
         // As strong as the lesson's move. On the last move that solves the step; mid-line the
         // lesson's replies only follow its own line, so the reader is asked for that move instead.
-        if (final) { setOther({ san: result.san, lesson: expected.san }); return accept({ uci, san: result.san }, live[0]); }
+        // In placement the task itself must be met. For instance, keeping
+        // a winning queen is insufficient when the prompt asks for mate.
+        if (final && !pass) { setOther({ san: result.san, lesson: expected.san }); return accept({ uci, san: result.san }, live[0]); }
+        if (pass) setMisses(m => m + 1);
         setWrong(result.san);
         setAlsoGood(true);
         return;
@@ -195,6 +199,15 @@ export function PlayView({ step, onContinue, last, cinema, report }: ScoredProps
             ...(played.length > 0 ? [{ label: t('play.startOver'), onClick: restart }] : []),
           ] };
 
+  // During a Story check, leave any exercise for practice. Avoid restarting
+  // mid-position, which would clear the miss count before the first solve.
+  if (pass && !preview) {
+    if (done) bar.secondary = [];
+    else if (!wrong) {
+      bar.primary = undefined;
+      bar.secondary = [{ ...pass, disabled: busy || replyDue }];
+    } else bar.secondary = [pass];
+  }
   const pieceShown = ladder.shown.includes('piece') && expected && !done;
   const arrowShown = ladder.shown.includes('arrow') && expected && !done;
   return (

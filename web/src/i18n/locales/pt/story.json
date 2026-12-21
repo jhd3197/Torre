@@ -8,6 +8,28 @@
   "lead": "Aprenda xadrez passo a passo. Cada capítulo termina com um desafio de problemas e um chefe para vencer. Ganhe dele, e o próximo se abre.",
   "library": "Só quer dar uma olhada? <library>Abra a biblioteca de lições</library>."
  },
+ "check": {
+  "title": "Já conhece as regras básicas?",
+  "review": "Você domina as regras básicas?",
+  "reviewIntro": "Jogue oito posições para descobrir seu nível na História. Seu progresso continua igual.",
+  "intro": "Experimente oito posições. Se resolver uma de primeira e sem dicas, você poderá pular essa lição.",
+  "start": "Ver meu nível",
+  "again": "Tentar de novo",
+  "pass": "Praticar mais tarde",
+  "level": "Nível da História · {{level}} · {{score}}/{{total}}",
+  "private": "Seu nível é privado. Você pode refazer o teste ou voltar às lições que pulou.",
+  "starter": "Conhecendo as peças",
+  "learning": "Descobrindo táticas",
+  "ready": "Base sólida",
+  "score": "Você resolveu {{score}} de {{total}} de primeira e sem dicas. Seu nível da História é privado e não altera seu rating.",
+    "encourage": "Faça as lições no seu ritmo. Rooky vai mostrar cada lance, e você pode pedir dicas quando precisar.",
+  "canSkip": "Lições que você pode pular",
+  "replay": "Volte quando quiser para ganhar as estrelas e o XP.",
+  "next": "Próxima lição sugerida · {{title}}",
+  "skip_one": "Pular 1 lição",
+  "skip_other": "Pular {{count}} lições",
+  "known": "Pulada · Disponível"
+ },
  "chapter": {
   "lockedLabel": "Capítulo {{number}}, bloqueado",
   "kicker": "Capítulo {{number}}",

@@ -85,6 +85,80 @@ $themes: (
   background: $moss-800;
 }
 
+#bot-lobby .phone-search #bot-search {
+  width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+#bot-lobby .bots-header-actions #bot-search {
+  @include down(xl) {
+    flex: 1 1 160px;
+    width: 160px;
+  }
+}
+#bot-lobby .bot-leaderboard-link {
+  flex: none;
+  white-space: nowrap;
+  align-self: stretch;
+  border-color: $lobby-line-strong;
+  border-radius: 14px;
+  color: $lobby-ink;
+  box-shadow: 0 3px 0 $lobby-line-strong;
+}
+#bot-lobby[data-setup] .bot-panel .bot-stage {
+  height: clamp(92px, 18svh, 164px);
+  aspect-ratio: auto;
+}
+.suggested-game .text-button,
+.bot-option-note a.text-button {
+  color: $forest;
+  font-size: $fs-md;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.suggested-game {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: $lobby-selected;
+  border: 1.5px solid $lobby-selected-line;
+  box-shadow: 0 3px 0 $lobby-selected-line;
+  img {
+    object-fit: contain;
+  }
+  strong {
+    font-size: $fs-xl;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 2px 0 0;
+    font-size: $fs-md;
+    font-weight: 700;
+    color: $moss-800;
+  }
+  @include down(lg) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 14px 16px;
+    img {
+      width: 56px;
+      height: 56px;
+    }
+    button {
+      grid-column: 1 / -1;
+      min-height: 44px;
+      white-space: normal;
+    }
+  }
+}
+
 // Sections and grids
 .bots-section {
   display: flex;

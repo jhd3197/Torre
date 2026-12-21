@@ -8,6 +8,28 @@
     "lead": "Learn chess step by step. Each chapter ends with a puzzle gauntlet and a boss to beat; win, and the next one opens.",
     "library": "Just want to browse? <library>Open the lesson library</library>."
   },
+  "check": {
+    "title": "Already know the basics?",
+    "review": "How well do you know the basics?",
+    "reviewIntro": "Play eight positions to find your Story level. Your progress stays the same.",
+    "intro": "Try eight positions. Each one you solve on the first try without hints lets you skip that lesson.",
+    "start": "Check my level",
+    "again": "Try again",
+    "pass": "Practice this later",
+    "level": "Story level · {{level}} · {{score}}/{{total}}",
+    "private": "Your level is private. You can replay the check or take any skipped lesson.",
+    "starter": "Learning the pieces",
+    "learning": "Spotting tactics",
+    "ready": "Strong fundamentals",
+    "score": "You solved {{score}} of {{total}} on your first try without hints. Your Story level is private and doesn’t affect your chess ratings.",
+    "encourage": "Take the lessons at your own pace. Rooky will show you each move, and you can use hints whenever you need them.",
+    "canSkip": "Lessons you can skip",
+    "replay": "You can come back for the stars and XP anytime.",
+    "next": "Recommended next lesson · {{title}}",
+    "skip_one": "Skip 1 lesson",
+    "skip_other": "Skip {{count}} lessons",
+    "known": "Skipped · Play anytime"
+  },
   "chapter": {
     "lockedLabel": "Chapter {{number}}, locked",
     "kicker": "Chapter {{number}}",

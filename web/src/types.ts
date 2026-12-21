@@ -447,7 +447,8 @@ export interface Streak {
   freezes?: number;
 }
 /** GET /api/profile — lifetime XP and the level derived from it. */
-export interface Profile { xp: number; level: number; xpIntoLevel: number; xpForLevel: number; streak: Streak }
+export interface StoryCheckResult { score: number; total: number; band: 'starter' | 'learning' | 'ready' }
+export interface Profile { xp: number; level: number; xpIntoLevel: number; xpForLevel: number; streak: Streak; placement?: StoryCheckResult }
 
 // Puzzles (puzzles.py), from the Lichess puzzle database.
 export type PuzzleGroup = 'checkmates' | 'tactics' | 'endgames';

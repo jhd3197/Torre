@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { botPicture, type Bot } from '../data/bots';
+import { botPicture, coachRating, COACH_BOT, type Bot } from '../data/bots';
 import { collectionOf, keptCount, type BotCollection } from '../data/collections';
 import { BotTile, Flag } from '../components/bots/BotTile';
 import { EventClock, daysUntil } from '../components/bots/EventClock';
@@ -14,6 +14,8 @@ import { loadStars } from '../lib/stars';
 import { loadPlay } from '../lib/storage';
 import { usePhone } from '../hooks/usePhone';
 import { PhoneLobby } from '../components/bots/PhoneLobby';
+import { BotLeaderboardLink } from '../components/bots/BotLeaderboardLink';
+import { SuggestedGame } from '../components/bots/SuggestedGame';
 
 export const collectionPath = (id: string, bot?: string) => `/play/bots/${id}${bot ? `?bot=${encodeURIComponent(bot)}` : ''}`;
 /** Beaten: won a game against it (three stars). */
@@ -27,7 +29,7 @@ export function BotsHomePage() {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
   const location = useLocation();
-  const { collections, rating } = useBotCollections();
+  const { collections, rating, suggestion } = useBotCollections();
   const [query, setQuery] = useState('');
   // Countries and collections show a couple of rows at first; Show more adds the next ones.
   const [countryCount, setCountryCount] = useState(COUNTRY_PAGE);
@@ -60,14 +62,16 @@ export function BotsHomePage() {
   // Everyone you can play, each once, from the collections they live in.
   const people = useMemo(() => collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.id === 'always')
     .flatMap(c => c.bots.filter(b => !b.coach && !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c }))), [collections]);
-  const target = rating ?? 1180;
-  const matches = people.filter(p => !beaten(stars, p.bot)).sort((a, b) => Math.abs(a.bot.elo - target) - Math.abs(b.bot.elo - target)).slice(0, 6);
+  const { target, reason } = suggestion;
+  const ranked = [...people].sort((a, b) => Math.abs(a.bot.elo - target) - Math.abs(b.bot.elo - target));
+  const matches = ranked.filter(p => !beaten(stars, p.bot)).slice(0, 6);
+  const coach = { bot: COACH_BOT, collection: core.find(c => c.id === 'always')! };
   const q = query.trim().toLowerCase();
   const results = q ? collections.flatMap(c => c.kind === 'season' ? [] : c.bots.filter(b => !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c })))
     .filter(({ bot }) => `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 36) : [];
   const date = (time: number) => new Date(time - 1).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' });
 
-  if (phone) return <PhoneLobby collections={collections} rating={rating} savedLabel={savedLabel} />;
+  if (phone) return <PhoneLobby collections={collections} rating={rating} savedLabel={savedLabel} suggestion={suggestion} pick={ranked[0]} coach={coach} />;
 
   function surprise() {
     const pool = people.filter(p => Math.abs(p.bot.elo - target) <= 200);
@@ -81,10 +85,11 @@ export function BotsHomePage() {
         <h1>{t('lobby.title')}</h1>
         <div className="bots-header-actions">
           <Link className="bots-button" to="/play/960">{t('chess960')}</Link>
+          <BotLeaderboardLink />
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
           {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>
-          <button id="train-bot" type="button" className="bots-button solid" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>
+          <button id="train-bot" type="button" className="bots-button" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>
         </div>
       </header>
 
@@ -93,11 +98,13 @@ export function BotsHomePage() {
           <div className="bots-section-head"><h2>{t('bots.home.results', { count: results.length, query: query.trim() })}</h2>
             <button type="button" className="text-button" onClick={() => setQuery('')}>{t('bots.home.clear')}</button></div>
           {results.length ? <div className="bots-grid">{results.map(({ bot, collection }) => (
-            <BotTile key={`${collection.id}-${bot.id}`} bot={bot} rating={bot.id === 'sf18' ? 'L4' : bot.elo} note={collection.title}
+            <BotTile key={`${collection.id}-${bot.id}`} bot={bot} rating={bot.id === 'sf18' ? 'L1' : bot.coach ? coachRating(target) : bot.elo} note={collection.title}
               onClick={() => navigate(collectionPath(collection.id, bot.id))} />
           ))}</div> : <p className="bots-empty"><Mascot pose="shrug" size={72} />{t('bots.home.noResults')}</p>}
         </section>
       ) : <>
+        <SuggestedGame pick={ranked[0]} coach={coach} reason={reason}
+          onPick={({ collection, bot }) => navigate(collectionPath(collection.id, bot.id), { state: { setup: true } })} />
         {hero && <EventHero event={hero} kept={keptCount(hero, progress)} date={date} onOpen={bot => navigate(collectionPath(hero.id, bot))} />}
 
         {strip.length > 0 && <div className="event-strip">{strip.map(event => {
@@ -113,12 +120,11 @@ export function BotsHomePage() {
         })}</div>}
 
         <section className="bots-section" aria-labelledby="matches-title">
-          <div className="bots-section-head"><h2 id="matches-title">{t('bots.home.matches')}</h2>
-</div>
+          <div className="bots-section-head"><h2 id="matches-title">{t('bots.home.matches')}</h2></div>
           <div className="bots-grid">{matches.map(({ bot, collection }) => {
-            const diff = bot.elo - target;
+            const diff = rating === null ? null : bot.elo - rating;
             return <BotTile key={bot.id} bot={bot} rating={bot.elo} badge={collection.title}
-              note={diff === 0 ? t('bots.home.exact') : t(diff > 0 ? 'bots.home.above' : 'bots.home.below', { count: Math.abs(diff) })}
+              note={diff === null ? bot.kind : diff === 0 ? t('bots.home.exact') : t(diff > 0 ? 'bots.home.above' : 'bots.home.below', { count: Math.abs(diff) })}
               onClick={() => navigate(collectionPath(collection.id, bot.id))} />;
           })}</div>
         </section>

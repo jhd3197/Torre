@@ -38,13 +38,14 @@ interface PanelProps {
   collection?: BotCollection;
   /** Why the bot can't be played now, if it can't. */
   lock?: 'soon' | 'ended' | null;
+  target: number;
   level: number;
   onLevel: (level: number) => void;
   /** A Venezuelan abroad: where they came from and where they live now. */
   move?: ReactNode;
 }
 
-export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: PanelProps) {
+export function BotPlayPanel({ bot, collection, lock, target, level, onLevel, move }: PanelProps) {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
   const { archive, engineAvailable } = useGameData();
@@ -64,7 +65,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
   const stars = loadStars()[starsKey(bot, level, collection)] ?? 0;
   const rival = !!bot.avatar && !bot.coach && collection?.kind !== 'season' && !bot.engineId && !bot.masterId;
   const mode = rival && choice?.id === bot.id && stars >= requiredStars[choice.mode] ? choice.mode : 'classic';
-  const elo = bot.coach ? coachRating(rating) : mode === 'adaptive' ? adaptiveRating(bot.elo, meetings(bot.id)) : bot.elo;
+  const elo = bot.coach ? coachRating(target) : mode === 'adaptive' ? adaptiveRating(bot.elo, meetings(bot.id)) : bot.elo;
   // A strength per phase needs a bot that plays at a rating: not Stockfish's skill levels, not a model.
   const phaseable = bot.id !== 'sf18' && !bot.modelId && bot.elo > 0 && playableBot;
   const phases: PhaseElo = phaseElo ?? { opening: elo, middlegame: elo, endgame: elo };
@@ -127,6 +128,7 @@ export function BotPlayPanel({ bot, collection, lock, level, onLevel, move }: Pa
           {bot.id === 'sf18' && <>
             <label className="bot-field-label">{t('lobby.engineStrength')}</label>
             <Segments className="bots-segments bot-levels">{LEVELS.map(l => <Pill key={l} active={level === l} onClick={() => onLevel(l)}>{l}</Pill>)}</Segments>
+            <p className="bot-option-note">{t('suggest.stockfish')} <Link className="text-button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }}>{t('suggest.coach')}</Link></p>
           </>}
           <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>

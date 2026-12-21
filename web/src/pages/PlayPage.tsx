@@ -166,6 +166,8 @@ export function PlayPage() {
       gameId, initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, result,
       resigned: !!game.resigned, botId: game.botId ?? 'sf18', botName: opponentName, ...(game.elo ? { elo: game.elo } : {}), ...(game.engineId ? { engineId: game.engineId } : {}),
       ...(game.modelId ? { modelId: game.modelId } : {}), ...(game.masterId ? { masterId: game.masterId } : {}),
+      ...(!game.botId || game.botId === 'sf18' ? { level: game.level } : {}),
+      ...(game.phaseElo ? { phaseElo: game.phaseElo } : {}),
       ...(game.coached ? { coached: true } : {}),
     }).then(data => { setGains(data.improved ?? []); setSavedId(gameId); void reloadGames(); }, () => { /* awards are a bonus; the game is saved locally */ });
   }, [result, game, update, rival, opponentName, reloadGames]);
@@ -526,6 +528,8 @@ function ResultDialog({ open, onClose, game, result, bot, botName, termination, 
         </>}
         {outcome === 'draw' && termination && <DrawRule termination={termination} onNavigate={onClose} />}
         <p className="result-coach"><Mascot pose={coach.pose} size={44} /><span>{coach.line}</span></p>
+        {outcome === 'loss' && !game.coached &&
+          <Link className="button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }} onClick={onClose}>{t('suggest.coach')}</Link>}
         {improved && <p className="result-best">{t('result.newBest', { name: botName })}</p>}
         {kept && <p className="result-best result-kept">{kept.crest
           ? t('result.eventCrest', { title: eventTitle(kept.event) })

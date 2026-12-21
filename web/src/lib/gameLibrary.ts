@@ -6,11 +6,13 @@ export const FIRST_PAGE = 6;
 
 export type GameResult = 'win' | 'loss' | 'draw';
 export type GameFilter = 'all' | GameResult;
+export interface BotResult { result: GameResult; elo: number | null }
 
 export interface ArchiveOverview {
   counts: Record<GameResult, number>;
   form: GameSummary[];
   rated: GameSummary[];
+  bot_form?: BotResult[];
 }
 
 export interface GamePage {
@@ -67,5 +69,5 @@ export function overviewOf(page: GamePage) {
   const total = page.total ?? games.length;
   if (overview) return { ...overview, total, revision };
   const form = games.filter(resultOf).slice(0, 20);
-  return { total, counts: countResults(games), form, rated: games.filter(game => Number(game.user_rating) > 0), revision };
+  return { total, counts: countResults(games), form, rated: games.filter(game => Number(game.user_rating) > 0), bot_form: undefined, revision };
 }

@@ -591,6 +591,11 @@ def catalog(lessons, problems, state):
     return {'lessons': cards, 'problems': problems}
 
 
+def placement_exercise(lesson):
+    """Use the final board challenge as a check on this lesson's skill."""
+    return next((s for s in reversed(lesson['steps']) if s['kind'] == 'play'), None)
+
+
 def record(lessons, state, slug, step, now):
     """Save that the user reached `step` (a step index); step == len(steps) finishes the lesson."""
     lesson = lessons.get(slug)

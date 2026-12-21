@@ -1,4 +1,15 @@
 {
+  "suggest": {
+    "start": "Una partida tranquila y sin reloj.",
+    "story": "Calienta con un rival elegido según tu reto de Historia.",
+    "rating": "Un rival cercano a tu última puntuación importada.",
+    "win": "Después de tu victoria, ¿te animas a subir un poco la dificultad?",
+    "draw": "Tras las tablas, prueba otra partida de dificultad similar.",
+    "loss": "Prueba con otro rival o practica con Rooky para recibir pistas y deshacer jugadas.",
+    "try": "Jugar con {{name}}",
+    "coach": "Practicar con Rooky",
+    "stockfish": "Hasta el nivel 1 puede ser difícil. ¿Quieres pistas y la opción de deshacer jugadas?"
+  },
   "rivalry": {
     "mode": "Estilo de juego",
     "recent": "Partidas recientes",
@@ -205,7 +216,7 @@
     "notes": {
       "engine": "Fuerza ajustable · sin historial de puntuación",
       "character": "Stockfish jugando a {{elo}}",
-      "characterSlips": "Stockfish jugando a {{elo}}, con algún error ocasional",
+      "characterSlips": "Nivel {{elo}}. Los bots principiantes buscan jugadas sencillas y pueden pasar por alto amenazas.",
       "preview": "Estilo e intensidad ilustrativos · aún no entrenado"
     },
     "gameSetup": "Configuración de partida",
@@ -236,7 +247,7 @@
     "previewOnly": "Vista previa solamente",
     "startSummary": "∞ · sin libro · {{side}}",
     "chooseStockfish": "Elegir Stockfish 18",
-    "coachOnNote": "Rooky juega cerca de tu rating, fijado al empezar la partida. Habla cuando algo importa, te da pistas cuando las pides, te avisa antes de un error y te deja deshacer jugadas. Partidas de práctica: sin estrellas.",
+    "coachOnNote": "Rooky te da pistas, te avisa antes de un error y te deja deshacer jugadas. Las partidas de práctica no dan estrellas.",
     "strengthByPhase": "Fuerza",
     "sameStrength": "{{elo}} toda la partida",
     "perPhase": "Elegir por fase",
@@ -390,7 +401,7 @@
       "core": "Siempre aquí"
     },
     "home": {
-      "search": "Buscar en todos los bots",
+      "search": "Buscar bots",
       "results_one": "{{count}} resultado para «{{query}}»",
       "results_other": "{{count}} resultados para «{{query}}»",
       "clear": "Borrar búsqueda",
@@ -451,7 +462,7 @@
       "sortLabel": "Orden",
       "sort": {
         "easy": "Más fáciles primero",
-        "near": "Cerca de mi nivel",
+        "near": "Sugeridos",
         "hard": "Más difíciles primero"
       },
       "hideBeaten": "Ocultar vencidos",
@@ -518,7 +529,7 @@
     "count_one": "{{count}} bot",
     "count_other": "{{count}} bots",
     "sort": {
-      "near": "Cerca de mí",
+      "near": "Sugeridos",
       "easy": "Más fáciles"
     },
     "beaten": "Vencido",

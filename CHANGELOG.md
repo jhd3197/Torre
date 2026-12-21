@@ -6,6 +6,24 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Check your Story level and skip familiar lessons.** Try eight positions in First Moves.
+  Each one you solve on the first try without hints lets you skip that lesson. Your score
+  stays private. You can return to skipped lessons for stars and XP at any time.
+- **Compare your week with friends on torre.sh.** Join the player leaderboard with a
+  generated nickname and an optional flag. See your rank worldwide, in your country or
+  among players you follow. Earn one point per XP and ten per qualifying bot win. You can
+  also compare all-time bot wins. Leave anytime and keep your games.
+
+### Changed
+
+- **Find a gentler first game or practice with Rooky.** The bot lobby suggests an opponent
+  using your recent results, imported rating or Story check. You can always choose another
+  bot. Beginner characters and Rooky up to level 500 now choose simple moves on their
+  own, with more engine moves as the level rises to 850. New Stockfish games start with
+  level 1 selected.
+
 ## 0.6.0 - 2026-12-20
 
 ### Added

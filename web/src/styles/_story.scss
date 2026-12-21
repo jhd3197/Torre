@@ -43,6 +43,69 @@
   margin-top: 4px;
   min-height: 44px;
 }
+.story-check-offer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 1.5px solid $lesson-good-line;
+  border-radius: 20px;
+  background: $lesson-good-bg;
+  color: $lesson-ink;
+  strong {
+    font-size: $fs-lg;
+    font-weight: 900;
+  }
+  p {
+    margin: 3px 0 0;
+    font-size: $fs-md;
+    line-height: 1.45;
+  }
+  .button {
+    flex: none;
+    margin-left: auto;
+  }
+  @include down(md) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding: 14px;
+    img {
+      width: 48px;
+      height: 48px;
+    }
+    .button {
+      grid-column: 1 / -1;
+      margin-left: 0;
+    }
+  }
+}
+.story-check-lessons {
+  width: min(100%, 500px);
+  padding: 18px;
+  border-radius: 18px;
+  background: $lesson-good-bg;
+  color: $lesson-good-ink;
+  text-align: left;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 6px 16px;
+    padding: 0;
+    margin: 12px 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  p {
+    margin: 0;
+    font-size: $fs-md;
+  }
+}
 .story-hero-text p {
   font-size: $fs-md;
   line-height: 1.65;

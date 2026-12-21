@@ -1,7 +1,7 @@
 // /play/bots/:collection — one collection: its hero (an event's countdown and crest, a country's flag),
 // its bots to sort and pick from, and the play panel. ?bot= picks a bot; ?train=1 opens training.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { botPicture, coachRating, type Bot } from '../data/bots';
 import { VENEZUELA_FLAG, keptCount, lockOf, moveOf, newHomeOf, type BotCollection, type CollectionKind } from '../data/collections';
@@ -23,11 +23,12 @@ export function BotCollectionPage() {
   const { t, i18n } = useTranslation('play');
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const { state, key } = useLocation();
   const [params, setParams] = useSearchParams();
-  const { collections, rating, masters } = useBotCollections();
+  const { collections, suggestion: { target }, masters } = useBotCollections();
   const [sort, setSort] = useState<Sort>('easy');
   const [hideBeaten, setHideBeaten] = useState(false);
-  const [level, setLevel] = useState(4);
+  const [level, setLevel] = useState(1);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerQuery, setPickerQuery] = useState('');
   const stars = loadStars();
@@ -38,10 +39,13 @@ export function BotCollectionPage() {
     return () => { document.body.dataset.page = 'board'; };
   }, []);
   useEffect(() => { setPickerOpen(false); setHideBeaten(false); }, [id]);
+  // A suggested game opens directly at its setup, leaving the collection available to browse.
+  useLayoutEffect(() => {
+    if (state?.setup) document.getElementById('bot-setup')?.scrollIntoView?.({ block: 'start' });
+  }, [state, key]);
 
   const collection = collections.find(c => c.id === id);
-  const target = rating ?? 1180;
-  const ratingOf = (bot: Bot) => bot.coach ? coachRating(rating) : bot.elo;
+  const ratingOf = (bot: Bot) => bot.coach ? coachRating(target) : bot.elo;
   const lockFor = (bot: Bot) => collection ? lockOf(collection, bot, progress) : null;
   const isBeaten = (bot: Bot) => collection?.kind === 'season' ? isKept(collection.id, bot.id, progress) : (stars[starsKey(bot, level, collection)] ?? 0) >= 3;
   const list = useMemo(() => {
@@ -115,7 +119,7 @@ export function BotCollectionPage() {
 
   const q = pickerQuery.trim().toLowerCase();
   return (
-    <section id="bot-lobby" className="bots-collection" aria-label={t('lobby.label')}>
+    <section id="bot-lobby" className="bots-collection" data-setup={state?.setup || undefined} aria-label={t('lobby.label')}>
       <nav className="collection-nav" aria-label={t('bots.collection.navLabel')}>
         <Link className="bots-button back" to="/play/bots">‹ {t('bots.collection.allBots')}</Link>
         <span className="collection-group">{t(`bots.groups.${collection.kind}`)}</span>
@@ -173,7 +177,7 @@ export function BotCollectionPage() {
           {hideBeaten && !shown.length && <p className="bots-empty">{t('bots.collection.allBeaten')}</p>}
         </div>
         {training ? <BotTraining onClose={() => setParams({}, { replace: true })} />
-          : selected && <BotPlayPanel key={`${collection.id}-${selected.id}`} bot={selected} collection={collection} lock={lockFor(selected)} level={level} onLevel={setLevel} move={moveLine(selected)} />}
+          : selected && <BotPlayPanel key={`${collection.id}-${selected.id}`} bot={selected} collection={collection} lock={lockFor(selected)} target={target} level={level} onLevel={setLevel} move={moveLine(selected)} />}
       </div>
     </section>
   );

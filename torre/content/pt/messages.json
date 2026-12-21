@@ -141,6 +141,8 @@
  "\"moves\" must be a list.": "\"moves\" deve ser uma lista.",
  "Puzzle not found.": "Problema não encontrado.",
  "Lesson not found.": "Lição não encontrada.",
+ "The Story check is unavailable.": "O teste de nível da História está indisponível.",
+ "Report one result for every Story position.": "Envie um resultado para cada posição do teste da História.",
  "\"slugs\" must be a list of lesson slugs.": "\"slugs\" deve ser uma lista de slugs de lições.",
  "There is nothing left to check in this section.": "Não há mais nada para verificar nesta seção.",
  "Step not found.": "Etapa não encontrada.",
