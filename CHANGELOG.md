@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.3 - 2026-12-21
+
 ### Added
 
 - On torre.sh, players who opt into play counts can rate a bot as too easy, just right
