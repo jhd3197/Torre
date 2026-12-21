@@ -36,7 +36,7 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
   const [chip, setChip] = useState('all');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('near');
-  const [picked, setPicked] = useState<BotPick | null>(null);
+  const [picked, setPicked] = useState<(BotPick & { suggested?: boolean }) | null>(null);
   const [level, setLevel] = useState(1);
   const stars = loadStars();
   const progress = loadEvents();
@@ -98,7 +98,8 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
         ))}
       </div>
 
-      {!q && chip === 'all' && <SuggestedGame pick={pick} coach={coach} reason={reason} onPick={setPicked} />}
+      {!q && chip === 'all' && <SuggestedGame pick={pick} coach={coach} reason={reason}
+        onPick={choice => setPicked({ ...choice, suggested: true })} />}
 
       {event && !q && (chip === 'all' || chip === event.id) && (
         <button type="button" className="phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>
@@ -149,7 +150,8 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
           <button type="button" className="phone-sheet-backdrop" aria-label={t('lobby.close')} onClick={() => setPicked(null)} />
           <div className="phone-sheet-body">
             <span className="phone-sheet-grip" aria-hidden="true" />
-            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={lockOf(picked.collection, picked.bot, progress)} target={target} level={level} onLevel={setLevel} />
+            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={lockOf(picked.collection, picked.bot, progress)}
+              suggested={picked.suggested} target={target} level={level} onLevel={setLevel} />
           </div>
         </div>
       )}

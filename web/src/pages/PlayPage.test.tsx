@@ -182,6 +182,7 @@ test('resigning ends the game and shows its stars', async () => {
   expect(await screen.findByRole('heading', { name: 'You resigned' })).toBeInTheDocument();
   expect(screen.getByRole('img', { name: '0 of 3 stars' })).toBeInTheDocument();
   expect(loadPlay()).toMatchObject({ resigned: true, result: '0-1', rewarded: true });
+  expect(screen.queryByText('How did this bot feel?')).toBeNull();
 });
 
 test('a won game awards three stars once and keeps the best per bot', async () => {
@@ -424,4 +425,28 @@ test('a bot with mechanics greets you with its line and sets the night board', a
   renderAt('/play');
   expect(await screen.findByText('“Do, re, mi, fa, sol, la, si... did you hear that?”')).toBeInTheDocument();
   expect(document.body.dataset.ambience).toBe('night');
+});
+
+test('opted-in players can rate the bot once on a fresh result and reopen without a prompt', async () => {
+  serveMoves();
+  const event = vi.fn();
+  vi.stubGlobal('torreBotCounts', true);
+  vi.stubGlobal('torreMeasure', event);
+  try {
+    savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'white', level: 4,
+      result: null, botId: 'baron-blunder', elo: 330 });
+    renderAt('/play');
+    fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Too hard' }));
+    expect(event.mock.calls.filter(([key]) => key === 'too_hard')).toEqual([['too_hard', 'bot-under500', 0]]);
+    expect(screen.getByText('Thanks for the feedback!')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Just right' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'See result' }));
+    await screen.findByRole('heading', { name: 'You resigned' });
+    expect(screen.queryByText('How did this bot feel?')).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

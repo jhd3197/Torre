@@ -41,6 +41,8 @@ export interface PlaySave {
   phaseElo?: PhaseElo;
   /** Played with the coach beside you: hints, threats, and a word before a mistake. Practice: no stars. */
   coached?: boolean;
+  /** Started at a Story boss or from the report’s practice position. */
+  practice?: boolean;
   /** Moves the coach let you take back. */
   takebacks?: number;
   /** The bot's own record of each of its moves: the phase, the rating it played at, and whether
@@ -76,7 +78,7 @@ function read<T>(storage: () => Storage, key: string): T | null {
 }
 
 function write(storage: () => Storage, key: string, value: unknown) {
-  try { storage().setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ }
+  try { storage().setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 
 export function loadPlay(): PlaySave | null {
@@ -103,6 +105,7 @@ export function loadPlay(): PlaySave | null {
     ...(typeof saved.gameId === 'string' ? { gameId: saved.gameId } : {}),
     ...(validPhaseElo(saved.phaseElo) ? { phaseElo: saved.phaseElo } : {}),
     ...(saved.coached ? { coached: true } : {}),
+    ...(saved.practice === true ? { practice: true } : {}),
     ...(Number.isInteger(saved.takebacks) && Number(saved.takebacks) > 0 ? { takebacks: Number(saved.takebacks) } : {}),
     ...(Array.isArray(saved.botNotes) ? { botNotes: saved.botNotes.filter(n => n && Number.isInteger(n.ply)) } : {}),
     ...(typeof saved.outfit === 'string' && saved.outfit.startsWith('art/') ? { outfit: saved.outfit } : {}),

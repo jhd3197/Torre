@@ -172,6 +172,31 @@
   padding: 26px 28px 24px;
   background: radial-gradient(circle at 50% 0, $sage-100 0, var(--cream) 62%);
 }
+.bot-difficulty {
+  width: 100%;
+  margin: 0 0 12px;
+  color: $forest;
+  font: 800 #{$fs-base}/1.25 $font-sans;
+
+  [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 6px;
+  }
+  button {
+    padding: 5px 3px;
+    min-height: 40px;
+    color: inherit;
+    background: $white;
+    border: 1.5px solid $lobby-line;
+    border-radius: 12px;
+    font: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    &:hover, &:focus-visible { border-color: $forest; background: $lobby-pill; }
+  }
+}
 .result-close {
   position: absolute;
   top: 14px;

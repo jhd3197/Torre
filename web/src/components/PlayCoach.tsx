@@ -44,8 +44,9 @@ export function unaskedLine(t: TFunction<'play'>, hint: CoachHint, bot: string):
   return null;
 }
 
-export function PlayCoach({ initialFen, moves, yourTurn, botName, onMarks }: {
+export function PlayCoach({ initialFen, moves, yourTurn, botName, onMarks, onHint }: {
   initialFen: string; moves: Move[]; yourTurn: boolean; botName: string; onMarks: (marks: CoachMarks) => void;
+  onHint: () => void;
 }) {
   const { t } = useTranslation('play');
   const [hint, setHint] = useState<CoachHint | null>(null);
@@ -94,13 +95,17 @@ export function PlayCoach({ initialFen, moves, yourTurn, botName, onMarks }: {
 
   function climb() {
     if (!hint) return;
+    onHint();
     const next = rung + 1;
     setRung(next);
     speak(rungLine(next));
   }
   function toggleThreat() {
     if (!hint) return;
-    if (!threat) speak(threatLine(t, hint.threat, botName));
+    if (!threat) {
+      onHint();
+      speak(threatLine(t, hint.threat, botName));
+    }
     setThreat(on => !on);
   }
 

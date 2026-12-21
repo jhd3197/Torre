@@ -177,7 +177,8 @@ export function BotCollectionPage() {
           {hideBeaten && !shown.length && <p className="bots-empty">{t('bots.collection.allBeaten')}</p>}
         </div>
         {training ? <BotTraining onClose={() => setParams({}, { replace: true })} />
-          : selected && <BotPlayPanel key={`${collection.id}-${selected.id}`} bot={selected} collection={collection} lock={lockFor(selected)} target={target} level={level} onLevel={setLevel} move={moveLine(selected)} />}
+          : selected && <BotPlayPanel key={`${collection.id}-${selected.id}`} bot={selected} collection={collection} lock={lockFor(selected)}
+            suggested={state?.suggestedBot === selected.id} target={target} level={level} onLevel={setLevel} move={moveLine(selected)} />}
       </div>
     </section>
   );

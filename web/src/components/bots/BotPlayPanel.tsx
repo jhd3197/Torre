@@ -10,7 +10,8 @@ import { api } from '../../lib/api';
 import { START_FEN } from '../../lib/format';
 import { botGamesPath } from '../../lib/routes';
 import { loadStars } from '../../lib/stars';
-import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, savePlay, type PhaseElo } from '../../lib/storage';
+import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, type PhaseElo } from '../../lib/storage';
+import { startPlay } from '../../lib/botMeasures';
 import { useEngines, useGameData } from '../../state/AppData';
 import type { MasterInfo } from '../../types';
 import { Stars } from '../Reward';
@@ -35,6 +36,7 @@ export const starsKey = (bot: Bot, level: number, collection?: BotCollection) =>
 
 interface PanelProps {
   bot: Bot;
+  suggested?: boolean;
   collection?: BotCollection;
   /** Why the bot can't be played now, if it can't. */
   lock?: 'soon' | 'ended' | null;
@@ -45,7 +47,7 @@ interface PanelProps {
   move?: ReactNode;
 }
 
-export function BotPlayPanel({ bot, collection, lock, target, level, onLevel, move }: PanelProps) {
+export function BotPlayPanel({ bot, suggested, collection, lock, target, level, onLevel, move }: PanelProps) {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
   const { archive, engineAvailable } = useGameData();
@@ -79,7 +81,7 @@ export function BotPlayPanel({ bot, collection, lock, target, level, onLevel, mo
     if (!playable) return;
     const side = color === 'Random' ? (Math.random() < 0.5 ? 'White' : 'Black') : color;
     const otherEngine = bot.engineId && bot.engineId !== 'stockfish' ? bot.engineId : undefined;
-    savePlay({ initialFen: START_FEN, moves: [], playerColor: side === 'White' ? 'white' : 'black', level, result: null,
+    startPlay({ initialFen: START_FEN, moves: [], playerColor: side === 'White' ? 'white' : 'black', level, result: null,
       ...(bot.avatar || otherEngine || bot.masterId ? { botId: bot.id } : {}),
       ...(bot.masterId ? { masterId: bot.masterId, elo: bot.elo, botName: bot.name } : {}),
       ...(bot.avatar ? { elo, botName: bot.name } : {}),
@@ -90,7 +92,7 @@ export function BotPlayPanel({ bot, collection, lock, target, level, onLevel, mo
       // An event bot plays in its costume; a win while the event is on keeps it.
       ...(bot.outfit && bot.avatar ? { outfit: bot.avatar } : {}), ...(season?.status === 'live' ? { event: season.id } : {}),
       ...(bot.regular ? { costume: bot.name } : {}),
-      ...(season ? { starsKey: starsKey(bot, level, season) } : {}) });
+      ...(season ? { starsKey: starsKey(bot, level, season) } : {}) }, suggested ? 'suggested' : undefined);
     navigate('/play', { state: { started: Date.now() } });
   }
 

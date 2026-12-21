@@ -143,6 +143,13 @@
   "leaveNote": "Você ainda não fez nenhum lance, então esta partida não conta."
  },
  "result": {
+  "difficulty": {
+   "question": "Como foi jogar com este bot?",
+   "too_easy": "Muito fácil",
+   "just_right": "Na medida",
+   "too_hard": "Muito difícil",
+   "thanks": "Valeu pela opinião!"
+  },
   "won": "Você venceu!",
   "draw": "Empate. Boa resistência.",
   "resigned": "Você abandonou",

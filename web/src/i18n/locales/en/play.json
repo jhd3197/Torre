@@ -143,6 +143,13 @@
     "leaveNote": "You have not moved yet, so this game does not count."
   },
   "result": {
+    "difficulty": {
+      "question": "How did this bot feel?",
+      "too_easy": "Too easy",
+      "just_right": "Just right",
+      "too_hard": "Too hard",
+      "thanks": "Thanks for the feedback!"
+    },
     "won": "You won!",
     "draw": "A draw. Well held.",
     "resigned": "You resigned",

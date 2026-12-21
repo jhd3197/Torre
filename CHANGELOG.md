@@ -6,6 +6,16 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- On torre.sh, players who opt into play counts can rate a bot as too easy, just right
+  or too hard when the game ends. Torre groups those votes and play counts by bot
+  setting. The counts contain no moves, player names or game IDs.
+
+### Fixed
+
+- A rematch after checkmate starts on a fresh board without showing the previous result.
+
 ## 0.6.2 - 2026-12-21
 
 Maintenance release: no changes you will notice.

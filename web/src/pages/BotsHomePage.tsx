@@ -102,7 +102,7 @@ export function BotsHomePage() {
         </section>
       ) : <>
         <SuggestedGame pick={ranked[0]} coach={coach} reason={reason}
-          onPick={({ collection, bot }) => navigate(collectionPath(collection.id, bot.id), { state: { setup: true } })} />
+          onPick={({ collection, bot }) => navigate(collectionPath(collection.id, bot.id), { state: { setup: true, suggestedBot: bot.id } })} />
         {hero && <EventHero event={hero} kept={keptCount(hero, progress)} date={date} onOpen={bot => navigate(collectionPath(hero.id, bot))} />}
 
         {strip.length > 0 && <div className="event-strip">{strip.map(event => {

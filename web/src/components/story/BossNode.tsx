@@ -8,7 +8,8 @@ import { chapterBoss, type StoryChapter } from '../../data/story';
 import { START_FEN } from '../../lib/format';
 import { bossStars } from '../../lib/story';
 import { loadStars } from '../../lib/stars';
-import { resumablePlay, savePlay } from '../../lib/storage';
+import { resumablePlay } from '../../lib/storage';
+import { startPlay } from '../../lib/botMeasures';
 
 export function BossNode({ chapter }: { chapter: StoryChapter }) {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ export function BossNode({ chapter }: { chapter: StoryChapter }) {
   const beaten = stars > 0;
 
   function fight() {
-    savePlay({ initialFen: START_FEN, moves: [], playerColor: 'white', level: 4, result: null, botId: boss!.id, elo: boss!.elo });
+    startPlay({ initialFen: START_FEN, moves: [], playerColor: 'white', level: 4, result: null, botId: boss!.id, elo: boss!.elo, practice: true });
     navigate('/play', { state: { started: Date.now() } });
   }
 
