@@ -6,6 +6,7 @@
   "titles": {
     "Home": "Home",
     "Play": "Play",
+    "Leaderboard": "Leaderboard",
     "Bots": "Bots",
     "Games": "Games",
     "Train": "Train",
@@ -26,6 +27,7 @@
     "home": "Home",
     "story": "Story",
     "play": "Play",
+    "leaderboard": "Leaderboard",
     "puzzles": "Puzzles",
     "profile": "Profile",
     "settings": "Settings",

@@ -6,6 +6,7 @@
   "titles": {
     "Home": "Inicio",
     "Play": "Jugar",
+    "Leaderboard": "Clasificación",
     "Bots": "Bots",
     "Games": "Partidas",
     "Train": "Entrenar",
@@ -26,6 +27,7 @@
     "home": "Inicio",
     "story": "Historia",
     "play": "Jugar",
+    "leaderboard": "Clasificación",
     "puzzles": "Problemas",
     "profile": "Perfil",
     "settings": "Ajustes",

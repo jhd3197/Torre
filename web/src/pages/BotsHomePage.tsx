@@ -14,7 +14,6 @@ import { loadStars } from '../lib/stars';
 import { loadPlay } from '../lib/storage';
 import { usePhone } from '../hooks/usePhone';
 import { PhoneLobby } from '../components/bots/PhoneLobby';
-import { BotLeaderboardLink } from '../components/bots/BotLeaderboardLink';
 import { SuggestedGame } from '../components/bots/SuggestedGame';
 
 export const collectionPath = (id: string, bot?: string) => `/play/bots/${id}${bot ? `?bot=${encodeURIComponent(bot)}` : ''}`;
@@ -85,7 +84,6 @@ export function BotsHomePage() {
         <h1>{t('lobby.title')}</h1>
         <div className="bots-header-actions">
           <Link className="bots-button" to="/play/960">{t('chess960')}</Link>
-          <BotLeaderboardLink />
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
           {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>

@@ -1,7 +1,7 @@
-import '../styles/_bot-leaderboard.scss';
+import '../styles/_leaderboard.scss';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
 import { PAGE_ART, PROGRESS_ART } from '../lib/art';
 import { formatNumber } from '../lib/format';
@@ -51,7 +51,7 @@ for (const [path, url] of Object.entries(assets)) {
 
 const displayName = (row: Player) => row.tag || row.alias;
 
-export function BotLeaderboardPage() {
+export function LeaderboardPage() {
   const { t, i18n } = useTranslation('profile', { keyPrefix: 'leaderboard' });
   const [params, setParams] = useSearchParams();
   const active = metrics.find(item => item.key === params.get('metric')) ?? metrics[0];
@@ -138,12 +138,9 @@ export function BotLeaderboardPage() {
     if (!i || players[i - 1][metric] !== row[metric]) place = i + 1;
     return { row, place };
   }).filter(({ row }) => displayName(row).toLowerCase().includes(query.trim().toLowerCase()));
-  const back = metric === 'stars' ? '/story' : metric === 'puzzles' ? '/puzzles' : '/play/bots';
 
   return (
     <section className="bot-standings" aria-labelledby="standings-title">
-      <Link className="standings-back" to={back}><span aria-hidden="true">←</span>{' '}
-        {back === '/story' ? t('storyTab') : back === '/puzzles' ? t('puzzleTab') : t('back')}</Link>
       <header>
         <img src="art/ui3d/victory.webp" alt="" width="60" height="60" />
         <h1 id="standings-title">{t('title')}</h1>

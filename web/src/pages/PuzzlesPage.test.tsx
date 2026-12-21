@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { boardAfter, fakeServer, renderAt, START, playMove } from '../test/harness';
 import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleTheme } from '../types';
 import voice from '../i18n/locales/en/voice.json';
@@ -58,8 +58,8 @@ describe('Puzzles', () => {
     const server = serve();
     server.on('auth/me', () => ({ email: 'player@example.org' }));
     renderAt('/puzzles');
-    expect(await screen.findByRole('link', { name: 'Leaderboard' }))
-      .toHaveAttribute('href', '/play/leaderboard?metric=puzzles');
+    expect(await within(screen.getByRole('main')).findByRole('link', { name: 'Leaderboard' }))
+      .toHaveAttribute('href', '/leaderboard?metric=puzzles');
   });
 
   test('the overview shows the rating, ways to practise, themes by group and recent attempts', async () => {

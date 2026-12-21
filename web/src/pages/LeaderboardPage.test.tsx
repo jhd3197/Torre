@@ -32,7 +32,7 @@ function leaderboard() {
 test('opt-in uses an alias by default and never reveals account details', async () => {
   const calls = leaderboard();
   renderAt('/profile');
-  fireEvent.click(await screen.findByRole('link', { name: /Leaderboard/ }));
+  fireEvent.click(await within(screen.getByRole('main')).findByRole('link', { name: /Leaderboard/ }));
   fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
   expect(button('Join leaderboard')).toHaveAccessibleDescription(/past bot wins/);
   for (const control of screen.getAllByRole('switch')) expect(control).not.toBeChecked();
@@ -51,7 +51,7 @@ test('opt-in uses an alias by default and never reveals account details', async 
 
 test('gamer tag is optional, validated, searchable and reversible', async () => {
   const calls = leaderboard();
-  renderAt('/play/leaderboard');
+  renderAt('/leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
   fireEvent.click(screen.getByRole('switch', { name: 'Show a public gamer tag' }));
   const tag = screen.getByRole('textbox', { name: 'Gamer tag' });
@@ -74,7 +74,7 @@ test('gamer tag is optional, validated, searchable and reversible', async () => 
 
 test('Story and puzzle scores require separate permission, count shared zeros and exclude private rows', async () => {
   const calls = leaderboard();
-  renderAt('/play/leaderboard?metric=stars');
+  renderAt('/leaderboard?metric=stars');
   await screen.findByText('Amber King 1234');
   expect(button('Story')).toHaveAttribute('aria-pressed', 'true');
   expect(screen.queryByText('ChessPal')).toBeNull();
@@ -105,7 +105,7 @@ test('an interrupted opt-in can be checked again without submitting twice', asyn
     if (body) throw new Error('connection lost');
     return { joined: false, alias: null, rows: [] };
   });
-  renderAt('/play/leaderboard');
+  renderAt('/leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
   click('Join leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Check again' }));
@@ -120,9 +120,32 @@ test('the standalone lobby has no leaderboard shortcut', async () => {
   expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
 });
 
+test('the hosted sidebar opens a separate ranking page, with no extra button in Play', async () => {
+  leaderboard();
+  const { location } = renderAt('/play/bots');
+  await screen.findByRole('heading', { level: 1 });
+  const link = await screen.findByRole('link', { name: 'Leaderboard' });
+  expect(link.closest('.rail-nav')).toBeInTheDocument();
+  expect(link.previousElementSibling).toHaveAttribute('href', '/play/bots');
+  expect(link.nextElementSibling).toHaveAttribute('href', '/puzzles');
+  fireEvent.click(link);
+  await screen.findByRole('heading', { name: 'Leaderboard' });
+  expect(location().pathname).toBe('/leaderboard');
+  expect(link).toHaveClass('active');
+  expect(link.previousElementSibling).not.toHaveClass('active');
+  expect(screen.queryByRole('link', { name: /Play a bot/ })).toBeNull();
+});
+
+test('old bookmarks preserve the selected ranking at the new address', async () => {
+  leaderboard();
+  const { location } = renderAt('/play/leaderboard?metric=puzzles');
+  await screen.findByText('Solved');
+  expect(location()).toMatchObject({ pathname: '/leaderboard', search: '?metric=puzzles' });
+});
+
 test('flags, ties and private follows keep stable ranks even after searching', async () => {
   const calls = leaderboard();
-  renderAt('/play/leaderboard');
+  renderAt('/leaderboard');
   fireEvent.click(await screen.findByRole('button', { name: 'Join' }));
   const flag = screen.getByRole('combobox');
   expect(flag).toHaveValue('');

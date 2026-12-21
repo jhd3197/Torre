@@ -17,15 +17,6 @@
   }
   header { flex-wrap: wrap; }
   header img { flex: none; object-fit: contain; }
-  .standings-back {
-    justify-self: start;
-    color: $forest;
-    font-weight: 800;
-    text-decoration: none;
-    padding: 6px 0;
-    @include focus-ring;
-    &:hover { text-decoration: underline; }
-  }
   h1 {
     flex: 1;
     margin: 0;

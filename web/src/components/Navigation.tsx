@@ -143,8 +143,16 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const { narrow, collapsed, drawer, toggle, openDrawer, closeDrawer } = useRail();
   const phone = usePhone();
   // The links and their order are the player's (Settings → Sidebar); see lib/nav.ts.
-  const nav = useNavItems();
+  const links = useNavItems();
   const account = useHostedAccount(prefix + 'auth/me');
+  // The hosted leaderboard lives alongside Play. Keep saved sidebar orders intact.
+  const nav = [...links];
+  if (account) {
+    const play = nav.findIndex(item => item.key === 'play');
+    nav.splice(play < 0 ? nav.length : play + 1, 0, {
+      to: '/leaderboard', key: 'leaderboard', icon: 'art/ui3d/victory.webp', end: true,
+    });
+  }
   const folded = collapsed && !narrow;
   const [starCard, setStarCard] = useState(() => cardDue());
   const starred = () => { markStarred(); setStarCard(false); };

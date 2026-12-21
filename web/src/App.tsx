@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider, useLocation, type RouteObject } from 'react-router-dom';
 import { appBasename } from './lib/base';
 import { startPage, type StartPage } from './lib/settings';
 import { Layout, type RouteHandle } from './components/Layout';
@@ -38,7 +38,7 @@ const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
 const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
 const AwardsPage = page(() => import('./pages/AwardsPage'), 'AwardsPage');
 const BotsHomePage = page(() => import('./pages/BotsHomePage'), 'BotsHomePage');
-const BotLeaderboardPage = page(() => import('./pages/BotLeaderboardPage'), 'BotLeaderboardPage');
+const LeaderboardPage = page(() => import('./pages/LeaderboardPage'), 'LeaderboardPage');
 const BotCollectionPage = page(() => import('./pages/BotCollectionPage'), 'BotCollectionPage');
 const ArenaReplayPage = page(() => import('./pages/ArenaReplayPage'), 'ArenaReplayPage');
 const GamePage = page(() => import('./pages/GamesPage'), 'GamePage');
@@ -78,6 +78,11 @@ function HomeEntry() {
   return first && start !== 'home' ? <Navigate to={START_PATHS[start]} replace /> : <HomePage />;
 }
 
+function LegacyLeaderboard() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/leaderboard', search, hash }} replace />;
+}
+
 const handle = (title: string, actions: RouteHandle['actions'] = []): RouteHandle => ({ title, actions });
 // Pages whose own hero or header already names them: no shared top bar.
 const bare = (title: string): RouteHandle => ({ title, topbar: false });
@@ -92,7 +97,8 @@ export const routes: RouteObject[] = [{
     { index: true, element: <HomeEntry />, handle: bare('Home') },
     { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
     { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
-    { path: 'play/leaderboard', element: <BotLeaderboardPage />, handle: bare('Bots') },
+    { path: 'leaderboard', element: <LeaderboardPage />, handle: bare('Leaderboard') },
+    { path: 'play/leaderboard', element: <LegacyLeaderboard /> },
     { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
     { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
     { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },

@@ -13,7 +13,6 @@ import { Segments } from '../Segments';
 import { BotPlayPanel, starsKey } from './BotPlayPanel';
 import { Flag } from './Flag';
 import { Glyph } from '../Glyph';
-import { BotLeaderboardLink } from './BotLeaderboardLink';
 import { SuggestedGame, type BotPick } from './SuggestedGame';
 import type { BotSuggestion } from '../../lib/botSuggestion';
 
@@ -90,7 +89,6 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
       </label>
       <div className="phone-chips" role="group" aria-label={t('phone.collections')}>
         <Link className="phone-pill" to="/play/960">{t('chess960')}</Link>
-        <BotLeaderboardLink />
         {[{ id: 'all', title: t('phone.all') } as BotCollection, ...chips].map(c => (
           <button key={c.id} type="button" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>
             {c.kind === 'season' && c.status === 'live' && <i className="live-dot" />}

@@ -97,15 +97,6 @@ $themes: (
     width: 160px;
   }
 }
-#bot-lobby .bot-leaderboard-link {
-  flex: none;
-  white-space: nowrap;
-  align-self: stretch;
-  border-color: $lobby-line-strong;
-  border-radius: 14px;
-  color: $lobby-ink;
-  box-shadow: 0 3px 0 $lobby-line-strong;
-}
 #bot-lobby[data-setup] .bot-panel .bot-stage {
   height: clamp(92px, 18svh, 164px);
   aspect-ratio: auto;

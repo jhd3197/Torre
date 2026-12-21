@@ -20,7 +20,7 @@ import { lessonPath } from '../lib/routes';
 import { loadStars } from '../lib/stars';
 import type { Lesson, LessonCard, LessonCatalog } from '../types';
 import { Stars } from '../components/Reward';
-import { BotLeaderboardLink } from '../components/bots/BotLeaderboardLink';
+import { LeaderboardLink } from '../components/LeaderboardLink';
 import { LessonsPage } from './LessonsPage';
 import { FocusMode } from '../components/story/FocusMode';
 import { PlacementModal } from '../components/story/Placement';
@@ -137,7 +137,7 @@ export function StoryPage() {
           <div className="story-hero-text">
             <div className="story-heading">
               <h1 className="story-hero-title">{t('page.title')}</h1>
-              <BotLeaderboardLink metric="stars" />
+              <LeaderboardLink metric="stars" />
             </div>
             <p>{t('page.lead')}</p>
             {hasNext && <button type="button" className="text-button story-jump" onClick={() => jumpToNext(page.current)}>{t('page.jump')}</button>}

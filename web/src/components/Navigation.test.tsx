@@ -27,7 +27,7 @@ test('a separate document shares the account, root links, and saved sidebar with
   const workspace = await screen.findByRole('button', { name: 'Ana' });
   expect(fetch).toHaveBeenCalledExactlyOnceWith('/auth/me');
   const links = within(screen.getByRole('navigation')).getAllByRole('link');
-  expect(links.map(link => link.getAttribute('href'))).toEqual(['/profile', '/play/bots']);
+  expect(links.map(link => link.getAttribute('href'))).toEqual(['/profile', '/play/bots', '/leaderboard']);
   expect(links[1].style.getPropertyValue('--icon')).toContain(window.location.origin + '/art/nav/play.png');
   expect(container.querySelector('.rail-logo')).toHaveAttribute('src', '/art/logo/mark.png');
   expect(container.querySelector('.rail-nav > torre-rail-links')).toBeInTheDocument();

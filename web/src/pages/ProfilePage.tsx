@@ -121,7 +121,7 @@ export function ProfilePage() {
         <h2 id="profile-more-title">{t('more')}</h2>
         <div className="profile-grid">
           {account && (
-            <Link to="/play/leaderboard" className="profile-card" viewTransition>
+            <Link to="/leaderboard" className="profile-card" viewTransition>
               <img src="art/ui3d/victory.webp" alt="" width="48" height="48" />
               <div>
                 <h3>{t('leaderboard.title')}</h3>

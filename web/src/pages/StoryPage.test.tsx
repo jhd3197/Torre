@@ -22,8 +22,8 @@ describe('StoryPage', () => {
     const server = lessonsServer([]);
     server.on('auth/me', () => ({ email: 'player@example.org' }));
     renderAt('/story');
-    expect(await screen.findByRole('link', { name: 'Leaderboard' }))
-      .toHaveAttribute('href', '/play/leaderboard?metric=stars');
+    expect(await within(screen.getByRole('main')).findByRole('link', { name: 'Leaderboard' }))
+      .toHaveAttribute('href', '/leaderboard?metric=stars');
   });
 
   test('renders every chapter banner in campaign order', async () => {
