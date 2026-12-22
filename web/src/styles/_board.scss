@@ -2,23 +2,26 @@
 @use "mixins" as *;
 
 // Keep both armies and move targets visible on the deep green squares.
-:root[data-board-theme="forest"] {
+:root[data-board-theme="maple"] {
+  --light-square: #{$board-maple-light};
+  --dark-square: #{$board-maple-dark};
+
   .board {
     box-shadow:
-      0 0 0 3px $board-forest-rim,
-      0 4px 0 3px $rail-edge,
-      6px 16px 26px rgba($board-forest-shadow, 0.2);
+      0 0 0 3px $board-maple-rim,
+      0 4px 0 3px $board-maple-base,
+      6px 16px 26px rgba($board-maple-shadow, 0.2);
   }
   .square.last-move:not(.check) {
-    background-color: $board-forest-last;
+    background-color: $board-maple-last;
     &:where(.dark) {
-      background-color: $board-forest-last-dark;
+      background-color: $board-maple-last-dark;
       .coordinate { color: $ivory; }
     }
   }
   .square:is(.selected, [data-grabbable]:active):not(.check) {
-    background-color: $board-forest-selected;
-    .coordinate { color: $board-forest-dark; }
+    background-color: $board-maple-selected;
+    .coordinate { color: $board-maple-dark; }
   }
   .square.legal {
     --target: #{rgba($sage-900, 0.72)};
@@ -31,7 +34,7 @@
   }
   :is(.square, .drill-square, .insight-board > span):not([data-lifted]) {
     &.dark > img:not(.grade-mark) {
-      filter: drop-shadow(0 0 1px $board-forest-edge) drop-shadow(1px 3px 1px rgba($black, 0.5));
+      filter: drop-shadow(0 0 1px $board-maple-edge) drop-shadow(1px 3px 1px rgba($black, 0.5));
     }
     > img[src*="/staunton/b"] {
       filter: sepia(0.55) hue-rotate(80deg) saturate(0.61) contrast(1.24) brightness(0.83)
@@ -39,11 +42,11 @@
     }
     &.dark > img[src*="/staunton/b"] {
       filter: sepia(0.55) hue-rotate(80deg) saturate(0.61) contrast(1.24) brightness(0.94)
-        drop-shadow(0 0 1px $board-forest-edge) drop-shadow(1px 3px 1px rgba($black, 0.6));
+        drop-shadow(0 0 1px $board-maple-edge) drop-shadow(1px 3px 1px rgba($black, 0.6));
     }
   }
   .drill-square.dark:is(.active, .last) :is(.drill-rank, .drill-file) {
-    color: $board-forest-dark;
+    color: $board-maple-dark;
   }
 }
 

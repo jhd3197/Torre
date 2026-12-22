@@ -124,7 +124,7 @@ export function createLevel(key: string, fallback: number, onChange?: (value: nu
 }
 
 /** Board colours: each theme sets the two square colours in brand.css. High contrast is for low vision. */
-export const BOARD_THEMES = ['forest', 'stone', 'walnut', 'contrast'] as const;
+export const BOARD_THEMES = ['forest', 'maple', 'stone', 'walnut', 'contrast'] as const;
 export type BoardTheme = typeof BOARD_THEMES[number];
 
 const applyBoardTheme = (theme: BoardTheme) => { document.documentElement.dataset.boardTheme = theme; };

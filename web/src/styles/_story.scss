@@ -446,7 +446,7 @@ a.trail-node:active .trail-circle {
   box-shadow: 0 4px 0 $sage-shade;
 }
 .trail-node.locked .trail-circle > img:first-child {
-  filter: grayscale(0.65) drop-shadow(0 2px 1px rgba($pine-deep, 0.4));
+  filter: grayscale(0.15) drop-shadow(0 2px 1px rgba($pine-deep, 0.4));
 }
 .trail-node.locked .trail-label strong {
   color: $sage-500;

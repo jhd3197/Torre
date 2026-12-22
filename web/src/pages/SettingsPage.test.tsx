@@ -63,6 +63,14 @@ test('Board & pieces: the piece set, the colours and how the board behaves, show
   renderAt('/settings/display');
   const staunton = await screen.findByRole('radio', { name: /Staunton/ });
   expect(staunton).toHaveAttribute('aria-checked', 'true');
+  const preview = screen.getByRole('img', { name: /Preview of the board/ });
+  expect(screen.getByRole('radio', { name: 'Forest' })).toHaveAttribute('aria-checked', 'true');
+  const maple = screen.getByRole('radio', { name: 'Forest & Maple' });
+  expect(maple).toHaveAttribute('aria-checked', 'false');
+  fireEvent.click(maple);
+  expect(document.documentElement.dataset.boardTheme).toBe('maple');
+  expect(localStorage.getItem('chess-jd-board-theme')).toBe('maple');
+  expect(preview).toHaveClass('pieces-staunton');
   fireEvent.click(screen.getByRole('radio', { name: /Classic/ }));
   expect(localStorage.getItem('chess-jd-piece-set')).toBe('classic');
   expect(screen.getByRole('radio', { name: /Classic/ })).toHaveAttribute('aria-checked', 'true');
@@ -73,7 +81,6 @@ test('Board & pieces: the piece set, the colours and how the board behaves, show
   expect(screen.getByRole('heading', { level: 3, name: 'Piece set' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: 'Board colours' })).toBeInTheDocument();
 
-  const preview = screen.getByRole('img', { name: /Preview of the board/ });
   expect(preview.querySelectorAll('.coordinate')).toHaveLength(16);
   expect(preview.querySelectorAll('.last-move')).toHaveLength(2);
   fireEvent.click(switchNamed(/Coordinates/));

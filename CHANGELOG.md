@@ -8,10 +8,9 @@ the GitHub release's notes.
 
 ### Changed
 
-- **Forest boards now use deep green and warm maple squares.** The sidebar and
-  phone tabs use a maple highlight for the current page. Arcade, Mini-games
-  and Daily Puzzle on torre.sh have quieter backgrounds. In Arcade, use All
-  games above the board to pick another challenge.
+- **Choose Forest & Maple in Board & pieces.** The original board stays the
+  default. Story, Home and the menus now share brighter greens and gold
+  highlights. In Arcade, use All games above the board to switch challenges.
 
 ### Fixed
 

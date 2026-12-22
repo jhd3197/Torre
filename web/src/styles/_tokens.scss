@@ -6,29 +6,30 @@
 // write a raw hex anywhere else (styles.test.ts enforces it).
 
 // Brand: the named colours of Torre, exact.
-$paper: #f0e8de;
+$paper: #fbf8ed;
 $ink: #1d2d27;
 $muted: #5d6b5e;
 $line: #d6dacb;
-$brand-green: #2f5d50;
+$brand-green: #126344;
 $lime: #f1e3b8;
-$forest: #2c4331;
+$forest: #104c39;
 $charcoal: #1a1f1e;
 $stone: #d9d4c7;
 $brand-gold: #c9a552;
-// A maple selection keeps illustrated shortcuts distinct on the dark rail.
-$pine: #183f32;
-$pine-deep: #102f26;
-$pine-leaf: #2b694e;
-$sage-light: #c4dcb4;
-$sage-shade: #86ad80;
+// Warm gold marks the current page and the next step on the Story path.
+$pine: #105139;
+$pine-deep: #0d382c;
+$pine-leaf: #167648;
+$sage-light: #bce89c;
+$sage-shade: #70b36d;
 $ivory: #fffcf4;
-$rail-bg: #252d26;
-$rail-edge: #1f2720;
-$rail-hover: #3b493d;
-$rail-active: #ead1b0;
-$rail-ring: #c8a77a;
-$rail-label: #e2dfd4;
+$rail-bg: #144b37;
+$rail-edge: #0f362b;
+$rail-hover: #21674b;
+$sunlight: #ffcf61;
+$rail-active: $sunlight;
+$rail-ring: #f1ab2a;
+$rail-label: #f9f6e6;
 $rail-ink: #eef3e5;
 $rail-muted: #93aa9b;
 
@@ -194,14 +195,17 @@ $drill-active-dark: #b3ad45;
 $drill-wrong: #d0453a;
 
 // Board themes are content the player picks, so they keep their exact colours.
-$board-forest-light: #eac599;
-$board-forest-dark: $forest;
-$board-forest-rim: #26392b;
-$board-forest-shadow: #472710;
-$board-forest-edge: #fce2b8;
-$board-forest-last: #f9d680;
-$board-forest-last-dark: #697244;
-$board-forest-selected: #e6af5d;
+$board-forest-light: #ececdb;
+$board-forest-dark: #79917b;
+$board-maple-light: #eac599;
+$board-maple-dark: #2c4331;
+$board-maple-rim: #26392b;
+$board-maple-base: #1f2720;
+$board-maple-shadow: #472710;
+$board-maple-edge: #fce2b8;
+$board-maple-last: #f9d680;
+$board-maple-last-dark: #697244;
+$board-maple-selected: #e6af5d;
 $board-stone-light: #efeadf;
 $board-stone-dark: #b5ab97;
 $board-walnut-light: #f0d9b5;
