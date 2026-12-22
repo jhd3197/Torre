@@ -97,24 +97,10 @@
   font: #{$fs-xs}/ 1.7 $font-mono;
 }
 
-/* The level path: units as colored banners, lessons as nodes winding down the page. */
-.unit-tactics {
-  --unit: #{$plum-600};
-  --unit-dark: #{$plum-700};
-}
-.unit-checkmates {
-  --unit: #{$red-500};
-  --unit-dark: #{$red-600};
-}
-.unit-endgames {
-  --unit: #{$blue-500};
-  --unit-dark: #{$blue-600};
-}
-.unit-history {
-  --unit: #{$brand-gold};
-  --unit-dark: #{$gold-500};
-}
+/* Chapter art and titles distinguish units while the path keeps one palette. */
 .unit-banner {
+  --unit: #{$pine-leaf};
+  --unit-dark: #{$pine};
   display: flex;
   align-items: baseline;
   gap: 12px;

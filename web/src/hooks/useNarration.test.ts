@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { useNarration } from './useNarration';
 import { resetVoicePacks, voiceKey } from '../lib/voice';
-import { masterVolume, speechSpeed, voiceVolume } from '../lib/audio';
+import { masterVolume, muteAll, quietWhenHidden, speechSpeed, voiceVolume } from '../lib/audio';
 import { useCaption } from '../lib/captions';
 
 describe('useNarration', () => {
@@ -24,7 +24,80 @@ describe('useNarration', () => {
       }
     });
   });
-  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  test.each(['mute', 'voice', 'master', 'hidden'])('%s keeps the caption and lesson timing without starting a clip or speech', async reason => {
+    if (reason === 'mute') muteAll.set(true);
+    if (reason === 'voice') voiceVolume.set(0);
+    if (reason === 'master') masterVolume.set(0);
+    if (reason === 'hidden') vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    const audio = vi.fn();
+    vi.stubGlobal('Audio', audio);
+    const done = vi.fn();
+    const caption = renderHook(() => useCaption());
+    const { result } = renderHook(() => useNarration());
+    act(() => result.current.speak({ narration: 'Good move.', audioUrl: 'good.mp3' }, done));
+    expect(result.current.speaking).toBe(false);
+    await act(async () => { await vi.advanceTimersByTimeAsync(2499); });
+    expect(caption.result.current).toBe('Good move.');
+    expect(done).not.toHaveBeenCalled();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(done).toHaveBeenCalledOnce();
+    expect(caption.result.current).toBeNull();
+    expect(audio).not.toHaveBeenCalled();
+    expect(spoken).toEqual([]);
+  });
+
+  test('an active clip follows the sliders and a mute cannot fall through to browser speech', async () => {
+    const clip = { volume: 1, play: vi.fn(), pause: vi.fn(), onerror: null as (() => void) | null };
+    vi.stubGlobal('Audio', class { constructor() { return clip; } });
+    const done = vi.fn();
+    const { result } = renderHook(() => useNarration());
+    act(() => result.current.speak({ narration: 'Watch the knight.', audioUrl: 'knight.mp3' }, done));
+    expect(clip.play).toHaveBeenCalledOnce();
+    act(() => { masterVolume.set(70); voiceVolume.set(50); });
+    expect(clip.volume).toBeCloseTo(0.35);
+    act(() => muteAll.set(true));
+    expect(clip.pause).toHaveBeenCalledOnce();
+    expect(result.current.speaking).toBe(false);
+    await act(async () => {
+      muteAll.set(false);
+      clip.onerror?.();
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+    expect(done).toHaveBeenCalledOnce();
+    expect(spoken).toEqual([]);
+  });
+
+  test('zeroing voice volume also silences a queued browser voice', async () => {
+    const { result } = renderHook(() => useNarration());
+    await act(async () => {
+      result.current.speak({ narration: 'Meet the rook.', audioUrl: 'missing.mp3' });
+      await vi.advanceTimersByTimeAsync(10);
+      voiceVolume.set(0);
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+    expect(spoken).toEqual([]);
+  });
+
+  test('only the narrator with the browser voice cancels it when quiet in the background takes effect', async () => {
+    const cancel = vi.spyOn(window.speechSynthesis, 'cancel');
+    const other = renderHook(() => useNarration());
+    const { result } = renderHook(() => useNarration());
+    quietWhenHidden.set(false);
+    await act(async () => {
+      result.current.speak({ narration: 'Your move.', audioUrl: 'missing.mp3' });
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+    expect(spoken).toEqual(['Your move.']);
+    other.unmount();
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    expect(cancel).not.toHaveBeenCalled();
+    act(() => quietWhenHidden.set(true));
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(result.current.speaking).toBe(false);
+  });
 
   test('a missing mp3 falls back to speech once, not once per failure signal', async () => {
     const { result } = renderHook(() => useNarration());
@@ -38,13 +111,21 @@ describe('useNarration', () => {
   test('recorded parts play back to back; one missing part reads the whole line instead', async () => {
     const played: string[] = [];
     const rates: number[] = [];
+    const levels: number[] = [];
     vi.stubGlobal('Audio', class {
       onerror: (() => void) | null = null;
       onended: (() => void) | null = null;
       constructor(public src: string) {}
       pause() {}
       playbackRate = 1;
-      play() { played.push(this.src); rates.push(this.playbackRate); setTimeout(() => this.onended?.(), 100); return Promise.resolve(); }
+      volume = 1;
+      play() {
+        played.push(this.src);
+        rates.push(this.playbackRate);
+        levels.push(this.volume);
+        setTimeout(() => this.onended?.(), 100);
+        return Promise.resolve();
+      }
     });
     const lines = { [voiceKey('Blunder!')]: {}, [voiceKey('The best move was')]: {}, [voiceKey('knight to f5')]: {} };
     vi.stubGlobal('fetch', () => Promise.resolve({ ok: true, json: () => Promise.resolve({ lines }) }));
@@ -52,9 +133,12 @@ describe('useNarration', () => {
     const { result } = renderHook(() => useNarration());
     await act(async () => {
       result.current.speak({ parts: ['Blunder!', 'The best move was', 'knight to f5'] });
+      await vi.advanceTimersByTimeAsync(150);
+      voiceVolume.set(35);
       await vi.advanceTimersByTimeAsync(2000);
     });
     expect(played).toEqual([`audio/en/${voiceKey('Blunder!')}.mp3`, `audio/en/${voiceKey('The best move was')}.mp3`, `audio/en/${voiceKey('knight to f5')}.mp3`]);
+    expect(levels).toEqual([1, 0.35, 0.35]);
     expect(rates.every(rate => rate === 1)).toBe(true);
     expect(spoken).toEqual([]);
 

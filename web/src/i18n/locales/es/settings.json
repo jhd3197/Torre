@@ -125,7 +125,7 @@
     "musicVolume": "Volumen de la música",
     "musicVolumeNote": "Solo mientras suena la música de fondo.",
     "hidden": "Silencio en segundo plano",
-    "hiddenNote": "Mientras la pestaña de Torre está oculta, la música se pausa y los efectos no suenan."
+    "hiddenNote": "Al salir de esta pestaña, la música se pausa y se silencian el entrenador y los efectos."
   },
   "voice": {
     "title": "Entrenador y voz",

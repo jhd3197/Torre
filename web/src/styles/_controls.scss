@@ -15,15 +15,15 @@
   padding: 8px 16px;
   border: 1.5px solid $sage-200;
   border-radius: 10px;
-  background: $white;
-  color: var(--ink);
+  background: $sage-50;
+  color: $pine;
   font: 700 #{$fs-md} $font-sans;
   white-space: nowrap;
   text-decoration: none;
   @include press(3px, $sage-200);
 
   &:hover:not(:disabled) {
-    background: $sage-50;
+    background: $sage-200;
     filter: none;
   }
   &:disabled {
@@ -64,7 +64,7 @@
 .icon-button {
   border: 1.5px solid $sage-200;
   border-radius: 10px;
-  background: $white;
+  background: $sage-50;
   @include press(2px, $sage-200);
 }
 

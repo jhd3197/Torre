@@ -6,6 +6,19 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Changed
+
+- **Forest boards now use deep green and warm maple squares.** The sidebar and
+  phone tabs use a maple highlight for the current page. Arcade, Mini-games
+  and Daily Puzzle on torre.sh have quieter backgrounds. In Arcade, use All
+  games above the board to pick another challenge.
+
+### Fixed
+
+- **Hear pieces move from your first tap or drag, even with the coach off.**
+  Arcade and other games on torre.sh follow the same music, move sounds, volume
+  and mute settings in this browser. You can switch off music and keep the taps.
+
 ## 0.6.3 - 2026-12-21
 
 ### Added

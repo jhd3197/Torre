@@ -1,6 +1,52 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
+// Keep both armies and move targets visible on the deep green squares.
+:root[data-board-theme="forest"] {
+  .board {
+    box-shadow:
+      0 0 0 3px $board-forest-rim,
+      0 4px 0 3px $rail-edge,
+      6px 16px 26px rgba($board-forest-shadow, 0.2);
+  }
+  .square.last-move:not(.check) {
+    background-color: $board-forest-last;
+    &:where(.dark) {
+      background-color: $board-forest-last-dark;
+      .coordinate { color: $ivory; }
+    }
+  }
+  .square:is(.selected, [data-grabbable]:active):not(.check) {
+    background-color: $board-forest-selected;
+    .coordinate { color: $board-forest-dark; }
+  }
+  .square.legal {
+    --target: #{rgba($sage-900, 0.72)};
+    &.dark { --target: #{rgba($ivory, 0.8)}; }
+    &::after { background: var(--target); }
+    &:has(img)::after {
+      background: none;
+      border-color: var(--target);
+    }
+  }
+  :is(.square, .drill-square, .insight-board > span):not([data-lifted]) {
+    &.dark > img:not(.grade-mark) {
+      filter: drop-shadow(0 0 1px $board-forest-edge) drop-shadow(1px 3px 1px rgba($black, 0.5));
+    }
+    > img[src*="/staunton/b"] {
+      filter: sepia(0.55) hue-rotate(80deg) saturate(0.61) contrast(1.24) brightness(0.83)
+        drop-shadow(1px 2px 1px rgba($black, 0.4)) drop-shadow(3px 4px 2px rgba($black, 0.25));
+    }
+    &.dark > img[src*="/staunton/b"] {
+      filter: sepia(0.55) hue-rotate(80deg) saturate(0.61) contrast(1.24) brightness(0.94)
+        drop-shadow(0 0 1px $board-forest-edge) drop-shadow(1px 3px 1px rgba($black, 0.6));
+    }
+  }
+  .drill-square.dark:is(.active, .last) :is(.drill-rank, .drill-file) {
+    color: $board-forest-dark;
+  }
+}
+
 // One continuous texture under the pieces. It never handles pointer events.
 :root[data-board-theme="walnut"] .board::after {
   content: "";

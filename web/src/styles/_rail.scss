@@ -7,13 +7,13 @@
    the rail, the main-column offset, the workspace menu and the tooltip. */
 
 :root {
-  --rail-bg: #{$rail-bg}; /* a step deeper than --forest, under the paper page */
+  --rail-bg: #{$rail-bg};
   --rail-edge: #{$rail-edge};
   --rail-hover: #{$rail-hover};
-  --rail-active: var(--cream); /* the active item lifts to the page surface */
-  --rail-ring: #{$rail-ring}; /* hairline around the lifted item */
-  --rail-ink: #{$rail-ink}; /* full-brightness text on the rail */
-  --rail-muted: #{$rail-muted}; /* resting text on the rail */
+  --rail-active: #{$rail-active};
+  --rail-ring: #{$rail-ring};
+  --rail-ink: #{$ivory};
+  --rail-muted: #{$rail-label};
   --rail-w: 212px;
   --rail-w-folded: 60px;
 }
@@ -47,7 +47,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 16px 12px 14px;
-  background: var(--rail-bg);
+  background: linear-gradient(160deg, var(--rail-bg), var(--rail-edge));
   color: var(--rail-muted);
   border-right: 1px solid var(--rail-edge);
   z-index: 40;
@@ -183,21 +183,28 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($rail-label, 0.35) transparent;
+  padding-bottom: 3px;
 }
 
 .rail-item {
   position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   gap: 11px;
   padding: 8px 9px;
-  border-radius: 7px;
+  border-radius: 11px;
   font-size: $fs-md;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--rail-muted);
   overflow: hidden;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-decoration: none;
+  scroll-margin-block: 6px;
 }
 
 .rail-item:hover {
@@ -224,24 +231,21 @@
 .rail-item.active,
 .rail-item.active:hover {
   background: var(--rail-active);
-  color: var(--forest);
-  box-shadow: inset 0 0 0 1px var(--rail-ring);
+  color: var(--rail-edge);
+  font-weight: 850;
 }
 
-/* A quiet gold leading edge plus a gold-tinted glyph mark where you are. */
-.rail-item.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 22%;
-  bottom: 22%;
-  width: 2.5px;
-  border-radius: 2px;
-  background: var(--brand-gold);
+.rail-item:active {
+  transform: translateY(1px);
 }
 
-.rail-item.active .rail-icon {
-  color: var(--brand-gold);
+@include motion-ok {
+  .rail-item {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      transform 0.15s;
+  }
 }
 
 .rail-item:focus-visible,
@@ -250,8 +254,14 @@
 .rail-logo-toggle:focus-visible,
 .rail-user:focus-visible,
 .rail-menu-item:focus-visible {
-  outline: 2px solid var(--brand-gold);
+  outline: 2px solid var(--rail-active);
   outline-offset: -2px;
+}
+
+.rail-item.active:focus-visible,
+.rail-menu-item:focus-visible {
+  outline-color: var(--rail-edge);
+  outline-offset: -4px;
 }
 
 /* --- folded --- */
@@ -267,7 +277,7 @@
 
 .rail-shell[data-folded="true"] .rail-nav {
   align-items: center;
-  gap: 4px;
+  width: 48px;
 }
 
 .rail-shell[data-folded="true"] .rail-item {
@@ -275,15 +285,6 @@
   height: 36px;
   justify-content: center;
   padding: 0;
-}
-
-.rail-shell[data-folded="true"] .rail-item.active::before {
-  top: auto;
-  bottom: -1px;
-  left: 22%;
-  right: 22%;
-  width: auto;
-  height: 2.5px;
 }
 
 /* Out of sight, not out of the page. */
@@ -335,10 +336,10 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: $moss-800;
-  border: 1px solid $moss-700;
-  color: var(--rail-ink);
+  background: var(--rail-active);
+  color: var(--rail-edge);
   font: #{$fs-xs} $font-mono;
+  font-weight: 800;
 }
 
 .rail-user-name {

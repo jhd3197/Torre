@@ -125,7 +125,7 @@
   "musicVolume": "Volume da música",
   "musicVolumeNote": "Só com a música de fundo ligada.",
   "hidden": "Silêncio em segundo plano",
-  "hiddenNote": "Quando a aba do Torre não está visível, a música pausa e os efeitos ficam mudos."
+  "hiddenNote": "Ao sair desta aba, a música pausa e o treinador e os efeitos ficam em silêncio."
  },
  "voice": {
   "title": "Treinador e voz",

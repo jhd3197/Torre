@@ -82,6 +82,9 @@
   .button {
     flex: none;
     margin-left: auto;
+    background: $sage-light;
+    border-color: $sage-shade;
+    @include press(3px, $sage-shade);
   }
   @include down(md) {
     display: grid;
@@ -185,19 +188,9 @@
 
 /* ── Chapter cards ────────────────────────────────────────────────────── */
 
-:where(.story-chapter) {
-  --unit: #{$green-500};
-  --unit-dark: #{$green-600};
-}
-.story-chapter.unit-openings {
-  --unit: #{$orange-500};
-  --unit-dark: #{$orange-600};
-}
-.story-chapter.unit-strategy {
-  --unit: #{$steel-600};
-  --unit-dark: #{$steel-700};
-}
 .story-chapter {
+  --unit: #{$pine-leaf};
+  --unit-dark: #{$pine};
   margin-top: 22px;
 }
 .story-card {
@@ -207,8 +200,8 @@
   min-height: 156px;
   padding: 24px 290px 24px 30px;
   border-radius: 22px;
-  background: linear-gradient(120deg, var(--unit), var(--unit-dark));
-  color: $white;
+  background: linear-gradient(120deg, var(--unit-dark), var(--unit));
+  color: $ivory;
   box-shadow: 0 10px 24px -14px var(--unit-dark);
 }
 .story-card-kicker {
@@ -372,6 +365,7 @@
   width: calc(62px * var(--s));
   height: calc(62px * var(--s));
   object-fit: contain;
+  filter: drop-shadow(0 2px 1px rgba($pine-deep, 0.4));
 }
 .trail-badge {
   position: absolute;
@@ -447,8 +441,12 @@ a.trail-node:active .trail-circle {
     0 0 26px rgba($gold-300, 0.5);
   animation: story-glow 2.2s ease-in-out infinite;
 }
+.trail-node.locked .trail-circle {
+  background: $sage-light;
+  box-shadow: 0 4px 0 $sage-shade;
+}
 .trail-node.locked .trail-circle > img:first-child {
-  filter: grayscale(1) opacity(0.45);
+  filter: grayscale(0.65) drop-shadow(0 2px 1px rgba($pine-deep, 0.4));
 }
 .trail-node.locked .trail-label strong {
   color: $sage-500;

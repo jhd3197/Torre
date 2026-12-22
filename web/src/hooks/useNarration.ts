@@ -1,18 +1,14 @@
 // Spoken coaching: a pre-generated mp3 when it exists (or a run of them, for commentary built from
 // recorded parts), the browser's speech synthesis otherwise. One narration plays at a time; speak() replaces it.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createSetting } from '../lib/settings';
 import { duckMusic } from '../lib/music';
-import { speechRate, voiceGain } from '../lib/audio';
+import { hiddenQuiet, lessonSound, masterVolume, muteAll, quietWhenHidden, speechRate, voiceGain, voiceVolume } from '../lib/audio';
 import { clearCaption, showCaption } from '../lib/captions';
 import { coachVoice, recordedLines } from '../lib/voice';
 import i18n, { languageTag } from '../i18n';
 
-const SOUND_CHOICES = ['on', 'off'] as const;
-type SoundChoice = typeof SOUND_CHOICES[number];
-
 /** Whether lesson narration is audible; shared so every toggle follows at once. */
-export const lessonSound = createSetting<SoundChoice>('chess-jd-lesson-sound', 'on', SOUND_CHOICES);
+export { lessonSound };
 export const useLessonSoundOn = () => lessonSound.use() === 'on';
 export const setLessonSoundOn = (on: boolean) => lessonSound.set(on ? 'on' : 'off');
 
@@ -84,21 +80,48 @@ function pickVoice(): SpeechSynthesisVoice | null {
 /** How long the line takes to read, the fallback duration when nothing can play it. */
 const readingTime = (text: string) => Math.max(MIN_NARRATION, text.split(/\s+/).filter(Boolean).length * READING_PACE);
 
+// Speech synthesis has one queue for the whole page. Only the narrator using it may cancel it.
+let browserSpeech: (() => void) | null = null;
+const quiet = () => lessonSound.get() === 'off' || hiddenQuiet() || voiceGain() === 0;
+
 export function useNarration() {
   const [speaking, setSpeaking] = useState(false);
   const tokenRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const silenceRef = useRef<(() => void) | null>(null);
   // This narrator's identity for the captions strip and the music.
   const [owner] = useState(() => ({}));
 
-  const stop = useCallback(() => {
-    tokenRef.current += 1;
+  const stopPlayback = useCallback(() => {
+    const line = silenceRef.current;
+    silenceRef.current = null;
     audioRef.current?.pause();
     audioRef.current = null;
-    try { window.speechSynthesis?.cancel(); } catch { /* speech unavailable */ }
+    if (line && browserSpeech === line) {
+      browserSpeech = null;
+      try { window.speechSynthesis.cancel(); } catch { /* speech unavailable */ }
+    }
     setSpeaking(false);
+  }, []);
+
+  const stop = useCallback(() => {
+    tokenRef.current += 1;
+    stopPlayback();
     clearCaption(owner);
-  }, [owner]);
+  }, [owner, stopPlayback]);
+
+  useEffect(() => {
+    const update = () => {
+      if (quiet()) silenceRef.current?.();
+      else if (audioRef.current) audioRef.current.volume = voiceGain();
+    };
+    const off = [masterVolume, voiceVolume, muteAll, lessonSound, quietWhenHidden].map(setting => setting.subscribe(update));
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      off.forEach(unsubscribe => unsubscribe());
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
 
   const speak = useCallback((request: Narration | null, onEnd?: () => void) => {
     stop();
@@ -107,7 +130,7 @@ export function useNarration() {
     const finish = () => {
       if (finished || token !== tokenRef.current) return;
       finished = true;
-      setSpeaking(false);
+      stopPlayback();
       clearCaption(owner);
       onEnd?.();
     };
@@ -120,36 +143,49 @@ export function useNarration() {
     // utterance the browser drops) — it lasts at least a reading of the line, so an
     // instant failure never reads as "narration over" and autoplay keeps a sane pace.
     const rate = (request?.rate ?? 1) * speechRate();
-    const volume = voiceGain();
     showCaption(owner, text);
     const startedAt = Date.now();
     const estimate = readingTime(text) / rate;
     const finishNoSoonerThanEstimate = () => setTimeout(finish, Math.max(0, estimate - (Date.now() - startedAt)));
 
+    // Some phones ignore media volume. Skip or stop playback altogether, keeping the caption
+    // and autoplay deadline. A pending pack lookup, queued sentence or retry must stay silent.
+    if (quiet()) { finishNoSoonerThanEstimate(); return; }
+    const silence = () => { stopPlayback(); finishNoSoonerThanEstimate(); };
+    silenceRef.current = silence;
+    const active = () => silenceRef.current === silence;
+
     const say = (attempt = 0): void => {
-      if (finished || token !== tokenRef.current) return;
+      if (!active()) return;
       request?.onPart?.(-1);
       if (!text || typeof window.speechSynthesis === 'undefined') { finishNoSoonerThanEstimate(); return; }
-      window.speechSynthesis.cancel();
+      if (!attempt) {
+        browserSpeech?.();
+        browserSpeech = silence;
+      }
       const utterance = new SpeechSynthesisUtterance(text);
       const voice = pickVoice();
       if (voice) utterance.voice = voice;
       utterance.lang = languageTag(i18n.language || 'en');
       utterance.rate = rate;
-      utterance.volume = volume;
       utterance.pitch = 1.05;
-      utterance.onend = finishNoSoonerThanEstimate;
+      const ended = () => {
+        if (browserSpeech === silence) browserSpeech = null;
+        finishNoSoonerThanEstimate();
+      };
+      utterance.onend = ended;
       utterance.onerror = () => {
         // An instant error is usually the cancel-then-speak race flushing the new utterance; retry once.
         if (attempt === 0 && Date.now() - startedAt < 1000) say(1);
-        else finishNoSoonerThanEstimate();
+        else ended();
       };
       setSpeaking(true);
       void loadVoices().then(() => setTimeout(() => {
-        if (finished || token !== tokenRef.current) return;
+        if (!active()) return;
         const voice = pickVoice();
         if (voice) utterance.voice = voice;
-        try { window.speechSynthesis.speak(utterance); } catch { finishNoSoonerThanEstimate(); }
+        utterance.volume = voiceGain();
+        try { window.speechSynthesis.speak(utterance); } catch { ended(); }
       }, SPEAK_DELAY));
       // A browser that never reports the utterance's end must not stall autoplay forever.
       setTimeout(finishNoSoonerThanEstimate, Math.max(estimate * 3, 20000));
@@ -157,19 +193,20 @@ export function useNarration() {
 
     // Recordings in order, each loaded up front so the next one starts without a gap.
     const play = (urls: string[]) => {
-      const clips = urls.map(url => { const audio = new Audio(url); audio.preload = 'auto'; audio.playbackRate = rate; audio.volume = volume; return audio; });
+      const clips = urls.map(url => { const audio = new Audio(url); audio.preload = 'auto'; audio.playbackRate = rate; return audio; });
       const next = (at: number) => {
-        if (finished || token !== tokenRef.current) return;
+        if (!active()) return;
         if (at >= clips.length) { audioRef.current = null; finishNoSoonerThanEstimate(); return; }
         const audio = clips[at];
         audioRef.current = audio;
+        audio.volume = voiceGain();
         request?.onPart?.(at);
         // The mp3s are generated lazily; a missing first file falls back to speech, a later one is
         // skipped. A 404 fires both the error event and the play() rejection, so this runs once,
         // or the line is queued twice and heard twice.
         let failed = false;
         const fail = () => {
-          if (failed) return;
+          if (failed || !active()) return;
           failed = true;
           if (at === 0) { audioRef.current = null; say(); } else next(at + 1);
         };
@@ -185,11 +222,11 @@ export function useNarration() {
     // The installed voice pack's recording of each line, when it has them all; browser speech otherwise.
     setSpeaking(true);
     void recordedLines(parts.length ? parts : [text]).then(urls => {
-      if (finished || token !== tokenRef.current) return;
+      if (!active()) return;
       if (urls.every(Boolean)) play(urls as string[]);
       else say();
     });
-  }, [stop, owner]);
+  }, [stop, owner, stopPlayback]);
 
   // The background music dips under the coach's voice.
   useEffect(() => { duckMusic(owner, speaking); }, [owner, speaking]);

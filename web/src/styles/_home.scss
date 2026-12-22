@@ -120,8 +120,7 @@
 
 // ── Hero ────────────────────────────────────────────────────────────────
 .home-hero {
-  --unit: #{$green-500};
-  --unit-dark: #{$green-600};
+  --unit-dark: #{$pine-deep};
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
@@ -130,18 +129,9 @@
   min-height: 320px;
   padding: 40px 44px;
   border-radius: 26px;
-  background: linear-gradient(120deg, var(--unit), var(--unit-dark));
-  color: $white;
+  background: linear-gradient(120deg, $pine, $pine-leaf);
+  color: $ivory;
   box-shadow: 0 14px 30px -18px var(--unit-dark);
-
-  &.unit-openings {
-    --unit: #{$orange-500};
-    --unit-dark: #{$orange-600};
-  }
-  &.unit-strategy {
-    --unit: #{$steel-600};
-    --unit-dark: #{$steel-700};
-  }
 
   // Loading and the unreachable map: same footprint, no colour to promise anything.
   &.quiet {
@@ -194,12 +184,12 @@
   min-height: 58px;
   padding: 14px 34px;
   border-radius: 14px;
-  background: $white;
-  color: var(--unit-dark, #{$forest});
+  background: $sage-light;
+  color: $pine-deep;
   font: 850 #{$fs-xl} $font-sans;
   text-decoration: none;
   &:hover {
-    background: $neutral-50;
+    background: $sage-200;
   }
 }
 

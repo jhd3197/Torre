@@ -165,13 +165,14 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
     toggle();
   };
 
+  // Give feedback on the link itself. Snapshotting the whole page on rail or
+  // tab navigation can crash WebKit while the next screen is loading.
   const navItem = (item: NavItem) => (
     <NavLink
       key={item.key}
       to={item.to}
       end={item.end || extraActive}
       reloadDocument={documentLinks}
-      viewTransition={!documentLinks}
       className={({ isActive }) => `rail-item${(item.match ? !extraActive && location.pathname.startsWith(item.match) : isActive) ? ' active' : ''}`}
       style={{ '--icon': `url(${assetUrl(prefix + item.icon)})` } as CSSProperties}
       data-tip={folded ? t(`rail.${item.key}`) : undefined}
@@ -188,7 +189,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const tabItem = (item: NavItem) => {
     const active = !extraActive && (item.match ? location.pathname.startsWith(item.match) : location.pathname === item.to);
     return (
-      <NavLink key={item.key} to={item.to} end={item.end || extraActive} reloadDocument={documentLinks} viewTransition={!documentLinks}
+      <NavLink key={item.key} to={item.to} end={item.end || extraActive} reloadDocument={documentLinks}
         className={`tab-item${active ? ' active' : ''}`}
         aria-current={active ? 'page' : undefined} style={{ '--icon': `url(${assetUrl(prefix + item.icon)})` } as CSSProperties}>
         <span className="tab-icon" aria-hidden="true" />

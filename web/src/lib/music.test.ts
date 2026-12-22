@@ -6,14 +6,26 @@ const contexts: FakeContext[] = [];
 class FakeContext {
   state = 'suspended';
   currentTime = 0;
+  sampleRate = 8000;
   destination = {};
   levels: number[] = [];
+  starts = 0;
+  disconnected = 0;
+  gains: { value: number }[] = [];
   constructor() { contexts.push(this); }
   node() {
-    const param = { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), cancelScheduledValues: vi.fn(), setTargetAtTime: (value: number) => { this.levels.push(value); } };
-    return { gain: param, frequency: param, detune: param, delayTime: param, connect: vi.fn(), start: vi.fn(), stop: vi.fn() };
+    const param = {
+      value: 0, setValueAtTime: vi.fn(), cancelScheduledValues: vi.fn(), exponentialRampToValueAtTime: vi.fn(),
+      setTargetAtTime: (value: number) => { this.levels.push(value); },
+    };
+    return {
+      context: this, gain: param, frequency: param, detune: param, delayTime: param, Q: param,
+      connect: vi.fn(), disconnect: () => { this.disconnected++; }, start: () => { this.starts++; }, stop: vi.fn(),
+    };
   }
-  createGain() { return this.node(); }
+  createBuffer(_channels: number, length: number) { return { sampleRate: this.sampleRate, getChannelData: () => new Float32Array(length) }; }
+  createBufferSource() { return this.node(); }
+  createGain() { const node = this.node(); this.gains.push(node.gain); return node; }
   createBiquadFilter() { return this.node(); }
   createDelay() { return this.node(); }
   createOscillator() { return this.node(); }
@@ -29,6 +41,9 @@ class MissingTrack {
 }
 
 let music: typeof import('./music');
+let audio: typeof import('./audio');
+let sounds: typeof import('./sounds');
+let dispose: () => void;
 const settle = () => new Promise(resolve => setTimeout(resolve));
 beforeEach(async () => {
   vi.resetModules();
@@ -37,9 +52,11 @@ beforeEach(async () => {
   vi.stubGlobal('AudioContext', FakeContext);
   vi.stubGlobal('Audio', MissingTrack);
   music = await import('./music');
-  music.initMusic();
+  audio = await import('./audio');
+  sounds = await import('./sounds');
+  dispose = music.initAudio();
 });
-afterEach(() => { music.backgroundMusic.set('off'); localStorage.clear(); vi.unstubAllGlobals(); });
+afterEach(() => { dispose(); vi.restoreAllMocks(); });
 
 test('a first touch that drags a piece still starts the music when the finger lifts', async () => {
   window.dispatchEvent(new Event('pointerdown'));
@@ -51,7 +68,25 @@ test('a first touch that drags a piece still starts the music when the finger li
   expect(contexts[0].state).toBe('running');
 });
 
-test('the next tap brings the music back after the phone interrupts it, unless it is off', async () => {
+test('a touch unlocks effects and the fallback loop before the missing track reports an error', async () => {
+  const board = document.createElement('div');
+  document.body.appendChild(board);
+  board.addEventListener('touchend', event => event.stopPropagation());
+  allowed = true;
+  board.dispatchEvent(new Event('touchend', { bubbles: true }));
+  board.remove();
+  allowed = false;
+  expect(contexts[0].state).toBe('running');
+  expect(contexts[0].levels).toEqual([]);
+  await settle();
+  expect(contexts[0].levels.at(-1)).toBeGreaterThan(0);
+  const started = contexts[0].starts;
+  sounds.playEffect('move');
+  expect(contexts[0].starts).toBeGreaterThan(started);
+  expect(contexts).toHaveLength(1);
+});
+
+test('the next tap wakes an interrupted context, even for effects alone', async () => {
   allowed = true;
   window.dispatchEvent(new Event('pointerdown'));
   await settle();
@@ -59,9 +94,103 @@ test('the next tap brings the music back after the phone interrupts it, unless i
   window.dispatchEvent(new Event('pointerup'));
   expect(contexts[0].state).toBe('running');
   music.backgroundMusic.set('off');
+  expect(contexts[0].disconnected).toBe(1);
+  contexts[0].state = 'interrupted';
+  window.dispatchEvent(new Event('click'));
+  expect(contexts[0].state).toBe('running');
+  sounds.soundEffects.set('off');
   await contexts[0].suspend();
   window.dispatchEvent(new Event('pointerup'));
   expect(contexts[0].state).toBe('suspended');
+});
+
+test('an effects-only page unlocks before an asynchronous move and respects the shared levels and style', async () => {
+  music.backgroundMusic.set('off');
+  audio.masterVolume.set(50);
+  audio.effectsVolume.set(40);
+  audio.moveSoundStyle.set('soft');
+  expect(contexts).toHaveLength(0);
+  allowed = true;
+  window.dispatchEvent(new Event('keydown'));
+  allowed = false;
+  expect(contexts[0].state).toBe('running');
+  await settle();
+  const ctx = contexts[0], before = ctx.starts;
+  sounds.playEffect('move');
+  expect(ctx.starts).toBe(before + 1);
+  expect(ctx.gains[0].value).toBeCloseTo(0.5 * 0.4);
+  audio.moveSoundStyle.set('none');
+  sounds.playEffect('castle');
+  expect(ctx.starts).toBe(before + 1);
+  sounds.playEffect('correct');
+  expect(ctx.starts).toBe(before + 3);
+  audio.muteAll.set(true);
+  expect(ctx.disconnected).toBe(1);
+  sounds.playEffect('wrong');
+  expect(ctx.starts).toBe(before + 3);
+  expect(ctx.levels).toEqual([]);
+});
+
+test('an embedded board stays effects-only without changing the player’s music preference', () => {
+  dispose();
+  dispose = music.initAudio(null, { music: false });
+  allowed = true;
+  window.dispatchEvent(new Event('click'));
+  const ctx = contexts[0], before = ctx.starts;
+  sounds.playEffect('move');
+  expect(ctx.starts).toBeGreaterThan(before);
+  expect(ctx.levels).toEqual([]);
+  expect(music.backgroundMusic.get()).toBe('on');
+});
+
+test('music uses the media session before a voice plays and releases it on mute', () => {
+  const audioSession = { type: 'auto' };
+  vi.stubGlobal('navigator', { audioSession });
+  dispose();
+  dispose = music.initAudio(null);
+  allowed = true;
+  window.dispatchEvent(new Event('touchend'));
+  expect(audioSession.type).toBe('playback');
+  audio.muteAll.set(true);
+  expect(audioSession.type).toBe('auto');
+  music.backgroundMusic.set('off');
+  audio.muteAll.set(false);
+  sounds.playEffect('move');
+  expect(audioSession.type).toBe('auto');
+});
+
+test('a mute from another tab cuts the loop and pending effects and blocks further moves', () => {
+  dispose();
+  dispose = music.initAudio(null);
+  allowed = true;
+  window.dispatchEvent(new Event('click'));
+  sounds.playEffect('complete');
+  const ctx = contexts[0], before = ctx.starts;
+  localStorage.setItem(audio.muteAll.key, '1');
+  window.dispatchEvent(new StorageEvent('storage', { key: audio.muteAll.key }));
+  expect(ctx.disconnected).toBe(2);
+  sounds.playEffect('capture');
+  expect(ctx.starts).toBe(before);
+});
+
+test('hosted pages can start the loop without requesting a track and mute both sources while hidden', () => {
+  dispose();
+  dispose = music.initAudio(null);
+  allowed = true;
+  audio.muteAll.set(true);
+  window.dispatchEvent(new Event('click'));
+  expect(contexts).toHaveLength(0);
+  audio.muteAll.set(false);
+  const ctx = contexts[0];
+  expect(ctx.levels.at(-1)).toBeGreaterThan(0);
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  document.dispatchEvent(new Event('visibilitychange'));
+  expect(ctx.disconnected).toBe(1);
+  const before = ctx.starts;
+  sounds.playEffect('complete');
+  expect(ctx.starts).toBe(before);
+  audio.quietWhenHidden.set(false);
+  expect(ctx.starts).toBeGreaterThan(before);
 });
 
 test('the music stays low until every voice is done', async () => {

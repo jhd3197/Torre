@@ -3,7 +3,7 @@
 
 /* Match the supplied Torre New Game export, scoped to the Play lobby. */
 body[data-page="bots"] {
-  background: $neutral-50;
+  background: var(--paper);
   color: $neutral-950;
   font-family: $font-sans;
   font-size: $fs-base;
@@ -933,4 +933,3 @@ body[data-page="bots"] .profile > .online-dot {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-

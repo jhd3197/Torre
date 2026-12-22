@@ -16,12 +16,30 @@ export interface Setting<T> {
   reset: () => void;
 }
 
-const created: Setting<string>[] = [];
+const created: { key: string; reset: () => void; refresh: () => void; restore: () => void }[] = [];
 /** Forget every cached setting (tests start from storage again). */
 export const resetSettings = () => created.forEach(setting => setting.reset());
 /** Every setting back to its default, except the ones listed by key (the language stays as chosen). */
 export const restoreDefaults = (keep: readonly string[] = ['chess-jd-language']) => created
-  .filter(setting => !keep.includes(setting.key)).forEach(setting => setting.set(setting.fallback));
+  .filter(setting => !keep.includes(setting.key)).forEach(setting => setting.restore());
+
+/** Keep selected preferences in sync across tabs and pages restored by Back/Forward.
+ * Read the latest stored value without echoing another write to the other page. */
+export function syncSettings(...settings: { key: string }[]) {
+  const keys = new Set(settings.map(setting => setting.key));
+  const watched = created.filter(setting => keys.has(setting.key));
+  const refresh = (key: string | null) => {
+    for (const setting of watched) if (key === null || setting.key === key) setting.refresh();
+  };
+  const onStorage = (event: StorageEvent) => refresh(event.key);
+  const onShow = (event: PageTransitionEvent) => { if (event.persisted) refresh(null); };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener('pageshow', onShow);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener('pageshow', onShow);
+  };
+}
 
 function storedValue(key: string, legacyKeys: readonly string[]): string | null {
   try {
@@ -53,15 +71,25 @@ export function createSetting<T extends string>(
     }
     return current;
   };
-  const set = (value: T) => {
-    current = value;
-    try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+  const notify = (value: T) => {
     onChange?.(value);
     listeners.forEach(listener => listener());
   };
+  const set = (value: T) => {
+    current = value;
+    try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+    notify(value);
+  };
+  const refresh = () => {
+    if (current === null) return;
+    const previous = current;
+    current = null;
+    const value = get();
+    if (value !== previous) notify(value);
+  };
   const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
   const setting = { key, fallback, get, set, subscribe, use: () => useSyncExternalStore(subscribe, get, get), reset: () => { current = null; } };
-  created.push(setting as unknown as Setting<string>);
+  created.push({ key, reset: setting.reset, refresh, restore: () => set(fallback) });
   return setting;
 }
 

@@ -125,7 +125,7 @@
     "musicVolume": "Music volume",
     "musicVolumeNote": "Only while background music is on.",
     "hidden": "Quiet in the background",
-    "hiddenNote": "While Torre's tab is hidden, the music pauses and effects stay silent."
+    "hiddenNote": "When you leave this tab, music pauses and the coach and effects go quiet."
   },
   "voice": {
     "title": "Coach & voice",

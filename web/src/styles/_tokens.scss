@@ -6,20 +6,29 @@
 // write a raw hex anywhere else (styles.test.ts enforces it).
 
 // Brand: the named colours of Torre, exact.
-$paper: #f8f6ee;
+$paper: #f0e8de;
 $ink: #1d2d27;
-$muted: #6a7065; // 4.7:1 on paper (was #858a80, 3.3:1)
-$line: #e3e0d4;
+$muted: #5d6b5e;
+$line: #d6dacb;
 $brand-green: #2f5d50;
 $lime: #f1e3b8;
-$forest: #1f4a3e;
+$forest: #2c4331;
 $charcoal: #1a1f1e;
 $stone: #d9d4c7;
 $brand-gold: #c9a552;
-$rail-bg: #1a3c30;
-$rail-edge: #142e24;
-$rail-hover: #234939;
-$rail-ring: #d9d3ba;
+// A maple selection keeps illustrated shortcuts distinct on the dark rail.
+$pine: #183f32;
+$pine-deep: #102f26;
+$pine-leaf: #2b694e;
+$sage-light: #c4dcb4;
+$sage-shade: #86ad80;
+$ivory: #fffcf4;
+$rail-bg: #252d26;
+$rail-edge: #1f2720;
+$rail-hover: #3b493d;
+$rail-active: #ead1b0;
+$rail-ring: #c8a77a;
+$rail-label: #e2dfd4;
 $rail-ink: #eef3e5;
 $rail-muted: #93aa9b;
 
@@ -185,8 +194,14 @@ $drill-active-dark: #b3ad45;
 $drill-wrong: #d0453a;
 
 // Board themes are content the player picks, so they keep their exact colours.
-$board-forest-light: #ececdb;
-$board-forest-dark: #79917b;
+$board-forest-light: #eac599;
+$board-forest-dark: $forest;
+$board-forest-rim: #26392b;
+$board-forest-shadow: #472710;
+$board-forest-edge: #fce2b8;
+$board-forest-last: #f9d680;
+$board-forest-last-dark: #697244;
+$board-forest-selected: #e6af5d;
 $board-stone-light: #efeadf;
 $board-stone-dark: #b5ab97;
 $board-walnut-light: #f0d9b5;
