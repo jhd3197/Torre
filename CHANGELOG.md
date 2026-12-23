@@ -6,6 +6,13 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Explore the move the engine preferred.** When a review shows better moves, choose
+  Explore, or any move in the list, to play that line out on the board. See the replies the
+  engine expects and what each move does, such as attacking a piece or taking space. Move
+  a piece to try your own idea, ask what comes next, then go back to your game.
+
 ## 0.6.3 - 2026-12-21
 
 ### Added

@@ -237,6 +237,32 @@
   "unavailable": "Avaliação indisponível",
   "evaluating": "Avaliando…"
  },
+ "explore": {
+  "open": "Explorar {{san}}",
+  "title": "Ver esta linha no tabuleiro",
+  "heading": "Explorando {{move}}",
+  "score": "O motor avalia em {{score}}.",
+  "scoreInstead": "O motor avalia em {{score}}. {{san}} ficou em {{other}}.",
+  "hint": "As respostas são as que o motor espera. Avance lance a lance ou mova uma peça para testar a sua ideia.",
+  "line": "Linha explorada",
+  "more": "Ver o que vem depois",
+  "back": "Voltar à partida",
+  "idea": {
+   "mate": "Xeque-mate.",
+   "castle": "Protege o rei e ativa a torre.",
+   "promote": "O peão vira {{piece}}.",
+   "take": "Captura em {{square}} ({{piece}}).",
+   "recapture": "Recaptura em {{square}}.",
+   "check": "Dá xeque.",
+   "fork": "Ataca duas peças ao mesmo tempo: {{piece}} em {{square}} e {{other}} em {{otherSquare}}.",
+   "attack": "Ataca a peça em {{square}} ({{piece}}).",
+   "challenge": "Desafia o peão em {{square}}.",
+   "escape": "Tira uma peça do perigo ({{piece}}).",
+   "protect": "Defende a peça em {{square}} ({{piece}}).",
+   "develop": "Coloca uma peça em jogo ({{piece}}).",
+   "centre": "Ganha espaço no centro."
+  }
+ },
  "verdict": {
   "previewTitle": "Mostrar este lance no tabuleiro, a partir da posição anterior",
   "pick": "A escolha nº {{rank}} do motor",
