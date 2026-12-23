@@ -8,6 +8,15 @@ the GitHub release's notes.
 
 ### Added
 
+- **Explore the move the engine preferred.** When a review shows better moves, choose
+  Explore, or any move in the list, to play that line out on the board. See the replies the
+  engine expects and what each move does, such as attacking a piece or taking space. Move
+  a piece to try your own idea, ask what comes next, then go back to your game.
+
+## 0.6.3 - 2026-12-21
+
+### Added
+
 - On torre.sh, players who opt into play counts can rate a bot as too easy, just right
   or too hard when the game ends. Torre groups those votes and play counts by bot
   setting. The counts contain no moves, player names or game IDs.

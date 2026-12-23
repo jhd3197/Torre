@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { boardAfter, fakeServer, renderAt, START } from '../test/harness';
+import { boardAfter, fakeServer, playMove, renderAt, START } from '../test/harness';
 import { reviewBadges } from '../lib/settings';
 import { SCORING_VERSION } from '../lib/grades';
 import type { GameDetail, Grade } from '../types';
@@ -299,6 +299,50 @@ test('stepping onto a blunder shows its verdict, the better move, and a badge on
   await waitFor(() => expect(screen.queryByRole('button', { name: 'White knight on g1' })).toBeNull());
   fireEvent.click(screen.getByRole('button', { name: /Show the position before it/ }));
   await waitFor(() => expect(screen.queryByText('2. Nf3 is a blunder', { exact: false })).toBeNull());
+}, 15000);
+
+test('the better move can be explored on the board, tried differently, and left again', async () => {
+  const server = serve(232, game(232, { initialFen: START.replace(' 0 1', ' 2 1') }));
+  const best = { cp: 40, mate: null, moves: ['Bc4', 'Nf6', 'd3'], uci: ['f1c4', 'g8f6', 'd2d3'], depth: 14 };
+  server.on('api/review', body => {
+    if (body?.cachedOnly) return { plies: [] };
+    const moves = body?.moves as string[], from = Number(body?.from), to = Number(body?.to);
+    return { plies: Array.from({ length: to - from + 1 }, (_, i) => from + i).map(ply => ({
+      ply, state: boardAfter(moves.slice(0, ply)), best: ply === 2 ? 'f1c4' : 'e2e4',
+      lines: ply === 2 ? [best] : [{ cp: ply === 3 ? -300 : 34, mate: null, moves: ['a6'], uci: ['a7a6'], depth: 14 }],
+    })) };
+  });
+  server.on('api/engine', () => ({ lines: [{ cp: 45, mate: null, moves: ['Bc5'], uci: ['f8c5'], depth: 14 }], best: 'f8c5' }));
+  server.on('api/move', body => ({ ...boardAfter([...body?.moves as string[], body?.move as string]), uci: body?.move, san: 'd4' }));
+  const { location } = renderAt('/games/232/3');
+  fireEvent.click(await screen.findByRole('button', { name: 'Explore Bc4' }, { timeout: 6000 }));
+
+  // The game's own move is off the board and the engine's is on it.
+  const panel = screen.getByRole('group', { name: 'Explored line' });
+  expect(panel).toHaveTextContent('Exploring 2. Bc4');
+  expect(panel).toHaveTextContent('The engine gives it +0.40. Nf3 was -3.00.');
+  expect(await screen.findByRole('button', { name: 'White bishop on c4' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'White knight on g1' })).toBeInTheDocument();
+  expect(await within(panel).findByRole('button', { name: /Nf6.*Attacks the pawn on e4/ })).toBeInTheDocument();
+
+  // The arrow keys walk the line without moving the game; at its end the engine carries it on.
+  fireEvent.keyDown(window, { key: 'ArrowRight' });
+  fireEvent.keyDown(window, { key: 'ArrowRight' });
+  expect(within(panel).getByRole('button', { name: /d3/ })).toHaveAttribute('aria-current', 'step');
+  expect(location().pathname).toBe('/games/232/3');
+  fireEvent.click(await within(panel).findByRole('button', { name: 'Show what comes next' }));
+  expect(within(panel).getByRole('button', { name: /Bc5/ })).toHaveAttribute('aria-current', 'step');
+
+  // Your own move replaces what the engine had from there.
+  fireEvent.click(within(panel).getByRole('button', { name: /Nf6/ }));
+  await playMove('White pawn on d2', /d4/);
+  expect(await within(panel).findByRole('button', { name: /3\.\s*d4/ })).toHaveAttribute('aria-current', 'step');
+  expect(within(panel).queryByRole('button', { name: /d3/ })).toBeNull();
+
+  fireEvent.click(within(panel).getByRole('button', { name: 'Back to the game' }));
+  expect(await screen.findByText('2. Nf3 is a blunder', { exact: false })).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on f3' })).toBeInTheDocument();
+  expect(location().pathname).toBe('/games/232/3');
 }, 15000);
 
 test('a contextual badge reaches the board and verdict while the mistake remains reviewable', async () => {
