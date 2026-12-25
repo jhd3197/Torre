@@ -15,6 +15,11 @@ the GitHub release's notes.
   the squares the coach names. Preview quiz moves before you answer and see
   where the king can escape afterward. You can turn highlights off in a lesson.
 
+- **Explore the move the engine preferred.** When a review shows better moves, choose
+  Explore, or any move in the list, to play that line out on the board. See the replies the
+  engine expects and what each move does, such as attacking a piece or taking space. Move
+  a piece to try your own idea, ask what comes next, then go back to your game.
+
 ### Changed
 
 - Hosted players see playable engines and shared play actions on both phone and desktop. Local engine, voice and bot setup stays in the desktop app.
@@ -49,6 +54,10 @@ the GitHub release's notes.
   default. Story, Home and the menus now share brighter greens and gold
   highlights. In Arcade, use All games above the board to switch challenges.
 
+- **Every country bot now has one home.** Venezuela shows the people who live there. A
+  Venezuelan who moved abroad is only on their new country's page, with a note saying which
+  city they came from. The stars you earned stay with each bot.
+
 ### Fixed
 
 - **Coach Stats shows how to get started when your library is empty.**
@@ -61,6 +70,11 @@ the GitHub release's notes.
 - **Hear pieces move from your first tap or drag, even with the coach off.**
   Arcade and other games on torre.sh follow the same music, move sounds, volume
   and mute settings in this browser. You can switch off music and keep the taps.
+
+- **Bots rated from about 700 to 1300 now play close to the level on their card.** They were
+  far stronger than they looked: an 800 bot played like 1100, and a 1200 bot won every test
+  game against a 1320 one. If one of them felt unbeatable, try it again. This includes Rooky
+  at those levels and rated bots in the Arena. Bots at 1320 and above play as before.
 
 ## 0.6.3 - 2026-12-21
 

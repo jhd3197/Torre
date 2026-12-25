@@ -1,11 +1,11 @@
 // /play/bots/:collection — one collection: its hero (an event's countdown and crest, a country's flag),
 // its bots to sort and pick from, and the play panel. ?bot= picks a bot; ?train=1 opens training.
 import { isHosted } from '../lib/studio';
-import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { botPicture, coachRating, type Bot } from '../data/bots';
-import { VENEZUELA_FLAG, keptCount, lockOf, moveOf, newHomeOf, type BotCollection, type CollectionKind } from '../data/collections';
+import { VENEZUELA_FLAG, keptCount, lockOf, moveOf, type BotCollection, type CollectionKind } from '../data/collections';
 import { BotPlayPanel, BotTraining, starsKey } from '../components/bots/BotPlayPanel';
 import { BotTile, Flag } from '../components/bots/BotTile';
 import { EventClock, daysUntil } from '../components/bots/EventClock';
@@ -82,28 +82,18 @@ export function BotCollectionPage() {
   const won = collection.kind === 'season' ? keptCount(collection, progress) : collection.bots.filter(isBeaten).length;
   const month = (time: number) => new Date(time).toLocaleDateString(i18n.language, { month: 'long', year: 'numeric' });
 
-  // Venezuelans abroad: tagged with where they came from on their new country's page, and with
-  // where they live now on Venezuela's. The only bots that are on two pages.
-  const abroad = new Set(collection.abroad ?? []);
+  // A Venezuelan who moved here is tagged with where they came from.
+  const movedHere = (bot: Bot) => !!collection.movedHere?.includes(bot.id);
   function badgeOf(bot: Bot) {
+    if (!movedHere(bot)) return undefined;
     const move = moveOf(bot);
-    if (collection!.movedHere?.includes(bot.id)) return <><Flag code={VENEZUELA_FLAG} />{move ? t('bots.collection.from', { from: move.from }) : t('bots.collection.venezuelan')}</>;
-    if (abroad.has(bot.id)) {
-      const home = newHomeOf(collections, bot.id);
-      // Mixed in with everyone at home: the flag and the city say where they live now.
-      return <>{home?.flag && <Flag code={home.flag} />}{move?.to ?? home?.title}</>;
-    }
-    return undefined;
+    return <><Flag code={VENEZUELA_FLAG} />{move ? t('bots.collection.from', { from: move.from }) : t('bots.collection.venezuelan')}</>;
   }
   const moveLine = (bot: Bot) => {
-    const move = (collection.movedHere?.includes(bot.id) || abroad.has(bot.id)) && moveOf(bot);
-    const now = newHomeOf(collections, bot.id);
-    // Each line opens that country on this bot; the one for the page you are on is plain text.
-    const line = (target: string | undefined, content: ReactNode) => target && target !== collection.id
-      ? <Link to={collectionPath(target, bot.id)}>{content}</Link> : <span>{content}</span>;
+    const move = movedHere(bot) && moveOf(bot);
     return move ? <>
-      {line('venezuela', <><Flag code={VENEZUELA_FLAG} />{t('bots.collection.movedFrom', { from: move.from })}</>)}
-      {line(now?.id, <>{now?.flag && <Flag code={now.flag} />}{t('bots.collection.movedTo', { to: move.to })}</>)}
+      <span><Flag code={VENEZUELA_FLAG} />{t('bots.collection.movedFrom', { from: move.from })}</span>
+      <span>{collection.flag && <Flag code={collection.flag} />}{t('bots.collection.movedTo', { to: move.to })}</span>
     </> : undefined;
   };
 
@@ -228,8 +218,7 @@ function CollectionHero({ collection, won, month }: { collection: BotCollection;
       <div className="event-hero-text">
         <span className="event-kicker">{t(`bots.collection.kicker.${collection.kind}`)}</span>
         <h2 id="collection-title">{collection.flag && <Flag code={collection.flag} className="flag hero-flag" />}{collection.title}</h2>
-        <p>{collection.abroad ? t('bots.collection.blurb.venezuela', { home: total - collection.abroad.length, abroad: collection.abroad.length })
-          : t(`bots.collection.blurb.${collection.kind === 'core' ? collection.id : collection.kind}`, { count: total, title: collection.title })}</p>
+        <p>{t(`bots.collection.blurb.${collection.kind === 'core' ? collection.id : collection.kind}`, { count: total, title: collection.title })}</p>
         {total > 0 && <div className="event-progress">
           <span className="meter"><i style={{ width: `${Math.round(won / total * 100)}%` }} /></span>
           <small>{t('bots.collection.beatenOf', { count: won, total })}</small>
@@ -240,7 +229,6 @@ function CollectionHero({ collection, won, month }: { collection: BotCollection;
         return move ? t('bots.collection.neighbourMoved', { name: collection.neighbour.name, from: move.from, to: move.to })
           : t('bots.collection.neighbourNote', { name: collection.neighbour.name, title: collection.title });
       })()}</p>}
-      {collection.abroad && <p className="event-note">{t('bots.collection.venezuelaNote', { count: collection.abroad.length })}</p>}
     </section>
   );
 }
