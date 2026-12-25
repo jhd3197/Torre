@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download art-2026-10-06 --repo "$GITHUB_REPOSITORY" --pattern art-built.zip --dir "$RUNNER_TEMP"
+          gh release download art-2026-12-25 --repo "$GITHUB_REPOSITORY" --pattern art-built.zip --dir "$RUNNER_TEMP"
           unzip -q "$RUNNER_TEMP/art-built.zip" -d web/public
       - run: npm ci --prefix web
       - name: Type-check, lint and test the interface

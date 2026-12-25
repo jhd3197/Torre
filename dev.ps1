@@ -54,8 +54,8 @@ $SystemPython = if ($OnWindows) { "python" } else { "python3" }
 $Python = if (Test-Path $VenvPython) { $VenvPython } else { $SystemPython }
 $Npm = if ($OnWindows) { "npm.cmd" } else { "npm" }
 $Repo = "jhd3197/Torre"  # the GitHub repository whose releases hold the art
-$ArtRelease = "art-2026-10-06"  # GitHub release holding art-built.zip, the images the app shows
-$ArtDownload = "https://torre.sh/downloads/art/art-built-2026-10-06.zip"
+$ArtRelease = "art-2026-12-25"  # GitHub release holding art-built.zip, the images the app shows
+$ArtDownload = "https://torre.sh/downloads/art/art-built-2026-12-25.zip"
 # The public zip holds art/... so it expands into web/public/.
 $ArtZips = [ordered]@{
     built   = @{ Asset = "art-built.zip"; Folder = (Join-Path $Root "web/public/art") }
