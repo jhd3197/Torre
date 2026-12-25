@@ -1,4 +1,5 @@
 // The legends whose games are on disk (GET /api/masters), shared by the bot lobby, Play and the Arena.
+import { isHosted } from '../lib/studio';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { usePoll } from './usePoll';
@@ -42,5 +43,5 @@ export function useMasters() {
     void load().then(follow);
   }, [schedule, signal]);
   const replace = useCallback((data: MastersList) => { cached = data; setList(data); }, []);
-  return { masters: list?.masters ?? [], missing: list?.missing ?? [], fill: list?.fill, loaded: list !== null, replace };
+  return { masters: list?.masters ?? [], missing: isHosted() ? [] : list?.missing ?? [], fill: list?.fill, loaded: list !== null, replace };
 }

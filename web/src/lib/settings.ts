@@ -180,6 +180,7 @@ export const settingNotes = createFlag('chess-jd-setting-notes', false);
 export const coordinates = createFlag('chess-jd-coordinates', true);
 export const lastMoveHighlight = createFlag('chess-jd-last-move', true);
 export const legalDots = createFlag('chess-jd-legal-dots', true);
+export const lessonHighlights = createFlag('chess-jd-lesson-highlights', true);
 export const dragPieces = createFlag('chess-jd-drag-pieces', true);
 /** A pawn reaching the last rank becomes a queen without asking. */
 export const autoQueen = createFlag('chess-jd-auto-queen', false);

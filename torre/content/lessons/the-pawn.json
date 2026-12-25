@@ -57,6 +57,7 @@
       "id": "pawn-quiz",
       "kind": "choose",
       "title": "Quick check",
+      "fen": "4k3/8/8/4p3/4P3/8/8/4K3 w - - 0 1",
       "question": "A white pawn is on e4 and a black pawn is directly in front of it on e5. What can the white pawn do?",
       "options": [
         { "text": "Nothing straight ahead: it is blocked", "correct": true, "why": "Pawns capture only diagonally, so a piece directly in front stops them. It can still capture on d5 or f5 if there is something there." },

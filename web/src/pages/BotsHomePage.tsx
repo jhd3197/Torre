@@ -1,9 +1,10 @@
 // /play/bots — the bot lobby's home: the event that is on (or coming), good matches for your rating,
 // every country, the themed collections, and the always-on sets. Each opens its collection page.
+import { isHosted } from '../lib/studio';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { botPicture, coachRating, COACH_BOT, type Bot } from '../data/bots';
+import { botPicture, coachRating, moreCountriesUrl, COACH_BOT, type Bot } from '../data/bots';
 import { collectionOf, keptCount, type BotCollection } from '../data/collections';
 import { BotTile, Flag } from '../components/bots/BotTile';
 import { EventClock, daysUntil } from '../components/bots/EventClock';
@@ -13,6 +14,7 @@ import { loadEvents } from '../lib/events';
 import { loadStars } from '../lib/stars';
 import { loadPlay } from '../lib/storage';
 import { usePhone } from '../hooks/usePhone';
+import { StudioSlot } from '../components/StudioSlot';
 import { PhoneLobby } from '../components/bots/PhoneLobby';
 import { SuggestedGame } from '../components/bots/SuggestedGame';
 
@@ -87,7 +89,8 @@ export function BotsHomePage() {
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
           {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>
-          <button id="train-bot" type="button" className="bots-button" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>
+          {!isHosted() && <button id="train-bot" type="button" className="bots-button" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>}
+          <StudioSlot name="play-actions" />
         </div>
       </header>
 
@@ -128,7 +131,10 @@ export function BotsHomePage() {
         </section>
 
         <section className="bots-section" aria-labelledby="world-title">
-          <div className="bots-section-head"><h2 id="world-title">{t('bots.home.world')}</h2></div>
+          <div className="bots-section-head">
+            <h2 id="world-title">{t('bots.home.world')}</h2>
+            {moreCountriesUrl && <a className="bots-button" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')} ↗</a>}
+          </div>
           <div className="country-grid">{countries.slice(0, countryCount).map(country => {
             const won = country.bots.filter(b => beaten(stars, b)).length;
             return (

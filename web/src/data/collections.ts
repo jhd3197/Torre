@@ -14,7 +14,7 @@ export interface BotCollection {
   bots: Bot[];
   /** Countries: the flag, as an ISO country code. */
   flag?: string;
-  /** Countries: the Venezuelan who made a home there (the last of `bots`). */
+  /** Countries: the first Venezuelan neighbour, featured in the lobby. */
   neighbour?: Bot;
   /** Venezuela: the ids of its people who moved abroad (also on their new country's page). */
   abroad?: string[];
@@ -38,10 +38,7 @@ const EVENTS_BEGAN = new Date(2026, 9, 1).getTime();
 /** Each country's flag, as its ISO code (components/bots/Flag draws it). The groupings without a flag
  *  of their own fly the one of the place their Venezuelan neighbour lives. */
 const FLAGS: Record<string, string> = {
-  albania: 'AL', arabia: 'AE', argentina: 'AR', brazil: 'BR', canada: 'CA', chile: 'CL', china: 'CN', colombia: 'CO',
-  'el-salvador': 'SV', france: 'FR', germany: 'DE', hawaii: 'US', hungary: 'HU', india: 'IN', japan: 'JP', korea: 'KR',
-  mexico: 'MX', nordic: 'NO', russia: 'RU', serbia: 'RS', spain: 'ES', sweden: 'SE', turkey: 'TR', ukraine: 'UA', usa: 'US',
-  peru: 'PE', italy: 'IT', armenia: 'AM', netherlands: 'NL', philippines: 'PH', panama: 'PA', portugal: 'PT',
+  japan: 'JP', germany: 'DE', usa: 'US', italy: 'IT', panama: 'PA',
 };
 export const VENEZUELA_FLAG = 'VE';
 const flagOf = (id: string) => FLAGS[id];
@@ -53,21 +50,21 @@ const flagOf = (id: string) => FLAGS[id];
 function countriesWithVenezuela(countries: ReturnType<typeof characterCollections>['countries']): BotCollection[] {
   const home = countries.filter(c => c.id.startsWith('venezuela'));
   // A neighbour whose description names no move stays home, so a country can wait for someone else.
-  const moved = (bot?: Bot): bot is Bot => !!bot && !!moveOf(bot);
-  const stayed: Bot[] = countries.flatMap(c => c.neighbour && !moved(c.neighbour) ? [c.neighbour] : []);
+  const neighbours = countries.flatMap(c => c.neighbours.map(bot => ({ bot, id: c.id, move: moveOf(bot) })));
+  const stayed = neighbours.filter(n => !n.move).map(n => n.bot);
   const people = [...home.flatMap(c => c.bots), ...stayed];
   // Anyone at home whose description has a move lives abroad, in the country of their city.
   const cityOf = new Map<string, string>([...Object.entries(CITY_COUNTRY),
-    ...countries.flatMap(c => moved(c.neighbour) ? [[moveOf(c.neighbour)!.to, c.id] as [string, string]] : [])]);
+    ...neighbours.flatMap(({ move, id }) => move ? [[move.to, id] as const] : [])]);
   const movedOut = people.filter(bot => cityOf.has(moveOf(bot)?.to ?? ''));
-  const abroad = [...countries.flatMap(c => moved(c.neighbour) ? [c.neighbour] : []), ...movedOut];
+  const abroad = [...neighbours.filter(n => n.move).map(n => n.bot), ...movedOut];
   const venezuela: BotCollection = { id: 'venezuela', kind: 'country', title: home[0]?.title ?? 'Venezuela', flag: VENEZUELA_FLAG,
     bots: [...people.filter(bot => !movedOut.includes(bot)), ...abroad], abroad: abroad.map(bot => bot.id) };
   return countries.flatMap((country): BotCollection[] => {
     if (country.id === home[0]?.id) return [venezuela];
     if (country.id.startsWith('venezuela')) return [];
     const arrived = movedOut.filter(bot => cityOf.get(moveOf(bot)!.to) === country.id);
-    const here = [...(moved(country.neighbour) ? [country.neighbour] : []), ...arrived];
+    const here = [...country.neighbours.filter(bot => !stayed.includes(bot)), ...arrived];
     return [{ ...country, kind: 'country', flag: flagOf(country.id), neighbour: here[0],
       bots: [...country.bots.filter(bot => !stayed.includes(bot)), ...arrived], movedHere: here.map(bot => bot.id) }];
   });

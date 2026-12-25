@@ -55,6 +55,7 @@
       "id": "who-has-it",
       "kind": "choose",
       "title": "Check yourself",
+      "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
       "question": "White's king is on e4, Black's on e6, and it is White to move. Who has the opposition?",
       "options": [
         { "text": "Black", "correct": true, "why": "The side that does not have to move has the opposition. White must now give way." },

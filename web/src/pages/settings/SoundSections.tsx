@@ -8,7 +8,7 @@ import { captions } from '../../lib/captions';
 import { COACH_VOICES, coachVoice } from '../../lib/voice';
 import { rookyAutoplay } from '../../components/RookSpeaker';
 import { usePacks, VoicePackList } from '../../components/VoicePacks';
-import { useHostedAccount } from '../../hooks/useHostedAccount';
+import { isHosted } from '../../lib/studio';
 import { botChatter, quietCoach, reviewVoice } from '../../lib/settings';
 import { anchorId, ChoiceRow, Choices, FlagSwitch, LevelRow, Row, Subheading, Switch } from './controls';
 
@@ -56,7 +56,7 @@ export function VoiceSection() {
   const narrator = useNarration();
   const packs = usePacks();
   // torre.sh installs every pack for all its players, so there is nothing to download there.
-  const hosted = useHostedAccount() !== null;
+  const hosted = isHosted();
   const speaks = lessonSound.use() === 'on';
   const coach = coachVoice.use();
   const sample = () => narrator.speak({ narration: (lines('great', { returnObjects: true }) as string[])[0] });

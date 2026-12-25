@@ -5,6 +5,7 @@ import { SEASON_ROWS } from './characters';
 import { STORY_CHAPTERS } from './story';
 import COLLECTIONS from './botCollections.json';
 import { BOT_FIGURES } from './botFigures';
+import artwork from '../../bot-art.json';
 import { DIASPORA_ROWS } from './characters';
 import { STOCKFISH, engineEntry } from '../test/harness';
 import type { EngineInfo } from '../types';
@@ -14,6 +15,11 @@ const asEngine = (entry: Record<string, unknown>) => entry as unknown as EngineI
 test('every bot has a unique id', () => {
   const ids = ALL_BOTS.map(bot => bot.id);
   expect(new Set(ids).size).toBe(ids.length);
+});
+
+test('the figure registry and reviewed base portraits describe the same roster', () => {
+  const portraits = Object.keys(artwork).flatMap(path => path.match(/^art\/bots\/([^/]+)\.webp$/)?.slice(1) ?? []);
+  expect(BOT_FIGURES).toEqual(new Set(portraits));
 });
 
 test('every character has a portrait, a place in the roster and its three lines', () => {
@@ -41,32 +47,32 @@ test('the always-on bots run from beginner to grandmaster and include every stor
   for (const chapter of STORY_CHAPTERS) expect(BOT_ROSTER.everyday.map(bot => bot.id), chapter.id).toContain(chapter.bossBotId);
 });
 
-test('each week brings a profession and a country of eight, in turn', () => {
+test('each week brings a profession and a country, in turn', () => {
   const monday = Date.UTC(2026, 9, 5);
   expect(weekIndex(monday - 1)).toBe(0);
   expect(weekIndex(monday + 7 * 864e5)).toBe(1);
   const first = weeklyCollections(monday);
   expect(first.map(group => group.id)).toEqual(['schoolyard', 'japan']);
   expect(first.map(group => group.bots.length)).toEqual([8, 9]);  // Japan's week ends with its Venezuelan
-  expect(weeklyCollections(monday + 7 * 864e5).map(group => group.id)).toEqual(['outdoors', 'russia']);
-  // Every country sheet fills a full week; once its figurine exists, the Venezuelan who lives there closes it.
-  for (let week = 0; week < 11; week++) {
+  expect(weeklyCollections(monday + 7 * 864e5).map(group => group.id)).toEqual(['outdoors', COLLECTIONS.countries[1].id]);
+  // Every country sheet fills a full week, with the finished Venezuelan figures at the end.
+  for (let week = 0; week < COLLECTIONS.countries.length; week++) {
     const country = weeklyCollections(monday + week * 7 * 864e5)[1];
-    const diaspora = DIASPORA_ROWS.find(([id, row]) => id === country.id && BOT_FIGURES.has(row[0]));
-    expect(country.bots).toHaveLength(diaspora ? 9 : 8);
-    if (diaspora) expect(country.bots.at(-1)!.name).toBe(diaspora[1][1]);
+    const diaspora = DIASPORA_ROWS.filter(([id, row]) => id === country.id && BOT_FIGURES.has(row[0]));
+    expect(country.bots).toHaveLength(8 + diaspora.length);
+    expect(country.bots.slice(8).map(b => b.name)).toEqual(diaspora.map(([, row]) => row[1]));
   }
 });
 
-test('at most one Venezuelan lives in each country collection, never in Venezuela itself', () => {
+test('each Venezuelan abroad has a unique figure and a destination outside Venezuela', () => {
   // A neighbour may be drawn ahead of their country (`waitingCountries`); they join once it exists.
   const countries = new Set([...COLLECTIONS.countries.map(c => c.id).filter(id => !id.startsWith('venezuela')),
     ...((COLLECTIONS as { waitingCountries?: string[] }).waitingCountries ?? [])]);
-  const ids = DIASPORA_ROWS.map(([id]) => id);
+  const ids = DIASPORA_ROWS.map(([, row]) => row[0].replace(/^diaspora-/, ''));
   expect(new Set(ids).size).toBe(ids.length);
   for (const [id, row] of DIASPORA_ROWS) {
     expect(countries.has(id), id).toBe(true);
-    expect(row[0]).toBe(`diaspora-${id}`);
+    expect([`diaspora-${id}`, `diaspora-${id}-b`]).toContain(row[0]);
   }
   // Every diaspora sheet cell names a country that has a Venezuelan written for it.
   for (const cells of Object.values(COLLECTIONS.diasporaSheets)) for (const id of cells) expect(ids, id).toContain(id);

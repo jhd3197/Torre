@@ -287,6 +287,11 @@
   "clear": "Apagar estrelas"
  },
  "about": {
+  "author": "Criado por Juan Denis",
+  "free": "Grátis e de código aberto",
+  "support": "Apoie o Torre",
+  "supportNote": "Criei o Torre para que qualquer pessoa possa aprender xadrez de graça. Se quiser me ajudar a preparar a próxima aula, você pode fazer uma doação única ou mensal.",
+  "coffee": "Pagar um café para a torre",
   "title": "Sobre",
   "loading": "Carregando…",
   "unavailable": "Não foi possível falar com o servidor do Torre, então os detalhes não estão disponíveis.",

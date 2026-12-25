@@ -431,7 +431,8 @@
    "abroad_one": "+ {{count}} brilhando lá fora",
    "abroad_other": "+ {{count}} brilhando lá fora",
    "more_one": "Mostrar mais {{count}}",
-   "more_other": "Mostrar mais {{count}}"
+   "more_other": "Mostrar mais {{count}}",
+   "moreCountries": "Entre em torre.sh para jogar em mais países"
   },
   "events": {
    "live": "No ar",

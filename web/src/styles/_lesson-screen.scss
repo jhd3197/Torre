@@ -25,8 +25,11 @@ body[data-focus] #toast {
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
-  background: $lesson-page;
-  color: $lobby-ink;
+  background: $lesson-field;
+  color: $lesson-ink;
+  &:has(.lesson-intro, .lesson-done) {
+    background: $lesson-sky;
+  }
   font-family: $font-sans;
   > .lessons-empty {
     margin: auto;
@@ -40,7 +43,9 @@ body[data-focus] #toast {
   align-items: center;
   gap: 20px;
   padding: 16px clamp(20px, 3vw, 40px);
-  border-bottom: 1.5px solid $lobby-line;
+  color: $ivory;
+  background: $lesson-banner;
+  border-bottom: 1px solid $pine;
 }
 .lesson-exit {
   flex: none;
@@ -51,15 +56,15 @@ body[data-focus] #toast {
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: transparent;
-  color: $lobby-muted;
+  background: $ivory;
+  color: $pine-deep;
   cursor: pointer;
   transition:
     background 0.15s,
     color 0.15s;
   &:hover {
-    background: $lobby-track;
-    color: $lobby-ink;
+    background: $sunlight;
+    color: $pine-deep;
   }
   @include focus-ring;
 }
@@ -74,7 +79,7 @@ body[data-focus] #toast {
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: $lesson-faint;
+    color: $sage-light;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -98,17 +103,18 @@ body[data-focus] #toast {
     flex: 1;
     height: 12px;
     border-radius: 999px;
-    background: $lesson-track;
+    background: rgba($white, 0.23);
     transition: background 0.3s;
   }
   > .done {
-    background: $lobby-green;
+    background: $sage-light;
   }
   > .current {
-    background: $lesson-bar-now;
+    background: $sunlight;
   }
-  > a:hover {
-    filter: brightness(0.94);
+  > a:is(:hover, :focus-visible) {
+    outline: 2px solid $ivory;
+    outline-offset: 1px;
   }
 }
 .lesson-top .lesson-transport {
@@ -119,7 +125,7 @@ body[data-focus] #toast {
   min-width: 48px;
   text-align: right;
   font: 500 #{$fs-md} $font-mono;
-  color: $lobby-muted;
+  color: $ivory;
 }
 
 /* ── Section chips: Learn · Watch · Try it · Quiz ── */
@@ -145,8 +151,8 @@ body[data-focus] #toast {
   --section-ink: #{$lesson-watch-ink};
 }
 .section-try {
-  --section-bg: #{$lesson-bad-bg};
-  --section-ink: #{$lobby-warm};
+  --section-bg: #{$lesson-hint-bg};
+  --section-ink: #{$lesson-hint-ink};
 }
 .section-quiz {
   --section-bg: #{$lesson-quiz-bg};
@@ -171,8 +177,8 @@ body[data-focus] #toast {
   height: 70px;
   overflow: hidden;
   border-radius: 18px;
-  background: $white;
-  box-shadow: 0 3px 0 $lobby-line;
+  background: $lesson-sky;
+  box-shadow: 0 3px 0 $sage-shade;
   .mascot {
     width: 112%;
     height: auto;
@@ -184,7 +190,11 @@ body[data-focus] #toast {
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: $lobby-muted;
+  color: $lesson-faint;
+}
+.lesson-screen .coach-bubble::before {
+  background-color: inherit;
+  border-color: inherit;
 }
 .coach-bubble.tone-good {
   background: $lesson-good-bg;
@@ -204,7 +214,7 @@ body[data-focus] #toast {
   background: $lesson-hint-bg;
   border-color: $lesson-hint-line;
   .bubble-tag {
-    color: $lobby-warm;
+    color: $lesson-hint-ink;
   }
 }
 .coach-bubble.tone-good,
@@ -235,7 +245,8 @@ body[data-focus] #toast {
   list-style: none;
   border-radius: 18px;
   background: $white;
-  border: 1.5px solid $lobby-line;
+  border: 1.5px solid $line;
+  box-shadow: 0 4px 0 rgba($pine-deep, 0.09);
   overflow: hidden;
   li {
     display: flex;
@@ -275,11 +286,12 @@ body[data-focus] #toast {
     color: $lesson-faint;
   }
   li.done .outline-title::after {
-    @include check-mark($lobby-green);
+    @include check-mark($pine-leaf);
     margin-left: 6px;
   }
   li.current {
     background: $lesson-row-current;
+    box-shadow: inset 4px 0 $rail-ring;
   }
 }
 .outline-aside {
@@ -310,13 +322,15 @@ body[data-focus] #toast {
     color: var(--section-ink);
   }
   li.done .outline-dot {
-    border-color: $lobby-green;
-    background: $lobby-green;
+    border-color: $pine-leaf;
+    background: $pine-leaf;
   }
   li.current {
     background: $lesson-row-current;
+    box-shadow: inset 4px 0 $rail-ring;
     .outline-dot {
       border-color: $lesson-ink;
+      background: $sunlight;
     }
     .outline-title {
       font-weight: 900;
@@ -377,6 +391,109 @@ body[data-focus] #toast {
     text-wrap: balance;
   }
 }
+.lesson-step-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.lesson-lights-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $lesson-ink;
+  font: 800 #{$fs-sm} $font-sans;
+  cursor: pointer;
+  @include focus-ring;
+  &[aria-checked="true"] .switch {
+    background: $pine-leaf;
+    i { left: 17px; }
+  }
+  @include reduced-motion {
+    .switch, .switch i { transition: none; }
+  }
+}
+
+// A neutral glow locates the reference without grading the candidate move.
+.lesson-light {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  pointer-events: none;
+  b {
+    padding: 2px 4px;
+    border-radius: 6px;
+    color: $pine-deep;
+    background: $wheat-100;
+    font: 800 #{$fs-md} $font-mono;
+  }
+  &.lit {
+    background: rgba($gold-300, 0.45);
+    box-shadow: inset 0 0 0 3px $gold-300, inset 0 0 14px rgba($gold-300, 0.75);
+  }
+  @include motion-ok {
+    animation: lesson-light-in 0.22s ease-out;
+  }
+}
+@keyframes lesson-light-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lesson-board [data-escape] {
+  --marker: #{$lesson-good-ink};
+  &[data-escape="blocked"] { --marker: #{$red-600}; }
+  &::after {
+    content: "";
+    width: 14px;
+    aspect-ratio: 1;
+    background: var(--marker);
+    border: 2px solid $white;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba($black, 0.28);
+  }
+  &[data-escape="blocked"]::after {
+    background:
+      linear-gradient(45deg, transparent 40%, $white 40% 60%, transparent 60%) center / 60% 60% no-repeat,
+      linear-gradient(-45deg, transparent 40%, $white 40% 60%, transparent 60%) center / 60% 60% no-repeat,
+      var(--marker);
+  }
+}
+:root[data-palette="colorblind"] .lesson-board {
+  [data-escape="open"] { --marker: #{$blue-600}; }
+  [data-escape="blocked"] { --marker: #{$orange-700}; }
+}
+.lesson-board .lesson-light[data-escape] {
+  // A checking line can pass through an escape square. Keep its marker readable.
+  z-index: 4;
+  background-color: color-mix(in srgb, var(--marker) 21%, transparent);
+  &::after { width: 32%; }
+}
+.lesson-board .square:has(img) .lesson-light[data-escape] {
+  place-items: start end;
+  &::after { margin: 5%; }
+}
+.king-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 12px 0 0;
+  font: 700 #{$fs-sm} $font-sans;
+  color: $lesson-ink;
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  span::after { order: -1; }
+  b { font-weight: 900; }
+}
 .lesson-in-this {
   display: flex;
   flex-direction: column;
@@ -411,7 +528,7 @@ body[data-focus] #toast {
   .lesson-hint.hard-mode {
     background: $white;
     border-color: $lobby-line;
-    color: $lobby-muted;
+    color: $lesson-faint;
   }
   .lesson-verdict {
     border-radius: 14px;
@@ -425,10 +542,10 @@ body[data-focus] #toast {
   min-height: 56px;
   padding: 12px 16px;
   border-radius: 18px;
-  border: 2px solid $lobby-line-strong;
+  border: 2px solid $line;
   background: $white;
   color: $lobby-ink;
-  box-shadow: 0 4px 0 $lobby-line-strong;
+  box-shadow: 0 4px 0 $line;
   font: 800 #{$fs-base}/ 1.35 $font-sans;
   text-align: left;
   cursor: pointer;
@@ -442,7 +559,7 @@ body[data-focus] #toast {
   }
   &:active:not(:disabled) {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 $lobby-line-strong;
+    box-shadow: 0 2px 0 $line;
   }
   &.picked {
     border-color: $lesson-ink;
@@ -450,15 +567,15 @@ body[data-focus] #toast {
     background: $lesson-row-current;
   }
   &.correct {
-    border-color: $moss-300;
-    box-shadow: 0 4px 0 $moss-300;
+    border-color: $lesson-good-edge;
+    box-shadow: 0 4px 0 $lesson-good-edge;
     background: $lesson-good-bg;
     color: $lesson-good-ink;
   }
   &.wrong {
-    border-color: $lesson-bad-option-line;
-    box-shadow: 0 4px 0 $lesson-bad-option-line;
-    background: $lesson-bad-option;
+    border-color: $lesson-bad-line;
+    box-shadow: 0 4px 0 $lesson-bad-line;
+    background: $lesson-bad-bg;
     color: $lesson-bad-ink;
   }
   &:disabled {
@@ -479,14 +596,18 @@ body[data-focus] #toast {
   padding: 0;
   letter-spacing: normal;
   color: inherit;
-  background: $lesson-page;
-  border-top: 1.5px solid $lobby-line;
+  background: $neutral-50;
+  border-top: 1.5px solid $line;
   transition:
     background 0.2s,
     border-color 0.2s;
   &.tone-correct {
     background: $lesson-good-bg;
-    border-color: $lesson-good-line;
+    border-color: $ivory;
+  }
+  &:disabled .lesson-key {
+    color: inherit;
+    border-color: $lesson-track-shade;
   }
   &.tone-wrong {
     background: $lesson-bad-bg;
@@ -535,17 +656,19 @@ body[data-focus] #toast {
 }
 .lesson-hint-button {
   @extend %lesson-chunky;
-  border: 1.5px solid $lobby-line-strong;
-  background: $white;
+  border: 1.5px solid $lesson-hint-line;
+  background: $lesson-hint-bg;
   color: $lesson-hint-ink;
-  box-shadow: 0 4px 0 $lobby-line-strong;
-  &.used {
-    border-color: $lesson-hint-line;
-    background: $lesson-hint-bg;
-    box-shadow: 0 4px 0 $lesson-hint-line;
+  box-shadow: 0 4px 0 $lesson-hint-line;
+  &:hover:not(:disabled), &.used {
+    background: $lesson-quiz-bg;
   }
   &:disabled {
-    opacity: 0.5;
+    opacity: 1;
+    background: $lesson-track;
+    color: $lesson-faint;
+    border-color: $lesson-track-shade;
+    box-shadow: 0 4px 0 $lesson-track-shade;
   }
   .hint-word {
     display: inline-flex;
@@ -560,22 +683,23 @@ body[data-focus] #toast {
       height: 8px;
       border-radius: 50%;
       background: $lesson-hint-pip-off;
+      border: 1px solid $lesson-hint-key;
     }
     i.on {
-      background: $lesson-hint-pip;
+      background: $lesson-hint-ink;
     }
   }
   .lesson-key {
-    border: 1.5px solid $lesson-hint-pip-off;
+    border: 1.5px solid $lesson-hint-line;
     color: $lesson-hint-key;
   }
 }
 .lesson-soft-button {
   @extend %lesson-chunky;
-  border: 1.5px solid $lobby-line-strong;
+  border: 1.5px solid $line;
   background: $white;
   color: $lobby-ink;
-  box-shadow: 0 4px 0 $lobby-line-strong;
+  box-shadow: 0 4px 0 $line;
   font-size: $fs-base;
   &:hover:not(:disabled) {
     background: $lesson-row-current;
@@ -590,15 +714,19 @@ body[data-focus] #toast {
   min-width: 240px;
   padding: 0 24px;
   border: 0;
-  background: $lesson-ink;
+  background: $pine;
   color: $white;
-  box-shadow: 0 4px 0 $lobby-button-shade;
+  box-shadow: 0 4px 0 $pine-deep;
   font-size: $fs-lg;
-  &:hover {
+  &:hover:not(:disabled) {
     color: $white;
-    filter: brightness(1.08);
+    background: $pine-leaf;
+  }
+  &:active:not(:disabled) {
+    box-shadow: 0 2px 0 $pine-deep;
   }
   &:disabled {
+    opacity: 1;
     background: $lesson-track;
     color: $lesson-faint;
     box-shadow: 0 4px 0 $lesson-track-shade;
@@ -606,7 +734,11 @@ body[data-focus] #toast {
   }
   .lesson-key {
     border: 1.5px solid rgba($white, 0.35);
-    color: $lesson-good-line;
+    color: $ivory;
+  }
+  &:disabled .lesson-key {
+    color: inherit;
+    border-color: $lesson-track-shade;
   }
 }
 
@@ -628,12 +760,18 @@ body[data-focus] #toast {
   height: 280px;
   box-sizing: border-box;
   border-radius: 50%;
-  background: $lesson-good-bg;
-  border: 8px solid $lesson-good-chip;
-  box-shadow: 0 8px 0 $sage-200;
+  background: $lesson-banner;
+  border: 8px solid $sunlight;
+  box-shadow: 0 6px 0 $rail-ring, 0 14px 32px rgba($pine-deep, 0.13);
   img {
     width: 66%;
     height: auto;
+  }
+  svg {
+    width: 76%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 3px 0 $sage-200;
   }
 }
 .lesson-intro-body {
@@ -658,7 +796,7 @@ body[data-focus] #toast {
   width: fit-content;
   padding: 5px 12px;
   border-radius: 999px;
-  background: $lesson-good-bg;
+  background: $lesson-quiz-bg;
   color: $lesson-ink;
   font-size: $fs-xs;
   font-weight: 900;
@@ -673,7 +811,7 @@ body[data-focus] #toast {
   margin-top: 4px;
   font-size: $fs-sm;
   font-weight: 700;
-  color: $lobby-muted;
+  color: $lesson-faint;
 }
 .lesson-intro-check {
   display: inline-flex;
@@ -681,7 +819,7 @@ body[data-focus] #toast {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1.5px solid $lobby-line-strong;
+  border: 1.5px solid $line;
   background: $white;
   color: $lobby-ink;
   font: 800 #{$fs-sm} $font-sans;
@@ -694,7 +832,7 @@ body[data-focus] #toast {
 .lesson-intro-meta {
   margin: 0;
   font-size: $fs-sm;
-  color: $lobby-muted;
+  color: $lesson-faint;
 }
 // The listen button sits in the sound row on the intro, not in the bubble's corner.
 .lesson-intro .coach-bubble {
@@ -723,8 +861,13 @@ body[data-focus] #toast {
   min-height: 92px;
   display: grid;
   place-items: end center;
+  .stars {
+    gap: 8px;
+  }
+  // Keep the arch independent of the pop animation's transform.
   .stars img:nth-child(2) {
-    transform: translateY(-14px) scale(1.2);
+    translate: 0 -14px;
+    scale: 1.2;
   }
 }
 .done-sub {
@@ -736,7 +879,7 @@ body[data-focus] #toast {
   font-size: $fs-xl;
   line-height: 1.5;
   font-weight: 700;
-  color: $lobby-muted;
+  color: $pine;
   .teacher-listen {
     position: static;
     flex: none;
@@ -773,8 +916,10 @@ body[data-focus] #toast {
     font: 500 #{$fs-3xl} $font-mono;
     line-height: 1.2;
   }
-  &.xp b {
-    color: $lobby-warm;
+  &.xp {
+    background: $lesson-hint-bg;
+    border-color: $lesson-hint-line;
+    color: $lesson-hint-ink;
   }
 }
 .done-next {
@@ -789,15 +934,16 @@ body[data-focus] #toast {
   background: $lesson-good-bg;
   border: 1.5px solid $lesson-good-line;
   text-align: left;
-  img {
+  img,
+  svg {
     flex: none;
     width: 54px;
     height: 54px;
     box-sizing: border-box;
     padding: 6px;
     border-radius: 50%;
-    border: 4px solid $lesson-unlock-ring;
-    background: $lesson-hint-bg;
+    border: 4px solid $sunlight;
+    background: $pine;
     object-fit: contain;
   }
   > span {
@@ -821,7 +967,7 @@ body[data-focus] #toast {
   margin: 0;
   font-size: $fs-sm;
   line-height: 1.5;
-  color: $lobby-muted;
+  color: $pine;
 }
 .done-links {
   display: flex;
@@ -829,6 +975,8 @@ body[data-focus] #toast {
   justify-content: center;
   gap: 18px;
   .text-button {
+    color: $pine-deep;
+    text-decoration: underline;
     font-size: $fs-sm;
     font-weight: 800;
   }
@@ -897,6 +1045,15 @@ body[data-focus] #toast {
   }
   .lesson-in-this {
     display: none;
+  }
+  .lesson-screen .lesson-options.compact {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 6px;
+    .lesson-option {
+      padding: 8px 4px;
+      font-size: $fs-md;
+      text-align: center;
+    }
   }
   .coach-avatar {
     width: 48px;
@@ -1045,7 +1202,7 @@ body[data-focus] #toast {
   }
   // The finish and a refused tap win over the move tints.
   &.solved:is(.light, .dark) {
-    background: $lobby-green;
+    background: $pine-leaf;
   }
   &.wrong:is(.light, .dark) {
     background: $drill-wrong;
@@ -1130,7 +1287,7 @@ body[data-focus] #toast {
   svg {
     width: 100%;
     height: 100%;
-    fill: $lobby-warm;
+    fill: $sunlight;
     stroke: $lobby-ink;
     stroke-width: 1.8;
     stroke-linecap: round;
@@ -1150,12 +1307,35 @@ body[data-focus] #toast {
   width: 28%;
   height: 28%;
   border-radius: 50%;
-  background: rgba($lesson-ink, 0.3);
+  background: rgba($lesson-ink, 0.72);
+  box-shadow: 0 0 0 1.5px $ivory;
 }
 .drill-ring {
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 0 4px rgba($lesson-ink, 0.45);
+  box-shadow: inset 0 0 0 3px $lesson-ink, inset 0 0 0 5px $ivory;
+}
+// A light edge keeps the marks visible on dark squares and custom board themes.
+:is(.lesson-screen, .gauntlet) #arrows,
+.drill-arrows {
+  filter: drop-shadow(0 0 1px $ivory) drop-shadow(0 0 1px $ivory);
+}
+:is(.lesson-screen, .gauntlet) #arrows {
+  --lesson-mark: #{$pine-deep};
+  :root[data-palette="colorblind"] & { --lesson-mark: #{$blue-600}; }
+  .lesson-arrow, .lesson-circle, #hint-arrow {
+    stroke: var(--lesson-mark);
+    opacity: 0.94;
+  }
+  // Each square spans 100 SVG units. Start just outside the piece without
+  // breaking a continuous path where two arrows meet on an empty square.
+  .lesson-arrow[data-from-piece], #hint-arrow {
+    stroke-dasharray: 0 35 1200 0;
+    stroke-linecap: butt;
+  }
+  marker path:is(.lesson-arrowhead, .arrowhead) {
+    fill: var(--lesson-mark);
+  }
 }
 .drill-arrows {
   position: absolute;
@@ -1269,7 +1449,7 @@ body[data-focus] #toast {
 }
 .drill-moves {
   font: 500 #{$fs-md} $font-mono;
-  color: $lobby-muted;
+  color: $lesson-faint;
 }
 
 /* The count drill's answers: three big numbers. */
@@ -1281,25 +1461,25 @@ body[data-focus] #toast {
 .drill-option {
   min-height: 72px;
   border-radius: 18px;
-  border: 2px solid $lobby-line-strong;
+  border: 2px solid $line;
   background: $white;
   color: $lobby-ink;
-  box-shadow: 0 4px 0 $lobby-line-strong;
+  box-shadow: 0 4px 0 $line;
   font: 900 #{$fs-4xl} $font-sans;
   cursor: pointer;
   &:active:not(:disabled) {
     transform: translateY(2px);
   }
   &.correct {
-    border-color: $moss-300;
-    box-shadow: 0 4px 0 $moss-300;
+    border-color: $lesson-good-edge;
+    box-shadow: 0 4px 0 $lesson-good-edge;
     background: $lesson-good-bg;
     color: $lesson-good-ink;
   }
   &.wrong {
-    border-color: $lesson-bad-option-line;
-    box-shadow: 0 4px 0 $lesson-bad-option-line;
-    background: $lesson-bad-option;
+    border-color: $lesson-bad-line;
+    box-shadow: 0 4px 0 $lesson-bad-line;
+    background: $lesson-bad-bg;
     color: $lesson-bad-ink;
   }
   &:disabled {
@@ -1365,7 +1545,7 @@ body[data-focus] #toast {
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: $lesson-good-bg;
+  background: $lesson-quiz-bg;
   color: $lesson-ink;
   font-size: $fs-3xl;
   font-weight: 900;
@@ -1397,9 +1577,9 @@ body[data-focus] #toast {
   gap: 8px;
   padding: 10px;
   border-radius: 18px;
-  border: 2px solid $lobby-line-strong;
+  border: 2px solid $line;
   background: $white;
-  box-shadow: 0 4px 0 $lobby-line-strong;
+  box-shadow: 0 4px 0 $line;
   cursor: pointer;
   transition:
     transform 0.1s,
@@ -1408,14 +1588,14 @@ body[data-focus] #toast {
     transform: translateY(2px);
   }
   &.correct {
-    border-color: $lobby-green;
-    box-shadow: 0 4px 0 $lobby-green;
+    border-color: $pine-leaf;
+    box-shadow: 0 4px 0 $pine-leaf;
     background: $lesson-good-bg;
   }
   &.wrong {
     border-color: $drill-wrong;
-    box-shadow: 0 4px 0 $lesson-bad-option-line;
-    background: $lesson-bad-option;
+    box-shadow: 0 4px 0 $lesson-bad-line;
+    background: $lesson-bad-bg;
   }
   &:disabled {
     cursor: default;
@@ -1464,7 +1644,7 @@ body[data-focus] #toast {
   flex-direction: column;
   gap: 2px;
   font-size: $fs-md;
-  color: $lobby-muted;
+  color: $lesson-faint;
   strong {
     font-size: $fs-lg;
     font-weight: 900;
@@ -1478,12 +1658,13 @@ body[data-focus] #toast {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: $lobby-green;
+  background: $pine-leaf;
   color: $white;
   font-weight: 900;
 }
 .weak .recap-mark {
-  background: $lesson-hint-pip;
+  background: $sunlight;
+  color: $pine-deep;
 }
 .recap-second-look {
   display: flex;
@@ -1500,7 +1681,7 @@ body[data-focus] #toast {
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: $lobby-warm;
+  color: $lesson-hint-ink;
 }
 .recap-second-rule {
   font-size: $fs-base;
@@ -1529,7 +1710,7 @@ body[data-focus] #toast {
       font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: $lobby-warm;
+      color: $lesson-hint-ink;
     }
     span {
       font-weight: 800;
@@ -1557,8 +1738,8 @@ body[data-focus] #toast {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: $lesson-hint-pip;
-    color: $white;
+    background: $sunlight;
+    color: $pine-deep;
     font-size: $fs-2xs;
   }
   li span {

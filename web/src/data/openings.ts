@@ -158,4 +158,4 @@ for (const [key, story] of Object.entries(OPENING_STORIES)) {
   if (story.game) translatable(story.game, `openings.${key}.game`, ['label']);
 }
 
-export const storyFor = (key: string): OpeningStory | undefined => OPENING_STORIES[key];
+export const storyFor = (key: string | undefined): OpeningStory | undefined => key ? OPENING_STORIES[key] : undefined;

@@ -48,9 +48,9 @@
       "fen": "8/8/8/8/7k/8/1P6/7K w - - 0 1",
       "question": "White to move. Which move wins?",
       "options": [
-        { "text": "Pawn to b4, two squares at once", "correct": true, "why": "A pawn on its starting square can jump two squares, so draw its square from b3, not b2. After b4 the square only reaches the f-file and Black's king cannot get in." },
-        { "text": "Pawn to b3", "why": "Too slow. The square of a pawn on b3 reaches the g-file, and Black's king steps in with king to g4." },
-        { "text": "King to g2, to keep the black king busy", "why": "White's king cannot stop anything from there, and Black's king walks toward the pawn and catches it." }
+        { "text": "Pawn to b4, two squares at once", "move": "b2b4", "correct": true, "why": "A pawn on its starting square can jump two squares, so draw its square from b3, not b2. After b4 the square only reaches the f-file and Black's king cannot get in." },
+        { "text": "Pawn to b3", "move": "b2b3", "why": "Too slow. The square of a pawn on b3 reaches the g-file, and Black's king steps in with king to g4." },
+        { "text": "King to g2, to keep the black king busy", "move": "h1g2", "why": "White's king cannot stop anything from there, and Black's king walks toward the pawn and catches it." }
       ],
       "narration": "Last one, with a twist. A pawn on its starting square can jump two squares at once, so its square is smaller than it looks. White to move: which move wins? Get this right and runaway pawns will never fool you again.",
       "pose": "trophy"

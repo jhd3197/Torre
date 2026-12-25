@@ -13,13 +13,14 @@ import {
   nodeStates, storyLessonFocus, type StoryNode, type StoryNodeState,
 } from '../lib/story';
 import { api } from '../lib/api';
-import { lessonArt, STORY_ART, STORY_BIOMES, storyChapterArt } from '../lib/art';
+import { STORY_ART, STORY_BIOMES, storyChapterArt } from '../lib/art';
+import { LessonArtwork } from '../components/LessonArtwork';
 import { chapterScenery, pathLayout } from '../lib/storyScenery';
 import { resumeStep, storyLessonPath } from '../components/story/lessonResume';
 import { lessonPath } from '../lib/routes';
 import { loadStars } from '../lib/stars';
 import type { Lesson, LessonCard, LessonCatalog } from '../types';
-import { Stars } from '../components/Reward';
+import { Star, Stars } from '../components/Reward';
 import { LeaderboardLink } from '../components/LeaderboardLink';
 import { LessonsPage } from './LessonsPage';
 import { FocusMode } from '../components/story/FocusMode';
@@ -205,7 +206,7 @@ function ChapterPath({ chapter, index, lessons, unlocked, previousBoss, botStars
               <span className="story-card-bar"><i style={{ width: `${nodes.length ? (done / nodes.length) * 100 : 0}%` }} /></span>
               <span>{t('chapter.steps', { done, total: nodes.length })}</span>
               <span className="story-card-stars" aria-label={t('chapter.stars', { earned, available })}>
-                <img src="art/stars/star-gold.png" alt="" width="18" height="18" />{earned} / {available}
+                <Star size={18} />{earned} / {available}
               </span>
             </div>
           ) : (
@@ -246,8 +247,7 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
   const to = node.kind === 'lesson' ? storyLessonPath(node.lesson!)
     : node.kind === 'gauntlet' ? `/story/gauntlet/${chapter.id}`
     : `/story/boss/${chapter.id}`;
-  const art = node.kind === 'lesson' ? lessonArt(node.lesson!.slug, node.lesson!.unit)
-    : node.kind === 'gauntlet' ? STORY_ART.gauntlet
+  const art = node.kind === 'gauntlet' ? STORY_ART.gauntlet
     : boss?.avatar ?? STORY_ART.bossGate;
   const title = node.kind === 'lesson' ? node.lesson!.title
     : node.kind === 'gauntlet' ? t('node.gauntlet')
@@ -263,7 +263,7 @@ function NodeView({ chapter, node, number, state, at, width, botStars, stars }: 
     <>
       <span className="trail-number">{node.kind === 'boss' ? <Glyph name="star" /> : number}</span>
       <span className="trail-circle">
-        <img src={art} alt="" width="58" height="58" />
+        {node.kind === 'lesson' ? <LessonArtwork lesson={node.lesson!} size={58} /> : <img src={art} alt="" width="58" height="58" />}
         {state === 'done' && !node.lesson?.skipped && <span className="trail-badge done" aria-hidden="true"><Glyph name="check" /></span>}
         {state === 'locked' && <img className="trail-badge" src="art/ui3d/locked.webp" alt="" width="22" height="22" />}
       </span>

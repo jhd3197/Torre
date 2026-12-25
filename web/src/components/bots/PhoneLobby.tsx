@@ -1,9 +1,10 @@
 // /play/bots on a phone: search, the collections as chips, the event that is on, every bot in a
 // two-column grid, and a sheet from the bottom that sets up the game with the one you tap.
+import { StudioSlot } from '../StudioSlot';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { botPicture, coachRating, type Bot } from '../../data/bots';
+import { botPicture, coachRating, moreCountriesUrl, type Bot } from '../../data/bots';
 import { keptCount, lockOf, type BotCollection } from '../../data/collections';
 import { loadEvents, isKept } from '../../lib/events';
 import { loadStars } from '../../lib/stars';
@@ -81,6 +82,7 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
         <Link className="phone-icon-button" to="/" aria-label={t('phone.home')}>{BACK_ICON}</Link>
         <h1>{t('phone.pickBot')}</h1>
         {rating && <span className="phone-pill">{t('phone.you', { rating })}</span>}
+        <StudioSlot name="play-actions" />
       </header>
       {savedLabel && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{savedLabel}<span aria-hidden="true">›</span></button>}
       <label className="phone-search">
@@ -100,6 +102,9 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
 
       {!q && chip === 'all' && <SuggestedGame pick={pick} coach={coach} reason={reason}
         onPick={choice => setPicked({ ...choice, suggested: true })} />}
+
+      {!q && (chip === 'all' || collection?.flag) && moreCountriesUrl &&
+        <a className="phone-pill" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')} ↗</a>}
 
       {event && !q && (chip === 'all' || chip === event.id) && (
         <button type="button" className="phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>

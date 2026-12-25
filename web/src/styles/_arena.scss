@@ -84,6 +84,50 @@
   object-position: 50% 100%;
   animation: legend-rise 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+.arena-seat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 3px solid $lobby-button;
+    outline-offset: -3px;
+  }
+  &:enabled:hover .arena-seat-figure {
+    background: $lobby-pill;
+  }
+  img {
+    height: 108px;
+    filter: grayscale(0.7) drop-shadow(0 1px 2px $lobby-muted);
+    opacity: 0.56;
+    animation: none;
+  }
+  .arena-seat-figure span {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    left: calc(50% + 15px);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: $lobby-button;
+    color: $ivory;
+    border: 3px solid $white;
+    border-radius: 50%;
+    font: 900 #{$fs-3xl}/1 $font-sans;
+  }
+}
+.arena-seat:first-child .arena-seat-empty img {
+  transform: scaleX(-1);
+}
 @keyframes legend-rise {
   from {
     transform: translateY(14px);
@@ -190,7 +234,8 @@
   gap: 4px;
   min-width: 0;
 }
-.arena-seat-who strong {
+.arena-seat-who strong,
+.arena-seat-empty strong {
   font: 900 #{$fs-3xl}/ 1.1 $font-sans;
 }
 .arena-seat-tags {

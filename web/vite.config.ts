@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { copyPublic } from './scripts/bot-art.mjs';
 import { cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -17,6 +18,7 @@ const shipLocales: Plugin = {
   name: 'torre-ship-locales',
   apply: 'build',
   closeBundle() {
+    copyPublic(resolve(__dirname, 'public'), resolve(__dirname, '../torre/ui'));
     for (const ext of ['js', 'wasm']) {
       cpSync(resolve(__dirname, 'node_modules/stockfish/bin/stockfish-19-lite-single.' + ext),
         resolve(__dirname, '../torre/ui/assets/stockfish-lite-v1900200.' + ext));
@@ -39,6 +41,7 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: '../torre/ui',
     emptyOutDir: true,
+    copyPublicDir: false,
     rolldownOptions: {
       output: {
         // Pages are lazy route chunks (App.tsx). On top of that: the framework in one long-cached

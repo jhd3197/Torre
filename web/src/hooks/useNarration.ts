@@ -25,6 +25,8 @@ export interface Narration {
   rate?: number;
   /** Told which part is playing as each one starts (-1 when the browser reads the whole line at once). */
   onPart?: (index: number) => void;
+  /** Position in the current clip's text (estimated from its duration), or the whole browser utterance. */
+  onProgress?: (text: string, charIndex: number) => void;
 }
 
 /** Splits a narration into recorded pieces said back to back: the coach's generated lessons
@@ -154,6 +156,7 @@ export function useNarration() {
     const silence = () => { stopPlayback(); finishNoSoonerThanEstimate(); };
     silenceRef.current = silence;
     const active = () => silenceRef.current === silence;
+    const progress = request?.onProgress;
 
     const say = (attempt = 0): void => {
       if (!active()) return;
@@ -169,15 +172,19 @@ export function useNarration() {
       utterance.lang = languageTag(i18n.language || 'en');
       utterance.rate = rate;
       utterance.pitch = 1.05;
-      const ended = () => {
+      let settled = false;
+      const ended = (error = false) => {
+        if (settled || !active()) return;
+        settled = true;
+        // An instant error is usually the cancel-then-speak race flushing the new utterance; retry once.
+        if (error && attempt === 0 && Date.now() - startedAt < 1000) return say(1);
         if (browserSpeech === silence) browserSpeech = null;
         finishNoSoonerThanEstimate();
       };
-      utterance.onend = ended;
-      utterance.onerror = () => {
-        // An instant error is usually the cancel-then-speak race flushing the new utterance; retry once.
-        if (attempt === 0 && Date.now() - startedAt < 1000) say(1);
-        else ended();
+      utterance.onend = () => ended();
+      utterance.onerror = () => ended(true);
+      if (progress) utterance.onboundary = event => {
+        if (!settled && active()) progress(text, event.charIndex);
       };
       setSpeaking(true);
       void loadVoices().then(() => setTimeout(() => {
@@ -185,6 +192,7 @@ export function useNarration() {
         const voice = pickVoice();
         if (voice) utterance.voice = voice;
         utterance.volume = voiceGain();
+        progress?.(text, 0);
         try { window.speechSynthesis.speak(utterance); } catch { ended(); }
       }, SPEAK_DELAY));
       // A browser that never reports the utterance's end must not stall autoplay forever.
@@ -201,16 +209,29 @@ export function useNarration() {
         audioRef.current = audio;
         audio.volume = voiceGain();
         request?.onPart?.(at);
+        let settled = false;
+        if (progress && text) {
+          const line = clips.length === 1 ? text : parts[at];
+          progress(line, 0);
+          audio.ontimeupdate = () => {
+            if (settled || !active() || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+            progress(line, Math.min(line.length - 1, Math.floor(line.length * audio.currentTime / audio.duration)));
+          };
+        }
         // The mp3s are generated lazily; a missing first file falls back to speech, a later one is
         // skipped. A 404 fires both the error event and the play() rejection, so this runs once,
         // or the line is queued twice and heard twice.
-        let failed = false;
         const fail = () => {
-          if (failed || !active()) return;
-          failed = true;
+          if (settled || !active()) return;
+          settled = true;
           if (at === 0) { audioRef.current = null; say(); } else next(at + 1);
         };
-        audio.onended = () => (at + 1 < clips.length ? setTimeout(() => next(at + 1), PART_GAP / rate) : next(at + 1));
+        audio.onended = () => {
+          if (settled || !active()) return;
+          settled = true;
+          if (at + 1 < clips.length) setTimeout(() => next(at + 1), PART_GAP / rate);
+          else next(at + 1);
+        };
         audio.onerror = fail;
         const playing = audio.play();
         if (playing) playing.catch(fail);

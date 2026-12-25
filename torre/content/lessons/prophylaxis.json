@@ -27,9 +27,9 @@
       "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
       "question": "Black wants to play the bishop to g4 and pin your knight. Which quiet move stops that idea for good?",
       "options": [
-        { "text": "The h-pawn to h3", "correct": true, "why": "The pawn on h3 covers g4, so the bishop can never settle there. It also gives your king a little breathing room." },
-        { "text": "The bishop to g5, pinning Black's knight", "why": "That is your own idea, but it does nothing about Black's plan: the bishop can still come to g4." },
-        { "text": "The d-pawn to d4", "why": "A natural central move, but g4 is still available for Black's bishop." }
+        { "text": "The h-pawn to h3", "move": "h2h3", "correct": true, "why": "The pawn on h3 covers g4, so the bishop can never settle there. It also gives your king a little breathing room." },
+        { "text": "The bishop to g5, pinning Black's knight", "move": "c1g5", "why": "That is your own idea, but it does nothing about Black's plan: the bishop can still come to g4." },
+        { "text": "The d-pawn to d4", "move": "d3d4", "why": "A natural central move, but g4 is still available for Black's bishop." }
       ],
       "narration": "Black's bishop is eyeing g4, where it would pin your knight to the queen. Which small, quiet move takes that square away forever?",
       "pose": "detective"

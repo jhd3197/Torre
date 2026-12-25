@@ -287,6 +287,11 @@
     "clear": "Borrar estrellas"
   },
   "about": {
+    "author": "Creado por Juan Denis",
+    "free": "Gratis y de código abierto",
+    "support": "Apoya a Torre",
+    "supportNote": "Creé Torre para que cualquiera pueda aprender ajedrez gratis. Si quieres ayudarme a preparar la próxima lección, puedes hacer una donación única o mensual.",
+    "coffee": "Invítale un café a la torre",
     "title": "Acerca de",
     "loading": "Cargando…",
     "unavailable": "No se pudo contactar con el estudio, así que sus datos no están disponibles.",

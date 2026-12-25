@@ -1,5 +1,6 @@
 // /play/bots/:collection — one collection: its hero (an event's countdown and crest, a country's flag),
 // its bots to sort and pick from, and the play panel. ?bot= picks a bot; ?train=1 opens training.
+import { isHosted } from '../lib/studio';
 import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +59,7 @@ export function BotCollectionPage() {
   if (!collection) return <Navigate to="/play/bots" replace />;
 
   const shown = hideBeaten ? list.filter(bot => !isBeaten(bot)) : list;
-  const training = params.get('train') === '1';
+  const training = collection.id === 'yours' && !isHosted() && params.get('train') === '1';
   const wanted = params.get('bot');
   const selected = list.find(bot => bot.id === wanted)
     ?? list.filter(bot => !lockFor(bot) && !bot.coach).sort((a, b) => Math.abs(ratingOf(a) - target) - Math.abs(ratingOf(b) - target))[0] ?? list[0];

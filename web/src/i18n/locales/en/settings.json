@@ -287,6 +287,11 @@
     "clear": "Clear stars"
   },
   "about": {
+    "author": "Made by Juan Denis",
+    "free": "Free and open source",
+    "support": "Support Torre",
+    "supportNote": "I built Torre so anyone can learn chess for free. If you’d like to help me write the next lesson, you can make a one-time or monthly donation.",
+    "coffee": "Buy the rook a coffee",
     "title": "About",
     "loading": "Loading…",
     "unavailable": "The studio could not be reached, so its details are not available.",

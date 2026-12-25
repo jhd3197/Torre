@@ -3,6 +3,7 @@
 // Prompture it offers to install it; without a model it offers the AI setup (AiSetupDialog), once on
 // its own. Which model writes is Settings > AI's (lib/ai.ts). `useCoach` loads it once for the page:
 // the header's model menu, Rooky's talking points and the "Rooky noticed" card all read the same state.
+import { isHosted } from '../lib/studio';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -134,6 +135,7 @@ export function CoachCard({ state }: { state: CoachState }) {
   const tasks = coach.tasks ?? [];
 
   if (coach.reason === 'prompture_missing') {
+    if (isHosted()) return <section className="coach-notes">{heading}<Tasks tasks={tasks} /><p>{t('hub.offline')}</p></section>;
     const progress = coach.install;
     return (
       <section className="coach-notes" aria-labelledby="coach-notes-title" aria-busy={!!progress?.running}>

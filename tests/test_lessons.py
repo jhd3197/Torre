@@ -27,6 +27,36 @@ class BundledLessonTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 self.assertTrue(all(step["kind"] in lessons.KINDS for step in item["steps"]))
 
+    def test_queen_mate_choices_keep_their_moves_in_translation(self):
+        loaded, _ = lessons.load_all()
+        for lang in ("en", "es", "pt"):
+            with self.subTest(lang=lang):
+                item = lessons.localize(loaded["queen-mate"], lang)
+                step = next(s for s in item["steps"] if s["id"] == "find-the-mate")
+                for option in step["options"]:
+                    uci = option["move"]["uci"]
+                    self.assertIn(uci[2:], option["text"])
+                    self.assertEqual(option["correct"], uci == "e6a6")
+                self.assertEqual({o["move"]["uci"]: o["move"]["san"] for o in step["options"]},
+                                 {"e6a6": "Qa6#", "e6b6": "Qb6", "e6c6": "Qc6+"})
+
+    def test_rook_quiz_diagrams_match_the_named_kings_and_escapes(self):
+        loaded, _ = lessons.load_all()
+        for lang in ("en", "es", "pt"):
+            step = lessons.localize(loaded["rook-mate"], lang)["steps"][-1]
+            self.assertTrue(step["fen"])
+            for option in step["options"]:
+                board = chess.Board(option["fen"])
+                king = chess.square_name(board.king(chess.WHITE))
+                with self.subTest(lang=lang, king=king):
+                    self.assertIn(king, option["text"])
+                    self.assertTrue(board.is_check())
+                    self.assertEqual(board.is_checkmate(), option["correct"])
+                    escapes = {chess.square_name(move.to_square) for move in board.legal_moves}
+                    self.assertEqual(escapes, {"d6": {"f7"}, "e6": set(), "f6": {"d7"}}[king])
+                    for square in escapes:
+                        self.assertIn(square, option["why"])
+
     def test_catalog_is_ordered_by_category_then_level_then_unit(self):
         loaded, _ = lessons.load_all()
         units = lessons.load_units(lessons.LESSONS_DIR)
@@ -204,6 +234,17 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(card["points"][1], {"icon": "✕", "label": "Capture"})
         self.assertEqual(pick["reveal"], [{"from": "e8", "to": "e8"}])
         self.assertEqual(pick["options"][0]["fen"], chess.Board(FORK).fen())
+
+    def test_choice_moves_must_be_legal_from_the_shared_position(self):
+        for fen, option, message in [
+            (None, {"move": "d5c7"}, "shared step"),
+            (FORK, {"move": "d5c7", "fen": FORK}, "shared step"),
+            (FORK, {"move": "d5d7"}, "is not legal"),
+            (FORK, {"move": ["d5c7"]}, "non-empty text"),
+        ]:
+            with self.subTest(fen=fen, option=option), self.assertRaisesRegex(lessons.LessonError, message):
+                lessons.parse(lesson(steps=[{"id": "q", "kind": "choose", "question": "?", "fen": fen,
+                    "options": [{"text": "A", "correct": True}, {"text": "B", **option}]}]), "fork")
 
     def test_problems_are_reported_not_raised(self):
         cases = {

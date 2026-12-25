@@ -431,7 +431,8 @@
       "abroad_one": "+ {{count}} winning abroad",
       "abroad_other": "+ {{count}} winning abroad",
       "more_one": "Show {{count}} more",
-      "more_other": "Show {{count}} more"
+      "more_other": "Show {{count}} more",
+      "moreCountries": "Sign in at torre.sh for more countries"
     },
     "events": {
       "live": "Live",

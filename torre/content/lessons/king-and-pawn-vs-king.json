@@ -68,6 +68,7 @@
       "id": "which-draws",
       "kind": "choose",
       "title": "Check yourself",
+      "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
       "question": "Black's king has reached the corner in front of White's rook pawn. What is the result with best play?",
       "options": [
         { "text": "A draw", "correct": true, "why": "The defending king cannot be driven out of the corner. White either lets it out or stalemates it." },

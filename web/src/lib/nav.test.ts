@@ -1,4 +1,13 @@
-import { DEFAULT_NAV, hiddenNavItems, moveNavItem, navKeys, navOrder, NAV_ITEMS, placeNavItem } from './nav';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { DEFAULT_NAV, hiddenNavItems, moveNavItem, navKeys, navOrder, NAV_ITEMS, PHONE_TABS, placeNavItem } from './nav';
+
+test('each destination has a distinct mask and the phone reuses the same links', () => {
+  expect(new Set(NAV_ITEMS.map(item => item.icon)).size).toBe(NAV_ITEMS.length);
+  for (const { icon } of NAV_ITEMS) expect(existsSync(resolve('public', icon)), icon).toBe(true);
+  expect(PHONE_TABS.map(tab => tab.key)).toEqual(['home', 'play', 'story', 'puzzles', 'profile']);
+  for (const tab of PHONE_TABS) expect(NAV_ITEMS).toContain(tab);
+});
 
 test('moving a link steps it one place, and stops at either end', () => {
   expect(moveNavItem(['a', 'b', 'c'], 'c', -1)).toEqual(['a', 'c', 'b']);

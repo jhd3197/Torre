@@ -431,7 +431,8 @@
       "abroad_one": "+ {{count}} triunfando afuera",
       "abroad_other": "+ {{count}} triunfando afuera",
       "more_one": "Ver {{count}} más",
-      "more_other": "Ver {{count}} más"
+      "more_other": "Ver {{count}} más",
+      "moreCountries": "Inicia sesión en torre.sh para jugar en más países"
     },
     "events": {
       "live": "En curso",

@@ -1,3 +1,4 @@
+import { isHosted } from './lib/studio';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -20,6 +21,6 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 applySavedSettings();
 // Hosted games use the same built-in loop. Local installs can supply a theme MP3.
-initAudio(document.querySelector('meta[name="activity-links"]') ? null : undefined);
+initAudio(isHosted() ? null : undefined);
 // The first paint waits for the active language's strings (one small chunk), so no raw keys flash.
 void i18nReady.finally(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>));

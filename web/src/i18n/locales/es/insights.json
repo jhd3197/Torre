@@ -1,4 +1,5 @@
 {
+ "gameStats": "Estadísticas de partidas",
  "label": "Tus análisis de ajedrez",
  "sectionsLabel": "Secciones de análisis",
  "sections": {
@@ -15,6 +16,7 @@
   "draw": "Tablas"
  },
  "status": {
+  "import": "Importar partidas",
   "retry": "Reintentar",
   "loading": "Cargando análisis…",
   "empty": "Importa partidas para ver tus análisis."

@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { OPENING_STORIES, type OpeningStory as Story } from '../data/openings';
+import { openingFamilyArt } from '../lib/art';
 import { sanText } from '../lib/notation';
 import { lessonPath } from '../lib/routes';
 
@@ -36,7 +37,7 @@ export function OpeningLibrary() {
         {Object.entries(OPENING_STORIES).map(([key, story]) => (
           <details key={key} className="opening-library-item">
             <summary>
-              <img src={`art/openings/${key}.webp`} alt="" width="48" height="48" loading="lazy" />
+              <img src={openingFamilyArt(key)} alt="" width="48" height="48" loading="lazy" />
               <span><strong>{story.name}</strong><small>{sanText(story.moves)}</small></span>
             </summary>
             <OpeningStory story={story} titled={false} />

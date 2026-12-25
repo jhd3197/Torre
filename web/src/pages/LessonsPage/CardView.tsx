@@ -2,7 +2,7 @@
 // points with icons, and a diagram. Back and Next page through the lesson; so do the arrow keys.
 import { Fragment, useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChessBoard } from '../../components/ChessBoard';
+import { LessonBoard } from './LessonBoard';
 import { usePosition } from '../../hooks/useChess';
 import { usePlanning } from '../../hooks/usePlanning';
 import { pieceSrc, usePieceSet } from '../../lib/pieces';
@@ -55,7 +55,8 @@ export function CardView({ step, onContinue, last, cinema }: StepProps<CardStep>
         primary: { label: last ? t('step.finish') : t('card.next'), onClick: onContinue },
         secondary: back ? [{ label: t('card.back'), onClick: back }] : [],
       }}
-      board={step.fen && <ChessBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+      board={step.fen && <LessonBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+        cue={cinema.spokenSquare ?? step.text}
         annotations={step.marks} highlight={step.highlight} />}>
       <p className="card-text">{emphasis(step.text)}</p>
       {step.points.length > 0 && (

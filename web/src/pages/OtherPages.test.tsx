@@ -183,6 +183,22 @@ describe('Insights', () => {
     expect(screen.getByText('4 / 10 games analyzed')).toBeInTheDocument();
   });
 
+  test('Insights keeps the played line when a story is missing and labels related family stories', async () => {
+    const opening = { color: 'black', games: 2, winrate: 50, w: 1, d: 0, l: 1, fen: START, acpl: 30, analyzed: 2, recent: [] };
+    fakeServer().on('api/insights', () => insights({ openings: [
+      { ...opening, name: 'Nimzo-Indian Defense', eco: 'E20', line: '1. d4 Nf6 2. c4 e6 3. Nc3 Bb4' },
+      { ...opening, name: 'QGD: Exchange', eco: 'D35', line: '1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5' },
+    ] }));
+    renderAt('/insights/openings');
+    const nimzo = (await screen.findByText('Nimzo-Indian Defense')).closest('details')!;
+    expect(nimzo.querySelector('img')).toHaveAttribute('src', 'art/topics/opening.webp');
+    expect(nimzo).toHaveTextContent('1. d4 Nf6 2. c4 e6 3. Nc3 Bb4');
+    expect(nimzo.querySelector('.opening-story')).toBeNull();
+    const qgd = screen.getByText('QGD: Exchange').closest('details')!;
+    expect(qgd.querySelector('img')).toHaveAttribute('src', 'art/openings/queens-gambit.webp');
+    expect(qgd.querySelector('.opening-story h3')).toHaveTextContent("Queen's Gambit 1. d4 d5 2. c4");
+  });
+
   test('an unknown section falls back to the overview', async () => {
     fakeServer().on('api/insights', () => insights());
     const { location } = renderAt('/insights/nope');
@@ -251,6 +267,8 @@ describe('Train', () => {
     fakeServer().on('api/drills', () => deck({ total: 0, new: 0, new_total: 0, card: null }));
     renderAt('/train');
     expect(await screen.findByText('No drills yet')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Learn from your mistakes/ }).querySelector('img')).toHaveAttribute('src', 'art/topics/mistakes.webp');
+    expect(screen.getByRole('link', { name: /Guess the move/ }).querySelector('img')).toHaveAttribute('src', 'art/topics/explore.webp');
   });
 });
 

@@ -149,15 +149,18 @@
       "options": [
         {
           "text": "Knight takes d5",
+          "move": "f6d5",
           "why": "That's the move that allows the Fried Liver sacrifice on f7."
         },
         {
           "text": "Knight to a5",
+          "move": "c6a5",
           "why": "Right. It attacks the bishop and keeps the king safe at home. Black gives up a pawn for quick development.",
           "correct": true
         },
         {
           "text": "Bishop to c5",
+          "move": "f8c5",
           "why": "It ignores the threat on f7. White simply takes f7 and forks queen and rook."
         }
       ],

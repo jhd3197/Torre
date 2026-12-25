@@ -108,6 +108,32 @@ describe('useNarration', () => {
     expect(spoken).toEqual(['Meet the rook.']);
   });
 
+  test('browser boundaries follow the whole utterance and ignore cancelled or retried speech', async () => {
+    vi.spyOn(window.speechSynthesis, 'getVoices').mockReturnValue([{ name: 'David', lang: 'en-US' } as SpeechSynthesisVoice]);
+    const speak = vi.spyOn(window.speechSynthesis, 'speak');
+    vi.stubGlobal('fetch', () => Promise.resolve({ ok: false }));
+    resetVoicePacks();
+    const progress = vi.fn();
+    const { result } = renderHook(() => useNarration());
+    await act(async () => {
+      result.current.speak({ parts: ['Queen to', 'a6'], onProgress: progress });
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    const first = speak.mock.calls[0][0];
+    expect(progress).toHaveBeenCalledWith('Queen to a6', 0);
+    await act(async () => {
+      first.onerror?.({} as SpeechSynthesisErrorEvent);
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    const retry = speak.mock.calls[1][0];
+    first.onboundary?.({ charIndex: 6 } as SpeechSynthesisEvent);
+    retry.onboundary?.({ charIndex: 9 } as SpeechSynthesisEvent);
+    act(() => result.current.stop());
+    retry.onboundary?.({ charIndex: 10 } as SpeechSynthesisEvent);
+    expect(progress.mock.calls).toEqual([['Queen to a6', 0], ['Queen to a6', 0], ['Queen to a6', 9]]);
+    resetVoicePacks();
+  });
+
   test('recorded parts play back to back; one missing part reads the whole line instead', async () => {
     const played: string[] = [];
     const rates: number[] = [];
@@ -194,6 +220,41 @@ describe('useNarration', () => {
     });
     expect(played).toEqual([`audio/en/${voiceKey('On move 14, you played')}.mp3`, `audio/en/${voiceKey('knight to e7')}.mp3`]);
     expect(parts).toEqual([0, 1]);
+    resetVoicePacks();
+  });
+
+  test('recorded progress tracks each clip separately and ignores late updates', async () => {
+    class Clip {
+      duration = NaN;
+      currentTime = 1;
+      ontimeupdate?: () => void;
+      onended?: () => void;
+      pause() {}
+      play() { clips.push(this); }
+    }
+    const clips: Clip[] = [];
+    vi.stubGlobal('Audio', Clip);
+    const lines = { [voiceKey('Queen to a6')]: {}, [voiceKey('Guards b7')]: {} };
+    vi.stubGlobal('fetch', () => Promise.resolve({ ok: true, json: () => Promise.resolve({ lines }) }));
+    resetVoicePacks();
+    const progress = vi.fn();
+    const { result } = renderHook(() => useNarration());
+    await act(async () => {
+      result.current.speak({ narration: 'Queen to a6|Guards b7', onProgress: progress });
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    const first = clips[0];
+    first.ontimeupdate?.();
+    first.duration = 2;
+    first.ontimeupdate?.();
+    first.onended?.();
+    await act(async () => { await vi.advanceTimersByTimeAsync(150); });
+    first.ontimeupdate?.();
+    clips[1].duration = 1;
+    clips[1].ontimeupdate?.();
+    act(() => result.current.stop());
+    clips[1].ontimeupdate?.();
+    expect(progress.mock.calls).toEqual([['Queen to a6', 0], ['Queen to a6', 5], ['Guards b7', 0], ['Guards b7', 8]]);
     resetVoicePacks();
   });
 

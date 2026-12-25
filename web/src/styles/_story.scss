@@ -361,7 +361,7 @@
   box-shadow: 0 5px 0 $sage-200;
   transition: transform 0.15s ease;
 }
-.trail-circle > img:first-child {
+.trail-circle > :is(img, svg):first-child {
   width: calc(62px * var(--s));
   height: calc(62px * var(--s));
   object-fit: contain;
@@ -445,7 +445,7 @@ a.trail-node:active .trail-circle {
   background: $sage-light;
   box-shadow: 0 4px 0 $sage-shade;
 }
-.trail-node.locked .trail-circle > img:first-child {
+.trail-node.locked .trail-circle > :is(img, svg):first-child {
   filter: grayscale(0.15) drop-shadow(0 2px 1px rgba($pine-deep, 0.4));
 }
 .trail-node.locked .trail-label strong {
@@ -611,32 +611,34 @@ a.trail-node:active .trail-circle {
   display: block;
   margin-top: 6px;
   font-size: $fs-sm;
+  font-weight: 700;
   color: $sage-600;
-  text-align: right;
 }
 .side-tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
 }
 .side-tiles span {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 4px;
+  gap: 4px;
+  padding: 2px;
   font-size: $fs-xs;
+  font-weight: 700;
   color: $sage-600;
   text-align: center;
+  & + span {
+    border-inline-start: 1px solid var(--line);
+  }
 }
 .side-tiles img {
-  width: 24px;
-  height: 24px;
   object-fit: contain;
 }
 .side-tiles b {
-  font: 800 #{$fs-xl} $font-sans;
+  font: 900 #{$fs-2xl}/ 1.1 $font-sans;
+  font-variant-numeric: tabular-nums;
   color: $sage-900;
 }
 .side-streak-head {
@@ -656,12 +658,12 @@ a.trail-node:active .trail-circle {
   line-height: 1.5;
   color: $sage-600;
 }
-.side-streak .flame {
+.side-streak-head img {
   flex: none;
-  color: $sage-300;
-}
-.side-streak.lit .flame {
-  color: $orange-400;
+  &:not(.lit) {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
 }
 .side-week {
   display: grid;
@@ -827,6 +829,14 @@ body[data-focus="story"] .shell main {
   margin: 0 auto;
 }
 
+.story-focus {
+  min-height: 100dvh;
+  background: $lesson-field;
+  color: $pine-deep;
+  &:has(.boss-intro, .gauntlet-finished) {
+    background: $lesson-sky;
+  }
+}
 .story-focus-bar {
   position: fixed;
   top: 0;
@@ -837,31 +847,62 @@ body[data-focus="story"] .shell main {
   align-items: center;
   gap: 14px;
   padding: 10px 16px;
-  background: var(--cream, $neutral-50);
-  border-bottom: 1px solid var(--line);
+  background: $lesson-banner;
+  color: $ivory;
+  border-bottom: 1px solid $pine;
 }
-.story-focus-exit {
+.story-focus-label {
+  min-width: 0;
+  margin-right: auto;
+  font-size: $fs-lg;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.story-focus-bar .story-focus-exit {
+  flex: none;
+  background: $ivory;
+  color: $pine-deep;
+  border-color: transparent;
+  box-shadow: none;
+  &:hover { background: $sunlight; }
   font-size: $fs-3xl;
   line-height: 1;
 }
 .story-focus-progress {
-  flex: 1;
+  flex: 1 0 20%;
   height: 12px;
   border-radius: 7px;
-  background: $sage-100;
+  background: rgba($white, 0.23);
   overflow: hidden;
 }
 .story-focus-progress i {
   display: block;
   height: 100%;
   border-radius: 7px;
-  background: var(--green);
+  background: $sage-light;
   transition: width 0.3s ease;
 }
 .story-focus-body {
   max-width: 1190px;
   margin: 0 auto;
   padding: 66px 16px 40px;
+}
+
+@include down(md) {
+  .story-focus-bar {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .story-focus-label {
+    font-size: $fs-sm;
+    &:has(+ .story-focus-progress) { display: none; }
+  }
+}
+.story-focus-bar :is(.streak-chip, .xp-chip) { flex: none; }
+.story-focus-bar .streak-chip:not(.lit) {
+  color: $lesson-faint;
+  svg { color: inherit; }
 }
 
 /* The streak flame chip, next to the XP chip; unlit until today's goal is met. */
@@ -929,39 +970,139 @@ body[data-focus="story"] #toast {
   width: 100%;
 }
 
-/* The gauntlet node. */
-.gauntlet .gauntlet-progress {
-  margin: 2px 0 16px;
+/* The same action and feedback colours as a lesson step. */
+.story-focus .button.primary {
+  background: $pine;
+  border-color: $pine;
+  border-bottom-color: $pine-deep;
+  color: $white;
+  border-radius: 14px;
+  &:hover:not(:disabled) { background: $pine-leaf; }
+  &:disabled {
+    opacity: 1;
+    background: $lesson-track;
+    border-color: $lesson-track;
+    box-shadow: 0 3px 0 $lesson-track-shade;
+    color: $lesson-faint;
+  }
 }
-.gauntlet-finished {
-  padding-top: 30px;
+.gauntlet {
+  .gauntlet-progress {
+    max-width: 1080px;
+    margin: 4px auto 14px;
+    padding-left: 2px;
+    .guess-count { color: $pine-deep; font-weight: 800; }
+    span:not(.guess-count) {
+      background: $ivory;
+      border: 1px solid $sage-shade;
+      &.hit { background: $pine-leaf; border-color: $pine-leaf; }
+      &.now { background: $sunlight; border-color: $sunlight; box-shadow: 0 0 0 2px $pine; }
+    }
+  }
+  .lesson-panel, .lesson-board-column {
+    background: $neutral-50;
+    border-color: $line;
+    box-shadow: 0 4px 0 rgba($pine-deep, 0.09);
+  }
+  .teacher-bubble {
+    padding-right: 16px;
+    background: $lesson-good-bg;
+    border-color: $lesson-good-line;
+    color: $pine-deep;
+    &::before { background-color: inherit; border-color: inherit; }
+  }
+  &:has(.verdict-wrong) .teacher-bubble {
+    background: $lesson-bad-bg;
+    border-color: $lesson-bad-line;
+  }
+  &:has(.verdict-assisted) .teacher-bubble, .lesson-hint, .verdict-assisted {
+    background: $lesson-hint-bg;
+    border-color: $lesson-hint-line;
+    color: $lesson-hint-ink;
+  }
+  .lesson-hint { border: 1px solid $lesson-hint-line; border-radius: 12px; }
+  .verdict-correct {
+    background: $lesson-good-bg;
+    border-color: $lesson-good-edge;
+    .verdict-title { color: $lesson-good-ink; }
+  }
+  .verdict-wrong {
+    background: $lesson-bad-bg;
+    border-color: $lesson-bad-line;
+    .verdict-title, .verdict-why { color: $lesson-bad-ink; }
+  }
+  .verdict-actions .text-button {
+    min-height: 42px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: $fs-sm;
+    font-weight: 800;
+    color: $lesson-hint-ink;
+    background: $lesson-hint-bg;
+    &:hover { background: $lesson-quiz-bg; }
+  }
+  @include down(md) {
+    .lesson-panel, .verdict-bar { padding: 12px; }
+    .lesson-teacher { flex-direction: row; gap: 12px; }
+    .lesson-teacher .mascot { width: 58px; height: auto; align-self: center; }
+    .teacher-bubble {
+      padding: 10px 12px;
+      font-size: $fs-md;
+      &::before { left: -7px; top: 50%; transform: translateY(-50%) rotate(45deg); }
+    }
+    .verdict-actions {
+      gap: 8px;
+      align-items: stretch;
+      .text-button { padding: 6px 8px; }
+    }
+    .verdict-primary { min-width: 0; padding-inline: 12px; white-space: normal; }
+    .verdict-bar { gap: 8px; }
+    .verdict-neutral .verdict-actions {
+      width: 100%;
+      .text-button { flex: 1 1 auto; overflow-wrap: anywhere; }
+      .verdict-primary { flex: 1 0 auto; }
+    }
+  }
 }
 
-/* The boss intro card. */
+/* The boss and the puzzle reward share the same card on the map's sky. */
+.gauntlet-finished, .boss-intro {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 24px;
+  text-align: center;
+  border-radius: 26px;
+  background: $neutral-50;
+  box-shadow: 0 5px 0 rgba($pine-deep, 0.13), 0 14px 40px rgba($pine-deep, 0.09);
+}
+.gauntlet-finished {
+  gap: 12px;
+  h3, p { margin: 0; }
+  .lesson-actions { justify-content: center; }
+}
 .boss-intro {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  max-width: 520px;
-  margin: 30px auto;
-  padding: 28px 24px;
-  text-align: center;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: $neutral-50;
+  background: $lesson-banner top / 100% 144px no-repeat, $neutral-50;
+  .lesson-meta { color: $lesson-faint; }
 }
 .boss-kicker {
-  font: 700 #{$fs-xs} $font-sans;
-  color: $moss-500;
+  font: 800 #{$fs-xs} $font-sans;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: $sunlight;
 }
-.boss-portrait {
+.story-focus .boss-portrait {
   width: 148px;
   height: 148px;
   border-radius: 50%;
-  background: $neutral-50;
-  border: 2px solid var(--line);
-  object-fit: cover;
+  background: $lesson-hint-bg;
+  border: 5px solid $sunlight;
+  box-shadow: 0 4px 0 $rail-ring;
+  margin-bottom: 6px;
+  object-fit: contain;
 }
 .boss-intro h2 {
   margin: 0;
@@ -972,13 +1113,13 @@ body[data-focus="story"] #toast {
   margin: 0;
   font-size: $fs-base;
   font-style: italic;
-  color: $sage-700;
+  color: $pine;
 }
 .boss-desc {
   margin: 0;
   font-size: $fs-md;
   line-height: 1.6;
-  color: $sage-600;
+  color: $lesson-faint;
 }
 .boss-stakes {
   margin: 0;
@@ -996,11 +1137,23 @@ body[data-focus="story"] #toast {
   margin: 6px 0 0;
   font-size: $fs-sm;
   line-height: 1.5;
-  color: $sage-600;
+  color: $lesson-faint;
   text-align: left;
 }
 .boss-note .mascot {
   flex: none;
+}
+// A saved game makes Resume the primary action.
+.boss-intro .button.primary + .boss-start {
+  background: $lesson-hint-bg;
+  color: $pine-deep;
+  border-color: $lesson-hint-line;
+  @include press(3px, $lesson-hint-line);
+  &:hover:not(:disabled) { background: $lesson-quiz-bg; }
+}
+.boss-intro .button, .gauntlet-finished .button {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* Streak freezes in hand, beside the count. */

@@ -58,6 +58,7 @@
       "id": "queen-and-rook",
       "kind": "choose",
       "title": "Another ladder",
+      "fen": "8/8/8/6k1/Q7/8/8/1R4K1 w - - 0 1",
       "question": "You have a queen and a rook instead of two rooks. Does the ladder still work?",
       "options": [
         { "text": "Yes. The queen moves along ranks too, so she can take turns with the rook", "correct": true, "why": "A queen can do anything a rook does on ranks and files, so the same leapfrogging works, often even faster." },
