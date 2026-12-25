@@ -13,6 +13,12 @@ the GitHub release's notes.
   engine expects and what each move does, such as attacking a piece or taking space. Move
   a piece to try your own idea, ask what comes next, then go back to your game.
 
+### Changed
+
+- **Every country bot now has one home.** Venezuela shows the people who live there. A
+  Venezuelan who moved abroad is only on their new country's page, with a note saying which
+  city they came from. The stars you earned stay with each bot.
+
 ### Fixed
 
 - **Bots rated from about 700 to 1300 now play close to the level on their card.** They were

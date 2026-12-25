@@ -16,8 +16,6 @@ export interface BotCollection {
   flag?: string;
   /** Countries: the Venezuelan who made a home there (the last of `bots`). */
   neighbour?: Bot;
-  /** Venezuela: the ids of its people who moved abroad (also on their new country's page). */
-  abroad?: string[];
   /** Countries: the ids of the Venezuelans who live here now (the neighbour, and any who moved from home). */
   movedHere?: string[];
   /** Events: the colour theme, whether it is on, and its run (or the next one). */
@@ -47,8 +45,8 @@ export const VENEZUELA_FLAG = 'VE';
 const flagOf = (id: string) => FLAGS[id];
 
 /**
- * The countries, with Venezuela's two sheets as one page: the people at home, then every Venezuelan
- * who moved abroad. Those neighbours are the only bots on two pages: home, and where they live now.
+ * The countries, with Venezuela's two sheets as one page: the people who live there. A Venezuelan who
+ * moved abroad is on their new country's page only.
  */
 function countriesWithVenezuela(countries: ReturnType<typeof characterCollections>['countries']): BotCollection[] {
   const home = countries.filter(c => c.id.startsWith('venezuela'));
@@ -60,9 +58,8 @@ function countriesWithVenezuela(countries: ReturnType<typeof characterCollection
   const cityOf = new Map<string, string>([...Object.entries(CITY_COUNTRY),
     ...countries.flatMap(c => moved(c.neighbour) ? [[moveOf(c.neighbour)!.to, c.id] as [string, string]] : [])]);
   const movedOut = people.filter(bot => cityOf.has(moveOf(bot)?.to ?? ''));
-  const abroad = [...countries.flatMap(c => moved(c.neighbour) ? [c.neighbour] : []), ...movedOut];
   const venezuela: BotCollection = { id: 'venezuela', kind: 'country', title: home[0]?.title ?? 'Venezuela', flag: VENEZUELA_FLAG,
-    bots: [...people.filter(bot => !movedOut.includes(bot)), ...abroad], abroad: abroad.map(bot => bot.id) };
+    bots: people.filter(bot => !movedOut.includes(bot)) };
   return countries.flatMap((country): BotCollection[] => {
     if (country.id === home[0]?.id) return [venezuela];
     if (country.id.startsWith('venezuela')) return [];
@@ -127,13 +124,9 @@ export function botCollections({ legends = [], engines = BOT_ROSTER.engines, now
   ];
 }
 
-/** The collection a bot is in: a Venezuelan abroad's new country, a regular's own set (not an event it dresses up for). */
+/** The collection a bot is in: their country, or a regular's own set (not an event it dresses up for). */
 export const collectionOf = (collections: BotCollection[], botId: string) =>
-  collections.find(c => c.movedHere?.includes(botId))
-  ?? collections.find(c => c.kind !== 'season' && c.bots.some(b => b.id === botId)) ?? collections.find(c => c.bots.some(b => b.id === botId));
-
-/** The country a Venezuelan abroad lives in now. */
-export const newHomeOf = (collections: BotCollection[], botId: string) => collections.find(c => c.movedHere?.includes(botId));
+  collections.find(c => c.kind !== 'season' && c.bots.some(b => b.id === botId)) ?? collections.find(c => c.bots.some(b => b.id === botId));
 
 /**
  * Why an event bot can't be played, or null when it can: a coming event's bots wait for it, and once an

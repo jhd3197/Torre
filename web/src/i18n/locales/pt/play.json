@@ -428,8 +428,6 @@
     "engines": "Do Random Mover ao Stockfish",
     "yours": "Treinados com suas próprias partidas"
    },
-   "abroad_one": "+ {{count}} brilhando lá fora",
-   "abroad_other": "+ {{count}} brilhando lá fora",
    "more_one": "Mostrar mais {{count}}",
    "more_other": "Mostrar mais {{count}}"
   },
@@ -489,14 +487,11 @@
     "always": "A turma de sempre, da sua primeira partida à mais difícil. Eles nunca saem daqui.",
     "legends": "Os grandes nomes do xadrez, com as aberturas que jogavam nas próprias partidas.",
     "engines": "Puro cálculo, do Random Mover ao Stockfish.",
-    "yours": "Bots treinados com suas próprias partidas.",
-    "venezuela": "{{home}} em casa e {{abroad}} brilhando pelo mundo."
+    "yours": "Bots treinados com suas próprias partidas."
    },
    "neighbourNote": "{{name}} cresceu na Venezuela e hoje mora aqui: {{title}}.",
    "from": "De {{from}}",
    "neighbourMoved": "{{name}} saiu de {{from}}, na Venezuela, e está fazendo sucesso em {{to}}.",
-   "venezuelaNote_one": "{{count}} dos nossos está brilhando pelo mundo. Procure também no novo país.",
-   "venezuelaNote_other": "{{count}} dos nossos estão brilhando pelo mundo. Procure por eles também nos novos países.",
    "movedFrom": "De {{from}}",
    "movedTo": "hoje em {{to}}"
   },

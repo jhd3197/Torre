@@ -54,7 +54,7 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
   const pool: BotPick[] = useMemo(() => collection
     ? collection.bots.map(bot => ({ bot, collection }))
     : collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.kind === 'core')
-      .flatMap(c => c.bots.filter(b => !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c })))
+      .flatMap(c => c.bots.map(bot => ({ bot, collection: c })))
       .filter((p, i, all) => all.findIndex(o => o.bot.id === p.bot.id) === i), [collection, collections]);
   const q = query.trim().toLowerCase();
   const list = pool.filter(({ bot }) => !q || `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q))

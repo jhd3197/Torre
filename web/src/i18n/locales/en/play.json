@@ -428,8 +428,6 @@
         "engines": "From the Random Mover to Stockfish",
         "yours": "Trained from your own games"
       },
-      "abroad_one": "+ {{count}} winning abroad",
-      "abroad_other": "+ {{count}} winning abroad",
       "more_one": "Show {{count}} more",
       "more_other": "Show {{count}} more"
     },
@@ -489,14 +487,11 @@
         "always": "The regulars, from your first game to the hardest. They never rotate out.",
         "legends": "The greats, playing the openings they played in their own games.",
         "engines": "Pure calculation, from the Random Mover to Stockfish.",
-        "yours": "Bots trained from your own games.",
-        "venezuela": "{{home}} at home, and {{abroad}} winning around the world."
+        "yours": "Bots trained from your own games."
       },
       "neighbourNote": "{{name}} grew up in Venezuela and lives in {{title}} now.",
       "from": "From {{from}}",
       "neighbourMoved": "{{name}} came from {{from}}, Venezuela, and is making it big in {{to}}.",
-      "venezuelaNote_one": "{{count}} of our people is out there winning around the world. Find them in their new country too.",
-      "venezuelaNote_other": "{{count}} of our people are out there winning around the world. Find them in their new countries too.",
       "movedFrom": "From {{from}}",
       "movedTo": "now in {{to}}"
     },

@@ -60,13 +60,13 @@ export function BotsHomePage() {
   const core = collections.filter(c => c.kind === 'core');
   // Everyone you can play, each once, from the collections they live in.
   const people = useMemo(() => collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.id === 'always')
-    .flatMap(c => c.bots.filter(b => !b.coach && !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c }))), [collections]);
+    .flatMap(c => c.bots.filter(b => !b.coach).map(bot => ({ bot, collection: c }))), [collections]);
   const { target, reason } = suggestion;
   const ranked = [...people].sort((a, b) => Math.abs(a.bot.elo - target) - Math.abs(b.bot.elo - target));
   const matches = ranked.filter(p => !beaten(stars, p.bot)).slice(0, 6);
   const coach = { bot: COACH_BOT, collection: core.find(c => c.id === 'always')! };
   const q = query.trim().toLowerCase();
-  const results = q ? collections.flatMap(c => c.kind === 'season' ? [] : c.bots.filter(b => !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c })))
+  const results = q ? collections.flatMap(c => c.kind === 'season' ? [] : c.bots.map(bot => ({ bot, collection: c })))
     .filter(({ bot }) => `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 36) : [];
   const date = (time: number) => new Date(time - 1).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' });
 
@@ -138,7 +138,7 @@ export function BotsHomePage() {
                   <span className="country-title">{country.flag && <Flag code={country.flag} className="flag country-flag" />}<strong>{country.title}</strong><small>{won} / {country.bots.length}</small></span>
                   <span className="meter"><i style={{ width: `${Math.round(won / (country.bots.length || 1) * 100)}%` }} /></span>
                   <small className="country-note">{country.neighbour ? t('bots.home.neighbour', { name: country.neighbour.name })
-                    : country.abroad ? t('bots.home.abroad', { count: country.abroad.length }) : t('bots.events.characters', { count: country.bots.length })}</small>
+                    : t('bots.events.characters', { count: country.bots.length })}</small>
                 </span>
               </Link>
             );

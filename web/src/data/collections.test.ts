@@ -38,25 +38,20 @@ test('beating enough of an event\'s bots earns its crest, once a year', () => {
   expect(loadEvents().crests).toEqual({ halloween: [2026] });
 });
 
-test('Venezuela is one page, home and abroad; a Venezuelan abroad is on it and on their new country, nowhere else', () => {
+test('Venezuela is one page of people who live there; anyone who moved is on their new country only', () => {
   const collections = botCollections();
   const venezuela = collections.find(c => c.id === 'venezuela')!;
   expect(collections.some(c => c.id.startsWith('venezuela-'))).toBe(false);
-  expect(venezuela.abroad?.length).toBeGreaterThan(0);
-  for (const id of venezuela.abroad!) {
-    const pages = collections.filter(c => c.kind !== 'season' && c.bots.some(b => b.id === id)).map(c => c.id);
-    expect(pages, id).toHaveLength(2);
-    expect(collectionOf(collections, id)?.movedHere, id).toContain(id);
-  }
-  const leo = venezuela.bots.find(b => b.name === 'Leonardo Arismendi')!;
-  expect(moveOf(leo)).toEqual({ from: 'Valencia', to: 'Berlin' });
-  // One of the home crowd who moved: abroad on Venezuela's page, and in the United States beside its neighbour.
-  expect(venezuela.abroad).toContain('juan-denis');
-  expect(collections.find(c => c.id === 'usa')?.movedHere).toEqual(['juan-denis']);
-  // A neighbour with no move stays home: on Venezuela's page only, not abroad.
+  expect(venezuela.bots.filter(moveOf)).toEqual([]);
+  // A neighbour with no move stays home.
   expect(venezuela.bots.some(b => b.id === 'oriana-castillo')).toBe(true);
-  expect(venezuela.abroad).not.toContain('oriana-castillo');
-  expect(collections.find(c => c.id === 'usa')?.bots.some(b => b.id === 'oriana-castillo')).toBe(false);
+  const everyone = collections.filter(c => c.kind === 'country').flatMap(c => c.bots.map(b => b.id));
+  expect(new Set(everyone).size).toBe(everyone.length);
+  const leo = collections.find(c => c.id === 'germany')!.neighbour!;
+  expect(leo.name).toBe('Leonardo Arismendi');
+  expect(moveOf(leo)).toEqual({ from: 'Valencia', to: 'Berlin' });
+  // One of the home crowd who moved: in the United States only.
+  expect(collections.find(c => c.id === 'usa')?.movedHere).toContain('juan-denis');
 });
 
 test('event bots play on a ladder around your rating, easiest first, and keep their own rating elsewhere', () => {
