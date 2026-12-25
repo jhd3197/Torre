@@ -6,6 +6,13 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Explore the move the engine preferred.** When a review shows better moves, choose
+  Explore, or any move in the list, to play that line out on the board. See the replies the
+  engine expects and what each move does, such as attacking a piece or taking space. Move
+  a piece to try your own idea, ask what comes next, then go back to your game.
+
 ### Fixed
 
 - **Bots rated from about 700 to 1300 now play close to the level on their card.** They were

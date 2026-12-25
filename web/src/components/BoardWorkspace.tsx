@@ -1,18 +1,19 @@
 // The board screen shared by Games (replay), Arena replays and Play.
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChessBoard } from './ChessBoard';
 import { EnginePanel } from './workspace/EnginePanel';
 import { EvalBar } from './workspace/EvalBar';
 import { MoveList, moveProgress } from './workspace/MoveList';
 import { EmptyVerdict, MoveVerdict } from './workspace/MoveVerdict';
+import { ExploreLine, type ExploredLine } from './workspace/ExploreLine';
 import { CursorRook } from './CursorRook';
 import { Segments } from './Segments';
 import { Playback, PlanningToolbar, PlayerStrip, type PlayerInfo } from './workspace/Parts';
 import { darkTable, FLIP_ICON, MoveStrip, PhoneHead, type PhoneHeadProps } from './workspace/PhoneParts';
 import { NavIcon } from './NavIcon';
 import { usePhone } from '../hooks/usePhone';
-import { useEngine, usePosition } from '../hooks/useChess';
+import { playMove, useEngine, usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { analysisDepth, analysisEngine, autoAnalysis as autoAnalysisSetting, bestArrow, evalBar as evalBarSetting, nextArrow } from '../lib/settings';
 import { useReviewVoice } from '../hooks/useReviewVoice';
@@ -131,7 +132,7 @@ function materialOf(fen: string): number {
 }
 
 export function BoardWorkspace(props: BoardWorkspaceProps) {
-  const { mode, initialFen, moves, cursor, onGo, flipped, onFlip, players, movable, onMove, busy = false, busyText,
+  const { mode, initialFen, flipped, onFlip, players, busy = false, busyText,
     headerActions, heading = true, panelTop, panelBottom, summary, showSummary, startTab, movesTop, boardFooter, judgments, bestMoves, resultText,
     autoplay = false, onBoard, opening, thinkTimes, longThink, startClock, loading, you, verdictAction, verdictNote, coachMarks, hidePieces, phoneHead, phoneSay, phoneActions } = props;
   const phone = usePhone() && !!phoneHead;
@@ -139,6 +140,17 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const { t } = useTranslation('board');
   const { engineAvailable, engines } = useGameData();
   const toast = useToast();
+  // A line being explored takes the board over: from here on, `moves` and `cursor` are the line's, so the
+  // engine, the arrows, the keys and the playback buttons all follow it. The game itself never changes.
+  const [trial, setTrial] = useState<{ base: number; at: number; line: ExploredLine } | null>(null);
+  useEffect(() => setTrial(null), [initialFen, props.moves, props.cursor]);
+  const goTrial = useCallback((ply: number) => setTrial(now => now && {
+    ...now, at: Math.max(0, Math.min(now.line.moves.length, ply - now.base)) }), []);
+  const moves = useMemo(() => (trial ? [...props.moves.slice(0, trial.base), ...trial.line.moves] : props.moves), [props.moves, trial]);
+  const cursor = trial ? trial.base + trial.at : props.cursor;
+  const firstPly = trial?.base ?? 0;
+  const onGo = trial ? goTrial : props.onGo;
+  const movable = trial ? 'turn' : props.movable;
   const shown = moves.slice(0, cursor);
   const { board, current } = usePosition(initialFen, shown);
   // Hovering one of the verdict's moves shows the position before the move, that move drawn on it.
@@ -220,6 +232,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   }
   useEffect(() => {
     if (props.reviewFocus) {
+      setTrial(null);
       setPlaying(false);
       setPreview(null);
       setTab('moves');
@@ -228,7 +241,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   }, [props.reviewFocus]);
   const voice = useReviewVoice({
     brief: playing,
-    enabled: mode === 'replay' && !busy && !loading, initialFen, moves, cursor, judgments, engineId, opening, thinkTimes, longThink, startClock, result: board?.result || resultText,
+    enabled: mode === 'replay' && !busy && !loading && !trial, initialFen, moves: props.moves, cursor: props.cursor, judgments, engineId, opening, thinkTimes, longThink, startClock, result: board?.result || resultText,
     before: cursor > 0 && before.current ? before.board : null, after: current ? board : null,
   });
 
@@ -248,15 +261,43 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
     return () => clearTimeout(timer);
   }, [bump]);
   const step = (ply: number) => {
-    if (ply < 0 || ply > moves.length) { setBump(ply < 0 ? 'back' : 'forward'); return; }
+    // The Home button asks for 0, which is the line's own start while exploring.
+    if ((ply < firstPly && cursor === firstPly) || ply > moves.length) { setBump(ply < firstPly ? 'back' : 'forward'); return; }
     onGo(ply);
   };
+
+  function explore(line: ExploredLine) {
+    setPlaying(false);
+    setPreview(null);
+    setTrial({ base: props.cursor - 1, at: 1, line });
+  }
+  function leaveTrial() {
+    setPlaying(false);
+    setTrial(null);
+    requestAnimationFrame(focusVerdict);
+  }
+  // Your own move on the explored board replaces the rest of the line.
+  async function tryMove(uci: string) {
+    if (!trial) return;
+    setPlaying(false);
+    const next = trial.line.moves[trial.at];
+    if (next?.uci === uci) { goTrial(cursor + 1); return; }
+    try {
+      const played = await playMove(initialFen, shown, uci);
+      // Stepping or leaving while the move was on its way drops it.
+      setTrial(now => (now !== trial ? now : { ...now, at: now.at + 1,
+        line: { ...now.line, moves: [...now.line.moves.slice(0, now.at), { uci, san: played.san }] } }));
+    } catch (error) { toast((error as Error).message); }
+  }
+  /** A click in the game's own move list, which also leaves an explored line. */
+  const goGame = (ply: number) => { setPlaying(false); setTrial(null); props.onGo(ply); };
+  const onMove = trial ? tryMove : props.onMove;
 
   // Keyboard: ←/→ step, F flips, Esc clears drawings.
   const onKey = useEffectEvent((event: KeyboardEvent) => {
     const target = event.target;
     if ((target instanceof Element && target.closest('input,textarea,select,dialog')) || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === 'Escape') { planning.clear(); if (planning.drawMode) planning.toggleDrawMode(); }
+    if (event.key === 'Escape') { if (trial && !planning.marks.length && !planning.drawMode) leaveTrial(); planning.clear(); if (planning.drawMode) planning.toggleDrawMode(); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); setPlaying(false); step(cursor - 1); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); setPlaying(false); step(cursor + 1); }
     else if (event.key.toLowerCase() === 'f') onFlip();
@@ -277,7 +318,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const material = (mode === 'replay' || phone) && board ? materialOf(board.fen) : null;
   const lead = (color: Color) => material == null ? undefined : (color === 'white' ? material : -material) > 0 ? `+${Math.abs(material)}` : null;
   // In a reviewed game, the move just played gets its grade on the board and a verdict in the panel.
-  const judged = mode === 'replay' && cursor > 0 ? judgments?.get(cursor) : undefined;
+  const judged = mode === 'replay' && !trial && cursor > 0 ? judgments?.get(cursor) : undefined;
   const gradeMark = judged && moves[cursor - 1] ? { square: moves[cursor - 1].uci.slice(2, 4), grade: gradeOf(judged), onReview: showVerdict } : null;
   const status = busy ? (busyText ?? t('status.thinking'))
     : board?.result ? `${board.termination} · ${board.result}`
@@ -285,7 +326,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const best = engine.result?.best ?? null;
   const bestShown = analysisMode && autoAnalysis && showBest && !finished ? best : null;
   // The move actually played from here: the game's next move, or the line's after stepping back.
-  const next = analysisMode && cursor < moves.length ? moves[cursor] : null;
+  const next = analysisMode && !trial && cursor < moves.length ? moves[cursor] : null;
   const nextShown = showNext ? next?.uci ?? null : null;
   // Under the board in Play; in review and analysis it sits under the moves it steps through.
   const playback = (
@@ -304,9 +345,15 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
       nextMove={previewing ? (preview === moves[cursor - 1]?.uci ? preview : null) : nextShown}
       evalBar={analysisMode && showEvalBar ? <EvalBar board={board} line={autoAnalysis ? topLine : null} flipped={flipped} /> : undefined} />
   );
-  const verdict = judged && !busy ? <MoveVerdict initialFen={initialFen} moves={moves} cursor={cursor} judged={judged}
+  // At the end of the line, the engine's view of that position carries it on.
+  const further = trial && cursor === moves.length && engine.status === 'ready' ? topLine : null;
+  const verdict = trial ? <ExploreLine initialFen={initialFen} before={props.moves} base={trial.base} line={trial.line} at={trial.at}
+    onGo={ply => { setPlaying(false); goTrial(ply); }} onLeave={leaveTrial}
+    onMore={further?.uci.length ? () => setTrial({ ...trial, at: trial.at + 1, line: { ...trial.line,
+      moves: [...trial.line.moves, ...further.uci.map((uci, i) => ({ uci, san: further.moves[i] }))] } }) : undefined} />
+    : judged && !busy ? <MoveVerdict initialFen={initialFen} moves={moves} cursor={cursor} judged={judged}
     focused={!!props.reviewFocus || inspected === cursor} onReviewNext={props.onReviewNext}
-    bestUci={bestMoves?.[cursor - 1]} engineId={engineId} onPreview={setPreview} onGo={ply => { setPlaying(false); onGo(ply); }}
+    bestUci={bestMoves?.[cursor - 1]} engineId={engineId} onPreview={setPreview} onExplore={explore} onGo={ply => { setPlaying(false); onGo(ply); }}
     voice={{ on: voice.on, onToggle: voice.toggle }} you={you} action={verdictAction} note={verdictNote} />
     : mode === 'replay' && !!judgments?.size && (cursor === 0
       ? <EmptyVerdict title={t('verdict.startTitle')} hint={t('verdict.startHint')} />
@@ -335,7 +382,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {autoplay && moves.length > 0 && (
               <div className="phone-dock">
                 <button type="button" className="button primary" id="step-through"
-                  onClick={() => { setTab('moves'); onGo(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
+                  onClick={() => { setTab('moves'); goGame(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
               </div>
             )}
           </> : <>
@@ -349,7 +396,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {boardFooter}
             <div className="phone-moves">
               {mode === 'play' && stepButton('previous', cursor - 1, cursor === 0)}
-              <MoveStrip initialFen={initialFen} moves={moves} cursor={cursor} onSelect={ply => { setPlaying(false); onGo(ply); }} judgments={judgments} />
+              <MoveStrip initialFen={initialFen} moves={props.moves} cursor={props.cursor} onSelect={goGame} judgments={judgments} />
               {mode === 'play' && stepButton('next', cursor + 1, cursor === moves.length)}
             </div>
             {mode === 'play' && phoneSay}
@@ -426,7 +473,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {verdict}
             {movesTop}
             {mode !== 'replay' && <div className="moves-heading"><span>{t('moves.heading')}</span><span id="game-result">{board?.result || resultText || t('moves.inProgress')}</span></div>}
-            <MoveList initialFen={initialFen} moves={moves} cursor={cursor} onSelect={ply => { setPlaying(false); onGo(ply); }} judgments={judgments} />
+            <MoveList initialFen={initialFen} moves={props.moves} cursor={props.cursor} onSelect={goGame} judgments={judgments} />
           </div>
           {!analysisMode && <PlanningToolbar planning={planning} />}
           {analysisMode && (
@@ -444,7 +491,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
               {autoplay && moves.length > 0 && (
                 <div className="summary-actions">
                   <button type="button" className="button primary" id="step-through"
-                    onClick={() => { setTab('moves'); onGo(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
+                    onClick={() => { setTab('moves'); goGame(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
                 </div>
               )}
             </div>
