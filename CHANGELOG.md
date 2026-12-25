@@ -6,6 +6,13 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Fixed
+
+- **Bots rated from about 700 to 1300 now play close to the level on their card.** They were
+  far stronger than they looked: an 800 bot played like 1100, and a 1200 bot won every test
+  game against a 1320 one. If one of them felt unbeatable, try it again. This includes Rooky
+  at those levels and rated bots in the Arena. Bots at 1320 and above play as before.
+
 ## 0.6.3 - 2026-12-21
 
 ### Added

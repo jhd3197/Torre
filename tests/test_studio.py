@@ -122,7 +122,9 @@ class ChessStudioTests(unittest.TestCase):
         slips = [bot_style(elo)[1] for elo in (300, 600, 900, 1200)]
         self.assertEqual(slips, sorted(slips, reverse=True))
         self.assertGreater(slips[0], 0.3)
-        self.assertEqual(bot_style(1200)[0], {'Skill Level': 5})
+        # Never Skill Level: level 5 plays far above 1200.
+        for elo in (300, 800, 1200):
+            self.assertEqual(bot_style(elo)[0], {'UCI_LimitStrength': True, 'UCI_Elo': 1320})
 
     def test_a_slip_is_a_plausible_weaker_move_not_a_random_one(self):
         board = position({})
