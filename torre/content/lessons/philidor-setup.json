@@ -59,6 +59,7 @@
       "id": "quiz",
       "kind": "choose",
       "title": "Check yourself",
+      "fen": "rnbqkb1r/ppp2ppp/3p1n2/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
       "question": "What does the pawn on d6 do in the Philidor Defense?",
       "options": [
         { "text": "It protects the pawn on e5 and opens the way for the light-squared bishop", "correct": true, "why": "Exactly. e5 is safe, and your bishop on c8 can now come out." },

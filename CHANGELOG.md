@@ -8,10 +8,73 @@ the GitHub release's notes.
 
 ### Added
 
+- **Find optional ways to support Torre in Settings → About.** Open Support Torre
+  for GitHub Sponsors and Buy Me a Coffee. Playing and learning stay free.
+
+- **Follow the coach’s explanations on the board.** Board highlights light up
+  the squares the coach names. Preview quiz moves before you answer and see
+  where the king can escape afterward. You can turn highlights off in a lesson.
+
 - **Explore the move the engine preferred.** When a review shows better moves, choose
   Explore, or any move in the list, to play that line out on the board. See the replies the
   engine expects and what each move does, such as attacking a piece or taking space. Move
   a piece to try your own idea, ask what comes next, then go back to your game.
+
+### Changed
+
+- Hosted players see playable engines and shared play actions on both phone and desktop. Local engine, voice and bot setup stays in the desktop app.
+
+- **Play a smaller set of countries offline.** The downloadable game includes
+  Japan, Germany, Venezuela, the United States, Italy and Panama, plus the
+  regulars, themed collections and seasonal events. Sign in at torre.sh to
+  play the full country roster. Your local results stay on this device.
+
+- **Follow the gold step through Story.** Lessons, puzzle sets and boss games
+  share forest greens and warm gold. A puzzle solved with help now gets a gold
+  banner, and arrows stand out on both light and dark squares.
+
+- **Find your way around Torre with distinct icons for each sidebar link.**
+  Game review now has separate coins for Forced, Miss and Excellent. Puzzles
+  and lessons share pictures for X-ray, Clearance and Interference, and the
+  mate targets show one dart for each move.
+
+- **See the final position when a game ends in checkmate.** The result shows
+  the last move and highlights the king. Arena replays keep the players’
+  portraits, and empty seats show where to choose a player.
+
+- **Story progress now shows an XP token, a gold star and a bookmarked chapter book.**
+  The streak flame lights up when you meet today’s goal. After a lesson or game,
+  only the stars you earned pop into place, each with a gold rook in the center.
+
+- **Lesson quizzes shuffle the choices when you open a question.** They stay in
+  place when you try again. More beginner questions have diagrams, including
+  a rook checkmate quiz where you can try each spot for your king.
+
+- **Choose Forest & Maple in Board & pieces.** The original board stays the
+  default. Story, Home and the menus now share brighter greens and gold
+  highlights. In Arcade, use All games above the board to switch challenges.
+
+- **Every country bot now has one home.** Venezuela shows the people who live there. A
+  Venezuelan who moved abroad is only on their new country's page, with a note saying which
+  city they came from. The stars you earned stay with each bot.
+
+### Fixed
+
+- **Coach Stats shows how to get started when your library is empty.**
+  The first visit no longer shows a loading error.
+
+- **Opening analysis keeps your opening’s name and moves when there’s no
+  matching story.** The Nimzo-Indian no longer shows the Uncommon Openings
+  example, and the Queen’s Gambit Declined leads to the Queen’s Gambit.
+
+- **Hear pieces move from your first tap or drag, even with the coach off.**
+  Arcade and other games on torre.sh follow the same music, move sounds, volume
+  and mute settings in this browser. You can switch off music and keep the taps.
+
+- **Bots rated from about 700 to 1300 now play close to the level on their card.** They were
+  far stronger than they looked: an 800 bot played like 1100, and a 1200 bot won every test
+  game against a 1320 one. If one of them felt unbeatable, try it again. This includes Rooky
+  at those levels and rated bots in the Arena. Bots at 1320 and above play as before.
 
 ## 0.6.3 - 2026-12-21
 

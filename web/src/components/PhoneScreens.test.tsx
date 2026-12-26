@@ -32,6 +32,7 @@ test('on a phone the rail becomes a tab bar with the five main places', async ()
   expect(within(tabs).getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Play', 'Story', 'Puzzles', 'Profile']);
   expect(within(tabs).getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play/bots');
   expect(within(tabs).getByRole('link', { name: 'Story' })).toHaveAttribute('href', '/story');
+  expect(document.querySelector('.phone-door[href="/games"] img')).toHaveAttribute('src', 'art/topics/games.webp');
   expect(screen.queryByRole('button', { name: 'Open menu' })).toBeNull();
 });
 
@@ -41,6 +42,10 @@ test('Home on a phone has settings at the top and your last games, each opening 
   renderAt('/');
   expect(await screen.findByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
   const recent = await screen.findByRole('region', { name: 'Recent games' });
+  expect(document.querySelector('.phone-door[href="/games/301"] img')).toHaveAttribute('src', 'art/topics/analysis.webp');
+  expect(document.querySelector('.phone-door[href="/play/bots"] img')).toHaveAttribute('src', 'art/topics/bots.webp');
+  expect(document.querySelector('.phone-door[href="/puzzles"] img')).toHaveAttribute('src', 'art/badges/tactician-color.webp');
+  expect(document.querySelector('.phone-door[href="/arena"] img')).toHaveAttribute('src', 'art/topics/middlegame.webp');
   expect(within(recent).getByRole('link', { name: /vs Duke-BOT/ })).toHaveAttribute('href', '/games/301');
   expect(within(recent).getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/games');
 });

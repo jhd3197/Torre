@@ -65,6 +65,8 @@
       "id": "king-quiz",
       "kind": "choose",
       "title": "Quick check",
+      "fen": "7k/6pp/8/8/1b6/6P1/5P1P/4rK2 w - - 0 1",
+      "marks": [["b4"], ["e1"]],
       "question": "Black's rook stands next to your king, and Black's bishop protects it. Can your king capture the rook?",
       "options": [
         { "text": "No, the king would be moving into check", "correct": true, "why": "After the capture the bishop would attack the king's new square. A king may never move into check." },

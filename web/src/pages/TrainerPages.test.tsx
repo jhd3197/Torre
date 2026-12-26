@@ -107,6 +107,16 @@ test('guess the move scores each guess, pauses on a critical moment and saves th
   expect(await screen.findByText('A new best for this game!')).toBeInTheDocument();
 });
 
+test('the master picker gives known legends a portrait and keeps imported names without one', async () => {
+  fakeServer().on('api/masters', () => ({ masters: [
+    { id: 'Carlsen', name: 'Magnus Carlsen', games: 4 }, { id: 'Testmaster', name: 'Ann Tester', games: 2 },
+  ], missing: [] }));
+  renderAt('/train/guess');
+  const carlsen = await screen.findByRole('link', { name: /Magnus Carlsen/ });
+  expect(carlsen.querySelector('img')).toHaveAttribute('src', 'art/legends/Carlsen.webp');
+  expect(screen.getByRole('link', { name: /Ann Tester/ }).querySelector('img')).toBeNull();
+});
+
 test('legends list their games, searchable, with best scores', async () => {
   const server = fakeServer();
   server.on('api/masters', () => ({ masters: [{ id: 'Testmaster', name: 'Ann Tester', games: 2, wins: 1, draws: 0, losses: 1, peak: null, elo: 2500, rated: false, years: null }], missing: [] }));

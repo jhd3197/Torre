@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BoardWorkspace } from '../components/BoardWorkspace';
+import { arenaFigure } from '../data/bots';
 import { api } from '../lib/api';
 import { START_FEN } from '../lib/format';
 import type { ArenaMatch, ArenaStatus, Move } from '../types';
@@ -46,7 +47,10 @@ export function ArenaReplayPage() {
   return (
     <BoardWorkspace mode="replay" initialFen={START_FEN} moves={replay.moves} cursor={cursor}
       onGo={ply => setCursor(Math.max(0, Math.min(replay.moves.length, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
-      players={{ white: { name: white.name, detail: t('games.white') }, black: { name: black.name, detail: t('games.black') } }}
+      players={{
+        white: { name: white.name, detail: t('games.white'), avatar: arenaFigure(white) },
+        black: { name: black.name, detail: t('games.black'), avatar: arenaFigure(black) },
+      }}
       movable={false} autoplay resultText={game.result}
       headerActions={<Link className="button" to={back}>{t('replay.back')}</Link>}
       phoneHead={{ title: `${white.name} – ${black.name}`, sub: game.result, back }} />

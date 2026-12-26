@@ -84,10 +84,13 @@ export function FocusMode({ label, progress, onExit, bare = false, children }: {
     <div className="story-focus">
       <header className="story-focus-bar">
         <button type="button" className="icon-button story-focus-exit" aria-label={t('focus.leave', { label })} onClick={() => setExitOpen(true)}>×</button>
-        <div className="story-focus-progress" role="progressbar" aria-label={t('focus.progress', { label })}
-          aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((progress ?? 0) * 100)}>
-          <i style={{ width: `${Math.round((progress ?? 0) * 100)}%` }} />
-        </div>
+        <strong className="story-focus-label">{label}</strong>
+        {progress != null && (
+          <div className="story-focus-progress" role="progressbar" aria-label={t('focus.progress', { label })}
+            aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+            <i style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+        )}
         {streak && <StreakChip streak={streak} />}
         {profile && (
           <span className="xp-chip" title={t('focus.xpTitle', { level: profile.level, into: profile.xpIntoLevel, total: profile.xpForLevel })}>

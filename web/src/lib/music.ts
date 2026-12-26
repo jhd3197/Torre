@@ -4,8 +4,11 @@
 // only allow sound after a click or key, so it starts on the first one, and any later
 // one brings it back if the browser held or interrupted it. It dips
 // while the coach speaks (as far as Settings says) and pauses while the tab is hidden.
-import { createLevel, createSetting } from './settings';
-import { duckedShare, mainGain, masterVolume, musicDip, muteAll, quietWhenHidden } from './audio';
+import { createLevel, createSetting, syncSettings } from './settings';
+import {
+  audioContext, duckedShare, effectsGain, effectsVolume, hiddenQuiet, lessonSound, mainGain, masterVolume, moveSoundStyle,
+  musicDip, muteAll, quietWhenHidden, soundEffects, speechSpeed, syncEffects, voiceVolume,
+} from './audio';
 
 export const MUSIC_URL = 'art/audio/music/theme.mp3';
 
@@ -24,16 +27,14 @@ try {
   }
 } catch { /* storage unavailable */ }
 
-export const backgroundMusic = createSetting('chess-jd-music', 'on', ON_OFF, value => (value === 'on' ? start() : stop()));
+export const backgroundMusic = createSetting('chess-jd-music', 'on', ON_OFF);
 /** The music's own volume, 0 to 100, under the main volume. */
-export const musicLevel = createLevel(LEVEL_KEY, 35, () => applyLevel());
-for (const setting of [masterVolume, muteAll, musicDip]) setting.subscribe(() => applyLevel());
+export const musicLevel = createLevel(LEVEL_KEY, 35);
 
 const speakers = new Set<object>(); // the voices talking right now
-let unlocked = false;
 let track: HTMLAudioElement | null = null;
-let trackMissing = false;
 let synth: Synth | null = null;
+let dispose: (() => void) | undefined;
 
 const level = () => musicLevel.get() / 100 * mainGain() * (speakers.size ? duckedShare() : 1);
 
@@ -50,38 +51,82 @@ export function duckMusic(speaker: object, on: boolean) {
   applyLevel();
 }
 
-function start() {
-  if (!unlocked || backgroundMusic.get() === 'off' || (document.hidden && quietWhenHidden.get())) return;
-  if (!trackMissing) {
-    if (!track) {
-      track = new Audio(MUSIC_URL);
-      track.loop = true;
-      track.onerror = () => { trackMissing = true; track = null; start(); };
-    }
-    if (!track.paused) return;
-    applyLevel();
-    track.play().catch(() => undefined);
-    return;
-  }
-  synth ??= Synth.create();
-  if (!synth?.playing) synth?.start(SYNTH_GAIN * level());
-}
-
 function stop() {
   track?.pause();
   synth?.stop();
+  synth = null;
 }
 
-/** Call once at start-up: music begins with the first click or key, if it is switched on. */
-export function initMusic() {
-  if (typeof window === 'undefined') return;
-  // These stay on. A finger going down does not allow sound yet, only lifting it does (so a game
-  // opened with a drag starts silent), and a phone can suspend the sound at any time. start() does
-  // nothing while the music is already playing.
-  const wake = () => { unlocked = true; start(); };
-  for (const gesture of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(gesture, wake, { passive: true });
-  // A hidden tab pauses the music unless Settings asks to keep it playing.
-  document.addEventListener('visibilitychange', () => (document.hidden ? quietWhenHidden.get() && stop() : start()));
+/** Pass null for the synthesized loop, or disable music on a page with just an embedded board. */
+export function initAudio(url: string | null = MUSIC_URL, { music = true } = {}) {
+  if (dispose) return dispose;
+  const unsync = syncSettings(masterVolume, muteAll, effectsVolume, voiceVolume, moveSoundStyle, soundEffects,
+    speechSpeed, lessonSound, musicDip, quietWhenHidden, backgroundMusic, musicLevel);
+  let interacted = false;
+  // On iOS a synthesized loop can use the ringer channel until a recorded voice
+  // plays. Request media playback for music, releasing it for effects-only play.
+  let ownsSession = false;
+  const musicSession = (playing: boolean) => {
+    if (playing === ownsSession) return;
+    try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+      if (!session) return;
+      if (playing && session.type !== 'auto') return;
+      if (playing || session.type === 'playback') session.type = playing ? 'playback' : 'auto';
+      ownsSession = playing;
+    } catch { /* The platform manages the session. */ }
+  };
+  const sync = () => {
+    syncEffects();
+    if (!interacted) return;
+    const quiet = hiddenQuiet();
+    const withMusic = !quiet && music && backgroundMusic.get() === 'on' && level() > 0;
+    musicSession(withMusic);
+    if (quiet) return stop();
+    // Unlock before waiting for the MP3, even if only effects are enabled.
+    const ctx = withMusic || effectsGain() > 0 ? audioContext() : null;
+    if (!withMusic) return stop();
+    if (url && typeof Audio !== 'undefined') {
+      if (!track) {
+        track = new Audio(url);
+        track.loop = true;
+        track.onerror = () => { url = null; track = null; sync(); };
+      }
+      if (track.paused) {
+        applyLevel();
+        void track.play().catch(() => undefined);
+      }
+      return;
+    }
+    if (ctx && synth?.ctx !== ctx) {
+      synth?.stop();
+      synth = Synth.create(ctx);
+      synth?.start();
+    }
+  };
+  // The board can consume a gesture. Capture it first, and retry on finger lift
+  // and after interruptions, even when music is switched off.
+  const wake = () => { interacted = true; sync(); };
+  const controller = new AbortController();
+  const { signal } = controller;
+  for (const gesture of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+    window.addEventListener(gesture, wake, { capture: true, passive: true, signal });
+  }
+  document.addEventListener('visibilitychange', sync, { signal });
+  window.addEventListener('pageshow', sync, { signal });
+  const settings = [backgroundMusic, musicLevel, masterVolume, muteAll, musicDip, quietWhenHidden, soundEffects, effectsVolume];
+  const unsubscribe = settings.map(setting => setting.subscribe(() => { sync(); applyLevel(); }));
+  dispose = () => {
+    controller.abort();
+    unsync();
+    for (const remove of unsubscribe) remove();
+    stop();
+    musicSession(false);
+    if (track) track.onerror = null;
+    track = null;
+    dispose = undefined;
+  };
+  return dispose;
 }
 
 // ── The synthesized loop ─────────────────────────────────────────────────────
@@ -103,13 +148,10 @@ class Synth {
   private nextBar = 0;
   private timer: ReturnType<typeof setInterval> | null = null;
 
-  private constructor(private ctx: AudioContext, private master: GainNode, private out: AudioNode) {}
+  private constructor(readonly ctx: AudioContext, private master: GainNode, private out: AudioNode) {}
 
-  static create(): Synth | null {
+  static create(ctx: AudioContext): Synth | null {
     try {
-      const Ctor = window.AudioContext ?? (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return null;
-      const ctx = new Ctor();
       const master = ctx.createGain();
       master.gain.value = 0;
       // A soft lowpass and a short echo stand in for a room.
@@ -132,19 +174,14 @@ class Synth {
     }
   }
 
-  /** Scheduling bars, on a clock the browser is really running. */
-  get playing() { return this.timer !== null && this.ctx.state === 'running'; }
-
   setLevel(value: number) {
     const now = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setTargetAtTime(value, now, 0.6);
   }
 
-  start(value: number) {
-    void this.ctx.resume().catch(() => undefined);
-    this.setLevel(value);
-    if (this.timer) return;
+  start() {
+    this.setLevel(SYNTH_GAIN * level());
     this.nextBar = this.ctx.currentTime + 0.1;
     this.timer = setInterval(() => this.schedule(), 250);
     this.schedule();
@@ -153,8 +190,9 @@ class Synth {
   stop() {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
-    this.setLevel(0);
-    setTimeout(() => { if (!this.timer) void this.ctx.suspend().catch(() => undefined); }, 1500);
+    // Detach only this loop, including already scheduled notes. Suspending
+    // the shared context here would also cut off the next piece or chime.
+    this.master.disconnect();
   }
 
   /** Queue the bars that start within the next second. */

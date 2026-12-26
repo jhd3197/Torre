@@ -1,24 +1,16 @@
 // The same navigation can surround app routes or stand alone beside a server-rendered page.
+import { studioHost } from '../lib/studio';
 import { createElement, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TooltipLayer } from './Tooltip';
 import { useRail } from './rail/useRail';
 import { assetUrl } from '../lib/base';
-import { useNavItems, type NavItem } from '../lib/nav';
+import { PHONE_TABS, useNavItems, type NavItem } from '../lib/nav';
 import { initials, useHostedAccount, type HostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
 import { cardDue, markStarred, REPO_URL, snooze } from '../lib/githubStar';
 import { Glyph } from './Glyph';
-
-/** The phone's tab bar: the five places a thumb goes most. The rest are a tap away from Home and Profile. */
-const TABS: NavItem[] = [
-  { to: '/', key: 'home', icon: 'art/nav/home.png', end: true },
-  { to: '/play/bots', key: 'play', icon: 'art/nav/play.png', match: '/play' },
-  { to: '/story', key: 'story', icon: 'art/nav/explore.png', match: '/story' },
-  { to: '/puzzles', key: 'puzzles', icon: 'art/nav/puzzles.png', match: '/puzzles' },
-  { to: '/profile', key: 'profile', icon: 'art/nav/awards.png', match: '/profile' },
-];
 
 // Anything a click on the rail should leave alone: links, controls, menus.
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"], .rail-star-card';
@@ -137,7 +129,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const { t } = useTranslation('nav');
   const location = useLocation();
   const prefix = documentLinks ? '/' : '';
-  const activityLinks = document.querySelector<HTMLMetaElement>('meta[name="activity-links"]');
+  const activityLinks = studioHost();
   // A host may give a nested route its own link. Only that link should be current.
   const extraActive = activityLinks?.dataset.routes?.split(' ').includes(location.pathname);
   const { narrow, collapsed, drawer, toggle, openDrawer, closeDrawer } = useRail();
@@ -165,13 +157,14 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
     toggle();
   };
 
+  // Give feedback on the link itself. Snapshotting the whole page on rail or
+  // tab navigation can crash WebKit while the next screen is loading.
   const navItem = (item: NavItem) => (
     <NavLink
       key={item.key}
       to={item.to}
       end={item.end || extraActive}
       reloadDocument={documentLinks}
-      viewTransition={!documentLinks}
       className={({ isActive }) => `rail-item${(item.match ? !extraActive && location.pathname.startsWith(item.match) : isActive) ? ' active' : ''}`}
       style={{ '--icon': `url(${assetUrl(prefix + item.icon)})` } as CSSProperties}
       data-tip={folded ? t(`rail.${item.key}`) : undefined}
@@ -188,7 +181,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const tabItem = (item: NavItem) => {
     const active = !extraActive && (item.match ? location.pathname.startsWith(item.match) : location.pathname === item.to);
     return (
-      <NavLink key={item.key} to={item.to} end={item.end || extraActive} reloadDocument={documentLinks} viewTransition={!documentLinks}
+      <NavLink key={item.key} to={item.to} end={item.end || extraActive} reloadDocument={documentLinks}
         className={`tab-item${active ? ' active' : ''}`}
         aria-current={active ? 'page' : undefined} style={{ '--icon': `url(${assetUrl(prefix + item.icon)})` } as CSSProperties}>
         <span className="tab-icon" aria-hidden="true" />
@@ -208,7 +201,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   );
   const tabs = withTabs && (
     <nav className="tabbar" aria-label={t('rail.sections')}>
-      {TABS.map(tabItem)}
+      {PHONE_TABS.map(tabItem)}
       {activityLinks && createElement('torre-tab-links', { 'data-path': location.pathname })}
     </nav>
   );

@@ -32,6 +32,7 @@ from pathlib import Path
 import chess
 import chess.engine
 
+from torre.analysis import bot_style
 from torre.analysis import engines
 from torre.analysis import insights
 from torre.server import jobs
@@ -259,6 +260,10 @@ class Player:
             hit = masters.book_move(self.book, board, rng)
             if hit:
                 return hit['move'], {'book': {'count': hit['count'], 'total': hit['total'], 'game': hit['game']}}
+        if self.elo is not None and self.engine_id == 'stockfish' and not (self.nodes or self.depth):
+            simple = bot_style.beginner_choice(board, self.elo, self.slip, rng=rng)
+            if simple is not None:
+                return simple[0], {'slip': True} if simple[1] else {}
         if self.slip and rng.random() < self.slip:
             return rng.choice(list(board.legal_moves)), {'slip': True}
         limit = chess.engine.Limit(**(self.model.get('go_override') or {'time': movetime})) if self.model else engines.search_limit(self.nodes, self.depth, movetime)

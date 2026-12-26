@@ -58,8 +58,9 @@ class BeginnerBots(unittest.TestCase):
             return sum(bot_style.beginner_choice(chess.Board(), elo, 0.4, rng=rng) is not None for _ in range(100))
 
         self.assertEqual(simple(500), 100)
-        self.assertTrue(30 < simple(675) < 70)
-        self.assertEqual(simple(850), 0)
+        self.assertTrue(30 < simple(750) < 70)
+        self.assertTrue(0 < simple(1100) < 20)
+        self.assertEqual(simple(1320), 0)
 
     def test_play_distinguishes_characters_from_engine_settings(self):
         request = {'play': True, 'moves': ['e2e4'], 'level': 1, 'includeState': True}
@@ -76,7 +77,7 @@ class BeginnerBots(unittest.TestCase):
             self.assertEqual(reading.call_count, 2)
             normal.assert_not_called()
             for settings in ({}, {'elo': 450, 'engineId': 'stockfish'}, {'elo': 450, 'nodes': 40},
-                             {'elo': 450, 'depth': 3}, {'elo': 850}, {'elo': 1180}, {'elo': 2200}):
+                             {'elo': 450, 'depth': 3}, {'elo': 1320}, {'elo': 1500}, {'elo': 2200}):
                 with self.subTest(settings=settings):
                     normal.reset_mock()
                     api_board.engine(SimpleNamespace(payload={**request, **settings}))

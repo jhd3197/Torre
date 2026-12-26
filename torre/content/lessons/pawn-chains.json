@@ -60,9 +60,9 @@
       "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
       "question": "Black wants to undermine White's chain d4-e5. Which pawn move hits its base?",
       "options": [
-        { "text": "The c-pawn to c5, attacking d4", "correct": true, "why": "d4 is the base: no pawn protects it, and if it goes, e5 loses its support." },
-        { "text": "The f-pawn to f6, attacking e5", "why": "That hits the head, which is still protected by d4. It can be useful later, but the base is the classic target." },
-        { "text": "The h-pawn to h5", "why": "It does nothing to White's chain." }
+        { "text": "The c-pawn to c5, attacking d4", "move": "c7c5", "correct": true, "why": "d4 is the base: no pawn protects it, and if it goes, e5 loses its support." },
+        { "text": "The f-pawn to f6, attacking e5", "move": "f7f6", "why": "That hits the head, which is still protected by d4. It can be useful later, but the base is the classic target." },
+        { "text": "The h-pawn to h5", "move": "h7h5", "why": "It does nothing to White's chain." }
       ],
       "narration": "Final question. Black wants to undermine White's chain. Which pawn move hits the base, the one link no pawn protects? Great work!",
       "pose": "trophy"

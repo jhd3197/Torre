@@ -18,7 +18,7 @@ import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleRunMode, PuzzleRunResu
 import { moveLabel } from './LessonsPage';
 import { brandIcon, Mascot } from '../components/Reward';
 import { CursorRook } from '../components/CursorRook';
-import { PUZZLE_ART, PUZZLE_RATING_ART, PUZZLE_RETRY_ART } from '../lib/art';
+import { PUZZLE_ART } from '../lib/art';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useSounds } from '../hooks/useSounds';
 import { useNarration } from '../hooks/useNarration';
@@ -117,10 +117,10 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
         <RatingCard catalog={catalog} />
         <nav className="puzzle-modes" aria-label={t('overview.modesLabel')}>
           <Link className="puzzle-go" to={puzzlePath(PUZZLE_MIXED)}>
-            <img src={PUZZLE_RATING_ART} alt="" width="44" height="44" />
+            <img src={PUZZLE_ART[PUZZLE_MIXED]} alt="" width="44" height="44" />
             <span><strong>{t('overview.solveRated')}</strong><small>{t('overview.solveRatedSub', { rating: catalog.rating })}</small></span>
           </Link>
-          <ModeTile to={puzzlePath(PUZZLE_MISSED)} art={PUZZLE_RETRY_ART} warm title={t('overview.retry')}
+          <ModeTile to={puzzlePath(PUZZLE_MISSED)} art={PUZZLE_ART[PUZZLE_MISSED]} warm title={t('overview.retry')}
             sub={catalog.missed ? t('overview.retryDue', { count: catalog.missed }) : t('overview.retryNone')} />
           <ModeTile to={puzzlePath(PUZZLE_STREAK)} art={PUZZLE_ART.streak} title={t('titles.streak')} hint={t('run.streakRules')}
             sub={best(PUZZLE_STREAK) ? t('overview.streakSub', { best: best(PUZZLE_STREAK) }) : t('overview.streakNew')} />
@@ -128,7 +128,7 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
             sub={best(PUZZLE_STORM) ? t('overview.stormSub', { best: best(PUZZLE_STORM) }) : t('overview.stormNew')} />
           {mine && <ModeTile to={puzzlePath(mine.slug)} title={mine.title} art={PUZZLE_ART[mine.slug]}
             sub={t('personalFresh', { total: mine.count - mine.attempted, missed: mine.missed })} />}
-          {weak.length > 0 && <ModeTile to={puzzlePath(PUZZLE_WEAK)} art={PUZZLE_ART[weak[0].slug]} title={t('titles.weak')} sub={weak.map(th => th.title).join(', ')} />}
+          {weak.length > 0 && <ModeTile to={puzzlePath(PUZZLE_WEAK)} art={PUZZLE_ART[PUZZLE_WEAK]} title={t('titles.weak')} sub={weak.map(th => th.title).join(', ')} />}
           <button type="button" className={`puzzle-rules-toggle${weak.length ? ' wide' : ''}`} aria-expanded={showRules} aria-controls="puzzle-rules" onClick={() => setShowRules(v => !v)}>
             {showRules ? t('overview.hideRules') : t('overview.showRules')} <span aria-hidden="true"><Glyph name={showRules ? 'up' : 'down'} /></span>
           </button>
@@ -366,7 +366,7 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
   const points = useRef(0);
   const ended = useRef(false);
   const deadline = useRef(0);
-  usePageTitle({ title: t(`titles.${mode}`) });
+  usePageTitle({ title: t(`titles.${mode}`), art: PUZZLE_ART[mode] });
 
   const finish = useCallback(async (tried?: string, answer?: string) => {
     if (ended.current) return;

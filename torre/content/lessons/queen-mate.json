@@ -61,11 +61,11 @@
       "fen": "k7/2K5/4Q3/8/8/8/8/8 w - - 0 1",
       "question": "White to move. Which queen move is checkmate?",
       "options": [
-        { "text": "Queen to a6", "correct": true, "why": "It checks down the a-file, and your king guards b7 and b8. The king has nowhere to go: checkmate." },
-        { "text": "Queen to b6", "why": "No check, and no legal move for Black. That is stalemate, a draw." },
-        { "text": "Queen to c6, check", "why": "It is check, but the king escapes to a7. You still win, just not in one move." }
+        { "text": "Queen to a6", "move": "e6a6", "correct": true, "why": "The queen gives check and covers a7. Your king guards b7 and b8. Black has no escape. Checkmate!" },
+        { "text": "Queen to b6", "move": "e6b6", "why": "Black has no move, but the queen on b6 doesn’t give check. That’s stalemate, a draw." },
+        { "text": "Queen to c6", "move": "e6c6", "why": "The queen gives check, but Black’s king can escape to a7." }
       ],
-      "narration": "Same position, your move. One of these is checkmate, one is the stalemate trap we just saw, and one lets the king slip away. Pick the mate, and you've got the king and queen ending down. Nice work!",
+      "narration": "Try each move. Does the queen give check? Can Black’s king get away? Look for a check with no escape.",
       "pose": "trophy"
     }
   ]

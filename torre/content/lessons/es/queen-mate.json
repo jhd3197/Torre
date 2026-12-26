@@ -38,18 +38,18 @@
    "options": [
     {
      "text": "Dama a a6",
-     "why": "Da jaque por la columna a, y tu rey controla b7 y b8. El rey no tiene adónde ir: jaque mate."
+     "why": "La dama da jaque y cubre a7. Tu rey controla b7 y b8. El rey negro no puede escapar. ¡Jaque mate!"
     },
     {
      "text": "Dama a b6",
-     "why": "No hay jaque y las negras no tienen jugadas legales. Eso es ahogado: tablas."
+     "why": "Las negras no pueden mover, pero la dama en b6 no da jaque. Es ahogado y la partida termina en tablas."
     },
     {
-     "text": "Dama a c6, jaque",
-     "why": "Es jaque, pero el rey escapa a a7. Sigues ganando, solo que no en una jugada."
+     "text": "Dama a c6",
+     "why": "La dama da jaque, pero el rey negro puede escapar por a7."
     }
    ],
-   "narration": "Misma posición, tu movimiento. Uno de estos es jaque mate, uno es la trampa de ahogado que acabamos de ver, y uno deja escapar al rey. Elige el mate, ¡y habrás dominado el final de rey y dama! Buen trabajo."
+   "narration": "Prueba cada jugada. ¿La dama da jaque? ¿Puede escapar el rey negro? Busca un jaque sin escapatoria."
   }
  ]
 }

@@ -3,6 +3,8 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { boardAfter, fakeServer, renderAt, START, playMove } from '../test/harness';
 import { setLessonSoundOn } from '../hooks/useNarration';
 import { moveLabel, narrationBeats } from './LessonsPage';
+import { namedSquares } from './LessonsPage/text';
+import { lessonHighlights } from '../lib/settings';
 import { enterStoryLesson, leaveStoryLesson } from '../lib/story';
 import { makeDrill, reach, squareName } from '../lib/drills';
 import type { Lesson, LessonCatalog } from '../types';
@@ -52,6 +54,7 @@ const lesson = (extra: Partial<Lesson> = {}): Lesson => ({
 });
 
 const move = (from: string, to: string) => playMove(new RegExp(`on ${from}$`), new RegExp(`${to}$`));
+const glowing = () => Array.from(document.querySelectorAll<HTMLElement>('[data-square]:has(.lesson-light.lit)'), el => el.dataset.square);
 
 describe('Lessons', () => {
   test('the list groups lessons and shows progress and suggestions', async () => {
@@ -78,6 +81,26 @@ describe('Lessons', () => {
     expect(screen.queryByRole('heading', { name: 'Opposition' })).not.toBeInTheDocument();
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'other lesson' } });
     expect(screen.getByText('No matching lessons.')).toBeInTheDocument();
+  });
+
+  test('the lesson intro uses the coach skill even for a dated session', async () => {
+    const slug = 'session-2026-10-10-mate-in-one';
+    fakeServer().on('api/lessons/' + slug, () => lesson({ slug, coach: { kind: 'session', skill: 'mate-in-one', game: null } }));
+    renderAt('/lessons/' + slug);
+    await screen.findByRole('button', { name: 'Test sound' });
+    expect(document.querySelector('.lesson-intro-art img')).toHaveAttribute('src', 'art/badges/checkmate-color.webp');
+  });
+
+  test.each([
+    ['en-passant', ['black-pawn', 'white-pawn']],
+    ['two-rook-ladder', ['white-rook', 'white-rook', 'black-king']],
+  ] as const)('%s has a diagram on its intro', async (slug, pieces) => {
+    fakeServer().on('api/lessons/' + slug, () => lesson({ slug }));
+    renderAt('/lessons/' + slug);
+    await screen.findByRole('button', { name: 'Test sound' });
+    // The translucent rook on the destination is a preview of the move.
+    const figures = document.querySelectorAll('.lesson-intro-art svg image:not([opacity])');
+    expect(Array.from(figures, piece => piece.getAttribute('href'))).toEqual(pieces.map(name => `art/pieces/${name}.webp`));
   });
 
   test('opening a lesson shows the get-ready screen, whose start resumes with the coach on', async () => {
@@ -305,13 +328,113 @@ describe('Lessons', () => {
     expect(document.querySelector('.coach-bubble')).toHaveAttribute('role', 'status');
   });
 
-  test('a choose step explains each answer and finishing shows the next lesson', async () => {
+  test('quiz previews stay neutral, then play the checked move and show the king’s real escapes', async () => {
+    const server = fakeServer();
+    const fen = 'k7/2K5/4Q3/8/8/8/8/8 w - - 0 1';
+    server.on('api/lessons/italian', () => lesson({ steps: [{
+      id: 'mate', kind: 'choose', title: 'Mate', orientation: 'white', marks: [], fen,
+      question: 'Which move is checkmate?', options: [
+        { text: 'Queen to a6', move: { uci: 'e6a6', san: 'Qa6#' }, correct: true, why: 'Mate.' },
+        { text: 'Queen to b6', move: { uci: 'e6b6', san: 'Qb6' }, correct: false, why: 'Stalemate.' },
+        { text: 'Queen to c6', move: { uci: 'e6c6', san: 'Qc6+' }, correct: false, why: 'The king escapes to a7.' },
+      ],
+    }] }));
+    server.on('api/position', body => {
+      const moves = body?.moves as string[];
+      const queen = moves[0]?.slice(2) ?? 'e6';
+      const near = { white: [], black: ['a8'] };
+      return {
+        ...boardAfter(moves, queen === 'c6' ? ['a8a7'] : []), pieces: { [queen]: 'Q', c7: 'K', a8: 'k' },
+        control: { a7: near, b7: near, b8: near }, check: queen === 'c6' ? 'a8' : null,
+        termination: queen === 'b6' ? 'stalemate' : null,
+      };
+    });
+    renderAt('/lessons/italian/1');
+    await screen.findByLabelText('White queen on e6');
+    const check = screen.getByRole('button', { name: 'Pick an answer' });
+    const toggle = screen.getByRole('switch', { name: 'Board highlights' });
+    const escape = (square: string) => document.querySelector(`[data-square="${square}"] [data-escape]`)?.getAttribute('data-escape');
+    expect(glowing()).toEqual(['a6', 'b6', 'c6']);
+    fireEvent.mouseEnter(screen.getByText('Queen to a6'));
+    expect(glowing()).toEqual(['a6']);
+    expect(document.querySelector('#next-arrow')).toBeInTheDocument();
+    expect(check).toBeDisabled();
+    fireEvent.mouseLeave(screen.getByText('Queen to a6'));
+    fireEvent.focus(screen.getByText('Queen to c6'));
+    expect(glowing()).toEqual(['c6']);
+    fireEvent.click(screen.getByText('Queen to c6'));
+    fireEvent.blur(screen.getByText('Queen to c6'));
+    expect(check).toBeEnabled();
+    expect(escape('a7')).toBeUndefined();
+    expect(server.calls.filter(c => c.path === 'api/position')).toHaveLength(1);
+    fireEvent.click(toggle);
+    expect(glowing()).toEqual([]);
+    expect(document.querySelector('#next-arrow')).toBeNull();
+    expect(localStorage.getItem(lessonHighlights.key)).toBe('0');
+    fireEvent.click(toggle);
+    expect(glowing()).toEqual(['c6']);
+    fireEvent.click(check);
+    await screen.findByLabelText('White queen on c6');
+    expect(escape('a7')).toBe('open');
+    expect(escape('b7')).toBe('blocked');
+    expect(document.querySelector('.king-steps')).toHaveTextContent('Check');
+    expect(screen.getByText('The king escapes to a7.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(screen.getByLabelText('White queen on e6')).toBeInTheDocument();
+    expect(escape('a7')).toBeUndefined();
+    fireEvent.click(screen.getByText('Queen to b6'));
+    fireEvent.click(check);
+    await screen.findByLabelText('White queen on b6');
+    expect(escape('a7')).toBe('blocked');
+    expect(document.querySelector('.king-steps')).toHaveTextContent('Stalemate');
+    expect(screen.queryByText('King can move to')).toBeNull();
+    fireEvent.click(toggle);
+    expect(document.querySelector('[data-escape]')).toBeNull();
+  });
+
+  test('a shared quiz diagram previews a different position for each answer before Check', async () => {
+    const server = fakeServer();
+    const fen = 'R3k3/8/8/4K3/8/8/8/8 b - - 0 1';
+    const left = 'R3k3/8/3K4/8/8/8/8/8 b - - 0 1';
+    const middle = 'R3k3/8/4K3/8/8/8/8/8 b - - 0 1';
+    server.on('api/lessons/italian', () => lesson({ steps: [{
+      id: 'rook', kind: 'choose', title: 'Rook', orientation: 'white', marks: [], fen,
+      narration: 'Guard d7, e7 and f7.', question: 'Where should your king stand?', options: [
+        { text: 'King on e6', fen: middle, correct: true, why: 'Mate.' },
+        { text: 'King on d6', fen: left, correct: false, why: 'Black escapes.' },
+      ],
+    }] }));
+    server.on('api/position', body => {
+      const king = body?.initialFen === middle ? 'e6' : body?.initialFen === left ? 'd6' : 'e5';
+      return { ...boardAfter([]), fen: body?.initialFen, pieces: { [king]: 'K', e8: 'k', a8: 'R' } };
+    });
+    renderAt('/lessons/italian/1');
+    await screen.findByLabelText('White king on e5');
+    expect(glowing()).toEqual(['d7', 'e7', 'f7']);
+    fireEvent.click(screen.getByText('King on d6'));
+    await screen.findByLabelText('White king on d6');
+    fireEvent.mouseEnter(screen.getByText('King on e6'));
+    await screen.findByLabelText('White king on e6');
+    expect(screen.queryByText('Mate.')).toBeNull();
+    fireEvent.mouseLeave(screen.getByText('King on e6'));
+    expect(screen.getByLabelText('White king on d6')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByText('Black escapes.')).toBeInTheDocument();
+  });
+
+  test('a choose step shuffles once, explains each answer and shows the next lesson on finish', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0); // This seed swaps the two answers.
+    onTestFinished(() => random.mockRestore());
     const server = fakeServer();
     server.on('api/lessons/italian', () => lesson({ step: 1 }));
     server.on('api/lessons/progress', body => ({ step: body?.step }));
     server.on('api/lessons/italian/steps/quiz', () => ({ ok: true, xpGained: 10, xp: 20, level: 1 }));
     server.on('api/lessons', () => ({ lessons: [card(), card({ slug: 'pins', title: 'Pins', category: 'tactics' })], problems: [] }));
     const { location } = renderAt('/lessons/italian/2');
+    const answers = within(await screen.findByRole('group', { name: 'Answers' }));
+    const order = () => answers.getAllByRole('button').map(button => button.textContent);
+    expect(order()).toEqual(['The center', 'Castled']);
+    random.mockReturnValue(0.5); // A fresh shuffle would put Castled first.
     // Pick, check, miss: the verdict explains and offers a retry.
     fireEvent.click(await screen.findByRole('button', { name: 'The center' }));
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
@@ -321,6 +444,8 @@ describe('Lessons', () => {
     expect(document.querySelector('.coach-bubble')).toHaveAttribute('role', 'status');
     expect(coach()).toHaveAttribute('src', 'art/mascot/confused.webp');
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(order()).toEqual(['The center', 'Castled']);
+    random.mockRestore();
     fireEvent.click(screen.getByRole('button', { name: 'Castled' }));
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     // A right answer cheers the coach up.
@@ -336,6 +461,36 @@ describe('Lessons', () => {
     // Two committed checks, the first one wrong.
     expect(server.calls.find(c => c.path === 'api/lessons/italian/steps/quiz')?.body)
       .toEqual({ firstTry: false, hintsUsed: 0, revealsUsed: 0, attempts: 2 });
+  });
+
+  test('each new short-answer quiz gets its own order and scores the tapped choice', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    onTestFinished(() => random.mockRestore());
+    const server = fakeServer();
+    server.on('api/lessons/italian', () => lesson({
+      steps: ['first', 'second'].map(id => ({
+        id, kind: 'choose', title: null, orientation: 'white', marks: [], scored: true, fen: null,
+        question: 'Which move develops a knight?', options: [
+          { text: 'Nf3', correct: true, why: 'A knight moves.' },
+          { text: 'e4', correct: false, why: 'A pawn moves.' },
+          { text: 'Qh5', correct: false, why: 'The queen moves.' },
+        ],
+      })),
+    }));
+    server.on('api/lessons/progress', body => ({ step: body?.step }));
+    server.on(/^api\/lessons\/italian\/steps\//, () => ({ ok: true, xpGained: 10, xp: 10, level: 1 }));
+    renderAt('/lessons/italian/1');
+    const choices = () => within(screen.getByRole('group', { name: 'Answers' })).getAllByRole('button');
+    await screen.findByText('Which move develops a knight?');
+    expect(choices()[2]).toHaveTextContent('Nf3');
+    fireEvent.click(choices()[2]);
+    expect(screen.getByText('A knight moves.')).toBeInTheDocument();
+    random.mockReturnValue(0.25);
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    await screen.findByText('Which move develops a knight?');
+    expect(choices()[1]).toHaveTextContent('Nf3');
+    fireEvent.click(choices()[1]);
+    expect(screen.getByRole('button', { name: /Finish lesson/ })).toBeEnabled();
   });
 
   test('the finish screen counts the hints used and, inside Story, keeps "next" in the chapter', async () => {
@@ -359,7 +514,9 @@ describe('Lessons', () => {
       // Two hints and one shown answer across the scored steps.
       const hints = (await screen.findByText('Hints')).closest('.done-stat')!;
       await waitFor(() => expect(within(hints as HTMLElement).getByText('3')).toBeInTheDocument());
-      expect(await screen.findByRole('img', { name: /2/ })).toBeInTheDocument();
+      const stars = await screen.findByRole('img', { name: '2 of 3 stars' });
+      expect(stars.querySelectorAll('.star-gold')).toHaveLength(2);
+      expect(stars.querySelectorAll('.star-empty')).toHaveLength(1);
       // Pins is next in the library, but Story stays in the openings chapter.
       expect(await screen.findByRole('link', { name: 'Next: London System' })).toHaveAttribute('href', '/story/lesson/london');
       expect(screen.getByRole('link', { name: 'Back to the map' })).toHaveAttribute('href', '/story');
@@ -527,6 +684,29 @@ describe('Lessons', () => {
     }
   }, 25000);
 
+  test('spoken coordinates light up in sequence and replay leaves the printed diagram intact', async () => {
+    expect(namedSquares('Nf3, Cxd4, Qxe5+, exd6, Dd8, Tfe1, a1. 12e4 abc8 e99')).toEqual(['f3', 'd4', 'e5', 'd6', 'd8', 'e1', 'a1']);
+    const text = 'Watch d7 and f7.';
+    const say = vi.fn();
+    vi.stubGlobal('SpeechSynthesisUtterance', class {});
+    vi.stubGlobal('speechSynthesis', { getVoices: () => [], cancel: vi.fn(), speak: say });
+    fakeServer().on('api/lessons/italian', () => lesson({ steps: [{
+      id: 'example', kind: 'explain', title: 'Example', orientation: 'black', marks: [{ from: 'e5', to: 'd7' }],
+      fen: START, text, demo: [],
+    }] }));
+    renderAt('/lessons/italian/1');
+    fireEvent.click(await screen.findByRole('button', { name: 'Listen to the coach' }));
+    await waitFor(() => expect(say).toHaveBeenCalled());
+    const utterance = say.mock.calls[0][0];
+    act(() => utterance.onboundary({ charIndex: text.indexOf('d7') }));
+    expect(glowing()).toEqual(['d7']);
+    act(() => utterance.onboundary({ charIndex: text.indexOf('f7') }));
+    expect(glowing()).toEqual(['f7']);
+    fireEvent.click(screen.getByRole('switch', { name: 'Board highlights' }));
+    expect(glowing()).toEqual([]);
+    expect(document.querySelector('.lesson-arrow')).toBeInTheDocument();
+  });
+
   test('narration splits into spoken pieces at its move cues', () => {
     expect(narrationBeats('One. [move] Two. [move]')).toEqual(['One.', 'Two.', '']);
     expect(narrationBeats('No cues here.')).toEqual(['No cues here.']);
@@ -562,6 +742,8 @@ describe('Lessons', () => {
     expect(screen.getByRole('button', { name: /Finish lesson/ })).toBeEnabled();
   });
   test('a concept card pages with Back and Next, and pick-the-board answers on the tap', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    onTestFinished(() => random.mockRestore());
     const server = fakeServer();
     server.on('api/lessons/italian', () => lesson({
       steps: [
@@ -570,7 +752,8 @@ describe('Lessons', () => {
           text: 'The king is in **check**.', points: [{ icon: 'k', label: 'Move' }, { icon: '✕', label: 'Capture' }] },
         { id: 'pick', kind: 'choose', title: 'Pick the board', orientation: 'white', marks: [], scored: true, fen: null,
           question: 'Which one is checkmate?', options: [
-            { text: 'A', fen: START, correct: true, why: 'Mate.' }, { text: 'B', fen: START, correct: false, why: 'Only check.' }] },
+            { text: 'A', fen: '4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', correct: true, why: 'Mate.' },
+            { text: 'B', fen: '4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1', correct: false, why: 'Only check.' }] },
       ],
     }));
     server.on('api/lessons/progress', body => ({ step: body?.step }));
@@ -582,11 +765,14 @@ describe('Lessons', () => {
     await waitFor(() => expect(location().pathname).toBe('/lessons/italian/1'));
     fireEvent.click(await screen.findByRole('button', { name: /Continue/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Next/ }));
-    // Boards answer on the tap: no Check step.
-    fireEvent.click(await screen.findByRole('button', { name: 'B' }));
+    // The boards swap, but labels still run A, B. The mate is now B.
+    const boards = within(await screen.findByRole('group', { name: 'Answers' })).getAllByRole('button');
+    expect(boards.map(button => button.textContent)).toEqual(['A', 'B']);
+    expect(boards.map(button => button.querySelectorAll('img').length)).toEqual([5, 6]);
+    fireEvent.click(screen.getByRole('button', { name: 'A' }));
     expect(screen.getByText('Only check.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    fireEvent.click(screen.getByRole('button', { name: 'A' }));
+    fireEvent.click(screen.getByRole('button', { name: 'B' }));
     expect(screen.getByText('Mate.')).toBeInTheDocument();
   });
 

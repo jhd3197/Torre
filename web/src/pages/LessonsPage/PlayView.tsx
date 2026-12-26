@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { ChessBoard } from '../../components/ChessBoard';
+import { LessonBoard } from './LessonBoard';
 import type { MascotPose } from '../../components/Reward';
 import { judgeMove, playMove, usePosition, type MoveJudgement } from '../../hooks/useChess';
 import { usePlanning } from '../../hooks/usePlanning';
@@ -210,6 +210,8 @@ export function PlayView({ step, onContinue, last, cinema, report, pass }: Score
   }
   const pieceShown = ladder.shown.includes('piece') && expected && !done;
   const arrowShown = ladder.shown.includes('arrow') && expected && !done;
+  // Only point at information already given to the player. The next move stays private.
+  const cue = done ? success : wrong ? wrong : ladder.shown.includes('hint') && !replyPrompt ? step.hint : prompt;
   return (
     <StepLayout step={step} cinema={cinema} bar={bar} hint={hintButton(t, ladder, !done && !wrong && !preview)}
       teacher={{
@@ -218,7 +220,8 @@ export function PlayView({ step, onContinue, last, cinema, report, pass }: Score
         listen: () => cinema.speak({ narration: prompt }),
       }}
       board={<div className={locked ? 'input-locked' : undefined}>
-      <ChessBoard board={board} flipped={side === 'black'} planning={planning}
+      <LessonBoard board={board} flipped={side === 'black'} planning={planning}
+        cue={pass || preview || (ladder.hard && !done) ? null : cinema.spokenSquare ?? cue} showEscapes={!pass && done && current}
         movable={!locked && !replyDue && current ? 'turn' : false} onMove={onMove} busy={busy}
         annotations={played.length === 0 && !wrong ? step.marks : []} lastMove={shownMoves.at(-1)?.uci ?? null}
         highlight={pieceShown && !preview ? [expected.uci.slice(0, 2)] : []}

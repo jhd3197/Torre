@@ -267,7 +267,8 @@ def _phase_card(detail, game, analysis):
 
 @ROUTES.get('/api/insights')
 def insights(req):
-    return appdata.current_insights()
+    # The dispatcher treats bare None as an unmatched route. An empty library is JSON null.
+    return appdata.current_insights(), 200
 
 
 @ROUTES.get('/api/insights/moves')

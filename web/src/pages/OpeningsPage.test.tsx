@@ -63,6 +63,9 @@ test('find a line by moves and rehearse either side without changing the reperto
   renderAt('/openings');
   fireEvent.click(await screen.findByRole('button', { name: 'Find an opening' }));
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'd4 d5' } });
+  const london = screen.getByText('London System').closest('.opening-row')!;
+  expect(london.querySelector('img')).toHaveAttribute('src', 'art/openings/london.webp');
+  expect(london).toHaveTextContent('1. d4 d5 2. Bf4');
   fireEvent.click(screen.getByRole('button', { name: /London System.*Black/ }));
   await screen.findByRole('button', { name: /pawn on d4$/ });
   await move('d7', 'd5');

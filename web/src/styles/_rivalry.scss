@@ -61,6 +61,24 @@
   }
 }
 
+.result-mate {
+  margin: 0 0 4px;
+  width: min(176px, 76%);
+  .insight-board {
+    border-radius: 9px;
+    box-shadow: 0 3px 0 rgba($black, 0.12);
+  }
+  .insight-board > span[data-highlight] {
+    background: $red-400;
+    box-shadow: inset 0 0 0 2px $red-600;
+  }
+  figcaption {
+    margin-top: 8px;
+    color: $moss-800;
+    font: 800 #{$fs-sm} $font-sans;
+  }
+}
+
 // The extra rows of the report must remain reachable on short screens.
 #result-dialog[open] {
   overflow-y: auto;

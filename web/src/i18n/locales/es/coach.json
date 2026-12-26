@@ -43,6 +43,10 @@
   "loadFailed": "No se pudo cargar tu plan.",
   "retry": "Reintentar",
   "hub": {
+    "journal": "Progreso",
+    "myProgress": "Mi progreso",
+    "seeStats": "Ver estadísticas de partidas",
+    "offline": "El entrenador de IA no está disponible en este momento.",
     "label": "Entrenador",
     "navigation": "Secciones del entrenador",
     "plan": "Tu plan",

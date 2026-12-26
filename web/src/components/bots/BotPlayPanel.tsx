@@ -1,5 +1,6 @@
 // The lobby's play panel: the chosen bot large, how it plays, and the game setup with Start. Event bots
 // that are locked (a coming event, or one that ended before you beat them) say when they are back.
+import { isHosted } from '../../lib/studio';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -137,7 +138,7 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
           <Segments>{(['White', 'Black', 'Random'] as Side[]).map(side => <Pill key={side} active={color === side} onClick={() => setColor(side)}>{t(`lobby.sides.${side}`)}</Pill>)}</Segments>
           {rival && <RivalOptions id={bot.id} mode={mode} stars={stars} onChange={value => setChoice({ id: bot.id, mode: value })} />}
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
-          {!playable && <p className="bot-preview-note">{playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
+          {!playable && <p className="bot-preview-note">{isHosted() ? t('game.engineUnavailable') : playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
           {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
             {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')}</button>
           </div>}
@@ -148,7 +149,7 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
             <summary>{t('bots.panel.more')}</summary>
             <p className="bot-desc">{bot.desc}</p>
             {bot.id === 'sf18'
-              ? <div className="bot-engine-available"><i />{engineAvailable ? t('lobby.stockfishInstalled') : t('lobby.stockfishUnavailable')}</div>
+              ? <div className="bot-engine-available"><i />{engineAvailable ? (isHosted() ? bot.name : t('lobby.stockfishInstalled')) : t('lobby.stockfishUnavailable')}</div>
               : bot.master ? <LegendRecord master={bot.master} />
               : bot.style.map((value, index) => (
                 <div className="bot-style" key={index}><span>{t(`lobby.styles.${STYLE_NAMES[index]}`)}</span>

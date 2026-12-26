@@ -1,5 +1,6 @@
 {
   "_comment": "Who is always shown, and the weekly collections (art/prompts/bots.md). Order inside a collection is the order of its figurine sheet.",
+  "moreCountriesUrl": "https://torre.sh/play/bots",
   "core": [
     {
       "id": "core-beginners",
@@ -332,36 +333,8 @@
       "title": "Japan"
     },
     {
-      "id": "russia",
-      "title": "Russia"
-    },
-    {
-      "id": "india",
-      "title": "India"
-    },
-    {
       "id": "germany",
       "title": "Germany"
-    },
-    {
-      "id": "ukraine",
-      "title": "Ukraine"
-    },
-    {
-      "id": "arabia",
-      "title": "Arabia"
-    },
-    {
-      "id": "hawaii",
-      "title": "Hawaiʻi"
-    },
-    {
-      "id": "argentina",
-      "title": "Argentina"
-    },
-    {
-      "id": "nordic",
-      "title": "The Nordics"
     },
     {
       "id": "venezuela-1",
@@ -372,88 +345,12 @@
       "title": "Venezuela, part two"
     },
     {
-      "id": "korea",
-      "title": "Korea"
-    },
-    {
-      "id": "spain",
-      "title": "Spain"
-    },
-    {
-      "id": "france",
-      "title": "France"
-    },
-    {
-      "id": "hungary",
-      "title": "Hungary"
-    },
-    {
-      "id": "serbia",
-      "title": "Serbia"
-    },
-    {
-      "id": "sweden",
-      "title": "Sweden"
-    },
-    {
-      "id": "canada",
-      "title": "Canada"
-    },
-    {
-      "id": "mexico",
-      "title": "Mexico"
-    },
-    {
-      "id": "brazil",
-      "title": "Brazil"
-    },
-    {
       "id": "usa",
       "title": "The United States"
     },
     {
-      "id": "turkey",
-      "title": "Türkiye"
-    },
-    {
-      "id": "albania",
-      "title": "Albania"
-    },
-    {
-      "id": "chile",
-      "title": "Chile"
-    },
-    {
-      "id": "colombia",
-      "title": "Colombia"
-    },
-    {
-      "id": "el-salvador",
-      "title": "El Salvador"
-    },
-    {
-      "id": "china",
-      "title": "China"
-    },
-    {
-      "id": "peru",
-      "title": "Peru"
-    },
-    {
       "id": "italy",
       "title": "Italy"
-    },
-    {
-      "id": "armenia",
-      "title": "Armenia"
-    },
-    {
-      "id": "netherlands",
-      "title": "The Netherlands"
-    },
-    {
-      "id": "philippines",
-      "title": "The Philippines"
     },
     {
       "id": "panama",
@@ -462,43 +359,10 @@
   ],
   "diasporaSheets": {
     "diaspora-a": [
-      "el-salvador",
       "usa",
-      "brazil",
-      "chile",
-      "colombia",
-      "france",
-      "mexico",
-      "canada"
-    ],
-    "diaspora-b": [
       "germany",
-      "turkey",
       "japan",
-      "argentina",
-      "sweden",
-      "hungary",
-      "spain",
-      "korea"
-    ],
-    "diaspora-c": [
-      "russia",
-      "india",
-      "ukraine",
-      "arabia",
-      "hawaii",
-      "nordic",
-      "serbia",
-      "albania"
-    ],
-    "diaspora-d": [
-      "peru",
-      "portugal",
       "panama",
-      "armenia",
-      "netherlands",
-      "philippines",
-      "china",
       "italy"
     ]
   },
@@ -819,7 +683,5 @@
       "season-halloween-5"
     ]
   },
-  "waitingCountries": [
-    "portugal"
-  ]
+  "waitingCountries": []
 }

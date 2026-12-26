@@ -8,8 +8,8 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-  background: $white;
-  border-top: 1.5px solid $lobby-line;
+  background: var(--rail-bg);
+  border-top: 1.5px solid var(--rail-edge);
 }
 
 .tab-item {
@@ -20,18 +20,26 @@
   justify-content: center;
   gap: 3px;
   border-radius: 14px;
-  color: $sage-500;
+  color: var(--rail-muted);
   font-size: $fs-2xs;
   font-weight: 800;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   @include focus-ring;
   &.active {
-    color: $forest;
+    background: var(--rail-active);
+    color: var(--rail-edge);
     font-weight: 900;
   }
-  &:active {
-    background: $lobby-tile;
+  &:focus-visible {
+    outline-color: var(--rail-active);
+    outline-offset: -2px;
+  }
+  &.active:focus-visible {
+    outline-color: var(--rail-edge);
+  }
+  &:active:not(.active) {
+    background: var(--rail-hover);
   }
 }
 

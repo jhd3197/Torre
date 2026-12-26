@@ -33,6 +33,9 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
   renderAt('/import');
 
   const username = await screen.findByLabelText('Your Chess.com username');
+  expect(screen.getByRole('radio', { name: /Chess.com/ }).querySelector('img')).toBeNull();
+  expect(screen.getByRole('radio', { name: /Lichess/ }).querySelector('img')).toBeNull();
+  expect(screen.getByRole('radio', { name: /PGN file/ }).querySelector('img')).toHaveAttribute('src', 'art/topics/import.webp');
   expect(await screen.findByDisplayValue('jhd3197')).toBe(username);
   fireEvent.click(screen.getByRole('button', { name: 'All time' }));
   fireEvent.click(screen.getByRole('button', { name: 'Find games' }));
@@ -47,10 +50,19 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
 
   fireEvent.click(screen.getByRole('button', { name: 'Import 1 game' }));
   expect(await screen.findByRole('heading', { name: '1 game added to your library' })).toBeInTheDocument();
+  expect(document.querySelector('.import-done img')).toHaveAttribute('src', 'art/topics/games.webp');
   expect(screen.getByRole('link', { name: /Review game against Rival/ })).toHaveAttribute('href', '/games/11');
   expect(server.calls.find(c => c.path === 'api/import/commit')?.body).toEqual({ ids: ['11'] });
   expect(screen.getByRole('button', { name: 'Analyse new games' })).toBeEnabled();
   expect(screen.getByRole('link', { name: 'Open games' })).toHaveAttribute('href', '/games');
+});
+
+test('a duplicate-only import explains the count without awarding a reward', async () => {
+  fakeServer().on('api/import/status', () => ({ ...idle, phase: 'done', duplicates: 2 }));
+  renderAt('/import');
+  expect(await screen.findByText('2 were already there.')).toBeVisible();
+  expect(screen.getByRole('heading', { name: '0 games added to your library' })).toBeVisible();
+  expect(document.querySelector('.import-done img')).toBeNull();
 });
 
 test('files: asks which player you are when no name is yours', async () => {

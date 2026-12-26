@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { bestArrow, createFlag, createLevel, motion, motionReduced, puzzleBlindfold, restoreDefaults, uiSize } from './settings';
+import { bestArrow, createFlag, createLevel, motion, motionReduced, puzzleBlindfold, restoreDefaults, syncSettings, uiSize } from './settings';
 import { language } from '../i18n';
 
 test('a flag changed in one place reaches every component already reading it', () => {
@@ -15,6 +15,29 @@ test('a value stored under an old key moves to the new one on first read', () =>
   expect(puzzleBlindfold.get()).toBe(true);
   expect(localStorage.getItem('chess-jd-puzzle-blindfold')).toBe('1');
   expect(localStorage.getItem('puzzles.blindfold')).toBeNull();
+});
+
+test('another tab and a restored page refresh watched preferences without writing them back', () => {
+  const change = vi.fn();
+  const level = createLevel('chess-jd-test-music', 35, change);
+  const stop = syncSettings(level);
+  const slider = renderHook(() => level.use());
+  expect(slider.result.current).toBe(35);
+  localStorage.setItem(level.key, '80');
+  const write = vi.spyOn(Storage.prototype, 'setItem');
+  try {
+    act(() => window.dispatchEvent(new StorageEvent('storage', { key: level.key })));
+    expect(slider.result.current).toBe(80);
+    act(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+    expect(change).toHaveBeenCalledExactlyOnceWith(80);
+    localStorage.removeItem(level.key);
+    act(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+    expect(slider.result.current).toBe(35);
+    expect(write).not.toHaveBeenCalled();
+  } finally {
+    stop();
+    write.mockRestore();
+  }
 });
 
 test('a flag ignores a stored value it does not know', () => {

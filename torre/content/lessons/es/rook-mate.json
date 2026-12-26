@@ -36,22 +36,22 @@
   {
    "id": "when-to-check",
    "title": "¿Cuándo funciona el jaque?",
-   "question": "El rey negro está en la última fila y tu torre puede dar jaque por ella. ¿Cuándo es jaque mate?",
+   "question": "¿En qué casilla consigues el mate?",
    "options": [
     {
-     "text": "Cuando tu rey está directamente delante del rey negro, separado una casilla",
-     "why": "Entonces tu rey guarda las tres casillas delante del rey negro, y la torre cubre la fila en la que está."
+     "text": "Rey en e6",
+     "why": "En e6 tu rey está frente al rey negro con una casilla vacía entre los dos. Controla d7, e7 y f7. La torre cubre la fila de arriba. ¡Jaque mate!"
     },
     {
-     "text": "Cuando el rey de las negras está al borde",
-     "why": "Si tu rey no está ayudando, el rey negro simplemente avanza fuera del borde."
+     "text": "Rey en d6",
+     "why": "Tu rey controla d7 y e7, pero el rey negro puede escapar por f7, a la derecha."
     },
     {
-     "text": "Cuando tu torre está justo al lado del rey negro.",
-     "why": "Una torre al lado del rey puede simplemente ser capturada a menos que algo la proteja."
+     "text": "Rey en f6",
+     "why": "Tu rey controla e7 y f7, pero el rey negro puede escapar por d7, a la izquierda."
     }
    ],
-   "narration": "Aquí está la idea clave en una pregunta. ¿Cuándo un jaque de torre en la última fila se convierte en jaque mate? Entiéndelo, ¡y puedes dar mate con una sola torre! ¡Bien hecho!"
+   "narration": "Tu torre da jaque por la fila de arriba. Prueba cada posición para tu rey. ¿Puede cubrir d7, e7 y f7?"
   }
  ]
 }

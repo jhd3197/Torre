@@ -2,6 +2,20 @@
 import { NARRATION_PART, narrationText } from '../../hooks/useNarration';
 import { sanText } from '../../lib/notation';
 
+// Bare coordinates and algebraic moves, including Spanish and Portuguese piece letters.
+const SQUARE = /\b(?:[KQRBNTCD][a-h1-8]?x?|[a-h]x)?([a-h][1-8])\b/g;
+export const namedSquares = (text: string) => Array.from(text.matchAll(SQUARE), match => match[1]);
+
+/** Hold the last reference until the next one. Before the first, show the full diagram. */
+export function squareAtSpeech(text: string, at: number) {
+  let square: string | undefined;
+  for (const match of text.matchAll(SQUARE)) {
+    if (match.index > at) break;
+    square = match[1];
+  }
+  return square;
+}
+
 /** In explain narration, `[move]` marks where the next demo move plays (lessons.py MOVE_CUE). */
 const MOVE_CUE = /\s*\[move\]\s*/;
 /** The narration in spoken pieces: piece k is followed by demo move k while k < cues. */

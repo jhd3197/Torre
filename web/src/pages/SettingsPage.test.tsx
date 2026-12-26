@@ -63,6 +63,14 @@ test('Board & pieces: the piece set, the colours and how the board behaves, show
   renderAt('/settings/display');
   const staunton = await screen.findByRole('radio', { name: /Staunton/ });
   expect(staunton).toHaveAttribute('aria-checked', 'true');
+  const preview = screen.getByRole('img', { name: /Preview of the board/ });
+  expect(screen.getByRole('radio', { name: 'Forest' })).toHaveAttribute('aria-checked', 'true');
+  const maple = screen.getByRole('radio', { name: 'Forest & Maple' });
+  expect(maple).toHaveAttribute('aria-checked', 'false');
+  fireEvent.click(maple);
+  expect(document.documentElement.dataset.boardTheme).toBe('maple');
+  expect(localStorage.getItem('chess-jd-board-theme')).toBe('maple');
+  expect(preview).toHaveClass('pieces-staunton');
   fireEvent.click(screen.getByRole('radio', { name: /Classic/ }));
   expect(localStorage.getItem('chess-jd-piece-set')).toBe('classic');
   expect(screen.getByRole('radio', { name: /Classic/ })).toHaveAttribute('aria-checked', 'true');
@@ -73,7 +81,6 @@ test('Board & pieces: the piece set, the colours and how the board behaves, show
   expect(screen.getByRole('heading', { level: 3, name: 'Piece set' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: 'Board colours' })).toBeInTheDocument();
 
-  const preview = screen.getByRole('img', { name: /Preview of the board/ });
   expect(preview.querySelectorAll('.coordinate')).toHaveLength(16);
   expect(preview.querySelectorAll('.last-move')).toHaveLength(2);
   fireEvent.click(switchNamed(/Coordinates/));
@@ -369,6 +376,34 @@ test('About: the version and release, the data folder, engines, shortcuts and cr
   expect(await screen.findByText('Stockfish')).toBeInTheDocument();
   expect(screen.getByText('Flip the board')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'CC0' })).toHaveAttribute('href', 'https://database.lichess.org/#puzzles');
+});
+
+test('About keeps donations behind a voluntary disclosure and tags Torre links', async () => {
+  const server = fakeServer();
+  server.on('api/about', () => ABOUT);
+  renderAt('/settings/about');
+  const summary = await screen.findByText('Support Torre');
+  expect(screen.getByText('Free and open source')).toBeVisible();
+  expect(screen.getByText('GitHub Sponsors')).not.toBeVisible();
+  fireEvent.click(summary);
+  const github = screen.getByRole('link', { name: 'GitHub Sponsors' });
+  expect(github).toHaveAttribute('href', 'https://github.com/sponsors/jhd3197?metadata_project=torre&metadata_source=desktop');
+  expect(github).toHaveAttribute('target', '_blank');
+  expect(screen.getByRole('link', { name: 'Buy the rook a coffee' })).toHaveAttribute('href', 'https://buymeacoffee.com/jhd3197');
+  fireEvent.click(summary);
+  expect(github).not.toBeVisible();
+});
+
+test('searching for donations opens the optional support note in About', async () => {
+  const server = fakeServer();
+  server.on('api/about', () => ABOUT);
+  renderAt('/settings');
+  expect(screen.queryByText('GitHub Sponsors')).not.toBeInTheDocument();
+  const search = await screen.findByRole('searchbox', { name: 'Search settings' });
+  fireEvent.change(search, { target: { value: 'donation' } });
+  fireEvent.click(screen.getByRole('link', { name: /^Support Torre/ }));
+  expect(await screen.findByRole('link', { name: 'GitHub Sponsors' })).toBeVisible();
+  expect(screen.getByText('Support Torre').closest('summary')).toHaveFocus();
 });
 
 test('About says so when the studio cannot be reached', async () => {

@@ -43,17 +43,17 @@
 .stars img {
   display: block;
 }
-.stars .star-gold {
-  filter: drop-shadow(0 0 4px rgba($gold-300, 0.6));
-}
-.stars-animate img {
-  animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
 .stars-animate .star-gold {
-  animation-name: star-pop, star-glow;
-  animation-duration: 0.5s, 2.4s;
-  animation-iteration-count: 1, infinite;
-  animation-direction: normal, alternate;
+  filter: drop-shadow(0 4px 5px rgba($gold-300, 0.42));
+  @include motion-ok {
+    animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.25s both;
+    &:nth-child(2) {
+      animation-delay: 0.57s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.89s;
+    }
+  }
 }
 @keyframes star-pop {
   from {
@@ -63,19 +63,6 @@
   to {
     transform: none;
     opacity: 1;
-  }
-}
-@keyframes star-glow {
-  from {
-    filter: drop-shadow(0 0 4px rgba($gold-300, 0.53));
-  }
-  to {
-    filter: drop-shadow(0 0 14px rgba($gold-300, 0.8));
-  }
-}
-@include reduced-motion {
-  .stars-animate img {
-    animation: none;
   }
 }
 
@@ -171,6 +158,26 @@
   text-align: center;
   padding: 26px 28px 24px;
   background: radial-gradient(circle at 50% 0, $sage-100 0, var(--cream) 62%);
+}
+.result-card[data-story-boss] {
+  color: $pine-deep;
+  background: $lesson-field;
+  .result-goals { color: $lesson-faint; }
+  .result-goals li.earned svg { color: $rail-ring; }
+  .result-quote { background: $neutral-50; border: 1px solid $line; }
+  .result-best {
+    color: $lesson-hint-ink !important;
+    background: $lesson-hint-bg;
+    border-radius: 14px;
+    padding: 5px 12px;
+  }
+  .button.result-story {
+    color: $pine-deep;
+    background: $sunlight;
+    border-color: $rail-ring;
+    @include press(3px, $rail-ring);
+    &:hover { background: $lesson-quiz-bg; }
+  }
 }
 .bot-difficulty {
   width: 100%;

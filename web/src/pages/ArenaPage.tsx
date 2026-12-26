@@ -1,6 +1,7 @@
 // /arena — the Arena: two players fight a match while you watch. Engines, Maia models,
 // legends (a master's own opening moves, then Stockfish at their peak) and AI language models
 // (through Prompture's chess harness, which only lets them pick legal moves) can all take a seat.
+import { isHosted } from '../lib/studio';
 import '../styles/_arena.scss';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -8,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
 import { EvalBar } from '../components/workspace/EvalBar';
 import { MoveList } from '../components/workspace/MoveList';
-import { engineFigure } from '../data/bots';
+import { aiFigure, arenaFigure, engineFigure } from '../data/bots';
 import { ERAS, byHistory, hallArt, legendEra, legendFigure, legendPose } from '../data/legends';
 import { useMasters } from '../hooks/useMasters';
 import { usePlanning } from '../hooks/usePlanning';
@@ -18,6 +19,7 @@ import { ArenaLadder } from '../components/ArenaLadder';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
 import { arenaGamePath } from '../lib/routes';
+import { figureSrc } from '../lib/pieces';
 import { reviewBadges } from '../lib/settings';
 import { GRADES, isBadge, emptyGrades, gradeIcon, gradeOf } from '../lib/grades';
 import { useEngines } from '../state/AppData';
@@ -52,8 +54,6 @@ interface Seat { key: string; elo: number; nodes?: number; level?: number; effor
 
 /** The model of an AI seat ("ai:ollama/llama3.2:3b" holds colons of its own), or null. */
 const aiModel = (key: string) => (key.startsWith('ai:') ? key.slice(3) : null);
-/** An AI player's figure: a robot of its own per provider. */
-const aiFigure = (model: string) => engineFigure(`ai-${model.split('/')[0]}`);
 
 function specOf(seat: Seat): ArenaPlayerSpec {
   const model = aiModel(seat.key);
@@ -183,13 +183,14 @@ export function ArenaPage() {
 
   const running = !!status?.running;
   const match = opened ?? status?.match ?? null;
-  const ready = seats.every(seat => seat.key);
   const hasAi = seats.some(seat => aiModel(seat.key));
   // Three screens: setting a match up, watching one, and its result.
   const stage = running && !opened ? 'live' : !match || setupOpen ? 'setup' : match.current ? 'live' : 'result';
   const views = [describeSeat(seats[0], roster, t), describeSeat(seats[1], roster, t)] as const;
+  // A default engine ID can be present even when the engine is unavailable and its seat is empty.
+  const ready = views.every(view => view.kind !== null);
   const seatCard = (index: 0 | 1) => (
-    <SeatCard key={index} label={t(`setup.player${index + 1}`)} seat={seats[index]} view={views[index]} disabled={running} roster={roster}
+    <SeatCard key={index} index={index} label={t(`setup.player${index + 1}`)} seat={seats[index]} view={views[index]} disabled={running} roster={roster}
       onChange={seat => setSeats(index ? [seats[0], seat] : [seat, seats[1]])} />
   );
 
@@ -197,7 +198,7 @@ export function ArenaPage() {
     <section id="arena" aria-label={t('label')} data-stage={stage}>
       <header className="arena-header">
         <h1>{t('title')}</h1>
-        <Link className="button" to="/settings/engines">{t('enginesLink')}</Link>
+        {!isHosted() && <Link className="button" to="/settings/engines">{t('enginesLink')}</Link>}
       </header>
       {error && <p className="arena-error" role="alert">{error}</p>}
       {stage === 'setup' && (
@@ -347,8 +348,8 @@ function describeSeat(seat: Seat, roster: Roster, t: (key: string, options?: Rec
 }
 
 /** A seat: the player's figure, who they are, how strong, and the button that swaps them. */
-function SeatCard({ label, seat, view, disabled, roster, onChange }: {
-  label: string; seat: Seat; view: SeatView; disabled: boolean; roster: Roster; onChange: (seat: Seat) => void;
+function SeatCard({ index, label, seat, view, disabled, roster, onChange }: {
+  index: 0 | 1; label: string; seat: Seat; view: SeatView; disabled: boolean; roster: Roster; onChange: (seat: Seat) => void;
 }) {
   const { t } = useTranslation('arena');
   const [picking, setPicking] = useState(false);
@@ -358,19 +359,30 @@ function SeatCard({ label, seat, view, disabled, roster, onChange }: {
   return (
     <section className="arena-seat" aria-label={label}>
       <span className="arena-seat-slot">{label}</span>
-      <div className="arena-seat-figure">
-        {view.figure ? <img key={view.figure} src={view.figure} alt="" /> : view.initials ? <span className="arena-initials">{view.initials}</span> : null}
-      </div>
-      <div className="arena-seat-who">
-        <strong>{view.name}</strong>
-        {view.kind && (
-          <span className="arena-seat-tags">
-            <span className={`arena-kind ${view.kind}`}>{t(`kinds.${view.kind}`)}</span>
-            {view.ratingText && <span className="arena-seat-rating">{view.ratingText}</span>}
+      {!view.kind ? (
+        <button type="button" className="arena-seat-empty" disabled={disabled}
+          aria-expanded={picking} onClick={() => setPicking(!picking)}>
+          <span className="arena-seat-figure">
+            <img src={figureSrc(index === 0 ? 'white' : 'black', 'knight')} alt="" />
+            <span aria-hidden="true">+</span>
           </span>
-        )}
-        {view.blurb && <p className="arena-seat-note">{view.blurb}</p>}
-      </div>
+          <strong>{view.name}</strong>
+        </button>
+      ) : (
+        <>
+          <div className="arena-seat-figure">
+            {view.figure ? <img key={view.figure} src={view.figure} alt="" /> : <span className="arena-initials">{view.initials}</span>}
+          </div>
+          <div className="arena-seat-who">
+            <strong>{view.name}</strong>
+            <span className="arena-seat-tags">
+              <span className={`arena-kind ${view.kind}`}>{t(`kinds.${view.kind}`)}</span>
+              {view.ratingText && <span className="arena-seat-rating">{view.ratingText}</span>}
+            </span>
+            {view.blurb && <p className="arena-seat-note">{view.blurb}</p>}
+          </div>
+        </>
+      )}
       {engine && (
         <label className="arena-strength">{t('setup.strength')}
           {/* A rating (UCI_Elo / Skill Level) or a node budget per move ("n800"): any engine can be node-limited. */}
@@ -406,9 +418,9 @@ function SeatCard({ label, seat, view, disabled, roster, onChange }: {
           )}
         </>
       )}
-      <button type="button" className="button arena-change" disabled={disabled} aria-expanded={picking} onClick={() => setPicking(!picking)}>
+      {view.kind && <button type="button" className="button arena-change" disabled={disabled} aria-expanded={picking} onClick={() => setPicking(!picking)}>
         {t('setup.change')}
-      </button>
+      </button>}
       {picking && !disabled && (
         <PlayerPicker label={label} current={seat.key} roster={roster} onClose={() => setPicking(false)}
           onPick={key => {
@@ -544,10 +556,9 @@ function MoreLegends({ missing, onAdded }: { missing: { id: string; name: string
   );
 }
 
-/** A seat's figure: a legend's own, an engine's, or a robot. */
+/** Keep a generic piece for older seats with no known portrait. */
 function playerFigure(player: ArenaPlayer): string {
-  if (player.ai) return aiFigure(player.ai.model);
-  return (player.masterId && legendFigure(player.masterId)) || engineFigure(player.engineId ?? '', player.modelId);
+  return arenaFigure(player) ?? figureSrc('white', 'knight');
 }
 
 /** A seat's figure on the result screen: a legend celebrates a win or takes a loss in character. */

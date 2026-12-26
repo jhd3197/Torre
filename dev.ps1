@@ -54,8 +54,8 @@ $SystemPython = if ($OnWindows) { "python" } else { "python3" }
 $Python = if (Test-Path $VenvPython) { $VenvPython } else { $SystemPython }
 $Npm = if ($OnWindows) { "npm.cmd" } else { "npm" }
 $Repo = "jhd3197/Torre"  # the GitHub repository whose releases hold the art
-$ArtRelease = "art-2026-10-06"  # GitHub release holding art-built.zip, the images the app shows
-$ArtDownload = "https://torre.sh/downloads/art/art-built-2026-10-06.zip"
+$ArtRelease = "art-2026-12-25"  # GitHub release holding art-built.zip, the images the app shows
+$ArtDownload = "https://torre.sh/downloads/art/art-built-2026-12-25.zip"
 # The public zip holds art/... so it expands into web/public/.
 $ArtZips = [ordered]@{
     built   = @{ Asset = "art-built.zip"; Folder = (Join-Path $Root "web/public/art") }
@@ -121,7 +121,13 @@ function Get-Art([string[]]$Which) {
                 Invoke-WebRequest "https://github.com/$Repo/releases/download/$ArtRelease/$($art.Asset)" -OutFile $zip -ErrorAction Stop
             }
         }
-        Expand-Archive -Path $zip -DestinationPath (Split-Path $art.Folder) -Force
+        $stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+        try {
+            Expand-Archive -Path $zip -DestinationPath $stage
+            Invoke-Step "import reviewed artwork" { node (Join-Path $Web "scripts/bot-art.mjs") import $stage }
+        } finally {
+            if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+        }
         Remove-Item $zip
     }
 }
@@ -362,6 +368,7 @@ switch ($Command) {
                 $art = $ArtZips[$name]
                 $zip = Join-Path ([IO.Path]::GetTempPath()) $art.Asset
                 if (Test-Path $zip) { Remove-Item $zip }
+                Invoke-Step "check release artwork" { node (Join-Path $Web "scripts/bot-art.mjs") check }
                 Invoke-Step "zip $($art.Folder)" { Compress-Archive -Path $art.Folder -DestinationPath $zip -ErrorAction Stop }
                 Invoke-Step "upload $($art.Asset) ($ArtRelease)" { gh release upload $ArtRelease $zip --repo $Repo --clobber }
                 $dockerfile = Join-Path $Root "Dockerfile"

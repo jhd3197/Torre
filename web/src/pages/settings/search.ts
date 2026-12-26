@@ -1,10 +1,13 @@
 // Searching Settings: every row's name and description, by section, so a word finds its setting in
 // whichever section holds it. A plain key stands for `<key>` and `<key>Note`; a pair names both.
 // SettingsPage.test checks each entry exists and its row is on its section's page.
+import { isHosted } from '../../lib/studio';
 import type { TFunction } from 'i18next';
 
 export const SETTINGS_SECTIONS = ['general', 'sidebar', 'display', 'sound', 'voice', 'learning', 'analysis', 'ai', 'engines', 'accessibility', 'data', 'about'] as const;
 export type SectionId = typeof SETTINGS_SECTIONS[number];
+
+export const visibleSection = (section: SectionId) => section !== 'engines' || !isHosted();
 
 type Entry = string | readonly [label: string, note: string | null];
 
@@ -22,7 +25,7 @@ export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
   engines: [],
   accessibility: ['accessibility.size', 'accessibility.motion', 'accessibility.contrast', 'accessibility.palette', 'accessibility.announce', 'accessibility.typed'],
   data: [['progress.stars', null], 'data.reset', 'data.backup', 'data.restore', ['data.storage', null]],
-  about: [['about.version', null], ['about.whatsNew', null], 'about.data', ['about.engines', null], ['about.shortcuts', null], ['about.credits', null]],
+  about: ['about.support', ['about.version', null], ['about.whatsNew', null], 'about.data', ['about.engines', null], ['about.shortcuts', null], ['about.credits', null]],
 };
 
 export interface SearchHit { section: SectionId; label: string; labelKey: string; note: string | null }
@@ -32,13 +35,13 @@ export const folded = (text: string) => text.normalize('NFD').replace(/\p{Diacri
 
 /** Every entry as words to search. */
 export function searchEntries(t: TFunction): SearchHit[] {
-  return SETTINGS_SECTIONS.flatMap(section => [
+  return SETTINGS_SECTIONS.filter(visibleSection).flatMap(section => [
     { section, label: t(`${section}.title`), labelKey: '', note: null },
     ...SEARCH_INDEX[section].map(entry => {
       const [labelKey, noteKey] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
       return { section, label: t(labelKey), labelKey, note: noteKey ? t(noteKey, { count: 0, size: 0, date: '' }) : null };
     }),
-  ]);
+  ]).filter(hit => !isHosted() || !['voice.heading', 'ai.prompture'].includes(hit.labelKey));
 }
 
 /** The entries whose name, description or section match every word of the query. */

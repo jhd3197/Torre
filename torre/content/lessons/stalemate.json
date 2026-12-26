@@ -57,6 +57,7 @@
       "id": "stalemate-quiz",
       "kind": "choose",
       "title": "Quick check",
+      "fen": "7k/8/6Q1/8/8/8/8/6K1 b - - 0 1",
       "question": "It's Black's turn. Black is not in check but has no legal move. What happens?",
       "options": [
         { "text": "The game is a draw", "correct": true, "why": "That is stalemate. Neither side wins, no matter how much material one side has." },

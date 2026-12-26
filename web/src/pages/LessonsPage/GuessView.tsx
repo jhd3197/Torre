@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { ChessBoard } from '../../components/ChessBoard';
+import { LessonBoard } from './LessonBoard';
 import type { MascotPose } from '../../components/Reward';
 import { playMove, usePosition } from '../../hooks/useChess';
 import { usePlanning } from '../../hooks/usePlanning';
@@ -141,7 +141,8 @@ export function GuessView({ step, onContinue, last, cinema, report }: ScoredProp
       teacher={{ pose, line: bubble, listen: () => cinema.speak({ narration: bubble }) }}
       board={<>
       <div className={phase === 'answered' ? 'input-locked' : undefined}>
-        <ChessBoard board={board} flipped={step.orientation === 'black'} planning={planning} busy={busy}
+        <LessonBoard board={board} flipped={step.orientation === 'black'} planning={planning} busy={busy}
+          cue={cinema.spokenSquare ?? (phase === 'rolling' ? caption?.text : bubble)} showEscapes={phase === 'answered' && current}
           movable={phase === 'asking' && current ? 'turn' : false} onMove={onMove}
           lastMove={ply ? step.moves[ply - 1].uci : null} bestMove={revealed && expected ? expected.uci : null}
           highlight={phase === 'asking' && ladder.shown.includes('piece') && expected ? [expected.uci.slice(0, 2)] : []} />

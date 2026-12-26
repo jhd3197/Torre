@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CountryFlag, useCountryNames } from '../components/CountryFlag';
+import goldStar from '../assets/star-gold.webp';
 import { api } from '../lib/api';
 import { PAGE_ART, PROGRESS_ART } from '../lib/art';
 import { formatNumber } from '../lib/format';
@@ -29,7 +30,7 @@ const metrics = [
   { key: 'points', title: 'week', art: PROGRESS_ART.calendar, note: 'pointsNote' },
   { key: 'wins', title: 'allWins', art: PAGE_ART.Bots, note: 'winsNote' },
   { key: 'puzzles', title: 'puzzleTab', art: PAGE_ART.Puzzles, note: 'puzzlesNote' },
-  { key: 'stars', title: 'storyTab', art: PAGE_ART.Story, note: 'starsNote' },
+  { key: 'stars', title: 'storyTab', art: goldStar, note: 'starsNote' },
 ] as const;
 
 const displayName = (row: Player) => row.tag || row.alias;

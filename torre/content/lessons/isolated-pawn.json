@@ -58,9 +58,9 @@
       "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
       "question": "Black wants to fight White's isolated pawn. Which square is the best home for a black knight?",
       "options": [
-        { "text": "d5, right in front of the pawn", "correct": true, "why": "No white pawn can ever attack d5, and a knight there blocks the isolani and controls important squares." },
-        { "text": "e4, deep in White's half", "why": "White can kick it with f2-f3 or trade it off, and it does nothing to stop the d-pawn." },
-        { "text": "b4, hitting the bishop", "why": "It can be chased with a2-a3 and does not block the pawn. Annoying, but not a lasting home." }
+        { "text": "d5, right in front of the pawn", "move": "f6d5", "correct": true, "why": "No white pawn can ever attack d5, and a knight there blocks the isolani and controls important squares." },
+        { "text": "e4, deep in White's half", "move": "f6e4", "why": "White can kick it with f2-f3 or trade it off, and it does nothing to stop the d-pawn." },
+        { "text": "b4, hitting the bishop", "move": "c6b4", "why": "It can be chased with a2-a3 and does not block the pawn. Annoying, but not a lasting home." }
       ],
       "narration": "Let's check the main idea. If you're fighting against an isolated pawn, where should your knight live? Think about which square no pawn can ever attack.",
       "pose": "thinking"

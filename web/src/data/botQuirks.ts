@@ -63,12 +63,8 @@ export const BOT_QUIRKS: Record<string, BotStyle> = {
   'uncle-ray': { opening: { white: ['e4', 'Nf3', 'Bb5'], black: ['e5', 'Nc6'] } },
   // "Knows every trap in the London System."
   'big-tunde': { opening: { white: ['d4', 'Bf4', 'e3', 'Nf3', 'c3', 'Bd3', 'Nbd2'] } },
-  // "Graceful knight hops, hula style."
-  'leilani-kai': { quirk: 'knights', chance: 0.6 },
   // "Says prost to every capture, especially her own." (loves trades)
   'greta-wiesn': { quirk: 'trades', chance: 0.7 },
-  // "Races downhill toward your king with no brakes."
-  'misha-lyzhi': { quirk: 'aggressive' },
   // "Cheers her pawns down the board ... for every single push."
   'peyton-spirit': { quirk: 'pawnStorm', chance: 0.5 },
 };

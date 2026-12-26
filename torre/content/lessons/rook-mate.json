@@ -60,13 +60,14 @@
       "id": "when-to-check",
       "kind": "choose",
       "title": "When does the check work?",
-      "question": "Black's king is on the back rank and your rook can check along it. When is that check checkmate?",
+      "fen": "R3k3/8/8/4K3/8/8/8/8 b - - 0 1",
+      "question": "Which spot makes this checkmate?",
       "options": [
-        { "text": "When your king stands directly in front of Black's king, one square apart", "correct": true, "why": "Then your king guards all three squares in front of Black's king, and the rook covers the rank it stands on." },
-        { "text": "Whenever Black's king is on the edge", "why": "If your king is not helping, Black's king just steps forward off the edge." },
-        { "text": "When your rook is right next to Black's king", "why": "A rook next to the king can simply be captured unless something protects it." }
+        { "text": "King on e6", "fen": "R3k3/8/4K3/8/8/8/8/8 b - - 0 1", "correct": true, "why": "On e6 your king faces Black’s king with one empty square between them. It guards d7, e7 and f7. The rook covers the top row. Checkmate!" },
+        { "text": "King on d6", "fen": "R3k3/8/3K4/8/8/8/8/8 b - - 0 1", "why": "Your king guards d7 and e7, but Black’s king can slip out to f7 on the right." },
+        { "text": "King on f6", "fen": "R3k3/8/5K2/8/8/8/8/8 b - - 0 1", "why": "Your king guards e7 and f7, but Black’s king can slip out to d7 on the left." }
       ],
-      "narration": "Here's the key idea in one question. When does a rook check on the back rank turn into checkmate? Get this, and you can mate with a single rook. Well done!",
+      "narration": "Your rook gives check along the top row. Try each spot for your king. Can it guard d7, e7 and f7?",
       "pose": "trophy"
     }
   ]

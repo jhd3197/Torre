@@ -35,10 +35,10 @@
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
       "question": "After 1. e4 e5, which move develops best?",
       "options": [
-        { "text": "Nf3", "correct": true, "why": "It brings a piece out toward the center and attacks the pawn on e5 straight away." },
-        { "text": "Na3", "why": "A knight on the edge reaches only four squares. \"A knight on the rim is dim.\"" },
-        { "text": "Qh5", "why": "The queen comes out early and can be chased with tempo by Black's developing moves." },
-        { "text": "h4", "why": "A flank pawn move does nothing for the center or for your development." }
+        { "text": "Nf3", "move": "g1f3", "correct": true, "why": "It brings a piece out toward the center and attacks the pawn on e5 straight away." },
+        { "text": "Na3", "move": "b1a3", "why": "A knight on the edge reaches only four squares. \"A knight on the rim is dim.\"" },
+        { "text": "Qh5", "move": "d1h5", "why": "The queen comes out early and can be chased with tempo by Black's developing moves." },
+        { "text": "h4", "move": "h2h4", "why": "A flank pawn move does nothing for the center or for your development." }
       ],
       "narration": "White played pawn to e4, and Black answered with pawn to e5. Now, which move develops best? Think about bringing a piece out toward the middle, where it does something useful right away.",
       "pose": "thinking"

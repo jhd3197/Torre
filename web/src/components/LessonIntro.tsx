@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mascot } from './Reward';
 import { VideoDialog } from './VideoDialog';
-import { lessonArt } from '../lib/art';
+import { LessonArtwork } from './LessonArtwork';
 import type { Narration } from '../hooks/useNarration';
 import type { Lesson } from '../types';
 import { LessonFooter, StepOutline } from '../pages/LessonsPage/LessonChrome';
@@ -29,7 +29,7 @@ export function LessonIntro({ lesson, resumeAt, speaking, speak, soundOn, onStar
     <>
       <div className="lesson-intro">
         <div className="lesson-intro-art">
-          <img src={lessonArt(lesson.slug, lesson.unit)} alt="" width="200" height="200" />
+          <LessonArtwork lesson={lesson} size={200} />
         </div>
         <div className="lesson-intro-body">
           <span className="lesson-pill">{t('meta.stepsAbout', { count, minutes: lesson.minutes })}</span>

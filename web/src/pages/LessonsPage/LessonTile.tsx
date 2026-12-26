@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { lessonArt } from '../../lib/art';
+import { LessonArtwork } from '../../components/LessonArtwork';
 import { lessonPath } from '../../lib/routes';
 import type { LessonCard } from '../../types';
 
@@ -12,7 +12,7 @@ export function LessonTile({ lesson, first, resume }: { lesson: LessonCard; firs
   const progress = lesson.completed ? 1 : lesson.steps ? lesson.step / lesson.steps : 0;
   return (
     <Link className={`lesson-card lesson-tile${lesson.completed ? ' completed' : ''}`} to={lessonPath(lesson.slug, resume && started ? lesson.step : undefined)}>
-      <img className="card-art" src={lessonArt(lesson.slug, lesson.unit)} alt="" width="72" height="72" loading="lazy" />
+      <LessonArtwork className="card-art" lesson={lesson} size={72} lazy />
       <span className="lesson-meta">{lesson.unit ? `${lesson.unitTitle ?? lesson.unit} · ` : ''}{t('meta.minutes', { count: lesson.minutes })} · {t('meta.steps', { count: lesson.steps })}{lesson.video ? ` · ${t('tile.video')}` : ''}</span>
       <h3>{lesson.title}</h3>
       <p>{lesson.summary}</p>

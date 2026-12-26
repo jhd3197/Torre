@@ -1,5 +1,6 @@
 // Settings on a phone (Torre Mobile Settings): a list of sections in four groups, each with an icon and
 // what it is set to now, and a page per section with the same rows as on a desk, laid out for a thumb.
+import { visibleSection } from './search';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -92,7 +93,7 @@ export function PhoneSettingsHome({ search, results }: { search: ReactNode; resu
         <section key={group} className="phone-settings-group" aria-label={t(`phone.groups.${group}`)}>
           <h2>{t(`phone.groups.${group}`)}</h2>
           <ul className="phone-settings-list">
-            {ids.map(id => (
+            {ids.filter(visibleSection).map(id => (
               <li key={id}>
                 <Link to={settingsPath(id)}>
                   <Tile id={id} />

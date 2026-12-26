@@ -24,7 +24,7 @@ import { DataSection } from './settings/DataSection';
 import { SidebarSection } from './settings/SidebarSection';
 import { AboutSection } from './settings/AboutSection';
 import { AiSection } from './settings/AiSection';
-import { searchSettings, SETTINGS_SECTIONS, type SearchHit, type SectionId } from './settings/search';
+import { searchSettings, visibleSection, SETTINGS_SECTIONS, type SearchHit, type SectionId } from './settings/search';
 import { isPhoneSection, PhoneSettingsHome, PhoneSettingsSection } from './settings/PhoneSettings';
 import { usePhone } from '../hooks/usePhone';
 
@@ -69,7 +69,7 @@ export function SettingsPage() {
     const row = document.getElementById(hash.slice(1));
     if (!row) return;
     row.scrollIntoView?.({ block: 'center', behavior: motionReduced() ? 'auto' : 'smooth' });
-    row.querySelector<HTMLElement>('input, select, button:not(.settings-info)')?.focus({ preventScroll: true });
+    row.querySelector<HTMLElement>('input, select, summary, button:not(.settings-info)')?.focus({ preventScroll: true });
     row.classList.add('settings-found');
     const timer = setTimeout(() => row.classList.remove('settings-found'), FOUND_MS);
     return () => { clearTimeout(timer); row.classList.remove('settings-found'); };
@@ -80,6 +80,8 @@ export function SettingsPage() {
   if (!param && legacy) return <Navigate to={settingsPath(legacy)} replace />;
   if (param !== undefined && !isSection(param)) return <Navigate to={settingsPath(sectionFor(param) ?? undefined)} replace />;
   const section: SectionId = param ?? SETTINGS_SECTIONS[0];
+
+  if (!visibleSection(section)) return <Navigate to={settingsPath('analysis')} replace />;
 
   // A phone opens on the list of sections, and each section is a page of its own.
   if (phone) {
@@ -109,7 +111,7 @@ export function SettingsPage() {
           onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }} />
       </div>
       <nav className="settings-index" aria-label={t('index')}>
-        {SETTINGS_SECTIONS.map(id => (
+        {SETTINGS_SECTIONS.filter(visibleSection).map(id => (
           <Link key={id} to={settingsPath(id)} aria-current={!query && id === section ? 'page' : undefined}
             onClick={() => setQuery('')}>{t(`${id}.title`)}</Link>
         ))}

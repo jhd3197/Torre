@@ -58,6 +58,7 @@
       "id": "quiz",
       "kind": "choose",
       "title": "Check yourself",
+      "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 5 8",
       "question": "What is the main idea of the Colle setup?",
       "options": [
         { "text": "Prepare the pawn push from e3 to e4", "correct": true, "why": "Yes. The knight on d2 and the bishop on d3 both support e4, and the push opens the centre for your pieces." },

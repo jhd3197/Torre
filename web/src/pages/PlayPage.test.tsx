@@ -32,6 +32,7 @@ test('starting a Stockfish game defaults to level one, with a practice alternati
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ moves: [], playerColor: 'black', level: 1, result: null });
   expect(loadPlay()?.botId).toBeUndefined();
+  await waitFor(() => expect(document.querySelector('.top-player .player-avatar img')).toHaveAttribute('src', 'art/engines/sf18.webp'));
 });
 
 test('a new player sees an untimed beginner choice without a fictional rating', async () => {
@@ -180,9 +181,38 @@ test('resigning ends the game and shows its stars', async () => {
   fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
   expect(await screen.findByRole('heading', { name: 'You resigned' })).toBeInTheDocument();
+  expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/pieces/white-resigned.webp');
   expect(screen.getByRole('img', { name: '0 of 3 stars' })).toBeInTheDocument();
   expect(loadPlay()).toMatchObject({ resigned: true, result: '0-1', rewarded: true });
   expect(screen.queryByText('How did this bot feel?')).toBeNull();
+});
+
+test('a draw gets two upright kings and one relieved coach', async () => {
+  const server = serveMoves();
+  server.on('api/position', () => ({ ...boardAfter(['e6b6'], []),
+    fen: 'k7/2K5/1Q6/8/8/8/8/8 b - - 1 1', pieces: { a8: 'k', c7: 'K', b6: 'Q' }, result: '1/2-1/2', termination: 'stalemate' }));
+  savePlay({ initialFen: 'k7/2K5/4Q3/8/8/8/8/8 w - - 0 1', moves: [{ uci: 'e6b6', san: 'Qb6' }],
+    playerColor: 'white', level: 4, result: '1/2-1/2' });
+  renderAt('/play');
+  await screen.findByRole('heading', { name: 'A draw. Well held.' });
+  expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/badges/endgame-color.webp');
+  expect(document.querySelectorAll('.result-card img[src="art/mascot/relieved.webp"]')).toHaveLength(1);
+  expect(screen.getByText(/Stalemate: the side/)).toBeInTheDocument();
+});
+
+test.each(['white', 'black'] as const)('mate shows the final position and checked king from the %s side', async playerColor => {
+  const server = serveMoves();
+  const moves = ['f2f3', 'e7e5', 'g2g4', 'd8h4'].map((uci, i) => ({ uci, san: ['f3', 'e5', 'g4', 'Qh4#'][i] }));
+  server.on('api/position', () => ({ ...boardAfter(moves.map(m => m.uci), []),
+    fen: 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3', result: '0-1', termination: 'checkmate', check: 'e1' }));
+  savePlay({ initialFen: START, moves, playerColor, level: 4, result: '0-1' });
+  renderAt('/play');
+  await screen.findByText('Checkmate · Qh4#');
+  const squares = document.querySelectorAll('.result-mate .insight-board > span');
+  expect(squares).toHaveLength(64);
+  expect(squares[playerColor === 'white' ? 60 : 3]).toHaveAttribute('data-highlight');
+  expect(squares[playerColor === 'white' ? 39 : 24].querySelector('img')).toHaveAttribute('src', 'art/pieces/staunton/bQ.webp');
+  expect(document.querySelector('.result-card img[src*="resigned"]')).toBeNull();
 });
 
 test('a won game awards three stars once and keeps the best per bot', async () => {

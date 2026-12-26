@@ -1,5 +1,10 @@
 <p align="center">
-  <a href="https://torre.sh"><img src="docs/screenshots/torre.jpg" width="100%" alt="Torre. Learn from your games." /></a>
+  <a href="https://torre.sh">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/torre-hero.jpg" />
+      <img src="docs/screenshots/torre-hero.gif" width="100%" alt="Torre. Learn from your games. Review a queen sacrifice and find checkmate in two moves." />
+    </picture>
+  </a>
 </p>
 
 <h1 align="center">Torre</h1>
@@ -405,7 +410,7 @@ Without PowerShell, the same steps by hand:
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 npm --prefix web ci && npm --prefix web run build
-# the images: unzip https://torre.sh/downloads/art/art-built-2026-10-06.zip into web/public/
+# the images: unzip https://github.com/jhd3197/Torre/releases/download/art-2026-12-25/art-built.zip into web/public/
 .venv/bin/python -m torre.games.download_masters
 .venv/bin/python -m torre.server.studio --open-browser
 ```
@@ -545,6 +550,12 @@ scripts and `dev.ps1` remain available for existing workflows.
 
 </details>
 
+## Support Torre
+
+Torre is free and open source. If you’d like to help with new lessons and game reviews,
+you can [sponsor Torre on GitHub](https://github.com/sponsors/jhd3197?metadata_project=torre&metadata_source=readme)
+or [buy the rook a coffee](https://buymeacoffee.com/jhd3197). You’ll also find both links in **Settings → About**.
+
 ## Contributing
 
 See the [contributor guide](CONTRIBUTING.md) for the development workflow. Open pull requests against `dev`.
@@ -634,6 +645,16 @@ PyPI and GitHub releases succeed. It uses the workflow's GitHub token. To retry 
 release image without bumping the package version, run the **Publish Docker image**
 workflow with that release's version number. The workflow checks that the image is
 publicly readable after publishing.
+
+The downloadable app includes 245 permanent opponents across six destinations,
+the regulars and themed collections. Seasonal events are also available. For
+more countries, [sign in to the web studio](https://torre.sh/play/bots).
+Local progress stays on your device.
+
+`web/bot-art.json` lists the approved portrait paths and SHA-256 digests.
+The art importer and production build skip extra portraits in older downloads.
+Run `node web/scripts/bot-art.mjs check` before packaging artwork. Review any
+new or changed portrait before updating the manifest.
 
 `art-built.zip` contains the public images used by the app. Original source
 sheets stay in the private art pipeline. `./dev.ps1 art publish built` updates

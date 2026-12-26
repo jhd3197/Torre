@@ -49,6 +49,7 @@
       "id": "promotion-quiz",
       "kind": "choose",
       "title": "Quick check",
+      "fen": "4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
       "question": "Your pawn reaches the last rank. Which of these can it NOT become?",
       "options": [
         { "text": "A king", "correct": true, "why": "Each side has exactly one king. A pawn may become a queen, rook, bishop or knight." },

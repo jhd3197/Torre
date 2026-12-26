@@ -10,6 +10,9 @@ describe('Coach hub', () => {
     expect(Array.from(centers, link => link.getAttribute('href'))).toEqual([
       '/lessons', '/puzzles', '/train', '/openings', '/endgames', '/story',
     ]);
+    expect(document.querySelector('.coach-center[href="/train"] img')).toHaveAttribute('src', 'art/topics/mistakes.webp');
+    expect(document.querySelector('.coach-center[href="/openings"] img')).toHaveAttribute('src', 'art/topics/opening.webp');
+    expect(document.querySelector('.coach-center[href="/endgames"] img')).toHaveAttribute('src', 'art/topics/endgame.webp');
     fireEvent.click(screen.getByRole('button', { name: 'Stats' }));
     await waitFor(() => expect(location().pathname).toBe('/coach/progress'));
     fireEvent.click(screen.getByRole('button', { name: 'Your plan' }));

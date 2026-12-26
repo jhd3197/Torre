@@ -35,6 +35,8 @@ export interface ChessBoardProps {
   highlight?: string[];
   /** Arrows and circles that come with the position, such as a lesson's. */
   annotations?: LessonMark[];
+  /** Optional guidance drawn inside each square, behind the piece. */
+  squareOverlay?: (square: string) => ReactNode;
   evalBar?: ReactNode;
   /** The review's grade for the move that landed on a square, shown as a badge on it. */
   gradeMark?: { square: string; grade: Grade; onReview?: () => void } | null;
@@ -49,7 +51,7 @@ const ARROW_TRIM = 28;
 type Input = 'tap' | 'keyboard' | { landing: string };
 
 export function ChessBoard({ board, flipped, planning, lastMove, placing, movable, onMove, busy = false, bestMove, nextMove,
-  highlight = [], annotations = [], evalBar, gradeMark, flash = null, hidePieces = false }: ChessBoardProps) {
+  highlight = [], annotations = [], squareOverlay, evalBar, gradeMark, flash = null, hidePieces = false }: ChessBoardProps) {
   const toast = useToast();
   const choosePromotion = usePromotion();
   const { t } = useTranslation('board');
@@ -265,6 +267,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
                 {...(movable && squareFocus(square, i))} aria-pressed={marked === square} draggable={false}
                 data-castle={castle ? (board.castles?.find(c => c.uci === castle)?.kingTo[0] ?? castle[2]) === 'c' ? 'O-O-O' : 'O-O' : undefined}
                 data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : undefined}>
+                {squareOverlay?.(square)}
                 {piece && <img src={pieceSrc(piece, pieceSet)} alt="" draggable={false} />}
                 {gradeMark?.square === square && (
                   <img key={`${gradeMark.grade}-${board.fen}`} className={`grade-mark grade-${gradeMark.grade}`} src={gradeIcon(gradeMark.grade)} alt="" draggable={false}
@@ -294,7 +297,8 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
               const a = center(mark.from, flipped);
               return mark.from === mark.to
                 ? <circle key={`${mark.from}-circle`} className="lesson-circle" cx={a.x} cy={a.y} r={39} />
-                : <path key={`${mark.from}-${mark.to}`} className="lesson-arrow" d={arrowPath(board, mark.from, mark.to, flipped, ARROW_TRIM)} markerEnd="url(#lesson-arrowhead)" />;
+                : <path key={`${mark.from}-${mark.to}`} className="lesson-arrow" data-from-piece={board.pieces[mark.from] || undefined}
+                    d={arrowPath(board, mark.from, mark.to, flipped, ARROW_TRIM)} markerEnd="url(#lesson-arrowhead)" />;
             })}
           </g>
           <g id="planning-marks">
