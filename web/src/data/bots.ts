@@ -8,7 +8,7 @@ import { CHARACTER_ROWS, DIASPORA_ROWS, SEASON_ROWS } from './characters';
 import { translatable, translatableRecord } from '../i18n/content';
 import { HISTORY_NAMES, historyArt } from '../lib/art';
 import { byHistory, legendFigure } from './legends';
-import type { EngineInfo, EngineModel, MasterInfo } from '../types';
+import type { ArenaPlayer, EngineInfo, EngineModel, MasterInfo } from '../types';
 
 export type BotCategory = 'everyday' | 'week' | 'legends' | 'engines' | 'more' | 'yours' | 'seasonal';
 
@@ -118,13 +118,13 @@ const character = ([avatar, name, elo, kind, desc, tags, style, hello, win, lose
 } as Bot, `bots.${slug(name).replace(/\./g, '_')}`, BOT_TEXT);
 /** Each character bot's avatar key, by bot id: where its outfits live. */
 const KEY_OF = new Map(CHARACTER_ROWS.map(row => [slug(row[1]), row[0]]));
-/**
- * The Venezuelan who closes each country's collection, by country. All are built, so their text is
- * always registered for translation; only those with a figurine join.
- */
-const DIASPORA = new Map(DIASPORA_ROWS.map(([country, row]) => [country, character(row), BOT_FIGURES.has(row[0])] as const)
-  .filter(([, , made]) => made).map(([country, bot]) => [country, bot]));
-const CHARACTERS: Bot[] = [...CHARACTER_ROWS.map(character), ...DIASPORA.values()];
+// Register everyone's text, but only show neighbours with a finished figure.
+const DIASPORA = new Map<string, Bot[]>();
+for (const [country, row] of DIASPORA_ROWS) {
+  const bot = character(row);
+  if (BOT_FIGURES.has(row[0])) DIASPORA.set(country, [...(DIASPORA.get(country) ?? []), bot]);
+}
+const CHARACTERS: Bot[] = [...CHARACTER_ROWS.map(character), ...Array.from(DIASPORA.values()).flat()];
 
 /**
  * Festival bots: a festival's own characters come out during its window each year (art/prompts/bots.md),
@@ -216,10 +216,11 @@ export const weekIndex = (now = Date.now()) => Math.max(0, Math.floor((now - WEE
 
 const byName = new Map(CHARACTERS.map(bot => [bot.name, bot]));
 const named = (names: string[]) => names.map(name => byName.get(name)).filter((bot): bot is Bot => !!bot);
-/** A country's collection: its sheet by rating, then the Venezuelan who made a home there. */
+/** A country's collection: its sheet by rating, then the Venezuelans who made a home there. */
 const ofSheet = (sheet: string) => [...CHARACTERS.filter(bot => bot.avatar?.match(/\/([\w-]+)-\d+\.webp$/)?.[1] === sheet)
-  .sort((a, b) => a.elo - b.elo), ...(DIASPORA.has(sheet) ? [DIASPORA.get(sheet)!] : [])];
+  .sort((a, b) => a.elo - b.elo), ...(DIASPORA.get(sheet) ?? [])];
 
+export const moreCountriesUrl = COLLECTIONS.moreCountriesUrl;
 export const COLLECTION_TITLES: Record<string, string> = translatableRecord(Object.fromEntries(
   [...COLLECTIONS.weekly, ...COLLECTIONS.countries].map(group => [group.id, group.title])), 'botCollections');
 
@@ -234,11 +235,11 @@ export function weeklyCollections(now = Date.now()) {
   ];
 }
 
-/** Every character collection: the themed groups and the countries (each closed by its Venezuelan neighbour). */
+/** Every character collection: the themed groups and the countries (each closed by its Venezuelan neighbours). */
 export function characterCollections() {
   return {
     themes: COLLECTIONS.weekly.map(group => ({ id: group.id, title: COLLECTION_TITLES[group.id], bots: named(group.bots).sort(byElo) })),
-    countries: COLLECTIONS.countries.map(country => ({ id: country.id, title: COLLECTION_TITLES[country.id], bots: ofSheet(country.id), neighbour: DIASPORA.get(country.id) })),
+    countries: COLLECTIONS.countries.map(country => ({ id: country.id, title: COLLECTION_TITLES[country.id], bots: ofSheet(country.id), neighbours: DIASPORA.get(country.id) ?? [] })),
   };
 }
 
@@ -331,6 +332,16 @@ export function engineFigure(engineId: string, modelId?: string | null): string 
   if (modelId?.startsWith('maia')) return 'art/engines/maia.webp';
   return ({ stockfish: 'art/engines/sf18.webp', lc0: 'art/engines/leela.webp', random: 'art/engines/random.webp' } as Record<string, string>)[engineId]
     ?? robotFor(`engine-${engineId}`);
+}
+
+/** The same provider robot from the picker through the match and replay. */
+export const aiFigure = (model: string) => engineFigure(`ai-${model.split('/')[0]}`);
+
+/** A master uses an engine after the opening. Never substitute that engine's face for the master. */
+export function arenaFigure(player: ArenaPlayer): string | undefined {
+  if (player.ai) return aiFigure(player.ai.model);
+  if (player.masterId) return legendArt(player.masterId);
+  return player.engineId ? engineFigure(player.engineId, player.modelId) : undefined;
 }
 
 /**

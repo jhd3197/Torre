@@ -69,6 +69,8 @@
       "id": "habit",
       "kind": "choose",
       "title": "The habit",
+      "fen": "r4rk1/ppq2ppp/2n5/8/6b1/2N5/PPP2PPP/R1BQ1RK1 w - - 0 12",
+      "marks": [["g4"], ["d1"]],
       "question": "A black bishop attacks your queen. What should you check first?",
       "options": [
         { "text": "Whether the bishop is defended, because if not you can simply take it", "correct": true, "why": "An attacker that is loose is a gift. Always look for a capture before you retreat." },

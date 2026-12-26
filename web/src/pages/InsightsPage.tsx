@@ -1,4 +1,5 @@
 // /insights/:section — overview, openings, learn and blunders from your archive.
+import { isHosted } from '../lib/studio';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +12,7 @@ import { MiniBoard } from '../components/MiniBoard';
 import { gamePath, insightSections, lessonPath, mistakesPath, type InsightSection } from '../lib/routes';
 import { useInsights } from '../state/AppData';
 import type { InsightsData } from '../types';
-import { INSIGHT_ART, openingArt, openingKey } from '../lib/art';
+import { INSIGHT_ART, openingArt, openingFamilyArt, openingKey } from '../lib/art';
 import { OpeningStory } from '../components/OpeningStory';
 import { CoachStats } from '../components/CoachStats';
 import { storyFor } from '../data/openings';
@@ -51,11 +52,12 @@ export function InsightsPage({ basePath = '/insights' }: { basePath?: string }) 
   let body;
   if (insightsError) body = <p id="insights-status" role="status">{insightsError} <button type="button" className="text-button" onClick={retry}>{t('status.retry')}</button></p>;
   else if (insights === undefined) body = <div id="insights-status" className="insights-waiting" role="status"><Mascot pose="calculating" size={120} /><p>{t('status.loading')}</p></div>;
-  else if (insights === null) body = <p id="insights-status" role="status">{t('status.empty')}</p>;
+  else if (insights === null) body = <p id="insights-status" role="status">{t('status.empty')} {isHosted() && <Link className="button primary" to="/import">{t('status.import')}</Link>}</p>;
   else body = <div id="insights-content">{{ overview: inCoach ? <CoachStats data={insights} /> : <Overview data={insights} />, openings: <Openings data={insights} />, learn: <Learn data={insights} />, blunders: <Blunders data={insights} /> }[current]}</div>;
 
   return (
     <section id="insights" className="insights" aria-label={t('label')}>
+      {isHosted() && basePath.startsWith('/coach') && <h2 className="studio-games-heading">{t('gameStats')}</h2>}
       <div className="insights-toolbar">
         <nav aria-label={t('sectionsLabel')}>
           {insightSections.map(key => (
@@ -239,13 +241,16 @@ function Openings({ data }: { data: InsightsData }) {
         </select>
       </label>}
       <div className="opening-list">
-        {rows.length ? rows.map(o => (
-          <details className="insight-opening" key={keyOf(o)} open={selected === keyOf(o)}
+        {rows.length ? rows.map(o => {
+          const family = openingKey(o.name, o.eco);
+          const story = storyFor(family);
+          const name = openingName(o.name);
+          return <details className="insight-opening" key={keyOf(o)} open={selected === keyOf(o)}
             ref={selected === keyOf(o) ? opened : undefined}>
             <summary onClick={event => { event.preventDefault(); update('opening', selected === keyOf(o) ? '' : keyOf(o)); }}>
-              <img className="opening-art" src={openingArt(o.name, o.eco)} alt="" width="52" height="52" loading="lazy" />
+              <img className="opening-art" src={openingFamilyArt(family)} alt="" width="52" height="52" loading="lazy" />
               <span className="eco-tag">{o.eco}</span>
-              <span className="opening-name">{openingName(o.name)}<small>{t('openings.colorGames', { color: o.color === 'black' || o.color === 'white' ? t(`colors.${o.color}`) : o.color, count: o.games })}</small></span>
+              <span className="opening-name">{name}<small>{t('openings.colorGames', { color: o.color === 'black' || o.color === 'white' ? t(`colors.${o.color}`) : o.color, count: o.games })}</small></span>
               <span className="opening-rate">{o.winrate}%<small>{t('openings.winRate')}</small></span>
               <span className="opening-wdl" aria-label={t('openings.wdl', { w: o.w, d: o.d, l: o.l })}>
                 <i style={{ width: `${o.w / o.games * 100}%` }} /><i style={{ width: `${o.d / o.games * 100}%` }} /><i style={{ width: `${o.l / o.games * 100}%` }} />
@@ -260,9 +265,9 @@ function Openings({ data }: { data: InsightsData }) {
                 {o.recent.map(r => <div className="insight-recent" key={r.id}><span>{r.opp}<small>{r.date} · {resultWord(r.result, t)}</small></span><GameLink id={r.id} /></div>)}
               </div>
             </div>
-            {storyFor(openingKey(o.name, o.eco)) && <OpeningStory story={storyFor(openingKey(o.name, o.eco))!} titled={false} />}
-          </details>
-        )) : <Empty text={t('openings.empty')} />}
+            {story && <OpeningStory story={story} titled={story.name !== name} />}
+          </details>;
+        }) : <Empty text={t('openings.empty')} />}
       </div>
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.recurring} />{t('recurring.title')}</h2>
         <div className="insight-position-grid">

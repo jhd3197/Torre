@@ -1,5 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
+import goldStar from '../assets/star-gold.webp';
 
 const endpoint = 'auth/bot-leaderboard';
 const preferences = 'auth/leaderboard-profile';
@@ -81,16 +82,17 @@ test('gamer tag is optional, validated, searchable and reversible', async () => 
   expect(calls().at(-1)).toMatchObject({ tag: null });
 });
 
-test('Story and puzzle scores require separate permission, count shared zeros and exclude private rows', async () => {
+test('lesson stars and puzzle scores require separate permission, count shared zeros and exclude private rows', async () => {
   const calls = leaderboard();
   renderAt('/leaderboard?metric=stars');
   await screen.findByText('Amber King 1234');
-  expect(button('Story')).toHaveAttribute('aria-pressed', 'true');
+  expect(button('Lesson stars')).toHaveAttribute('aria-pressed', 'true');
+  expect(button('Lesson stars').querySelector('img')).toHaveAttribute('src', goldStar);
   expect(screen.queryByText('ChessPal')).toBeNull();
   await edit('Join');
   click('Join leaderboard');
-  await edit('Share puzzle totals and Story stars');
-  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
+  await edit('Share puzzle totals and lesson stars');
+  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and lesson stars' }));
   click('Save');
   await screen.findByText('You');
   expect(calls().at(-1)).toMatchObject({ shareProgress: true });
@@ -102,7 +104,7 @@ test('Story and puzzle scores require separate permission, count shared zeros an
   expect(mine().lastChild).toHaveTextContent('0');
   expect(screen.queryByText('ChessPal')).toBeNull();
   await edit();
-  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and Story stars' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Share puzzle totals and lesson stars' }));
   click('Save');
   await screen.findByRole('link', { name: 'Edit profile' });
   expect(screen.queryByText('You')).toBeNull();

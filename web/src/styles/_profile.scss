@@ -174,6 +174,7 @@ $panel-radius: 22px;
 }
 .profile-progress-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
@@ -194,6 +195,9 @@ $panel-radius: 22px;
   font: 900 #{$fs-xl} $font-sans;
 }
 .profile-xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-left: auto;
   font: 500 #{$fs-sm} $font-mono;
   color: $moss-700;

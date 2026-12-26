@@ -1,4 +1,5 @@
 // /play — your game against a bot. It is saved in this browser after every move.
+import { isHosted } from '../lib/studio';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,12 +8,14 @@ import { primeMoveSound } from '../hooks/useSounds';
 import { usePhone } from '../hooks/usePhone';
 import { TopbarSlot, MoreMenu } from '../components/TopbarSlot';
 import { BoardWorkspace } from '../components/BoardWorkspace';
+import { MiniBoard } from '../components/MiniBoard';
 import { BotDifficultyVote } from '../components/bots/BotDifficultyVote';
 import { Dialog } from '../components/Dialog';
 import { brandIcon, Mascot, Stars } from '../components/Reward';
-import { botById, inCostume, legendBots, mergeEngineBots, type Bot } from '../data/bots';
+import { botById, botPicture, engineFigure, inCostume, legendBots, mergeEngineBots, type Bot } from '../data/bots';
 import { useMasters } from '../hooks/useMasters';
 import { figureSrc } from '../lib/pieces';
+import { sanText } from '../lib/notation';
 import { botMove, coachCheck, playMove, type MoveJudgement } from '../hooks/useChess';
 import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
@@ -345,11 +348,13 @@ export function PlayPage() {
 
   const you = insights?.user || t('common:player');
   const botName = opponentName;
+  // Level-based Stockfish saves intentionally omit botId so each level keeps its own stars.
+  const portrait = bot ? botPicture(bot) : !game.botId && !game.masterId ? engineFigure(game.engineId ?? 'stockfish', game.modelId) : undefined;
   if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor
     ? { name: <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
-    : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: bot?.avatar ?? bot?.portrait };
+    : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: portrait };
   const yourTurn = !result && atLive && turn === game.playerColor && !busy;
 
   // In a phone game give the bot the floor when it has something to say.
@@ -427,7 +432,7 @@ export function PlayPage() {
         phoneTalk={game.coached ? undefined : botLine && atLive && !result
           ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
-          <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
+          <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
             <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
         )}</div>}
         phoneActions={phoneActions}
@@ -475,7 +480,7 @@ export function PlayPage() {
         panelBottom={(engineError || !engineAvailable) ? (
           <div className="coach-note"><div>
             <strong id="note-title">{t('game.engineUnavailable')}</strong>
-            <p id="note-body">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t('game.installStockfish')}
+            <p id="note-body">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
               <button type="button" className="text-button icon-text" onClick={() => setEngineError(false)}><img src="art/ui3d/retry.webp" alt="" width="18" height="18" />{t('game.retry')}</button></p>
           </div></div>
         ) : undefined} />
@@ -483,7 +488,7 @@ export function PlayPage() {
         <ResultDialog open={resultOpen} askDifficulty={voteFor === game.gameId}
           onClose={() => { setResultOpen(false); setVoteFor(null); }} game={game} result={result} bot={bot} botName={botName}
           onReview={setPoint} unlocked={unlocked} rival={rival}
-          termination={game.resigned ? null : live?.termination ?? null}
+          finalBoard={game.resigned ? null : live} flipped={flipped}
           improved={improved} kept={kept} gains={gains} onRematch={rematch} onRetry={retryFrom} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')}
           share={savedId ? <ShareButton sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
             text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton> : undefined}
@@ -507,9 +512,9 @@ function OpponentCard({ bot, elo, mode, welcome }: { bot: Bot; elo?: number; mod
   );
 }
 
-function ResultDialog({ open, askDifficulty, onClose, game, result, bot, botName, termination, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, onReview, rival, unlocked }: {
+function ResultDialog({ open, askDifficulty, onClose, game, result, bot, botName, finalBoard, flipped, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, onReview, rival, unlocked }: {
   onReview: (point: ReviewPoint | Moment) => void; rival: string | null; unlocked: RivalMode | null;
-  open: boolean; askDifficulty: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; termination: string | null;
+  open: boolean; askDifficulty: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; finalBoard: BoardState | null; flipped: boolean;
   improved: boolean; kept: { event: string; count: number; need: number; crest: boolean } | null; gains: AwardGain[]; onRetry: (fen: string) => void; onCopyPgn: () => void;
   onRematch: () => void; onLobby: () => void; review: { to: string; state: { returnTo: string; botName: string } } | null;
   /** Sharing the game, once it is saved. */
@@ -519,6 +524,8 @@ function ResultDialog({ open, askDifficulty, onClose, game, result, bot, botName
   const { t: story } = useTranslation('story');
   const isBoss = !game.event && !game.coached && STORY_CHAPTERS.some(c => c.bossBotId === game.botId);
   const outcome = outcomeFor(result, game.playerColor);
+  const termination = finalBoard?.termination;
+  const lastMove = game.moves.at(-1);
   const goals = starGoals(result, game.playerColor, yourMoveCount(game));
   const stars = starCount(goals);
   const title = outcome === 'win' ? t('result.won') : outcome === 'draw' ? t('result.draw') : game.resigned ? t('result.resigned') : t('result.botWon', { name: botName });
@@ -531,11 +538,18 @@ function ResultDialog({ open, askDifficulty, onClose, game, result, bot, botName
     : { pose: 'hug' as const, line: t('result.coachLoss') };
   return (
     <Dialog id="result-dialog" open={open} onClose={onClose}>
-      <div className="result-card" data-outcome={outcome}>
+      <div className="result-card" data-outcome={outcome} data-story-boss={isBoss || undefined}>
         <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}>×</button>
-        {outcome === 'draw'
-          ? <Mascot pose="relieved" size={132} />
-          : <img className={`result-figure${outcome === 'win' ? ' winner' : ''}`} src={figureSrc(game.playerColor, outcome === 'win' ? 'winner' : 'resigned')} alt="" width="132" height="132" />}
+        {finalBoard?.termination === 'checkmate' ? (
+          <figure className="result-mate">
+            <MiniBoard fen={finalBoard.fen} flipped={flipped} highlight={finalBoard.check ?? undefined} />
+            <figcaption>{t('arena:endings.checkmate')}{lastMove && ` · ${sanText(lastMove.san)}`}</figcaption>
+          </figure>
+        ) : outcome === 'draw' ? (
+          <img className="result-figure" src="art/badges/endgame-color.webp" alt="" width="132" height="132" />
+        ) : (
+          <img className={`result-figure${outcome === 'win' ? ' winner' : ''}`} src={figureSrc(game.playerColor, outcome === 'win' ? 'winner' : game.resigned ? 'resigned' : 'king')} alt="" width="132" height="132" />
+        )}
         <h2>{title}</h2>
         {open && askDifficulty && <BotDifficultyVote game={game} />}
         {open && <MomentButton game={game} onOpen={onReview} />}
@@ -581,7 +595,7 @@ function ResultDialog({ open, askDifficulty, onClose, game, result, bot, botName
         )}
         <div className="result-actions">
           <button type="button" className="button primary" onClick={onRematch}>{t('result.rematch')}</button>
-          {isBoss && <Link className="button" to="/story" onClick={onClose}>{story('page.return')}</Link>}
+          {isBoss && <Link className="button result-story" to="/story" onClick={onClose}>{story('page.return')}</Link>}
           {review && <Link className="button" {...review} onClick={onClose}>{t('result.review')}</Link>}
           <button type="button" className="button" onClick={onCopyPgn}>{t('game.copyPgn')}</button>
           {share}

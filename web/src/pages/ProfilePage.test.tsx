@@ -2,6 +2,7 @@
 // and the doorway cards.
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
+import xpToken from '../assets/xp-token.webp';
 
 const PROFILE = { xp: 240, level: 3, xpIntoLevel: 40, xpForLevel: 300, streak: { count: 4, doneToday: false, goal: 30, xpToday: 12 } };
 
@@ -46,6 +47,7 @@ describe('Profile', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'jhd3197' })).toBeInTheDocument();
     expect(screen.getByText('3 games in your archive')).toBeInTheDocument();
     expect(screen.getByText('Level 3')).toBeInTheDocument();
+    expect(screen.getByText('240 XP').querySelector('img')).toHaveAttribute('src', xpToken);
     expect(screen.getByText('40 of 300 XP to level 4')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Progress to the next level' })).toHaveAttribute('aria-valuenow', '40');
     expect(screen.getByText('4-day streak')).toBeInTheDocument();
@@ -123,5 +125,6 @@ describe('Profile', () => {
       [/Lesson library/, '/lessons'], [/Train & review/, '/train'], [/Settings/, '/settings'],
     ];
     for (const [name, href] of cards) expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    expect(screen.getByRole('link', { name: /Lesson library/ }).querySelector('img')).toHaveAttribute('src', 'art/progress/study.webp');
   });
 });

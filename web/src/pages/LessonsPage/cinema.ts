@@ -12,6 +12,8 @@ export interface Cinema {
   autoplay: boolean;
   pause?: () => void;
   speaking: boolean;
+  /** The square most recently named in the current spoken line. */
+  spokenSquare?: string;
   speak: (request: Narration | null, onEnd?: () => void) => void;
   stop: () => void;
 }

@@ -9,6 +9,7 @@ import { ChessBoard } from '../components/ChessBoard';
 import { usePosition } from '../hooks/useChess';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
+import { openingFamilyArt } from '../lib/art';
 import { openingName } from '../lib/openingNames';
 import { START_FEN, relativeTime } from '../lib/format';
 import { useToast } from '../state/AppData';
@@ -237,7 +238,10 @@ function OpeningFinder({ choose }: { choose: (story: OpeningStory, side: Color) 
     </div>
     <p className="train-detail" role="status">{t(matches.length ? 'choose' : 'noMatch')}</p>
     {matches.map(([key, story]) => <div className="practice-tools opening-row" key={key}>
-      <div><strong>{story.name}</strong><p className="train-detail">{sanText(story.moves)}</p></div>
+      <div className="opening-family">
+        <img src={openingFamilyArt(key)} alt="" width="42" height="42" loading="lazy" />
+        <div><strong>{story.name}</strong><p className="train-detail">{sanText(story.moves)}</p></div>
+      </div>
       {(['white', 'black'] as const).map(side => <button type="button" key={side}
         disabled={side === 'black' && movesOnly(story.moves).length === 1}
         aria-label={story.name + ' · ' + t('practice', { color: t(`color.${side}`) })}

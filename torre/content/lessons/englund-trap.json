@@ -101,15 +101,18 @@
       "options": [
         {
           "text": "Bishop to c3, attacking the queen",
+          "move": "d2c3",
           "why": "That is exactly the move that walks into the pin."
         },
         {
           "text": "Knight to c3, developing and getting ready to trap the queen with the rook",
+          "move": "b1c3",
           "why": "Right. The knight develops safely, and rook to b1 next can chase or trap the greedy queen.",
           "correct": true
         },
         {
           "text": "Pawn to e4, grabbing space",
+          "move": "e2e4",
           "why": "The rook on a1 is still hanging, so queen takes a1 wins material."
         }
       ],

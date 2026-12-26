@@ -1,11 +1,13 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { StudioSlot } from '../components/StudioSlot';
+import { isHosted } from '../lib/studio';
+import { Link, useHref, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ModelMenu, useCoach } from '../components/CoachCard';
 import { CoachHome } from '../components/CoachHome';
 import { Segments } from '../components/Segments';
 import { useProfile } from '../hooks/useProfile';
-import { PROGRESS_ART, PAGE_ART } from '../lib/art';
+import { INSIGHT_ART, PAGE_ART } from '../lib/art';
 import { InsightsPage } from './InsightsPage';
 import { useInsights } from '../state/AppData';
 import '../styles/_practice-browser.scss';
@@ -22,20 +24,23 @@ const TABS: { mode: Mode; to: string }[] = [
 ];
 
 const CENTERS = [
-  { key: 'lessons', to: '/lessons', art: PROGRESS_ART.study },
-  { key: 'puzzles', to: '/puzzles', art: PROGRESS_ART.target },
-  { key: 'train', to: '/train', art: PROGRESS_ART.calendar },
-  { key: 'openings', to: '/openings', art: 'art/topics/opening.webp' },
-  { key: 'endgames', to: '/endgames', art: PROGRESS_ART.victory },
+  { key: 'lessons', to: '/lessons', art: PAGE_ART.Lessons },
+  { key: 'puzzles', to: '/puzzles', art: PAGE_ART.Puzzles },
+  { key: 'train', to: '/train', art: INSIGHT_ART.mistakes },
+  { key: 'openings', to: '/openings', art: PAGE_ART.Openings },
+  { key: 'endgames', to: '/endgames', art: PAGE_ART.Endgames },
   { key: 'story', to: '/story', art: PAGE_ART.Story },
 ] as const;
 
 export function CoachPage({ mode = 'plan' }: { mode?: Mode }) {
   const { t } = useTranslation('coach');
   useEffect(() => { document.body.dataset.page = 'coach'; }, []);
+  const { pathname, search } = useLocation();
+  const journal = isHosted() && mode === 'progress' && pathname === '/coach/progress' && !new URLSearchParams(search).has('grade');
   return <section className="coach-hub" data-view={mode} aria-label={t('hub.label')}>
     {mode === 'plan' ? <CoachPlan /> : <>
-      <CoachHead mode={mode} />
+      <CoachHead mode={mode} journal={journal} />
+      {journal && <StudioSlot name="progress" />}
       {mode === 'progress' ? <InsightsPage basePath="/coach/progress" />
         : <><ContinueLessons /><div className="coach-centers">{CENTERS.map(center => <Link className="coach-center" key={center.key} to={center.to}>
           <img src={center.art} alt="" width="76" height="76" />
@@ -60,17 +65,20 @@ function ContinueLessons() {
 }
 
 /** The tabs and a line on what this tab is for; the plan adds your level and the coach's model. */
-function CoachHead({ mode, children }: { mode: Mode; children?: ReactNode }) {
+function CoachHead({ mode, journal, children }: { mode: Mode; journal?: boolean; children?: ReactNode }) {
   const { t } = useTranslation('coach');
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const statsUrl = useHref({ pathname, search, hash: '#insights' });
   return <header className="coach-head">
     <div className="coach-head-main">
       <Segments className="bots-segments coach-tabs" role="group" aria-label={t('hub.navigation')}>
         {TABS.map(tab => <button key={tab.mode} type="button" aria-pressed={tab.mode === mode} className={tab.mode === mode ? 'selected' : ''}
-          onClick={() => navigate(tab.to)}>{t(`hub.${tab.mode}`)}</button>)}
+          onClick={() => navigate(tab.to)}>{t(isHosted() && tab.mode === 'progress' ? 'hub.journal' : `hub.${tab.mode}`)}</button>)}
       </Segments>
-      <h1>{t('hub.label')}</h1>
+      <h1>{t(!isHosted() || mode === 'plan' ? 'hub.label' : mode === 'learn' ? 'hub.learn' : 'hub.myProgress')}</h1>
       {mode === 'progress' ? <Coverage /> : <p>{t(`hub.${mode}Intro`)}</p>}
+      {journal && <a className="studio-stats-link" href={statsUrl}>{t('hub.seeStats')} ↓</a>}
     </div>
     {children && <div className="coach-head-side">{children}</div>}
   </header>;

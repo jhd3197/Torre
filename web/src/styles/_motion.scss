@@ -7,7 +7,7 @@
 // Feel: Torre's pieces are clay, so things click and land rather than float.
 // Leaving is always quicker than arriving (about 60% of the time).
 
-// ── Page changes (View Transitions, opted into by rail and door links) ──
+// ── Page changes (View Transitions on Home and Profile links) ──
 // The rail stays put; only the page area changes.
 .rail-shell {
   view-transition-name: rail;

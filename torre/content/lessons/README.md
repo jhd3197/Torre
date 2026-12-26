@@ -169,13 +169,20 @@ lesson's last `play` step, so make that one the exercise that proves the idea.
 
 A multiple-choice question, with an optional position. Exactly one option is
 `"correct": true`; `why` explains each choice once it is picked.
+Answers shuffle when the question opens, so avoid referring to a choice by
+its letter or position in the explanation.
 
 - Short answers ("Yes", "No", "2": six characters or fewer) sit side by side
   as big buttons and answer on the tap; longer ones are picked, then checked.
 - `reveal`: marks that appear on the board once the question is answered
   (the attacked square, the route, the escape squares).
-- **Pick the board**: give every option a `fen` and the options become small
-  boards to tap, with `text` as their label ("A", "B").
+- For a move question, give the step a shared `fen` and add a UCI `move` to each
+  option, such as `"move": "e6a6"` for "Queen to a6". Every move must be legal
+  from the same position. The board can then show the move the reader chose.
+- **Pick the board**: give every option a `fen` and omit the step's `fen` for small
+  boards to tap, with `text` as their label ("A", "B"). Include a starting `fen`
+  on the step to preview each option on the same full-size board before checking
+  the answer, as in the last question of `rook-mate.json`.
 
 ```json
 { "id": "quiz", "kind": "choose", "question": "...",

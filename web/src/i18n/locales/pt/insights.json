@@ -1,4 +1,5 @@
 {
+ "gameStats": "Estatísticas das partidas",
  "label": "Seus insights de xadrez",
  "sectionsLabel": "Seções dos insights",
  "sections": {
@@ -15,6 +16,7 @@
   "draw": "Empate"
  },
  "status": {
+  "import": "Importar partidas",
   "retry": "Tentar de novo",
   "loading": "Carregando insights…",
   "empty": "Importe partidas para ver seus insights."

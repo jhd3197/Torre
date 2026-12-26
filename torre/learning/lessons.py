@@ -190,23 +190,31 @@ def _choose(step, where):
     options = step.get('options')
     if not isinstance(options, list) or len(options) < 2:
         raise LessonError(f'{where}: "options" needs at least two choices.')
+    board = _board(step['fen'], where) if step.get('fen') else None
+    choices = []
     for i, option in enumerate(options):
+        at = f'{where}, option {i + 1}'
         if not isinstance(option, dict):
-            raise LessonError(f'{where}: option {i + 1} must be an object.')
-        _text(option, 'text', f'{where}, option {i + 1}')
-    if sum(1 for o in options if o.get('correct') is True) != 1:
+            raise LessonError(f'{at} must be an object.')
+        choice = {'text': _text(option, 'text', at), 'correct': option.get('correct') is True, 'why': option.get('why')}
+        if option.get('fen'):
+            choice['fen'] = _board(option['fen'], at).fen()
+        if 'move' in option:
+            if board is None or 'fen' in choice:
+                raise LessonError(f'{at}: "move" requires a shared step "fen" and no option "fen".')
+            uci = _text(option, 'move', at)
+            # Each candidate starts from the same position, including the wrong answers.
+            choice['move'] = {'uci': uci, 'san': _line(board.copy(stack=False), [uci], at)[0]}
+        choices.append(choice)
+    if sum(o['correct'] for o in choices) != 1:
         raise LessonError(f'{where}: exactly one option must be "correct": true.')
     # "Pick the board": every option is a position of its own, shown as a small board.
-    boards = [o.get('fen') for o in options]
+    boards = [o.get('fen') for o in choices]
     if any(boards) and not all(boards):
         raise LessonError(f'{where}: give every option a "fen", or none of them.')
-    fen = step.get('fen')
-    return {'fen': _board(fen, where).fen() if fen else None, 'question': _text(step, 'question', where),
+    return {'fen': board.fen() if board else None, 'question': _text(step, 'question', where),
             'marks': _marks(step, where), 'reveal': _marks(step, where, 'reveal'),
-            'options': [{'text': o['text'], 'correct': o.get('correct') is True, 'why': o.get('why'),
-                         **({'fen': _board(o['fen'], f'{where}, option {i + 1}').fen()} if o.get('fen') else {})}
-                        for i, o in enumerate(options)],
-            **_mascot(step, where)}
+            'options': choices, **_mascot(step, where)}
 
 
 # A concept card's points: a piece (FEN letter) or a short symbol, and a word or two.

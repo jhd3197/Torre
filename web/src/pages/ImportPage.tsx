@@ -10,7 +10,7 @@ import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
 import { combineFiles, decodeScoresheet, MAX_REQUEST, openJdm, readFiles, readMembers, type PickedFile } from '../lib/jdm';
 import type { Archive } from '#jdm-reader';
-import { IMPORT_ART } from '../lib/art';
+import { IMPORT_ART, PAGE_ART } from '../lib/art';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { GameLinkForm } from '../components/GameLinkForm';
 import { LibraryTools } from '../components/LibraryTools';
@@ -30,11 +30,7 @@ export interface ImportStatus {
   games: Candidate[]; failed: Failure[]; addedIds?: string[]; added: number; duplicates: number; players?: { name: string; games: number }[];
 }
 
-const SOURCES: { key: Source; art: string }[] = [
-  { key: 'chesscom', art: 'art/topics/as-white.webp' },
-  { key: 'lichess', art: 'art/topics/as-black.webp' },
-  { key: 'file', art: IMPORT_ART },
-];
+const SOURCES: Source[] = ['chesscom', 'lichess', 'file'];
 const RANGES: Range[] = ['month', 'quarter', 'year', 'all'];
 /** A fetch reports progress per page of games, so the count moves visibly at this pace. */
 const IMPORT_POLL_MS = 700;
@@ -103,11 +99,11 @@ export function ImportPage() {
               <>
                 <div className="import-panel"><GameLinkForm /></div>
                 <div className="import-sources" role="radiogroup" aria-label={t('sourceLabel')}>
-                  {SOURCES.map(({ key, art }) => (
+                  {SOURCES.map(key => (
                     <button key={key} type="button" role="radio" aria-checked={source === key} className="import-source"
                       onClick={() => { setSource(key); setError(''); }}>
-                      <img src={art} alt="" width="40" height="40" />
                       <span><strong>{t(`sources.${key}.name`)}</strong><small>{t(`sources.${key}.note`)}</small></span>
+                      {key === 'file' && <img src={IMPORT_ART} alt="" width="40" height="40" />}
                     </button>
                   ))}
                 </div>
@@ -467,7 +463,7 @@ function Summary({ status, onMore }: { status: ImportStatus; onMore: () => void 
 
   return (
     <div className="import-panel import-done">
-      <img src="art/ui3d/level-complete.webp" alt="" width="72" height="72" />
+      {status.added > 0 && <img src={PAGE_ART.Games} alt="" width="72" height="72" />}
       <h2>{t('done.added', { count: status.added })}</h2>
       {status.duplicates > 0 && <p className="import-hint">{t('done.duplicates', { count: status.duplicates })}</p>}
       <Failures failed={status.failed} />

@@ -2,7 +2,7 @@
  "leaderboard": {
   "edit": "Editar perfil",
   "title": "Ranking",
-  "shortcut": "Compare pontos, vitórias contra bots, problemas e estrelas da História.",
+  "shortcut": "Compare pontos, vitórias contra bots, problemas e estrelas de lições.",
   "scoring": "Pontuação para comparar",
   "private": "A Torre escolhe um apelido para você.",
   "joinNote": "Os jogadores conectados veem seu apelido ou nome de jogador, bandeira, pontos semanais e vitórias anteriores contra bots. O nome da sua conta é privado.",
@@ -41,11 +41,11 @@
   "tag": "Nome de jogador",
   "invalid": "Use de 3 a 20 letras, números, hífens ou sublinhados. Inclua uma letra ou um número.",
   "taken": "Este nome já está em uso. Tente outro.",
-  "shareProgress": "Compartilhar problemas resolvidos e estrelas da História",
+  "shareProgress": "Compartilhar problemas resolvidos e estrelas de lições",
   "save": "Salvar",
   "cancel": "Cancelar",
   "puzzleTab": "Problemas",
-  "storyTab": "História",
+  "storyTab": "Estrelas de lições",
   "puzzlesNote": "Problemas resolvidos sem erros. Cada um conta uma única vez.",
   "starsNote": "Estrelas de lições. Pulos, teste de nível e chefes não contam.",
   "puzzles": "Resolvidos",
@@ -67,6 +67,7 @@
   "progress": "{{xp}} de {{goal}} XP da meta de hoje."
  },
  "cards": {
+  "journal": {"title":"Meu progresso","text":"Treino, recordes dos minijogos e estatísticas das partidas."},
   "games": {
    "title": "Arquivo de partidas",
    "text": "Todas as partidas que você jogou ou importou, para rever lance a lance."

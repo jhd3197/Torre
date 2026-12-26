@@ -36,22 +36,22 @@
   {
    "id": "when-to-check",
    "title": "Quando o xeque funciona?",
-   "question": "O rei preto está na última fileira, e a sua torre pode dar xeque por ela. Quando esse xeque é mate?",
+   "question": "Em qual casa você consegue o mate?",
    "options": [
     {
-     "text": "Quando o seu rei está bem em frente ao rei preto, com uma casa entre eles",
-     "why": "Aí o seu rei controla as três casas em frente ao rei preto, e a torre cobre a fileira em que ele está."
+     "text": "Rei em e6",
+     "why": "Em e6 seu rei fica de frente para o rei preto, com uma casa vazia entre eles. Ele controla d7, e7 e f7. A torre cobre a fileira de cima. Xeque-mate!"
     },
     {
-     "text": "Sempre que o rei preto está na borda",
-     "why": "Se o seu rei não ajudar, o rei preto simplesmente avança e sai da borda."
+     "text": "Rei em d6",
+     "why": "Seu rei controla d7 e e7, mas o rei preto pode escapar por f7, à direita."
     },
     {
-     "text": "Quando a sua torre está bem ao lado do rei preto",
-     "why": "Uma torre ao lado do rei pode simplesmente ser capturada, a menos que algo a proteja."
+     "text": "Rei em f6",
+     "why": "Seu rei controla e7 e f7, mas o rei preto pode escapar por d7, à esquerda."
     }
    ],
-   "narration": "Aqui está a ideia principal em uma pergunta. Quando um xeque de torre na última fileira vira xeque-mate? Acerte esta, e você saberá dar mate com uma única torre. Muito bem!"
+   "narration": "Sua torre dá xeque pela fileira de cima. Teste cada posição para o seu rei. Ele consegue cobrir d7, e7 e f7?"
   }
  ]
 }

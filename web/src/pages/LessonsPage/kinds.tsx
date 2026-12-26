@@ -3,7 +3,7 @@
 // call (lessons.py is_scored), sent on each step as `scored`.
 //
 // Adding a kind: its parser in lessons.py, its type in types.ts, one entry here.
-import type { ComponentType } from 'react';
+import { useState, type ComponentType } from 'react';
 import type { LessonStep } from '../../types';
 import { CardView } from './CardView';
 import { ChooseView } from './ChooseView';
@@ -12,6 +12,7 @@ import { ExplainView } from './ExplainView';
 import { GuessView } from './GuessView';
 import { PlayView } from './PlayView';
 import { ReelView } from './ReelView';
+import { squareAtSpeech } from './text';
 import type { ScoredProps } from './StepLayout';
 
 export type Section = 'learn' | 'watch' | 'try' | 'quiz';
@@ -49,5 +50,14 @@ export function sectionOf(step: LessonStep): Section {
 /** The step's own view. */
 export function StepView(props: ScoredProps<LessonStep>) {
   const View = entryOf(props.step).view as ComponentType<ScoredProps<LessonStep>>;
-  return <View {...props} />;
+  const [square, setSquare] = useState<string>();
+  const { cinema } = props;
+  return <View {...props} cinema={{
+    ...cinema,
+    spokenSquare: cinema.speaking ? square : undefined,
+    speak: (request, onEnd) => {
+      setSquare(undefined);
+      cinema.speak(request && { ...request, onProgress: (text, at) => setSquare(squareAtSpeech(text, at)) }, onEnd);
+    },
+  }} />;
 }

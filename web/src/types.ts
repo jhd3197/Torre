@@ -352,8 +352,8 @@ export interface CardStep extends StepBase {
 }
 export interface ChooseStep extends StepBase {
   kind: 'choose'; fen: string | null; question: string;
-  /** "Pick the board": each option is its own position. */
-  options: { text: string; correct: boolean; why: string | null; fen?: string }[];
+  /** An option may show its own board or describe a move from the shared position. */
+  options: { text: string; correct: boolean; why: string | null; fen?: string; move?: Move }[];
   /** Marks shown on the board once the question is answered (the attacked square, the escape squares). */
   reveal?: LessonMark[];
   narration?: string;

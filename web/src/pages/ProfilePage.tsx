@@ -1,5 +1,6 @@
 // /profile — the player at a glance: name, level and streak, the ratings, the record and openings
 // from the archive, awards, recent games and the opponents met most, then doorways to the rest.
+import { isHosted } from '../lib/studio';
 import '../styles/_profile.scss';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -9,10 +10,12 @@ import { useHostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
 import { PlayerIdentity } from '../components/PlayerIdentity';
 import { FlameIcon } from '../components/story/Streak';
+import xpToken from '../assets/xp-token.webp';
 import { ALL_BOTS, botPicture } from '../data/bots';
 import { botCollections } from '../data/collections';
 import { openingName } from '../lib/openingNames';
 import { api } from '../lib/api';
+import { PAGE_ART } from '../lib/art';
 import { badgeImage, progress, TIER_NAMES, type Award } from '../lib/awards';
 import { loadEvents } from '../lib/events';
 import { displayDate, formatNumber } from '../lib/format';
@@ -25,12 +28,12 @@ interface ProfileCard { to: string; art: string; key: string }
 
 // Everything demoted from the rail lives here, one tappable card each.
 const CARDS: ProfileCard[] = [
-  { to: '/games', art: 'art/topics/games.webp', key: 'games' },
-  { to: '/coach/progress', art: 'art/topics/insights.webp', key: 'insights' },
-  { to: '/awards', art: 'art/ui3d/achievement.webp', key: 'awards' },
-  { to: '/lessons', art: 'art/topics/opening.webp', key: 'lessons' },
-  { to: '/train', art: 'art/topics/train.webp', key: 'train' },
-  { to: '/settings', art: 'art/ui3d/settings.webp', key: 'settings' },
+  { to: '/games', art: PAGE_ART.Games, key: 'games' },
+  { to: '/coach/progress', art: PAGE_ART.Insights, key: 'insights' },
+  { to: '/awards', art: PAGE_ART.Awards, key: 'awards' },
+  { to: '/lessons', art: PAGE_ART.Lessons, key: 'lessons' },
+  { to: '/train', art: PAGE_ART.Train, key: 'train' },
+  { to: '/settings', art: PAGE_ART.Settings, key: 'settings' },
 ];
 
 type Result = 'win' | 'draw' | 'loss';
@@ -127,8 +130,8 @@ export function ProfilePage() {
             <Link key={card.to} className="profile-card" to={card.to} viewTransition>
               <img src={card.art} alt="" width="48" height="48" />
               <div>
-                <h3>{t(`cards.${card.key}.title`)}</h3>
-                <p>{t(`cards.${card.key}.text`)}</p>
+                <h3>{t(`cards.${isHosted() && card.key === 'insights' ? 'journal' : card.key}.title`)}</h3>
+                <p>{t(`cards.${isHosted() && card.key === 'insights' ? 'journal' : card.key}.text`)}</p>
               </div>
             </Link>
           ))}
@@ -162,7 +165,10 @@ function LevelCard({ profile }: { profile: Profile | null }) {
           {profile?.level ?? '–'}
         </span>
         <strong>{profile ? t('level', { level: profile.level }) : t('progress')}</strong>
-        <span className="profile-xp">{profile ? t('xp', { xp: profile.xp }) : '…'}</span>
+        <span className="profile-xp">
+          {profile && <img src={xpToken} alt="" width="24" height="24" />}
+          {profile ? t('xp', { xp: profile.xp }) : '…'}
+        </span>
       </div>
       <div className="profile-xp-bar" role="progressbar" aria-label={t('progressLabel')}
         aria-valuemin={0} aria-valuemax={profile?.xpForLevel ?? 100} aria-valuenow={profile?.xpIntoLevel ?? 0}>

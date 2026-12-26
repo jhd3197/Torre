@@ -428,10 +428,9 @@
         "engines": "Del movedor aleatorio a Stockfish",
         "yours": "Entrenados con tus propias partidas"
       },
-      "abroad_one": "+ {{count}} triunfando afuera",
-      "abroad_other": "+ {{count}} triunfando afuera",
       "more_one": "Ver {{count}} más",
-      "more_other": "Ver {{count}} más"
+      "more_other": "Ver {{count}} más",
+      "moreCountries": "Inicia sesión en torre.sh para jugar en más países"
     },
     "events": {
       "live": "En curso",
@@ -489,14 +488,11 @@
         "always": "Los de siempre, desde tu primera partida hasta la más difícil. Nunca rotan.",
         "legends": "Los grandes, con las aperturas que jugaron en sus propias partidas.",
         "engines": "Cálculo puro, del movedor aleatorio a Stockfish.",
-        "yours": "Bots entrenados con tus propias partidas.",
-        "venezuela": "{{home}} en casa y {{abroad}} triunfando por el mundo."
+        "yours": "Bots entrenados con tus propias partidas."
       },
       "neighbourNote": "{{name}} creció en Venezuela y ahora vive en {{title}}.",
       "from": "De {{from}}",
       "neighbourMoved": "{{name}} salió de {{from}}, Venezuela, y está triunfando en {{to}}.",
-      "venezuelaNote_one": "{{count}} de los nuestros está triunfando por el mundo. Búscalo también en su nuevo país.",
-      "venezuelaNote_other": "{{count}} de los nuestros están triunfando por el mundo. Búscalos también en sus nuevos países.",
       "movedFrom": "De {{from}}",
       "movedTo": "ahora en {{to}}"
     },

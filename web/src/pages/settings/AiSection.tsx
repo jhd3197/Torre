@@ -6,6 +6,7 @@
 // - The providers: the Claude Code and Codex logins, Ollama and LM Studio, and the cloud services,
 //   each with its state; a cloud key is pasted, checked and saved right on its card.
 // - What the models have cost, across every Prompture app on this computer.
+import { isHosted } from '../../lib/studio';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api';
@@ -56,7 +57,8 @@ export function AiSection() {
   const connect = (provider: string) => document.getElementById(providerAnchor(provider))?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   return (
     <div className="ai-settings">
-      <Runtime view={view} onInstall={() => void change(api<AiView>('api/ai/install', {})).then(() => schedule(load, INSTALL_POLL_MS))} />
+      {!isHosted() && !view.hosted && <Runtime view={view} onInstall={() => void change(api<AiView>('api/ai/install', {})).then(() => schedule(load, INSTALL_POLL_MS))} />}
+      {(isHosted() || view.hosted) && !view.prompture.installed && <p role="status">{t('ai.noneReady')}</p>}
       {error && <p className="ai-error" role="alert">{error}</p>}
       {view.prompture.installed && <>
         <Subheading id={anchorId('ai.default')}>{t('ai.models')}</Subheading>

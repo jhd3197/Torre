@@ -59,9 +59,9 @@
       "question": "After pawn to b6, Black captures with the a-pawn. Which move keeps the win?",
       "fen": "8/1pp3k1/1p6/P1P5/8/8/8/7K w - - 0 2",
       "options": [
-        { "text": "Pawn to c6", "correct": true, "why": "The second sacrifice. Whichever way Black takes, the a-pawn walks through to a8." },
-        { "text": "Take back on b6 with the a-pawn", "why": "That trades pawns, and Black's c-pawn takes back. The breakthrough is over and Black is fine." },
-        { "text": "Pawn to a6", "why": "The b7 pawn captures it, and White has nothing left to break through with." }
+        { "text": "Pawn to c6", "move": "c5c6", "correct": true, "why": "The second sacrifice. Whichever way Black takes, the a-pawn walks through to a8." },
+        { "text": "Take back on b6 with the a-pawn", "move": "a5b6", "why": "That trades pawns, and Black's c-pawn takes back. The breakthrough is over and Black is fine." },
+        { "text": "Pawn to a6", "move": "a5a6", "why": "The b7 pawn captures it, and White has nothing left to break through with." }
       ],
       "narration": "Final question. Black took with the a-pawn. Which move keeps the win alive? Find it, and you have mastered one of the prettiest tricks in pawn endings!",
       "pose": "trophy"

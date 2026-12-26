@@ -10,17 +10,17 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/story', key: 'story', icon: 'art/nav/explore.png', match: '/story' },
   { to: '/play/bots', key: 'play', icon: 'art/nav/play.png', match: '/play' },
   { to: '/puzzles', key: 'puzzles', icon: 'art/nav/puzzles.png', match: '/puzzles' },
-  { to: '/arena', key: 'arena', icon: 'art/nav/train.png', match: '/arena' },
-  { to: '/coach', key: 'coach', icon: 'art/nav/lessons.png', match: '/coach' },
-  { to: '/profile', key: 'profile', icon: 'art/nav/awards.png', match: '/profile' },
+  { to: '/arena', key: 'arena', icon: 'icons/nav/arena.svg', match: '/arena' },
+  { to: '/coach', key: 'coach', icon: 'icons/nav/coach.svg', match: '/coach' },
+  { to: '/profile', key: 'profile', icon: 'icons/nav/profile.svg', match: '/profile' },
   // Pages reached from others by default, which a player can pin to the sidebar.
   { to: '/games', key: 'games', icon: 'art/nav/games.png', match: '/games' },
   { to: '/train', key: 'train', icon: 'art/nav/train.png', match: '/train' },
   { to: '/openings', key: 'openings', icon: 'art/nav/lessons.png', match: '/openings' },
-  { to: '/endgames', key: 'endgames', icon: 'art/nav/train.png', match: '/endgames' },
-  { to: '/insights', key: 'insights', icon: 'art/nav/games.png', match: '/insights' },
+  { to: '/endgames', key: 'endgames', icon: 'icons/nav/endgames.svg', match: '/endgames' },
+  { to: '/insights', key: 'insights', icon: 'icons/nav/insights.svg', match: '/insights' },
   { to: '/awards', key: 'awards', icon: 'art/nav/awards.png', match: '/awards' },
-  { to: '/import', key: 'import', icon: 'art/nav/games.png', match: '/import' },
+  { to: '/import', key: 'import', icon: 'icons/nav/import.svg', match: '/import' },
   { to: '/settings', key: 'settings', icon: 'art/ui3d/settings.webp', match: '/settings' },
 ];
 
@@ -41,6 +41,8 @@ const validOrder = (value: string) => {
 export const navOrder = createSetting<string>('chess-jd-nav', DEFAULT_NAV.join(','), validOrder);
 
 const byKey = (key: string) => NAV_ITEMS.find(item => item.key === key)!;
+/** Fixed phone order, sharing the sidebar's links, icons and route matches. */
+export const PHONE_TABS = ['home', 'play', 'story', 'puzzles', 'profile'].map(byKey);
 /** The sidebar's links, in the chosen order. */
 export const useNavItems = (): NavItem[] => navKeys(navOrder.use()).map(byKey);
 /** The pages not in the sidebar, in catalogue order. */

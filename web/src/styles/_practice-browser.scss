@@ -47,8 +47,15 @@
 #openings .opening-row {
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
-  > div { flex: 1 1 240px; }
-  @include down(sm) { > div { flex-basis: 100%; } }
+  .opening-family {
+    flex: 1 1 280px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    img { object-fit: contain; }
+    @include down(sm) { flex-basis: 100%; }
+  }
 }
 #endgames, #openings, #train, #trainer-mistakes {
   .train-actions { gap: 4px 16px; }

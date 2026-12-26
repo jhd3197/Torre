@@ -30,9 +30,6 @@ const SYMBOLS: Partial<Record<Grade, string>> = {
   tricky: '!?', novel: 'N',
   brilliant: '!!', great: '!', best: '', excellent: '', good: '', book: '', forced: '□', inaccuracy: '?!', miss: '×', mistake: '?', blunder: '??',
 };
-/** Grades without coins of their own yet borrow the nearest one. */
-const ART: Partial<Record<Grade, Grade>> = { excellent: 'good', forced: 'book', miss: 'mistake' };
-
 // The words are read from the translation files each time, so they follow the chosen language.
 export const GRADE_INFO = Object.fromEntries(GRADES.map(grade => [grade, {
   symbol: SYMBOLS[grade] ?? '',
@@ -44,7 +41,11 @@ export const GRADE_INFO = Object.fromEntries(GRADES.map(grade => [grade, {
 export const marked = (grade: Grade) => grade !== 'good';
 
 /** The plain coin, for small marks: the board badge and the move list. */
-export const gradeIcon = (grade: Grade) => isBadge(grade) ? `badges/${grade}.svg` : `art/grades/icon/${ART[grade] ?? grade}.webp`;
+export function gradeIcon(grade: Grade) {
+  if (isBadge(grade)) return `badges/${grade}.svg`;
+  if (grade === 'forced' || grade === 'miss' || grade === 'excellent') return `icons/grades/${grade}.webp`;
+  return `art/grades/icon/${grade}.webp`;
+}
 
 // ---- Grading from the in-page review: scoring.py's Lichess rules, both reading content/grading.json ----
 // (grading-cases.json pins the outputs of both sides to the same answers.)

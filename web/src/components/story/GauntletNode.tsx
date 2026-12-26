@@ -114,7 +114,7 @@ function GauntletSolver({ puzzle, onFinished, onNext, last }: {
 
   const locked = finished || wrong !== null;
   const bar = finished
-    ? <VerdictBar verdict={clean ? 'correct' : 'wrong'} title={clean ? t('gauntlet.nicelyDone') : t('gauntlet.withHelp')}
+    ? <VerdictBar verdict={clean ? 'correct' : 'assisted'} title={clean ? t('gauntlet.nicelyDone') : t('gauntlet.withHelp')}
         primary={{ label: last ? t('gauntlet.finish') : t('gauntlet.next'), onClick: onNext }} />
     : wrong
       ? <VerdictBar verdict="wrong" title={t('gauntlet.tryAgain')}
