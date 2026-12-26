@@ -225,7 +225,7 @@
     "next": "Flecha del siguiente movimiento",
     "nextNote": "Una flecha gris para el movimiento jugado a continuación en la partida.",
     "background": "Analizar partidas nuevas en segundo plano",
-    "backgroundNote": "Stockfish revisa solo las partidas importadas y tus errores se convierten en ejercicios y puzzles."
+    "backgroundNote": "Stockfish revisa por su cuenta las partidas importadas, y las partidas contra bots mientras juegas. Tus errores se convierten en ejercicios y puzzles."
   },
   "engines": {
     "title": "Motores"

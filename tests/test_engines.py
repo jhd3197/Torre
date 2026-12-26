@@ -5,6 +5,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import chess
@@ -37,6 +38,33 @@ class TempDataDir(unittest.TestCase):
     def restore(self):
         engines.use_data_dir(self.saved_dir)
         self.tmp.cleanup()
+
+
+class NewerStockfishTests(unittest.TestCase):
+    """A newer Stockfish is held back to play at the rating on a bot's card (engines.matched_*)."""
+
+    def setUp(self):
+        self.older, self.newer = (SimpleNamespace(id={'name': f'Stockfish {version}'}) for version in ('17.1', '19'))
+        self.usual = chess.engine.Limit(time=.35)
+
+    def test_an_older_or_unknown_engine_plays_as_before(self):
+        for engine in (self.older, SimpleNamespace(id={'name': 'Berserk 13'}), SimpleNamespace(id={}), object()):
+            for elo in (450, 1000, 1320, 1444, 1600, 2800):
+                self.assertEqual(engines.matched_elo(engine, elo), elo)
+                self.assertEqual(engines.matched_limit(engine, elo, self.usual), self.usual)
+
+    def test_the_steps_follow_stockfish_and_the_newer_one_takes_fewer(self):
+        steps = {elo: engines.rating_steps(elo) for elo in (1320, 1444, 1445, 1566, 1567, 2000, 3190)}
+        self.assertEqual(steps, {1320: 1, 1444: 1, 1445: 2, 1566: 2, 1567: 3, 2000: 5, 3190: 19})
+        for elo, depth in ((1445, 1), (1566, 1), (1567, 1), (2000, 3), (3190, 17)):
+            self.assertEqual(engines.matched_limit(self.newer, elo, self.usual), chess.engine.Limit(time=.35, depth=depth))
+        self.assertEqual(engines.matched_limit(self.newer, 1444, self.usual), self.usual)  # no step to give up
+
+    def test_low_ratings_get_a_few_more_beginner_moves_and_never_swap_places(self):
+        self.assertEqual([engines.matched_elo(self.newer, elo) for elo in (450, 800, 1000, 1320, 1444, 1445)],
+                         [450, 800, 973, 1140, 1140, 1445])
+        mixed = [engines.matched_elo(self.newer, elo) for elo in range(300, 1445)]
+        self.assertEqual(mixed, sorted(mixed))
 
 
 class NodeStrengthTests(unittest.TestCase):

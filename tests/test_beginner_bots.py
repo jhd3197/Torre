@@ -83,6 +83,18 @@ class BeginnerBots(unittest.TestCase):
                     api_board.engine(SimpleNamespace(payload={**request, **settings}))
                     normal.assert_called_once()
 
+    def test_a_rated_bot_is_held_back_on_a_newer_stockfish(self):
+        entry = {'id': 'stockfish', 'capabilities': {'skill_level': True}}
+        request = {'play': True, 'moves': ['e2e4'], 'includeState': True}
+        for version, settings, depth in (('19', {'elo': 2000}, 3), ('17.1', {'elo': 2000}, None), ('19', {'elo': 2000, 'depth': 7}, 7),
+                                         ('19', {'level': 10}, None), ('19', {'elo': 2000, 'masterId': None}, 3)):
+            with self.subTest(version=version, settings=settings), \
+                    patch.object(api_board, '_installed_entry', return_value=entry), \
+                    patch.object(engine_service, 'player', return_value=nullcontext(SimpleNamespace(id={'name': f'Stockfish {version}'}))), \
+                    patch.object(engine_service, 'bot_choice', return_value=(chess.Move.from_uci('e7e5'), False)) as choice:
+                api_board.engine(SimpleNamespace(payload={**request, **settings}))
+                self.assertEqual(choice.call_args.kwargs['limit'].depth, depth)
+
     @unittest.skipUnless(engines.installed('stockfish'), 'Stockfish is not installed')
     def test_real_stockfish_candidates_do_not_confine_the_beginner(self):
         # A slip used to choose from only the first eight lines. Compare with the

@@ -31,6 +31,7 @@ from torre.server import hosts
 from torre.analysis import engines
 from torre.games import importer
 from torre.server import jobs
+from torre.server import live_review
 from torre.games import masters
 from torre import translations
 from torre.server.routes import MEDIA_TYPES, ApiError, BadRequest, Request, Response, Routes
@@ -321,6 +322,7 @@ def main(argv=None):
         pass
     finally:
         server.server_close()
+        live_review.shutdown()
         api_games.ANALYSIS_JOB.shutdown()
         engines.POOL.close_all()
 

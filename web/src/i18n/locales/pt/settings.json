@@ -225,7 +225,7 @@
   "next": "Seta do próximo lance",
   "nextNote": "Uma seta cinza para o lance seguinte da partida.",
   "background": "Analisar novas partidas em segundo plano",
-  "backgroundNote": "O Stockfish analisa sozinho as partidas importadas, e seus erros viram exercícios e problemas."
+  "backgroundNote": "O Stockfish analisa sozinho as partidas importadas, e as partidas contra bots enquanto você joga. Seus erros viram exercícios e problemas."
  },
  "engines": {
   "title": "Motores"

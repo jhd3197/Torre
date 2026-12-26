@@ -479,7 +479,7 @@ run `python -m torre` from the project folder on Windows, macOS, or Linux.
 | `import FILE [--username NAME] [--dry-run]` | Import PGN or JDM, skipping duplicates. Repeat `--username` for multiple names or omit it to use saved accounts and aliases. |
 | `export FILE [--compact]` | Write imported and saved standard bot games to a new `.pgn` or `.jdm` file. See [JDM options](docs/JDM.md). |
 | `compact [--dry-run] [--restore]` | Measure space savings, compact existing game records or restore plain JSONL for older versions. |
-| `analyze [--limit N] [--depth 12] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, then mine personal puzzles. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
+| `analyze [--limit N] [--depth N] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, up to `--threads` games (at most 8) at a time, then mine personal puzzles. Each position gets the same fixed amount of search unless you pass a depth. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
 | `report [--output FILE]` | Write the existing mistakes report to `report.md` in the selected data folder, or to the specified file. |
 | `coach [--ask] [--lang en\|es] [--model MODEL] [--force]` | Print the local coaching brief as JSON. `--ask` uses the configured AI model and shared advice cache; `--model` and `--force` require `--ask`. |
 | `serve [--host 127.0.0.1] [--port 1886] [--open-browser] [--proxied] [--allow-host NAME]` | Start the same local web server, on loopback unless `--host` (or `TORRE_HOST`) says otherwise, such as `0.0.0.0` in a container. It answers only IP addresses and local names (`localhost`, `.local`, `.lan`); `--allow-host` adds a domain, such as a proxy's, and `TORRE_ALLOWED_HOSTS=*` answers any name on a server behind a proxy. Build the interface first with `.\dev.ps1 build` or `npm --prefix web run build`. |
@@ -497,7 +497,8 @@ On a server that runs many studios side by side, three variables keep each one
 small. `TORRE_ENGINE_THREADS` caps the search threads of every engine and of the
 studio as a whole (default: all cores). `TORRE_ENGINE_HASH_MB` caps each engine's
 hash memory. `TORRE_BACKGROUND_ANALYSIS=0` stops new games from being analyzed on
-their own; **Analyze all** still works.
+their own; **Analyze all** still works. Games against bots are still reviewed while they are
+played: that takes a fraction of a second of one core per move, at low priority on Linux.
 
 ```powershell
 .\torre.cmd import "games.pgn" --username YourPlayerName --dry-run

@@ -225,7 +225,7 @@
     "next": "Next-move arrow",
     "nextNote": "A grey arrow for the move played next in the game.",
     "background": "Analyze new games in the background",
-    "backgroundNote": "Imported games are reviewed by Stockfish on their own, and your mistakes become drills and puzzles."
+    "backgroundNote": "Stockfish reviews imported games on its own and bot games while you play. Your mistakes become drills and puzzles."
   },
   "engines": {
     "title": "Engines"

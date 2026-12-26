@@ -13,11 +13,12 @@ Records from an older SCORING_VERSION are re-analyzed first. analyze_archive is
 the whole pipeline (analysis, then puzzles mined from the new analyses) behind
 `torre analyze` and the studio's background analysis.
 
-Usage: .venv/Scripts/python analyze.py [--depth 12] [--limit N]  (the same as torre analyze)
+Usage: .venv/Scripts/python analyze.py [--depth N] [--limit N]  (the same as torre analyze)
 """
 
 import json
 import logging
+import re
 import sys
 import threading
 from pathlib import Path
@@ -39,19 +40,35 @@ ANALYSIS_FILE = Path("data/analysis.jsonl")
 SCORING_VERSION = 5
 EVAL_CAP = 1500
 DEFAULT_DEPTH = 12
+# A review searches each position for a fixed number of nodes, so a game costs the same everywhere
+# and its grades do not depend on how busy the machine is. Compared with a 300,000-node search on
+# 12 games (910 positions), Stockfish 19 at 20,000 gives 87% of the moves the same grade and
+# Stockfish 17 at depth 12 gives 84%, for three times the processor time. Older versions
+# judge a position less well, so they search twice as far.
+REVIEW_NODES = 20_000
+OLDER_REVIEW_NODES = 40_000
+MAX_WORKERS = 8  # games analyzed at once; past this, reading the engines' output is the limit
 MATED_CP = 100_000  # stored cp for a checkmated side (White POV sign)
 # Appends to analysis files and their compaction take turns (within this process).
 ANALYSIS_LOCK = threading.Lock()
 log = logging.getLogger(__name__)
 
 
-def evaluate(engine, board: chess.Board, depth: int):
+def review_limit(engine, depth=None):
+    """The search one position gets in a review: a fixed number of nodes, or `depth` when given."""
+    if depth:
+        return chess.engine.Limit(depth=depth)
+    version = re.match(r'Stockfish (\d+)', str(engine.id.get('name')))
+    return chess.engine.Limit(nodes=OLDER_REVIEW_NODES if version and int(version[1]) < 18 else REVIEW_NODES)
+
+
+def evaluate(engine, board: chess.Board, depth=None):
     """White-POV verdict plus the short variations needed to explain a move."""
     if board.is_checkmate():
         return {'cp': -MATED_CP if board.turn else MATED_CP, 'mate': None, 'best': None}
     if board.is_stalemate() or board.is_insufficient_material():
         return {'cp': 0, 'mate': None, 'best': None}
-    return scoring.engine_verdict(engine.analyse(board, chess.engine.Limit(depth=depth), multipv=2))
+    return scoring.engine_verdict(engine.analyse(board, review_limit(engine, depth), multipv=2))
 
 
 def legacy_cp(ev, pov: chess.Color) -> int:
@@ -79,7 +96,7 @@ def judge_ply(board: chess.Board, move: chess.Move, before, after):
     return win_before, win_after, cls, brilliant
 
 
-def analyze_game(engine, rec: dict, depth: int, *, folder=None, positions=None, profile=None) -> dict:
+def analyze_game(engine, rec: dict, depth=None, *, folder=None, positions=None, profile=None) -> dict:
     from torre.analysis import game_stats, novelty
     from torre.analysis.game_moves import parse_game
 
@@ -92,13 +109,13 @@ def analyze_game(engine, rec: dict, depth: int, *, folder=None, positions=None, 
     times = game_stats.move_times(parsed, rec)
     novel = novelty.novel_ply(board, moves)
     game = review_cache.game_key(board, moves)
-    profile = profile or f'depth-{depth}-pv2'
+    profile = profile or (f'depth-{depth}-pv2' if depth else review_cache.ARCHIVE)
     if positions is None and folder is not None:
-        positions = review_cache.load(folder, game, profile, len(moves) + 1)
-        if positions is None and depth == DEFAULT_DEPTH:
-            positions = review_cache.load(folder, game, 'review-150ms', len(moves) + 1)
-            if positions:
-                profile = 'review-150ms'
+        if depth:
+            positions = review_cache.load(folder, game, profile, len(moves) + 1)
+        else:
+            positions, found = review_cache.stored(folder, game, len(moves) + 1)
+            profile = found or profile
     verdicts, fresh = [], []
     for index in range(len(moves) + 1):
         if positions is not None:
@@ -107,7 +124,7 @@ def analyze_game(engine, rec: dict, depth: int, *, folder=None, positions=None, 
             from torre.analysis.engine_service import format_lines
             result = {'lines': [], 'best': None}
             if not board.outcome(claim_draw=True):
-                infos = engine().analyse(board, chess.engine.Limit(depth=depth), multipv=2)
+                infos = engine().analyse(board, review_limit(engine(), depth), multipv=2)
                 result = format_lines(board, infos)
             fresh.append(result)
         else:
@@ -297,49 +314,35 @@ def pending(games_file: Path = GAMES_FILE, analysis_file: Path = ANALYSIS_FILE):
     return games, len(done), len(outdated)
 
 
-def run(games, engine_path, analysis_file: Path = ANALYSIS_FILE, depth=DEFAULT_DEPTH, threads=8,
+def run(games, engine_path, analysis_file: Path = ANALYSIS_FILE, depth=None, threads=8,
         progress=None, should_stop=lambda: False):
-    """Analyze `games`, appending each record as it finishes. `progress` is
-    called as progress(index, game, result_or_None, error_or_None)."""
-    engine = None
-
-    def acquire():
-        nonlocal engine
-        if engine is None:
-            engine = chess.engine.SimpleEngine.popen_uci(str(engine_path))
-            engine.configure(limits.cap({"Threads": threads, "Hash": 512}))
-        return engine
-
+    """Analyze `games`, up to `threads` of them at a time, appending each record as it finishes.
+    `progress` is called as progress(games finished, game, result_or_None, error_or_None)."""
     folder = Path(analysis_file).parent
-    try:
-        for i, rec in enumerate(games, 1):
-            if should_stop():
-                break
-            try:
-                result = analyze_game(acquire, rec, depth, folder=folder)
-            except Exception as e:  # one unreadable game must not stop the run
-                if progress:
-                    progress(i, rec, None, e)
-                continue
+
+    def done(count, rec, result, error):
+        if result is not None:
             # Opened per record, so compact() can replace the file between two of them.
             with ANALYSIS_LOCK, Path(analysis_file).open("a", encoding="utf-8") as out:
                 out.write(json.dumps(result) + "\n")
-            if progress:
-                progress(i, rec, result, None)
+        if progress:
+            progress(count, rec, result, error)
+
+    try:
+        engines.across(games, engine_path, threads, 32, lambda engine, rec: analyze_game(engine, rec, depth, folder=folder),
+                       done, should_stop)
     finally:
-        if engine is not None:
-            engine.quit()
         compact(analysis_file)
 
 
-def analyze_archive(games, engine_path, games_file, analysis_file, pack_file, *, depth=DEFAULT_DEPTH, threads=8,
+def analyze_archive(games, engine_path, games_file, analysis_file, pack_file, *, depth=None, threads=8,
                     batch=None, mine=True, mine_limit=None, progress=None, mine_progress=None, on_mine=None, should_stop=lambda: False):
     """Analyze `games` (pending()'s list), then mine the new analyses into the "From your games"
     puzzles in `pack_file` (my_puzzles.py). Returns (pack, games mined), the pack being None
     when nothing was mined.
 
     With `batch`, mining follows every `batch` games, so a long run stopped halfway already feeds
-    the puzzles and drills. Each engine takes up to `threads` from engines.POOL.budget.
+    the puzzles and drills. Each pass takes up to `threads` from engines.POOL.budget, one per game.
     progress(index, game, result, error) follows each game and mine_progress (my_puzzles.run's)
     each mined one. on_mine('start', None) comes before each mining pass, then
     on_mine('done', (pack, mined)) or on_mine('failed', exc): a failed pass is then reported
@@ -347,6 +350,7 @@ def analyze_archive(games, engine_path, games_file, analysis_file, pack_file, *,
     """
     from torre.learning import my_puzzles  # it imports this module
     batch = batch or len(games) or 1
+    threads = min(threads, MAX_WORKERS)
     pack, total = None, 0
     for start in range(0, max(len(games), 1), batch):
         chunk = games[start:start + batch]

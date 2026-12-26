@@ -10,6 +10,7 @@ import atexit
 import contextlib
 import copy
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -492,6 +493,45 @@ def strength_options(entry, elo):
     return {}, 0.0
 
 
+# Stockfish 19 plays stronger than 17.1 at the same rating: about 75 points more around 1200 to
+# 1400, about 200 more from 1600 up (measured by playing them against each other). The bots'
+# ratings go by the older one, so a newer Stockfish is held back to play like it.
+# At a limited rating Stockfish plays the move it likes after a set number of steps of depth,
+# however long it goes on searching. Fewer steps weaken it evenly, with no odd moves added.
+STRONGER_FROM = 19
+SECOND_STEP_ELO, THIRD_STEP_ELO = 1445, 1567  # where the rating formula reaches its second and third step
+
+
+def _stronger_stockfish(engine):
+    """Whether a running engine is a Stockfish that plays above the rating it is set to."""
+    name = str((getattr(engine, 'id', None) or {}).get('name'))
+    version = re.match(r'Stockfish (\d+)', name)
+    return int(version[1]) >= STRONGER_FROM if version else name.startswith('Stockfish dev')
+
+
+def rating_steps(elo):
+    """The depth at which Stockfish picks its move at `elo` (the formula in its search.h)."""
+    e = (max(STOCKFISH_MIN_ELO, min(elo, STOCKFISH_MAX_ELO)) - STOCKFISH_MIN_ELO) / (STOCKFISH_MAX_ELO - STOCKFISH_MIN_ELO)
+    return 1 + int(max(0.0, min(19.0, ((37.2473 * e - 40.8525) * e + 22.2943) * e - 0.311438)))
+
+
+def matched_elo(engine, elo):
+    """The rating bot_style.beginner_choice should mix for, so that `engine` plays at `elo`. The
+    lowest ratings have no step of depth to give up: they get a few more beginner moves instead
+    (none at 800, one in twenty at 1320, fitted by playing games against Stockfish 17.1)."""
+    if elo >= SECOND_STEP_ELO or not _stronger_stockfish(engine):
+        return elo
+    elo = min(elo, STOCKFISH_MIN_ELO)
+    return elo - round(180 * max(0.0, (elo - 800) / (STOCKFISH_MIN_ELO - 800)) ** 2)
+
+
+def matched_limit(engine, elo, limit):
+    """The search for one move at `elo`, cut a step or two short when `engine` would play above it."""
+    if elo < SECOND_STEP_ELO or not _stronger_stockfish(engine):
+        return limit
+    return chess.engine.Limit(time=limit.time, depth=rating_steps(elo) - (1 if elo < THIRD_STEP_ELO else 2))
+
+
 # Node-limited strength. A fixed node budget per move weakens an engine smoothly: Skill
 # Level plays deliberately worse moves in coarse steps and UCI_Elo stops at 1320, while
 # every extra node buys a little more strength, the same on a fast machine as a slow one.
@@ -735,6 +775,73 @@ def _configure_supported(engine, options):
         engine.configure(supported)
 
 
+def start(path, background=False):
+    """A UCI process for the binary at `path`. On Linux and macOS a background one takes a smaller
+    share of a busy processor, so a server's bots move first. Windows has no such share: there a
+    lower priority gets nothing at all while the machine is busy, and the engine times out."""
+    command = str(path)
+    if background and sys.platform != 'win32' and shutil.which('nice'):
+        command = ['nice', '-n', '10', command]
+    return chess.engine.SimpleEngine.popen_uci(command)
+
+
+def across(items, engine_path, workers, hash_mb, work, done, should_stop=lambda: False):
+    """Run work(engine, item) over `items` on up to `workers` processes with one thread each, then
+    done(n, item, result, error) after each, one at a time, counting from 1.
+
+    A review's searches are short: many threads on one position mostly repeat each other's work,
+    while many games side by side do not. `engine` is a function that returns the worker's
+    process, started on first use, so work that finds everything cached never starts one."""
+    lock, waiting, count = threading.Lock(), iter(items), itertools.count(1)
+    halt, broken = threading.Event(), []
+
+    def worker():
+        engine = None
+
+        def acquire():
+            nonlocal engine
+            if engine is None:
+                engine = start(engine_path, background=True)
+                engine.configure(limits.cap({'Threads': 1, 'Hash': hash_mb}))
+            return engine
+
+        try:
+            while not (halt.is_set() or should_stop()):
+                with lock:
+                    item = next(waiting, None)
+                if item is None:
+                    return
+                try:
+                    result, error = work(acquire, item), None
+                except Exception as exc:  # one unreadable game must not stop the run
+                    result, error = None, exc
+                with lock:
+                    done(next(count), item, result, error)
+        finally:
+            if engine is not None:
+                with contextlib.suppress(chess.engine.EngineError, OSError):
+                    engine.quit()
+
+    def helper():
+        try:
+            worker()
+        except BaseException as exc:  # raised again below, on the caller's thread
+            broken.append(exc)
+            halt.set()
+
+    helpers = [threading.Thread(target=helper, daemon=True) for _ in range(min(workers, len(items)) - 1)]
+    for thread in helpers:
+        thread.start()
+    try:
+        worker()  # the caller works too, so Ctrl+C still reaches the run
+    finally:
+        halt.set()  # no new games; the ones being searched finish
+        for thread in helpers:
+            thread.join()
+    if broken:
+        raise broken[0]
+
+
 class ThreadBudget:
     """Search threads shared out among the engines working at the same moment (the background
     analysis, a review, a bot's move...), so together they stay within the machine's cores
@@ -802,7 +909,7 @@ class EnginePool:
             path = resolve_engine(engine_id)
             if path is None or not path.exists():
                 raise EngineNotInstalled(f'{engine_id} is not installed.')
-            engine = chess.engine.SimpleEngine.popen_uci(str(path))
+            engine = start(path, background=key.endswith('#review'))
             with self._guard:
                 self._engines[key] = engine
                 self._applied[key] = {}

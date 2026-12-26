@@ -262,12 +262,14 @@ class ServerTests(unittest.TestCase):
     def setUpClass(cls):
         import json, tempfile, threading
         from http.server import ThreadingHTTPServer
-        from torre.server import studio
+        from torre.server import appdata, studio
         cls.tmp = tempfile.TemporaryDirectory()
         data = Path(cls.tmp.name)
         (data / "games.jsonl").write_text(json.dumps({"id": "1", "pgn": PGN, "user_color": "black"}) + "\n", encoding="utf-8")
         (data / "analysis.jsonl").write_text(json.dumps(record()) + "\n", encoding="utf-8")
         studio.use_data_dir(data)
+        # Bot games are not reviewed on their own here, so no test finds another's results (test_live_review.py).
+        appdata.update_settings(lambda s: s.__setitem__("auto_analyze", False))
         # A stand-in for the built interface (web/ builds the real one).
         cls.saved_ui = studio.UI_DIR
         studio.UI_DIR = data / "ui"
