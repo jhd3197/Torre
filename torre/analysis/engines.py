@@ -480,8 +480,10 @@ def strength_options(entry, elo):
     if entry.get('id') == 'stockfish':
         if elo >= STOCKFISH_MIN_ELO:
             return {'UCI_LimitStrength': True, 'UCI_Elo': min(elo, STOCKFISH_MAX_ELO)}, 0.0
-        skill = round(max(0, min(6, (elo - 250) / (STOCKFISH_MIN_ELO - 250) * 6)))
-        return {'Skill Level': skill}, round(max(0.0, min(0.45, (1150 - elo) / 1600)), 3)
+        # Skill Level is no use down here: level 5 plays like 2000. Stay at the lowest rating
+        # Stockfish is calibrated for. bot_style.beginner_choice mixes in the simpler moves.
+        return ({'UCI_LimitStrength': True, 'UCI_Elo': STOCKFISH_MIN_ELO},
+                round(max(0.0, min(0.45, (1150 - elo) / 1600)), 3))
     if caps.get('limit_strength'):
         return {'UCI_LimitStrength': True, 'UCI_Elo': max(STOCKFISH_MIN_ELO, min(elo, STOCKFISH_MAX_ELO))}, 0.0
     if caps.get('skill_level'):
