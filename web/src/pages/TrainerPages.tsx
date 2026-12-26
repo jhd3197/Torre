@@ -7,6 +7,7 @@ import { ChessBoard } from '../components/ChessBoard';
 import '../styles/_practice-browser.scss';
 import { useEngine, usePosition } from '../hooks/useChess';
 import { useMasters } from '../hooks/useMasters';
+import { legendFigure } from '../data/legends';
 import { usePlanning } from '../hooks/usePlanning';
 import { api } from '../lib/api';
 import { displayDate } from '../lib/format';
@@ -324,12 +325,14 @@ function LegendPicker() {
       <ResumeLink />
       <p className="train-prompt">{t('guess.pickLegend')}</p>
       <div className="lesson-cards">
-        {masters.map(m => (
-          <Link key={m.id} className="lesson-card" to={guessPath(m.id)}>
+        {masters.map(m => {
+          const portrait = legendFigure(m.id);
+          return <Link key={m.id} className="lesson-card" to={guessPath(m.id)}>
+            {portrait && <img className="card-art" src={portrait} alt="" width="72" height="72" loading="lazy" />}
             <span className="lesson-meta">{t('guess.legendGames', { count: m.games })}</span>
             <h3>{m.name}</h3>
-          </Link>
-        ))}
+          </Link>;
+        })}
       </div>
     </section>
   );

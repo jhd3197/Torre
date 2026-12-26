@@ -169,6 +169,32 @@
     "unavailable": "Evaluation unavailable",
     "evaluating": "Evaluating…"
   },
+  "explore": {
+    "open": "Explore {{san}}",
+    "title": "Play this line out on the board",
+    "heading": "Exploring {{move}}",
+    "score": "The engine gives it {{score}}.",
+    "scoreInstead": "The engine gives it {{score}}. {{san}} was {{other}}.",
+    "hint": "The replies are what the engine expects. Step through, or move a piece to try your own idea.",
+    "line": "Explored line",
+    "more": "Show what comes next",
+    "back": "Back to the game",
+    "idea": {
+      "mate": "Checkmate.",
+      "castle": "Tucks the king away and brings the rook out.",
+      "promote": "The pawn becomes a {{piece}}.",
+      "take": "Takes the {{piece}} on {{square}}.",
+      "recapture": "Takes back on {{square}}.",
+      "check": "Gives check.",
+      "fork": "Attacks the {{piece}} on {{square}} and the {{other}} on {{otherSquare}} at once.",
+      "attack": "Attacks the {{piece}} on {{square}}.",
+      "challenge": "Challenges the pawn on {{square}}.",
+      "escape": "Moves the {{piece}} out of danger.",
+      "protect": "Protects the {{piece}} on {{square}}.",
+      "develop": "Brings the {{piece}} into the game.",
+      "centre": "Takes space in the centre."
+    }
+  },
   "verdict": {
     "previewTitle": "Show this move on the board, from the position before",
     "pick": "The engine's #{{rank}} choice",

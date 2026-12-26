@@ -77,6 +77,7 @@
     "title": "Board colours",
     "themes": {
       "forest": "Forest",
+      "maple": "Forest & Maple",
       "stone": "Stone",
       "walnut": "Walnut",
       "contrast": "High contrast"
@@ -125,7 +126,7 @@
     "musicVolume": "Music volume",
     "musicVolumeNote": "Only while background music is on.",
     "hidden": "Quiet in the background",
-    "hiddenNote": "While Torre's tab is hidden, the music pauses and effects stay silent."
+    "hiddenNote": "When you leave this tab, music pauses and the coach and effects go quiet."
   },
   "voice": {
     "title": "Coach & voice",
@@ -225,7 +226,7 @@
     "next": "Next-move arrow",
     "nextNote": "A grey arrow for the move played next in the game.",
     "background": "Analyze new games in the background",
-    "backgroundNote": "Imported games are reviewed by Stockfish on their own, and your mistakes become drills and puzzles."
+    "backgroundNote": "Stockfish reviews imported games on its own and bot games while you play. Your mistakes become drills and puzzles."
   },
   "engines": {
     "title": "Engines"
@@ -286,6 +287,11 @@
     "clear": "Clear stars"
   },
   "about": {
+    "author": "Made by Juan Denis",
+    "free": "Free and open source",
+    "support": "Support Torre",
+    "supportNote": "I built Torre so anyone can learn chess for free. If you’d like to help me write the next lesson, you can make a one-time or monthly donation.",
+    "coffee": "Buy the rook a coffee",
     "title": "About",
     "loading": "Loading…",
     "unavailable": "The studio could not be reached, so its details are not available.",

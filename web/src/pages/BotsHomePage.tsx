@@ -1,9 +1,10 @@
 // /play/bots — the bot lobby's home: the event that is on (or coming), good matches for your rating,
 // every country, the themed collections, and the always-on sets. Each opens its collection page.
+import { isHosted } from '../lib/studio';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { botPicture, coachRating, COACH_BOT, type Bot } from '../data/bots';
+import { botPicture, coachRating, moreCountriesUrl, COACH_BOT, type Bot } from '../data/bots';
 import { collectionOf, keptCount, type BotCollection } from '../data/collections';
 import { BotTile, Flag } from '../components/bots/BotTile';
 import { EventClock, daysUntil } from '../components/bots/EventClock';
@@ -13,6 +14,7 @@ import { loadEvents } from '../lib/events';
 import { loadStars } from '../lib/stars';
 import { loadPlay } from '../lib/storage';
 import { usePhone } from '../hooks/usePhone';
+import { StudioSlot } from '../components/StudioSlot';
 import { PhoneLobby } from '../components/bots/PhoneLobby';
 import { SuggestedGame } from '../components/bots/SuggestedGame';
 
@@ -60,13 +62,13 @@ export function BotsHomePage() {
   const core = collections.filter(c => c.kind === 'core');
   // Everyone you can play, each once, from the collections they live in.
   const people = useMemo(() => collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.id === 'always')
-    .flatMap(c => c.bots.filter(b => !b.coach && !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c }))), [collections]);
+    .flatMap(c => c.bots.filter(b => !b.coach).map(bot => ({ bot, collection: c }))), [collections]);
   const { target, reason } = suggestion;
   const ranked = [...people].sort((a, b) => Math.abs(a.bot.elo - target) - Math.abs(b.bot.elo - target));
   const matches = ranked.filter(p => !beaten(stars, p.bot)).slice(0, 6);
   const coach = { bot: COACH_BOT, collection: core.find(c => c.id === 'always')! };
   const q = query.trim().toLowerCase();
-  const results = q ? collections.flatMap(c => c.kind === 'season' ? [] : c.bots.filter(b => !c.abroad?.includes(b.id)).map(bot => ({ bot, collection: c })))
+  const results = q ? collections.flatMap(c => c.kind === 'season' ? [] : c.bots.map(bot => ({ bot, collection: c })))
     .filter(({ bot }) => `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 36) : [];
   const date = (time: number) => new Date(time - 1).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' });
 
@@ -87,7 +89,8 @@ export function BotsHomePage() {
           <input id="bot-search" type="search" placeholder={t('bots.home.search')} aria-label={t('bots.home.search')} value={query} onChange={e => setQuery(e.target.value)} />
           {savedLabel && <button id="resume-game" type="button" className="bots-button" onClick={() => navigate('/play')}>{savedLabel}</button>}
           <button id="surprise-bot" type="button" className="bots-button" onClick={surprise}>{t('lobby.surprise')}</button>
-          <button id="train-bot" type="button" className="bots-button" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>
+          {!isHosted() && <button id="train-bot" type="button" className="bots-button" onClick={() => navigate('/play/bots/yours?train=1')}>{t('lobby.trainBot')}</button>}
+          <StudioSlot name="play-actions" />
         </div>
       </header>
 
@@ -128,7 +131,10 @@ export function BotsHomePage() {
         </section>
 
         <section className="bots-section" aria-labelledby="world-title">
-          <div className="bots-section-head"><h2 id="world-title">{t('bots.home.world')}</h2></div>
+          <div className="bots-section-head">
+            <h2 id="world-title">{t('bots.home.world')}</h2>
+            {moreCountriesUrl && <a className="bots-button" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')} ↗</a>}
+          </div>
           <div className="country-grid">{countries.slice(0, countryCount).map(country => {
             const won = country.bots.filter(b => beaten(stars, b)).length;
             return (
@@ -138,7 +144,7 @@ export function BotsHomePage() {
                   <span className="country-title">{country.flag && <Flag code={country.flag} className="flag country-flag" />}<strong>{country.title}</strong><small>{won} / {country.bots.length}</small></span>
                   <span className="meter"><i style={{ width: `${Math.round(won / (country.bots.length || 1) * 100)}%` }} /></span>
                   <small className="country-note">{country.neighbour ? t('bots.home.neighbour', { name: country.neighbour.name })
-                    : country.abroad ? t('bots.home.abroad', { count: country.abroad.length }) : t('bots.events.characters', { count: country.bots.length })}</small>
+                    : t('bots.events.characters', { count: country.bots.length })}</small>
                 </span>
               </Link>
             );

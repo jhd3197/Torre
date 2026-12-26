@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MascotPose } from '../../components/Reward';
+import { lessonHighlights } from '../../lib/settings';
 import type { LessonStep, StepReport } from '../../types';
 import type { Cinema } from './cinema';
 import { sectionOf } from './kinds';
@@ -43,6 +44,7 @@ export function StepLayout({ step, cinema, teacher, board, bar, hint, children }
 }) {
   const { t } = useTranslation('lessons');
   const place = useLessonPlace();
+  const highlights = lessonHighlights.use();
   const verdict = bar.verdict ?? 'neutral';
   const tone = bar.tone ?? (verdict === 'correct' ? 'good' : verdict === 'wrong' ? 'bad' : 'neutral');
   const committed = verdict !== 'neutral' || !!bar.title;
@@ -52,7 +54,16 @@ export function StepLayout({ step, cinema, teacher, board, bar, hint, children }
         {board && <div className="lesson-board">{board}</div>}
         <aside className="lesson-aside" aria-live="polite">
           <div className="lesson-step-head">
-            <SectionChip section={sectionOf(step)} />
+            <div className="lesson-step-tools">
+              <SectionChip section={sectionOf(step)} />
+              {place && 'fen' in step && step.fen && (
+                <button className="lesson-lights-toggle" type="button" role="switch" aria-checked={highlights}
+                  onClick={() => lessonHighlights.set(!highlights)}>
+                  {t('view.boardHighlights')}
+                  <span className="switch" aria-hidden="true"><i /></span>
+                </button>
+              )}
+            </div>
             {step.title && <h3>{step.title}</h3>}
           </div>
           {teacher && (

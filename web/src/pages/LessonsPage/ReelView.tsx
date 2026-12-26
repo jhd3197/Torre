@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChessBoard } from '../../components/ChessBoard';
+import { LessonBoard } from './LessonBoard';
 import { NavIcon } from '../../components/NavIcon';
 import type { MascotPose } from '../../components/Reward';
 import { usePosition } from '../../hooks/useChess';
@@ -51,7 +51,8 @@ export function ReelView({ step, onContinue, last, cinema }: StepProps<ReelStep>
         listen: () => cinema.speak({ narration: step.narration ?? step.text }),
       }}
       board={<>
-        <ChessBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+        <LessonBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+          cue={cinema.spokenSquare ?? caption?.text ?? step.narration ?? step.text}
           lastMove={ply ? step.moves[ply - 1].uci : null} />
         <p key={caption?.ply ?? 0} className={`reel-caption${caption ? '' : ' empty'}`} aria-live="polite">{caption?.text ?? ''}</p>
         <div className="reel-transport" role="group" aria-label={t('reel.playback')}>

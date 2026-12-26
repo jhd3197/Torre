@@ -24,6 +24,7 @@ test('a good move is the quiet default; the rest get a mark', () => {
 test('every grade has artwork and translated copy in every language', async () => {
   const { default: i18n, LANGUAGES } = await import('../i18n');
   expect(GRADES).toHaveLength(28);
+  expect(new Set(GRADES.map(gradeIcon)).size).toBe(GRADES.length);
   for (const grade of GRADES) {
     expect(existsSync(resolve('public', gradeIcon(grade)))).toBe(true);
     for (const lng of LANGUAGES) {

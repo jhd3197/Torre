@@ -1,5 +1,10 @@
 <p align="center">
-  <a href="https://torre.sh"><img src="docs/screenshots/torre.jpg" width="100%" alt="Torre. Learn from your games." /></a>
+  <a href="https://torre.sh">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/torre-hero.jpg" />
+      <img src="docs/screenshots/torre-hero.gif" width="100%" alt="Torre. Learn from your games. Review a queen sacrifice and find checkmate in two moves." />
+    </picture>
+  </a>
 </p>
 
 <h1 align="center">Torre</h1>
@@ -405,7 +410,7 @@ Without PowerShell, the same steps by hand:
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 npm --prefix web ci && npm --prefix web run build
-# the images: unzip https://torre.sh/downloads/art/art-built-2026-10-06.zip into web/public/
+# the images: unzip https://github.com/jhd3197/Torre/releases/download/art-2026-12-25/art-built.zip into web/public/
 .venv/bin/python -m torre.games.download_masters
 .venv/bin/python -m torre.server.studio --open-browser
 ```
@@ -479,7 +484,7 @@ run `python -m torre` from the project folder on Windows, macOS, or Linux.
 | `import FILE [--username NAME] [--dry-run]` | Import PGN or JDM, skipping duplicates. Repeat `--username` for multiple names or omit it to use saved accounts and aliases. |
 | `export FILE [--compact]` | Write imported and saved standard bot games to a new `.pgn` or `.jdm` file. See [JDM options](docs/JDM.md). |
 | `compact [--dry-run] [--restore]` | Measure space savings, compact existing game records or restore plain JSONL for older versions. |
-| `analyze [--limit N] [--depth 12] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, then mine personal puzzles. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
+| `analyze [--limit N] [--depth N] [--threads 8] [--no-mine]` | Analyze pending games using the existing Stockfish pipeline, up to `--threads` games (at most 8) at a time, then mine personal puzzles. Each position gets the same fixed amount of search unless you pass a depth. A limit of 0 means all pending games. Completed analyses are reused on the next run. |
 | `report [--output FILE]` | Write the existing mistakes report to `report.md` in the selected data folder, or to the specified file. |
 | `coach [--ask] [--lang en\|es] [--model MODEL] [--force]` | Print the local coaching brief as JSON. `--ask` uses the configured AI model and shared advice cache; `--model` and `--force` require `--ask`. |
 | `serve [--host 127.0.0.1] [--port 1886] [--open-browser] [--proxied] [--allow-host NAME]` | Start the same local web server, on loopback unless `--host` (or `TORRE_HOST`) says otherwise, such as `0.0.0.0` in a container. It answers only IP addresses and local names (`localhost`, `.local`, `.lan`); `--allow-host` adds a domain, such as a proxy's, and `TORRE_ALLOWED_HOSTS=*` answers any name on a server behind a proxy. Build the interface first with `.\dev.ps1 build` or `npm --prefix web run build`. |
@@ -497,7 +502,8 @@ On a server that runs many studios side by side, three variables keep each one
 small. `TORRE_ENGINE_THREADS` caps the search threads of every engine and of the
 studio as a whole (default: all cores). `TORRE_ENGINE_HASH_MB` caps each engine's
 hash memory. `TORRE_BACKGROUND_ANALYSIS=0` stops new games from being analyzed on
-their own; **Analyze all** still works.
+their own; **Analyze all** still works. Games against bots are still reviewed while they are
+played: that takes a fraction of a second of one core per move, at low priority on Linux.
 
 ```powershell
 .\torre.cmd import "games.pgn" --username YourPlayerName --dry-run
@@ -544,6 +550,12 @@ scripts and `dev.ps1` remain available for existing workflows.
 - Be polite: the scripts use ~0.35s delays between requests.
 
 </details>
+
+## Support Torre
+
+Torre is free and open source. If you’d like to help with new lessons and game reviews,
+you can [sponsor Torre on GitHub](https://github.com/sponsors/jhd3197?metadata_project=torre&metadata_source=readme)
+or [buy the rook a coffee](https://buymeacoffee.com/jhd3197). You’ll also find both links in **Settings → About**.
 
 ## Contributing
 
@@ -634,6 +646,16 @@ PyPI and GitHub releases succeed. It uses the workflow's GitHub token. To retry 
 release image without bumping the package version, run the **Publish Docker image**
 workflow with that release's version number. The workflow checks that the image is
 publicly readable after publishing.
+
+The downloadable app includes 245 permanent opponents across six destinations,
+the regulars and themed collections. Seasonal events are also available. For
+more countries, [sign in to the web studio](https://torre.sh/play/bots).
+Local progress stays on your device.
+
+`web/bot-art.json` lists the approved portrait paths and SHA-256 digests.
+The art importer and production build skip extra portraits in older downloads.
+Run `node web/scripts/bot-art.mjs check` before packaging artwork. Review any
+new or changed portrait before updating the manifest.
 
 `art-built.zip` contains the public images used by the app. Original source
 sheets stay in the private art pipeline. `./dev.ps1 art publish built` updates

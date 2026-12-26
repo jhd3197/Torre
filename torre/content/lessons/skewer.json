@@ -47,6 +47,8 @@
       "id": "skewer-or-pin",
       "kind": "choose",
       "title": "Skewer or pin?",
+      "fen": "rn4k1/qp6/8/8/8/8/1B3PPP/R5K1 b - - 1 1",
+      "marks": [["a1"], ["a7"], ["a8"]],
       "question": "A white rook attacks Black's queen, and Black's rook stands behind the queen on the same file. What is this?",
       "options": [
         { "text": "A skewer: the valuable queen in front must move, and the rook behind falls", "correct": true, "why": "The more valuable piece is in front, so it is a skewer. When the queen steps aside, the rook behind is exposed." },

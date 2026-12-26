@@ -220,6 +220,10 @@ $themes: (
   font-size: $fs-base;
   font-weight: 800;
 }
+#bot-lobby .bot-card:has(.bot-card-badge .flag) .bot-card-name strong {
+  white-space: normal;
+  text-wrap: balance;
+}
 #bot-lobby .bot-rating {
   font: 500 #{$fs-xs} $font-mono;
   padding: 2px 9px;
@@ -256,13 +260,10 @@ $themes: (
 }
 .bot-card-badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  max-width: calc(100% - 58px);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
+  top: 10px;
+  left: 6px;
+  max-width: calc(100% - 12px);
+  padding: 3px 4px;
   border-radius: 999px;
   background: $white;
   font-size: $fs-2xs;
@@ -272,6 +273,13 @@ $themes: (
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.bot-card-badge:has(+ .bot-card-mark) {
+  max-width: calc(100% - 54px);
+}
+.bot-card-badge .flag {
+  margin-right: 4px;
+  vertical-align: middle;
 }
 .flag {
   flex: none;

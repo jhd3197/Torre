@@ -5,7 +5,7 @@ import { Confetti } from '../../components/Confetti';
 import { Mascot, Stars } from '../../components/Reward';
 import { useSounds } from '../../hooks/useSounds';
 import { api } from '../../lib/api';
-import { lessonArt } from '../../lib/art';
+import { LessonArtwork } from '../../components/LessonArtwork';
 import { gamePath, lessonPath, puzzlePath } from '../../lib/routes';
 import { storyLessonFocus } from '../../lib/story';
 import type { Lesson } from '../../types';
@@ -83,7 +83,7 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
           <PlacementResult lesson={lesson} result={result} titles={Object.fromEntries((catalog?.lessons ?? []).map(l => [l.slug, l.title]))} />
         ) : !lesson.coach && next ? (
           <div className="done-next">
-            <img src={lessonArt(next.slug, next.unit)} alt="" width="54" height="54" />
+            <LessonArtwork lesson={next} size={54} />
             <span>
               <span className="done-next-kicker">{t('finished.upNext')}</span>
               <strong>{next.title}</strong>

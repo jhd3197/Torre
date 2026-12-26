@@ -16,19 +16,35 @@ COPY web/ web/
 COPY torre/ torre/
 RUN apt-get update && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/*
-ADD --checksum=sha256:3692f8a71a0a53e35df276642053ea68a6151771709e4e4536a323c3d0e5cdf1 \
-    https://github.com/jhd3197/Torre/releases/download/art-2026-10-06/art-built.zip /tmp/art-built.zip
+ADD --checksum=sha256:fc49eea1e09ac7be3b132389a0475d99926c63441d67ec31da05818e5457cbe1 \
+    https://github.com/jhd3197/Torre/releases/download/art-2026-12-25/art-built.zip /tmp/art-built.zip
 RUN unzip -q /tmp/art-built.zip -d web/public \
     && test -f web/public/art/logo/app-icon-64.png \
     && npm --prefix web run build
 
+# Stockfish 19, the same pinned build the desktop app carries (desktop/scripts/build_runtime.py). It
+# picks the fastest instructions the processor has; Debian's package is built for none of them.
+FROM debian:bookworm-slim AS engine-amd64
+ADD --checksum=sha256:9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f \
+    https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz /tmp/stockfish.tar.gz
+RUN mkdir /opt/stockfish && cd /opt/stockfish \
+    && tar -xzf /tmp/stockfish.tar.gz --strip-components=1 --no-same-owner \
+        stockfish/stockfish-linux-x86-64-universal stockfish/Copying.txt stockfish/AUTHORS \
+    && mv stockfish-linux-x86-64-universal stockfish
+
+FROM debian:bookworm-slim AS engine-arm64
+RUN apt-get update && apt-get install -y --no-install-recommends stockfish \
+    && mkdir /opt/stockfish && cp /usr/games/stockfish /opt/stockfish/stockfish \
+    && cp /usr/share/doc/stockfish/copyright /opt/stockfish/Copying.txt
+
+FROM engine-${TARGETARCH} AS engine
+
 FROM python:3.12-slim-bookworm
+COPY --from=engine /opt/stockfish /opt/stockfish
 COPY --from=jdm /codec/jdm.py /codec/indexed.py /codec/LICENSE /opt/jdm/
 COPY --from=jdm /codec/target/release/jdm /opt/jdm/target/release/jdm
 ENV TORRE_JDM=/opt/jdm/jdm.py
 ARG TORRE_VERSION=""
-RUN apt-get update && apt-get install -y --no-install-recommends stockfish \
-    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
@@ -40,7 +56,7 @@ RUN if [ -n "$TORRE_VERSION" ]; then \
 COPY --from=web /src/torre/ui torre/ui/
 LABEL org.opencontainers.image.source="https://github.com/jhd3197/Torre" \
       org.opencontainers.image.licenses="GPL-3.0-only"
-ENV STOCKFISH_PATH=/usr/games/stockfish \
+ENV STOCKFISH_PATH=/opt/stockfish/stockfish \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 RUN useradd --create-home --uid 10001 torre \

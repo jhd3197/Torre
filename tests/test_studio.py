@@ -122,7 +122,9 @@ class ChessStudioTests(unittest.TestCase):
         slips = [bot_style(elo)[1] for elo in (300, 600, 900, 1200)]
         self.assertEqual(slips, sorted(slips, reverse=True))
         self.assertGreater(slips[0], 0.3)
-        self.assertEqual(bot_style(1200)[0], {'Skill Level': 5})
+        # Never Skill Level: level 5 plays far above 1200.
+        for elo in (300, 800, 1200):
+            self.assertEqual(bot_style(elo)[0], {'UCI_LimitStrength': True, 'UCI_Elo': 1320})
 
     def test_a_slip_is_a_plausible_weaker_move_not_a_random_one(self):
         board = position({})
@@ -303,7 +305,8 @@ class BackgroundAnalysisTests(unittest.TestCase):
     def test_mines_after_every_batch_and_after_a_stop(self):
         from unittest import mock
         batches = []
-        with mock.patch.object(api_games.analyze, 'run', side_effect=lambda games, *a, **k: batches.append(len(games))), \
+        with mock.patch.object(api_games, 'BACKGROUND_THREADS', 2), \
+                mock.patch.object(api_games.analyze, 'run', side_effect=lambda games, *a, **k: batches.append(len(games))), \
                 mock.patch('torre.learning.my_puzzles.run', return_value=({'puzzles': [1, 2]}, 1)) as mine:
             self.job.execute(list(range(25)))
             self.assertEqual(batches, [10, 10, 5])

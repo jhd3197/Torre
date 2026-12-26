@@ -138,10 +138,18 @@ def candidates(board, style):
 
 # Stockfish's weakest level and even its eighth-best line can spot a whole combination.
 # Through 500, a character only looks at the move in front of it. Above 500 the same
-# simple choices taper off linearly, reaching the usual engine at 850. The curve is
-# fixed by the selected strength alone. There is no input from the player's results.
+# simple choices taper off, reaching the engine's own lowest rating at 1320. The curve was
+# fitted by playing games against Stockfish limited to 1320, so that a bot plays close to
+# the rating on its card. There is no input from the player's results.
 BEGINNER_ONLY = 500
-ENGINE_ONLY = 850
+ENGINE_ONLY = 1320
+TAPER = 2.0
+
+
+def engine_share(elo):
+    """How many of a bot's moves come from the engine: none through 500, all of them from 1320."""
+    left = (ENGINE_ONLY - elo) / (ENGINE_ONLY - BEGINNER_ONLY)
+    return 1 - max(0.0, min(1.0, left)) ** TAPER
 
 
 def _beginner_weight(board, move, attention):
@@ -181,7 +189,7 @@ def beginner_choice(board, elo, slip, style=None, rng=random):
     """Return (move, slipped, styled), or None to use the normal engine and style."""
     if elo >= ENGINE_ONLY:
         return None
-    if elo > BEGINNER_ONLY and rng.random() < (elo - BEGINNER_ONLY) / (ENGINE_ONLY - BEGINNER_ONLY):
+    if elo > BEGINNER_ONLY and rng.random() < engine_share(elo):
         return None
     moves = list(board.legal_moves)
     if not moves:

@@ -1,6 +1,7 @@
 // / — a router, not a dashboard: resume a game in progress, the next story
 // node as the hero, quick practice islands, this week's streak and the journey
 // so far, in a little clay world (art/prompts/home.md) scattered around them.
+import { StudioSlot } from '../components/StudioSlot';
 import '../styles/_home.scss';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -11,7 +12,7 @@ import { chapterBoss, STORY_CHAPTERS, type StoryChapter } from '../data/story';
 import { botById } from '../data/bots';
 import { useProfile } from '../hooks/useProfile';
 import { api } from '../lib/api';
-import { HOME_ART, STORY_ART, storyChapterArt } from '../lib/art';
+import { ANALYSIS_ART, HOME_ART, PAGE_ART, STORY_ART, storyChapterArt } from '../lib/art';
 import { chapterNodes, chapterUnlocked, nodeStates, type StoryNode } from '../lib/story';
 import { loadStars } from '../lib/stars';
 import { resumablePlay } from '../lib/storage';
@@ -24,7 +25,6 @@ import { MiniBoard } from '../components/MiniBoard';
 import { usePosition } from '../hooks/useChess';
 import { useHostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
-import { PAGE_ART } from '../lib/art';
 import { gamePath, lessonPath, puzzlePath, PUZZLE_MISSED } from '../lib/routes';
 import { sideToMove } from '../lib/format';
 import { useGameData } from '../state/AppData';
@@ -355,10 +355,10 @@ function PhoneHome({ catalog, puzzles }: { catalog: CatalogState; puzzles: Puzzl
   const streak = profile?.streak?.count ?? 0;
   const last = [...games].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
   const doors = [
-    { to: '/play/bots', art: HOME_ART.bots, title: t('practice.bot.title'), text: t('phone.doors.bot') },
-    { to: '/puzzles', art: HOME_ART.puzzles, title: t('practice.puzzles.title'), text: rating != null ? t('practice.puzzles.rating', { rating }) : t('phone.doors.puzzles') },
+    { to: '/play/bots', art: PAGE_ART.Bots, title: t('practice.bot.title'), text: t('phone.doors.bot') },
+    { to: '/puzzles', art: PAGE_ART.Puzzles, title: t('practice.puzzles.title'), text: rating != null ? t('practice.puzzles.rating', { rating }) : t('phone.doors.puzzles') },
     { to: '/arena', art: PAGE_ART.Arena, title: t('phone.doors.arenaTitle'), text: t('phone.doors.arena') },
-    { to: last ? gamePath(String(last.id)) : '/games', art: PAGE_ART.Games, title: t('phone.doors.reviewTitle'), text: last ? t('phone.doors.review') : t('phone.doors.noGames') },
+    { to: last ? gamePath(String(last.id)) : '/games', art: last ? ANALYSIS_ART : PAGE_ART.Games, title: t('phone.doors.reviewTitle'), text: last ? t('phone.doors.review') : t('phone.doors.noGames') },
   ];
   return (
     <section id="home" className="phone-home" aria-label={t('label')}>
@@ -383,7 +383,7 @@ function PhoneHome({ catalog, puzzles }: { catalog: CatalogState; puzzles: Puzzl
           </Link>
         ))}
       </nav>
-      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
+      <StudioSlot name="home-actions" />
       <PhoneRecent games={games} />
     </section>
   );
@@ -447,7 +447,7 @@ export function HomePage() {
       <ContinueHero catalog={catalog} />
       <ReturnPractice catalog={catalog} puzzles={puzzles} />
       <PracticeRow rating={puzzles?.rating} />
-      {document.querySelector('meta[name="activity-links"]') && <div data-activity-links />}
+      <StudioSlot name="home-actions" />
       <div className="home-below">
         <TodayStrip />
         <JourneyStrip catalog={catalog} />

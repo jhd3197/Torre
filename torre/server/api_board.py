@@ -8,7 +8,7 @@ import chess.engine
 import chess.svg
 
 from torre.learning import achievements, second_chance
-from torre.server import appdata
+from torre.server import appdata, live_review
 from torre.analysis import board_view, analyze, review_cache
 from torre.analysis import bot_report
 from torre.analysis import bot_style
@@ -25,6 +25,7 @@ from torre.server.routes import BadRequest, Conflict, NotFound, Response, Routes
 ROUTES = Routes()
 RESULTS = ('1-0', '0-1', '1/2-1/2')
 PLAYED_LOCK = threading.Lock()
+MAX_REPORT_PLIES = 600  # one report request may search them all
 # Seconds the analysis engine thinks per position, by the depth chosen in Settings → Analysis.
 ANALYSIS_SECONDS = {'quick': .25, 'normal': .55, 'deep': 1.5}
 
@@ -154,11 +155,12 @@ def coach_check(req):
 def _reply(board, best, payload, **details):
     """Attach the validated position for clients that want to display the reply immediately."""
     result = {'best': best.uci(), 'lines': [], **details}
+    if best not in board.legal_moves:
+        raise Unavailable('The engine returned an illegal move.')
+    san = board.san(best)
+    board.push(best)
+    live_review.follow(board)  # while the player thinks about their move
     if payload.get('includeState'):
-        if best not in board.legal_moves:
-            raise Unavailable('The engine returned an illegal move.')
-        san = board.san(best)
-        board.push(best)
         result['played'] = {**board_view.state(board), 'san': san, 'uci': best.uci()}
     return result
 
@@ -215,9 +217,11 @@ def engine(req):
         # Characters (including Rooky) send a rating without a named engine. Stockfish's
         # level selector, engine challenges, legends, models and Arena keep their own play.
         beginner = None
-        if elo is not None and not (payload.get('engineId') or payload.get('masterId') or nodes or depth):
-            beginner = bot_style.beginner_choice(board, elo, slip, style)
         with engine_service.player(engine_id, strength=strength) as pooled:
+            if elo is not None and not (payload.get('engineId') or payload.get('masterId') or nodes or depth):
+                beginner = bot_style.beginner_choice(board, engines.matched_elo(pooled, elo), slip, style)
+            if elo is not None and engine_id == 'stockfish' and not (nodes or depth):
+                limit = engines.matched_limit(pooled, elo, limit)
             if beginner is not None:
                 best, slipped, styled = beginner
             else:
@@ -271,27 +275,21 @@ def _save_review(payload):
     key = review_cache.game_key(board, moves)
     if review_cache.game_key(full.root(), full.move_stack) != key:
         return False
-    profile = f'depth-{analyze.DEFAULT_DEPTH}-pv2'
-    positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
+    positions, profile = review_cache.stored(appdata.DATA_DIR, key, len(moves) + 1)
     if positions is None:
-        profile = 'review-150ms'
-        positions = review_cache.load(appdata.DATA_DIR, key, profile, len(moves) + 1)
-    if positions is None:
-        positions = []
+        positions, profile = [], review_cache.REVIEW
         with engine_service.EVALS_LOCK:
-            known = engine_service.saved_evals()
             for i in range(len(moves) + 1):
                 if i:
                     board.push(moves[i - 1])
-                pos = engine_service.eval_key(board)
-                result = known.get('stockfish:' + pos) or known.get(pos)
+                result = engine_service.saved_eval(board)
                 if board.outcome(claim_draw=True):
                     result = {'lines': [], 'best': None}
                 elif not result or not result['lines']:
                     return False
                 positions.append(result)
         review_cache.save(appdata.DATA_DIR, key, profile, positions)
-    row = analyze.analyze_game(None, game, analyze.DEFAULT_DEPTH, positions=positions, profile=profile)
+    row = analyze.analyze_game(None, game, positions=positions, profile=profile)
     path = appdata.DATA_DIR / 'analysis.jsonl'
     with analyze.ANALYSIS_LOCK:
         old = analyze.latest(path).get(game['id'])
@@ -327,8 +325,7 @@ def reviewed(payload):
     archived = None
     if engine_id == 'stockfish' and cached_only:
         key = review_cache.game_key(full.root(), full.move_stack)
-        archived = (review_cache.load(appdata.DATA_DIR, key, f'depth-{analyze.DEFAULT_DEPTH}-pv2', len(moves) + 1)
-                    or review_cache.load(appdata.DATA_DIR, key, 'review-150ms', len(moves) + 1))
+        archived, _ = review_cache.stored(appdata.DATA_DIR, key, len(moves) + 1)
     eval_key = engine_service.eval_key
     with engine_service.EVALS_LOCK:
         known = engine_service.saved_evals()
@@ -354,9 +351,12 @@ def reviewed(payload):
             elif cached_only:
                 continue
             else:
-                with engine_service.analysis(engine_id) as pooled:
-                    result = engine_service.engine_lines(pooled, board, engine_service.REVIEW_SECONDS,
-                                                         max(2, engines.profile_multipv(engine_id)))
+                if engine_id == 'stockfish':
+                    result = engine_service.review_lines(board)
+                else:
+                    with engine_service.analysis(engine_id) as pooled:
+                        result = engine_service.engine_lines(pooled, board, engine_service.REVIEW_SECONDS,
+                                                             max(2, engines.profile_multipv(engine_id)))
                 known[key] = new[key] = result
             graded = None
             if ply > 0:
@@ -464,7 +464,10 @@ def played_report(req):
     notes = payload.get('notes', [])
     if not isinstance(notes, list):
         raise BadRequest('"notes" must be a list.')
-    plies = reviewed({'initialFen': payload.get('initialFen'), 'moves': moves, 'from': 0, 'to': len(moves)})
+    if len(moves) > MAX_REPORT_PLIES:
+        raise BadRequest('This game is too long for a report.')
+    live_review.complete(board_view.position(payload))  # what the review during the game has not reached
+    plies = reviewed({'initialFen': payload.get('initialFen'), 'moves': moves, 'from': 0, 'to': len(moves), 'cachedOnly': True})
     evals = []
     for ply in plies:
         if ply['lines']:
@@ -481,6 +484,8 @@ def played_report(req):
 def played(req):
     before = appdata.award_counts()
     recorded = record_played(req.payload)
+    if recorded:
+        live_review.follow(board_view.position(req.payload), then=lambda: _save_review(req.payload))
     after = appdata.award_counts()
     return {'recorded': recorded, 'improved': achievements.improvements(before, after, req.lang)}
 

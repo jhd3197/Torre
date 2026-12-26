@@ -93,6 +93,16 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(self.call('/api/nope'), (404, {'error': 'Not found'}))
         self.assertEqual(self.call('/api/nope', {}), (404, {'error': 'Not found'}))
 
+    def test_insights_before_and_after_the_first_import(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(appdata, 'DATA_DIR', Path(folder)):
+            self.assertEqual(self.call('/api/insights'), (200, None))
+            game = {'id': '1', 'user_color': 'white', 'user_result': 1, 'type': 'computer',
+                    'date': '2026.10.07', 'opponent': 'Test', 'pgn': '1. e4 e5 2. Nf3 Nc6 *'}
+            (Path(folder) / 'games.jsonl').write_text(json.dumps(game) + '\n', encoding='utf-8')
+            status, data = self.call('/api/insights')
+            self.assertEqual(status, 200)
+            self.assertEqual(data['games'], 1)
+
     def test_a_failing_get_is_a_logged_500_not_a_dropped_connection(self):
         with mock.patch.object(appdata, 'records', side_effect=RuntimeError('disk on fire')), \
                 self.assertLogs('studio', 'ERROR') as logged:

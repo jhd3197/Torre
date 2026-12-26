@@ -3,7 +3,7 @@
 // (green "Nicely done!" / rose "Try again."). Lessons, puzzles and drills share it.
 import { useEffect, useRef, type ReactNode } from 'react';
 
-export type Verdict = 'neutral' | 'correct' | 'wrong';
+export type Verdict = 'neutral' | 'correct' | 'assisted' | 'wrong';
 
 export interface VerdictAction { label: string; onClick: () => void; disabled?: boolean }
 

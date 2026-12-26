@@ -58,8 +58,9 @@ class BeginnerBots(unittest.TestCase):
             return sum(bot_style.beginner_choice(chess.Board(), elo, 0.4, rng=rng) is not None for _ in range(100))
 
         self.assertEqual(simple(500), 100)
-        self.assertTrue(30 < simple(675) < 70)
-        self.assertEqual(simple(850), 0)
+        self.assertTrue(30 < simple(750) < 70)
+        self.assertTrue(0 < simple(1100) < 20)
+        self.assertEqual(simple(1320), 0)
 
     def test_play_distinguishes_characters_from_engine_settings(self):
         request = {'play': True, 'moves': ['e2e4'], 'level': 1, 'includeState': True}
@@ -76,11 +77,23 @@ class BeginnerBots(unittest.TestCase):
             self.assertEqual(reading.call_count, 2)
             normal.assert_not_called()
             for settings in ({}, {'elo': 450, 'engineId': 'stockfish'}, {'elo': 450, 'nodes': 40},
-                             {'elo': 450, 'depth': 3}, {'elo': 850}, {'elo': 1180}, {'elo': 2200}):
+                             {'elo': 450, 'depth': 3}, {'elo': 1320}, {'elo': 1500}, {'elo': 2200}):
                 with self.subTest(settings=settings):
                     normal.reset_mock()
                     api_board.engine(SimpleNamespace(payload={**request, **settings}))
                     normal.assert_called_once()
+
+    def test_a_rated_bot_is_held_back_on_a_newer_stockfish(self):
+        entry = {'id': 'stockfish', 'capabilities': {'skill_level': True}}
+        request = {'play': True, 'moves': ['e2e4'], 'includeState': True}
+        for version, settings, depth in (('19', {'elo': 2000}, 3), ('17.1', {'elo': 2000}, None), ('19', {'elo': 2000, 'depth': 7}, 7),
+                                         ('19', {'level': 10}, None), ('19', {'elo': 2000, 'masterId': None}, 3)):
+            with self.subTest(version=version, settings=settings), \
+                    patch.object(api_board, '_installed_entry', return_value=entry), \
+                    patch.object(engine_service, 'player', return_value=nullcontext(SimpleNamespace(id={'name': f'Stockfish {version}'}))), \
+                    patch.object(engine_service, 'bot_choice', return_value=(chess.Move.from_uci('e7e5'), False)) as choice:
+                api_board.engine(SimpleNamespace(payload={**request, **settings}))
+                self.assertEqual(choice.call_args.kwargs['limit'].depth, depth)
 
     @unittest.skipUnless(engines.installed('stockfish'), 'Stockfish is not installed')
     def test_real_stockfish_candidates_do_not_confine_the_beginner(self):

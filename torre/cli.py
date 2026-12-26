@@ -76,9 +76,9 @@ def parser():
     compact.set_defaults(handler=run_compact)
 
     analysis = commands.add_parser('analyze', parents=[common], help='analyze pending games with Stockfish')
-    analysis.add_argument('--depth', type=positive, default=12)
+    analysis.add_argument('--depth', type=positive, help='search every position to this depth instead of the usual fixed amount')
     analysis.add_argument('--limit', type=nonnegative, default=0, help='maximum games; 0 means all')
-    analysis.add_argument('--threads', type=positive, default=8)
+    analysis.add_argument('--threads', type=positive, default=8, help='games to analyze at the same time, at most 8')
     analysis.add_argument('--no-mine', action='store_true', help='skip mining puzzles from your games')
     analysis.set_defaults(handler=run_analyze)
 
@@ -195,7 +195,7 @@ def run_analyze(args):
     games, done, outdated = analyze.pending(games_file, analysis_file)
     if args.limit:
         games = games[:args.limit]
-    print(f'{done} analyzed already, {outdated} outdated, {len(games)} to analyze (depth {args.depth})')
+    print(f'{done} analyzed already, {outdated} outdated, {len(games)} to analyze' + (f' (depth {args.depth})' if args.depth else ''))
     if not games and (args.no_mine or not analysis_file.exists()):
         return 0
     engine_path = analyze.engines.resolve_engine('stockfish')

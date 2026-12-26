@@ -4,6 +4,9 @@ import { fakeServer, playMove, renderAt, START, type FakeServer } from '../test/
 import { savePlay } from '../lib/storage';
 import { recordStars } from '../lib/stars';
 import { STORY_CHAPTERS } from '../data/story';
+import xpToken from '../assets/xp-token.webp';
+import goldStar from '../assets/star-gold.webp';
+import chapterBook from '../assets/chapter-book.webp';
 import type { LessonCard } from '../types';
 
 const card = (slug: string, category: LessonCard['category'], completed: string | null = null): LessonCard => ({
@@ -93,6 +96,24 @@ describe('StoryPage', () => {
     expect(screen.getByRole('link', { name: /lesson library/i })).toHaveAttribute('href', '/lessons');
   });
 
+  test('the progress card pairs each total with its own icon', async () => {
+    const server = lessonsServer([card('the-rook', 'basics')]);
+    server.on('api/profile', () => ({ xp: 835, level: 4 }));
+    recordStars(STORY_CHAPTERS[0].bossBotId, 2);
+    renderAt('/story');
+    const progress = within(await screen.findByRole('complementary', { name: 'Your progress' }));
+    await progress.findByText('835');
+    for (const [label, value, icon] of [
+      ['XP earned', '835', xpToken],
+      ['Stars', '2', goldStar],
+      ['Chapters', `0/${STORY_CHAPTERS.length}`, chapterBook],
+    ]) {
+      const tile = progress.getByText(label);
+      expect(within(tile).getByText(value)).toBeInTheDocument();
+      expect(tile.querySelector('img')).toHaveAttribute('src', icon);
+    }
+  });
+
   test('shows today’s goal ring from the profile streak, quiet until done', async () => {
     const server = lessonsServer([]);
     server.on('api/profile', () => ({
@@ -104,6 +125,7 @@ describe('StoryPage', () => {
     expect(screen.getByRole('img', { name: 'Today’s goal: 18 of 30 XP' })).toBeInTheDocument();
     const goal = screen.getByText('Today’s goal 18/30 XP').closest('.daily-goal');
     expect(goal).not.toHaveClass('done');
+    expect(document.querySelector('.side-streak-head img')).not.toHaveClass('lit');
   });
 
   test('the goal ring celebrates a done day', async () => {
@@ -115,6 +137,7 @@ describe('StoryPage', () => {
     renderAt('/story');
     await act(async () => {});
     expect(screen.getByText('Today’s goal 30/30 XP').closest('.daily-goal')).toHaveClass('done');
+    expect(document.querySelector('.side-streak-head img')).toHaveClass('lit');
   });
 });
 

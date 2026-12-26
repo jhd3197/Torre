@@ -43,6 +43,10 @@
   "loadFailed": "Your plan could not load.",
   "retry": "Try again",
   "hub": {
+    "journal": "Progress",
+    "myProgress": "My progress",
+    "seeStats": "See game stats",
+    "offline": "The AI coach is unavailable right now.",
     "label": "Coach",
     "navigation": "Coach sections",
     "plan": "Your plan",

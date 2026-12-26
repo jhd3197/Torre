@@ -2,7 +2,7 @@
   "leaderboard": {
     "edit": "Edit profile",
     "title": "Leaderboard",
-    "shortcut": "Compare points, bot wins, puzzles and Story stars.",
+    "shortcut": "Compare points, bot wins, puzzles and lesson stars.",
     "scoring": "Score to compare",
     "private": "Torre gives you a nickname.",
     "joinNote": "Signed-in players see your nickname or tag, flag, weekly points and past bot wins. Your account name stays private.",
@@ -41,11 +41,11 @@
     "tag": "Gamer tag",
     "invalid": "Use 3–20 letters, numbers, underscores or hyphens. Include a letter or number.",
     "taken": "That tag is taken. Try another.",
-    "shareProgress": "Share puzzle totals and Story stars",
+    "shareProgress": "Share puzzle totals and lesson stars",
     "save": "Save",
     "cancel": "Cancel",
     "puzzleTab": "Puzzles",
-    "storyTab": "Story",
+    "storyTab": "Lesson stars",
     "puzzlesNote": "All-time clean solves. Each puzzle counts once.",
     "starsNote": "All-time lesson stars. Skips, placement and bosses don’t count.",
     "puzzles": "Solved",
@@ -67,6 +67,7 @@
     "progress": "{{xp}} of {{goal}} XP toward today’s goal."
   },
   "cards": {
+    "journal": {"title":"My progress","text":"Practice, mini-game records and game stats."},
     "games": {
       "title": "Games archive",
       "text": "Every game you played or imported, replayed move by move."

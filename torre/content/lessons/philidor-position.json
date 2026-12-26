@@ -60,9 +60,9 @@
       "fen": "4k3/7R/8/4PK2/8/8/8/1r6 b - - 0 1",
       "question": "Black to move. White's king is on the fifth rank, ready to step up. Where should Black's rook go?",
       "options": [
-        { "text": "To b6, on the sixth rank", "correct": true, "why": "That is Philidor's defence. The rook keeps White's king off the sixth rank, and if the pawn moves up the rook goes back to check from behind." },
-        { "text": "To b8, to guard the back rank", "why": "A passive rook loses here. White checks on h8 and the rook on b8 falls." },
-        { "text": "To d1, to keep an eye on the d-file", "why": "Too slow. White's king walks up to the sixth rank and the defence collapses." }
+        { "text": "To b6, on the sixth rank", "move": "b1b6", "correct": true, "why": "That is Philidor's defence. The rook keeps White's king off the sixth rank, and if the pawn moves up the rook goes back to check from behind." },
+        { "text": "To b8, to guard the back rank", "move": "b1b8", "why": "A passive rook loses here. White checks on h8 and the rook on b8 falls." },
+        { "text": "To d1, to keep an eye on the d-file", "move": "b1d1", "why": "Too slow. White's king walks up to the sixth rank and the defence collapses." }
       ],
       "narration": "Final question. White's king is about to step forward. Where does Black's rook belong? Remember Philidor, and you'll save plenty of rook endings a pawn down. Great job!",
       "pose": "trophy"

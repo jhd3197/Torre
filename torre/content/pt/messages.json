@@ -116,6 +116,7 @@
  "\"gameId\" is required.": "\"gameId\" é obrigatório.",
  "Invalid player color.": "Cor do jogador inválida.",
  "Game too long for a one-move review.": "Partida longa demais para a análise de um só lance.",
+ "This game is too long for a report.": "Esta partida é longa demais para um relatório.",
  "\"notes\" must be a list.": "\"notes\" deve ser uma lista.",
  "Unknown piece": "Peça desconhecida",
  "Choose a Stockfish level from 0 to 20.": "Escolha um nível do Stockfish de 0 a 20.",

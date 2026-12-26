@@ -1,10 +1,14 @@
 // The Story map's side column: a line of encouragement, story progress, the
 // streak week and today's goal. Reads the same profile and stars as the map.
 import { useTranslation } from 'react-i18next';
-import { FlameIcon, DailyGoal } from './Streak';
+import { DailyGoal } from './Streak';
 import { STORY_ART } from '../../lib/art';
 import type { Profile, Streak } from '../../types';
 import { Glyph } from '../Glyph';
+import { Star } from '../Reward';
+import xpToken from '../../assets/xp-token.webp';
+import chapterBook from '../../assets/chapter-book.webp';
+import streakFlame from '../../assets/streak-flame.webp';
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -39,16 +43,25 @@ export function StorySidebar({ profile, totals }: { profile: Profile | null; tot
         <div className="side-bar"><i style={{ width: `${Math.round(share * 100)}%` }} /></div>
         <span className="side-bar-label">{t('sidebar.lessons', { done: totals.lessonsDone, total: totals.lessons })}</span>
         <div className="side-tiles">
-          <span><img src="art/stars/star-gold.png" alt="" width="24" height="24" /><b>{profile?.xp ?? 0}</b>{t('sidebar.xpEarned')}</span>
-          <span><img src="art/ui3d/reward.webp" alt="" width="24" height="24" /><b>{totals.stars}</b>{t('sidebar.stars')}</span>
-          <span><img src={STORY_ART.complete} alt="" width="24" height="24" /><b>{totals.chaptersDone}/{totals.chapters}</b>{t('sidebar.chapters')}</span>
+          <span>
+            <img src={xpToken} alt="" width="36" height="36" />
+            <b>{profile?.xp ?? 0}</b>{t('sidebar.xpEarned')}
+          </span>
+          <span>
+            <Star size={36} />
+            <b>{totals.stars}</b>{t('sidebar.stars')}
+          </span>
+          <span>
+            <img src={chapterBook} alt="" width="42" height="36" />
+            <b>{totals.chaptersDone}/{totals.chapters}</b>{t('sidebar.chapters')}
+          </span>
         </div>
       </div>
 
       {streak && (
         <div className={`side-card side-streak${streak.count > 0 ? ' lit' : ''}`}>
           <div className="side-streak-head">
-            <FlameIcon lit={streak.count > 0} size={40} />
+            <img src={streakFlame} className={streak.doneToday ? 'lit' : undefined} alt="" width="42" height="42" />
             <div>
               <h3>{streak.count > 0 ? t('sidebar.streak', { days: streak.count }) : t('sidebar.startStreak')}</h3>
               <p>{streak.doneToday ? t('sidebar.doneToday') : t('sidebar.meetGoal')}</p>

@@ -67,6 +67,7 @@
       "id": "quiz",
       "kind": "choose",
       "title": "Check yourself",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
       "question": "Why does a London player put the bishop on f4 before playing e3?",
       "options": [
         { "text": "After e3 the bishop on c1 would be shut in behind its own pawns", "correct": true, "why": "Right. Bishop out first while the road is open, then e3 to support d4." },

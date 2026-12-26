@@ -2,6 +2,8 @@
 // it runs, the keyboard shortcuts, and the open projects it is built on, with their licences.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
+import { Glyph } from '../../components/Glyph';
 import { api } from '../../lib/api';
 import { useGameData, useToast } from '../../state/AppData';
 import { anchorId, Row, Subheading } from './controls';
@@ -26,6 +28,43 @@ const CREDITS = [
 ] as const;
 
 export function AboutSection() {
+  const { t } = useTranslation('settings');
+  const { hash } = useLocation();
+  const id = anchorId('about.support');
+  const source = location.hostname === 'torre.sh' ? 'studio' : 'desktop';
+
+  return (
+    <>
+      <details className="settings-block torre-support" id={id} open={hash === '#' + id}>
+        <summary>
+          <span><strong>{t('about.author')}</strong><small>{t('about.free')}</small></span>
+          <span>{t('about.support')} <Glyph name="down" /></span>
+        </summary>
+        <div className="torre-support-body">
+          <img src="art/video/figure-rook-gift.webp" width="108" height="108" alt="" loading="lazy" />
+          <p>{t('about.supportNote')}</p>
+          <div className="torre-support-links">
+            <a href={`https://github.com/sponsors/jhd3197?metadata_project=torre&metadata_source=${source}`} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                <path d="M12 21 3.7 12.5a5.6 5.6 0 0 1 7.9-8L12 5l.4-.5a5.6 5.6 0 0 1 7.9 8Z" />
+              </svg>
+              GitHub Sponsors
+            </a>
+            <a href="https://buymeacoffee.com/jhd3197" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2" />
+              </svg>
+              {t('about.coffee')}
+            </a>
+          </div>
+        </div>
+      </details>
+      <StudioDetails />
+    </>
+  );
+}
+
+function StudioDetails() {
   const { t } = useTranslation('settings');
   const toast = useToast();
   const { engines } = useGameData();

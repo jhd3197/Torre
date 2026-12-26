@@ -66,7 +66,29 @@ test('a recent result reopens without a new match, and its game replays and lead
   fireEvent.click(await screen.findByRole('button', { name: /Go to move 1, e5/ }));
   expect(location().pathname).toBe('/arena/m1/1');
   expect(await screen.findByRole('button', { name: 'Black pawn on e5' })).toBeInTheDocument();
+  expect(document.querySelector('.bottom-player .player-avatar img')).toHaveAttribute('src', 'art/legends/Carlsen.webp');
+  expect(document.querySelector('.top-player .player-avatar img')).toHaveAttribute('src', 'art/engines/sf18.webp');
   expect(screen.getByRole('link', { name: 'Back to the match' })).toHaveAttribute('href', '/arena?match=m1');
+});
+
+test('empty seats offer facing knights until a player is chosen', async () => {
+  fakeServer().on('api/engines', () => ({ engines: [] }));
+  renderAt('/arena');
+  const setup = await screen.findByRole('region', { name: 'Match setup' });
+  const empty = within(setup).getAllByRole('button', { name: 'Choose a player' });
+  expect(within(setup).queryByRole('button', { name: 'Change player' })).toBeNull();
+  expect(empty[0].querySelector('img')).toHaveAttribute('src', 'art/pieces/white-knight.webp');
+  expect(empty[1].querySelector('img')).toHaveAttribute('src', 'art/pieces/black-knight.webp');
+  fireEvent.click(empty[0]);
+  fireEvent.click(await screen.findByRole('button', { name: /claude-fable-5-1/ }));
+  expect(empty[0]).not.toBeInTheDocument();
+  expect(seat(setup, 'Player 1').getByRole('button', { name: 'Change player' })).toBeEnabled();
+  expect(empty[1]).toBeInTheDocument();
+  expect(seat(setup, 'Player 1').getByText('AI model')).toBeInTheDocument();
+  expect(within(setup).getByRole('button', { name: 'Start match' })).toBeDisabled();
+  fireEvent.click(empty[1]);
+  fireEvent.click(await screen.findByRole('button', { name: /gpt-6-astra/ }));
+  expect(within(setup).getByRole('button', { name: 'Start match' })).toBeEnabled();
 });
 
 test('historical five-grade totals do not invent zeroes for new categories', async () => {

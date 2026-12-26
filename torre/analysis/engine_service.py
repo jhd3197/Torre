@@ -3,7 +3,7 @@ grading, and the review results kept across sessions (position-evals.jsonl).
 
 Every engine process comes from engines.POOL and stays running between requests. Analysis
 (reviews, lines, judging, explanations, the trainer) shares one process per engine; bot moves,
-drill grading and the endgame defender each have their own slot, so a bot's strength never
+drill grading, game reviews and the endgame defender each have their own slot, so a bot's strength never
 reaches the analysis and none of them waits for another. The pool's thread budget keeps them,
 and the background analysis, within the machine's cores together.
 """
@@ -22,13 +22,13 @@ from torre.analysis import engines
 from torre import jsonio
 from torre.analysis import motifs
 from torre.analysis import scoring
-# Opening a game reviews every position; a short search each keeps that to seconds.
+REVIEW_SECONDS = .15  # a position's review by an engine other than Stockfish
 # Analysis asks for half the cores so the rest of the machine stays responsive.
-REVIEW_SECONDS = .15
-REVIEW_THREADS = max(2, (os.cpu_count() or 4) // 2)
+ANALYSIS_THREADS = max(2, (os.cpu_count() or 4) // 2)
 EXPLAIN_SECONDS = .6  # engine time for each line an explanation is built on
 BOT_SECONDS = .35  # a bot's think time when no node or depth cap is set
-ANALYSIS_OPTIONS = {'Threads': REVIEW_THREADS, 'Hash': 128}
+ANALYSIS_OPTIONS = {'Threads': ANALYSIS_THREADS, 'Hash': 128}
+REVIEW_OPTIONS = {'Threads': 1, 'Hash': 32}  # searches this short gain nothing from more
 PLAY_OPTIONS = {'Threads': 2, 'Hash': 64}
 ENDGAME_OPTIONS = {'Threads': 1, 'Hash': 32}
 ENGINE_PATH = engines.resolve_engine('stockfish')  # STOCKFISH_PATH, a packaged engine/, the local download, then PATH
@@ -57,10 +57,18 @@ def endgame_defender():
         yield engine
 
 
-def engine_lines(engine, board, seconds, multipv=3):
-    """The engine's top lines from `board` (three, or as many as its profile's MultiPV), scored for White."""
-    infos = engine.analyse(board, chess.engine.Limit(time=seconds), multipv=multipv)
+def engine_lines(engine, board, seconds=None, multipv=3, limit=None):
+    """The engine's top lines from `board` (three, or as many as its profile's MultiPV), scored for
+    White, from `seconds` of search or another `limit`."""
+    infos = engine.analyse(board, limit or chess.engine.Limit(time=seconds), multipv=multipv)
     return format_lines(board, infos)
+
+
+def review_lines(board):
+    """Stockfish's lines for one position of a game under review (analyze.review_limit), from a
+    process of its own in the background, so a review never slows a bot's move."""
+    with engines.POOL.acquire('stockfish', slot='review', options=REVIEW_OPTIONS, profile=False) as engine:
+        return engine_lines(engine, board, multipv=max(2, engines.profile_multipv('stockfish')), limit=analyze.review_limit(engine))
 
 
 def format_lines(board, infos):
@@ -281,6 +289,12 @@ def saved_evals():
                  if {'key', 'lines', 'best'} <= row.keys()}
         _evals = (appdata.DATA_DIR, known)
     return _evals[1]
+
+
+def saved_eval(board):
+    """Stockfish's saved review result for `board`, or None. Hold EVALS_LOCK."""
+    known, key = saved_evals(), eval_key(board)
+    return known.get('stockfish:' + key) or known.get(key)  # the second: from before engines had cache keys
 
 
 def forget_evals():

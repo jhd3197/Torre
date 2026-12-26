@@ -38,18 +38,18 @@
    "options": [
     {
      "text": "Dama em a6",
-     "why": "Ela dá xeque pela coluna a, e o seu rei controla b7 e b8. O rei preto não tem para onde ir: xeque-mate."
+     "why": "A dama dá xeque e cobre a7. Seu rei controla b7 e b8. O rei preto não tem saída. Xeque-mate!"
     },
     {
      "text": "Dama em b6",
-     "why": "Não é xeque, e as pretas não têm nenhum lance legal. Isso é afogamento: empate."
+     "why": "As pretas não têm nenhum lance, mas a dama em b6 não dá xeque. É afogamento e a partida termina empatada."
     },
     {
-     "text": "Dama em c6, xeque",
-     "why": "É xeque, mas o rei escapa para a7. Você ainda ganha, só que não em um lance."
+     "text": "Dama em c6",
+     "why": "A dama dá xeque, mas o rei preto pode escapar para a7."
     }
    ],
-   "narration": "Mesma posição, sua vez. Um destes lances é xeque-mate, um é a armadilha do afogamento que acabamos de ver e um deixa o rei escapar. Escolha o mate, e você terá dominado o final de rei e dama. Muito bem!"
+   "narration": "Teste cada lance. A dama dá xeque? O rei preto consegue escapar? Procure um xeque sem saída."
   }
  ]
 }

@@ -4,6 +4,7 @@ import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleTheme } from '../types
 import voice from '../i18n/locales/en/voice.json';
 import { cleanMoment, piecesInWords } from './PuzzlesPage';
 import { puzzleAutoNext, puzzleHelp, showRatings } from '../lib/settings';
+import { PUZZLE_ART } from '../lib/art';
 
 const theme = (extra: Partial<PuzzleTheme> = {}): PuzzleTheme => ({
   slug: 'fork', title: 'Forks', summary: 'One piece attacks two targets at once.', group: 'tactics', count: 240,
@@ -72,6 +73,9 @@ describe('Puzzles', () => {
     expect(screen.getByText('+24 this week')).toHaveClass('up');
     expect(screen.getByText('58%')).toBeInTheDocument();
     expect(screen.getByText('31s')).toBeInTheDocument();
+    for (const mode of ['mixed', 'missed', 'weak', 'streak', 'storm', 'mate-in-1']) {
+      expect(document.querySelector(`a[href="/puzzles/${mode}"] img`)).toHaveAttribute('src', PUZZLE_ART[mode]);
+    }
     expect(screen.getByRole('link', { name: /Solve rated puzzles.*Picked near 1489/ })).toHaveAttribute('href', '/puzzles/mixed');
     expect(screen.getByRole('link', { name: /^Retry\s*3 due$/ })).toHaveAttribute('href', '/puzzles/missed');
     expect(screen.getByRole('heading', { name: 'Checkmates' })).toBeInTheDocument();
@@ -135,6 +139,21 @@ describe('Puzzles', () => {
     expect(server.calls.some(c => c.path === 'api/judge')).toBe(false);
     await move('e7', 'e5');
     expect(await screen.findByText(/In your game, d5 allowed Qh5#/)).toBeInTheDocument();
+  });
+
+  test('Story distinguishes a retry from a puzzle completed with help', async () => {
+    serve();
+    renderAt('/story/gauntlet/first-moves');
+    await shows('White pawn on e4');
+    await move('d7', 'd5');
+    expect((await screen.findByText('Try again.')).closest('.verdict-bar')).toHaveClass('verdict-wrong');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }));
+    await move('e7', 'e5');
+    await shows('White knight on f3');
+    await move('b8', 'c6');
+    expect((await screen.findByText('Solved, with help.')).closest('.verdict-bar')).toHaveClass('verdict-assisted');
+    expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
   });
 
   test('the opponent moves first; a wrong move is tracked and the solve gets partial credit', async () => {
@@ -277,6 +296,7 @@ describe('Puzzles', () => {
     const server = serve();
     const { location } = renderAt('/puzzles/weak');
     await waitFor(() => expect(location().pathname).toBe('/puzzles/weak/zzz99'));
+    expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.weak);
     expect(server.calls.some(c => c.path === 'api/puzzles/next?theme=weak')).toBe(true);
   });
 
@@ -286,6 +306,7 @@ describe('Puzzles', () => {
     server.on('api/puzzles/run', body => ({ mode: 'streak', score: body?.score, best: 7, new_best: false, played: 4 }));
     renderAt('/puzzles/streak');
     expect(await screen.findByText(/one wrong move ends the run/)).toBeInTheDocument();
+    expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.streak);
     expect(screen.queryByRole('button', { name: 'Hint' })).not.toBeInTheDocument();
     await shows('White pawn on e4');
     await move('e7', 'e5');
@@ -308,6 +329,7 @@ describe('Puzzles', () => {
     server.on(/^api\/puzzles\/next/, (_, path) => ({ id: path.includes('index=0') ? 'abc12' : 'zzz99' }));
     server.on('api/puzzles/run', body => ({ mode: 'storm', score: body?.score, best: 0, new_best: false, played: 1 }));
     renderAt('/puzzles/storm');
+    await waitFor(() => expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.storm));
     expect(await screen.findByText(/^[23]:\d\d$/, { selector: '#puzzle-run-clock' })).toBeInTheDocument();
     await shows('White pawn on e4');
     await move('d7', 'd5');

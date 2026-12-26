@@ -77,6 +77,7 @@
     "title": "Colores del tablero",
     "themes": {
       "forest": "Bosque",
+      "maple": "Bosque y arce",
       "stone": "Piedra",
       "walnut": "Nogal",
       "contrast": "Alto contraste"
@@ -125,7 +126,7 @@
     "musicVolume": "Volumen de la música",
     "musicVolumeNote": "Solo mientras suena la música de fondo.",
     "hidden": "Silencio en segundo plano",
-    "hiddenNote": "Mientras la pestaña de Torre está oculta, la música se pausa y los efectos no suenan."
+    "hiddenNote": "Al salir de esta pestaña, la música se pausa y se silencian el entrenador y los efectos."
   },
   "voice": {
     "title": "Entrenador y voz",
@@ -225,7 +226,7 @@
     "next": "Flecha del siguiente movimiento",
     "nextNote": "Una flecha gris para el movimiento jugado a continuación en la partida.",
     "background": "Analizar partidas nuevas en segundo plano",
-    "backgroundNote": "Stockfish revisa solo las partidas importadas y tus errores se convierten en ejercicios y puzzles."
+    "backgroundNote": "Stockfish revisa por su cuenta las partidas importadas, y las partidas contra bots mientras juegas. Tus errores se convierten en ejercicios y puzzles."
   },
   "engines": {
     "title": "Motores"
@@ -286,6 +287,11 @@
     "clear": "Borrar estrellas"
   },
   "about": {
+    "author": "Creado por Juan Denis",
+    "free": "Gratis y de código abierto",
+    "support": "Apoya a Torre",
+    "supportNote": "Creé Torre para que cualquiera pueda aprender ajedrez gratis. Si quieres ayudarme a preparar la próxima lección, puedes hacer una donación única o mensual.",
+    "coffee": "Invítale un café a la torre",
     "title": "Acerca de",
     "loading": "Cargando…",
     "unavailable": "No se pudo contactar con el estudio, así que sus datos no están disponibles.",

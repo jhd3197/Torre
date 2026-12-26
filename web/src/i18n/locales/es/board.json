@@ -169,6 +169,32 @@
   "unavailable": "Evaluación no disponible",
   "evaluating": "Evaluando…"
  },
+ "explore": {
+  "open": "Explorar {{san}}",
+  "title": "Ver esta variante en el tablero",
+  "heading": "Explorando {{move}}",
+  "score": "El motor le da {{score}}.",
+  "scoreInstead": "El motor le da {{score}}. {{san}} tenía {{other}}.",
+  "hint": "Las respuestas son las que espera el motor. Avanza jugada a jugada o mueve una pieza para probar tu idea.",
+  "line": "Variante explorada",
+  "more": "Ver cómo sigue",
+  "back": "Volver a la partida",
+  "idea": {
+   "mate": "Jaque mate.",
+   "castle": "Pone el rey a salvo y activa la torre.",
+   "promote": "El peón se convierte en {{piece}}.",
+   "take": "Captura en {{square}} ({{piece}}).",
+   "recapture": "Recaptura en {{square}}.",
+   "check": "Da jaque.",
+   "fork": "Ataca dos piezas a la vez: {{piece}} en {{square}} y {{other}} en {{otherSquare}}.",
+   "attack": "Ataca la pieza de {{square}} ({{piece}}).",
+   "challenge": "Desafía al peón de {{square}}.",
+   "escape": "Pone a salvo su {{piece}}.",
+   "protect": "Defiende la pieza de {{square}} ({{piece}}).",
+   "develop": "Pone en juego su {{piece}}.",
+   "centre": "Gana espacio en el centro."
+  }
+ },
  "verdict": {
   "previewTitle": "Ver esta jugada en el tablero, desde la posición anterior",
   "pick": "La opción #{{rank}} del motor",

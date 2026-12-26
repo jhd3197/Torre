@@ -77,6 +77,7 @@
   "title": "Cores do tabuleiro",
   "themes": {
    "forest": "Floresta",
+   "maple": "Floresta e bordo",
    "stone": "Pedra",
    "walnut": "Nogueira",
    "contrast": "Alto contraste"
@@ -125,7 +126,7 @@
   "musicVolume": "Volume da música",
   "musicVolumeNote": "Só com a música de fundo ligada.",
   "hidden": "Silêncio em segundo plano",
-  "hiddenNote": "Quando a aba do Torre não está visível, a música pausa e os efeitos ficam mudos."
+  "hiddenNote": "Ao sair desta aba, a música pausa e o treinador e os efeitos ficam em silêncio."
  },
  "voice": {
   "title": "Treinador e voz",
@@ -225,7 +226,7 @@
   "next": "Seta do próximo lance",
   "nextNote": "Uma seta cinza para o lance seguinte da partida.",
   "background": "Analisar novas partidas em segundo plano",
-  "backgroundNote": "O Stockfish analisa sozinho as partidas importadas, e seus erros viram exercícios e problemas."
+  "backgroundNote": "O Stockfish analisa sozinho as partidas importadas, e as partidas contra bots enquanto você joga. Seus erros viram exercícios e problemas."
  },
  "engines": {
   "title": "Motores"
@@ -286,6 +287,11 @@
   "clear": "Apagar estrelas"
  },
  "about": {
+  "author": "Criado por Juan Denis",
+  "free": "Grátis e de código aberto",
+  "support": "Apoie o Torre",
+  "supportNote": "Criei o Torre para que qualquer pessoa possa aprender xadrez de graça. Se quiser me ajudar a preparar a próxima aula, você pode fazer uma doação única ou mensal.",
+  "coffee": "Pagar um café para a torre",
   "title": "Sobre",
   "loading": "Carregando…",
   "unavailable": "Não foi possível falar com o servidor do Torre, então os detalhes não estão disponíveis.",

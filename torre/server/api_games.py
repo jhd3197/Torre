@@ -33,11 +33,11 @@ from torre.server.routes import BadRequest, NotFound, Response, Routes
 
 ROUTES = Routes()
 IMPORT_JOB = importer.JOB
-HOSTED_BATCH = 5
-MINE_EVERY = 10  # games analyzed between two mining passes
+HOSTED_BATCH = 10
+MINE_EVERY = 10  # games analyzed between two mining passes, at least
 # The background analysis asks for half the cores (the engine budget may give it fewer while
 # the board's own engines are busy), leaving the rest for them and the browser.
-BACKGROUND_THREADS = max(1, limits.total_threads() // 2)
+BACKGROUND_THREADS = min(analyze.MAX_WORKERS, max(1, limits.total_threads() // 2))
 SUMMARY_FIELDS = ('id', 'date', 'opponent', 'user_color', 'user_result', 'user_rating', 'opp_rating', 'plies', 'user_accuracy', 'type', 'bot_id')
 RESULTS = {1: 'win', .5: 'draw', 0: 'loss'}
 FIRST_PAGE = 6
@@ -267,7 +267,8 @@ def _phase_card(detail, game, analysis):
 
 @ROUTES.get('/api/insights')
 def insights(req):
-    return appdata.current_insights()
+    # The dispatcher treats bare None as an unmatched route. An empty library is JSON null.
+    return appdata.current_insights(), 200
 
 
 @ROUTES.get('/api/insights/moves')
@@ -351,8 +352,9 @@ class AnalysisJob(jobs.BackgroundJob):
         self.stopped_by_user = True  # no automatic restart until the user starts it again
 
     def work(self, games):
+        threads = 1 if keys.hosted() else BACKGROUND_THREADS
         analyze.analyze_archive(games, engine_service.ENGINE_PATH, *_archive(), puzzles.MINE_FILE,
-                                threads=1 if keys.hosted() else BACKGROUND_THREADS, batch=MINE_EVERY, progress=self._progress,
+                                threads=threads, batch=max(MINE_EVERY, 4 * threads), progress=self._progress,
                                 mine_limit=HOSTED_BATCH if keys.hosted() else None,
                                 on_mine=self._mined, should_stop=lambda: self.stopping)
 

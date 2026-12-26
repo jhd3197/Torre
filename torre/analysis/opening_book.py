@@ -6,6 +6,7 @@ passant), so different move orders can reach the same named opening.
 """
 import json
 from functools import lru_cache
+from os.path import commonprefix
 from pathlib import Path
 
 import chess
@@ -46,15 +47,20 @@ def positions():
 @lru_cache(maxsize=1)
 def move_index():
     """Known position/move pairs from every prefix of the bundled opening lines."""
-    result = set()
-    for entry in positions().values():
-        board = chess.Board()
-        for uci in entry.get('uci', [])[:MAX_PLIES]:
+    result, board, played = set(), chess.Board(), []
+    # In order, a line shares its first moves with the one before it: replay only the rest.
+    for line in sorted(entry.get('uci', [])[:MAX_PLIES] for entry in positions().values()):
+        shared = len(commonprefix([played, line]))
+        while len(played) > shared:
+            board.pop()
+            played.pop()
+        for uci in line[shared:]:
             move = chess.Move.from_uci(uci)
             if move not in board.legal_moves:
                 break
             result.add((board.epd(), uci))
             board.push(move)
+            played.append(uci)
     return result
 
 

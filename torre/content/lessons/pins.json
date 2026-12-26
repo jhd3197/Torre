@@ -34,6 +34,7 @@
       "id": "absolute-or-relative",
       "kind": "choose",
       "title": "Absolute or relative",
+      "fen": "3q2k1/5ppp/5n2/6B1/8/8/5PPP/6K1 b - - 1 1",
       "question": "A white bishop on g5 attacks Black's knight on f6, and Black's queen stands behind it on d8. What kind of pin is this?",
       "options": [
         { "text": "A relative pin", "correct": true, "why": "The knight may legally move, but then the bishop takes the queen. Moving is allowed, just expensive." },

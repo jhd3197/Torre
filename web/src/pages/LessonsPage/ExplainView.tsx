@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChessBoard } from '../../components/ChessBoard';
+import { LessonBoard } from './LessonBoard';
 import { NavIcon } from '../../components/NavIcon';
 import type { MascotPose } from '../../components/Reward';
 import { usePosition } from '../../hooks/useChess';
@@ -27,6 +27,8 @@ export function ExplainView({ step, onContinue, last, cinema }: StepProps<Explai
   const planning = usePlanning(board);
   const shown = ply ? step.demo[ply - 1] : null;
   const captured = shown && shown.san.includes('x') ? shown.uci.slice(2, 4) : null;
+  const beats = narrationBeats(step.narration);
+  const cue = beats.length > 1 ? beats[ply] : [step.narration, step.text].join(' ');
 
   // Autoplay: the coach and the board take turns. Each spoken piece is heard to its end, then the
   // move it set up plays and stays a moment (a capture a little longer), and the coach carries on.
@@ -36,7 +38,6 @@ export function ExplainView({ step, onContinue, last, cinema }: StepProps<Explai
     let cancelled = false;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const later = (fn: () => void, ms: number) => { timers.push(setTimeout(() => { if (!cancelled) fn(); }, ms)); };
-    const beats = narrationBeats(step.narration);
     const cues = Math.min(beats.length - 1, step.demo.length);
     const isCapture = (n: number) => step.demo[n].san.includes('x');
 
@@ -72,17 +73,23 @@ export function ExplainView({ step, onContinue, last, cinema }: StepProps<Explai
     return () => clearTimeout(timer);
   }, [auto, ply, step.demo.length]);
 
-  const stepTo = (n: number) => { setAuto(false); setPly(n); };
-  const replay = () => { setPly(0); setAuto(true); };
+  // Manual controls replace the spoken cue that would advance the autoplay script.
+  const stepTo = (n: number) => { cinema.pause?.(); cinema.stop(); setAuto(false); setPly(n); };
+  const replay = () => { stepTo(0); setAuto(true); };
 
   return (
     <StepLayout step={step} cinema={cinema} bar={{ primary: { label: last ? t('step.finish') : t('step.continue'), onClick: onContinue } }}
       teacher={{
         pose: (step.pose as MascotPose | undefined) ?? 'happy',
         line: step.narration ? spokenText(step.narration) : step.text,
-        listen: () => cinema.speak({ narration: step.narration ? listenText(step.narration) : step.text }),
+        listen: () => {
+          cinema.pause?.();
+          setAuto(false);
+          cinema.speak({ narration: step.narration ? listenText(step.narration) : step.text });
+        },
       }}
-      board={<ChessBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+      board={<LessonBoard board={board} flipped={step.orientation === 'black'} planning={planning} movable={false}
+        cue={cinema.spokenSquare ?? cue} showEscapes
         annotations={ply === 0 ? step.marks : []} lastMove={shown?.uci ?? null} flash={captured} />}>
       {step.narration && step.text !== spokenText(step.narration) && <p className="lesson-text">{step.text}</p>}
       {step.demo.length > 0 && (

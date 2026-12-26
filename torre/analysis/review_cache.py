@@ -9,6 +9,11 @@ from torre import jsonio
 # Change when the search or line format changes, independently of the grading version.
 VERSION = 1
 
+# What a complete game's lines may be stored as, best first: the archive's analysis, then a review
+# read on the board. The last two are from before searches were limited by nodes.
+ARCHIVE, REVIEW = 'nodes-pv2', 'review-nodes'
+PROFILES = (ARCHIVE, REVIEW, 'depth-12-pv2', 'review-150ms')
+
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -39,6 +44,15 @@ def load(folder, game, profile, count):
     except (OSError, ValueError, KeyError, TypeError):
         pass
     return None
+
+
+def stored(folder, game, count):
+    """(positions, profile) of the best stored review of a game, or (None, None)."""
+    for profile in PROFILES:
+        positions = load(folder, game, profile, count)
+        if positions is not None:
+            return positions, profile
+    return None, None
 
 
 def save(folder, game, profile, positions):

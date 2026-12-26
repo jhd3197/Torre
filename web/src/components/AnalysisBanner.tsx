@@ -1,9 +1,10 @@
+import { isHosted } from '../lib/studio';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAnalysis, useToast } from '../state/AppData';
 import { ANALYSIS_ART } from '../lib/art';
 
-const SECONDS_PER_GAME = 2; // depth 12 on half the cores, measured on this archive
+const SECONDS_PER_GAME = 2; // several games at a time on half the cores
 
 /** "Analyze all": runs analyze.py on unanalyzed games in the background, with progress. */
 export function AnalysisBanner() {
@@ -37,7 +38,7 @@ export function AnalysisBanner() {
   }
   if (!status.remaining) return null;
   if (!status.engine) {
-    return <div className="analysis-runner"><div><strong>{t('analysis.notAnalyzed', { count: status.remaining })}</strong><span>{t('analysis.install')}</span></div></div>;
+    return <div className="analysis-runner"><div><strong>{t('analysis.notAnalyzed', { count: status.remaining })}</strong>{!isHosted() && <span>{t('analysis.install')}</span>}</div></div>;
   }
   if (status.batchLimit) {
     const count = Math.min(status.remaining, status.batchLimit);

@@ -2,7 +2,7 @@
   "leaderboard": {
     "edit": "Editar perfil",
     "title": "Clasificación",
-    "shortcut": "Compara puntos, victorias contra bots, problemas y estrellas de Historia.",
+    "shortcut": "Compara puntos, victorias contra bots, problemas y estrellas de lecciones.",
     "scoring": "Puntuación para comparar",
     "private": "Torre te asigna un apodo.",
     "joinNote": "Otros jugadores con sesión iniciada ven tu apodo o alias, bandera, puntos semanales y victorias anteriores contra bots. El nombre de tu cuenta es privado.",
@@ -41,11 +41,11 @@
     "tag": "Alias de jugador",
     "invalid": "Usa de 3 a 20 letras, números, guiones o guiones bajos. Incluye una letra o un número.",
     "taken": "Ese alias ya está en uso. Prueba con otro.",
-    "shareProgress": "Compartir problemas resueltos y estrellas de Historia",
+    "shareProgress": "Compartir problemas resueltos y estrellas de lecciones",
     "save": "Guardar",
     "cancel": "Cancelar",
     "puzzleTab": "Problemas",
-    "storyTab": "Historia",
+    "storyTab": "Estrellas de lecciones",
     "puzzlesNote": "Problemas resueltos sin errores. Cada uno cuenta una sola vez.",
     "starsNote": "Estrellas de lecciones. No cuentan los saltos, la prueba de nivel ni los jefes.",
     "puzzles": "Resueltos",
@@ -67,6 +67,7 @@
     "progress": "{{xp}} de {{goal}} XP hacia tu meta de hoy."
   },
   "cards": {
+    "journal": {"title":"Mi progreso","text":"Práctica, récords de minijuegos y estadísticas de partidas."},
     "games": {
       "title": "Archivo de partidas",
       "text": "Cada partida que jugaste o importaste, reproducida movimiento por movimiento."
