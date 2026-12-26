@@ -38,7 +38,6 @@ import chess.pgn
 
 from torre.analysis import analyze
 from torre.analysis import engines
-from torre.analysis import limits
 from torre.learning import puzzles
 from torre.analysis import scoring
 from torre import jsonio
@@ -352,8 +351,8 @@ def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engi
         rebuild=False, progress=None, engine_path=None, threads=4, limit=None):
     """Mine every analyzed game not mined yet into the pack; returns (pack, games mined now).
 
-    `engine` is an open UCI engine (when None, Stockfish at `engine_path` is started with
-    `threads`, and only if there is something to mine). Only
+    `engine` is an open UCI engine (when None, up to `threads` games are mined at a time, each on
+    its own Stockfish from `engine_path`, and only if there is something to mine). Only
     analyses from the current analyze.SCORING_VERSION count; the pack is
     saved after each game, so a stopped run loses nothing.
     """
@@ -369,28 +368,29 @@ def run(games_file=GAMES_FILE, analysis_file=ANALYSIS_FILE, pack_file=None, engi
         if rebuild:
             save_pack(pack_file, pack)
         return pack, 0
-    own = engine is None
-    if own:
-        engine = chess.engine.SimpleEngine.popen_uci(str(engine_path or engines.resolve_engine('stockfish')))
-        engine.configure(limits.cap({'Threads': threads, 'Hash': 256}))
-    try:
-        have = {p['id'] for p in pack['puzzles']}
-        for n, (rec, analysis) in enumerate(todo, 1):
-            try:
-                new = [p for p in mine_game(engine, rec, analysis, depth) if p['id'] not in have]
-            except Exception as exc:  # one unreadable game must not stop the run
-                if progress:
-                    progress(n, len(todo), rec, None, exc)
-                continue
+    have = {p['id'] for p in pack['puzzles']}
+
+    def done(n, item, found, error):
+        rec, _ = item
+        new = None if error else [p for p in found if p['id'] not in have]
+        if new is not None:
             have.update(p['id'] for p in new)
             pack['puzzles'].extend(new)
             pack['mined'].append(rec['id'])
             save_pack(pack_file, pack)
-            if progress:
-                progress(n, len(todo), rec, new, None)
-    finally:
-        if own:
-            engine.quit()
+        if progress:
+            progress(n, len(todo), rec, new, error)
+
+    if engine is None:
+        engines.across(todo, engine_path or engines.resolve_engine('stockfish'), threads, 32,
+                       lambda start, item: mine_game(start(), *item, depth), done)
+        return pack, len(todo)
+    for n, item in enumerate(todo, 1):
+        try:
+            found, error = mine_game(engine, *item, depth), None
+        except Exception as exc:  # one unreadable game must not stop the run
+            found, error = None, exc
+        done(n, item, found, error)
     return pack, len(todo)
 
 

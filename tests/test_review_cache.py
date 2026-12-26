@@ -76,7 +76,7 @@ class ReviewCache(unittest.TestCase):
             self.assertFalse(api_board.review(req)['saved'])
             saved = appdata.analysis_record('test')
             self.assertEqual(sum(saved['grades'].values()), 1)
-            self.assertEqual(saved['engine_profile'], 'review-150ms')
+            self.assertEqual(saved['engine_profile'], review_cache.REVIEW)
             self.assertEqual(analyze.pending(self.games, self.path), ([], 1, 0))
             with patch.object(chess.engine.SimpleEngine, 'popen_uci') as start:
                 analyze.run([{**self.game, 'time_control': '300'}], 'ignored', self.path)
@@ -136,8 +136,8 @@ class ReviewCache(unittest.TestCase):
                 patch.object(job, 'launch') as launch, patch.object(analyze, 'analyze_archive') as run:
             job.start()
             batch = launch.call_args.args[1]
-            self.assertEqual(len(batch), 5)
+            self.assertEqual(len(batch), api_games.HOSTED_BATCH)
             job.work(batch)
             self.assertEqual(run.call_args.kwargs['threads'], 1)
-            self.assertEqual(run.call_args.kwargs['mine_limit'], 5)
-            self.assertEqual(job.status()['batchLimit'], 5)
+            self.assertEqual(run.call_args.kwargs['mine_limit'], api_games.HOSTED_BATCH)
+            self.assertEqual(job.status()['batchLimit'], api_games.HOSTED_BATCH)

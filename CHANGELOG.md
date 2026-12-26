@@ -22,6 +22,21 @@ the GitHub release's notes.
 
 ### Changed
 
+- **Your bot game's review is ready when the game ends.** Stockfish reviews each position while
+  you think about your next move, so the after-game report and the review open right away. Your
+  mistakes in the game become drills on their own. To stop this, turn off analyzing in the
+  background in Settings.
+
+- **Imported games are analyzed much faster.** Torre works on up to eight games at a time and
+  gives every position the same amount of search. The Docker image and torre.sh now use
+  Stockfish 19. Reviews you already have stay as they are. On torre.sh, one click analyzes ten
+  games instead of five.
+
+- **Bots keep their level on Stockfish 19.** The newer engine plays stronger at the same
+  rating, so Torre now holds it back. Bots rated about 1000 and up are easier than before in
+  the desktop app, which already used it. This includes Rooky, legends and rated players in
+  the Arena.
+
 - Hosted players see playable engines and shared play actions on both phone and desktop. Local engine, voice and bot setup stays in the desktop app.
 
 - **Play a smaller set of countries offline.** The downloadable game includes
@@ -74,7 +89,12 @@ the GitHub release's notes.
 - **Bots rated from about 700 to 1300 now play close to the level on their card.** They were
   far stronger than they looked: an 800 bot played like 1100, and a 1200 bot won every test
   game against a 1320 one. If one of them felt unbeatable, try it again. This includes Rooky
-  at those levels and rated bots in the Arena. Bots at 1320 and above play as before.
+  at those levels and rated bots in the Arena.
+
+- The after-game report against a bot appears on torre.sh again. It was missing for games
+  longer than a few moves.
+
+- The first review after Torre starts no longer pauses for a few seconds.
 
 ## 0.6.3 - 2026-12-21
 

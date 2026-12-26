@@ -261,12 +261,14 @@ class Player:
             if hit:
                 return hit['move'], {'book': {'count': hit['count'], 'total': hit['total'], 'game': hit['game']}}
         if self.elo is not None and self.engine_id == 'stockfish' and not (self.nodes or self.depth):
-            simple = bot_style.beginner_choice(board, self.elo, self.slip, rng=rng)
+            simple = bot_style.beginner_choice(board, engines.matched_elo(engine, self.elo), self.slip, rng=rng)
             if simple is not None:
                 return simple[0], {'slip': True} if simple[1] else {}
         if self.slip and rng.random() < self.slip:
             return rng.choice(list(board.legal_moves)), {'slip': True}
         limit = chess.engine.Limit(**(self.model.get('go_override') or {'time': movetime})) if self.model else engines.search_limit(self.nodes, self.depth, movetime)
+        if self.elo is not None and self.engine_id == 'stockfish' and not (self.nodes or self.depth):
+            limit = engines.matched_limit(engine, self.elo, limit)
         result = engine.play(board, limit, info=chess.engine.INFO_SCORE)
         score = result.info.get('score')
         note = {}

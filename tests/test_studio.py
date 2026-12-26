@@ -305,7 +305,8 @@ class BackgroundAnalysisTests(unittest.TestCase):
     def test_mines_after_every_batch_and_after_a_stop(self):
         from unittest import mock
         batches = []
-        with mock.patch.object(api_games.analyze, 'run', side_effect=lambda games, *a, **k: batches.append(len(games))), \
+        with mock.patch.object(api_games, 'BACKGROUND_THREADS', 2), \
+                mock.patch.object(api_games.analyze, 'run', side_effect=lambda games, *a, **k: batches.append(len(games))), \
                 mock.patch('torre.learning.my_puzzles.run', return_value=({'puzzles': [1, 2]}, 1)) as mine:
             self.job.execute(list(range(25)))
             self.assertEqual(batches, [10, 10, 5])
