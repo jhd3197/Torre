@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.4 - 2026-12-26
+
 ### Added
 
 - **Find optional ways to support Torre in Settings → About.** Open Support Torre
