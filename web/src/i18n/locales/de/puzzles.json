@@ -1,6 +1,6 @@
 {
  "personalFresh": "{{total}} neu · {{missed}} verpasst",
- "reviewKeys": "Mit ← und → kannst du die Variante nachspielen",
+ "reviewKeys": "Mit den Pfeiltasten links und rechts kannst du die Variante nachspielen",
  "page": {
   "label": "Aufgaben"
  },

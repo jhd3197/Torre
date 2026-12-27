@@ -402,5 +402,11 @@
  "Yes. Open lines favour the side whose pieces are ready, and Morphy's were.": "Así es. Las líneas abiertas favorecen al bando cuyas piezas están listas, y las de Morphy lo estaban.",
  "The point was opening lines, not the pawn itself; the material came a few moves later.": "La idea era abrir líneas, no el peón en sí; el material llegó unas jugadas más tarde.",
  "...d5 is a central break. Its job was to open the game, not to defend.": "...d5 es una ruptura central. Su función era abrir el juego, no defender.",
- "18.Bd6!! The famous move. Anderssen offers BOTH of his rooks.": "18.Bd6!! La jugada famosa. Anderssen ofrece sus DOS torres."
+ "18.Bd6!! The famous move. Anderssen offers BOTH of his rooks.": "18.Bd6!! La jugada famosa. Anderssen ofrece sus DOS torres.",
+ "win chance from {{before}}% to {{after}}%": "probabilidad de ganar: de {{before}}% a {{after}}%",
+ "Win chance from {{before}}% to {{after}}%": "Probabilidad de ganar: de {{before}}% a {{after}}%",
+ "White’s evaluation before and after {{san}}: {{before}} and {{after}}": "Evaluación para las blancas antes y después de {{san}}: {{before}} y {{after}}",
+ "{{from}} to {{to}}": "de {{from}} a {{to}}",
+ "Use the left and right arrow keys to review the line": "Usa las flechas izquierda y derecha del teclado para repasar la línea",
+ "Arrow keys": "Flechas"
 }

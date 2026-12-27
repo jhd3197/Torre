@@ -251,7 +251,7 @@ export function MoveBrowser({ data, days }: { data: InsightsData; days: number |
           <button type="button" aria-haspopup="dialog" aria-label={`${name} ${formatNumber(count)}, ${share}`} onClick={() => choose(key)}>
             <img src={gradeIcon(key)} width="26" height="26" alt="" />
             <span>{name}</span><b>{formatNumber(count)}</b>
-            <small>{share}</small><i aria-hidden="true">›</i>
+            <small>{share}</small>
           </button>
         </li>;
       })}

@@ -100,7 +100,7 @@
     "sort": "Sort mistakes",
     "cost": "Biggest loss",
     "recent": "Newest first",
-    "chance": "Win chance {{before}}% → {{after}}%",
+    "chance": "Win chance from {{before}}% to {{after}}%",
     "empty": "No analyzed mistakes yet.",
     "intro": "Your costliest moves. Try the position or review what happened.",
     "before": "Position before the move",

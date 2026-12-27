@@ -112,7 +112,7 @@ export function BotCollectionPage() {
   return (
     <section id="bot-lobby" className="bots-collection" data-setup={state?.setup || undefined} aria-label={t('lobby.label')}>
       <nav className="collection-nav" aria-label={t('bots.collection.navLabel')}>
-        <Link className="bots-button back" to="/play/bots">‹ {t('bots.collection.allBots')}</Link>
+        <Link className="bots-button back" to="/play/bots">{t('bots.collection.allBots')}</Link>
         <span className="collection-group">{t(`bots.groups.${collection.kind}`)}</span>
         <span className="collection-slash" aria-hidden>/</span>
         <button type="button" className={`bots-button picker${pickerOpen ? ' open' : ''}`} aria-expanded={pickerOpen} onClick={() => setPickerOpen(!pickerOpen)}>

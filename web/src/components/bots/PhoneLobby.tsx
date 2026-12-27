@@ -84,7 +84,7 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
         {rating && <span className="phone-pill">{t('phone.you', { rating })}</span>}
         <StudioSlot name="play-actions" />
       </header>
-      {savedLabel && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{savedLabel}<span aria-hidden="true">›</span></button>}
+      {savedLabel && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{savedLabel}</button>}
       <label className="phone-search">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input id="bot-search" type="search" placeholder={t('phone.search')} aria-label={t('phone.search')} value={query} onChange={e => setQuery(e.target.value)} />
@@ -104,7 +104,7 @@ export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, 
         onPick={choice => setPicked({ ...choice, suggested: true })} />}
 
       {!q && (chip === 'all' || collection?.flag) && moreCountriesUrl &&
-        <a className="phone-pill" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')} ↗</a>}
+        <a className="phone-pill" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')}</a>}
 
       {event && !q && (chip === 'all' || chip === event.id) && (
         <button type="button" className="phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>

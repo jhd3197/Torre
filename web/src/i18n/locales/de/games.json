@@ -90,7 +90,7 @@
   "allMoves": "Alle Züge",
   "keyMoments": "Einen zweiten Blick wert",
   "keyMomentMove": "Zug {{move}}: {{san}}",
-  "keyMomentSwing": "Gewinnchance {{before}} % → {{after}} %",
+  "keyMomentSwing": "Gewinnchance von {{before}} % auf {{after}} %",
   "keyMomentsNote": "Jeder Eintrag führt zur Stellung vor deinem Zug. Dort kannst du eine bessere Fortsetzung suchen.",
   "byPhase": "Genauigkeit nach Partiephase",
   "youVs": "Du gegen {{name}}",

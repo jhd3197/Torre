@@ -50,8 +50,6 @@ function Tile({ id }: { id: keyof typeof ICONS }) {
   );
 }
 
-const CHEVRON = <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>;
-
 /** What each section is set to now, in a few words beside its name. */
 function useSummaries(): Partial<Record<SectionId, string>> {
   const { t } = useTranslation('settings');
@@ -86,7 +84,6 @@ export function PhoneSettingsHome({ search, results }: { search: ReactNode; resu
         <Link className="phone-settings-account" to="/profile">
           <span className="phone-settings-avatar" aria-hidden="true">{initials(account.name)}</span>
           <span><strong>{account.name}</strong><small>{account.email}</small></span>
-          {CHEVRON}
         </Link>
       )}
       {GROUPS.map(([group, ids]) => (
@@ -99,7 +96,6 @@ export function PhoneSettingsHome({ search, results }: { search: ReactNode; resu
                   <Tile id={id} />
                   <strong>{t(`${id}.title`)}</strong>
                   {summaries[id] && <small>{summaries[id]}</small>}
-                  {CHEVRON}
                 </Link>
               </li>
             ))}

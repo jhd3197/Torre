@@ -264,7 +264,6 @@ const GEAR = (
     <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
   </svg>
 );
-const CHEVRON = <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>;
 
 const greeting = (date = new Date()) => date.getHours() < 5 ? 'evening' : date.getHours() < 12 ? 'morning' : date.getHours() < 18 ? 'afternoon' : 'evening';
 
@@ -283,7 +282,7 @@ function PhoneHero({ catalog, name }: { catalog: CatalogState; name: string | nu
       <span className="phone-hero-hello">{hello}</span>
       <h1>{title}</h1>
       {say && <p className="phone-hero-say"><span>{say}</span></p>}
-      {to && <Link className="phone-hero-go" to={to}>{button}{CHEVRON}</Link>}
+      {to && <Link className="phone-hero-go" to={to}>{button}</Link>}
       <span className="phone-hero-rooky" aria-hidden="true"><Mascot pose={current ? 'wave' : catalog === 'failed' ? 'shrug' : 'trophy'} size={104} /></span>
     </section>
   );
@@ -307,7 +306,6 @@ function PhoneResume() {
         <strong>{t('phone.versus', { name: bot, move: Math.floor(ply / 2) + 1 })}</strong>
         <span>{yourTurn ? t('phone.yourTurn') : t('phone.theirTurn', { name: bot })}</span>
       </span>
-      {CHEVRON}
     </Link>
   );
 }

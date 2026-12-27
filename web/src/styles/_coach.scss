@@ -616,7 +616,7 @@
   button {
     display: grid;
     width: 100%;
-    grid-template-columns: auto minmax(0, 1fr) auto 48px 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto 48px;
     gap: 9px;
     align-items: center;
     min-height: 47px;
@@ -631,7 +631,6 @@
     &:hover, &:focus-visible { background: $sage-100; }
     span { overflow-wrap: anywhere; }
     small { font-size: $fs-sm; font-weight: 600; color: $lobby-muted; text-align: right; }
-    i { font: 700 $fs-xl $font-sans; color: $sage-600; text-align: right; }
   }
 }
 #move-examples {

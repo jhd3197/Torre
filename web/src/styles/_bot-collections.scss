@@ -693,11 +693,6 @@ $themes: (
   font-size: $fs-md;
   color: $sage-600;
 }
-.tile-arrow {
-  margin-left: auto;
-  font-size: $fs-2xl;
-  color: $sage-400;
-}
 
 // The collection page: breadcrumb and picker, hero, tools, grid and panel
 .collection-nav {
@@ -1199,11 +1194,6 @@ $themes: (
   gap: 7px;
   color: inherit;
   text-decoration: none;
-}
-.bot-move > a::after {
-  content: "›";
-  margin-left: auto;
-  color: $sage-400;
 }
 .bot-move > a:hover {
   color: $moss-700;

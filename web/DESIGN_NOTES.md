@@ -40,6 +40,10 @@ Rules, enforced by `src/styles/styles.test.ts` (part of `.\dev.ps1 test-web`):
   for chess data only (moves, ratings, clocks, counts), never for labels.
 - **The stylesheet must compile** (the test compiles `main.scss`).
 
+**No arrows beside words.** A link or a button says where it goes; it never adds →, ↗ or ‹. The marks
+‹ and › may stand alone in a step button that has an `aria-label`. `src/noArrows.test.ts` checks every
+page in every language.
+
 Format with `.\dev.ps1 format` (Prettier, `web/.prettierrc.json`).
 
 ## 2. What was applied
