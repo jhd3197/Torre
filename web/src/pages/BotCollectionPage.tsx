@@ -119,8 +119,8 @@ export function BotCollectionPage() {
           {collection.title} <span aria-hidden><Glyph name="down" /></span>
         </button>
         {same.length > 1 && <span className="collection-siblings">
-          <button type="button" className="bots-button" onClick={() => navigate(collectionPath(sibling(-1).id))}>‹ {sibling(-1).title}</button>
-          <button type="button" className="bots-button" onClick={() => navigate(collectionPath(sibling(1).id))}>{sibling(1).title} ›</button>
+          <button type="button" className="bots-button" onClick={() => navigate(collectionPath(sibling(-1).id))}>{sibling(-1).title}</button>
+          <button type="button" className="bots-button" onClick={() => navigate(collectionPath(sibling(1).id))}>{sibling(1).title}</button>
         </span>}
         {pickerOpen && <>
           <div className="picker-scrim" onClick={() => setPickerOpen(false)} />

@@ -146,7 +146,7 @@ function PositionReview({ item, grade }: { item: Example; grade: Grade }) {
         ))}
       </div>
       <Link className="button primary" to={gamePath(item.id, reviewPly)} state={{ fromCoach: reviewPly > 0, returnTo: location.pathname + location.search }}>
-        {reviewPly ? t('browse.review', { move: projected ? notation(item) : move }) : t('replay')} <NavIcon to="next" />
+        {reviewPly ? t('browse.review', { move: projected ? notation(item) : move }) : t('replay')}
       </Link>
     </div>
   </div>;

@@ -40,7 +40,15 @@
     justify-content: space-between;
   }
   .shuffle-top { min-height: 58px; margin-bottom: 10px; }
-  .shuffle-top a { display: inline-flex; align-items: center; min-height: 44px; gap: 3px; }
+  .shuffle-top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
   .shuffle-grid {
     display: grid;
     grid-template-columns: minmax(0, var(--board-size)) minmax(304px, 34%);
