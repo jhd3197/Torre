@@ -266,11 +266,11 @@ def run_doctor(args):
     version = runtime.prompture_version()
     add('prompture', 'ok' if version else 'warn', version or 'optional, for the AI features: pip install "torre[coach]"')
     if version and args.data_dir.is_dir():
-        from torre.ai import catalogue, config
+        from torre.ai import catalogue, config, policy
         ready = [p['name'] for p in catalogue.providers(args.data_dir) if p['ready']]
         model, source = config.choose_model(args.data_dir)
         add('AI', 'ok' if model else 'warn', f"{model} ({source}); ready: {', '.join(ready) or 'none'}" if model
-            else f"no model chosen; ready: {', '.join(ready) or 'none'} (Settings > AI)")
+            else 'turned off (TORRE_AI)' if policy.mode() == policy.OFF else f"no model chosen; ready: {', '.join(ready) or 'none'} (Settings > AI)")
     if importlib.util.find_spec('chess') is not None:
         from torre.analysis import engines
         engine = engines.resolve_engine('stockfish')

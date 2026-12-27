@@ -10,7 +10,8 @@ Three kinds of provider:
 - login: a coding-agent CLI you are signed in to (Claude Code, Codex), used as a model through
   Prompture's claude-code/ and codex/ drivers: your subscription, no API key.
 
-Where Torre is hosted (keys.hosted()), only cloud providers are offered.
+Where Torre is hosted (keys.hosted()), only cloud providers are offered. Where the host provides
+the AI (policy.py), its models are the one provider there is, of the kind "host".
 """
 import importlib
 import json
@@ -19,7 +20,7 @@ import re
 import time
 
 from torre import net
-from torre.ai import keys
+from torre.ai import keys, policy
 
 TTL_S = 600        # the catalogue and the providers' own lists
 LOCAL_TTL_S = 30   # local servers come and go
@@ -145,6 +146,8 @@ def provider_models(data_dir, provider):
         return [entry(m, m.split('/', 1)[1], provider) for m in local_models() if m.startswith(provider + '/')]
     if provider in LOGINS:
         return login_models(provider)
+    if provider == policy.HOST:
+        return host_models()
     key = keys.key_for(data_dir, provider + '/')
     if not key:
         return featured_models(provider)
@@ -231,11 +234,23 @@ def login_models(provider):
     return [entry(f'{provider}/{m}', label, provider, efforts=LOGIN_EFFORTS.get(provider, [])) for m, label in LOGIN_MODELS[provider]]
 
 
+# ---- the host's own models ---------------------------------------------------------
+
+def host_models():
+    """The models the host offers, without prices: the player does not pay them by the token."""
+    return [{**describe(m), 'cost': None} for m in policy.host().models]
+
+
 # ---- all providers ---------------------------------------------------------------
 
 def providers(data_dir):
     """Every provider Torre offers, ready ones first within each kind: {id, name, kind, ready,
     detail, url, key ({hint, source} or None, for cloud), models (a short list to pick from)}."""
+    if policy.mode() == policy.OFF:
+        return []
+    if policy.mode() == policy.HOST:
+        return [{'id': policy.HOST, 'name': 'Included', 'kind': 'host', 'ready': True, 'detail': 'included',
+                 'url': None, 'key': None, 'models': host_models()}]
     saved = keys.keys(data_dir)
     out = []
     if not keys.hosted():

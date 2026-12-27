@@ -34,7 +34,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # The AI coach (it can also install this on its own, from the coach card).
-coach = ["prompture>=1.13"]
+coach = ["prompture[openai,anthropic,google,groq]>=1.13"]
 
 [project.scripts]
 torre = "torre.cli:main"

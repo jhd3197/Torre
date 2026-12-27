@@ -18,7 +18,8 @@ from pathlib import Path
 
 from torre.server import jobs
 
-PACKAGE = 'prompture>=1.13'
+# With the packages Prompture calls these providers through: without them a key saves but no model answers.
+PACKAGE = 'prompture[openai,anthropic,google,groq]>=1.13'
 PYLIB = 'pylib'  # Prompture's install folder in the data folder when the studio runs outside a virtualenv
 INSTALL_TIMEOUT_S = 900
 DATA_DIR = Path('data')  # the data folder in use, set by use_data_dir

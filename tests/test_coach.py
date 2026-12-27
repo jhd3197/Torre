@@ -90,7 +90,8 @@ class CoachTests(unittest.TestCase):
         with mock.patch.object(runtime, 'prompture_installed', return_value=False):
             self.settings(coach_model='ollama/qwen3:8b')
             self.assertEqual(config.availability(self.data, 'coach'), {'available': False, 'model': 'ollama/qwen3:8b', 'source': 'default',
-                                                                       'reason': 'prompture_missing', 'setup_seen': False, 'hosted': False})
+                                                                       'reason': 'prompture_missing', 'setup_seen': False, 'hosted': False,
+                                                                       'policy': 'own'})
             with self.assertRaises(RuntimeError):
                 coach.generate(self.data, data={})
         with mock.patch.object(runtime, 'prompture_installed', return_value=True):

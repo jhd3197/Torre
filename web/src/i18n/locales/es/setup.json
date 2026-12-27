@@ -6,5 +6,12 @@
  "voiceNote": "Descarga la narración de voz grabada para una narración natural que también funciona sin conexión. Puedes cambiar esto más adelante en Ajustes.",
  "start": "Empezar",
  "waiting": "Descargando...",
- "skip": "Omitir por ahora, usar la voz del navegador"
+ "skip": "Omitir por ahora, usar la voz del navegador",
+ "hosted": {
+  "hello": "¡Hola, {{name}}!",
+  "title": "Te damos la bienvenida a torre.sh",
+  "lead": "Soy Rooky y voy a ser tu entrenador. Elige lo que prefieras y empezamos.",
+  "voiceNote": "Toca una voz para escucharla. Puedes cambiarla después en Ajustes.",
+  "start": "¡Vamos!"
+ }
 }

@@ -101,6 +101,46 @@ test('the default model is picked from what is ready, tested, and a feature can 
   await waitFor(() => expect(server.calls.at(-1)?.body).toEqual({ features: { explain: null } }));
 });
 
+test('where the host provides the AI there is nothing to connect, only its models to choose from', async () => {
+  const server = fakeServer();
+  const model = (id: string, name: string) => ({ id, name, provider: id.split('/')[0], released: '', efforts: [], cost: null });
+  const offer = (models: ReturnType<typeof model>[]) => aiView({ policy: 'host', model: models[0].id, source: 'default',
+    providers: [{ id: 'host', name: 'Included', kind: 'host', ready: true, detail: 'included', url: null, key: null, models }] });
+  server.on('api/ai', () => offer([model('claude/claude-haiku-5-5', 'Claude Haiku 5.5'), model('openai/gpt-6-luna', 'GPT-6 Luna')]));
+  const page = renderAt('/settings/ai');
+  expect(await screen.findByText('AI is included here. You do not need a key of your own.')).toBeInTheDocument();
+  expect(screen.queryByPlaceholderText(/key/i)).not.toBeInTheDocument();
+  expect(screen.queryByRole('article')).not.toBeInTheDocument();
+  fireEvent.click(screen.getAllByRole('button', { name: 'Change' })[0]);
+  const picker = screen.getByRole('group', { name: 'Choose a model: Default model' });
+  expect(within(picker).getByRole('button', { name: 'GPT-6 Luna' })).toBeInTheDocument();
+  expect(within(picker).queryByRole('textbox', { name: 'Any other model' })).not.toBeInTheDocument();
+  page.unmount();
+  // One model: it is simply the model.
+  server.on('api/ai', () => offer([model('claude/claude-haiku-5-5', 'Claude Haiku 5.5')]));
+  renderAt('/settings/ai');
+  expect(await screen.findByRole('button', { name: 'Test' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Change' })).not.toBeInTheDocument();
+});
+
+test('where the host turned AI off the page only says so', async () => {
+  fakeServer().on('api/ai', () => aiView({ policy: 'off', providers: [] }));
+  renderAt('/settings/ai');
+  expect(await screen.findByText(/AI is turned off on this Torre/)).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Models' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Install Prompture' })).not.toBeInTheDocument();
+});
+
+test('where AI is off, keys saved before can be deleted', async () => {
+  const server = fakeServer();
+  server.on('api/ai', () => aiView({ policy: 'off', providers: [], unused_keys: true }));
+  server.on('api/ai/key/forget', () => aiView({ policy: 'off', providers: [] }));
+  renderAt('/settings/ai');
+  fireEvent.click(await screen.findByRole('button', { name: 'Delete saved keys' }));
+  await waitFor(() => expect(screen.queryByText(/still stored/)).not.toBeInTheDocument());
+  expect(screen.getByText(/AI is turned off on this Torre/)).toBeInTheDocument();
+});
+
 test('without Prompture the page offers to install it', async () => {
   const server = fakeServer();
   let running = false;

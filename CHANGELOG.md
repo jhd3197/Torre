@@ -8,6 +8,29 @@ the GitHub release's notes.
 
 ### Added
 
+- **Choose whose AI your players use when you run Torre for others.** Set `TORRE_AI=off` to
+  leave AI out, or `TORRE_AI=host` to provide your own models, so nobody needs a key. Everyone
+  else keeps connecting their own, as before. Players who saved a key earlier can delete it in
+  Settings → AI. The README lists the settings.
+
+### Changed
+
+- **Rooky greets you by name on torre.sh.** The welcome message there now lets you tap a voice to
+  hear it before you choose. It no longer offers voice downloads, because torre.sh already has
+  them. Torre on your own computer still offers the download.
+
+### Fixed
+
+- **Claude, OpenAI, Gemini and Groq keys work with the AI coach.** Torre installed the coach
+  without the parts it needs to reach these services, so the key saved but no model answered.
+  New installs include them. If you already have the coach, run
+  `pip install --upgrade "torre[coach]"`. In the desktop app, delete the `pylib` folder in
+  Torre's data folder, then install the coach again in Settings → AI.
+
+## 0.6.4 - 2026-12-26
+
+### Added
+
 - **Find optional ways to support Torre in Settings → About.** Open Support Torre
   for GitHub Sponsors and Buy Me a Coffee. Playing and learning stay free.
 

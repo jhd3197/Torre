@@ -6,15 +6,18 @@
 // - The providers: the Claude Code and Codex logins, Ollama and LM Studio, and the cloud services,
 //   each with its state; a cloud key is pasted, checked and saved right on its card.
 // - What the models have cost, across every Prompture app on this computer.
+// Whoever runs this Torre may turn AI off or provide it (torre/ai/policy.py): then there is nothing
+// to connect, only a choice among the models they offer, if there are several.
 import { isHosted } from '../../lib/studio';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api';
 import {
-  AI_FEATURES, loadAi, modelName, resetAiStatus, saveAiKey, saveAiSettings, testAiModel,
+  AI_FEATURES, forgetUnusedKeys, loadAi, modelName, resetAiStatus, saveAiKey, saveAiSettings, testAiModel,
   type AiFeature, type AiProvider, type AiProviderKind, type AiTest, type AiUsage, type AiView,
 } from '../../lib/ai';
 import { ModelPicker } from '../../components/ai/ModelPicker';
+import { StudioSlot } from '../../components/StudioSlot';
 import { usePoll } from '../../hooks/usePoll';
 import { anchorId, Subheading } from './controls';
 
@@ -54,18 +57,38 @@ export function AiSection() {
 
   if (!view) return <p className="ai-note" role={error ? 'alert' : 'status'}>{error ?? t('ai.loading')}</p>;
 
+  const unusedKeys = view.unused_keys && (
+    <p className="ai-note">
+      {t('ai.unusedKeys')}{' '}
+      <button type="button" className="text-button" onClick={() => void change(forgetUnusedKeys())}>{t('ai.deleteKeys')}</button>
+    </p>
+  );
+  if (view.policy === 'off') {
+    return (
+      <div className="ai-settings">
+        {error && <p className="ai-error" role="alert">{error}</p>}
+        <p className="ai-note">{t('ai.off')}</p>
+        {unusedKeys}
+        <StudioSlot name="ai" />
+      </div>
+    );
+  }
+
+  const included = view.policy === 'host';
+  const single = included && view.providers.flatMap(p => p.models).length < 2;
   const connect = (provider: string) => document.getElementById(providerAnchor(provider))?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   return (
     <div className="ai-settings">
       {!isHosted() && !view.hosted && <Runtime view={view} onInstall={() => void change(api<AiView>('api/ai/install', {})).then(() => schedule(load, INSTALL_POLL_MS))} />}
       {(isHosted() || view.hosted) && !view.prompture.installed && <p role="status">{t('ai.noneReady')}</p>}
       {error && <p className="ai-error" role="alert">{error}</p>}
+      {included && <><p className="ai-note">{t('ai.included')}</p>{unusedKeys}<StudioSlot name="ai" /></>}
       {view.prompture.installed && <>
         <Subheading id={anchorId('ai.default')}>{t('ai.models')}</Subheading>
         <ModelRow view={view} label={t('ai.default')} note={t('ai.defaultNote')} model={view.model} source={view.source}
           onPick={model => change(saveAiSettings({ model }))} onClear={view.settings.model ? () => change(saveAiSettings({ model: null })) : undefined}
-          clearLabel={t('ai.automatic')} onConnect={connect} />
-        {AI_FEATURES.map(feature => <FeatureRow key={feature} feature={feature} view={view} change={change} onConnect={connect} />)}
+          clearLabel={t('ai.automatic')} onConnect={connect} fixed={single} />
+        {!single && AI_FEATURES.map(feature => <FeatureRow key={feature} feature={feature} view={view} change={change} onConnect={connect} />)}
 
         {KINDS.map(kind => {
           const list = view.providers.filter(p => p.kind === kind);
@@ -82,7 +105,7 @@ export function AiSection() {
             </section>
           );
         })}
-        <Usage />
+        {!view.hosted && !included && <Usage />}
       </>}
     </div>
   );
@@ -123,10 +146,12 @@ function Runtime({ view, onInstall }: { view: AiView; onInstall: () => void }) {
 }
 
 /** A model in use: its name and where it came from, a way to change it, and a one-question test. */
-function ModelRow({ view, label, note, model, source, onPick, onClear, clearLabel, onConnect, id, follows }: {
+function ModelRow({ view, label, note, model, source, onPick, onClear, clearLabel, onConnect, id, follows, fixed }: {
   view: AiView; label: string; note: string; model: string | null; source: AiView['source'];
   /** A feature with no model of its own: it uses whatever the default is. */
   follows?: boolean;
+  /** There is no other model to pick. */
+  fixed?: boolean;
   onPick: (model: string) => Promise<unknown>; onClear?: () => Promise<unknown>; clearLabel: string;
   onConnect: (provider: string) => void; id?: string;
 }) {
@@ -136,6 +161,7 @@ function ModelRow({ view, label, note, model, source, onPick, onClear, clearLabe
   useEffect(() => { setTest(null); }, [model]);
   const known = view.models[model ?? ''];
   const provider = model ? view.providers.find(p => p.id === model.split('/')[0]) : undefined;
+  const by = view.policy === 'host' ? t('ai.kinds.host') : provider?.name ?? model?.split('/')[0];
 
   async function runTest() {
     if (!model) return;
@@ -150,11 +176,11 @@ function ModelRow({ view, label, note, model, source, onPick, onClear, clearLabe
         <div className="ai-current">
           {model ? <>
             <strong>{modelName(model, view.models)}</strong>
-            <small>{provider?.name ?? model.split('/')[0]} · {follows ? t('ai.sameAsDefault') : t(`ai.source.${source ?? 'none'}`)}{known?.efforts.length ? ` · ${t('ai.reasons')}` : ''}</small>
+            <small>{by} · {follows ? t('ai.sameAsDefault') : t(`ai.source.${source ?? 'none'}`)}{known?.efforts.length ? ` · ${t('ai.reasons')}` : ''}</small>
           </> : <strong className="is-none">{t('ai.noModel')}</strong>}
         </div>
         <div className="ai-actions">
-          <button type="button" className="button" aria-expanded={picking} onClick={() => setPicking(p => !p)}>{t('ai.change')}</button>
+          {!fixed && <button type="button" className="button" aria-expanded={picking} onClick={() => setPicking(p => !p)}>{t('ai.change')}</button>}
           {model && <button type="button" className="button" disabled={test === 'running'} onClick={() => void runTest()}>
             {test === 'running' ? t('ai.testing') : t('ai.test')}
           </button>}

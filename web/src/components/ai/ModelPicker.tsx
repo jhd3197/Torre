@@ -59,6 +59,7 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
     setLoading(null);
   }
 
+  const nameOf = (provider: AiProvider) => (provider.kind === 'host' ? t('ai.kinds.host') : provider.name);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const model = typed.trim();
@@ -66,6 +67,7 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
   };
 
   const hidden = providers.filter(p => !p.ready).length;
+  const included = providers.some(p => p.kind === 'host'); // the host's models are all there is
   return (
     <div className="ai-picker" role="group" aria-label={label}>
       <div className="ai-picker-bar">
@@ -79,9 +81,9 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
       </div>
       {shown.length === 0 && <p className="ai-note">{query ? t('ai.noMatch') : t('ai.noneReady')}</p>}
       {shown.map(({ provider, models }) => (
-        <section key={provider.id} className={`ai-picker-group${provider.ready ? '' : ' is-off'}`} aria-label={provider.name}>
+        <section key={provider.id} className={`ai-picker-group${provider.ready ? '' : ' is-off'}`} aria-label={nameOf(provider)}>
           <header>
-            <h4>{provider.name}</h4>
+            <h4>{nameOf(provider)}</h4>
             <span className={`ai-pill is-${provider.ready ? 'ready' : 'off'}`}>{t(`ai.detail.${provider.detail}`)}</span>
             {!provider.ready && onConnect && (
               <button type="button" className="text-button" onClick={() => onConnect(provider.id)}>{t('ai.connect')}</button>
@@ -120,11 +122,11 @@ export function ModelPicker({ providers, value, onPick, onConnect, label }: {
         </section>
       ))}
       {failed && <p className="ai-error" role="alert">{failed}</p>}
-      <form className="ai-picker-typed" onSubmit={submit}>
+      {!included && <form className="ai-picker-typed" onSubmit={submit}>
         <input value={typed} onChange={e => setTyped(e.target.value)} placeholder={t('ai.typedPlaceholder')} aria-label={t('ai.typed')}
           spellCheck={false} autoComplete="off" />
         <button type="submit" className="button" disabled={!/^[^\s/]+\/\S+$/.test(typed.trim())}>{t('ai.use')}</button>
-      </form>
+      </form>}
     </div>
   );
 }
