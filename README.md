@@ -505,6 +505,24 @@ hash memory. `TORRE_BACKGROUND_ANALYSIS=0` stops new games from being analyzed o
 their own; **Analyze all** still works. Games against bots are still reviewed while they are
 played: that takes a fraction of a second of one core per move, at low priority on Linux.
 
+If you run Torre for other people, `TORRE_AI` says whose AI they use:
+
+| `TORRE_AI` | What players get |
+| --- | --- |
+| `own` (default) | They connect their own models or keys in Settings > AI. |
+| `off` | No AI. The coach's advice, explanations and AI players in the Arena are not offered. |
+| `host` | Yours. They choose among the models you list and never need a key. |
+
+With `off` or `host`, keys a player saved before are not used. Settings > AI lets them delete
+those keys.
+
+With `host`, set `TORRE_AI_HOST_URL` (any OpenAI-compatible address, such as a
+[Prompture Hub](https://github.com/jhd3197/prompture-hub)), `TORRE_AI_HOST_KEY`, and
+`TORRE_AI_HOST_MODELS` (as `provider/name`, comma separated, the default first). If one is
+missing, AI is off. Limits belong to that address: when it answers 402, the player reads that
+they have used the AI included for now. Give each player's studio its own key, so each has
+their own limit.
+
 ```powershell
 .\torre.cmd import "games.pgn" --username YourPlayerName --dry-run
 .\torre.cmd analyze --data-dir "D:\Chess Archive" --depth 14 --no-mine

@@ -289,12 +289,17 @@ class AiPlayer:
     """A language model through Prompture's chess harness. Each turn the model is shown the
     position and a menu of legal moves and must pick one, so it never plays an illegal move;
     `level` is how much the harness helps (0: every legal move, nothing else; 2 and up lean on
-    Stockfish, see prompture.games). The model's key is the one saved for the coach, if any."""
+    Stockfish, see prompture.games). The model is asked with the key saved for the coach, if any,
+    or through the host's AI (torre.ai.policy)."""
 
     def __init__(self, spec, data_dir=None):
         model = str(spec.get('model') or '')
         if '/' not in model:
             raise ValueError('An AI player needs a model such as "claude/claude-fable-5-1".')
+        from torre.ai import policy
+        refused = policy.refusal(model)
+        if refused:
+            raise ValueError(refused)
         level = spec.get('level', 1)
         if level not in AI_LEVELS or isinstance(level, bool):
             raise ValueError('"level" must be a whole number from 0 to 5.')
@@ -307,9 +312,7 @@ class AiPlayer:
             raise ValueError('AI players need a Prompture with the chess harness (prompture.games).') from error
         if level >= 2 and not engines.installed('stockfish'):
             raise ValueError(f'Level {level} needs Stockfish, and it is not installed.')
-        from torre.ai import keys
-        self.model, self.level, self.effort = model, level, effort
-        self.key = keys.key_for(data_dir, model) if data_dir else None
+        self.model, self.level, self.effort, self.data_dir = model, level, effort, data_dir
         self.label = str(spec.get('name') or model.split('/', 1)[1])
 
     @property
@@ -334,12 +337,12 @@ class AiPlayer:
 
     @contextlib.contextmanager
     def process(self):
-        from prompture.drivers import get_driver_for_model
         from prompture.games.chess import ChessHarness
+        from torre.ai import calls, policy
         with contextlib.ExitStack() as stack:
             engine = (stack.enter_context(engines.POOL.session('stockfish', options=ENGINE_OPTIONS, profile=False))
                       if self.level >= 2 else None)
-            driver = get_driver_for_model(self.model, api_key=self.key) if self.key else None
+            driver = calls.driver(self.model, self.data_dir) if self.data_dir or policy.host() else None
             yield ChessHarness(self.model, driver=driver, level=self.level, engine=engine,
                                engine_limit=AI_ENGINE_LIMIT if engine else None, options=self.options(),
                                concepts='all' if self.level >= 1 else (), stream=True)
@@ -348,7 +351,8 @@ class AiPlayer:
         """(move, note): the note keeps the model's reason, its rejected tries, and what the turn cost."""
         started = time.monotonic()
         decision = harness.choose(board)
-        errors = [a.error for a in decision.attempts if a.error]
+        from torre.ai import calls
+        errors = [calls.message(a.error) for a in decision.attempts if a.error]
         # No try produced an answer (no credit, the provider down, a reply cut off at max_tokens
         # or not JSON): the harness would play a random move for it, and the game would no
         # longer be the model's. Stop the match instead, so it can be continued. A model that

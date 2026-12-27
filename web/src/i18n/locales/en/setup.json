@@ -6,5 +6,12 @@
   "voiceNote": "Download the recorded voice for natural narration that also works offline. You can change this later in Settings.",
   "start": "Start",
   "waiting": "Downloading…",
-  "skip": "Skip for now, use the browser's voice"
+  "skip": "Skip for now, use the browser's voice",
+  "hosted": {
+    "hello": "Hi, {{name}}!",
+    "title": "Welcome to torre.sh",
+    "lead": "I'm Rooky, and I'll be your coach. Pick what suits you, and we'll get started.",
+    "voiceNote": "Tap a voice to hear it. You can change it later in Settings.",
+    "start": "Let's go"
+  }
 }

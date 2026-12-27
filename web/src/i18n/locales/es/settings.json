@@ -324,6 +324,10 @@
   "ai": {
     "title": "IA",
     "loading": "Cargando tu configuración de IA…",
+    "off": "La IA está desactivada en este Torre. Las lecciones, los problemas, los bots y el análisis de partidas funcionan sin ella.",
+    "included": "La IA está incluida aquí. No necesitas una clave propia.",
+    "unusedKeys": "Tus claves de IA guardadas no se usan aquí, pero siguen almacenadas.",
+    "deleteKeys": "Borrar claves guardadas",
     "runtime": "Sobre qué funciona la IA de Torre",
     "prompture": "Prompture",
     "promptureNote": "Las funciones de IA de Torre funcionan con Prompture, una librería gratuita que habla con todos los proveedores de IA. Aún no está instalada.",
@@ -368,6 +372,7 @@
     "providers": "Servicios en la nube",
     "providersNote": "Servicios de IA a los que llegas con tu propia clave de API: Anthropic, OpenAI, Google y más.",
     "kinds": {
+      "host": "Incluido",
       "login": "Tus suscripciones",
       "local": "En este equipo",
       "cloud": "Servicios en la nube"
@@ -378,6 +383,7 @@
       "cloud": "Tu propia clave de API para cada servicio. Le pagas al servicio directamente, normalmente unos céntimos por un mes entero de Torre."
     },
     "detail": {
+      "included": "Listo",
       "signed_in": "Listo",
       "not_installed": "No instalado",
       "running": "Funcionando",

@@ -324,6 +324,10 @@
   "ai": {
     "title": "AI",
     "loading": "Loading your AI setup…",
+    "off": "AI is turned off on this Torre. Lessons, puzzles, bots and game analysis work without it.",
+    "included": "AI is included here. You do not need a key of your own.",
+    "unusedKeys": "Your saved AI keys are not used here, but they are still stored.",
+    "deleteKeys": "Delete saved keys",
     "runtime": "What Torre's AI runs on",
     "prompture": "Prompture",
     "promptureNote": "Torre's AI features run on Prompture, a free library that talks to every AI provider. It is not installed yet.",
@@ -368,6 +372,7 @@
     "providers": "Cloud services",
     "providersNote": "AI services you reach with your own API key: Anthropic, OpenAI, Google and more.",
     "kinds": {
+      "host": "Included",
       "login": "Your subscriptions",
       "local": "On this computer",
       "cloud": "Cloud services"
@@ -378,6 +383,7 @@
       "cloud": "Your own API key for each service. You pay the service directly, usually a few cents for a whole month of Torre."
     },
     "detail": {
+      "included": "Ready",
       "signed_in": "Ready",
       "not_installed": "Not installed",
       "running": "Running",

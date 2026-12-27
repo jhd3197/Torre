@@ -18,6 +18,7 @@
   "regenerate": "Update plan",
   "ask": "Ask the coach",
   "setup": {
+    "off": "The AI coach is off on this Torre. Lessons, puzzles and game analysis work without it.",
     "prompture_missing": "The AI coach reads your games and writes you a training plan. It needs Prompture, a small Python library, installed once.",
     "install": "Install the AI coach",
     "installing": "Installing Prompture… this takes a minute or two.",

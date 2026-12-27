@@ -18,6 +18,7 @@
   "regenerate": "Actualizar plan",
   "ask": "Preguntar al entrenador",
   "setup": {
+    "off": "El coach de IA está desactivado en este Torre. Las lecciones, los problemas y el análisis de partidas funcionan sin él.",
     "prompture_missing": "El entrenador con IA lee tus partidas y te escribe un plan de entrenamiento. Necesita Prompture, una pequeña librería de Python, instalada una vez.",
     "install": "Instalar el entrenador con IA",
     "installing": "Instalando Prompture… tarda un minuto o dos.",
