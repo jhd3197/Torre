@@ -25,12 +25,13 @@ function arrows(text: string) {
     });
 }
 
-/** Marks drawn in styles that point left or right: two borders turned on their corner, or a triangle. */
+/** Marks drawn in styles that point left or right: two borders turned on their corner, or a triangle after the words. */
 function drawn(css: string) {
-  return [...css.matchAll(/([^{};]*)::(?:before|after)\s*\{([^{}]*)\}/g)].filter(([, name, body]) => {
+  return [...css.matchAll(/([^{};]*)::(before|after)\s*\{([^{}]*)\}/g)].filter(([, name, place, body]) => {
     // A filled shape is the tail of a speech bubble. The key under a board shows the arrows drawn on it.
     if (/background/.test(body) || name.includes('.arrow-key')) return false;
-    if (/transparent/.test(body)) return /border-(?:left|right): ?[\d.]+px solid(?! ?transparent)/.test(body);
+    // Before the words, a triangle is a play sign.
+    if (/transparent/.test(body)) return place === 'after' && /border-(?:left|right)(?:-color: ?(?!transparent)|: ?[\d.]+px solid(?! ?transparent))/.test(body);
     const sides = body.match(/border-width: ?([^;]+)/)?.[1].split(' ').map(width => parseFloat(width) > 0)
       ?? ['top', 'right', 'bottom', 'left'].map(side => body.includes(`border-${side}:`));
     const corner = ['1100', '0110', '0011', '1001'].indexOf(sides.map(Number).join('')) * 90 + 45;
@@ -57,7 +58,8 @@ test('the check knows an arrow from a step button', () => {
 test('the check knows a drawn arrow from a list that opens and a speech bubble', () => {
   for (const bad of ['a::after { border-right: 2px solid; border-top: 2px solid; transform: rotate(45deg); }',
     'a::before { border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }',
-    'a::after { border: 5px solid transparent; border-left: 7px solid; }']) expect(drawn(bad), bad).toHaveLength(1);
+    'a::after { border: 5px solid transparent; border-left: 7px solid; }', 'a::after { border: 5px solid transparent; border-left-color: red; }']) expect(drawn(bad), bad).toHaveLength(1);
   for (const good of ['summary::after { border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }',
+    '.play::before { border: 5px solid transparent; border-left-color: red; }',
     '.bubble::before { background: white; border-left: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); }']) expect(drawn(good), good).toEqual([]);
 });
