@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.5 - 2026-12-27
+
 ### Added
 
 - **Choose whose AI your players use when you run Torre for others.** Set `TORRE_AI=off` to
