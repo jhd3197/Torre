@@ -1,0 +1,65 @@
+{
+ "title": "Die Dame",
+ "summary": "Die Dame vereint die Zugmöglichkeiten von Turm und Läufer. Finde heraus, wie stark sie ist und wie du mit ihr zwei Ziele gleichzeitig angreifst.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "rook-plus-bishop",
+   "title": "Turm und Läufer in einer Figur",
+   "text": "Die Dame zieht gerade wie ein Turm und diagonal wie ein Läufer, so weit sie möchte. Aus der Mitte erreicht sie 27 Felder. Sie ist die stärkste Figur auf dem Brett und etwa so viel wert wie ein Turm und ein Läufer zusammen.",
+   "narration": "Hier kommt die Dame, die stärkste Figur im Schach! Sie zieht wie Turm und Läufer zusammen. Geradeaus oder schräg, so weit sie will."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Sammle die Sterne",
+   "narration": "Die Dame kann gerade und schräg ziehen. Sammle alle Sterne mit möglichst wenigen Zügen."
+  },
+  {
+   "id": "not-too-early",
+   "title": "Hab Geduld mit der Dame",
+   "text": "Die Dame ist so wertvoll, dass sie meist ausweichen muss, wenn eine weniger wertvolle Figur sie angreift. Bring sie also nicht zu früh ins Spiel. Im Beispiel entwickelt Schwarz einen Springer mit Angriff auf die Dame. Weiß muss einen weiteren Zug für sie aufwenden.",
+   "narration": "Ein Tipp. Bring deine Dame nicht zu früh ins Spiel. Hier zieht Weiß sie schon im zweiten Zug nach g4. [move] Schwarz entwickelt einen Springer und greift dabei die Dame an. [move] Schon muss sie wieder weg. [move] Siehst du? Schwarz hat eine Figur entwickelt, und Weiß hat einen Zug verschenkt."
+  },
+  {
+   "id": "capture-drill",
+   "title": "Schlag zu!",
+   "narration": "Du hast viele Ziele, aber nur zu einem ist der Weg frei. Findest du es? Dann schlag zu!"
+  },
+  {
+   "id": "long-diagonal-grab",
+   "title": "Hol dir den ungedeckten Turm",
+   "prompt": "Der schwarze Turm auf h5 ist ungedeckt. Schlag ihn mit deiner Dame.",
+   "hint": "Die Dame kann wie ein Läufer ziehen. Folge der Diagonale von d1 aus.",
+   "success": "Die Diagonale von d1 bis h5 war frei. Deine Dame ist wie ein Läufer gezogen und hat einen Turm gewonnen.",
+   "narration": "Niemand deckt den schwarzen Turm auf h5. Deine Dame steht weit weg auf d1, aber sie kann diagonal ziehen wie ein Läufer. Finde den Weg und schnapp dir den Turm!"
+  },
+  {
+   "id": "check-and-win",
+   "title": "Zwei Angriffe auf einmal",
+   "prompt": "Gib Schach und greif gleichzeitig den Springer auf h4 an. Dann hol dir den Springer.",
+   "hint": "Von a4 aus zielt die Dame diagonal auf e8 und entlang der vierten Reihe auf h4.",
+   "success": "Mit dem Zug nach a4 hat die Dame Schach gegeben und zugleich den Springer angegriffen. Schwarz musste den König retten. So hast du den Springer gewonnen.",
+   "narration": "Die Dame kann in so viele Richtungen ziehen, dass sie oft zwei Ziele zugleich angreift. Finde ein Schach, das auch den Springer angreift. Schwarz muss sich um den König kümmern, und der Springer gehört dir."
+  },
+  {
+   "id": "queen-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Warum ist es meist keine gute Idee, die Dame schon in den ersten Zügen ins Spiel zu bringen?",
+   "options": [
+    {
+     "text": "Weniger wertvolle Figuren können sie angreifen. Sie muss immer wieder ausweichen, und das kostet Zeit.",
+     "why": "Jedes Mal, wenn deine Dame fliehen muss, kann dein Gegner ganz nebenbei eine weitere Figur entwickeln."
+    },
+    {
+     "text": "Die Dame darf erst ziehen, wenn die anderen Figuren gezogen haben.",
+     "why": "Die Dame darf jederzeit ziehen. In der Eröffnung ist das aber oft unklug."
+    },
+    {
+     "text": "Zu Beginn der Partie ist die Dame schwach.",
+     "why": "Sie ist immer die stärkste Figur. Gerade weil sie so wertvoll ist, lässt sie sich gut herumjagen."
+    }
+   ],
+   "narration": "Noch eine Frage, dann kennst du dich mit der Dame aus. Warum solltest du in der Eröffnung mit ihr noch etwas warten?"
+  }
+ ]
+}

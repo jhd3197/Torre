@@ -1,0 +1,96 @@
+{
+ "title": "Fischer tauscht seine beste Figur",
+ "summary": "Buenos Aires 1971. Fischer tauscht einen hervorragend postierten Springer gegen einen Läufer, weil das entstehende Endspiel leichter zu gewinnen ist.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Buenos Aires 1971",
+   "text": "1971 stürmt Fischer durch die Kandidatenwettkämpfe. Er schlägt Mark Taimanow und Bent Larsen, ohne eine Partie zu verlieren. Im Finale trifft er auf den früheren Weltmeister Tigran Petrosjan, der als fast unschlagbar gilt. Hier siehst du die siebte Partie dieses Finales. Fischer gewinnt den Wettkampf und darf Spasski um den Weltmeistertitel herausfordern.",
+   "narration": "Buenos Aires, 1971. Fischer gegen den früheren Weltmeister Tigran Petrosjan. Wer gewinnt, darf um den Weltmeistertitel spielen."
+  },
+  {
+   "id": "the-game",
+   "title": "Fischer – Petrosjan, Kandidatenfinale, Buenos Aires 1971",
+   "text": "Die Damen werden früh getauscht. Schwarz bleiben zwei isolierte Bauern auf a6 und d5. Fischer setzt sie unter Druck. Achte darauf, wie einfach jeder seiner Züge aussieht.",
+   "notes": [
+    {
+     "text": "13...Dxa4. Die Damen gehen vom Brett. Schwarz hat isolierte Bauern auf a6 und d5. Kein Nachbarbauer kann sie decken."
+    },
+    {
+     "text": "17.Lxe7. Fischer tauscht die schwarzfeldrigen Läufer. Sein verbleibender Läufer wird stärker sein als der schwarze."
+    },
+    {
+     "text": "19.Sc5. Der Springer landet auf einem hervorragenden Feld und greift a6 und den Läufer an."
+    },
+    {
+     "text": "22.Sxd7+! Fischer tauscht seinen prächtigen Springer gegen den schwarzen Läufer. Jetzt spielt sein Läufer gegen den schwarzen Springer, mit Bauern auf beiden Flügeln. Ein ideales Endspiel für den Läufer."
+    },
+    {
+     "text": "24...Td6. Seit 24.Tc7 steht ein weißer Turm auf der siebten Reihe."
+    },
+    {
+     "text": "26.Kf2. Im Endspiel kämpft der König mit."
+    },
+    {
+     "text": "29...d4+. Petrosjan schiebt seinen Bauern vor, doch jetzt steht er weit vorn und ist von seinen Figuren abgeschnitten."
+    },
+    {
+     "text": "31.Tee7. Beide weißen Türme stehen auf der siebten Reihe direkt neben dem schwarzen König."
+    },
+    {
+     "text": "34.Lc4. Der Läufer kommt dazu. Der schwarze König sitzt auf der Grundreihe fest. Petrosjan gab auf."
+    }
+   ],
+   "narration": "Die Damen werden früh getauscht. Schau, wie Fischer mit einfachen Zügen Druck auf die schwachen schwarzen Bauern macht.",
+   "guesses": [
+    {
+     "prompt": "Fischer hat gerade seinen Springer gegen den Läufer getauscht. Der Turm auf a1 ist untätig. Gib ihm eine Aufgabe.",
+     "hint": "Mitten auf dem Brett führt eine offene Linie zur siebten Reihe.",
+     "why": "23.Tc1 besetzt die offene c-Linie. Als Nächstes zieht der Turm nach c7 auf die siebte Reihe. Dort bindet er die schwarzen Figuren."
+    },
+    {
+     "prompt": "Der schwarze Freibauer auf d4 gibt Schach. Wohin soll der König?",
+     "hint": "Im Endspiel hält der König einen Freibauern am besten auf, wenn er direkt vor ihm steht.",
+     "why": "30.Kd2! Der König stellt sich vor den d-Bauern und stoppt ihn endgültig. Jetzt haben die weißen Türme freie Hand für den Angriff."
+    },
+    {
+     "prompt": "Zwei Türme auf der siebten Reihe. Treib den König mit Schach zurück.",
+     "hint": "Der Turm auf e7 kann mit Schach zur Seite ziehen.",
+     "why": "32.Tf7+ drängt den König nach e8 und hält ihn auf der Grundreihe fest. Dort können die Türme ein Mattnetz knüpfen."
+    },
+    {
+     "prompt": "Der König steht auf e8. Lass die Türme auf der siebten Reihe weiter zusammenarbeiten.",
+     "hint": "Einer der Türme kann auf ein Feld ziehen, von dem aus er auch die schwarzen Bauern und die b-Linie im Blick hat.",
+     "why": "Mit 33.Tb7 bleiben beide Türme auf der siebten Reihe und sperren den König ein. Schlägt Schwarz den Bauern auf b4, greift der Läufer in die Jagd ein."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Springer gegen Läufer",
+   "question": "Warum gab Fischer im 22. Zug seinen starken Springer für den schwarzen Läufer her?",
+   "options": [
+    {
+     "text": "In einem offenen Endspiel mit Bauern auf beiden Flügeln ist ein Läufer meist stärker als ein Springer",
+     "why": "Genau. Der Läufer erreicht beide Flügel schnell. Der Springer braucht dafür länger."
+    },
+    {
+     "text": "Springer sind in jeder Stellung weniger wert als Läufer",
+     "why": "In geschlossenen Stellungen kann ein Springer stärker sein. Hier war das Brett offen."
+    },
+    {
+     "text": "Er wollte ein Remis durch Stellungswiederholung vermeiden",
+     "why": "Es gab keine Stellungswiederholung. Fischer wählte das Endspiel, das er leichter gewinnen konnte."
+    }
+   ],
+   "narration": "Warum diesen schönen Springer abtauschen?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Tausch ins richtige Endspiel ab",
+   "text": "Fischer hielt nicht an seiner schönsten Figur fest. Er überlegte, welches Endspiel am leichtesten zu gewinnen wäre, und tauschte gezielt dorthin ab. Läufer gegen Springer, Türme auf der siebten Reihe, König im Zentrum. Gute Endspielspieler wissen schon beim Tausch, welche Stellung sie erreichen wollen.",
+   "narration": "Behalt eine Figur nicht nur, weil sie gut aussieht. Tausch gezielt in das Endspiel ab, das du gewinnen kannst."
+  }
+ ]
+}

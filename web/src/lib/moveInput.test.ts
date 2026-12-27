@@ -54,3 +54,14 @@ test('Portuguese piece letters: B stays the bishop', () => {
   expect(typedMove(POSITION, 'De2', 'pt')).toBe('d1e2');
   expect(typedMove(POSITION, 'Bxf7', 'pt')).toBe('c4f7');
 });
+
+test('German moves use S, L, T and D while UCI and English move input still work', () => {
+  expect(typedMove(POSITION, 'Sxe5', 'de')).toBe('f3e5');
+  expect(typedMove(POSITION, 'Lxf7+', 'de-DE')).toBe('c4f7');
+  expect(typedMove(POSITION, 'De2', 'de')).toBe('d1e2');
+  expect(typedMove(POSITION, 'Nxe5', 'de')).toBe('f3e5');
+  expect(typedMove(POSITION, 'b1c3', 'de')).toBe('b1c3');
+  const promotion = { turn: 'white' as const, pieces: { e7: 'P' }, legal: ['e7e8r', 'e7e8n'] };
+  expect(typedMove(promotion, 'e8=T', 'de')).toBe('e7e8r');
+  expect(typedMove(promotion, 'e8=S', 'de')).toBe('e7e8n');
+});

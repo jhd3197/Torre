@@ -12,6 +12,9 @@ the GitHub release's notes.
   your leaderboard nickname or hide yourself, and find your shared links, privacy choices and account
   deletion in one place. When torre.sh sends reminder emails, you turn them off there too. Torre on
   your own computer has no account, so it does not show this page.
+- **Play and learn in German.** Choose Deutsch in Settings → Language. The interface, the 104 lessons,
+  the bots, the openings and the puzzle themes are translated, and moves use German letters, such as
+  Sf3. Lessons are read aloud with your browser's German voice.
 
 ### Changed
 

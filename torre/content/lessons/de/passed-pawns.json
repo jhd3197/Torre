@@ -1,0 +1,79 @@
+{
+ "title": "Freibauern",
+ "summary": "Ein Bauer, dem kein gegnerischer Bauer im Weg steht, kann zur Dame werden. Lerne, Freibauern zu erkennen, vorzuschieben und selbst zu bilden.",
+ "unit": "Bauernstruktur",
+ "steps": [
+  {
+   "id": "what-is-passed",
+   "title": "Ein Bauer mit freier Bahn",
+   "text": "Ein Bauer ist ein Freibauer, wenn vor ihm weder auf seiner eigenen Linie noch auf den beiden Nachbarlinien ein gegnerischer Bauer steht. Vor dem weißen Bauern auf d5 steht auf der c-, d- und e-Linie kein schwarzer Bauer mehr. Auf dem Weg nach d8 kann ihn also kein Bauer blockieren oder schlagen. Nur Figuren können ihn noch aufhalten. Schon Philidor nannte die Bauern die Seele des Schachspiels. Beim Freibauern siehst du besonders gut, warum.",
+   "narration": "Schau dir den weißen Bauern auf d5 an. Vor ihm steht kein schwarzer Bauer mehr, auch auf den Nachbarlinien nicht. Er ist also ein Freibauer. Nur die schwarzen Figuren können noch verhindern, dass er zur Dame wird."
+  },
+  {
+   "id": "spot-it",
+   "title": "Erkenne den Freibauern",
+   "question": "Welcher weiße Bauer ist ein Freibauer?",
+   "options": [
+    {
+     "text": "Der Bauer auf h2",
+     "why": "Schwarz hat auf der g- und h-Linie keine Bauern mehr. Kein Bauer kann ihn also blockieren oder schlagen. Auch auf seinem Ausgangsfeld kann ein Bauer schon ein Freibauer sein."
+    },
+    {
+     "text": "Der Bauer auf e5",
+     "why": "Der schwarze Bauer auf d6 steht eine Linie daneben und vor ihm. Er kann auf e5 schlagen oder das Feld weiter kontrollieren. Also kein Freibauer."
+    },
+    {
+     "text": "Der Bauer auf c4",
+     "why": "Die schwarzen Bauern auf b7 und d6 stehen auf den Nachbarlinien vor ihm."
+    },
+    {
+     "text": "Der Bauer auf a3",
+     "why": "Der schwarze Bauer auf a6 blockiert ihn und der Bauer auf b7 deckt das Feld daneben."
+    }
+   ],
+   "narration": "Jetzt schau selbst. Prüf bei jedem weißen Bauern, ob vor ihm noch schwarze Bauern stehen, auf seiner eigenen Linie oder auf den Nachbarlinien. Nur ein Bauer hat völlig freie Bahn."
+  },
+  {
+   "id": "push-it",
+   "title": "Freibauern müssen laufen",
+   "prompt": "Der schwarze König eilt herbei, um deinen Bauern einzuholen. Gewinne das Rennen.",
+   "hint": "Jeder Zug, den du woanders machst, schenkt dem schwarzen König Zeit. Zähle die Schritte.",
+   "success": "Vorrücken, vorrücken, Dame! Hätte Weiß auch nur einen Königszug eingeschoben, wäre der schwarze König rechtzeitig nach c7 gekommen und der Bauer wäre verloren.",
+   "narration": "Hier kommt eine berühmte Regel. Freibauern müssen laufen! Der schwarze König ist gerade nah genug, um deinen Bauern einzuholen, wenn du auch nur einen Zug verlierst. Also lauf mit dem Bauern geradewegs durch."
+  },
+  {
+   "id": "protected-and-connected",
+   "title": "Gedeckt und verbunden",
+   "text": "Die weißen Bauern auf c4 und d5 sind beide Freibauern auf benachbarten Linien. Man nennt sie verbundene Freibauern. Beim Vorrücken können sie sich gegenseitig decken. Der König muss also nicht ständig auf sie aufpassen. Der Bauer auf d5 ist auch ein gedeckter Freibauer, weil der Bauer auf c4 ihn schützt. Der schwarze Bauer auf a7 ist ebenfalls ein Freibauer. Er steht aber allein und braucht Hilfe von seinen Figuren.",
+   "narration": "Zwei Freibauern auf benachbarten Linien heißen verbundene Freibauern. Sie sind schwer aufzuhalten, weil sie sich beim Vorrücken gegenseitig schützen können. Hier deckt der Bauer auf c4 den auf d5. Schwarz kann ihn also nicht einfach gewinnen."
+  },
+  {
+   "id": "make-a-passer",
+   "title": "Schaffe dir einen Freibauern",
+   "prompt": "Drei Bauern gegen drei und noch kein Freibauer. Bilde einen und wandle ihn in eine Dame um.",
+   "hint": "Opfere in der Mitte einen Bauern, damit einer der anderen freie Bahn bekommt.",
+   "success": "Das ist ein Bauerndurchbruch. Weiß hat zwei Bauern geopfert, um dem dritten den Weg zu bahnen. Der schwarze König war zu weit weg, um ihn einzuholen.",
+   "narration": "Jetzt kommt ein schöner Trick, der Bauerndurchbruch. Schieb in der Mitte einen Bauern vor und dann noch einen. Plötzlich hat der dritte Bauer freie Bahn. Der schwarze König ist zu weit weg, um noch etwas dagegen zu tun."
+  },
+  {
+   "id": "why-push",
+   "title": "Teste dich selbst",
+   "question": "Warum ist es meistens richtig, einen Freibauern vorzuschieben?",
+   "options": [
+    {
+     "text": "Je weiter er kommt, desto mehr gegnerische Kräfte bindet er",
+     "why": "Einen Freibauern kurz vor der Umwandlung muss der Gegner ständig im Auge behalten. Seine Figuren werden passiv und deine haben freie Hand."
+    },
+    {
+     "text": "Bauern sind auf der anderen Bretthälfte sicherer",
+     "why": "Auch vorgerückte Bauern können schwach sein. Entscheidend ist, dass der Freibauer mit jedem Schritt gefährlicher wird."
+    },
+    {
+     "text": "Bauernzüge sind immer besser als Figurenzüge",
+     "why": "Keineswegs. Gewöhnliche Bauernzüge können Schwächen schaffen. Freibauern sind besonders, weil nur Figuren sie noch aufhalten können."
+    }
+   ],
+   "narration": "Letzte Frage. Warum ziehen starke Spieler ihre Freibauern so gern vor? Überleg, was der Gegner tun muss, um einen aufzuhalten. Schön gemacht!"
+  }
+ ]
+}

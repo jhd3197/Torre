@@ -1,0 +1,54 @@
+{
+ "title": "Das Grundreihenmatt",
+ "summary": "Nach der Rochade können drei unbewegte Bauern den König so einsperren, dass ein einzelner Turm mattsetzt. Lerne, wie du dieses Matt gibst und vermeidest.",
+ "steps": [
+  {
+   "id": "trapped-king",
+   "title": "Ein König ohne Luftloch",
+   "text": "Die eigenen Bauern sperren den schwarzen König ein. Gibt ein Turm oder eine Dame auf der Grundreihe Schach, kann der König nirgends hin. Auf f7, g7 und h7 stehen seine eigenen Bauern.",
+   "narration": "Siehst du den schwarzen König auf g8? Die drei Bauern vor ihm sehen nach einem guten Schutz aus, aber sie sperren ihn auch ein. Gibt ein Turm auf der Grundreihe Schach, kann der König nicht entkommen. Seine eigenen Bauern stehen im Weg."
+  },
+  {
+   "id": "deliver-it",
+   "title": "Setze matt",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Nutze die offene d-Linie.",
+   "success": "Td8#. Ausgerechnet die Bauern, die den schwarzen König schützen sollen, sperren ihn ein.",
+   "narration": "Du bist dran. Matt in einem Zug! Zieh deinen Turm auf der offenen d-Linie bis nach d8. Die schwarzen Bauern sperren ihren König für dich ein."
+  },
+  {
+   "id": "remove-the-guard",
+   "title": "Beseitige den Verteidiger",
+   "prompt": "Der schwarze Turm deckt die Grundreihe. Locke ihn weg und setze dann matt.",
+   "hint": "Opfere die Dame auf b8. Der Turm muss schlagen und dein eigener Turm folgt.",
+   "success": "Db8+ erzwingt Txb8 und dann folgt Txb8#. Für ein sicheres Matt kannst du die Dame ruhig hergeben.",
+   "narration": "Diesmal deckt der schwarze Turm die Grundreihe. Locken wir ihn weg. Opfere deine Dame auf b8! Der Turm muss sie schlagen und dann setzt dein eigener Turm auf b8 matt. Für ein Matt lohnt sich das Damenopfer allemal."
+  },
+  {
+   "id": "make-luft",
+   "title": "Ein Luftloch für den König",
+   "text": "Hier hat Schwarz schon ...h6 gespielt. Geh die Züge durch. Td8+ ist jetzt kein Matt mehr, denn der König kann nach h7 entkommen. So ein Fluchtfeld nennt man Luftloch. Ein einziger ruhiger Bauernzug zur rechten Zeit bannt die Gefahr.",
+   "narration": "Schauen wir uns die Verteidigung an. Schwarz hat den h-Bauern vorgezogen und damit ein Fluchtfeld auf h7 geschaffen. Das nennt man ein Luftloch. Turm nach d8, Schach! [move] Aber jetzt ist es kein Matt mehr. Der König schlüpft einfach nach h7. [move]"
+  },
+  {
+   "id": "your-own-king",
+   "title": "Dein eigener König",
+   "question": "Dein König steht auf g1 hinter den Bauern auf f2, g2 und h2. Die Schwerfiguren werden abgetauscht und dein Gegner hat noch einen Turm. Wie kannst du vorsorgen, wenn du einen Zug Zeit hast?",
+   "options": [
+    {
+     "text": "Mit h3 oder g3 dem König ein Fluchtfeld schaffen",
+     "why": "Investierst du jetzt ein Tempo, bleibt ein späteres Schach auf der Grundreihe ein einfaches Schach."
+    },
+    {
+     "text": "Den König nach h1 ziehen",
+     "why": "Auf h1 ist der König genauso eingesperrt. Damit ist ihm nicht geholfen."
+    },
+    {
+     "text": "Mit f2-f4 angreifen",
+     "why": "Das öffnet eine Diagonale zu deinem König und die Grundreihe bleibt schwach."
+    }
+   ],
+   "narration": "Zum Schluss bist du dran! Dein König steht auf g1 hinter drei Bauern und dein Gegner hat noch einen Turm. Wie sorgst du am besten vor, wenn du einen Zug Zeit hast? Wenn du das weißt, hast du das Grundreihenmatt im Griff. Gut gemacht!"
+  }
+ ]
+}

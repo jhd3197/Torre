@@ -1,0 +1,61 @@
+{
+ "title": "Fallen in der Philidor-Verteidigung",
+ "summary": "Weiß zielt früh auf f7 und lauert auf ein unbedachtes ...Lg4. Lerne die richtigen Antworten, bevor dich so ein Trick eine Partie kostet.",
+ "unit": "Philidor-Verteidigung",
+ "steps": [
+  {
+   "id": "target-f7",
+   "title": "Die Schwachstelle auf f7",
+   "text": "Am Anfang deckt nur dein König das Feld f7. In der Philidor-Verteidigung dauert es etwas, bis du rochieren kannst. Deshalb ist f7 ein beliebtes Angriffsziel. Der weiße Läufer auf c4 zielt darauf und der Springer kann mit einem Sprung nach g5 den Druck verdoppeln. Hier hat Schwarz ...Sf6 vor ...Le7 gespielt. Deshalb ist g5 ungedeckt.",
+   "narration": "Zu Beginn ist f7 dein schwächstes Feld, direkt neben dem König. Der weiße Läufer auf c4 zielt darauf und jetzt springt der Springer nach g5. Damit ist das Feld doppelt angegriffen. [move]"
+  },
+  {
+   "id": "answer-ng5",
+   "title": "Versperr dem Läufer den Weg",
+   "prompt": "Läufer und Springer greifen f7 an. Finde die einzige gute Verteidigung und vertreibe dann den Springer.",
+   "hint": "Ein Bauer kann sich dem Läufer in den Weg stellen und ihn dabei gleich angreifen.",
+   "success": "Mit ...d5 versperrst du dem Läufer den Weg nach f7. Wenn Weiß schlägt, vertreibst du den Springer mit ...h6. Für den Bauern bekommst du einen Entwicklungsvorsprung. Langsame Züge wie ...Le6 oder ...De7 kosten hier Material.",
+   "narration": "Zwei weiße Figuren greifen f7 an. Versuch gar nicht erst, das Feld mit einer Figur zu decken. Stell dem Läufer einen Bauern in den Weg und vertreibe dann den Springer."
+  },
+  {
+   "id": "bg4-trap",
+   "title": "Die frühe Fesselung mit ...Lg4",
+   "text": "Den Springer mit ...Lg4 zu fesseln sieht aktiv aus, ist aber so früh riskant. Weiß schlägt auf e5. Nimmt Schwarz mit dem d-Bauern zurück, tauscht Weiß mit Schach die Damen und schlägt mit dem Springer auf e5. Der greift jetzt gleichzeitig f7 und den Läufer auf g4 an. Schwarz hat einen Bauern und das Rochaderecht verloren.",
+   "narration": "Hier kommt eine klassische Falle. Der Läufer fesselt den Springer und Weiß schlägt auf e5. [move] Nimmst du mit dem Bauern zurück, [move] tauscht Weiß die Damen mit Schach. [move] Der König schlägt zurück. [move] Und der Springer landet auf e5, wo er gleich zwei Ziele angreift. [move]"
+  },
+  {
+   "id": "avoid-the-trap",
+   "title": "Schlag nicht zurück",
+   "prompt": "Weiß hat auf e5 geschlagen. Mit dem Bauern zurückzuschlagen kostet Material. Spiel stattdessen einen sicheren Entwicklungszug.",
+   "hint": "Entwickle einen Springer in Richtung des Bauern auf e5.",
+   "success": "Mit einem Springerzug entwickelst du eine Figur und erhöhst den Druck auf e5. Die d-Linie bleibt für die weiße Dame geschlossen. Nach dem frühen ...Lg4 steht Weiß etwas besser, aber du bist noch im Spiel.",
+   "narration": "Dieselbe Stellung, jetzt bist du dran. Schlag auf e5 nicht mit dem Bauern zurück. Entwickle einen Springer und halte die d-Linie geschlossen."
+  },
+  {
+   "id": "qd5-trap",
+   "title": "Noch ein Trick mit Dame nach d5",
+   "text": "Hier ist ein weiterer beliebter Trick. Der schwarze Springer steht auf d7, der Läufer auf e7. Schwarz schlägt mit dem Bauern auf e5 zurück und die weiße Dame kommt nach d5. Zusammen mit dem Läufer auf c4 droht sie Matt auf f7. Schwarz muss dafür eine Figur geben. In dieser Zugfolge bist du mit ...c6 statt ...Le7 oder einem Schlag auf d4 auf der sicheren Seite.",
+   "narration": "Noch ein Trick zum Merken. Bauer nach d4. [move] Der Springer zieht nach d7. [move] Läufer nach c4. [move] Läufer nach e7. [move] Weiß tauscht auf e5. [move] Schwarz nimmt mit dem Bauern zurück. [move] Und die weiße Dame kommt nach d5! [move] Zusammen mit dem Läufer droht sie Matt auf f7. Schwarz muss eine Figur opfern, um das zu verhindern."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Der weiße Läufer steht auf c4, der Springer springt nach g5. Beide greifen f7 an und dein Läufer steht noch auf f8. Wie antwortest du am besten?",
+   "options": [
+    {
+     "text": "Den d-Bauern nach d5 ziehen und dem Läufer den Weg versperren",
+     "why": "Genau. Mit ...d5 schneidest du den Läufer von f7 ab und greifst ihn an. Danach kannst du den Springer mit ...h6 vertreiben."
+    },
+    {
+     "text": "Läufer nach e6",
+     "why": "Der Springer schlägt auf e6 und nach ...fxe6 schlägt auch der Läufer auf e6. Du verlierst einen Bauern und dein König steht völlig offen."
+    },
+    {
+     "text": "Dame nach e7",
+     "why": "Der Läufer schlägt trotzdem mit Schach auf f7, gewinnt einen Bauern und treibt deinen König vor sich her."
+    }
+   ],
+   "narration": "Letzte Frage. Läufer und Springer greifen f7 an. Was ist deine beste Antwort? Präg sie dir gut ein, dann fällst du auf diese Tricks nicht herein. Stark gemacht!"
+  }
+ ]
+}

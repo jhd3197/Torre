@@ -1,0 +1,61 @@
+{
+ "title": "Der Londoner Aufbau",
+ "summary": "Mit d4, Lf4, e3, Sf3, c3, Ld3 und Sbd2 hast du einen ruhigen Aufbau gegen fast jede Antwort von Schwarz.",
+ "unit": "Londoner System",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Ein Aufbau für fast jede Partie",
+   "text": "Im Londoner System zählt der Aufbau mehr als die genaue Zugfolge. Bauer nach d4, Läufer nach f4, Bauer nach e3, Springer nach f3, Bauer nach c3, Läufer nach d3 und der andere Springer nach d2. Das geht fast immer. Der Name geht wohl auf das Londoner Turnier von 1922 zurück. Danach griffen starke Spieler die Idee auf. Spiel den typischen Beginn nach.",
+   "narration": "Willkommen beim Londoner System! Du brauchst kaum Varianten auswendig zu lernen. Merk dir diesen Aufbau. Bauer nach d4. [move] Schwarz antwortet d5. [move] Läufer nach f4. [move] Schwarz entwickelt einen Springer. [move] Bauer nach e3. [move] Schwarz spielt e6. [move] Springer nach f3. [move] Schwarz spielt c5. [move] Bauer nach c3. [move] Springer nach c6. [move] Der andere Springer nach d2. [move] Läufer nach d6. [move] Dein Läufer weicht nach g3 aus. [move] Schwarz rochiert. [move] Und Läufer nach d3. [move] Jetzt stehen deine Figuren genau richtig."
+  },
+  {
+   "id": "the-pyramid",
+   "title": "Die Pyramide",
+   "text": "Die Bauern auf c3, d4 und e3 bilden eine Pyramide. Die Spitze auf d4 ist doppelt gedeckt und hält Bauernangriffen gut stand. Dahinter zielen Springer f3 und Läufer g3 auf e5. Der Läufer auf d3 zielt auf h7. Viele spielen später h3, um dem Läufer den Rückzug nach h2 zu erlauben und den schwarzen Figuren g4 zu nehmen.",
+   "narration": "Schau dir die Bauern auf c3, d4 und e3 an. Sie bilden eine Pyramide. Der Bauer an der Spitze auf d4 ist doppelt gedeckt und kaum zu vertreiben. Dahinter zielen dein Springer und dein schwarzfeldriger Läufer auf e5. Der andere Läufer schaut nach h7."
+  },
+  {
+   "id": "bishop-first",
+   "title": "Warum der Läufer vor e3 herauskommt",
+   "text": "Hier hat Weiß zu früh e3 gespielt. Der Läufer auf c1 ist eingesperrt, denn sein Weg nach f4 führt über e3. Ihm bleibt nur d2 hinter den eigenen Bauern. Die Reihenfolge zählt. Erst den Läufer nach f4 entwickeln, solange der Weg frei ist. Dann den Bauern nach e3 ziehen, um d4 zu stützen.",
+   "narration": "Hier siehst du, warum die Reihenfolge zählt. Weiß hat erst den e-Bauern gezogen. Jetzt sitzt der Läufer auf c1 hinter den eigenen Bauern fest. Im Londoner System bringen wir erst den Läufer nach f4 und spielen dann e3."
+  },
+  {
+   "id": "block-the-check",
+   "title": "Zwei Ziele mit einem Zug",
+   "prompt": "Der schwarze Läufer gibt Schach. Stell etwas dazwischen, das in deinen Aufbau passt.",
+   "hint": "Ein Bauernzug der Pyramide wehrt das Schach ab und greift den Läufer an.",
+   "success": "c3 wehrt das Schach ab, greift den Läufer an und baut die Pyramide auf. Auch Springer nach d2 passt gut.",
+   "narration": "Schwarz gibt mit dem Läufer Schach. Ruhig bleiben! Lass den König stehen. Wie kannst du mit einem Zug, den du ohnehin spielen wolltest, das Schach abwehren?"
+  },
+  {
+   "id": "punish-e5",
+   "title": "Schwarz stößt zu früh vor",
+   "prompt": "Schwarz hat einen Bauern nach e5 gezogen. Deine Figuren kontrollieren dieses Feld. Nutze das aus.",
+   "hint": "Schlag mit einem Bauern auf e5. Was greift er jetzt an?",
+   "success": "dxe5 greift den Läufer auf d6 und den Springer auf f6 zugleich an. Schwarz nimmt auf e5 zurück, aber nach dem Abtausch dort fehlt Schwarz eine ganze Figur.",
+   "narration": "Schwarz hat den Bauern nach e5 gezogen. Dein Springer, dein Läufer und dein d-Bauer kontrollieren dieses Feld. Schlag mit dem Bauern und schau, welche beiden Figuren er angreift."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum zieht man im Londoner System den Läufer nach f4, bevor man e3 spielt?",
+   "options": [
+    {
+     "text": "Nach e3 wäre der Läufer auf c1 hinter den eigenen Bauern eingesperrt.",
+     "why": "Genau. Erst den Läufer herausbringen, solange der Weg frei ist. Dann e3 spielen, um d4 zu stützen."
+    },
+    {
+     "text": "Der Läufer auf f4 greift den schwarzen König an.",
+     "why": "Er zielt auf den Damenflügel und auf e5. Der König steht woanders."
+    },
+    {
+     "text": "e3 ist im Londoner System ein schlechter Zug.",
+     "why": "e3 gehört zur Pyramide. Der Zug kommt nur erst, wenn der Läufer draußen ist."
+    }
+   ],
+   "narration": "Letzte Frage. Warum zieht der Läufer nach f4, bevor der Bauer nach e3 geht? Wenn du das weißt, hast du den Kern des Londoner Systems verstanden. Gut gespielt!"
+  }
+ ]
+}

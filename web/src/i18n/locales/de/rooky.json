@@ -1,0 +1,83 @@
+{
+ "speaker": {
+  "listen": "Rooky anhören",
+  "stop": "Stopp",
+  "tap": "Tippe hier, um Rooky zu hören"
+ },
+ "home": {
+  "label": "Rookys Plan für dich",
+  "loading": "Rooky sieht sich deine Partien an…",
+  "failed": "Rooky konnte deinen Plan nicht laden.",
+  "retry": "Erneut versuchen"
+ },
+ "asks": {
+  "label": "Frag Rooky",
+  "briefing": "Dein Plan für heute",
+  "focus": "Woran sollte ich arbeiten?",
+  "strengths": "Was mache ich schon gut?",
+  "week": "Plane meine Woche"
+ },
+ "session": {
+  "title": "Heutiges Training",
+  "meta": "{{steps}} Schritte · etwa {{minutes}} Min.",
+  "start": "Training starten",
+  "resume": "Fortsetzen ({{step}}/{{steps}})",
+  "again": "Noch mal spielen",
+  "done": "Für heute geschafft",
+  "mix": "Ein Fehler aus deiner Partie, eine kurze Lektion und Aufgaben, die zu dir passen.",
+  "none": "Spiele oder importiere ein paar Partien. Dann erstellt Rooky dein erstes Training.",
+  "progress": "Schritt {{step}} von {{steps}}"
+ },
+ "focus": {
+  "title": "Daran arbeiten wir",
+  "intro": "Rooky wählt die Themen anhand deiner Partien und Übungen aus. Jedes Thema bleibt auf dem Plan, bis du es beherrschst.",
+  "masteryLabel": "So gut beherrschst du „{{skill}}“",
+  "fresh": "Seit dem Start {{ok}} von {{count}} fehlerfrei",
+  "freshNone": "Diesen Schwerpunkt hast du noch nicht geübt.",
+  "goal": "Ziel für dieses Thema: {{count}} Antworten, davon {{pct}} % fehlerfrei",
+  "goalLabel": "Dein Fortschritt bei „{{skill}}“",
+  "evidence": "Hier hat dich das Punkte gekostet",
+  "move": "Gegen {{opponent}}, Zug {{move}}",
+  "moveNoName": "Zug {{move}}",
+  "practice": "Das üben",
+  "pin": "Anheften",
+  "unpin": "Loslösen",
+  "skip": "Später",
+  "pinned": "Angeheftet",
+  "trend": {
+   "better": "Aufwärtstrend",
+   "worse": "Abwärtstrend",
+   "steady": "Stabil",
+   "new": "Neu"
+  },
+  "toward": "Fortschritt bis zum Ziel"
+ },
+ "games": {
+  "title": "Lektionen aus deinen Partien",
+  "intro": "Rooky macht aus Fehlern in deinen neuesten Partien kurze Lektionen.",
+  "moments_one": "Ein Schlüsselmoment",
+  "moments_other": "{{count}} Schlüsselmomente",
+  "open": "Lektion öffnen",
+  "review": "Partie ansehen",
+  "done": "Fertig",
+  "result": {
+   "win": "Gewonnen",
+   "loss": "Verloren",
+   "draw": "Remis"
+  },
+  "empty": "Für die erste Lektion braucht Rooky analysierte Partien mit einem Fehler, aus dem du lernen kannst."
+ },
+ "graduated": {
+  "title": "Gemeistert",
+  "news": "Du hast „{{skill}}“ gemeistert!"
+ },
+ "skills": {
+  "title": "Alle deine Fähigkeiten",
+  "note": "Hier zählen deine Partien, Aufgaben, Lektionen, Übungen und Endspiele. Neuere Ergebnisse haben mehr Gewicht."
+ },
+ "recap": {
+  "lesson": "Aus dieser Partie lernen",
+  "lessonDone": "Lektion wiederholen",
+  "coach": "Dein Trainingsplan"
+ }
+}

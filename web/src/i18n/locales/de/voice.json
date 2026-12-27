@@ -1,0 +1,78 @@
+{
+ "capture": [
+  "Geschlagen! Lecker.",
+  "Mampf, mampf, mampf.",
+  "Ab damit in die Kiste.",
+  "Schlagen, schlagen, schlagen!",
+  "Die gab’s ja geschenkt.",
+  "Danke für die Spende!",
+  "Die Figur macht jetzt erst mal Urlaub.",
+  "Und wieder eine weniger!",
+  "Ein kleiner Happen für zwischendurch.",
+  "Hab ich. Wer ist als Nächstes dran?"
+ ],
+ "check": [
+  "Schach! Klopf, klopf.",
+  "Majestät, bitte zur Seite.",
+  "Der König auf der Flucht!",
+  "Schach! Jetzt kommt der König ins Schwitzen.",
+  "Aufgepasst, Herr König!",
+  "Dingdong! Schach!",
+  "Jetzt wird’s eng!",
+  "Kein Versteck mehr. Na ja, fast."
+ ],
+ "mate": [
+  "Schachmatt! Aus und vorbei.",
+  "Das war’s mit der Partie.",
+  "Matt! Jetzt darfst du dich verbeugen.",
+  "Der König hat sich verabschiedet.",
+  "Vorhang zu für den König.",
+  "Damit ist Schluss.",
+  "Matt wie aus dem Lehrbuch.",
+  "Besser geht’s nicht."
+ ],
+ "wrong": [
+  "Schau noch mal hin. Was kann dein Gegner als Nächstes spielen?",
+  "Versuch’s noch mal. Kannst du Schach geben, etwas schlagen oder eine Drohung aufstellen?",
+  "Probier einen anderen Zug. Was droht dein Gegner?"
+ ],
+ "great": [
+  "Genial!",
+  "Du hast es die ganze Zeit gewusst.",
+  "Das würde sogar Magnus gefallen.",
+  "Der Zug verdient zwei Ausrufezeichen!",
+  "Einfach köstlich.",
+  "Fast wie ein Großmeister!",
+  "Den Zug müssen wir uns merken.",
+  "Na, da zeigt jemand, was er kann!"
+ ],
+ "fast": [
+  "Das ging ja fix!",
+  "Spielst du etwa Bullet?",
+  "War das ein Vorauszug?",
+  "Einmal geblinzelt und schon verpasst.",
+  "Blitzschnelle Hände!",
+  "Da kommt die Uhr kaum mit.",
+  "Hui!",
+  "Da hatte wohl jemand einen Kaffee."
+ ],
+ "hint": [
+  "Schau dir die eingekreiste Figur an. Wohin kann sie ziehen?"
+ ],
+ "streak": [
+  "Was für eine Serie!",
+  "Du hast gerade einen Lauf.",
+  "Nicht zu stoppen!",
+  "Drei auf einen Streich!",
+  "Weiter so!",
+  "Kann dich heute überhaupt jemand aufhalten?"
+ ],
+ "lostPiece": [
+  "Autsch, eine Figur weniger.",
+  "He, die Figur brauchte ich noch!",
+  "Das tut weh.",
+  "Na gut, der Köder hat funktioniert. Jetzt schlag zurück!",
+  "Eine Figur weniger. Zeit für einen Trick.",
+  "Atme kurz durch. Wo kannst du einen Gegenangriff starten?"
+ ]
+}

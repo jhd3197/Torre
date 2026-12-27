@@ -1,0 +1,93 @@
+{
+ "title": "Petrosjans Qualitätsopfer",
+ "summary": "Moskau 1966. Der Weltmeister opfert zweimal die Qualität für starke Felder und setzt mit einem Damenopfer den Schlusspunkt.",
+ "unit": "Tigran Petrosjan",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Moskau 1966",
+   "text": "Tigran Petrosjan wurde 1963 Weltmeister und verteidigte 1966 in Moskau seinen Titel gegen Boris Spasski. Berühmt war Petrosjan dafür, den Plänen seiner Gegner zuvorzukommen. Oft gab er einen Turm für eine Leichtfigur her, wenn seine Figuren dadurch bessere Felder bekamen. Das nennt man Qualitätsopfer. Diese Partie zeigt beides und dazu noch ein Damenopfer.",
+   "narration": "Moskau, 1966. Weltmeister Tigran Petrosjan verteidigt seinen Titel gegen Boris Spasski. Achte darauf, wie er für starke Felder seine Türme hergibt."
+  },
+  {
+   "id": "the-game",
+   "title": "Petrosjan – Spasski, Weltmeisterschaft 1966, 10. Partie",
+   "text": "Ein königsindischer Aufbau mit geschlossenem Zentrum. Spasski greift am Königsflügel an, gewinnt einen Turm für einen Läufer und wirkt gefährlich. Petrosjan lässt ihn gewähren. Dafür bekommen seine Springer und sein Läufer die weißen Felder.",
+   "notes": [
+    {
+     "text": "8.d5. Der Bauer schließt das Zentrum und treibt den schwarzen Springer nach a5 an den Brettrand."
+    },
+    {
+     "text": "15.f3. Petrosjan greift den Springer auf g4 an, bevor der Schwierigkeiten machen kann."
+    },
+    {
+     "text": "20...Lh3. Spasski greift den Turm auf f1 an."
+    },
+    {
+     "text": "21.Se3. Petrosjan gibt den Turm her. Dafür besetzt sein Springer ein starkes Feld."
+    },
+    {
+     "text": "21...Lxf1. Spasski gewinnt die Qualität, einen Turm für einen Läufer. Jetzt hat Schwarz aber keinen weißfeldrigen Läufer mehr."
+    },
+    {
+     "text": "23.Lg4. Der Läufer will nach e6, direkt vor den schwarzen König. Dort kann ihn keine schwarze Figur vertreiben."
+    },
+    {
+     "text": "26.Se4. Der Springer zielt auf d6 und f6. Der schwarze Springer auf a5 ist noch immer weit weg."
+    },
+    {
+     "text": "29.Lxf7+. Der Läufer schlägt den Turm. Nach ...Txf7 jagen die weiße Dame und die beiden Springer den König."
+    }
+   ],
+   "narration": "Spasski greift an und gewinnt sogar Material. Petrosjan lässt ihn gewähren, denn er sammelt starke Felder. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Der Springer auf f4 ist die beste schwarze Figur. Petrosjan beseitigt ihn. Das hat seinen Preis.",
+     "hint": "Ein Turm darf ruhig einen Springer schlagen, wenn die gewonnenen Felder mehr wert sind.",
+     "why": "24.Txf4! Petrosjan opfert zum zweiten Mal die Qualität. Nach ...Txf4 25.Le6+ übernehmen der Läufer und die Springer die weißen Felder um den schwarzen König."
+    },
+    {
+     "prompt": "Der Turm hat auf f4 zurückgeschlagen. Gib jetzt Schach.",
+     "hint": "Der Läufer möchte auf das Feld e6.",
+     "why": "25.Le6+. Der Läufer sitzt auf e6 und schneidet dem König den Weg ab. Kein Bauer kann ihn je vertreiben."
+    },
+    {
+     "prompt": "Dein Springer kann einen Bauern mitnehmen und einen gefesselten Turm angreifen.",
+     "hint": "Der Läufer auf e6 fesselt den Turm auf f7 an den König. Greif den Turm ein zweites Mal an.",
+     "why": "27.Sxd6 gewinnt einen Bauern und greift den gefesselten Turm auf f7 ein zweites Mal an. Schwarz kann nicht alles verteidigen."
+    },
+    {
+     "prompt": "Kröne den Angriff mit einem Damenopfer.",
+     "hint": "Ein Schach auf h8 lockt den König in eine Springergabel.",
+     "why": "30.Dh8+! Kxh8 31.Sxf7+ gabelt den König und die Dame auf g5. Spasski gab auf."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Ein Turm für eine Leichtfigur",
+   "question": "Petrosjan gab einen Turm für einen Läufer und dann einen Turm für einen Springer. Was bekam er dafür?",
+   "options": [
+    {
+     "text": "Die volle Kontrolle über die weißen Felder um den schwarzen König",
+     "why": "Genau. Ohne den weißfeldrigen Läufer konnte Schwarz weder den weißen Läufer auf e6 noch die Springer vertreiben."
+    },
+    {
+     "text": "Nichts. Spasski hat einfach gepatzt.",
+     "why": "Spasski nahm das Material ganz bewusst. Petrosjans Figuren waren in dieser Stellung einfach stärker als die Türme."
+    },
+    {
+     "text": "Ein leichteres Endspiel",
+     "why": "Zum Endspiel kam es gar nicht. Die Partie endete mit einem Mattangriff und einem Damenopfer."
+    }
+   ],
+   "narration": "Zwei Qualitätsopfer. Was bekam Petrosjan dafür?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Starke Felder können mehr wert sein als Material",
+   "text": "Auf dem Papier ist ein Turm mehr wert als ein Läufer oder Springer. Ohne offene Linien kann ein Turm aber wenig ausrichten. Ein Läufer oder Springer auf einem unangreifbaren Feld kann dagegen das Brett beherrschen. Petrosjan opferte zweimal die Qualität und hatte trotzdem die stärkeren Figuren.",
+   "narration": "Auf dem Papier ist ein Turm mehr wert. Auf dem Brett kann ein Läufer auf einem Feld, das niemand angreifen kann, stärker sein."
+  }
+ ]
+}

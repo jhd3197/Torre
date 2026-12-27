@@ -1,0 +1,83 @@
+{
+ "title": "Der Fegatello-Angriff",
+ "summary": "Im Zweispringerspiel erlaubt ein naheliegender Schlagzug Weiß, auf f7 einen Springer zu opfern und den schwarzen König ins Freie zu locken.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "knight-to-g5",
+   "title": "Springer nach g5",
+   "text": "Das ist das Zweispringerspiel im Nachzug. Der weiße Springer zieht nach g5 und greift mit dem Läufer f7 an. Am besten antwortet Schwarz mit dem Bauernzug nach d5. Das versperrt dem Läufer die Diagonale. Weiß schlägt den Bauern.",
+   "narration": "Hier siehst du das Zweispringerspiel. Der weiße Springer springt nach g5 und greift zusammen mit dem Läufer f7 an. [move] Schwarz stellt einen Bauern auf d5 dazwischen. [move] Weiß schlägt ihn. [move]"
+  },
+  {
+   "id": "the-wrong-recapture",
+   "title": "Ein naheliegender Fehler",
+   "text": "Mit dem Springer auf d5 zurückzuschlagen liegt nahe, erlaubt aber ein berühmtes Opfer. Der weiße Springer schlägt auf f7 und greift Dame und Turm an. Der schwarze König muss ihn schlagen und kommt dabei heraus. Auch der ruhigere Bauernzug nach d4 ist stark. Doch das Opfer bleibt in Erinnerung.",
+   "narration": "Springer schlägt d5 sieht ganz natürlich aus. [move] Aber jetzt kommt eine wilde Idee. Weiß opfert den Springer auf f7! [move] Der schwarze König muss heraus, um ihn zu schlagen. [move] Jetzt beginnt die Jagd."
+  },
+  {
+   "id": "chase-the-king",
+   "title": "Jag den König",
+   "prompt": "Du hast einen Springer weniger, aber der schwarze König steht offen. Halte den Druck aufrecht.",
+   "afterReply": "Der König deckt d5. Hol einen weiteren Angreifer von der Grundreihe.",
+   "nudge": "Finde die Diagonale zum Springer auf d5.",
+   "hint": "Zieh deine Dame so auf die f-Linie, dass sie auch d5 angreift.",
+   "success": "Nach Dame f3 mit Schach muss der König nach e6, um d5 weiter zu decken. Springer nach c3 greift den schwarzen Springer zum dritten Mal an. Dein Läufer fesselt ihn an den König.",
+   "narration": "Du hast einen Springer geopfert. Jetzt muss jeder Zug sitzen. Gib Schach und greif gleichzeitig den Springer auf d5 an. Hol dann eine weitere Figur zum Angriff dazu."
+  },
+  {
+   "id": "punish-the-retreat",
+   "title": "Wenn der König zurückläuft",
+   "prompt": "Schwarz ist nach e8 zurückgelaufen, statt d5 zu decken. Schlag zu.",
+   "hint": "Welche schwarze Figur hat ihren Verteidiger verloren, als der König zurückging?",
+   "success": "Mit Läufer schlägt d5 gewinnst du den Springer zurück. Dein Läufer zielt wieder auf f7. Du hast einen Bauern mehr, Schwarz kann nicht mehr rochieren und dein Angriff geht weiter.",
+   "narration": "Schwarz hat versucht, den König nach Hause zu retten. Aber nur der König hat den Springer in der Mitte gedeckt. Nutze das aus!"
+  },
+  {
+   "id": "the-safe-way",
+   "title": "So bleibt Schwarz sicher",
+   "text": "Schwarz muss gar nicht zurückschlagen. Springer nach a5 greift den Läufer auf c4 an. Nach Läufer b5 mit Schach, Bauer c6, Bauer schlägt c6 und Bauer schlägt c6 hat Schwarz einen Bauern weniger, entwickelt sich aber schnell und jagt die weißen Figuren. Das ist die sichere Wahl für Schwarz.",
+   "narration": "So geht Schwarz auf Nummer sicher. Statt den Bauern zu schlagen, springt der Springer nach a5 und greift den Läufer an. [move] Läufer nach b5, Schach. [move] Ein Bauer blockt auf c6. [move] Weiß schlägt. [move] Schwarz schlägt zurück. [move] Für den Bauern bekommt Schwarz eine schnelle Entwicklung."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Schlag den Bauern auf d5. Falls Schwarz nicht mit dem Springer zurückschlägt, finde die passende Antwort.",
+   "afterReply": "Der Springer auf a5 greift deinen Läufer an. Kann der Läufer mit Schach ausweichen?",
+   "nudge": "Schlag zuerst. Such dann einen Zug mit Tempo, etwa ein Schach oder einen Angriff auf eine Figur.",
+   "hint": "Springt der Springer nach a5, rettet ein Schach auf b5 deinen Läufer. Springt er nach d4, vertreib ihn mit dem c-Bauern.",
+   "success": "Schwarz spielt sicher und zieht den Springer nach a5. Gib auf b5 Schach, schlag auf c6 und zieh den Läufer nach e2 zurück. Du behältst einen Mehrbauern. Schwarz entwickelt sich dafür schnell. Bring auch deine Figuren ins Spiel und rochiere.",
+   "branches": [
+    {
+     "afterReply": "Der Springer steht jetzt auf d4. Welcher Bauer kann ihn vertreiben?",
+     "success": "Springer nach d4 ist eine trickreiche Verteidigung. Mit dem Bauernzug nach c3 vertreibst du ihn sofort, bevor er Ärger macht. Auch der Bauernvorstoß nach d6 ist gut."
+    },
+    {
+     "afterReply": "Der Springer auf a5 greift deinen Läufer an. Kann der Läufer mit Schach ausweichen?",
+     "success": "Schwarz hat den Läufer dazwischengestellt. Dame nach e2 deckt deinen Läufer auf b5 und greift den Bauern auf e5 an. Behalte den Mehrbauern und entwickle deine Figuren weiter."
+    }
+   ],
+   "narration": "Schlag den Bauern auf d5. Schau dann, wohin der schwarze Springer zieht, bevor du dich entscheidest."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Weiß hat auf d5 geschlagen. Wie vermeidet Schwarz jetzt die Gefahr?",
+   "options": [
+    {
+     "text": "Springer schlägt d5",
+     "why": "Genau dieser Zug erlaubt das berühmte Springeropfer auf f7."
+    },
+    {
+     "text": "Springer nach a5",
+     "why": "Genau. Der Springer greift den Läufer an, und der König bleibt in Sicherheit. Schwarz gibt einen Bauern für schnelle Entwicklung."
+    },
+    {
+     "text": "Läufer nach c5",
+     "why": "Das übersieht die Drohung auf f7. Weiß schlägt einfach auf f7 und gabelt Dame und Turm."
+    }
+   ],
+   "narration": "Letzte Frage. Weiß hat gerade auf d5 geschlagen. Welcher Zug hält den schwarzen König in Sicherheit? Denk an den Springersprung, der den Läufer angreift."
+  }
+ ]
+}

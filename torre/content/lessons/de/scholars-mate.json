@@ -1,0 +1,63 @@
+{
+ "title": "Das Schäfermatt",
+ "summary": "Fast jeder Anfänger begegnet diesem Matt in vier Zügen. So funktioniert es, und so wehrst du es mit einfachen Zügen ab.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "aim-at-f7",
+   "title": "Das Ziel f7",
+   "text": "Das Schäfermatt ist die häufigste Falle unter Anfängern. Weiß zieht die Dame nach h5 und den Läufer nach c4. Beide zielen auf f7. Nur der schwarze König selbst deckt das Feld neben ihm. Spiel die Züge durch und schau, wie Schwarz einen Springer entwickelt, dabei die Drohung übersieht und in vier Zügen verliert.",
+   "narration": "Kennst du die berühmteste Falle im Schach? Die weiße Dame zieht nach h5. [move] Schwarz entwickelt einen Springer. [move] Der Läufer kommt nach c4. [move] Jetzt zielen beide auf ein einziges schwaches Feld, auf f7. Schwarz merkt nichts und entwickelt den zweiten Springer. [move] Dame schlägt f7. Schachmatt! [move]"
+  },
+  {
+   "id": "spot-the-mate",
+   "title": "Aus Sicht von Weiß",
+   "prompt": "Schwarz hat gerade den Springer nach f6 gezogen. Wie setzt Weiß matt?",
+   "hint": "Zähle die weißen Figuren, die f7 angreifen, und die schwarzen, die es decken.",
+   "success": "Dame schlägt f7 ist matt. Der Läufer auf c4 deckt die Dame. Der König kann sie also nicht schlagen, und alle Fluchtfelder sind versperrt.",
+   "narration": "Bevor wir uns verteidigen, schauen wir uns die Falle mit Weiß an. Schwarz hat gerade den Springer nach f6 gezogen und f7 vergessen. Findest du das Matt?"
+  },
+  {
+   "id": "stop-the-mate",
+   "title": "Wehr die Drohung ab",
+   "prompt": "Du spielst Schwarz. Verhindere das Matt auf f7.",
+   "hint": "Versperr der Dame den Weg nach f7 oder deck f7 mit einer weiteren Figur.",
+   "success": "Der Bauer auf g6 blockiert die Diagonale der Dame und greift sie an. Weiß verliert Zeit, weil die Dame erneut ziehen muss. Auch Dame nach e7 geht. Sie deckt f7 und den e-Bauern.",
+   "narration": "Jetzt hast du Schwarz. Dame und Läufer zielen beide auf f7. Springer nach f6 hilft hier nicht, denn dort steht der Springer niemandem im Weg. Welcher Zug verhindert das Matt wirklich?"
+  },
+  {
+   "id": "the-knight-blocks",
+   "title": "Die Dame kommt zurück",
+   "text": "Von h5 vertrieben, zieht die weiße Dame oft nach f3 und zielt wieder auf f7. Jetzt ist Springer nach f6 ideal. Er steht auf der f-Linie genau zwischen der Dame und f7. Zugleich entwickelst du eine Figur Richtung Zentrum.",
+   "narration": "Oft geht die weiße Dame nach f3 zurück und zielt wieder auf f7. [move] Diesmal ist Springer nach f6 genau richtig. [move] Du versperrst der Dame den Weg und entwickelst zugleich eine Figur."
+  },
+  {
+   "id": "punish-the-queen",
+   "title": "Nutze die Ausflüge der Dame",
+   "prompt": "Die weiße Dame zieht schon zum dritten Mal und zielt wieder auf f7. Nutze die verlorene Zeit aus.",
+   "hint": "Einer deiner Springer kann ins Zentrum springen und dort die Dame und einen Bauern neben dem weißen König angreifen.",
+   "success": "Springer nach d4 greift die Dame an und droht mit Springer schlägt c2 Schach. Das wäre eine Gabel gegen König und Turm auf a1. Nach drei Damenzügen muss Weiß jetzt alles gleichzeitig verteidigen.",
+   "narration": "Die weiße Dame hat schon dreimal gezogen, während die anderen Figuren noch zu Hause stehen. Nutze das aus! Ein Springersprung greift die Dame an und droht mit einer bösen Gabel."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum ist Springer nach f6 gegen die Dame auf h5 und den Läufer auf c4 ein grober Fehler, obwohl der Zug gegen die Dame auf f3 so gut war?",
+   "options": [
+    {
+     "text": "Der Springer auf f6 steht nicht zwischen h5 und f7. Das Matt geht also immer noch.",
+     "why": "Genau. Die Dame erreicht f7 über die Diagonale durch g6. Der Springer auf f6 steht ihr dort nicht im Weg. Gegen die Dame auf f3 versperrt er die f-Linie."
+    },
+    {
+     "text": "Springer sollten in der Eröffnung nie nach f6 ziehen.",
+     "why": "Springer nach f6 ist einer der besten Entwicklungszüge. Hier ist er nur falsch, weil er die Mattdrohung ignoriert."
+    },
+    {
+     "text": "Der Läufer kann den Springer auf f6 schlagen.",
+     "why": "Der Läufer auf c4 erreicht f6 gar nicht. Die Gefahr ist das Matt auf f7, nicht der Springer."
+    }
+   ],
+   "narration": "Letzte Frage. Springer nach f6 ist einmal ein prima Zug und einmal ein grober Fehler. Warum? Überleg dir, welchen Weg der Springer wirklich versperrt."
+  }
+ ]
+}

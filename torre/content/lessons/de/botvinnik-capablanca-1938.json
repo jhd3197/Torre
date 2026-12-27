@@ -1,0 +1,98 @@
+{
+ "title": "Botwinniks Läuferopfer",
+ "summary": "Amsterdam 1938. Gegen Capablanca treibt Botwinnik einen Zentrumsbauern bis nach e7 und opfert für dessen Umwandlung einen Läufer.",
+ "unit": "Michail Botwinnik",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "AVRO 1938",
+   "text": "1938 veranstaltet eine niederländische Rundfunkgesellschaft das AVRO-Turnier mit acht der weltbesten Spieler. Michail Botwinnik, der junge sowjetische Meister und spätere Weltmeister, trifft auf José Raúl Capablanca, den Weltmeister der 1920er-Jahre. Bis heute ist die Partie ein Lehrstück dafür, wie ein Bauernzentrum ins Rollen kommt.",
+   "narration": "Amsterdam, 1938. Michail Botwinnik, der spätere Weltmeister, gegen José Raúl Capablanca, den früheren Weltmeister. Achte auf den Vormarsch der weißen Bauern."
+  },
+  {
+   "id": "the-game",
+   "title": "Botwinnik – Capablanca, AVRO 1938",
+   "text": "Weiß nimmt für ein starkes Zentrum Doppelbauern auf der c-Linie in Kauf. Capablanca gewinnt am Damenflügel Raum und sogar einen Bauern. Botwinnik lässt ihn gewähren und rückt im Zentrum vor.",
+   "notes": [
+    {
+     "text": "6.bxc3. Weiß hat Doppelbauern, aber auch ein breites Bauernzentrum und das Läuferpaar."
+    },
+    {
+     "text": "14...c4. Capablanca verriegelt den Damenflügel. Dort werden seine Figuren auf Beutezug gehen."
+    },
+    {
+     "text": "18...Sb3. Der Springer dringt tief ins weiße Lager ein, weit weg vom eigenen König."
+    },
+    {
+     "text": "19...Dxa4. Capablanca gewinnt einen Bauern. Botwinnik hat ein anderes Ziel. Seine Zentrumsbauern kommen ins Rollen."
+    },
+    {
+     "text": "20.e5. Der Bauer vertreibt den Springer vom Königsflügel."
+    },
+    {
+     "text": "27.fxe6. Ein Freibauer auf e6, zwei Schritte vor der Umwandlung."
+    },
+    {
+     "text": "30...Dxa3. Die Dame hat den Läufer geschlagen und dabei e7 verlassen. Der Bauer hat freie Bahn."
+    },
+    {
+     "text": "41.Kh5. Der König läuft nach vorn und die Schachgebote gehen aus. Capablanca gab auf."
+    }
+   ],
+   "narration": "Capablanca spielt am Damenflügel. Botwinnik schiebt seine Zentrumsbauern auf den König zu. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Öffne Linien vor dem schwarzen König.",
+     "hint": "Dein f-Bauer kann vorrücken und g6 angreifen.",
+     "why": "24.f5 reißt den Königsflügel auf. Bald wird der Bauer e6 erreichen und zum Freibauern werden."
+    },
+    {
+     "prompt": "Der schwarze Turm kontrolliert die e-Linie. Mach sie ihm streitig.",
+     "hint": "Stell deinen Turm vor den schwarzen Turm, auf ein Feld, auf dem ein Bauer zurückschlagen kann.",
+     "why": "26.Te6! Botwinnik bietet einen Turmtausch auf einem Feld an, auf dem der Bauer von f5 zurückschlagen kann. Nach ...Txe6 fxe6 hat Weiß einen Freibauern auf e6."
+    },
+    {
+     "prompt": "Die schwarze Dame auf e7 blockiert deinen Bauern. Wie kannst du sie vertreiben?",
+     "hint": "Ein Läufer auf a3 würde e7 angreifen. Steht er dort sicher? Das braucht er gar nicht.",
+     "why": "30.La3!! Botwinnik bietet den Läufer an. Schlägt die Dame ihn, verlässt sie e7 und der Bauer kann laufen. Lehnt sie ab, erobert Weiß ihren Platz trotzdem."
+    },
+    {
+     "prompt": "Die Dame hat auf a3 geschlagen. Beseitige jetzt den Springer, der e8 deckt.",
+     "hint": "Ein Springerschach auf h5 würde den Bauern von g6 weglocken.",
+     "why": "31.Sh5+! gxh5 32.Dg5+ Kf8 33.Dxf6+. Der Springer auf f6, der e8 gedeckt hat, ist weg. Jetzt hält nichts mehr den e-Bauern auf."
+    },
+    {
+     "prompt": "Deine Dame steht auf f6. Nutze die Stärke deines Bauern.",
+     "hint": "Die Dame deckt e7 und e8.",
+     "why": "34.e7. Dem Bauern fehlt nur noch ein Schritt zur Dame. Schwarz bleiben nur Schachgebote und Botwinniks König läuft ihnen davon."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Das Läuferopfer",
+   "question": "Warum war 30.La3 so stark?",
+   "options": [
+    {
+     "text": "Der Zug lockte die schwarze Dame von e7 weg, dem Feld vor dem Freibauern",
+     "why": "Genau. Das nennt man Ablenkung. Ein Verteidiger wird von dem Feld weggelockt, das er deckt."
+    },
+    {
+     "text": "Der Zug griff den schwarzen König an",
+     "why": "Der Läufer auf a3 zielte auf die Dame auf e7. Den König griff er nicht an."
+    },
+    {
+     "text": "Der Zug schützte den weißen König",
+     "why": "Die Verteidigung spielte hier keine Rolle. Es war ein Angriffsopfer."
+    }
+   ],
+   "narration": "Was hat das Läuferopfer wirklich bewirkt?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Beseitige die Blockadefigur",
+   "text": "Ein Freibauer ist nur gefährlich, wenn er ziehen kann. Die schwarze Dame blockierte Botwinniks Bauern auf e6. Also gab er einen Läufer her, um sie wegzulocken, und einen Springer, um den Verteidiger von e8 zu beseitigen. Blockiert eine einzelne Figur deinen Freibauern, such nach einer Möglichkeit, sie abzulenken.",
+   "narration": "Blockiert eine einzelne Figur deinen Freibauern, such einen Weg, sie wegzulocken. Botwinnik hat dafür einen Läufer geopfert."
+  }
+ ]
+}

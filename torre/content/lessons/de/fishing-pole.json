@@ -1,0 +1,64 @@
+{
+ "title": "Die Angelrutenfalle",
+ "summary": "In der Spanischen Partie bietet Schwarz auf g4 einen Springer als Köder an. Beißt Weiß an, öffnet sich die h-Linie und die Dame setzt auf h2 matt.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "cast-the-line",
+   "title": "Wirf die Angel aus",
+   "text": "Weiß hat in der Spanischen Partie rochiert. Der schwarze Springer zieht nach g4. Für die Entwicklung ist das kein guter Zug. Als Weiß ihn mit dem Bauernzug nach h3 angreift, lässt Schwarz ihn stehen und spielt den Bauern nach h5. Der Springer ist der Köder, der h-Bauer die Angelschnur.",
+   "narration": "Diese Falle heißt Angelrutenfalle. Der schwarze Springer springt als Köder nach g4. [move] Weiß greift ihn an. [move] Schwarz zieht den Springer aber nicht zurück. Stattdessen rückt der h-Bauer vor. [move]"
+  },
+  {
+   "id": "open-the-h-file",
+   "title": "Öffne die Linie",
+   "prompt": "Weiß hat angebissen. Schlag zurück.",
+   "hint": "Dein h-Bauer kann schlagen. Dabei macht er die Bahn für deinen Turm frei.",
+   "success": "Bauer schlägt g4 öffnet die h-Linie für deinen Turm auf h8 und greift den Springer auf f3 an. Plötzlich zielt dein Turm direkt auf den weißen König.",
+   "narration": "Weiß hat angebissen und deinen Springer geschlagen. Schlag jetzt mit dem h-Bauern zurück. Schau mal, welcher Weg sich für deinen Turm öffnet."
+  },
+  {
+   "id": "reel-it-in",
+   "title": "Hol die Angel ein",
+   "prompt": "Der weiße Springer ist nach e1 geflohen. Hol die Dame dazu und setze matt.",
+   "hint": "Deine Dame erreicht die offene h-Linie in einem Zug. Dann kann ein Bauer dem König die Flucht abschneiden.",
+   "success": "Dame nach h4 verdoppelt Dame und Turm auf der h-Linie. Nach dem Bauernzug nach f3 schneidet dein Bauer auf g3 dem König den Weg ab. Dame nach h2 ist matt. Auch Springer nach h2 statt e1 hilft nicht. Dame nach h4 gewinnt trotzdem.",
+   "narration": "Der weiße Springer ist nach e1 geflohen. Jetzt gehört dir die h-Linie. Bring die Dame herüber und beende die Partie."
+  },
+  {
+   "id": "if-white-says-no",
+   "title": "Wenn Weiß nicht anbeißt",
+   "text": "Die Falle funktioniert nur, wenn Weiß zugreift. Wer vorsichtig spielt, setzt die Entwicklung fort, etwa mit dem Bauernzug nach c3. Der schwarze Springer steht dann auf g4 im Abseits und hat Zeit verloren. Schachprogramme sehen Weiß klar im Vorteil. In Blitzpartien macht die Falle Spaß, bleibt aber riskant.",
+   "narration": "Mal ehrlich. Wenn Weiß den Köder liegen lässt und einfach den Bauern nach c3 zieht, [move] steht der schwarze Springer im Abseits und Weiß klar besser. Ein lustiger Trick, aber eine riskante Eröffnung."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Weiß nimmt den Köder nicht und greift mit dem Bauernzug nach d4 im Zentrum an. Warte nicht auf den Schlag gegen deinen Springer. Finde eine solide Antwort.",
+   "nudge": "Dein Bauer auf e5 ist angegriffen. Kümmere dich zuerst um das Zentrum.",
+   "hint": "Schlag mit deinem e-Bauern auf d4 oder stütze das Zentrum mit dem Bauernzug nach d6.",
+   "success": "Bauer schlägt d4 öffnet das Zentrum, bevor Weiß es nutzen kann. Ebenso gut hält der Bauernzug nach d6 das Zentrum. Weiß steht noch etwas besser. Bring deinen Springer von g4 wieder ins Spiel und rochiere bald.",
+   "narration": "Was tun, wenn Weiß nicht anbeißt? Weiß lässt deinen Springer stehen und greift mit einem Bauern das Zentrum an. Antworte ebenfalls im Zentrum. Schluss mit Angeln!"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum geht der Schlag gegen den Springer auf g4 für Weiß nach hinten los?",
+   "options": [
+    {
+     "text": "Die h-Linie öffnet sich, und der schwarze Turm und die Dame greifen darüber den König an.",
+     "why": "Genau. Beim Zurückschlagen verschwindet der weiße h-Bauer, der den König geschützt hat. Jetzt ist der Weg nach h2 frei."
+    },
+    {
+     "text": "Der Springer war gedeckt, deshalb verliert Weiß sofort Material.",
+     "why": "Zunächst gewinnt Weiß den Springer. Die Gefahr ist der anschließende Angriff."
+    },
+    {
+     "text": "Schwarz kann dadurch lang rochieren.",
+     "why": "Die Rochade spielt hier keine Rolle. Gefährlich ist die offene h-Linie."
+    }
+   ],
+   "narration": "Letzte Frage. Warum sollte Weiß den Springer lieber stehen lassen? Denk daran, welche Linie sich öffnet."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "title": "Das Hakenmatt",
+ "summary": "Turm, Springer und Bauer bilden eine Kette. Der Bauer deckt den Springer, der Springer deckt den Turm und der Turm setzt matt.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "the-chain",
+   "title": "Eine Deckungskette",
+   "text": "Schau dir die Kette an. Der Bauer auf b5 deckt den Springer auf c6. Der Springer deckt d8 und e7. Gibt der Turm von d8 aus Schach, kann der König ihn weder schlagen noch nach e7 ausweichen. Der eigene Bauer auf f7 blockiert das letzte Feld. So setzen drei weiße Steine gemeinsam matt, einer deckt den nächsten.",
+   "narration": "Bei diesem Matt kommt es aufs Zusammenspiel an. Der Bauer deckt den Springer. Der Springer deckt das Zielfeld des Turms und das Feld vor dem König. Den Rest erledigt der schwarze Bauer auf f7. Jetzt fehlt nur noch ein Turmzug zum Hakenmatt."
+  },
+  {
+   "id": "set-the-hook",
+   "title": "Setz den Haken",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Die d-Linie ist bis zur Grundreihe frei.",
+   "success": "Turm nach d8 ist matt. Der Springer deckt den Turm und das Feld e7, der Turm deckt d7 und f8. Der Bauer auf f7 versperrt dem König den Weg.",
+   "narration": "Du bist dran. Zieh deinen Turm auf der offenen d-Linie ganz nach oben. Der Springer deckt ihn und der Bauer deckt den Springer. Schachmatt."
+  },
+  {
+   "id": "lure-the-rook",
+   "title": "Lenke den Verteidiger nach d8",
+   "prompt": "Schwarz droht dir mit einem Grundreihenmatt, aber du bist am Zug. Matt in zwei Zügen.",
+   "hint": "Gib mit der Dame auf der achten Reihe Schach. Schwarz kann nur auf eine Art dazwischenziehen und öffnet dir damit die d-Linie.",
+   "success": "Gegen das Damenschach von a8 hilft nur Turm nach d8. Dort schlägt dein Turm zu, gedeckt vom Springer auf c6. Das ist das Hakenmatt.",
+   "narration": "Vorsicht, der schwarze Turm droht auf d1 zu schlagen und mattzusetzen! Aber du bist am Zug. Gib mit der Dame von a8 aus Schach. Schwarz muss den Turm auf d8 dazwischenstellen und öffnet damit die d-Linie. Dein Turm schlägt auf d8 und gibt das Hakenmatt."
+  },
+  {
+   "id": "weak-link",
+   "title": "Das schwache Glied",
+   "question": "Vor dem Matt zieht der schwarze Bauer von f7 nach f6. Was ändert sich für den Zug Turm nach d8?",
+   "options": [
+    {
+     "text": "Es ist kein Matt mehr, weil der König nach f7 ausweichen kann",
+     "why": "Nur der eigene Bauer hat das Feld f7 blockiert. Sobald er wegzieht, hat der König ein Fluchtfeld."
+    },
+    {
+     "text": "Es bleibt matt, weil der Springer f7 deckt",
+     "why": "Ein Springer auf c6 erreicht f7 nicht. Er deckt d8, e7, b8, a7 und weitere Felder weiter unten auf dem Brett."
+    },
+    {
+     "text": "Schwarz kann den Turm auf d8 schlagen",
+     "why": "Der Springer deckt d8 immer noch. Deshalb kann der König den Turm nicht schlagen."
+    }
+   ],
+   "narration": "Eine letzte Frage. Für das Hakenmatt brauchen wir den schwarzen Bauern auf f7. Was passiert, wenn er vorher wegzieht? Wenn du das weißt, hast du das ganze Mattbild verstanden. Toll gemacht!"
+  }
+ ]
+}

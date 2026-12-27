@@ -1,0 +1,98 @@
+{
+ "title": "Tal gibt seine Dame her",
+ "summary": "Warna 1962. Tal lässt seine Dame fangen und gewinnt mit den Figuren, die er dafür bekommt.",
+ "unit": "Michail Tal",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Warna 1962",
+   "text": "1962 ist Michail Tal bereits ehemaliger Weltmeister und jeder kennt seinen Stil. Erst opfern, dann darf der Gegner beweisen, dass das Opfer falsch war. Bei der Schacholympiade im bulgarischen Warna trifft er auf den deutschen Meister Hans-Joachim Hecht. In dieser Partie führt Tal seine Dame absichtlich in eine Falle. Drück auf „Abspielen“ und finde seine Züge.",
+   "narration": "Warna, 1962. Michail Tal gegen Hans-Joachim Hecht. Schau genau hin, denn Tal wird seine Dame gleich absichtlich fangen lassen."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Hecht, Schacholympiade Warna 1962",
+   "text": "Weiß bekommt früh Doppelbauern, dafür aber ein starkes Zentrum. Dann zieht Tal seine Dame nach a4, wo sie gefangen werden kann. Das stört ihn wenig. Er achtet vor allem auf aktive Figuren und offene Linien.",
+   "notes": [
+    {
+     "text": "8.bxc3. Weiß hat Doppelbauern auf der c-Linie, aber auch ein mächtiges Bauernzentrum."
+    },
+    {
+     "text": "15.Da4+. Die Dame kommt mit Schach ins Spiel. Auf a4 droht ihr Gefahr."
+    },
+    {
+     "text": "17.Sc4. Der Springer will nach d6. Tal lässt zu, dass sein Läufer auf h4 geschlagen werden kann."
+    },
+    {
+     "text": "18...b5. Hecht fängt die Dame. Sie hat kein sicheres Feld mehr."
+    },
+    {
+     "text": "19...bxa4. Die Dame ist weg. Dafür hat Tal einen Springer und einen brandgefährlichen Bauern auf f6."
+    },
+    {
+     "text": "21.Lf5. Der Läufer greift die schwarze Dame auf e6 an. Hecht schlägt erst noch den Läufer auf h4."
+    },
+    {
+     "text": "26.Lxa6. Die Verwicklungen sind vorbei. Das Material ist ungefähr ausgeglichen, aber Tal hat die aktiveren Figuren."
+    },
+    {
+     "text": "49.Tg5. Nach einem langen Endspiel setzt sich Tals größere Aktivität durch. Schwarz gab auf."
+    }
+   ],
+   "narration": "Tal zieht seine Dame an den Brettrand, wo sie gefangen werden kann. Das weiß er ganz genau. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Der Läufer auf h4 ist angegriffen und ...b5 würde die Dame fangen. Was spielt Tal?",
+     "hint": "Lass beide stehen. Greif den Springer auf f6 mit einem Bauern an.",
+     "why": "18.e5! Gewinnt ...b5 die Dame, reißt exf6 den schwarzen Königsflügel auf und der Bauer macht sich auf den Weg nach g7. Auch Lg3 hätte den Läufer gut gerettet, aber Tal suchte den Kampf."
+    },
+    {
+     "prompt": "Die Dame ist weg. Mit welchem Schlagzug hältst du Schwarz auf Trab?",
+     "hint": "Dein Bauer auf f6 kann auf g7 schlagen. Schau auch auf den Turm auf h8.",
+     "why": "20.fxg7 greift den Turm auf h8 an. Dem Bauern fehlt nur noch ein Schritt zur Dame. Schwarz muss einen Zug für ...Tg8 aufwenden."
+    },
+    {
+     "prompt": "Schwarz hat gerade deinen Läufer auf h4 geschlagen. Dein Läufer auf f5 hat ein wertvolles Ziel.",
+     "hint": "Was steht auf e6?",
+     "why": "Mit 22.Lxe6 schlägt Tal die Dame zurück. Der Tausch hat sich für ihn gelohnt, denn der Bauer auf g7 lebt noch."
+    },
+    {
+     "prompt": "Der Läufer auf a6 greift deinen Springer auf c4 an. Antworte mit Schach.",
+     "hint": "Der Springer kann auf ein Feld in der Nähe des schwarzen Königs springen.",
+     "why": "23.Sd6+ bringt den Springer mit Schach aus der Gefahr. Schwarz bekommt keine Zeit, die ungedeckten weißen Figuren einzusammeln."
+    },
+    {
+     "prompt": "Der schwarze König greift den Springer auf d6 an und der Läufer zielt auf deinen Turm auf f1. Ein ruhiger Zug löst beide Probleme.",
+     "hint": "Blockiere die Diagonale a6–f1 und greife zugleich den Läufer an.",
+     "why": "24.Lc4! Der Läufer verlässt e6, blockiert die Diagonale nach f1 und bietet sich dem Läufer auf a6 zum Tausch an. Bald darauf tauscht Tal in ein Endspiel ab, in dem seine Figuren besser stehen."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Warum hat das funktioniert?",
+   "question": "Tal ließ seine Dame auf a4 fangen. Warum war das keine Katastrophe?",
+   "options": [
+    {
+     "text": "Er bekam dafür einen Springer, einen Bauern auf g7 und einen Angriff, mit dem er die Dame zurückgewann",
+     "why": "Genau. Schwarz brauchte jeden Zug, um Drohungen abzuwehren. Bald gewann Tal auf e6 die Dame zurück."
+    },
+    {
+     "text": "Hecht merkte nicht, dass er die Dame schlagen konnte",
+     "why": "Er merkte es und schlug sie im 19. Zug. Es half ihm nur nichts."
+    },
+    {
+     "text": "Damen sind weniger wert als Läufer",
+     "why": "Eine Dame ist ungefähr neun Bauern wert. Tal gewann sie durch eine taktische Kombination zurück."
+    }
+   ],
+   "narration": "Tal verlor seine Dame und gewann trotzdem. Warum?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Betrachte die ganze Stellung",
+   "text": "Tal fragte sich, was seine Figuren leisten konnten. Die reine Punktzahl war für ihn zweitrangig. Nach dem Verlust der Dame schufen der Bauer auf g7, der Springer und die Läufer mit jedem Zug neue Drohungen. Bald hatte Tal die Dame zurückgewonnen. Ein Opfer lohnt sich, wenn die Drohungen mehr wiegen als das geopferte Material.",
+   "narration": "Ein Opfer lohnt sich, wenn deine Drohungen stärker wiegen als das Material, das du hergibst. Tal zählte vor allem die Drohungen."
+  }
+ ]
+}

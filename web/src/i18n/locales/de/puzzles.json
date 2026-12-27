@@ -1,0 +1,193 @@
+{
+ "personalFresh": "{{total}} neu · {{missed}} verpasst",
+ "reviewKeys": "Mit ← und → kannst du die Variante nachspielen",
+ "page": {
+  "label": "Aufgaben"
+ },
+ "groups": {
+  "yours": "Deine Partien",
+  "checkmates": "Mattbilder",
+  "tactics": "Taktik",
+  "endgames": "Endspiele"
+ },
+ "titles": {
+  "mixed": "Gewertete Aufgaben",
+  "missed": "Aufgaben zum Wiederholen",
+  "fallback": "Aufgaben",
+  "weak": "Schwachstellen",
+  "streak": "Aufgabenserie",
+  "storm": "Aufgabensprint"
+ },
+ "overview": {
+  "tryAgain": "Noch mal versuchen",
+  "loading": "Aufgaben werden geladen …",
+  "notInstalled": "Es sind keine Aufgaben installiert. Führe <code>python import_puzzles.py</code> aus, um sie aus der Lichess-Datenbank zu erstellen.",
+  "ratingLabel": "Aufgabenwertung",
+  "provisional": "Vorläufig · löse ein paar Aufgaben, um dein Niveau zu bestimmen",
+  "solveRated": "Gewertete Aufgaben lösen",
+  "recentTitle": "Letzte Versuche",
+  "problems_one": "{{count}} Aufgabe konnte nicht geladen werden",
+  "problems_other": "{{count}} Aufgaben konnten nicht geladen werden",
+  "ratedCount_one": "{{count}} gewertet",
+  "ratedCount_other": "{{count}} gewertet",
+  "week": "{{delta}} diese Woche",
+  "firstTry": "auf Anhieb",
+  "avgSolve": "Ø Lösungszeit",
+  "modesLabel": "Trainingsarten",
+  "solveRatedSub": "Aus allen Themen, passend zur Wertung {{rating}}",
+  "retry": "Wiederholen",
+  "retryDue_one": "{{count}} fällig",
+  "retryDue_other": "{{count}} fällig",
+  "retryNone": "Nichts fällig",
+  "streakSub": "Rekord {{best}}",
+  "streakNew": "Ein Fehler beendet die Serie",
+  "stormSub": "3 Min. · Rekord {{best}}",
+  "stormNew": "So viele wie möglich in 3 Minuten",
+  "showRules": "So funktioniert die Wertung",
+  "hideRules": "Wertung ausblenden",
+  "rules": {
+   "firstTitle": "Der erste Versuch zählt",
+   "firstText": "Nur dein erster Versuch bei einer Aufgabe beeinflusst deine Wertung, egal in welchem Thema. Schwierige Aufgaben bringen mehr Punkte. Für schnelle, fehlerfreie Lösungen gibt es einen Bonus.",
+   "helpTitle": "Hilfe kostet Punkte",
+   "helpText": "Nach einem falschen Zug oder einem Tipp bekommst du noch Teilpunkte. Bei zwei falschen Zügen oder wenn du dir die Lösung anzeigen lässt, gilt die Aufgabe als verpasst.",
+   "missTitle": "Verpasste Aufgaben kommen wieder",
+   "missText": "Eine verpasste Aufgabe erscheint nach ein paar Minuten unter „Wiederholen“, dann nach Tagen und später nach Wochen, bis du sie fehlerfrei löst.",
+   "runsTitle": "Serie und Sprint bleiben ungewertet",
+   "runsText": "Beide haben keinen Einfluss auf deine Wertung. Nur dein Rekord wird gespeichert."
+  },
+  "filterLabel": "Themen anzeigen",
+  "filterAll": "Alle Themen",
+  "filterStarted": "Angefangen",
+  "filterNew": "Noch nicht angefangen",
+  "search": "Thema suchen …",
+  "searchLabel": "Thema suchen",
+  "themeCount_one": "{{count}} Thema",
+  "themeCount_other": "{{count}} Themen",
+  "themesShown": "{{shown}} von {{total}} Themen",
+  "noMatch": "Kein passendes Thema. Versuch ein anderes Wort oder zeig alle an.",
+  "recentSummary": "{{solved}} gelöst · {{missed}} verpasst"
+ },
+ "trend": {
+  "label": "Deine Wertung in den letzten {{count}} gewerteten Aufgaben ging von {{from}} auf {{to}}"
+ },
+ "themeCard": {
+  "status": "{{tried}} versucht · {{percent}} % auf Anhieb",
+  "statusWithMissed": "{{tried}} versucht · {{percent}} % auf Anhieb · {{missed}} verpasst",
+  "start": "Start",
+  "meta": "{{count}} Aufgaben · {{low}}–{{high}}",
+  "notStarted": "Noch nicht angefangen",
+  "continue": "Weiter"
+ },
+ "attempt": {
+  "hint": "Tipp",
+  "solutionShown": "Lösung angezeigt",
+  "solved": "Gelöst",
+  "missed": "Verpasst",
+  "puzzle": "Aufgabe",
+  "tried": "{{moves}} versucht",
+  "seconds": "{{seconds}} s",
+  "unrated": "ungewertet"
+ },
+ "stream": {
+  "allPuzzles": "Alle Aufgaben",
+  "ratedPuzzles": "Gewertete Aufgaben",
+  "emptyMissedTitle": "Nichts mehr zu wiederholen",
+  "emptyMissedBody": "Alle verpassten Aufgaben hast du inzwischen fehlerfrei gelöst.",
+  "emptyAllTitle": "Du hast hier jede Aufgabe ausprobiert",
+  "emptyAllBody": "Wähle ein anderes Thema oder wiederhole die verpassten Aufgaben.",
+  "loading": "Aufgabe wird geladen …",
+  "yourRating": "Deine Wertung {{rating}}"
+ },
+ "coach": {
+  "recovered": [
+   "Beim zweiten Anlauf hast du’s geschafft. Klappt es noch mal?"
+  ],
+  "assisted": [
+   "Mit einem Tipp hast du die Aufgabe gelöst. Versuch es jetzt noch mal allein."
+  ],
+  "missed": [
+   "Diesmal hat es nicht geklappt. Schau noch mal hin, dann bleibt es hängen.",
+   "Fast. Schau dir die Lösung noch einmal an."
+  ]
+ },
+ "toasts": {
+  "awardUnlocked": "„{{title}}“ freigeschaltet",
+  "tierReached": "„{{title}}“ hat Stufe {{tier}} erreicht"
+ },
+ "solver": {
+  "checking": "Dein Ergebnis wird geprüft …",
+  "unsaved": "Du hast die Variante zu Ende gespielt. Dein Ergebnis konnte nicht gespeichert werden.",
+  "revisit": "Eine frühere Aufgabe wiederholen",
+  "spaced": "Diese Stellung hattest du vor zwei Aufgaben. Schaffst du sie jetzt ohne Hilfe?",
+  "whiteToMove": "Weiß am Zug.",
+  "blackToMove": "Schwarz am Zug.",
+  "watchOpponent": "Achte auf den gegnerischen Zug …",
+  "findBest": "Finde den besten Zug.",
+  "movesSoFar": "Bisherige Züge",
+  "wrong": "<strong>{{move}}</strong> ist es nicht. Versuch’s noch mal.",
+  "hint": "<strong>Tipp</strong> Zieh mit der eingekreisten Figur.",
+  "showMove": "Der Pfeil zeigt den Zug <strong>{{move}}</strong>. Spiel ihn auf dem Brett nach.",
+  "hintButton": "Tipp",
+  "showSolution": "Lösung anzeigen",
+  "solved": "Gelöst",
+  "missed": "Verpasst",
+  "checkmate": "Schachmatt.",
+  "wholeLine": "Du hast die ganze Variante gefunden.",
+  "rating": "Wertung <strong>{{rating}}</strong> <delta>{{delta}}</delta>",
+  "notRated": "Ungewertet. Du hast diese Aufgabe schon einmal versucht.",
+  "puzzleRating": "Aufgabenwertung {{rating}}",
+  "nextPuzzle": "Nächste Aufgabe",
+  "tryAgain": "Noch mal versuchen",
+  "lichess": "Partie auf Lichess",
+  "partial": "Mit Hilfe gelöst",
+  "originalGame": "Originalpartie",
+  "alsoGood": "<strong>{{move}}</strong> ist auch stark. In dieser Aufgabe steckt aber noch eine andere Idee. Findest du sie?",
+  "goalMate_one": "Finde das Matt in einem Zug.",
+  "goalMate_other": "Finde das Matt in {{count}} Zügen.",
+  "goalWin": "Finde den besten Zug. Er gewinnt Material oder verschafft dir einen großen Vorteil.",
+  "goalHold": "Finde den besten Zug. Er rettet die Partie.",
+  "goalDefense": "Nur ein Zug verhindert das Matt im nächsten Zug. Findest du ihn?",
+  "defenseWrong": "Nach {{move}} geht {{reply}}. Versuch einen anderen Zug.",
+  "defenseResult": "In deiner Partie erlaubte {{played}} den Zug {{reply}}. Mit dieser Verteidigung verhinderst du das sofortige Matt.",
+  "solution": "Die Lösung",
+  "stepBack": "Zurück",
+  "stepForward": "Vor",
+  "asPlayed": "Zurück zu deiner Partie"
+ },
+ "missText": {
+  "triedFirst": "Zuerst hast du {{moves}} versucht.",
+  "lookedAtSolution": "Du hast dir die Lösung angesehen.",
+  "usedHint": "Du hast einen Tipp benutzt.",
+  "inList": "Die Aufgabe steht unter „Wiederholen“ bei deinen verpassten Aufgaben.",
+  "partialCredit": "Du bekommst Teilpunkte. Die Aufgabe zählt als gelöst."
+ },
+ "score": {
+  "score": "Ergebnis {{percent}} %",
+  "speedBonus": "Zeitbonus +{{percent}} %"
+ },
+ "run": {
+  "streakRules": "Jede Aufgabe ist etwas schwerer als die vorige. Ein einziger falscher Zug beendet die Serie. Ungewertet.",
+  "stormRules": "Löse in drei Minuten so viele Aufgaben wie möglich. Bei einem Fehler springst du zur nächsten Aufgabe und verlierst 10 Sekunden. Ungewertet.",
+  "score": "Punkte {{score}}",
+  "best": "Rekord {{best}}",
+  "penalty": "−{{seconds}} s",
+  "clockLabel": "Noch {{time}}",
+  "end": "Lauf beenden",
+  "over": "Serie beendet",
+  "timeUp": "Die Zeit ist um",
+  "final_one": "Du hast {{count}} Aufgabe gelöst.",
+  "final_other": "Du hast {{count}} Aufgaben gelöst.",
+  "missedMove": "Du hast {{tried}} gespielt. Richtig war {{answer}}.",
+  "newBest": "Neuer Rekord!",
+  "again": "Noch mal spielen"
+ },
+ "blind": {
+  "on": "Blindschach",
+  "off": "Figuren einblenden",
+  "letters": "KDTLS",
+  "white": "Weiß mit {{pieces}}",
+  "black": "Schwarz mit {{pieces}}",
+  "whitePlayed": "Dann spielte Weiß {{move}}.",
+  "blackPlayed": "Dann spielte Schwarz {{move}}."
+ }
+}

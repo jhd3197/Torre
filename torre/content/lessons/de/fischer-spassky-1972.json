@@ -1,0 +1,91 @@
+{
+ "title": "Fischer – Spasski, die sechste Partie",
+ "summary": "Reykjavík 1972. Im Wettkampf des Jahrhunderts überrascht Fischer Spasski mit 1.c4 und zeigt perfektes Positionsspiel.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Reykjavík 1972",
+   "text": "1972 fordert Bobby Fischer in der isländischen Hauptstadt Reykjavík Weltmeister Boris Spasski heraus. Mitten im Kalten Krieg erregt dieser Wettkampf weit über die Schachwelt hinaus Aufmerksamkeit. Fischer eröffnet fast immer mit dem Königsbauern. Doch in der sechsten Partie zieht er zuerst den c-Bauern. Er gewinnt die Partie, später den Wettkampf und damit den Weltmeistertitel.",
+   "narration": "Reykjavík, 1972. Fischer gegen Weltmeister Boris Spasski. Die sechste Partie eröffnet Fischer mit einem Zug, den niemand erwartet hat."
+  },
+  {
+   "id": "the-game",
+   "title": "Fischer – Spasski, Weltmeisterschaft 1972, 6. Partie",
+   "text": "Ein Damengambit. Schwarz bekommt zwei Bauern nebeneinander auf c5 und d5, sogenannte hängende Bauern. Fischer bringt sie zum Vorrücken. Dann nutzt er seine Bauernmehrheit am Königsflügel zum Angriff.",
+   "notes": [
+    {
+     "text": "1.c4. Eine Überraschung. Fischer eröffnete fast immer mit 1.e4."
+    },
+    {
+     "text": "15...bxc5. Schwarz hat hängende Bauern auf c5 und d5. Sie kontrollieren wichtige Felder, können aber selbst zu Angriffszielen werden."
+    },
+    {
+     "text": "19.Sxe6. Fischer tauscht seinen Springer gegen den guten schwarzen Läufer. Nach ...fxe6 sind die schwarzen Bauern unbeweglich."
+    },
+    {
+     "text": "20...d4. Nach 20.e4 zieht Spasski am weißen Bauern vorbei. Jetzt ist das Zentrum geschlossen."
+    },
+    {
+     "text": "22.e5. Der Bauer legt den Bauern auf e6 fest und öffnet die Diagonale für den weißen Läufer."
+    },
+    {
+     "text": "24.Dh3. Die Dame schwenkt zum Königsflügel, greift e6 ein zweites Mal an und nimmt den schwarzen König ins Visier."
+    },
+    {
+     "text": "26.f5. Dieser Bauernhebel öffnet die f-Linie zum schwarzen König."
+    },
+    {
+     "text": "36...De8. Spasski kann seine Dame nur noch hin und her ziehen. Weiß verstärkt in aller Ruhe die Stellung."
+    },
+    {
+     "text": "41.Df4. Der schwarze König hat keinen Schutz mehr. Spasski gab auf."
+    }
+   ],
+   "narration": "Schwarz bekommt zwei hängende Bauern im Zentrum. Achte darauf, wie Fischer sie in Bewegung bringt und dann auf der anderen Seite angreift.",
+   "guesses": [
+    {
+     "prompt": "Das Zentrum ist geschlossen. Wo sollten die weißen Bauern jetzt vorrücken?",
+     "hint": "Weiß hat am Königsflügel mehr Bauern. Zieh einen davon vor.",
+     "why": "21.f4 bringt die Bauern am Königsflügel ins Rollen. Als Nächstes folgen e5 und f5. Bei geschlossenem Zentrum kommen die schwarzen Bauern am Damenflügel zu spät."
+    },
+    {
+     "prompt": "Dein e-Bauer kann einen großen Schritt machen. Soll er?",
+     "hint": "Ein Freibauer, den ein Läufer deckt, ist ungeheuer stark.",
+     "why": "31.e6! Der Läufer deckt den Bauern und der teilt die schwarze Stellung in zwei Hälften. Die schwarzen Türme verlieren die Felder d7 und f7."
+    },
+    {
+     "prompt": "Der Springer auf f6 ist der letzte Verteidiger des schwarzen Königs. Beseitige ihn!",
+     "hint": "Ein Turm darf einen Springer schlagen, wenn danach der Schutz des Königs zusammenbricht.",
+     "why": "38.Txf6! Fischer gibt einen Turm für den Springer. Nach ...gxf6 39.Txf6 fallen Dame und Turm über den schutzlosen König her."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Der Plan",
+   "question": "Nach 20...d4 war das Zentrum geschlossen. Welchen Plan verfolgte Fischer?",
+   "options": [
+    {
+     "text": "Seine Bauernmehrheit am Königsflügel vorschieben und Linien zum König öffnen",
+     "why": "Genau. Mit f4, e5 und f5 öffnete er die f-Linie. Die Türme erledigten den Rest."
+    },
+    {
+     "text": "Mit allen Figuren den Bauern auf d4 gewinnen",
+     "why": "Der Bauer auf d4 stand sicher und spielte keine große Rolle. Fischer spielte am anderen Flügel."
+    },
+    {
+     "text": "Alle Figuren tauschen und sich auf remis einigen",
+     "why": "Fischer wollte gewinnen. Seine Bauernmehrheit am Königsflügel bot ihm die Gelegenheit dazu."
+    }
+   ],
+   "narration": "Das Zentrum war geschlossen. Was hatte Fischer vor?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Spiel dort, wo du die Mehrheit hast",
+   "text": "Wenn das Zentrum geschlossen ist, such den Flügel, an dem du mehr Bauern und mehr Raum hast. Dort solltest du spielen. Fischer rückte mit dem e- und dem f-Bauern vor und öffnete die f-Linie. Seine Türme und die Dame drangen ein. Spasskis Figuren waren an die Verteidigung gebunden. Ihm blieb nur abzuwarten.",
+   "narration": "Bei geschlossenem Zentrum spielst du auf der Seite, auf der du mehr Bauern hast. Fischer hat das perfekt vorgemacht."
+  }
+ ]
+}

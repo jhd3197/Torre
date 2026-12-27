@@ -1,0 +1,49 @@
+{
+ "title": "Das Boden-Matt",
+ "summary": "Zwei Läufer setzen den lang rochierten König auf sich kreuzenden Diagonalen matt. Meist öffnet ein Opfer den Weg.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "crossing-diagonals",
+   "title": "Gekreuzte Diagonalen",
+   "text": "Schwarz hat lang rochiert. Der eigene Turm und der Springer blockieren d8 und d7. Der weiße schwarzfeldrige Läufer auf f4 deckt b8 und c7. Gibt der weißfeldrige Läufer von a6 aus Schach, kreuzen sich die Diagonalen wie ein X und dem König bleibt kein Fluchtfeld. Das ist das Boden-Matt, benannt nach dem englischen Spieler Samuel Boden.",
+   "narration": "Zwei Läufer können allein mattsetzen, wenn der König schon eingesperrt ist. Der schwarzfeldrige Läufer auf f4 deckt b8 und c7. Der eigene Turm und der Springer versperren dem König die d-Linie. Jetzt genügt ein Schach mit dem anderen Läufer."
+  },
+  {
+   "id": "bishop-to-a6",
+   "title": "Das X",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Das Feld b7 ist frei. Deshalb kann ein Läufer auf der Diagonale von a6 aus Schach geben.",
+   "success": "Läufer nach a6 ist matt. Zusammen decken die Läufer b7, b8 und c7. Auf d7 und d8 stehen die eigenen schwarzen Figuren im Weg.",
+   "narration": "Du bist dran. Zieh den weißfeldrigen Läufer mit Schach nach a6. Siehst du, wie seine Diagonale die des schwarzfeldrigen Läufers kreuzt? Matt."
+  },
+  {
+   "id": "queen-sacrifice",
+   "title": "Öffne die Diagonale",
+   "prompt": "Matt in zwei Zügen. Der Bauer auf b7 schützt den König. Opfere deine Dame, um ihn wegzulocken.",
+   "hint": "Schlag den Springer auf c6 mit Schach. Der b-Bauer muss zurückschlagen.",
+   "success": "Die Dame schlägt auf c6 mit Schach. Der Bauer muss auf c6 zurückschlagen, weil der Läufer auf f4 das Feld b8 deckt. Jetzt ist b7 frei und mit Läufer nach a6 gibst du das Boden-Matt.",
+   "narration": "Nur der Bauer auf b7 steht noch im Weg. Opfere deine Dame mit Schach auf c6! Der Bauer muss schlagen und öffnet damit die Diagonale. Läufer nach a6 und schon hast du das Boden-Matt."
+  },
+  {
+   "id": "when-to-look",
+   "title": "Wann lohnt sich die Suche?",
+   "question": "Wann solltest du nach dem Boden-Matt Ausschau halten?",
+   "options": [
+    {
+     "text": "Wenn der Gegner lang rochiert hat und die Bauern vor seinem König fehlen oder sich beseitigen lassen",
+     "why": "Offene Diagonalen nach c8 oder b8 und eigene Figuren, die dem König die d-Linie versperren, sind genau das, was die beiden Läufer brauchen."
+    },
+    {
+     "text": "Immer wenn ich zwei Läufer habe",
+     "why": "Du brauchst auch offene Diagonalen und einen König, den die eigenen Figuren einengen. Sonst können die Läufer allein nicht mattsetzen."
+    },
+    {
+     "text": "Nur im Endspiel",
+     "why": "Das Boden-Matt kommt meist im Mittelspiel vor, wenn noch viele Figuren auf dem Brett stehen."
+    }
+   ],
+   "narration": "Letzte Frage. Wann lohnt es sich, nach diesem Matt zu suchen? Überleg, wo der König steht und was er vor sich hat. Dann erkennst du das Boden-Matt auch in deinen eigenen Partien. Klasse!"
+  }
+ ]
+}

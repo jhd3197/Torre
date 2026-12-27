@@ -1,0 +1,60 @@
+{
+ "title": "Der König",
+ "summary": "Der König zieht immer nur ein Feld weit. Dabei darf er sich nie selbst ins Schach stellen. Lerne seine Züge und die Regeln kennen, die ihn schützen.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "one-square",
+   "title": "Schritt für Schritt",
+   "text": "Der König zieht ein Feld in jede beliebige Richtung. Er darf vorwärts, rückwärts, seitwärts und diagonal ziehen. Er ist zwar nicht die stärkste Figur, aber die wichtigste. Ist dein König matt, hast du verloren.",
+   "narration": "Das ist der König. Er kommt langsam voran, immer nur ein Feld auf einmal. Dafür kann er in jede Richtung ziehen. Pass gut auf ihn auf! Ist er matt, ist die Partie vorbei."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Sammle die Sterne",
+   "narration": "Der König zieht immer nur ein Feld weit. Hol mit ihm beide Sterne."
+  },
+  {
+   "id": "kings-never-touch",
+   "title": "Nie ins Schach ziehen",
+   "text": "Ein König darf nie auf ein Feld ziehen, das eine gegnerische Figur angreift. Sonst würde er sich selbst ins Schach stellen. Auch Könige greifen alle Felder um sich herum an. Deshalb dürfen die beiden Könige nie direkt nebeneinander stehen. Hier darf keiner der beiden nach c5, d5 oder e5 ziehen.",
+   "narration": "Zwei Regeln schützen deinen König. Er darf nie auf ein angegriffenes Feld ziehen, und die beiden Könige dürfen sich nie berühren. Die drei Felder in der Mitte sind deshalb für beide tabu."
+  },
+  {
+   "id": "king-grabs-a-pawn",
+   "title": "Ein sicherer Happen",
+   "prompt": "Dein König erreicht zwei schwarze Bauern. Hol dir den, den du schlagen darfst.",
+   "hint": "Der Bauer auf d5 steht direkt neben dem schwarzen König.",
+   "success": "Dein König schlägt auf f5. Auf d5 dürfte er nicht schlagen, denn dort stünde er direkt neben dem schwarzen König.",
+   "narration": "Dein König hat Hunger. Zwei schwarze Bauern sind in Reichweite, aber einen davon deckt der schwarze König. Könige dürfen sich nicht berühren. Hol dir also den anderen."
+  },
+  {
+   "id": "capture-the-checker",
+   "title": "Wehr das Schach ab",
+   "prompt": "Der schwarze Turm gibt Schach. Wie rettest du deinen König am besten?",
+   "hint": "Deckt jemand den Turm auf e1?",
+   "success": "Der Turm stand ungedeckt direkt neben deinem König. Deshalb konnte der König ihn schlagen. Der König darf den Angreifer schlagen, wenn dessen Feld nicht gedeckt ist.",
+   "narration": "Schach! Der schwarze Turm steht direkt neben deinem König. Du könntest weglaufen. Aber schau mal genauer hin. Deckt jemand den Turm? Falls nicht, kann dein König ihn einfach schlagen."
+  },
+  {
+   "id": "king-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Der schwarze Turm steht neben deinem König. Der schwarze Läufer deckt den Turm. Darf dein König den Turm schlagen?",
+   "options": [
+    {
+     "text": "Nein, der König würde ins Schach ziehen.",
+     "why": "Nach dem Schlagen würde der Läufer das neue Feld des Königs angreifen. Der König darf sich nie selbst ins Schach stellen."
+    },
+    {
+     "text": "Ja, der König darf alles schlagen, was neben ihm steht.",
+     "why": "Das gilt nur für ungedeckte gegnerische Figuren. Schlägt dein König eine gedeckte Figur, steht er im Schach."
+    },
+    {
+     "text": "Ja, aber dann verlierst du die Partie.",
+     "why": "Dieser Zug verstößt gegen die Regeln. Du darfst ihn gar nicht erst spielen."
+    }
+   ],
+   "narration": "Noch eine Frage. Was wäre, wenn ein Läufer den Turm neben deinem König decken würde? Dürfte dein König ihn dann noch schlagen?"
+  }
+ ]
+}

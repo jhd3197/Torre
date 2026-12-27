@@ -1,0 +1,49 @@
+{
+ "title": "Anastasias Matt",
+ "summary": "Ein Springer deckt die Fluchtfelder, während ein Turm oder die Dame auf der Randlinie Schach gibt.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "the-pattern",
+   "title": "Springer auf e7, Turm auf der h-Linie",
+   "text": "Der schwarze König steht auf der h-Linie, direkt daneben sein eigener Bauer auf g7. Der weiße Springer auf e7 deckt g8 und g6, die beiden möglichen Fluchtfelder. Gibt ein Turm oder die Dame auf der h-Linie Schach, sitzt der König am Rand fest. Das Mattbild ist nach dem Roman „Anastasia und das Schachspiel“ benannt, in dem es vorkommt.",
+   "narration": "So sieht die Stellung aus. Der Springer auf e7 deckt die beiden Felder neben dem König, g8 und g6. Auf g7 steht ein schwarzer Bauer. Jetzt fehlt nur noch ein Schach auf der h-Linie."
+  },
+  {
+   "id": "rook-to-h3",
+   "title": "Über die h-Linie",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Dein Turm kommt über die dritte Reihe auf die h-Linie.",
+   "success": "Turm nach h3 ist matt. Der Turm kontrolliert die ganze h-Linie, der Springer deckt g8 und g6 und der Bauer auf g7 blockiert das letzte Feld.",
+   "narration": "Zieh deinen Turm quer rüber auf die h-Linie. Der Springer deckt schon die Fluchtfelder, also ist das Schach gleich matt."
+  },
+  {
+   "id": "open-the-file",
+   "title": "Öffne zuerst die Linie",
+   "prompt": "Matt in zwei Zügen. Der h-Bauer steht im Weg. Beseitige ihn mit einem Opfer.",
+   "hint": "Schlag auf h7 mit Schach. Der König muss zurückschlagen und dann kommt dein Turm herüber.",
+   "success": "Die Dame schlägt mit Schach auf h7. Der König muss auf h7 zurückschlagen, weil der Springer g8 deckt. Jetzt ist die h-Linie offen und mit Turm nach h3 gibst du Anastasias Matt.",
+   "narration": "Der Bauer auf h7 versperrt die Linie. Schlag ihn mit deiner Dame! Der König muss zurückschlagen, weil der Springer g8 deckt. Jetzt ist die Linie offen. Dein Turm zieht hinüber nach h3 und setzt matt."
+  },
+  {
+   "id": "job-of-the-knight",
+   "title": "Die Aufgabe des Springers",
+   "question": "Was macht der Springer auf e7 bei Anastasias Matt?",
+   "options": [
+    {
+     "text": "Er deckt g8 und g6, die Fluchtfelder des Königs",
+     "why": "Diese beiden Felder sind gedeckt und der Bauer auf g7 steht im Weg. Beim Schach auf der h-Linie kann der König nirgends hin."
+    },
+    {
+     "text": "Er gibt Schach",
+     "why": "Das Schach auf der h-Linie kommt vom Turm oder von der Dame. Der Springer deckt die Fluchtfelder."
+    },
+    {
+     "text": "Er deckt den Turm",
+     "why": "Der Turm auf h3 ist weit vom König entfernt und braucht hier keinen Schutz."
+    }
+   ],
+   "narration": "Zum Schluss noch eine Frage. Welche Aufgabe hat der Springer bei diesem Matt? Wenn du das weißt, erkennst du das Muster schnell wieder, sobald ein Springer auf e7 landet. Sehr gut!"
+  }
+ ]
+}

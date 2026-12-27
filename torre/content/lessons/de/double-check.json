@@ -1,0 +1,48 @@
+{
+ "title": "Doppelschach",
+ "summary": "Zwei Figuren geben gleichzeitig Schach. Du kannst weder beide Schachs blockieren noch beide Figuren schlagen. Der König muss ziehen, und oft hat er kein Fluchtfeld mehr.",
+ "steps": [
+  {
+   "id": "two-checks",
+   "title": "Zweimal Schach auf einmal",
+   "text": "Ein Doppelschach ist ein Abzugsschach, bei dem auch die ziehende Figur Schach gibt. Nach dem Springersprung nach f6 greifen Turm und Springer den König an. Sowohl die Dame als auch der Bauer auf g7 könnten den Springer schlagen. Aber dann bliebe das Turmschach. Auch ein Dazwischenziehen reicht nicht. Bei Doppelschach hilft nur ein Königszug.",
+   "narration": "Schau, der Springer springt nach f6. [move] Jetzt gibt der Turm Schach und der Springer auch. Klar, Schwarz könnte den Springer schlagen. Aber dann gäbe der Turm immer noch Schach. Bei zwei Schachs auf einmal bleibt nur ein Königszug. [move]"
+  },
+  {
+   "id": "double-check-mate",
+   "title": "Kein Entkommen",
+   "prompt": "Setze mit einem Doppelschach in einem Zug matt.",
+   "hint": "Zieh den Springer auf e4 so, dass auch er Schach gibt. Den Rest erledigt der Turm auf e1.",
+   "success": "Sd6 ist Doppelschach und Matt. Der schwarze Bauer könnte zwar den Springer schlagen, doch der Turm gäbe immer noch Schach. Die eigene Dame, der Läufer und die Bauern sperren den König ein. Mit Sf6 setzt du auf dieselbe Weise matt.",
+   "narration": "Der schwarze König ist von seinen eigenen Figuren umringt und dein Turm zielt genau auf ihn. Spring mit dem Springer auf ein Feld, von dem aus auch er Schach gibt. Zwei Schachs auf einmal, kein Fluchtfeld mehr. Schachmatt!"
+  },
+  {
+   "id": "reti-queen-sac",
+   "title": "Erst das Opfer, dann das Doppelschach",
+   "prompt": "Opfere deine Dame und leite mit einem Doppelschach das Matt in drei Zügen ein.",
+   "hint": "Opfere die Dame mit Schach auf d8. Wenn der König schlägt, macht ein Läuferzug die d-Linie für deinen Turm frei.",
+   "success": "Nach Dd8+ Kxd8 geben Läufer und Turm mit Lg5+ Doppelschach. Nach Kc7 setzt der Läufer auf d8 matt, nach Ke8 der Turm auf d8. Dieses berühmte Finale stammt aus einer Partie, die 1910 in Wien gespielt wurde.",
+   "narration": "Das ist ein echter Klassiker. Opfere die Dame mit Schach auf d8. Wenn der König sie schlägt, ziehst du den Läufer so aus dem Weg des Turms, dass er selbst Schach gibt. Doppelschach! Jetzt führt jeder Fluchtweg direkt ins Matt."
+  },
+  {
+   "id": "only-defence",
+   "title": "Die einzige Verteidigung",
+   "question": "Dein König steht im Doppelschach. Was kann ihn noch retten?",
+   "options": [
+    {
+     "text": "Den König ziehen",
+     "why": "Nur mit einem Königszug kannst du beiden Schachs entkommen. Gibt es kein sicheres Feld, ist es matt."
+    },
+    {
+     "text": "Eine der beiden Figuren schlagen, die Schach geben",
+     "why": "Die andere Figur würde weiter Schach geben. So ein Schlagzug ist also nur möglich, wenn der König selbst schlägt und dabei dem anderen Schach entkommt."
+    },
+    {
+     "text": "Eines der beiden Schachs blockieren",
+     "why": "Wenn du ein Schach blockierst, bleibt das andere bestehen. Du kannst mit einem Zug nicht beide Linien versperren."
+    }
+   ],
+   "narration": "Letzte Frage. Dein König steht im Doppelschach. Welche Art von Zug kann ihn noch retten? Wenn du das weißt, überrascht dich kein Doppelschach mehr. Klasse gemacht!"
+  }
+ ]
+}

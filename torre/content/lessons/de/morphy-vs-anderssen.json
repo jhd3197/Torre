@@ -1,0 +1,90 @@
+{
+ "title": "Morphy gegen Anderssen",
+ "summary": "Paris 1858. Morphy trifft auf Adolf Anderssen, den Helden der Unsterblichen Partie, und zerlegt in neunzehn Zügen die Stellung seines Königs.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "paris-1858",
+   "title": "Paris 1858",
+   "text": "1858 überquert Morphy den Atlantik, um sich mit den stärksten Spielern Europas zu messen. In Paris spielt er einen Wettkampf gegen den Deutschen Adolf Anderssen, den Sieger des großen Londoner Turniers von 1851 und Helden der Unsterblichen Partie. Morphy gewinnt den Wettkampf deutlich. Hier eröffnet er mit dem Königsgambit, ganz nach Anderssens Geschmack.",
+   "narration": "Paris, 1858. Morphy trifft auf Adolf Anderssen, den besten Angriffsspieler Europas. Und er schlägt ihn mit dessen eigener Waffe, dem Königsgambit."
+  },
+  {
+   "id": "the-game",
+   "title": "Morphy – Anderssen, Paris 1858",
+   "text": "Anderssen schnappt sich einen Bauern und schiebt seine Bauern am Königsflügel vor. Morphy entwickelt derweil seine Figuren. Dann beginnen die Opfer. Bei Morphys entscheidenden Zügen hält die Partie an. Findest du sie?",
+   "notes": [
+    {
+     "text": "2.f4. Das Königsgambit, die Lieblingseröffnung jener Zeit. Weiß bietet einen Bauern an, um die f-Linie zu öffnen und sich schnell zu entwickeln."
+    },
+    {
+     "text": "3...g5. Anderssen will den Mehrbauern durch den Vormarsch seiner Bauern am Königsflügel festhalten."
+    },
+    {
+     "text": "7.Db3. Die Dame und der Läufer auf c4 zielen beide auf f7, den Schwachpunkt neben dem schwarzen König."
+    },
+    {
+     "text": "11.Lxf4. Weiß hat einen Bauern zurückgewonnen und seine Figuren entwickelt. Der schwarze König steckt auf d8 fest."
+    },
+    {
+     "text": "12.Lxg8. Wieder verschwindet eine schwarze Figur, bevor sie überhaupt gezogen hat."
+    },
+    {
+     "text": "16.Dxb7. Die Dame dringt ins schwarze Lager ein und hat den Turm auf a8 im Visier."
+    },
+    {
+     "text": "18.cxd4. Anderssen hat mit Schach einen Bauern zurückgewonnen, aber sein König steht immer noch völlig offen."
+    }
+   ],
+   "narration": "Anderssen gewinnt einen Bauern. Morphy gewinnt Zeit. Schau, wie schnell die Stellung um einen unsicheren König zerfällt, und finde Morphys entscheidende Züge.",
+   "guesses": [
+    {
+     "prompt": "Alle weißen Figuren stehen bereit. Finde das Opfer, das den schwarzen Königsflügel aufreißt.",
+     "hint": "Die schwarze Dame auf e7 deckt den Bauern auf g5 und das Feld f7. Stell sie vor die Wahl.",
+     "why": "9.Sxg5! Wenn die Dame schlägt, verlässt sie e7. Von dort hat sie f7 gedeckt. Die weiße Dame und der Läufer zielen beide auf f7."
+    },
+    {
+     "prompt": "Die schwarze Dame hat e7 verlassen. Nutze das aus.",
+     "hint": "Deine Dame und dein Läufer zielen auf denselben Bauern neben dem schwarzen König.",
+     "why": "10.Lxf7+! Der König muss nach d8 und kann nie mehr rochieren. Als Nächstes nimmt Morphy auf f4 zurück und greift die Dame an."
+    },
+    {
+     "prompt": "Deine Dame steht jetzt auf b7. Mit welchem Schlagzug legst du den schwarzen König endgültig bloß?",
+     "hint": "Der Bauer auf d6 ist der letzte Schutz vor dem König. Dein Läufer auf f4 kann ihn schlagen.",
+     "why": "17.Lxd6! Der Läufer beseitigt den Bauern vor dem König und greift die Dame auf e7 an. Schwarz kann nicht alles gleichzeitig decken."
+    },
+    {
+     "prompt": "Schwarz hat gerade deinen Läufer geschlagen. Finde den Zug, der die Partie beendet.",
+     "hint": "Dein Turm auf f1 hat freie Bahn bis zur siebten Reihe.",
+     "why": "19.Tf7+! Der Turm gibt auf der siebten Reihe Schach. Sobald der König zieht, schlägt die weiße Dame den Turm auf a8. Anderssen gab auf."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Erst entwickeln, dann Linien öffnen",
+   "text": "Schau dir die Schlussstellung an. Beide schwarzen Türme stehen noch auf ihren Ausgangsfeldern und der schwarze König hat nie Schutz gefunden. Morphy gab einen Springer und einen Läufer her, um Linien zu öffnen. Das funktionierte, weil seine Figuren schon entwickelt waren und Anderssens Figuren noch nicht. Warte mit dem Öffnen der Stellung, bis du einen Entwicklungsvorsprung hast.",
+   "narration": "Keiner der beiden schwarzen Türme hat je gezogen. Der schwarze König fand nie Schutz. Morphy öffnete die Linien, weil seine Figuren schon bereitstanden und Anderssens Figuren noch nicht."
+  },
+  {
+   "id": "quiz",
+   "title": "Warum das funktionierte",
+   "question": "Warum hatten Morphys Opfer gegen Anderssen Erfolg?",
+   "options": [
+    {
+     "text": "Seine Figuren waren entwickelt und der schwarze König steckte im Zentrum fest. So halfen die offenen Linien nur Weiß.",
+     "why": "Genau. Offene Linien helfen der Seite, deren Figuren sie nutzen können."
+    },
+    {
+     "text": "Anderssen kannte das Königsgambit nicht",
+     "why": "Anderssen spielte selbst das Königsgambit und kannte es gut. Das Problem lag in seiner Stellung."
+    },
+    {
+     "text": "Morphy hatte die ganze Partie über mehr Material",
+     "why": "Morphy opferte Material, um Linien zu öffnen, und bekam es mit Zinsen zurück."
+    }
+   ],
+   "narration": "Kurze Frage. Warum haben die Opfer funktioniert?"
+  }
+ ]
+}

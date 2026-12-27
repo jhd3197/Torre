@@ -1,0 +1,96 @@
+{
+ "title": "Sankt Petersburg 1914",
+ "summary": "In der Endrunde trifft Weltmeister Lasker auf den aufstrebenden Capablanca. Er gewinnt mit einer ruhigen Eröffnung und einem mutigen Bauernvorstoß.",
+ "unit": "Große Turniere",
+ "steps": [
+  {
+   "id": "st-petersburg",
+   "title": "Sankt Petersburg 1914",
+   "text": "1914 treffen sich viele der stärksten Spieler der Welt in Sankt Petersburg. Nach der Vorrunde spielen die besten fünf noch einmal gegeneinander. Das sind Emanuel Lasker, José Raúl Capablanca, Alexander Aljechin, Siegbert Tarrasch und Frank Marshall. Capablanca liegt vorn. Doch in dieser Partie schlägt ihn Weltmeister Lasker und gewinnt schließlich das Turnier mit einem halben Punkt Vorsprung.",
+   "narration": "Sankt Petersburg, 1914. Weltmeister Emanuel Lasker muss den brillanten jungen Capablanca schlagen. Er wählt eine ruhige Eröffnung. Dann kommt ein mutiger Bauernvorstoß."
+  },
+  {
+   "id": "the-game",
+   "title": "Lasker – Capablanca, Sankt Petersburg 1914",
+   "text": "Lasker braucht einen Sieg und wählt eine ruhig wirkende Variante, in der schon im sechsten Zug die Damen vom Brett gehen. Dann schafft ein Bauernzug ein Traumfeld für seinen Springer und Capablancas Figuren geht langsam der Platz aus. Bei Laskers entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "4.Lxc6. Die Abtauschvariante. Lasker gibt seinen Läufer für einen Springer und steuert auf eine ruhige Stellung zu."
+    },
+    {
+     "text": "7.Sxd4. Die Damen sind schon vom Brett. Am Königsflügel hat Weiß vier Bauern gegen drei. Schwarz hat Doppelbauern auf der c-Linie."
+    },
+    {
+     "text": "14.Lxd6. Nach 14...cxd6 kann kein Bauer den schwarzen Bauern auf d6 mehr stützen und e6 ist ein Loch."
+    },
+    {
+     "text": "23.g4. Lasker gewinnt Raum am Königsflügel, wo er die Bauernmehrheit hat."
+    },
+    {
+     "text": "25...axb4. Capablanca öffnet die a-Linie, um selbst ins Spiel zu kommen."
+    },
+    {
+     "text": "32.Th3. Ein weißer Turm besetzt die offene h-Linie."
+    },
+    {
+     "text": "34.Tdh1. Beide weißen Türme stehen auf der h-Linie."
+    },
+    {
+     "text": "39.Th7. Ein Turm erreicht die siebte Reihe."
+    },
+    {
+     "text": "42.Sc5. Die schwarze Stellung bricht zusammen. Capablanca gab auf."
+    }
+   ],
+   "narration": "Die Damen verschwinden früh vom Brett und die Partie sieht ruhig aus. Der Eindruck täuscht. Finde Laskers entscheidende Züge.",
+   "guesses": [
+    {
+     "prompt": "Finde Laskers mutigen Bauernzug. Er gibt das Feld e5 auf, nimmt Schwarz aber dauerhaft e6.",
+     "hint": "Welcher Bauer würde nach seinem Zug e6 kontrollieren?",
+     "why": "12.f5! Der Bauer nimmt den schwarzen Figuren e6 und g6. Auf e5 hinterlässt er ein Loch. Lasker schätzte den Wert eines eigenen Springers auf e6 aber viel höher ein."
+    },
+    {
+     "prompt": "Das Loch auf e6 ist da. Nutze es.",
+     "hint": "Dein Springer auf d4 ist nur einen Sprung entfernt.",
+     "why": "16.Se6! Der Bauer auf f5 deckt den Springer und kein schwarzer Bauer kann ihn je vertreiben. Er engt die ganze schwarze Stellung ein."
+    },
+    {
+     "prompt": "Am Königsflügel treffen die Bauern aufeinander. Öffne eine Linie für deine Türme.",
+     "hint": "Schlag so, dass sich am Brettrand eine Linie öffnet.",
+     "why": "31.hxg5! Nach 31...hxg5 ist die h-Linie offen. Laskers Türme besetzen sie als Nächstes."
+    },
+    {
+     "prompt": "Beide weißen Türme stehen auf der h-Linie. Öffne jetzt das Zentrum für deine Springer.",
+     "hint": "Ein Bauernvorstoß kostet einen Bauern, räumt aber e4 für den Springer auf c3.",
+     "why": "35.e5! Lasker opfert einen Bauern, damit sein Springer über e4 nach c5 oder d6 gelangt. Die schwarzen Figuren sind gebunden und können nicht alle Drohungen abwehren."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Eine Schwäche für ein besseres Feld",
+   "text": "Mit 12.f5 hinterließ Lasker ein Loch auf e5. So eine Schwäche lernt man eigentlich zu vermeiden. Dafür bekam Weiß das Feld e6. Der Springer, der dort landete, schnürte Capablancas Stellung für den Rest der Partie ein. Eine Schwäche zählt nur, wenn der Gegner sie nutzen kann. Ein starkes Feld für deine eigenen Figuren kann viel mehr wert sein.",
+   "narration": "Der Bauernvorstoß hinterließ ein Loch auf e5. Dafür bekam Laskers Springer einen Vorposten auf e6. Dieser Springer war mehr wert, als das Loch kostete."
+  },
+  {
+   "id": "quiz",
+   "title": "Der Bauernvorstoß",
+   "question": "Was machte Laskers Zug 12.f5 so stark?",
+   "options": [
+    {
+     "text": "Er sicherte dem Springer einen dauerhaften Vorposten auf e6",
+     "why": "Genau. Der Bauer auf f5 deckte den Springer auf e6. Von dort ließ er sich nicht mehr vertreiben."
+    },
+    {
+     "text": "Er gewann einen Bauern",
+     "why": "Das Material blieb gleich. Es ging um die Kontrolle der Felder."
+    },
+    {
+     "text": "Er öffnete die f-Linie für ein schnelles Matt",
+     "why": "Es gab kein Matt. Lasker wollte einen dauerhaften Vorposten auf e6."
+    }
+   ],
+   "narration": "Letzte Frage. Was machte den Bauernvorstoß so stark?"
+  }
+ ]
+}

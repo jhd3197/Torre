@@ -1,0 +1,217 @@
+{
+ "_text": {
+  "gameTitle": "Deine Partie gegen {{opponent}}",
+  "gameTitlePlain": "Deine Partie",
+  "gameSummary": "Hier kannst du die entscheidenden Stellungen deiner Partie noch einmal spielen und den besseren Zug finden.",
+  "moveTitle": "Zug {{move}}",
+  "findTitle": "Finde den besseren Zug",
+  "whyTitle": "Was lief schief?",
+  "sessionSummary": "Ein Fehler aus deiner Partie, eine kurze Lektion und passende Aufgaben für dich.",
+  "placementTitle": "Was kannst du schon? {{category}}",
+  "placementIntro": "Du siehst je eine Stellung aus {{count}} noch offenen Lektionen zum Thema „{{category}}“. Löst du eine Aufgabe auf Anhieb und ohne Tipp, kannst du die Lektion als bekannt markieren und überspringen.",
+  "placementSummary": "Mit diesem kurzen Test kannst du Lektionen überspringen, die du schon beherrschst."
+ },
+ "_domains": {
+  "count": [
+   2,
+   20
+  ],
+  "move": [
+   1,
+   80
+  ],
+  "percent": [
+   0,
+   100
+  ]
+ },
+ "skills": {
+  "hanging-piece": {
+   "name": "Ungedeckte Figuren",
+   "title": "Ungedeckte Figuren",
+   "option": "Eine Figur hing",
+   "idea": "Schau vor jedem Zug, was dein Gegner einfach so schlagen kann.",
+   "missed": "Hier konntest du eine Figur umsonst bekommen.",
+   "allowed": "Nach diesem Zug war eine deiner Figuren ungedeckt."
+  },
+  "defence": {
+   "name": "Verteidigung",
+   "title": "Verteidigung",
+   "option": "Eine Drohung musste abgewehrt werden",
+   "idea": "Wenn du angegriffen wirst, such nach dem Zug, der alles zusammenhält.",
+   "missed": "Hier musstest du zuerst eine Drohung abwehren.",
+   "allowed": "Mit diesem Zug hast du die gegnerische Drohung übersehen."
+  },
+  "fork": {
+   "name": "Gabeln",
+   "title": "Gabeln",
+   "option": "Eine Gabel",
+   "idea": "Bei einer Gabel greift eine Figur zwei Ziele gleichzeitig an.",
+   "missed": "Hier konntest du eine Gabel setzen.",
+   "allowed": "Nach diesem Zug konnte dein Gegner zwei deiner Figuren gleichzeitig angreifen."
+  },
+  "pin": {
+   "name": "Fesselungen",
+   "title": "Fesselungen",
+   "option": "Eine Fesselung",
+   "idea": "Zieht eine gefesselte Figur weg, gibt sie ein wertvolleres Ziel hinter sich preis.",
+   "missed": "Hier konntest du eine Figur fesseln.",
+   "allowed": "Mit diesem Zug bist du in eine Fesselung geraten."
+  },
+  "skewer": {
+   "name": "Spieße",
+   "title": "Spieße",
+   "option": "Ein Spieß",
+   "idea": "Mit einem Spieß greifst du eine wertvolle Figur an. Zieht sie weg, gewinnst du die Figur dahinter.",
+   "missed": "Hier war ein Spieß möglich.",
+   "allowed": "Mit diesem Zug hast du deine Figuren so aufgestellt, dass dein Gegner einen Spieß setzen konnte."
+  },
+  "discovered-attack": {
+   "name": "Abzugsangriffe",
+   "title": "Abzugsangriffe",
+   "option": "Ein Abzugsangriff",
+   "idea": "Zieh eine Figur aus dem Weg. Schon greift die Figur dahinter an.",
+   "missed": "Hier konntest du durch Abzug angreifen.",
+   "allowed": "Mit diesem Zug hast du einen Abzugsangriff zugelassen."
+  },
+  "deflection": {
+   "name": "Ablenkung",
+   "title": "Ablenkung",
+   "option": "Ein Verteidiger war überlastet",
+   "idea": "Lenk den Verteidiger ab, dann kannst du schlagen, was er gedeckt hat.",
+   "missed": "Hier konntest du einen Verteidiger ablenken.",
+   "allowed": "Nach diesem Zug musste eine Figur zu viel auf einmal decken."
+  },
+  "sacrifice": {
+   "name": "Opfer",
+   "title": "Opfer",
+   "option": "Ein Opfer",
+   "idea": "Manchmal lohnt es sich, Material zu geben, um viel mehr dafür zu bekommen.",
+   "missed": "Mit einem Opfer konntest du hier durchbrechen.",
+   "allowed": "Nach diesem Zug konnte dein Gegner mit einem Opfer durchbrechen."
+  },
+  "mate-in-one": {
+   "name": "Matt in einem Zug",
+   "title": "Matt in einem Zug",
+   "option": "Schachmatt in einem Zug",
+   "idea": "Prüf jedes mögliche Schach. Vielleicht ist eins davon schon matt.",
+   "missed": "Hier konntest du in einem Zug mattsetzen.",
+   "allowed": "Nach diesem Zug konnte dein Gegner sofort mattsetzen."
+  },
+  "mating-attack": {
+   "name": "Mattangriffe",
+   "title": "Mattangriffe",
+   "option": "Ein erzwungenes Matt",
+   "idea": "Ein Schach, eine Drohung und gleich die nächste, bis der König keinen Ausweg mehr hat.",
+   "missed": "Hier konntest du Matt erzwingen.",
+   "allowed": "Mit diesem Zug hast du ein erzwungenes Matt zugelassen."
+  },
+  "back-rank": {
+   "name": "Grundreihenmatt",
+   "title": "Grundreihenmatt",
+   "option": "Ein Grundreihenmatt",
+   "idea": "Ein König, der hinter seinen eigenen Bauern feststeckt, kann auf der Grundreihe mattgesetzt werden.",
+   "missed": "Die gegnerische Grundreihe war hier schwach.",
+   "allowed": "Mit diesem Zug hast du ein Matt auf deiner Grundreihe zugelassen."
+  },
+  "promotion": {
+   "name": "Bauernumwandlung",
+   "title": "Umwandlung",
+   "option": "Ein Bauer konnte sich umwandeln",
+   "idea": "Auf der letzten Reihe kann ein Bauer zur Dame werden. Bring deinen Bauern durch oder halt den gegnerischen auf.",
+   "missed": "Hier konntest du einen Bauern bis zur Umwandlung durchbringen.",
+   "allowed": "Nach diesem Zug konnte der gegnerische Bauer durchlaufen."
+  },
+  "pawn-endgame": {
+   "name": "Bauernendspiele",
+   "title": "Bauernendspiele",
+   "option": "Eine Idee aus dem Bauernendspiel",
+   "idea": "Im Bauernendspiel zählt jedes Tempo. Zähl also nach, bevor du ziehst.",
+   "missed": "Hier gab es einen Bauernzug, der gewinnt.",
+   "allowed": "Mit diesem Zug hast du das Bauernendspiel aus der Hand gegeben."
+  },
+  "piece-endgame": {
+   "name": "Figurenendspiele",
+   "title": "Figurenendspiele",
+   "option": "Eine Endspieltechnik",
+   "idea": "Bring im Endspiel zuerst deinen König und deine Figuren ins Spiel.",
+   "missed": "Hier konntest du das Endspiel einfacher gewinnen.",
+   "allowed": "Dieser Zug hat das Endspiel schwieriger gemacht."
+  }
+ },
+ "briefing": {
+  "hello": [
+   "Hallo, hier ist Rooky!",
+   "Willkommen zurück! Hier ist Rooky.",
+   "Schön, dich zu sehen! Ich bin’s, Rooky."
+  ],
+  "games": {
+   "1": "Seit dem letzten Mal hast du eine Partie gespielt.",
+   "other": "Seit dem letzten Mal hast du {{count}} Partien gespielt."
+  },
+  "noGames": "Spiel ein paar Partien oder importiere welche. Dann schaue ich, was wir üben können.",
+  "focus": "Unser Thema ist gerade „{{skill}}“.",
+  "missedWeek": {
+   "1": "Das hast du diese Woche einmal in deinen Partien übersehen.",
+   "other": "Das hast du diese Woche in deinen Partien {{count}} Mal übersehen."
+  },
+  "cleanWeek": "Bei diesem Thema hast du dir diese Woche keinen Fehler erlaubt. Stark!",
+  "progress": "Seit wir angefangen haben, waren {{percent}} Prozent deiner Antworten fehlerfrei.",
+  "almost": "Bald hast du das richtig gut im Griff.",
+  "graduated": "Du beherrschst das Thema „{{skill}}“! Zeit für etwas Neues.",
+  "added": "Jetzt geht’s um „{{skill}}“.",
+  "session": [
+   "Dein Training ist bereit. Los geht’s!",
+   "Ich hab dir für heute ein Training zusammengestellt. Bereit?",
+   "Dein heutiges Training wartet auf dich."
+  ],
+  "sessionDone": [
+   "Du hast das Training für heute geschafft. Gut gemacht!",
+   "Für heute bist du fertig. Bis morgen!"
+  ]
+ },
+ "recap": {
+  "focus": "Das passt zu unserem aktuellen Thema „{{skill}}“.",
+  "lesson": "Ich hab aus dieser Partie eine Lektion für dich gemacht. Willst du sie dir ansehen?",
+  "clean": "In dieser Partie gab’s keine groben Fehler. Klasse!"
+ },
+ "lesson": {
+  "gameIntro": [
+   "Schauen wir uns an, wo sich diese Partie entschieden hat.",
+   "Gehen wir noch mal zu den entscheidenden Stellungen dieser Partie zurück."
+  ],
+  "onMove": "In Zug {{move}} hast du Folgendes gespielt",
+  "reply": "Darauf kann dein Gegner so antworten",
+  "best": "Der beste Zug war",
+  "find": [
+   "Finde den besseren Zug.",
+   "Such jetzt den Zug, den du übersehen hast."
+  ],
+  "whatWentWrong": "Was lief hier schief?",
+  "gameOutro": [
+   "Diese Stellungen solltest du dir aus der Partie merken.",
+   "Wenn du dir das merkst, läuft die nächste Partie besser."
+  ],
+  "sessionIntro": "Heute üben wir das Thema „{{skill}}“.",
+  "yourMoment": [
+   "Hier ist eine Stellung aus einer deiner Partien.",
+   "Zuerst schauen wir uns eine Stellung aus deinen eigenen Partien an."
+  ],
+  "practice": [
+   "Jetzt bist du dran. Finde den besten Zug.",
+   "Du bist dran. Such den stärksten Zug.",
+   "Finde die Gewinnidee."
+  ],
+  "review": "Hier bist du schon einmal ins Stolpern geraten. Probier’s noch mal.",
+  "solved": [
+   "So geht’s!",
+   "Gut gesehen!",
+   "Genau!",
+   "Das ist der Zug!"
+  ],
+  "sessionOutro": [
+   "Das war’s für heute. Gut gemacht!",
+   "Training geschafft. Mit jeder Übung wirst du stärker."
+  ]
+ }
+}

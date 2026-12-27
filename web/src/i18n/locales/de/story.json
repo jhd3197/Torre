@@ -1,0 +1,210 @@
+{
+ "page": {
+  "jump": "Zur nächsten Übung springen",
+  "return": "Zurück zur Karte",
+  "label": "Geschichte",
+  "loading": "Deine Reise wird geladen…",
+  "title": "Geschichte",
+  "lead": "Lerne Schach Schritt für Schritt. Am Ende jedes Kapitels warten eine Aufgabenserie und ein Endgegner auf dich. Mit einem Sieg schaltest du das nächste Kapitel frei.",
+  "library": "Du willst dich einfach umsehen? <library>Öffne die Lektionsbibliothek</library>."
+ },
+ "check": {
+  "title": "Kennst du die Grundlagen schon?",
+  "review": "Wie gut kennst du die Grundlagen?",
+  "reviewIntro": "Spiele acht Stellungen, um deine Stufe für die Geschichte zu ermitteln. Dein bisheriger Fortschritt bleibt erhalten.",
+  "intro": "Versuche dich an acht Stellungen. Für jede, die du beim ersten Versuch ohne Tipp löst, darfst du die zugehörige Lektion überspringen.",
+  "start": "Meine Stufe ermitteln",
+  "again": "Erneut versuchen",
+  "pass": "Später üben",
+  "level": "Deine Stufe in der Geschichte · {{level}} · {{score}}/{{total}}",
+  "private": "Nur du siehst deine Stufe. Du kannst den Test wiederholen und übersprungene Lektionen jederzeit nachholen.",
+  "starter": "Figuren kennenlernen",
+  "learning": "Taktische Motive erkennen",
+  "ready": "Sichere Grundlagen",
+  "score": "Du hast {{score}} von {{total}} Stellungen auf Anhieb und ohne Tipps gelöst. Deine Stufe in der Geschichte siehst nur du. Sie hat keinen Einfluss auf deine Schachwertung.",
+  "encourage": "Nimm dir für die Lektionen so viel Zeit, wie du brauchst. Rooky zeigt dir jeden Zug. Du kannst jederzeit um einen Tipp bitten.",
+  "canSkip": "Diese Lektionen kannst du überspringen",
+  "replay": "Die Sterne und XP kannst du dir jederzeit danach holen.",
+  "next": "Empfohlene nächste Lektion · {{title}}",
+  "skip_one": "1 Lektion überspringen",
+  "skip_other": "{{count}} Lektionen überspringen",
+  "known": "Übersprungen · jederzeit spielbar"
+ },
+ "chapter": {
+  "lockedLabel": "Kapitel {{number}}, gesperrt",
+  "kicker": "Kapitel {{number}}",
+  "steps": "{{done}} / {{total}} Schritte",
+  "stars": "{{earned}} von {{available}} Sternen",
+  "locked": "Gesperrt",
+  "beatBoss": "Besiege {{boss}}, um dieses Kapitel freizuschalten.",
+  "finishPrevious": "Schließe zuerst das vorige Kapitel ab.",
+  "boss": "Endgegner: {{name}}"
+ },
+ "node": {
+  "resume": "Fortsetzen",
+  "resumeStep": "Schritt {{step}} von {{total}}",
+  "gauntlet": "Aufgabenserie",
+  "boss": "Endgegner: {{name}}",
+  "minutes": "{{count}} Min.",
+  "puzzles_one": "{{count}} Aufgabe",
+  "puzzles_other": "{{count}} Aufgaben",
+  "rated": "Wertung {{elo}}",
+  "stars": "{{stars}} von 3 Sternen",
+  "start": "Start",
+  "locked": "{{title}} (gesperrt)"
+ },
+ "focus": {
+  "lesson": "Lektion",
+  "gauntlet": "Aufgabenserie zu „{{chapter}}“",
+  "boss": "Endgegner in „{{chapter}}“",
+  "leave": "{{label}} verlassen",
+  "progress": "Fortschritt bei „{{label}}“",
+  "xpTitle": "Stufe {{level}} · {{into}} von {{total}} XP bis zur nächsten Stufe",
+  "xp": "{{xp}} XP"
+ },
+ "exit": {
+  "title": "Warte, bleib noch kurz!",
+  "body": "Du bist gerade so gut in Schwung. Dein Weg läuft dir nicht davon, aber dein Trainer würde die Runde gern mit dir zu Ende bringen.",
+  "streak": "Deine Serie von {{days}} Tagen steht heute noch auf dem Spiel.",
+  "stay": "Weiterlernen",
+  "leave": "Verlassen"
+ },
+ "boss": {
+  "resume": "Partie gegen {{name}} fortsetzen",
+  "unavailable": "Der Endgegner dieses Kapitels ist noch nicht verfügbar. Die Aufgabenserie oben zählt trotzdem.",
+  "kicker": "{{chapter}} · Endgegner",
+  "meta": "Wertung {{elo}} · {{kind}}",
+  "quote": "„{{hello}}“",
+  "stars": "Dein Rekord gegen {{name}}: {{stars}} von 3 Sternen",
+  "beaten": "Du hast {{name}} schon besiegt und das nächste Kapitel freigeschaltet. Tritt noch einmal an, um die übrigen Sterne zu holen.",
+  "stakes": "Gewinne oder halte mindestens zwanzig Züge durch, um das nächste Kapitel freizuschalten. Eine Niederlage kostet dich nichts. Versuch es so oft du willst.",
+  "fightAgain": "Noch mal antreten",
+  "start": "Duell starten",
+  "note": "Die Partie öffnet sich unter „Spielen“. Das Ergebnis wird bei Partieende sofort gespeichert. Komm danach hierher zurück."
+ },
+ "gauntlet": {
+  "boss": "{{name}} herausfordern",
+  "retries": "Du hast beliebig viele Versuche.",
+  "noFresh": "Zu den Themen dieses Kapitels gibt es gerade keine neuen Aufgaben. Versuche es später noch einmal.",
+  "cleared": "Aufgabenserie geschafft",
+  "clearedBody": "Drei Aufgaben gelöst! Am Ende des Weges wartet der Endgegner aus „{{chapter}}“ auf dich.",
+  "continue": "Weiter",
+  "loading": "Aufgabe {{number}} von {{total}} wird geladen…",
+  "progress": "Aufgabe {{number}} von {{total}}",
+  "nicelyDone": "Gut gemacht!",
+  "withHelp": "Mit Hilfe gelöst.",
+  "finish": "Aufgabenserie abschließen",
+  "next": "Nächste Aufgabe",
+  "tryAgain": "Versuch es noch einmal.",
+  "notTheMove": "<strong>{{san}}</strong> ist hier nicht der richtige Zug.",
+  "retry": "Erneut versuchen",
+  "check": "Prüfen",
+  "showHint": "Tipp anzeigen",
+  "showMove": "Zug zeigen",
+  "clean": "Auf Anhieb und ohne Tipp. Da muss sich der Endgegner warm anziehen.",
+  "helped": "Gelöst! Ohne Hilfe darfst du dir innerlich gleich doppelt gratulieren.",
+  "toMove": {
+   "white": "Weiß am Zug.",
+   "black": "Schwarz am Zug."
+  },
+  "findBest": "Finde den besten Zug.",
+  "hint": "<strong>Tipp:</strong> Zieh mit der eingekreisten Figur.",
+  "arrow": "Der Pfeil zeigt dir den Zug <strong>{{san}}</strong>. Spiel ihn auf dem Brett.",
+  "movesSoFar": "Bisherige Züge"
+ },
+ "placement": {
+  "title": "Ein paar Kapitel überspringen?",
+  "body": "Du löst Taktikaufgaben schon auf dem Niveau von {{rating}} Punkten. Die ersten Kapitel wären zum Aufwärmen. Du kannst gleich mit einer passenden Herausforderung starten.",
+  "accept": "Bis Kapitel {{through}} freischalten",
+  "decline": "Von vorn anfangen"
+ },
+ "sidebar": {
+  "lines": [
+   [
+    "Auch die Besten haben mal klein angefangen.",
+    "Weiter so!"
+   ],
+   [
+    "Kleine Züge führen zu großen Siegen.",
+    "Eine Lektion nach der anderen."
+   ],
+   [
+    "Geduld zahlt sich am Brett aus.",
+    "Lass dir Zeit."
+   ],
+   [
+    "Aus jedem Fehler kannst du etwas lernen.",
+    "Versuch es noch mal!"
+   ],
+   [
+    "Mit jeder Partie wirst du stärker.",
+    "Du bist auf dem richtigen Weg."
+   ],
+   [
+    "Prüfe alle Schachgebote und Schlagzüge.",
+    "Und dann atme tief durch."
+   ],
+   [
+    "Mit einem Plan kommst du weiter als mit Raten.",
+    "Denk einen Zug weiter."
+   ]
+  ],
+  "days": {
+   "mon": "Mo",
+   "tue": "Di",
+   "wed": "Mi",
+   "thu": "Do",
+   "fri": "Fr",
+   "sat": "Sa",
+   "sun": "So"
+  },
+  "label": "Dein Fortschritt",
+  "title": "Dein Fortschritt",
+  "lessons": "{{done}} / {{total}} Lektionen",
+  "xpEarned": "Gesammelte XP",
+  "stars": "Sterne",
+  "chapters": "Kapitel",
+  "streak": "Serie von {{days}} Tagen",
+  "startStreak": "Serie starten",
+  "doneToday": "Für heute geschafft. Bis morgen!",
+  "meetGoal": "Erreiche heute dein Tagesziel, um die Serie fortzusetzen."
+ },
+ "streak": {
+  "chipTitle": "Serie von {{days}} Tagen · heute {{xp}}/{{goal}} XP",
+  "goalTitle": "Tagesziel {{xp}}/{{goal}} XP",
+  "goalLabel": "Heutiges Ziel: {{xp}} von {{goal}} XP",
+  "goal": "Tagesziel {{xp}}/{{goal}} XP",
+  "freezes_one": "1 Joker für deine Serie. Du kannst einen Tag aussetzen, ohne die Serie zu verlieren.",
+  "freezes_other": "{{count}} Joker für deine Serie. Jeder Joker schützt dich für einen ausgelassenen Tag."
+ },
+ "chapters": {
+  "first-moves": {
+   "title": "Die ersten Züge",
+   "tagline": "Lerne die Figuren und die Regeln kennen und entdecke, wie du eine Partie gewinnst."
+  },
+  "the-mating-net": {
+   "title": "Das Mattnetz",
+   "tagline": "Jeder König lässt sich in die Enge treiben. Lerne die Mattbilder kennen, die Partien entscheiden."
+  },
+  "opening-ideas": {
+   "title": "Ideen für die Eröffnung",
+   "tagline": "Besetze das Zentrum, entwickle deine Figuren und rochiere. So umgehst du viele Eröffnungsfallen."
+  },
+  "tricks-of-the-trade": {
+   "title": "Tricks und Kniffe",
+   "tagline": "Mit Gabeln, Fesselungen und Spießen gewinnst du schnell Material."
+  },
+  "the-quiet-board": {
+   "title": "Ruhe auf dem Brett",
+   "tagline": "Gewinne mit leisen Zügen. Achte auf wichtige Felder, Bauernstrukturen und langfristige Pläne."
+  },
+  "the-last-twenty-moves": {
+   "title": "Die letzten zwanzig Züge",
+   "tagline": "Vereinfache die Stellung, erhöhe den Druck und verwerte deinen Vorteil. Im Endspiel fallen die Entscheidungen."
+  },
+  "the-immortals": {
+   "title": "Die Unsterblichen",
+   "tagline": "Spiele die Partien nach, die unser Schach geprägt haben. Dann schreibe selbst Geschichte."
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "title": "Matt mit zwei Läufern",
+ "summary": "Zwei Läufer und ein König können das Matt erzwingen, aber nur in der Nähe einer Ecke. Lerne die Idee kennen und übe die entscheidenden letzten Züge.",
+ "unit": "Einfache Mattführungen",
+ "steps": [
+  {
+   "id": "the-wall",
+   "title": "Eine Mauer aus Diagonalen",
+   "text": "Ein Läufer erreicht nur Felder einer Farbe. Stehen ein weißfeldriger und ein schwarzfeldriger Läufer nebeneinander, decken sie zusammen einen Streifen aus Diagonalen, den der König nicht überqueren kann. Mit deinem König drängen die Läufer den Gegner langsam zurück. Das Matt gelingt nur in oder nahe einer Ecke. Der ganze Weg kann rund zwanzig Züge dauern. Hier üben wir den Schluss.",
+   "narration": "Gemeinsam bilden zwei Läufer eine Mauer, durch die der König nicht hindurchkommt. Einer deckt die weißen Felder, der andere die schwarzen. Dieses Matt klappt nur in der Nähe einer Ecke. Der Weg dorthin dauert eine Weile, deshalb üben wir hier die letzten Züge."
+  },
+  {
+   "id": "corner-check",
+   "title": "Ab in die Ecke",
+   "prompt": "Matt in zwei Zügen. Treibe den König mit einem Schach des weißfeldrigen Läufers in die Ecke.",
+   "hint": "Von d3 aus gibt der weißfeldrige Läufer auf der Diagonale nach b1 Schach. Nutze danach die lange schwarze Diagonale.",
+   "success": "Läufer nach d3 gibt Schach und lässt dem König nur a1. Dann gibt der Läufer auf e5 über die lange Diagonale Schach. Alle Fluchtfelder sind gedeckt.",
+   "narration": "Der König ist nur einen Schritt von der Ecke entfernt. Gib mit dem weißfeldrigen Läufer so Schach, dass nur die Ecke übrig bleibt. Dann zieht der schwarzfeldrige Läufer auf die lange Diagonale und setzt matt."
+  },
+  {
+   "id": "beside-the-corner",
+   "title": "Nahe an der Ecke",
+   "prompt": "Matt in zwei Zügen. Beginne mit einem Schach des schwarzfeldrigen Läufers.",
+   "hint": "Der schwarzfeldrige Läufer kann direkt neben dem König Schach geben. Dort deckt ihn dein eigener König.",
+   "success": "Auf f2 gibt der Läufer Schach und ist von deinem König gedeckt. Der gegnerische König zieht nach f1 und Läufer nach c4 schließt die letzte Diagonale. Der König ist gar nicht bis in die Ecke gekommen. Er war schon nahe genug, dass der Brettrand und dein König die halbe Arbeit erledigt haben.",
+   "narration": "Diesmal fängst du mit dem schwarzfeldrigen Läufer an. Auf f2 gibt er Schach und dein König deckt ihn. Weicht der schwarze König aus, kommt der weißfeldrige Läufer nach c4 und macht die Tür zu."
+  },
+  {
+   "id": "quiet-first",
+   "title": "Zuerst ein ruhiger Zug",
+   "prompt": "Matt in drei Zügen. Nimm dem König zuerst ohne Schach ein Feld. Gib danach zweimal Schach.",
+   "hint": "Zieh den weißfeldrigen Läufer auf die h-Linie, sodass dem König nur h1 und g1 bleiben.",
+   "success": "Läufer nach h3 nimmt dem König f1 und g2, ohne Schach zu geben. Weil h1 frei bleibt, ist es kein Patt. Läufer nach g2 treibt den König mit Schach zurück und Läufer nach e3 setzt matt.",
+   "narration": "Der stärkste Zug ist hier ganz ruhig. Stell den weißfeldrigen Läufer auf h3. Dann kann der König nur noch zwischen g1 und h1 hin und her ziehen. Gib mit dem weißfeldrigen Läufer Schach und setze mit dem schwarzfeldrigen matt."
+  },
+  {
+   "id": "where-to-mate",
+   "title": "Wo endet die Partie?",
+   "question": "Du spielst mit König und zwei Läufern gegen einen alleinstehenden König. Wo muss der gegnerische König fürs Matt stehen?",
+   "options": [
+    {
+     "text": "In einer Ecke oder ganz in ihrer Nähe",
+     "why": "In der Nähe einer Ecke nehmen zwei Brettränder dem König gleichzeitig Felder weg. Die übrigen können zwei Läufer und ein König abdecken."
+    },
+    {
+     "text": "Irgendwo am Brettrand",
+     "why": "In der Mitte des Brettrands hat der König zu viele Felder beider Farben. Du musst ihn weiter in Richtung einer Ecke drängen."
+    },
+    {
+     "text": "Im Zentrum",
+     "why": "Im Zentrum hat der König acht Felder um sich herum. Das sind zu viele für zwei Läufer und einen König."
+    }
+   ],
+   "narration": "Letzte Frage. Wo auf dem Brett können zwei Läufer tatsächlich mattsetzen? Wenn du das weißt, kennst du das Ziel dieses Endspiels. Ausgezeichnet!"
+  }
+ ]
+}

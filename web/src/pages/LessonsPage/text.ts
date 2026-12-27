@@ -2,8 +2,8 @@
 import { NARRATION_PART, narrationText } from '../../hooks/useNarration';
 import { sanText } from '../../lib/notation';
 
-// Bare coordinates and algebraic moves, including Spanish and Portuguese piece letters.
-const SQUARE = /\b(?:[KQRBNTCD][a-h1-8]?x?|[a-h]x)?([a-h][1-8])\b/g;
+// Bare coordinates and algebraic moves, including local piece letters.
+const SQUARE = /\b(?:[KQRBNTCDALS][a-h]?[1-8]?x?|[a-h]x)?([a-h][1-8])\b/g;
 export const namedSquares = (text: string) => Array.from(text.matchAll(SQUARE), match => match[1]);
 
 /** Hold the last reference until the next one. Before the first, show the full diagram. */

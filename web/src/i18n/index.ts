@@ -12,11 +12,11 @@ import { initReactI18next } from 'react-i18next';
 import { placeholderText } from '../lib/notation';
 import { createSetting } from '../lib/settings';
 
-export const LANGUAGES = ['en', 'es', 'pt'] as const;
+export const LANGUAGES = ['en', 'es', 'pt', 'de'] as const;
 export type Language = typeof LANGUAGES[number];
-export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Español', pt: 'Português' };
-/** The language as a page or a browser voice names it: our Portuguese is Brazilian. */
-export const languageTag = (lang: string) => (lang === 'pt' ? 'pt-BR' : lang);
+export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Español', pt: 'Português', de: 'Deutsch' };
+/** Use the same locale for browser narration and the document. */
+export const languageTag = (lang: string) => (lang === 'pt' ? 'pt-BR' : lang === 'de' ? 'de-DE' : lang);
 
 // The English content file repeats what the data modules say, for the translators and the tests.
 const loaders = import.meta.glob<Record<string, unknown>>(['./locales/*/*.json', '!./locales/en/content.json'], { import: 'default' });
