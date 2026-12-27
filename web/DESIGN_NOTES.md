@@ -37,7 +37,8 @@ Rules, enforced by `src/styles/styles.test.ts` (part of `.\dev.ps1 test-web`):
 - **Widths come from the breakpoints**: `@include down(md) { … }`. Never a raw
   `@media (max-width: 812px)`.
 - **Fonts come from `$font-sans` (Nunito) and `$font-mono` (DM Mono).** Mono is
-  for chess data only (moves, ratings, clocks, counts), never for labels.
+  for chess data only (moves, ratings, clocks, counts), never for labels. Nunito
+  ships with the app (`styles/_fonts.scss`); no other stylesheet names a font.
 - **The stylesheet must compile** (the test compiles `main.scss`).
 
 Format with `.\dev.ps1 format` (Prettier, `web/.prettierrc.json`).

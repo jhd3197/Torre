@@ -1,5 +1,6 @@
 // Shared styles load with the shell. Each lazy page imports its own partials.
 // Keep cross-page controls here so their appearance never depends on visit order.
+@use "fonts";
 @use "studio";
 @use "insights";
 @use "bot-lobby";

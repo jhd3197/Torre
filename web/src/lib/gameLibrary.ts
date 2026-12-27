@@ -1,5 +1,4 @@
 import type { GameSummary } from '../types';
-import { botById } from '../data/bots';
 import { api, ApiError } from './api';
 
 export const FIRST_PAGE = 6;
@@ -26,17 +25,26 @@ export interface GamePage {
   counts?: Record<GameResult, number>;
 }
 
-/** Older bot games were saved with the bot's id only: show the name you know it by. */
-const named = (game: GameSummary): GameSummary => {
-  const bot = game.type === 'studio' && game.opponent ? botById(game.opponent) : undefined;
-  return bot ? { ...game, opponent: bot.name } : game;
-};
+/** Older games, and those with a bot that has no portrait, saved only its id: "granny-rose", "v2024.02".
+ *  A name has a capital or a space. */
+const oldBotId = (game: GameSummary) =>
+  game.type === 'studio' && /^[a-z0-9.-]+$/.test(game.opponent ?? '') ? game.opponent : undefined;
 
 /** A page of the library, for the search and filters given. */
 export async function gamesPage(request: object | undefined, signal: AbortSignal): Promise<GamePage> {
   const page = await api<GamePage>('api/games', request, signal);
   if (!Array.isArray(page?.games)) return page;
   const { overview } = page;
+  // The shell requests the first six games on every route. Leave the roster and
+  // its translations to pages that show bots unless there are old ids to resolve.
+  if (!page.games.some(oldBotId) && !overview?.form.some(oldBotId)) return page;
+  const roster = await import('../data/bots').catch(() => null);
+  if (!roster) return page; // A missing chunk must not hide the games.
+  const named = (game: GameSummary): GameSummary => {
+    const id = oldBotId(game);
+    const bot = id && roster.botById(id);
+    return bot ? { ...game, opponent: bot.name } : game;
+  };
   return { ...page, games: page.games.map(named), ...(overview ? { overview: { ...overview, form: overview.form.map(named) } } : {}) };
 }
 

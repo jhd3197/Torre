@@ -7,7 +7,6 @@ import { EngineProfileEditor } from './EngineProfileEditor';
 import { botForEngine, engineFigure } from '../data/bots';
 import { usePoll } from '../hooks/usePoll';
 import { api } from '../lib/api';
-import { analysisEngine } from '../lib/settings';
 import { useGameData } from '../state/AppData';
 import type { EngineInfo, EngineInstallStatus, EngineModel } from '../types';
 
@@ -21,26 +20,6 @@ function thisPlatform(): 'windows' | 'linux' | 'macos' {
 const INSTALL_POLL_MS = 1000;
 const INSTALL_FIRST_POLL_MS = 500;
 const IDLE: EngineInstallStatus = { running: false, engine_id: null, model_id: null, phase: null, downloaded: 0, total: 0, error: null };
-
-/** Which installed engine analyzes (Settings → Analysis); shown once there is more than one to choose from. */
-export function AnalysisEngineChoice() {
-  const { t } = useTranslation('engines');
-  const { engines } = useGameData();
-  const chosen = analysisEngine.use();
-  const installed = engines.filter(engine => engine.installed);
-  if (installed.length < 2) return null;
-  // An uninstalled choice falls back to Stockfish where it is used; show that here too.
-  const analysisId = installed.some(engine => engine.id === chosen) ? chosen : 'stockfish';
-  return (
-    <div className="settings-row">
-      <span className="settings-row-text"><strong>{t('analysis.title')}</strong><small>{t('analysis.note')}</small></span>
-      <select className="settings-select" aria-label={t('analysis.title')} value={analysisId}
-        onChange={e => analysisEngine.set(e.target.value)}>
-        {installed.map(engine => <option key={engine.id} value={engine.id}>{engine.name}</option>)}
-      </select>
-    </div>
-  );
-}
 
 export function EngineSettings() {
   const { t } = useTranslation('engines');

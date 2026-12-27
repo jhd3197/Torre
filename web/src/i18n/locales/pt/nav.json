@@ -1,5 +1,6 @@
 {
  "brand": "Torre",
+ "dev": "Desenvolve o Torre",
  "splash": {
   "games": "Preparando suas partidas"
  },
@@ -31,6 +32,7 @@
   "puzzles": "Problemas",
   "profile": "Perfil",
   "settings": "Configurações",
+  "account": "Conta",
   "arena": "Arena",
   "closeMenu": "Fechar menu",
   "fold": "Recolher navegação",

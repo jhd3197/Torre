@@ -556,6 +556,9 @@ $gutter: 14px;
   gap: 12px;
 }
 .phone-bot {
+  // The list holds hundreds of cards. The browser leaves out the ones far from the screen.
+  content-visibility: auto;
+  contain-intrinsic-size: auto 218px;
   display: flex;
   flex-direction: column;
   padding: 0;

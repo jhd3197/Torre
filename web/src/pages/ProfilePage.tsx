@@ -80,7 +80,7 @@ export function ProfilePage() {
 
   return (
     <section id="profile" className="profile-page" aria-label={t('label')}>
-      <PlayerIdentity hosted={!!account} name={insights?.user?.trim() || ''}
+      <PlayerIdentity hosted={!!account} dev={account?.admin} name={insights?.user?.trim() || account?.name || ''}
         archive={gamesLoaded && <p>{archive.total ? t('archive', { count: archive.total, value: formatNumber(archive.total) }) : t('archiveEmpty')}</p>}>
         <LevelCard profile={profile} />
       </PlayerIdentity>

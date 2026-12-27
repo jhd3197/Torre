@@ -4,7 +4,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mascot, Stars } from '../Reward';
-import { chapterBoss, type StoryChapter } from '../../data/story';
+import type { StoryChapter } from '../../data/story';
+import { chapterBoss } from '../../data/storyBoss';
 import { START_FEN } from '../../lib/format';
 import { bossStars } from '../../lib/story';
 import { loadStars } from '../../lib/stars';

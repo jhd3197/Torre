@@ -1,4 +1,4 @@
-// App content kept in TypeScript (bot characters, openings, story chapters) stays English in its
+// App content kept in TypeScript (bot characters, openings) stays English in its
 // data file; translatable() turns chosen fields into getters that read the reader's language from
 // the `content` namespace, falling back to the English. Every field registered here is exported
 // to locales/en/content.json (see content.test.ts), which translate_content.py translates.

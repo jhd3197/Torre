@@ -453,7 +453,8 @@ Open **http://127.0.0.1:1886** (the year of the first World Championship). If th
 `torre/server/studio.py` is a Python HTTP server. By default it listens on loopback
 and uses the existing virtual environment and Stockfish installation. It serves the built interface from
 `torre/ui/`, which `dev.ps1` builds from `web/` (it is not committed). Games and
-analysis stay local. Google Fonts are optional; local fallback fonts work offline.
+analysis stay local. The main font ships with the app. The font for numbers and codes comes from Google
+Fonts, and one of your computer's own takes its place offline.
 Your latest game against Stockfish is saved in this browser automatically; select
 **Play → Back to game** to resume it after returning. **Start game** replaces this saved session.
 Exploring an alternative leaves the archived game unchanged.

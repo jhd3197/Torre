@@ -3565,35 +3565,5 @@
    "name": "Abertura Vienense",
    "origin": "O nome vem dos jogadores de Viena que a desenvolveram em meados do século XIX."
   }
- },
- "story": {
-  "first-moves": {
-   "tagline": "Conheça as peças, aprenda as regras e veja como se ganha uma partida.",
-   "title": "Primeiros lances"
-  },
-  "opening-ideas": {
-   "tagline": "Ocupe o centro, desenvolva, faça o roque e escape das armadilhas que esperam quem não faz isso.",
-   "title": "Ideias de abertura"
-  },
-  "the-immortals": {
-   "tagline": "Percorra as partidas que fizeram do xadrez o que ele é. Depois, crie as suas.",
-   "title": "Partidas imortais"
-  },
-  "the-last-twenty-moves": {
-   "tagline": "Simplifique, aperte, converta. É no final que a partida se decide.",
-   "title": "Os últimos vinte lances"
-  },
-  "the-mating-net": {
-   "tagline": "Todo rei pode ser encurralado. Aprenda os padrões que encerram partidas.",
-   "title": "A rede de mate"
-  },
-  "the-quiet-board": {
-   "tagline": "Vença sem fogos de artifício: casas, estruturas e planos lentos.",
-   "title": "O tabuleiro silencioso"
-  },
-  "tricks-of-the-trade": {
-   "tagline": "Garfos, cravadas e espetos: os atalhos para ganhar material.",
-   "title": "Truques do ofício"
-  }
  }
 }

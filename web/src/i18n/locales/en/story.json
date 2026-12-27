@@ -176,5 +176,35 @@
     "goal": "Today’s goal {{xp}}/{{goal}} XP",
     "freezes_one": "1 streak freeze: a missed day will not break it.",
     "freezes_other": "{{count}} streak freezes: each covers one missed day."
+  },
+  "chapters": {
+    "first-moves": {
+      "title": "First Moves",
+      "tagline": "Meet the pieces, learn the rules, and see how a game is won."
+    },
+    "the-mating-net": {
+      "title": "The Mating Net",
+      "tagline": "Every king can be cornered. Learn the patterns that end games."
+    },
+    "opening-ideas": {
+      "title": "Opening Ideas",
+      "tagline": "Centre, develop, castle, and dodge the traps waiting for those who don’t."
+    },
+    "tricks-of-the-trade": {
+      "title": "Tricks of the Trade",
+      "tagline": "Forks, pins and skewers: the shortcuts to winning material."
+    },
+    "the-quiet-board": {
+      "title": "The Quiet Board",
+      "tagline": "Win without fireworks: squares, structures and slow plans."
+    },
+    "the-last-twenty-moves": {
+      "title": "The Last Twenty Moves",
+      "tagline": "Simplify, squeeze, convert. Endgames are where games are decided."
+    },
+    "the-immortals": {
+      "title": "The Immortals",
+      "tagline": "Walk the games that made chess what it is, then make your own."
+    }
   }
 }

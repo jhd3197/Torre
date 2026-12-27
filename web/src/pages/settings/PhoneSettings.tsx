@@ -12,12 +12,14 @@ import { usePieceSet } from '../../lib/pieces';
 import { settingsPath } from '../../lib/routes';
 import { initials, useHostedAccount } from '../../hooks/useHostedAccount';
 import { BACK_ICON } from '../../components/workspace/PhoneParts';
+import { DevBadge } from '../../components/DevBadge';
 import type { SectionId } from './search';
 
 type Tone = 'green' | 'amber' | 'grey';
 
 /** Each section's icon (one SVG path) and tile colour. */
 const ICONS: Record<Exclude<SectionId, 'sidebar'>, [string, Tone]> = {
+  account: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'green'],
   general: ['M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6', 'grey'],
   display: ['M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18', 'green'],
   sound: ['M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14', 'amber'],
@@ -31,7 +33,7 @@ const ICONS: Record<Exclude<SectionId, 'sidebar'>, [string, Tone]> = {
   about: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01', 'amber'],
 };
 
-/** The sidebar section is left out: a phone has a tab bar, not a sidebar. */
+/** The sidebar section is left out: a phone has a tab bar, not a sidebar. The card on top opens Account. */
 const GROUPS: [string, (keyof typeof ICONS)[]][] = [
   ['app', ['general', 'display', 'sound']],
   ['coach', ['voice', 'learning', 'ai']],
@@ -83,9 +85,9 @@ export function PhoneSettingsHome({ search, results }: { search: ReactNode; resu
       {search}
       {results ?? <>
       {account && (
-        <Link className="phone-settings-account" to="/profile">
+        <Link className="phone-settings-account" to={settingsPath('account')}>
           <span className="phone-settings-avatar" aria-hidden="true">{initials(account.name)}</span>
-          <span><strong>{account.name}</strong><small>{account.email}</small></span>
+          <span><strong>{account.name}{account.admin && <> <DevBadge /></>}</strong><small>{account.email}</small></span>
           {CHEVRON}
         </Link>
       )}
