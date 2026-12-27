@@ -1,0 +1,61 @@
+{
+ "title": "Der Colle-Angriff",
+ "summary": "Mit e4 öffnest du die Stellung vor dem schwarzen König. Nutze die lange Diagonale und lerne das Läuferopfer auf h7 kennen.",
+ "unit": "Colle-System",
+ "steps": [
+  {
+   "id": "lines-open",
+   "title": "Was öffnet e4?",
+   "text": "Nach dem Vorstoß des e-Bauern nach e4 und einigen Abtäuschen steht dein Läufer auf e4. Von dort blickt er in zwei Richtungen. Er zielt auf h7 neben dem schwarzen König und über c6 auf den Turm auf a8. Dein Läufer auf c1 ist endlich frei und der Springer auf f3 kann nach g5 springen. Schwarz muss alles gleichzeitig im Blick behalten.",
+   "narration": "Schau, was der Vorstoß e4 bewirkt. Bauer nach e4. [move] Schwarz schlägt. [move] Dein Springer schlägt zurück. [move] Schwarz tauscht die Springer. [move] Und dein Läufer landet auf e4. [move] Jetzt hat er gleichzeitig die Ecke beim König und den Damenflügel im Visier. Und dein anderer Läufer hat endlich freie Bahn."
+  },
+  {
+   "id": "long-diagonal",
+   "title": "Nutze die lange Diagonale",
+   "prompt": "Nach dem letzten Zug von Schwarz steht eine Figur ungedeckt. Gewinne Material.",
+   "hint": "Folge der Diagonale deines Läufers bis in die Ecke.",
+   "success": "Der schwarze b-Bauer hat den Springer auf c6 gedeckt. Jetzt kann dein Läufer den Springer schlagen und greift gleich den Turm auf a8 an. So gewinnst du eine ganze Figur.",
+   "narration": "Schwarz hat den b-Bauern vorgezogen. Der hat gerade noch den Springer auf c6 gedeckt. Schau mal, wohin dein Läufer zielt."
+  },
+  {
+   "id": "greek-gift-setup",
+   "title": "Das klassische Läuferopfer",
+   "text": "Manchmal kommt dein Bauer bis e5 und vertreibt den schwarzen Springer von f6. Dann deckt nur der König das Feld h7. Prüfe vier Dinge. Kann dein Läufer mit Schach auf h7 schlagen? Kann dein Springer auf g5 Schach geben? Kommt die Dame nach h5? Ist g5 von keiner schwarzen Figur gedeckt? Wenn alles passt, ist das Läuferopfer auf h7 möglich.",
+   "narration": "Jetzt kommt ein Klassiker. Dein Bauer auf e5 hat den schwarzen Springer vertrieben. Nur noch der König deckt h7. Läufer, Springer und Dame stehen bereit für das klassische Läuferopfer."
+  },
+  {
+   "id": "greek-gift",
+   "title": "Opfere den Läufer",
+   "prompt": "Opfere auf h7 und gib weiter Schach.",
+   "hint": "Der Läufer schlägt auf h7 mit Schach. Dann gibt der Springer auf g5 Schach und die Dame legt auf der Diagonale nach g6 mit einem weiteren Schach nach.",
+   "success": "Die Dame gibt auf der Diagonale Schach. Der schwarze König steckt vor seinen eigenen Bauern fest, direkt neben deiner Dame und deinem Springer. Wäre er nach g8 zurückgekehrt, würde Dame nach h5 Matt auf h7 drohen. Schwarz könnte das Matt nur noch hinauszögern.",
+   "narration": "Los geht’s. Schlag auf h7 mit Schach und gib dann mit dem Springer von g5 aus Schach. Wenn der König nach g6 kommt, gibst du mit der Dame gleich wieder Schach."
+  },
+  {
+   "id": "the-retreat",
+   "title": "Wenn der König zurückläuft",
+   "text": "Der Rückzug nach g8 sieht sicher aus, ist aber noch schlimmer. Dame nach h5 droht mit Matt durch die Dame auf h7, gedeckt vom Springer auf g5. Schwarz kann mit dem Turm ein Fluchtfeld räumen, doch die Dame gibt weiter Schach, bis der König matt ist.",
+   "narration": "Was passiert, wenn der König nach g8 zurückläuft? [move] Dame nach h5! [move] Jetzt droht Matt auf h7. Schwarz kann nur noch Zeit gewinnen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Was verhindert das klassische Läuferopfer meistens?",
+   "options": [
+    {
+     "text": "Ein schwarzer Springer auf f6",
+     "why": "Genau. Der Springer auf f6 deckt h7 und h5. So kommt die Dame nicht durch. Deshalb ist es so wichtig, ihn mit e5 zu vertreiben."
+    },
+    {
+     "text": "Die schwarze Dame auf c7",
+     "why": "Auf c7 steht die Dame weit weg vom König. Sie deckt weder g5 noch h5."
+    },
+    {
+     "text": "Der weiße Turm auf f1",
+     "why": "Der Turm steht nicht im Weg. Er kann später sogar über f3 oder f4 mit angreifen."
+    }
+   ],
+   "narration": "Eine letzte Frage. Woran scheitert das klassische Läuferopfer meistens? Merk dir das, dann weißt du, wann du zuschlagen kannst. Klasse gemacht!"
+  }
+ ]
+}

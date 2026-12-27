@@ -30,6 +30,11 @@ test('locales/en/content.json matches the data files', () => {
   expect(readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n')).toBe(expected);
 });
 
+test('English uses the original content without loading a second copy', () => {
+  expect(i18n.getResourceBundle('en', 'content')).toEqual({});
+  expect(STORY_CHAPTERS[0].title).toBe('First Moves');
+});
+
 test('content follows the language, falling back to English', async () => {
   // A bundle with only the title translated, in place of the real Spanish one for this test.
   const real = i18n.getResourceBundle('es', 'content');

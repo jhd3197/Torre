@@ -1,0 +1,130 @@
+{
+ "label": "Partien importieren",
+ "link": {
+  "title": "Eine Partie per Link analysieren",
+  "placeholder": "https://lichess.org/… oder https://www.chess.com/game/…",
+  "open": "Analyse öffnen",
+  "busy": "Partie wird abgerufen…",
+  "choose": "Wer warst du in dieser Partie?"
+ },
+ "sourceLabel": "Wo sind deine Partien?",
+ "sources": {
+  "chesscom": {
+   "name": "Chess.com",
+   "note": "Live- und Tagespartien aus deinem Konto"
+  },
+  "lichess": {
+   "name": "Lichess",
+   "note": "Alle Partien aus deinem Konto"
+  },
+  "file": {
+   "name": "PGN-Datei oder JDM-Archiv",
+   "note": "Dateien öffnen oder eine Partie einfügen"
+  }
+ },
+ "account": {
+  "username": "Dein Benutzername bei {{site}}",
+  "placeholder": "Benutzername",
+  "range": "Zeitraum",
+  "ranges": {
+   "month": "Letzter Monat",
+   "quarter": "Letzte 3 Monate",
+   "year": "Letztes Jahr",
+   "all": "Gesamter Zeitraum"
+  },
+  "fetch": "Partien suchen",
+  "botsNote": "Die öffentliche Schnittstelle von chess.com stellt keine Bot-Partien bereit. Deshalb lassen sie sich nicht importieren."
+ },
+ "file": {
+  "oneArchive": "Öffne jeweils nur ein indiziertes JDM-Archiv.",
+  "tooLarge": "Wähle weniger Partien aus. Die Vorschau verarbeitet bis zu 20 MB komprimierte JDM-Daten und 30 MB Partietext inklusive Formatierung. Nutze für größere Dateien die Torre-Kommandozeile.",
+  "secure": "Öffne Torre über HTTPS oder auf localhost, um JDM-Archive im Format „compact“, „dense“ oder „indexed“ zu lesen.",
+  "timeout": "Das Öffnen des Archivs dauert zu lange. Versuche es mit einer kleineren Datei oder nutze die Torre-Kommandozeile.",
+  "portable": "Mit „Partien einlesen“ sendest du die ausgewählten Dateien zur Vorschau an deinen Torre-Server. Im nächsten Schritt wählst du aus, welche Partien du speichern möchtest.",
+  "reading": "Partie {{done}} von {{total}} wird eingelesen…",
+  "working": "Partien werden eingelesen…",
+  "emptyArchive": "Dieses Archiv enthält keine Partien.",
+  "invalidArchive": "Das JDM-Archiv konnte nicht gelesen werden. Prüfe die Datei und versuche es erneut.",
+  "cannotRead": "Die ausgewählte Datei konnte nicht geöffnet werden.",
+  "pick": "Partien aus {{name}} auswählen",
+  "member": "PGN-Datei",
+  "number": "Partienummer (1–{{max}})",
+  "local": "Das Archiv bleibt auf diesem Gerät. Wenn du auf „Partien einlesen“ klickst, gelangen nur die hinzugefügten Partien in die Importvorschau.",
+  "add": "Partie zur Liste hinzufügen",
+  "addMember": "Ausgewählte PGN hinzufügen",
+  "addAll": "Gesamtes Archiv hinzufügen",
+  "close": "Archiv schließen",
+  "drop": "Zieh PGN- oder JDM-Dateien hierher oder",
+  "browse": "wähle Dateien aus",
+  "kinds": "Öffne JDM-Dateien im Format „portable“, „compact“ oder „dense“ oder wähle Partien aus einem indizierten Archiv aus.",
+  "remove": "{{name}} entfernen",
+  "paste": "Oder Partien einfügen",
+  "pasteLabel": "Partienotation im PGN-Format",
+  "read": "Partien einlesen"
+ },
+ "choose": {
+  "title": "Unter welchem Namen spielst du?",
+  "note": "Kein Spielername in diesen Partien passt zu deinen Konten. Wähle deinen Namen aus, damit Siege und Niederlagen für deine Seite zählen.",
+  "games_one": "{{count}} Partie",
+  "games_other": "{{count}} Partien",
+  "continue": "Weiter"
+ },
+ "fetching": {
+  "title": "Suche nach Partien von {{username}} auf {{site}}",
+  "label": "Importfortschritt",
+  "month": "{{month}} wird eingelesen · Monat {{done}} von {{total}}",
+  "count_one": "Bisher {{count}} Partie",
+  "count_other": "Bisher {{count}} Partien",
+  "finishing": "Fast fertig…",
+  "cancel": "Abbrechen",
+  "cancelled": "Import abgebrochen."
+ },
+ "preview": {
+  "title_one": "{{count}} Partie gefunden",
+  "title_other": "{{count}} Partien gefunden",
+  "fresh_one": "{{count}} neu",
+  "fresh_other": "{{count}} neu",
+  "have_one": "{{count}} bereits in deiner Bibliothek",
+  "have_other": "{{count}} bereits in deiner Bibliothek",
+  "selectNew": "Neue auswählen",
+  "selectNone": "Auswahl aufheben",
+  "nothing": "Keine Partien gefunden. Versuche es mit einem längeren Zeitraum.",
+  "columns": {
+   "pick": "Importieren",
+   "date": "Datum",
+   "opponent": "Gegner",
+   "color": "Deine Farbe",
+   "result": "Ergebnis",
+   "moves": "Züge"
+  },
+  "pick": "Partie gegen {{opponent}} vom {{date}} importieren",
+  "inLibrary": "In der Bibliothek",
+  "white": "Weiß",
+  "black": "Schwarz",
+  "results": {
+   "win": "Sieg",
+   "loss": "Niederlage",
+   "draw": "Remis",
+   "unknown": "?"
+  },
+  "showMore_one": "{{count}} weitere anzeigen",
+  "showMore_other": "Mehr anzeigen (noch {{count}})",
+  "unreadable_one": "{{count}} Partie konnte nicht gelesen werden",
+  "unreadable_other": "{{count}} Partien konnten nicht gelesen werden",
+  "startOver": "Von vorn beginnen",
+  "import_one": "{{count}} Partie importieren",
+  "import_other": "{{count}} Partien importieren"
+ },
+ "done": {
+  "review": "Partie gegen {{name}} analysieren",
+  "added_one": "{{count}} Partie zur Bibliothek hinzugefügt",
+  "added_other": "{{count}} Partien zur Bibliothek hinzugefügt",
+  "duplicates_one": "{{count}} war bereits vorhanden.",
+  "duplicates_other": "{{count}} waren bereits vorhanden.",
+  "analyze": "Neue Partien analysieren",
+  "running": "Analyse läuft…",
+  "analyzing": "Analyse gestartet. Nach jeder Partie wird deine Statistik aktualisiert.",
+  "open": "Partien öffnen",
+  "more": "Weitere importieren"
+ }
+}

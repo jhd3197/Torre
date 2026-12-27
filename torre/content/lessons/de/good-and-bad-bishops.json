@@ -1,0 +1,47 @@
+{
+ "title": "Gute und schlechte Läufer",
+ "summary": "Ein Läufer, den seine eigenen Bauern einengen, ist ein schlechter Läufer. Lerne, gute von schlechten Läufern zu unterscheiden und einen schlechten Läufer auszuspielen.",
+ "unit": "Figurenspiel",
+ "steps": [
+  {
+   "id": "the-bad-bishop",
+   "title": "Hinter den eigenen Bauern eingesperrt",
+   "text": "Der schwarze Läufer auf c8 zieht auf weißen Feldern. Auch die schwarzen Zentrumsbauern auf d5 und e6 stehen auf weißen Feldern. Sie blockieren seine Diagonalen und lassen ihm kaum Platz. Stehen die eigenen Bauern auf der Felderfarbe des Läufers fest, nennt man ihn einen schlechten Läufer. Bei einem guten Läufer stehen die Bauern auf der anderen Farbe und seine Diagonalen bleiben frei.",
+   "narration": "Schau auf den schwarzen Läufer auf c8. Er zieht auf weißen Feldern, aber genau dort stehen seine eigenen Bauern auf d5 und e6 und sperren ihn ein. Das ist ein schlechter Läufer. Dafür kann der Läufer gar nichts. Es liegt daran, wo seine Bauern stehen."
+  },
+  {
+   "id": "the-rule",
+   "title": "Bauern auf der anderen Felderfarbe",
+   "text": "Beide Seiten haben einen weißfeldrigen Läufer. Alle schwarzen Bauern stehen auf weißen Feldern. Der schwarze Läufer ist an ihre Verteidigung gebunden und kann kein einziges schwarzes Feld kontrollieren. Die weißen Bauern stehen auf schwarzen Feldern. So hat der weiße Läufer freie Bahn und die Bauern sind vor dem schwarzen Läufer sicher. Über schwarze Felder wie c5 kann der weiße König ungehindert eindringen.",
+   "narration": "Beide Seiten haben einen weißfeldrigen Läufer. Trotzdem ist der Unterschied groß. Alle schwarzen Bauern stehen auf weißen Feldern. Der schwarze Läufer muss sie decken und erreicht kein einziges schwarzes Feld. Die weißen Bauern stehen auf schwarzen Feldern. Dadurch hat der weiße Läufer freie Bahn."
+  },
+  {
+   "id": "invade-the-dark-squares",
+   "title": "Über die schwarzen Felder eindringen",
+   "prompt": "Nutze die Felder, die der schwarze Läufer nie decken kann. Dring mit deinem König ein und gewinne einen Bauern.",
+   "hint": "Geh über die schwarzen Felder zum Damenflügel. Erst nach c5, dann nach b6.",
+   "success": "Dein König ist über schwarze Felder eingedrungen, die der schwarze Läufer nie erreichen kann. Der Bauer auf a6 ist gefallen. Weitere werden folgen.",
+   "narration": "Der schwarze Läufer erreicht kein einziges schwarzes Feld. Geh mit deinem König genau über diese Felder hinein, erst nach c5 und dann nach b6. Dort kannst du die schwachen schwarzen Bauern einsammeln."
+  },
+  {
+   "id": "where-pawns-go",
+   "title": "Teste dich selbst",
+   "question": "Du hast nur noch einen weißfeldrigen Läufer. Auf welchen Feldern stehen deine Bauern meistens am besten?",
+   "options": [
+    {
+     "text": "Auf schwarzen Feldern",
+     "why": "Dann blockieren sie deinen Läufer nicht. Zusammen kontrollieren Bauern und Läufer Felder beider Farben."
+    },
+    {
+     "text": "Auf weißen Feldern, damit der Läufer sie decken kann",
+     "why": "So machst du deinen Läufer zum schlechten Läufer. Er muss seine Bauern verteidigen, sie blockieren ihn und die schwarzen Felder gehören dem Gegner."
+    },
+    {
+     "text": "Das spielt keine Rolle",
+     "why": "Das macht einen großen Unterschied. Bauern auf der Felderfarbe deines Läufers blockieren ihn und lassen die andere Farbe schwach werden."
+    }
+   ],
+   "narration": "Letzte Frage. Dein einziger Läufer zieht auf weißen Feldern. Wo sollten deine Bauern stehen? Überleg, was dem Läufer den Weg versperrt. Klasse gemacht!"
+  }
+ ]
+}

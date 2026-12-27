@@ -62,11 +62,11 @@ if (typeof window !== 'undefined' && window.speechSynthesis) void loadVoices();
 
 // Browsers do not say a voice's gender, but male voices are recognizable by name ("Google UK English
 // Male", "Microsoft Guy", "Jorge"...); the rest are taken as female.
-const MALE_VOICE = /\b(male|guy|david|mark|james|george|christopher|eric|roger|andrew|brian|ryan|thomas|daniel|alex|fred|jorge|pablo|raul|alvaro|gonzalo|tomas|emilio|diego|juan|carlos|enrique)\b/i;
+const MALE_VOICE = /\b(male|guy|david|mark|james|george|christopher|eric|roger|andrew|brian|ryan|thomas|daniel|alex|fred|jorge|pablo|raul|alvaro|gonzalo|tomas|emilio|diego|juan|carlos|enrique|stefan|conrad|florian|hans|yannick|viktor)\b/i;
 export const isMaleVoice = (voice: Pick<SpeechSynthesisVoice, 'name'>) => !/female/i.test(voice.name) && MALE_VOICE.test(voice.name);
 
-/** The browser's best voice for the app's language and the chosen coach: a natural one first; for Spanish, a Latin American one, and for Portuguese, a Brazilian one. */
-const REGIONS: Record<string, RegExp> = { es: /-(mx|us|419|co|ar)/i, pt: /[-_]br/i };
+/** Prefer a natural voice matching the chosen coach and regional language. */
+const REGIONS: Record<string, RegExp> = { es: /-(mx|us|419|co|ar)/i, pt: /[-_]br/i, de: /[-_]de\b/i };
 function pickVoice(): SpeechSynthesisVoice | null {
   const lang = (i18n.language || 'en').slice(0, 2);
   const inLanguage = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));

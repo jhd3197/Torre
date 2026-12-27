@@ -1,0 +1,54 @@
+{
+ "title": "Der Bauerndurchbruch",
+ "summary": "Drei Bauern gegen drei, direkt gegenüber. Opfere zwei davon und der dritte wird zur Dame.",
+ "steps": [
+  {
+   "id": "three-against-three",
+   "title": "Drei gegen drei",
+   "text": "Die Bauern stehen sich gegenüber und die Könige sind weit weg am anderen Flügel. Es sieht aus, als könnte nichts passieren. Doch die weißen Bauern stehen schon auf der fünften Reihe, nur drei Schritte vor der Umwandlung. Der schwarze König ist zu weit weg, um zu helfen. Ist Weiß am Zug, kann Weiß zwei Bauern opfern, damit der dritte durchkommt.",
+   "narration": "Drei Bauern gegen drei, direkt gegenüber, und beide Könige weit weg. Alles sieht blockiert aus. Aber die weißen Bauern sind schon nah an der Umwandlung und der schwarze König kommt zu spät. Schau mal, was ein kleines Opfer bewirken kann."
+  },
+  {
+   "id": "break-through",
+   "title": "Brich durch",
+   "prompt": "Opfere Bauern, um eine Dame zu bekommen.",
+   "hint": "Fang mit dem mittleren Bauern an. Nimm dann den Bauern ins Visier, der gerade geschlagen hat.",
+   "success": "Der mittlere Bauer geht voran. Das zweite Opfer macht den Weg frei und der a-Bauer läuft bis nach a8 durch. Der schwarze König ist zu weit weg, um ihn aufzuhalten.",
+   "narration": "Du bist dran. Fang mit dem mittleren Bauern an. Zieh ihn vor und lass Schwarz schlagen. Dann opferst du noch einen Bauern. Jetzt hat der letzte Bauer freie Bahn bis zum Umwandlungsfeld."
+  },
+  {
+   "id": "the-other-capture",
+   "title": "Wenn Schwarz anders schlägt",
+   "prompt": "Diesmal hat Schwarz mit dem c-Bauern geschlagen. Bring den Durchbruch zu Ende.",
+   "hint": "Dieselbe Idee, nur spiegelverkehrt. Opfere auf der anderen Seite.",
+   "success": "Bauer nach a6 lockt den schwarzen b-Bauern weg. Dem c-Bauern steht jetzt nichts mehr im Weg. Würdest du stattdessen auf b6 zurückschlagen, wäre die Stellung völlig ausgeglichen.",
+   "narration": "Schwarz hat mit dem anderen Bauern geschlagen. Die Idee bleibt gleich, nur spiegelverkehrt. Opfere den Bauern auf der anderen Seite und der c-Bauer hat freie Bahn."
+  },
+  {
+   "id": "when-it-works",
+   "title": "Wann funktioniert das?",
+   "text": "Für den Durchbruch brauchst du zwei Dinge. Deine Bauern müssen weit genug vorgerückt sein, damit der letzte nur noch wenige Schritte bis zur Umwandlung hat. Und der gegnerische König muss zu weit weg sein, um ihn einzuholen. Das kannst du mit der Quadratregel prüfen. Wäre hier Schwarz am Zug, käme der König rechtzeitig herüber und würde alles verhindern.",
+   "narration": "Für den Durchbruch brauchst du zwei Dinge. Deine Bauern müssen weit vorgerückt sein und der gegnerische König muss außerhalb des Quadrats des durchlaufenden Bauern stehen. Wäre hier Schwarz am Zug, käme der König noch rechtzeitig herüber."
+  },
+  {
+   "id": "check-the-idea",
+   "title": "Teste dich selbst",
+   "question": "Nach dem Bauernzug nach b6 schlägt Schwarz mit dem a-Bauern. Welcher Zug gewinnt jetzt?",
+   "options": [
+    {
+     "text": "Bauer nach c6",
+     "why": "Das zweite Opfer. Egal wie Schwarz schlägt, der a-Bauer läuft bis nach a8 durch."
+    },
+    {
+     "text": "Mit dem a-Bauern auf b6 zurückschlagen",
+     "why": "So tauschst du nur Bauern. Der schwarze c-Bauer nimmt zurück, der Durchbruch ist vorbei und Schwarz hat keine Sorgen mehr."
+    },
+    {
+     "text": "Bauer nach a6",
+     "why": "Der Bauer auf b7 schlägt ihn und Weiß hat keinen Bauern mehr, der durchbrechen könnte."
+    }
+   ],
+   "narration": "Letzte Frage. Schwarz hat mit dem a-Bauern geschlagen. Mit welchem Zug kannst du noch gewinnen? Finde ihn und du beherrschst einen der schönsten Tricks im Bauernendspiel!"
+  }
+ ]
+}

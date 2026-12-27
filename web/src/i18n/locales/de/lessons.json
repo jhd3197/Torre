@@ -1,0 +1,330 @@
+{
+ "findLesson": "Lektionen suchen",
+ "unfinishedOnly": "Offen",
+ "resumeOnly": "Angefangen",
+ "noLesson": "Keine passenden Lektionen.",
+ "clearFilters": "Filter zurücksetzen",
+ "categories": {
+  "basics": "Grundlagen",
+  "openings": "Eröffnungen",
+  "tactics": "Taktik",
+  "checkmates": "Mattbilder",
+  "endgames": "Endspiele",
+  "strategy": "Strategie",
+  "history": "Geschichte"
+ },
+ "meta": {
+  "minutes": "{{count}} Min.",
+  "steps_one": "{{count}} Schritt",
+  "steps_other": "{{count}} Schritte",
+  "stepsAbout_one": "{{count}} Schritt · etwa {{minutes}} Min.",
+  "stepsAbout_other": "{{count}} Schritte · etwa {{minutes}} Min."
+ },
+ "toMove": {
+  "white": "Weiß am Zug.",
+  "black": "Schwarz am Zug."
+ },
+ "side": {
+  "white": "Weiß",
+  "black": "Schwarz"
+ },
+ "page": {
+  "label": "Lektionen"
+ },
+ "teacher": {
+  "listen": "Dem Trainer zuhören"
+ },
+ "list": {
+  "tryAgain": "Noch mal versuchen",
+  "loading": "Lektionen werden geladen …",
+  "completed": "{{done}} von {{total}} abgeschlossen.",
+  "followStory": "Lieber der Geschichte folgen",
+  "empty": "Keine Lektionen installiert.",
+  "groupDone": "{{done}} von {{total}} geschafft",
+  "problems_one": "Eine Lektionsdatei konnte nicht geladen werden",
+  "problems_other": "{{count}} Lektionsdateien konnten nicht geladen werden",
+  "placement": "Du kannst schon einiges? Mach den Kurztest",
+  "reviewDue_one": "Eine Übung aus einer abgeschlossenen Lektion ist zur Wiederholung fällig.",
+  "reviewDue_other": "{{count}} Übungen aus abgeschlossenen Lektionen sind zur Wiederholung fällig.",
+  "reviewNow": "Jetzt wiederholen",
+  "videos": "Videos",
+  "videosNote": "Schau dir die Partie an und spiel sie anschließend in der Lektion nach."
+ },
+ "tile": {
+  "completed": "Abgeschlossen",
+  "continue": "Weiter bei Schritt {{step}} von {{total}}",
+  "start": "Start",
+  "bestAfter": "Am besten nach „{{lessons}}“",
+  "known": "Schon bekannt",
+  "video": "Video"
+ },
+ "view": {
+  "allLessons": "Alle Lektionen",
+  "loading": "Lektion wird geladen …",
+  "playback": "Lektion abspielen",
+  "boardHighlights": "Markierungen auf dem Brett",
+  "inCheck": "Schach",
+  "checkmate": "Schachmatt",
+  "stalemate": "Patt",
+  "kingCanMove": "Zugmöglichkeiten des Königs",
+  "kingBlocked": "Blockiert",
+  "pauseLesson": "Lektion anhalten",
+  "playLesson": "Lektion abspielen",
+  "pauseAutoplay": "Automatische Wiedergabe anhalten",
+  "autoplay": "Automatisch mit Trainerkommentar abspielen",
+  "mute": "Trainer stummschalten",
+  "unmute": "Trainer wieder hören",
+  "steps": "Lektionsschritte",
+  "step": "Schritt {{number}}",
+  "stepTitled": "Schritt {{number}} · {{title}}",
+  "stepNotReached": "Schritt {{number}} (noch nicht erreicht)",
+  "complete": "Abgeschlossen",
+  "stepOf": "Schritt {{number}} von {{count}}",
+  "intro": "Einführung",
+  "leave": "Lektion verlassen",
+  "inThisLesson": "In dieser Lektion"
+ },
+ "step": {
+  "finish": "Lektion abschließen",
+  "continue": "Weiter",
+  "previousMove": "Voriger Zug",
+  "nextMove": "Nächster Zug",
+  "replay": "Variante von Anfang an abspielen",
+  "replayTitle": "Variante abspielen",
+  "movesSoFar": "Bisherige Züge",
+  "check": "Prüfen",
+  "retry": "Noch mal versuchen",
+  "showMove": "Zug zeigen",
+  "showHint": "Tipp anzeigen",
+  "nicelyDone": "Gut gemacht!",
+  "tryAgain": "Noch nicht ganz",
+  "hint": "<strong>Tipp</strong> {{hint}}"
+ },
+ "reel": {
+  "playback": "Partie abspielen",
+  "pause": "Pause",
+  "play": "Abspielen",
+  "seek": "Durch die Partie blättern",
+  "speed": "Wiedergabegeschwindigkeit {{speed}}-fach, zum Ändern auswählen",
+  "speedTitle": "Wiedergabegeschwindigkeit",
+  "moves": "Partiezüge"
+ },
+ "guess": {
+  "thatWasTheMove": "Genau der Zug wurde gespielt.",
+  "summary": "Dein Ergebnis bei den Schlüsselzügen: {{score}} von {{total}} richtig.",
+  "itWas": "Gespielt wurde {{san}}.",
+  "keepWatching": "Weiter ansehen",
+  "skipToNext": "Zur nächsten Frage springen",
+  "skipToEnd": "Zum Ende springen",
+  "score": "{{score}} von {{total}} Schlüsselzügen gefunden",
+  "findPlayed": "<strong>{{toMove}}</strong> Finde den Zug, der in der Partie gespielt wurde.",
+  "notGameMove": "<strong>{{san}}</strong> wurde in der Partie nicht gespielt.",
+  "notGameMoveTryAgain": "<strong>{{san}}</strong> wurde in der Partie nicht gespielt. Versuch’s noch mal.",
+  "arrow": "Der Pfeil zeigt den Partiezug <strong>{{san}}</strong>. Spiel ihn auf dem Brett nach.",
+  "watching": "Die Partie läuft …"
+ },
+ "play": {
+  "wellDone": "Gut gemacht.",
+  "alsoStrong": "Auch ein starker Zug!",
+  "stockfishRates": "Stockfish bewertet <strong>{{san}}</strong> genauso gut wie <strong>{{lesson}}</strong>, den Zug aus dieser Lektion.",
+  "playAgain": "Noch mal spielen",
+  "notThisIdea": "Ein guter Zug. Hier geht es aber um eine andere Idee.",
+  "strongToo": "<strong>{{san}}</strong> ist ebenfalls stark. In dieser Lektion geht es um einen anderen Zug. Findest du ihn?",
+  "tryAgain": "Noch mal versuchen",
+  "notTheMove": "<strong>{{san}}</strong> ist hier nicht der richtige Zug.",
+  "answers": "{{opponent}} antwortet mit <strong>{{reply}}</strong>.",
+  "answersLine": "{{opponent}} antwortet mit <strong>{{reply}}</strong>. Auf {{next}} folgt dann <strong>{{then}}</strong>.",
+  "startOver": "Variante neu starten",
+  "arrow": "Der Pfeil zeigt den Zug <strong>{{san}}</strong>. Spiel ihn auf dem Brett nach.",
+  "otherDefence": "Die andere Verteidigung probieren",
+  "showMe": "Zeig mir, warum",
+  "showingWhy": "Warum {{san}} nicht funktioniert",
+  "backToPosition": "Zurück zur Stellung",
+  "watchAgain": "Noch mal ansehen",
+  "backOne": "Einen Zug zurücknehmen",
+  "makeMove": "Mach deinen Zug"
+ },
+ "choose": {
+  "right": "Richtig.",
+  "tryAnother": "Versuch eine andere Antwort.",
+  "answers": "Antworten",
+  "pick": "Wähle eine Antwort"
+ },
+ "finished": {
+  "closing": "Gut gemacht! Du hast die Lektion „{{title}}“ abgeschlossen.",
+  "kicker": "Lektion abgeschlossen",
+  "title": "Gut gemacht!",
+  "youFinished": "Du hast <strong>{{title}}</strong> abgeschlossen.",
+  "xpEarned": "Verdiente XP",
+  "firstTry": "Auf Anhieb",
+  "dayStreak": "Tage in Folge",
+  "upNext": "Als Nächstes",
+  "next": "Weiter mit „{{title}}“",
+  "backToMap": "Zurück zur Karte",
+  "backToPath": "Zurück zum Lernpfad",
+  "backToCoach": "Zurück zum Trainer",
+  "backToGame": "Zurück zur Partie",
+  "practise": "An Aufgaben üben",
+  "again": "Noch mal durchgehen",
+  "reviewLater": "In ein bis zwei Tagen erscheinen die Übungen im Training zur Wiederholung. Je sicherer du sie löst, desto länger werden die Abstände.",
+  "perfect": "Perfekte Lektion!",
+  "xp": "XP",
+  "hints": "Tipps",
+  "time": "Zeit"
+ },
+ "intro": {
+  "kinds": {
+   "explain": "Lernen",
+   "play": "Dein Zug",
+   "choose": "Quiz",
+   "reel": "Zuschauen",
+   "guess": "Errate den Zug",
+   "stars": "Sammle die Sterne",
+   "reach": "Erreiche die Flagge",
+   "capture": "Schlag zu!",
+   "count": "Zähle die Felder",
+   "card": "Grundidee"
+  },
+  "kicker": "Lektion",
+  "soundCheck": "Hallo! Wenn du mich hörst, kann’s losgehen. Lass uns zusammen Schach lernen.",
+  "coachTitle": "Der Trainer erklärt dir jeden Schritt",
+  "coachBody": "Dreh den Ton auf oder setz Kopfhörer auf. Teste dann, ob du den Trainer hörst.",
+  "playing": "Wird abgespielt …",
+  "testSound": "Ton testen",
+  "continueFrom": "Weiter bei Schritt {{step}}",
+  "start": "Lektion starten",
+  "startWithoutSound": "Ohne Ton starten",
+  "startSilently": "Stumm starten",
+  "alreadyKnow": "Das kann ich schon",
+  "watch": "Video ansehen",
+  "markedKnown": "Du hast diese Lektion als bekannt markiert. Du kannst sie jederzeit spielen und dir die Sterne verdienen."
+ },
+ "video": {
+  "frame": "{{title}}, Video",
+  "close": "Schließen",
+  "openYouTube": "Auf YouTube öffnen"
+ },
+ "hints": {
+  "nudge": "Prüf vor jedem Zug alle Schachgebote, Schlagzüge und Drohungen.",
+  "whichPiece": "Welche Figur?",
+  "pieceCircled": "Zieh mit der eingekreisten Figur.",
+  "hardMode": "Im schweren Modus gibt es weder Tipps noch Lösungen. Du kannst ihn in den Einstellungen ausschalten.",
+  "title": "Tipps",
+  "used": "{{used}} von {{total}} verwendet",
+  "waiting": "Brauchst du Hilfe? Drück auf „Tipp“.",
+  "revealCost": "Aufdecken · −1 Stern"
+ },
+ "why": {
+  "mate": "Damit kann {{opponent}} dich mattsetzen.",
+  "fork": "Damit kann {{opponent}} zwei deiner Figuren mit einer Gabel angreifen.",
+  "hanging": "Damit lässt du eine Figur stehen, die {{opponent}} einfach schlagen kann.",
+  "promotion": "Damit kann {{opponent}} einen Bauern umwandeln.",
+  "material_one": "Ein paar Züge später hast du einen Bauern weniger.",
+  "material_other": "Ein paar Züge später liegst du beim Material {{count}} Punkte zurück.",
+  "missedMate": "Der Zug aus der Lektion erzwingt den Sieg. Mit diesem Zug vergibst du die Gewinnchance.",
+  "worse": "Laut Stockfish ist dieser Zug um {{pawns}} Bauerneinheiten schlechter als der Zug aus der Lektion."
+ },
+ "placement": {
+  "known_one": "Eine Aufgabe hast du fehlerfrei gelöst.",
+  "known_other": "{{count}} Aufgaben hast du fehlerfrei gelöst.",
+  "noneKnown": "Diesmal war keine fehlerfreie Lösung dabei. Diese Lektionen lohnen sich für dich.",
+  "mark_one": "Als bekannt markieren",
+  "mark_other": "Alle {{count}} als bekannt markieren",
+  "marked_one": "Als bekannt markiert. Die Lektion bleibt für dich zugänglich.",
+  "marked_other": "{{count}} Lektionen als bekannt markiert. Du kannst sie trotzdem jederzeit spielen.",
+  "toTake": "Diese Lektionen lohnen sich"
+ },
+ "section": {
+  "learn": "Lernen",
+  "watch": "Zuschauen",
+  "try": "Ausprobieren",
+  "quiz": "Quiz"
+ },
+ "footer": {
+  "hint": "Tipp",
+  "enter": "Eingabetaste"
+ },
+ "drill": {
+  "board": "Übungsbrett",
+  "side": {
+   "white": "Weiß",
+   "black": "Schwarz"
+  },
+  "piece": {
+   "R": "Turm",
+   "B": "Läufer",
+   "Q": "Dame",
+   "N": "Springer",
+   "K": "König",
+   "P": "Bauer"
+  },
+  "starOn": "Stern auf {{square}}",
+  "flagOn": "Flagge auf {{square}}",
+  "prompt": {
+   "stars": "Du bist dran! Sammle alle {{count}} Sterne. Du ziehst mit der Figur „{{piece}}“. Tipp zum Ziehen auf einen Punkt.",
+   "watch": "Jetzt zeige ich dir, wie du mit der Figur „{{piece}}“ die Sterne einsammelst. Achte auf die Zugrichtung.",
+   "reach": "Bring deine Figur zur Flagge. Du spielst mit der Figur „{{piece}}“. Deine eigenen Bauern stehen im Weg, und nur ein Springer kann springen.",
+   "capture": "Du ziehst mit der Figur „{{piece}}“. Welche gegnerische Figur kannst du jetzt gleich schlagen?",
+   "count": "Wie viele Felder erreicht die Figur „{{piece}}“ in einem Zug?"
+  },
+  "nudge": {
+   "stars": "Such einen Stern, den du in einem Zug erreichst. Plane von dort aus den nächsten Zug.",
+   "reach": "Der direkte Weg ist versperrt. Mach zuerst einen kleinen Schritt, um den Weg freizumachen.",
+   "capture": "Schau dir jede schwarze Figur an. Zu welcher ist der Weg frei?"
+  },
+  "hintLine": "Siehst du die leuchtenden Felder? Da geht’s lang.",
+  "hintArrow": "Folge dem Pfeil.",
+  "hintTag": "Tipp {{rung}} von {{total}}",
+  "countHint1": "Hör vor einer eigenen Figur auf zu zählen. Bei einer gegnerischen Figur zählst du ihr Feld noch mit, dann ist Schluss.",
+  "countHint2": "Hier siehst du schon ein paar Felder. Zähl jetzt die übrigen dazu.",
+  "countHint3": "Zähle jeden Punkt und jeden Ring um eine Figur, die du schlagen kannst.",
+  "notQuite": "Noch nicht ganz",
+  "greatJob": "Gut gemacht",
+  "own": "Das ist dein eigener Bauer. Du darfst nie auf ein Feld mit einer eigenen Figur ziehen.",
+  "blocked": "Da steht etwas im Weg. Nur der Springer kann über Figuren springen.",
+  "noCapture": "Der Zug ist erlaubt, aber du schlägst nichts. Welche Figur kannst du jetzt schlagen?",
+  "rule": {
+   "R": "Der Turm zieht gerade, also nach oben, unten, links oder rechts.",
+   "B": "Der Läufer zieht nur diagonal.",
+   "Q": "Die Dame zieht gerade und diagonal, aber nie in L-Form.",
+   "N": "Der Springer zieht in L-Form. Zwei Felder in eine Richtung, dann eins zur Seite.",
+   "K": "Der König zieht genau ein Feld in eine beliebige Richtung."
+  },
+  "gotStar": "Einen hast du! Noch {{count}}.",
+  "lineUp": "Guter Zug. Bring dich jetzt für einen Stern in Position.",
+  "keepGoing": "Gut. Weiter in Richtung Flagge.",
+  "starsDone": "Alle {{count}} Sterne in {{moves}} Zügen. Schneller geht’s nicht!",
+  "starsOverPar": "Alle Sterne in {{moves}} Zügen! Auf dem kürzesten Weg brauchst du {{par}}. Versuch es noch einmal auf einem neuen Brett.",
+  "reachDone": "In {{moves}} Zügen hast du den Weg drum herum gefunden.",
+  "captureDone": "Geschlagen! Der Weg war frei und die Figur „{{target}}“ gehört dir.",
+  "countRight": "Genau, die Antwort ist {{count}}. Zähl die Punkte und die Ringe um die Figuren, die du schlagen kannst.",
+  "countHigh": "Zu viele. Denk dran, vor deinen eigenen Figuren ist Schluss.",
+  "countLow": "Zu wenige. Vergiss die Felder nicht, auf denen du schlagen kannst.",
+  "watchMove": "Dein Zug lautet „{{piece}} nach {{square}}“.",
+  "watchDone": "{{count}} Sterne in {{moves}} Zügen. Jetzt bist du dran!",
+  "watchAgain": "Noch mal ansehen",
+  "newBoard": "Neues Brett",
+  "completeTask": "Aufgabe abschließen",
+  "collected": "{{count}} von {{total}} Sternen gesammelt",
+  "moves_one": "{{count}} Zug · Bestwert {{par}}",
+  "moves_other": "{{count}} Züge · Bestwert {{par}}"
+ },
+ "card": {
+  "next": "Weiter",
+  "back": "Zurück"
+ },
+ "recap": {
+  "chip": "Rückblick",
+  "title": "Das hast du gelernt",
+  "secondLook": "Noch mal anschauen",
+  "slips_one": "{{rule}} · ein Fehler",
+  "slips_other": "{{rule}} · {{count}} Fehler",
+  "practise_one": "1 Übung machen",
+  "practise_other": "{{count}} Übungen machen",
+  "tricky_one": "Gut gemacht! „{{rule}}“ war knifflig. Eine kurze Übung noch, dann sitzt es.",
+  "tricky_other": "Gut gemacht! „{{rule}}“ war knifflig. Noch {{count}} kurze Übungen, dann sitzt es.",
+  "clean": "Alles richtig! Du beherrschst alle Regeln dieser Lektion.",
+  "weak": "Noch mal ansehen",
+  "good": "Verstanden"
+ }
+}

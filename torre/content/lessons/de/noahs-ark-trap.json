@@ -1,0 +1,72 @@
+{
+ "title": "Die Arche-Noah-Falle",
+ "summary": "In der Spanischen Partie sperren die schwarzen Bauern am Damenflügel den weißen Läufer auf b3 ein und gewinnen ihn.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "chasing-the-bishop",
+   "title": "Jagd auf den Läufer",
+   "text": "In der Spanischen Partie jagt Schwarz den weißen Läufer oft mit den Bauernzügen nach a6 und b5. Der Läufer landet auf b3 und zielt auf f7. Doch langsam gehen ihm die Fluchtfelder aus. Die Falle ist so alt, dass sie nach der Arche Noah benannt ist.",
+   "narration": "Wir sind in der Spanischen Partie. Schwarz greift den Läufer mit dem a-Bauern an. [move] Er weicht nach a4 aus. [move] Bauer nach d6. [move] Bauer nach d4. [move] Jetzt jagt der b-Bauer den Läufer weiter. [move] Der landet auf b3. [move] Dort steht er gut, aber wo kann er noch hin?"
+  },
+  {
+   "id": "the-bait",
+   "title": "Die Dame schlägt zurück",
+   "text": "Schwarz tauscht auf d4. Weiß schlägt den letzten Bauern mit der Dame zurück. Das liegt nahe, aber nun steht die Dame auf d4 in Reichweite des schwarzen c-Bauern. Kommt ein schwarzer Bauer nach c4, hat der Läufer auf b3 keinen Ausweg mehr.",
+   "narration": "Schwarz leitet auf d4 den Springertausch ein. [move] Weiß schlägt zurück. [move] Schwarz schlägt diesen Springer mit dem Bauern. [move] Weiß nimmt den Bauern mit der Dame. [move] Gleich wird die Dame verjagt. Der Läufer dahinter ist in Gefahr."
+  },
+  {
+   "id": "spring-it",
+   "title": "Fang den Läufer",
+   "prompt": "Die weiße Dame hat auf d4 geschlagen. Sperr den Läufer auf b3 ein.",
+   "hint": "Ein Bauer kann jetzt die Dame verjagen und im nächsten Zug dem Läufer den Weg abschneiden.",
+   "success": "Bauer nach c5 vertreibt die Dame, dann sperrt Bauer nach c4 den Läufer ein. Deine Bauern decken a4 und c4. Auf a2 und c2 stehen weiße Bauern im Weg. Weiß bekommt für den Läufer höchstens einen oder zwei Bauern.",
+   "narration": "Die weiße Dame hat auf d4 zurückgeschlagen. Verjag sie mit einem Bauern. Mach dann mit demselben Bauern dem Läufer die Tür zu."
+  },
+  {
+   "id": "if-queen-d5",
+   "title": "Wenn die Dame nach d5 zieht",
+   "prompt": "Diesmal zieht die Dame nach d5 und greift deinen Turm auf a8 an. Wie antwortest du?",
+   "hint": "Verteidige dich mit Tempo. Entwickle eine Figur, die die Dame angreift.",
+   "success": "Läufer nach e6 greift die Dame an. Auf Dame c6 mit Schach folgt Läufer d7 mit erneutem Angriff. Sobald die Dame weicht, ziehst du den Bauern nach c4. Der Läufer ist trotzdem gefangen.",
+   "narration": "Ganz schön raffiniert! Von d5 aus greift die Dame deinen Turm in der Ecke an. Mit welchem Entwicklungszug kannst du die Dame selbst angreifen?"
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Schlag auf d4 zurück. Falls Weiß nicht mit der Dame nimmt, finde die beste Antwort.",
+   "nudge": "Schlag zuerst zurück. Prüfe dann, was Weiß droht oder dir anbietet.",
+   "hint": "Bietet Weiß mit c3 einen Bauern an, nimm ihn. Kommt der Läufer nach d5, rette deinen Turm. Greift der a-Bauer b5 an, entwickle eine Figur, die den Turm deckt.",
+   "success": "Weiß hat mit c3 einen Bauern angeboten und du hast ihn genommen. Bauer nach d3 oder Springer nach f6 wären auch gut. Weiß erhält dafür schnelle Entwicklung. Bring also deine Figuren heraus und rochiere bald.",
+   "branches": [
+    {
+     "success": "Weiß greift mit dem Bauernzug nach a4 deinen Bauern auf b5 an. Läufer nach b7 entwickelt eine Figur und deckt den Turm auf a8. So kostet der Tausch auf b5 nichts. Auch Turm nach b8 geht."
+    },
+    {
+     "success": "Der Läufer greift von d5 aus deinen Turm an. Mit Turm b8 weichst du aus. Die Falle hat nicht geklappt, aber du stehst gut. Entwickle deine Figuren und rochiere."
+    }
+   ],
+   "narration": "Wer aufpasst, schlägt nicht mit der Dame zurück. Nimm auf d4 und schau, was Weiß macht. Antworte ruhig und lass den Turm in der Ecke nicht ungedeckt stehen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum ist der Läufer auf b3 nach Dame schlägt d4 in Gefahr?",
+   "options": [
+    {
+     "text": "Schwarz kann mit dem Bauernzug nach c5 die Dame verjagen und mit dem Bauernzug nach c4 den Läufer einsperren.",
+     "why": "Genau. Deine Bauern auf b5 und c4 decken seine Fluchtfelder. Die weißen Bauern blockieren a2 und c2."
+    },
+    {
+     "text": "Die schwarze Dame kann ihn von b6 aus angreifen.",
+     "why": "Das dauert zu lange. Der Läufer könnte einfach wegziehen. Die Bauern sind es, die ihn einfangen."
+    },
+    {
+     "text": "Der Läufer ist an den weißen König gefesselt.",
+     "why": "Nichts fesselt ihn. Ihm fehlt nur ein sicheres Feld zum Ausweichen."
+    }
+   ],
+   "narration": "Letzte Frage. Weiß hat mit der Dame zurückgeschlagen. Warum ist der Läufer auf b3 plötzlich in Gefahr?"
+  }
+ ]
+}

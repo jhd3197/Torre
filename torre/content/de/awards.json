@@ -1,0 +1,122 @@
+{
+ "fork": {
+  "title": "Gabel",
+  "description": "Greife zwei Figuren gleichzeitig an.",
+  "unit": "Gabeln"
+ },
+ "pin": {
+  "title": "Fesselung",
+  "description": "Fessle eine Figur an ihren König.",
+  "unit": "Fesselungen"
+ },
+ "skewer": {
+  "title": "Spieß",
+  "description": "Greife eine wertvolle Figur an und gewinne die Figur dahinter.",
+  "unit": "Spieße"
+ },
+ "checkmate": {
+  "title": "Schachmatt",
+  "description": "Setze den gegnerischen König matt.",
+  "unit": "Mattstellungen"
+ },
+ "promotion": {
+  "title": "Umwandlung",
+  "description": "Wandle einen Bauern um.",
+  "unit": "Umwandlungen"
+ },
+ "deflection": {
+  "title": "Ablenkung",
+  "description": "Löse Aufgaben zur Ablenkung und Hinlenkung.",
+  "unit": "Aufgaben"
+ },
+ "discovery": {
+  "title": "Abzug",
+  "description": "Gib ein Abzugsschach oder greife durch Abzug die Dame an.",
+  "unit": "Abzüge"
+ },
+ "brilliant": {
+  "title": "Glanzzug",
+  "description": "Spiele in einer analysierten Partie einen brillanten Zug (!!).",
+  "unit": "brillante Züge"
+ },
+ "sacrifice": {
+  "title": "Opfer",
+  "description": "Opfere eine Figur und gewinne trotz des Materialnachteils.",
+  "unit": "Opfer"
+ },
+ "castle": {
+  "title": "Rochade",
+  "description": "Bring deinen König in Sicherheit.",
+  "unit": "Partien mit Rochade"
+ },
+ "passed-pawn": {
+  "title": "Freibauer",
+  "description": "Zieh einen Freibauern bis auf die sechste Reihe.",
+  "unit": "Freibauern"
+ },
+ "zugzwang": {
+  "title": "Zugzwang",
+  "description": "Lass deinem Gegner nur Königs- und Bauernzüge und gewinne die Partie.",
+  "unit": "Siege durch Zugzwang"
+ },
+ "back-rank": {
+  "title": "Grundreihe",
+  "description": "Setze den gegnerischen König auf seiner Grundreihe matt.",
+  "unit": "Grundreihenmatts"
+ },
+ "outpost": {
+  "title": "Vorposten",
+  "description": "Stell einen Springer so auf, dass kein Bauer ihn vertreiben kann.",
+  "unit": "Vorposten"
+ },
+ "endgame": {
+  "title": "Endspiel",
+  "description": "Gewinne eine Partie, die bis ins Endspiel geht.",
+  "unit": "gewonnene Endspiele"
+ },
+ "swindle": {
+  "title": "Schwindel",
+  "description": "Gewinne, nachdem du schon einen Turm weniger hattest.",
+  "unit": "Schwindel"
+ },
+ "blitz": {
+  "title": "Blitzsieg",
+  "description": "Gewinne in höchstens 25 Zügen.",
+  "unit": "schnelle Siege"
+ },
+ "scholar": {
+  "title": "Lerneifer",
+  "description": "Spiele Partien.",
+  "unit": "Partien"
+ },
+ "precision": {
+  "title": "Präzision",
+  "description": "Gewinne, ohne eine Figur zu verlieren.",
+  "unit": "Siege ohne Figurenverlust"
+ },
+ "summit": {
+  "title": "Gipfelsturm",
+  "description": "Erreiche eine bestimmte Wertungszahl.",
+  "unit": "Wertung"
+ },
+ "patience": {
+  "title": "Geduld",
+  "description": "Gewinne eine Partie mit mindestens 50 Zügen.",
+  "unit": "Siege in langen Partien"
+ },
+ "good-sport": {
+  "title": "Fairplay",
+  "description": "Spiele eine Partie zu Ende, ohne aufzugeben.",
+  "unit": "zu Ende gespielte Partien"
+ },
+ "tactician": {
+  "title": "Taktikprofi",
+  "description": "Löse Aufgaben im ersten Versuch.",
+  "unit": "gelöste Aufgaben"
+ },
+ "legend": {
+  "title": "Legende",
+  "description": "Gewinne Partien.",
+  "unit": "Siege"
+ }
+}

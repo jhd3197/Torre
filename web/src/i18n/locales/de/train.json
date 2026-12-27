@@ -1,0 +1,84 @@
+{
+ "personal": "Deine Aufgaben · {{total}} neu",
+ "byTheme": "Aufgaben nach Thema",
+ "reviewMove": "{{move}} wiederholen",
+ "page": {
+  "label": "Aus deinen Fehlern lernen"
+ },
+ "counts": {
+  "due": "Fällig",
+  "newToday": "Heute neu",
+  "learned": "Gelernt",
+  "ofTotal": "von {{total}}",
+  "mastered": "Korrigiert"
+ },
+ "tryAgain": "Erneut versuchen",
+ "loading": "Deine Übungen werden geladen…",
+ "done": {
+  "title": "Alles erledigt",
+  "nextReview": "Deine nächste Wiederholung ist {{when}} fällig.",
+  "comeBack": "Morgen warten neue Stellungen auf dich.",
+  "newWaiting_one": " {{count}} neue Stellung wartet auf dich. Du bekommst {{perDay}} pro Tag.",
+  "newWaiting_other": " {{count}} neue Stellungen warten auf dich. Du bekommst {{perDay}} pro Tag."
+ },
+ "empty": {
+  "title": "Noch keine Übungen",
+  "body": "Aus Fehlern und Patzern in deinen analysierten Partien werden hier Übungen. Analysiere deine Partien, um deinen Übungsstapel zu füllen."
+ },
+ "why": {
+  "best": "Das ist der Zug der Engine.",
+  "mate": "Schachmatt.",
+  "good": "Auch gut. Die Engine bevorzugt {{move}}."
+ },
+ "source": "Gegen {{opponent}} · {{date}} · Zug {{move}}",
+ "unknownOpponent": "Unbekannt",
+ "prompt": {
+  "whiteToMove": "<strong>Weiß am Zug.</strong> Dein Zug wurde als „{{class}}“ bewertet. Finde einen besseren.",
+  "blackToMove": "<strong>Schwarz am Zug.</strong> Dein Zug wurde als „{{class}}“ bewertet. Finde einen besseren.",
+  "noEngine": " Installiere Stockfish, um deine Antworten zu prüfen.",
+  "lessonWhite": "<strong>Weiß am Zug.</strong> Das hast du schon in einer Lektion gelöst. Finde den Zug noch einmal.",
+  "lessonBlack": "<strong>Schwarz am Zug.</strong> Das hast du schon in einer Lektion gelöst. Finde den Zug noch einmal.",
+  "mateWhite_one": "<strong>Weiß am Zug.</strong> Hier hast du ein Matt in einem Zug übersehen. Findest du es jetzt?",
+  "mateWhite_other": "<strong>Weiß am Zug.</strong> Hier hast du ein erzwungenes Matt in {{count}} verpasst. Finde den ersten Zug.",
+  "mateBlack_one": "<strong>Schwarz am Zug.</strong> Hier hast du ein Matt in einem Zug übersehen. Findest du es jetzt?",
+  "mateBlack_other": "<strong>Schwarz am Zug.</strong> Hier hast du ein erzwungenes Matt in {{count}} verpasst. Finde den ersten Zug."
+ },
+ "verdict": {
+  "correct": "<strong>{{move}}</strong> ist richtig. {{why}}",
+  "missedAn": "<strong>{{move}}</strong> würde als „{{verdict}}“ gelten. Am besten war <best>{{best}}</best>.",
+  "missedA": "<strong>{{move}}</strong> würde als „{{verdict}}“ gelten. Am besten war <best>{{best}}</best>."
+ },
+ "detail": "In der Partie hast du {{played}} gespielt. Diese Stellung kommt {{when}} wieder.",
+ "actions": {
+  "next": "Nächste Stellung",
+  "replay": "Partie nachspielen",
+  "lesson": "Lektion öffnen"
+ },
+ "modes": {
+  "label": "Trainingsarten",
+  "openings": "Eröffnungsrepertoire",
+  "endgames": "Endspieltraining",
+  "lessonsOnly": "Nur Lektionen wiederholen",
+  "everything": "Alles wiederholen"
+ },
+ "today": {
+  "title_one": "Heute gibt es {{count}} Fehler zu korrigieren",
+  "title_other": "Heute gibt es {{count}} Fehler zu korrigieren",
+  "allDone": "Du hast alle Fehler für heute korrigiert",
+  "steps": {
+   "drills": "Stellungen aus deinen Partien",
+   "reviews": "Aufgaben zum Wiederholen",
+   "mine": "Neue Aufgaben aus deinen Partien"
+  },
+  "left_one": "Noch {{count}}",
+  "left_other": "Noch {{count}}",
+  "go": "Start",
+  "drillsDone": "Für heute geschafft.",
+  "drillsNone": "Noch keine Stellungen. Sie stammen aus deinen analysierten Partien.",
+  "reviewsDone": "Nichts fällig. Ungelöste Aufgaben tauchen hier wieder auf.",
+  "mineDone": "Für heute geschafft.",
+  "mineNone": "Noch keine Aufgaben. Sie entstehen bei der Analyse deiner Partien."
+ },
+ "lessonSource": "Wiederholung aus der Lektion „{{title}}“",
+ "lessonDetail": "Diese Übung kommt {{when}} wieder. Mit jeder richtigen Lösung wird der Abstand größer."
+}

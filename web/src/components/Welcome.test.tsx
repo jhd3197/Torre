@@ -27,6 +27,18 @@ test('a fresh install welcomes the reader: language, the voice pack with its siz
   expect(server.calls.some(c => c.path === 'api/setup' && (c.body as { onboarded?: boolean })?.onboarded)).toBe(true);
 });
 
+test('German setup works without an installed German voice pack', async () => {
+  const server = fakeServer();
+  server.on('api/setup', () => ({ onboarded: false }));
+  server.on('api/packs', () => ({ packs: [pack], job: idle }));
+  render(<FirstRun />);
+  fireEvent.click(await screen.findByRole('radio', { name: 'Deutsch' }));
+  expect(await screen.findByRole('dialog', { name: 'Willkommen bei Torre' })).toBeVisible();
+  expect(document.documentElement.lang).toBe('de-DE');
+  expect(screen.queryByText(pack.title)).toBeNull();
+  expect(screen.getByRole('button', { name: /Browserstimme/ })).toBeEnabled();
+});
+
 describe('on torre.sh', () => {
   const slot = document.createElement('meta');
   slot.name = 'activity-links';

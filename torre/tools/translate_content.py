@@ -244,9 +244,10 @@ def problems(english, translated, lang='es'):
     moves = {translations.moves(move, lang) for move in SAN.findall(english)}
     if not moves <= set(SAN_IN.get(lang, SAN).findall(translated)):
         issues.append('move notation')
-    label, markers = DIALECT[lang]
-    if any(found.group() not in english for found in markers.finditer(translated)):
-        issues.append(label)
+    if lang in DIALECT:
+        label, markers = DIALECT[lang]
+        if any(found.group() not in english for found in markers.finditer(translated)):
+            issues.append(label)
     return issues
 
 

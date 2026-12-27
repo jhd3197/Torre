@@ -1,0 +1,48 @@
+{
+ "title": "Der Röntgenangriff",
+ "summary": "Ein Turm, Läufer oder eine Dame kann durch eine gegnerische Figur hindurch wirken. Sobald diese Figur zieht oder abgetauscht wird, kommt die versteckte Wirkung zum Vorschein.",
+ "steps": [
+  {
+   "id": "seeing-through",
+   "title": "Durch eine Figur hindurchsehen",
+   "text": "Der schwarze Turm auf d7 scheint deinen Turm auf d1 zu blockieren. Doch dein Turm wirkt durch ihn hindurch bis nach d8. Schlag mit deiner Dame die Dame auf d8. Nimmt der Turm auf d7 zurück, schlägt dein Turm ihn auf d8 und setzt matt. Diese Wirkung durch eine gegnerische Figur hindurch nennt man Röntgenwirkung. Sie hilft im Angriff und in der Verteidigung.",
+   "narration": "Dein Turm auf d1 scheint vor einer Mauer zu stehen, dem schwarzen Turm auf d7. Denk mal einen Zug weiter. Dame schlägt Dame auf d8, Schach! [move] Der schwarze Turm nimmt zurück. [move] Und dein Turm hat freie Sicht bis zur Grundreihe. Schachmatt! [move] Das ist ein Röntgenangriff."
+  },
+  {
+   "id": "x-ray-mate",
+   "title": "Durch Abtausch zum Matt",
+   "prompt": "Matt in zwei Zügen. Dein Turm auf f1 wirkt durch den schwarzen Turm auf f6 hindurch.",
+   "hint": "Tausch die Damen auf f8. Welche schwarze Figur muss zurückschlagen?",
+   "success": "Dxf8+ Txf8 Txf8#. Der schwarze Turm musste zurückschlagen. Damit hat er die f-Linie für deinen Turm geöffnet. Auf der Grundreihe gab es kein Entkommen.",
+   "narration": "Dein Turm auf f1 zielt auf f8, durch den schwarzen Turm auf f6 hindurch. Schlag die Dame auf f8 mit Schach. Der schwarze Turm muss zurücknehmen und jetzt saust dein Turm die offene Linie entlang und setzt matt."
+  },
+  {
+   "id": "x-ray-material",
+   "title": "Gewinne einen Turm",
+   "prompt": "Nutze die Röntgenwirkung auf der e-Linie, um einen Turm zu gewinnen.",
+   "hint": "Dein Turm auf e1 wirkt durch den schwarzen Turm auf e3 hindurch bis nach e8.",
+   "success": "Dxe8+ Txe8 Txe8+. Die Damen werden getauscht. Schlägt der schwarze Turm auf e8 zurück, gerät er in den Röntgenangriff deines Turms. Du gewinnst einen ganzen Turm. Jetzt steht deinem Turm nur noch ein Springer gegenüber.",
+   "narration": "Der schwarze Turm auf e3 steht zwischen deinem Turm und der schwarzen Dame. Schlag die Dame mit deiner. Sobald der schwarze Turm auf e8 zurückschlägt, nimmt ihn dein Turm von e1 aus."
+  },
+  {
+   "id": "x-ray-quiz",
+   "title": "Prüfe die ganze Linie",
+   "question": "Warum solltest du vor einem Abtausch auch die ganze Linie hinter den beteiligten Figuren prüfen?",
+   "options": [
+    {
+     "text": "Ein Turm, Läufer oder eine Dame hinter einer gegnerischen Figur kann eingreifen, sobald diese zieht oder zurückschlägt",
+     "why": "Der versteckte Angreifer oder Verteidiger verändert die Rechnung. Durch die Röntgenwirkung kann aus einem ausgeglichenen Tausch ein Gewinn werden."
+    },
+    {
+     "text": "Figuren hinter anderen Figuren spielen nie eine Rolle",
+     "why": "Sie können entscheidend sein. Sobald die vordere Figur zieht, ist die hintere wieder im Spiel."
+    },
+    {
+     "text": "Nur Springer können durch andere Figuren hindurch angreifen",
+     "why": "Springer springen über andere Figuren hinweg. Bei der Röntgenwirkung geht es um Figuren, die aus der Ferne auf einer Linie wirken."
+    }
+   ],
+   "narration": "Letzte Frage. Du rechnest einen Tausch durch. Warum schaust du dabei über die direkt beteiligten Figuren hinaus die ganze Linie entlang? Das war anspruchsvoll und du hast es geschafft. Bravo!"
+  }
+ ]
+}

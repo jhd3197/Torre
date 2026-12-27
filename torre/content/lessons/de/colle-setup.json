@@ -1,0 +1,55 @@
+{
+ "title": "Der Colle-Aufbau",
+ "summary": "d4, Sf3, e3, Ld3, Sbd2, c3 und Rochade. Hinter dem ruhigen Aufbau steckt eine kraftvolle Idee, der Vorstoß e3-e4.",
+ "unit": "Colle-System",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "So baust du dich auf",
+   "text": "Das Colle-System ist nach dem Belgier Edgar Colle benannt, der es in den 1920er-Jahren spielte. Weiß zieht den Bauern nach d4, Springer nach f3, Bauer nach e3, Läufer nach d3, den anderen Springer nach d2, Bauer nach c3 und rochiert. Ähnlich wie im Londoner System, nur bleibt der Läufer auf c1 hinter dem Bauern auf e3.",
+   "narration": "Lerne das Colle-System kennen. Bauer nach d4. [move] Schwarz antwortet d5. [move] Springer nach f3. [move] Schwarz entwickelt ebenfalls den Springer. [move] Bauer nach e3. [move] Schwarz spielt e6. [move] Läufer nach d3. [move] Schwarz spielt c5. [move] Bauer nach c3. [move] Springer nach c6. [move] Der andere Springer nach d2. [move] Läufer nach d6. [move] Weiß rochiert. [move] Schwarz auch. [move] Fast wie im Londoner System, nur bleibt der schwarzfeldrige Läufer vorerst zu Hause."
+  },
+  {
+   "id": "the-point",
+   "title": "Alles zielt auf e4",
+   "text": "Warum bleibt der Läufer auf c1? Der ganze Aufbau bereitet den Bauernvorstoß nach e4 vor. Der Springer auf d2 und der Läufer auf d3 decken das Feld. Mit e4 öffnet sich das Zentrum. Endlich kann der Läufer von c1 heraus, und der Läufer auf d3 hat freie Sicht auf h7.",
+   "narration": "Warum lassen wir den Läufer auf c1 eingesperrt? Hinter dem Colle-System steckt eine große Idee. Der Bauer zieht von e3 nach e4. [move] Springer und Läufer stützen ihn schon, und jetzt öffnen sich die Linien."
+  },
+  {
+   "id": "recapture",
+   "title": "Richtig zurückschlagen",
+   "prompt": "Schwarz hat auf e4 geschlagen. Nimm mit der richtigen Figur zurück.",
+   "hint": "Der Läufer auf d3 ist dein bester Angreifer. Kann auch eine andere Figur zurückschlagen?",
+   "success": "Springer schlägt e4 bringt den Springer ins Zentrum. Der Läufer auf d3 zielt weiter auf h7. Nimmst du mit dem Läufer, kann Schwarz deine beste Angriffsfigur abtauschen.",
+   "narration": "Du hast den e-Bauern vorgezogen und Schwarz hat ihn geschlagen. Zwei Figuren können zurücknehmen. Wähle die, mit der dein Angriffsläufer auf seiner Diagonale bleibt."
+  },
+  {
+   "id": "fork",
+   "title": "Wenn Schwarz zu langsam ist",
+   "prompt": "Schwarz hat deinen Bauern auf e4 ignoriert. Zieh ihn weiter vor und gewinne Material.",
+   "hint": "Von e5 aus greift ein Bauer d6 und f6 an.",
+   "success": "e5 gabelt Läufer und Springer. Schwarz kann den Bauern mit dem Läufer schlagen, bekommt nach dem Tausch auf e5 aber nur zwei Bauern für eine Figur.",
+   "narration": "Schwarz hat deinen Bauern auf e4 stehen lassen. Zieh ihn noch ein Feld vor. Welche beiden schwarzen Figuren greift er jetzt gleichzeitig an?"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Was ist die Grundidee des Colle-Aufbaus?",
+   "options": [
+    {
+     "text": "Den Bauernvorstoß von e3 nach e4 vorbereiten",
+     "why": "Genau. Der Springer auf d2 und der Läufer auf d3 decken e4. Der Vorstoß öffnet das Zentrum für deine Figuren."
+    },
+    {
+     "text": "Den Läufer auf c1 früh entwickeln",
+     "why": "Das ist die Idee im Londoner System. Im Colle-System wartet der Läufer auf c1, bis e4 den Weg öffnet."
+    },
+    {
+     "text": "Mit a4 und b4 am Damenflügel angreifen",
+     "why": "Im Colle-System spielst du mit e4 im Zentrum und am Königsflügel."
+    }
+   ],
+   "narration": "Letzte Frage. Welche Idee steckt hinter dem Colle-System? Das weißt du jetzt. Gut gemacht!"
+  }
+ ]
+}

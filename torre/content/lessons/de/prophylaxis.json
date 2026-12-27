@@ -1,0 +1,69 @@
+{
+ "title": "Prophylaxe",
+ "summary": "Bevor du deinen eigenen Plan machst, frag dich, was dein Gegner vorhat. Lerne, seiner besten Idee zuvorzukommen.",
+ "unit": "Planung",
+ "steps": [
+  {
+   "id": "ask-the-question",
+   "title": "Was hat mein Gegner vor?",
+   "text": "Prophylaxe heißt, gegnerische Pläne frühzeitig zu verhindern. Frag dich vor deinem Zug, was dein Gegner spielen würde, wenn er wieder am Zug wäre. Hier möchte Schwarz den weißen Springer mit dem Läufer auf g4 fesseln oder den starken weißen Läufer mit einem Springersprung nach a5 vertreiben. Wer das erkennt, kann diese Pläne zuerst entschärfen und sich dann dem eigenen Plan widmen.",
+   "narration": "Starke Spieler haben eine gute Gewohnheit. Bevor sie ziehen, fragen sie sich, was der Gegner vorhat. Wenn du seine beste Idee mit wenig Aufwand verhindern kannst, fällt oft der ganze Plan auseinander."
+  },
+  {
+   "id": "stop-the-pin",
+   "title": "Nimm ein Feld weg",
+   "question": "Schwarz will den Läufer nach g4 ziehen und deinen Springer fesseln. Welcher ruhige Zug verhindert das dauerhaft?",
+   "options": [
+    {
+     "text": "Den h-Bauern nach h3 ziehen",
+     "why": "Der Bauer auf h3 deckt g4. So kann sich der Läufer dort nicht festsetzen. Außerdem bekommt dein König ein Luftloch."
+    },
+    {
+     "text": "Den Läufer nach g5 ziehen und den schwarzen Springer fesseln",
+     "why": "Das ist deine eigene Idee, aber der schwarze Plan bleibt möglich. Der Läufer kann immer noch nach g4 kommen."
+    },
+    {
+     "text": "Den d-Bauern nach d4 ziehen",
+     "why": "Ein natürlicher Zug im Zentrum. Doch der schwarze Läufer kann weiterhin nach g4."
+    }
+   ],
+   "narration": "Der schwarze Läufer hat g4 im Blick. Dort würde er deinen Springer an die Dame fesseln. Welcher kleine, ruhige Zug nimmt ihm dieses Feld für immer?"
+  },
+  {
+   "id": "stop-the-breakthrough",
+   "title": "Erkenne den Durchbruch rechtzeitig",
+   "prompt": "Schwarz droht am Damenflügel mit einem Bauerndurchbruch. Finde den Zug, der die Gefahr entschärft, und reagiere dann auf die schwarzen Bauernzüge.",
+   "hint": "Nach einem schwarzen Bauernzug nach b3 könnte ein Freibauer entstehen. Dein König muss dann schon nah genug sein, um ihn aufzuhalten. Jedes Tempo zählt.",
+   "success": "Dein König ist einen Schritt näher und schon verpufft der Durchbruch. Schlägt Schwarz auf b3 zurück, bleibt der letzte schwarze Bauer vor deinem Bauern auf b2 stecken. Dein König kommt herüber und gewinnt ihn.",
+   "narration": "Erinnerst du dich an den Durchbruch aus der Lektion über Freibauern? Diesmal droht Schwarz damit. Frag dich, was Schwarz vorhat, und geh mit dem König sofort dorthin, wo die Gefahr droht. Schon ein verlorener Zug würde dem schwarzen Bauern zur Dame verhelfen."
+  },
+  {
+   "id": "into-the-square",
+   "title": "Erst der gegnerische Bauer, dann deine",
+   "prompt": "Du hast zwei verbundene Freibauern, aber der schwarze b-Bauer läuft auch. Verhindere seine Umwandlung.",
+   "hint": "Stell dir das Quadrat vom schwarzen Bauern bis zu seinem Umwandlungsfeld vor. Dein König muss jetzt hinein.",
+   "success": "Dein König ist jetzt nah genug, um den b-Bauern einzuholen. Deine beiden verbundenen Bauern am Königsflügel gewinnen die Partie. Hättest du zuerst deine eigenen Bauern vorgeschoben, wäre der schwarze Bauer zur Dame geworden.",
+   "narration": "Am liebsten würdest du gleich deine eigenen Bauern vorziehen. Aber was hat Schwarz vor? Der b-Bauer will durchlaufen. Geh jetzt mit deinem König auf ihn zu. Sobald die letzte Hoffnung von Schwarz dahin ist, können deine Bauern in aller Ruhe gewinnen."
+  },
+  {
+   "id": "first-question",
+   "title": "Teste dich selbst",
+   "question": "Welche Frage steht am Anfang der Prophylaxe?",
+   "options": [
+    {
+     "text": "Was hat mein Gegner vor?",
+     "why": "Kennst du die beste Idee des Gegners, kannst du sie oft mit einem einzigen ruhigen Zug verhindern. Danach fällt dir dein eigener Plan viel leichter."
+    },
+    {
+     "text": "Welche meiner Figuren können den König angreifen?",
+     "why": "Angriffsideen sind wichtig. Bei der Prophylaxe schaust du dir die Stellung zuerst von der anderen Seite des Bretts an."
+    },
+    {
+     "text": "Wie kann ich sofort Material gewinnen?",
+     "why": "Das zu prüfen lohnt sich immer. Bei der Prophylaxe geht es aber um die Pläne des Gegners."
+    }
+   ],
+   "narration": "Letzte Frage. Was fragst du dich als Erstes, wenn du prophylaktisch denkst? Das weißt du bestimmt. Glückwunsch, du hast den Strategieteil geschafft!"
+  }
+ ]
+}

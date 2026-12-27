@@ -1,0 +1,55 @@
+{
+ "title": "Pläne im Londoner System",
+ "summary": "Dein Aufbau steht. Wie geht es weiter? Lerne den Springersprung nach e5 mit f4 und den Vorstoß e4 kennen, der das Zentrum öffnet.",
+ "unit": "Londoner System",
+ "steps": [
+  {
+   "id": "plan-one",
+   "title": "Erster Plan mit Springer e5 und Bauer f4",
+   "text": "Am beliebtesten ist der Springersprung nach e5, gefolgt vom Bauernzug nach f4. Der Springer auf e5 lässt sich schwer vertreiben und greift f7, d7 und c6 an. Schlägt Schwarz ihn, kann der Bauer von f4 zurückschlagen. Später können sich Dame, Turm auf der f-Linie und Läufer auf d3 am Königsangriff beteiligen.",
+   "narration": "Hier ist der erste Plan. Schwarz macht einen ruhigen Zug. [move] Der Springer springt nach e5. [move] Schwarz entwickelt eine Figur. [move] Der f-Bauer rückt vor und stützt den Springer. [move] Auf e5 steht der Springer gewaltig stark. Dahinter können sich deine anderen Figuren zum Königsangriff aufstellen."
+  },
+  {
+   "id": "grab-e5",
+   "title": "Besetze das Feld zuerst",
+   "prompt": "Der schwarze Turm auf e8 bereitet den Vorstoß des e-Bauern vor. Komm Schwarz mit einem deiner Pläne zuvor.",
+   "hint": "Um welches Feld will Schwarz kämpfen? Stell eine Figur darauf.",
+   "success": "Springer nach e5 besetzt genau das Feld, das Schwarz für den Bauern wollte. Jetzt geht ...e5 nicht mehr und dein Springer steht mitten in der schwarzen Stellung. Auch der Vorstoß des e-Bauern nach e4 ist gut. Das ist unser zweiter Plan.",
+   "narration": "Schwarz hat gerade einen Turm nach e8 gestellt, um den e-Bauern vorzuschieben. Komm Schwarz zuvor. Welche Figur kannst du sofort auf das gewünschte Feld stellen?"
+  },
+  {
+   "id": "knight-eats-c6",
+   "title": "Der Springer entdeckt c6",
+   "prompt": "Seit dem letzten schwarzen Zug deckt kein Bauer mehr den Springer auf c6. Gewinne Material.",
+   "hint": "Schlag auf c6 und denk daran, worauf dein Läufer auf g3 zielt.",
+   "success": "Sxc6 greift die Dame an. Schwarz hat keine Zeit, deinen Springer zurückzugewinnen. Der Läufer auf g3 greift jetzt auch d6 an. Du behältst eine ganze Figur mehr.",
+   "narration": "Schwarz hat den b-Bauern vorgeschoben. Dem Springer auf c6 fehlt jetzt seine Deckung. Dein Springer auf e5 ist ganz in der Nähe. Schlag zu und behalte den schwarzen Läufer im Auge."
+  },
+  {
+   "id": "plan-two",
+   "title": "Zweiter Plan mit dem Vorstoß e4",
+   "text": "Der zweite Plan ist der Vorstoß nach e4, gestützt vom Springer auf d2 und dem Läufer auf d3. Er greift den schwarzen Bauern auf d5 an und öffnet das Zentrum, bevor Schwarz bereit ist. Nach dem Tausch auf e4 steht dein Läufer auf e4 und zielt auf den Springer auf c6 und den Turm dahinter auf a8.",
+   "narration": "Der zweite Plan ist der Vorstoß e4. Dein Springer und dein Läufer stehen bereit. Spielt Schwarz etwas langsam, kannst du das Zentrum öffnen. Bauer nach e4. [move] Schwarz schlägt. [move] Der Springer nimmt zurück. [move] Die Springer werden getauscht. [move] Und schau, wo dein Läufer landet. [move]"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum folgt auf Springer nach e5 so oft f4?",
+   "options": [
+    {
+     "text": "Der Bauer stützt den Springer und kann zurückschlagen, wenn Schwarz ihn nimmt.",
+     "why": "Genau. Nach f4 kostet ein Tausch auf e5 auch Schwarz Material. Später kann sich die f-Linie für deinen Turm öffnen."
+    },
+    {
+     "text": "Der Zug befreit den Läufer auf f1.",
+     "why": "Der f-Bauer steht dem Läufer gar nicht im Weg. Er zieht von f1 nach d3."
+    },
+    {
+     "text": "Der Zug verhindert die schwarze Rochade.",
+     "why": "Schwarz kann noch rochieren. Der Bauer auf f4 sichert e5 und hilft beim Angriff."
+    }
+   ],
+   "narration": "Letzte Frage. Warum rücken Londoner Spieler mit dem f-Bauern vor, nachdem der Springer auf e5 gelandet ist? Wenn du das weißt, kennst du deinen Plan. Gut gemacht!"
+  }
+ ]
+}

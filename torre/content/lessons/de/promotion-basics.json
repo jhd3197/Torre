@@ -1,0 +1,49 @@
+{
+ "title": "Die Umwandlung",
+ "summary": "Ein Bauer auf der letzten Reihe wird zur Dame, zum Turm, zum Läufer oder zum Springer. So funktioniert die Umwandlung und deshalb wählst du meist die Dame.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "reach-the-end",
+   "title": "Vom Bauern zur Dame",
+   "text": "Erreicht ein Bauer die letzte Reihe, musst du ihn in eine Dame, einen Turm, einen Läufer oder einen Springer deiner Farbe umwandeln. Du darfst sogar zwei oder drei Damen zugleich haben. Meist wählst du die Dame, weil sie die stärkste Figur ist.",
+   "narration": "Jeder Bauer träumt davon, das andere Ende des Bretts zu erreichen. Dort darfst du dir eine neue Figur aussuchen. Fast immer ist das eine nagelneue Dame. [move]"
+  },
+  {
+   "id": "make-a-queen",
+   "title": "Kröne deinen Bauern",
+   "prompt": "Deinem Bauern fehlt nur noch ein Schritt. Wandle ihn in eine Dame um.",
+   "hint": "Zieh den Bauern nach e8 und wähle die Dame.",
+   "success": "Eine neue Dame, und gleich mit Schach! Der schwarze Turm ist ihr nicht gewachsen.",
+   "narration": "Dein Bauer auf e7 ist fast am Ziel. Nichts kann ihn mehr aufhalten. Zieh ihn vor und wähle die Dame."
+  },
+  {
+   "id": "capture-to-promote",
+   "title": "Schlagen und umwandeln",
+   "prompt": "Das Feld vor deinem Bauern ist besetzt. Finde einen anderen Weg zur Umwandlung.",
+   "hint": "Bauern schlagen schräg. Auch wenn ein Bauer mit einem Schlagzug die letzte Reihe erreicht, wird er umgewandelt.",
+   "success": "Dein Bauer schlägt den Turm und wird im selben Zug zur Dame. Du hast einen Turm gewonnen und eine neue Dame bekommen.",
+   "narration": "Der schwarze Springer steht deinem Bauern im Weg. Aber dein Bauer kann auch schräg auf die letzte Reihe schlagen und sich dabei umwandeln. Gibt es da etwas zu holen?"
+  },
+  {
+   "id": "promotion-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Dein Bauer erreicht die letzte Reihe. In welche Figur darfst du ihn NICHT umwandeln?",
+   "options": [
+    {
+     "text": "In einen König",
+     "why": "Jede Seite hat genau einen König. Ein Bauer darf zur Dame, zum Turm, zum Läufer oder zum Springer werden."
+    },
+    {
+     "text": "In eine zweite Dame",
+     "why": "Du darfst mehrere Damen haben. Die Dame ist sogar die häufigste Wahl."
+    },
+    {
+     "text": "In einen Springer",
+     "why": "Die Umwandlung in einen Springer ist erlaubt und manchmal sogar am besten, etwa wenn der Springer mit einem Schach die Partie entscheidet."
+    }
+   ],
+   "narration": "Letzte Frage. Auf der letzten Reihe kann aus einem Bauern fast alles werden. Fast! Welche Figur ist ausgeschlossen?"
+  }
+ ]
+}

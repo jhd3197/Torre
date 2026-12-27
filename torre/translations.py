@@ -18,11 +18,11 @@ from torre import paths
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_DIR = paths.CONTENT
-LANGS = ('en', 'es', 'pt')
-NAMES = {'en': 'English', 'es': 'Spanish', 'pt': 'Brazilian Portuguese'}  # as a model is told to write
+LANGS = ('en', 'es', 'pt', 'de')
+NAMES = {'en': 'English', 'es': 'Spanish', 'pt': 'Brazilian Portuguese', 'de': 'German'}
 DEFAULT = 'en'
 # The piece letters moves are written with, where a language's text uses its own (pt: Cf3, Dxd5, R for the king).
-MOVE_LETTERS = {'pt': dict(zip('KQRBN', 'RDTBC'))}
+MOVE_LETTERS = {'pt': dict(zip('KQRBN', 'RDTBC')), 'de': dict(zip('KQRBN', 'KDTLS'))}
 _PIECE = re.compile(r'\b[KQRBN](?=[a-h]?[1-8]?x?[a-h][1-8])|(?<=[a-h][18]=)[QRBN]')
 
 _cache = {}

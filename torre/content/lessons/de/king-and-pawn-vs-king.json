@@ -1,0 +1,62 @@
+{
+ "title": "König und Bauer gegen König",
+ "summary": "Das einfachste Endspiel überhaupt. Wann gewinnt ein einzelner Bauer, wann reicht es nur zum Remis und was ist am Randbauern besonders?",
+ "steps": [
+  {
+   "id": "king-in-front",
+   "title": "Der König geht voran",
+   "text": "Bei einem einzigen Bauern macht der König die Arbeit und der Bauer folgt. Hier steht der weiße König auf der sechsten Reihe direkt vor seinem Bauern und kontrolliert die Felder, die der Bauer überqueren muss. Weiß gewinnt, egal wer am Zug ist. Läuft der Bauer seinem König voraus, kann der gegnerische König ihn leicht aufhalten.",
+   "narration": "Ein Bauer gegen einen alleinstehenden König. Merk dir die goldene Regel. Der König geht voran und der Bauer folgt. Hier steht der weiße König auf der sechsten Reihe vor seinem Bauern. Weiß gewinnt, ganz gleich, wer am Zug ist."
+  },
+  {
+   "id": "step-in-front",
+   "title": "Geh vor den Bauern",
+   "prompt": "Nur ein Zug gewinnt. Stell deinen König vor den Bauern.",
+   "hint": "Das Feld direkt vor dem Bauern ist frei. Wenn du es besetzt, hast du auch die Opposition.",
+   "success": "König nach e5. Dein König steht vor dem Bauern und dem schwarzen König direkt gegenüber. Schwarz muss ausweichen und dein König kommt auf die sechste Reihe. Ziehst du stattdessen den Bauern, kann der schwarze König ihn blockieren und die Partie endet remis.",
+   "narration": "Du bist dran. Ein Zug gewinnt, alles andere ist remis. Stell deinen König vor den Bauern, direkt gegenüber dem schwarzen König. Dann muss Schwarz ausweichen."
+  },
+  {
+   "id": "rook-pawn",
+   "title": "Der Sonderfall Randbauer",
+   "text": "Ein Bauer auf der a- oder h-Linie heißt Randbauer oder Turmbauer. Sein Problem ist die Ecke. Erreicht der verteidigende König die Ecke vor dem Bauern, kann ihn niemand mehr vertreiben. Dem angreifenden König fehlt am Rand ein Feld neben dem Bauern, um ihn zu umgehen. Geh die Züge durch. Die Stellung endet im Patt.",
+   "narration": "Jetzt kommt die Ausnahme. Einen Bauern am Brettrand nennt man Randbauern. Erreicht der verteidigende König die Ecke vor ihm, lässt er sich nicht mehr vertreiben. Der Bauer rückt vor. [move] Der König wartet auf b8. [move] Der Bauer gibt Schach. [move] Zurück in die Ecke. [move] Und nach dem Königszug nach a6 hat Schwarz keinen Zug mehr. [move] Patt."
+  },
+  {
+   "id": "run-to-the-corner",
+   "title": "Auf in die Ecke",
+   "prompt": "Du spielst mit Schwarz. Rette die Partie, indem du dich auf den Weg in die Ecke machst.",
+   "hint": "Dein Ziel ist die Ecke auf a8. Dein König muss c8 erreichen, bevor der weiße König ihm den Weg versperrt.",
+   "success": "König nach d7 und dann nach c8. Dein König schlüpft in die Nähe der Ecke. Von dort kann Weiß ihn nicht mehr vertreiben. Jeder andere erste Zug wäre zu langsam gewesen.",
+   "narration": "Jetzt verteidigst du. In der Ecke wartet das Remis auf dich. Aber nur ein Weg führt dich rechtzeitig dorthin. Steuere auf c8 zu, dann bist du sicher."
+  },
+  {
+   "id": "shut-the-door",
+   "title": "Mach die Tür zu",
+   "prompt": "Jetzt spielst du mit Weiß. Halte den schwarzen König von der Ecke fern.",
+   "hint": "Der schwarze König will nach c8. Welcher Königszug nimmt ihm dieses Feld?",
+   "success": "König nach b7 deckt c8 und c7. So bleibt der schwarze König ausgesperrt und dein Bauer läuft durch. Jeder andere Zug lässt Schwarz nach c8 und damit zum Remis kommen.",
+   "narration": "Wir wechseln die Seiten. Der schwarze König eilt zur Ecke. Mach ihm mit deinem König die Tür vor der Nase zu."
+  },
+  {
+   "id": "which-draws",
+   "title": "Teste dich selbst",
+   "question": "Der schwarze König hat die Ecke vor dem weißen Randbauern erreicht. Wie endet die Partie bei bestem Spiel?",
+   "options": [
+    {
+     "text": "Remis",
+     "why": "Der verteidigende König lässt sich nicht aus der Ecke treiben. Weiß muss ihn entweder herauslassen oder pattsetzen."
+    },
+    {
+     "text": "Weiß gewinnt, indem der König näher kommt",
+     "why": "Der weiße König kann am Rand nicht um den Bauern herumgehen. Er kann dem schwarzen König nur so lange Felder nehmen, bis er patt ist."
+    },
+    {
+     "text": "Weiß gewinnt, indem der Bauer sofort vorzieht",
+     "why": "Der Bauer kommt bis auf die siebte Reihe und bleibt vor dem schwarzen König stecken oder die Stellung endet im Patt."
+    }
+   ],
+   "narration": "Letzte Frage. Der verteidigende König hat die Ecke vor einem Randbauern erreicht. Wie geht die Partie aus? Präg dir das gut ein. Dieses Wissen wird dir noch manchen halben Punkt retten. Gut gespielt!"
+  }
+ ]
+}

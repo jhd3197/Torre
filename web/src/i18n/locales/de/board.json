@@ -1,0 +1,423 @@
+{
+ "reviewLine": {
+  "jump": "Züge mit der Bewertung „{{grade}}“ ansehen",
+  "player": "Züge von {{name}} mit der Bewertung „{{grade}}“ ansehen",
+  "white": "Engine-Varianten · Wertung für Weiß",
+  "black": "Engine-Varianten · Wertung für Schwarz",
+  "next": "Weiter zu „{{grade}}“",
+  "played": "Gespielt",
+  "bait": "Falle",
+  "instead": "Stattdessen",
+  "loading": "Es wird nach einem anderen Zug gesucht …",
+  "unavailable": "Für diese Stellung gibt es keine alternative Variante."
+ },
+ "badgeHelp": "„{{grade}}“ erklären",
+ "badgeClose": "Schließen",
+ "grades": {
+  "devious": {
+   "label": "hinterlistig",
+   "short": "hinterlistig",
+   "message": "Der naheliegende Schlagzug führt in eine Falle. Nur eine ruhige Antwort hält die Stellung im Gleichgewicht."
+  },
+  "tricky": {
+   "label": "trickreich",
+   "short": "trickreich",
+   "message": "Ein verlockender Zug wäre hier ein Fehler. Nur eine Antwort hält die Stellung."
+  },
+  "double-edged": {
+   "label": "zweischneidig",
+   "short": "zweischneidig",
+   "message": "Beide Seiten müssen genau rechnen. Die zweitbeste Wahl kostet beide etwa gleich viel."
+  },
+  "speculative": {
+   "label": "spekulativ",
+   "short": "spekulativ",
+   "message": "Das Opfer legt den König frei, doch die Engine sieht den Verteidiger weiter im Vorteil."
+  },
+  "clinical": {
+   "label": "präzise",
+   "short": "präzise",
+   "message": "Diese forcierte Variante sichert den Vorteil und lässt dem Gegner kein sofortiges Gegenspiel."
+  },
+  "prophylactic": {
+   "label": "vorbeugend",
+   "short": "vorbeugend",
+   "message": "Dieser ruhige Zug verhindert rechtzeitig einen Materialverlust."
+  },
+  "suffocating": {
+   "label": "einengend",
+   "short": "einengend",
+   "message": "Dein Gegner hat jetzt fast die Hälfte seiner Zugmöglichkeiten verloren und kaum noch Platz."
+  },
+  "patient": {
+   "label": "geduldig",
+   "short": "geduldig",
+   "message": "Bei geschlossenem Zentrum sichert ein ruhiger Zug den Vorteil."
+  },
+  "novel": {
+   "label": "neuartig",
+   "short": "neuartig",
+   "message": "Diese Zugfolge kam in den auf Torre gespeicherten Meisterpartien bisher nicht vor."
+  },
+  "clutch": {
+   "label": "nervenstark",
+   "short": "nervenstark",
+   "message": "Nur dieser Zug hält die Partie offen. Schon die zweitbeste Wahl führt zu einer verlorenen Stellung."
+  },
+  "resilient": {
+   "label": "widerstandsfähig",
+   "short": "widerstandsfähig",
+   "message": "Diese Verteidigung hält die schlechtere Stellung auch unter Druck zusammen."
+  },
+  "resourceful": {
+   "label": "einfallsreich",
+   "short": "einfallsreich",
+   "message": "Ein Schachgebot verschafft dem Verteidiger Gegenspiel, wo andere Züge nicht reichen."
+  },
+  "greedy": {
+   "label": "gierig",
+   "short": "gierig",
+   "message": "Das Material hat seinen Preis. Schau dir die Antwort deines Gegners an, bevor du schlägst."
+  },
+  "timid": {
+   "label": "zaghaft",
+   "short": "zaghaft",
+   "message": "Ein forcierender Zug hätte den Gewinnvorteil bewahrt. Durch den Rückzug geht ein Teil davon verloren."
+  },
+  "hasty": {
+   "label": "übereilt",
+   "short": "übereilt",
+   "message": "Dieser Zug kam nach höchstens zwei Sekunden und lässt eine zwingende Antwort zu."
+  },
+  "tunnel-visioned": {
+   "label": "zu einseitig",
+   "short": "Tunnelblick",
+   "message": "Beim Angriff bleibt eine unmittelbare Drohung am anderen Flügel unbemerkt."
+  },
+  "slip": {
+   "label": "ein kleiner Ausrutscher",
+   "short": "Ausrutscher",
+   "message": "Ein kleines Zugeständnis kostet die Kontrolle über ein Zentrumsfeld oder eine offene Linie."
+  },
+  "brilliant": {
+   "label": "brillant",
+   "message": "Brillanter Zug! Auch Stockfish ist begeistert.",
+   "short": "brillant"
+  },
+  "best": {
+   "label": "der beste Zug",
+   "message": "Genau das würde Stockfish spielen.",
+   "short": "Bester Zug"
+  },
+  "good": {
+   "label": "ein guter Zug",
+   "message": "Ein solider Zug. Die Stellung hält.",
+   "short": "Guter Zug"
+  },
+  "inaccuracy": {
+   "label": "eine Ungenauigkeit",
+   "message": "Kein Drama, aber es ging besser.",
+   "short": "Ungenauigkeit"
+  },
+  "mistake": {
+   "label": "ein Fehler",
+   "message": "Damit gibst du einen Teil deines Vorteils ab.",
+   "short": "Fehler"
+  },
+  "blunder": {
+   "label": "ein Patzer",
+   "message": "Autsch, das kostet viel. Schauen wir uns an, was besser war.",
+   "short": "Patzer"
+  },
+  "great": {
+   "label": "ein starker Zug",
+   "message": "Der beste Zug laut Engine. Die Alternativen schneiden deutlich schlechter ab.",
+   "short": "stark"
+  },
+  "book": {
+   "label": "ein Buchzug",
+   "message": "Dieser Zug folgt einer Variante aus dem Eröffnungsbuch.",
+   "short": "Buchzug"
+  },
+  "excellent": {
+   "label": "ein ausgezeichneter Zug",
+   "message": "Fast so gut wie der Vorschlag der Engine.",
+   "short": "ausgezeichnet"
+  },
+  "miss": {
+   "label": "eine verpasste Chance",
+   "message": "Hier hattest du eine Chance, die dir entgangen ist.",
+   "short": "Verpasste Chance"
+  },
+  "forced": {
+   "label": "erzwungen",
+   "message": "Der einzig legale Zug.",
+   "short": "erzwungen"
+  }
+ },
+ "plan": {
+  "startOnPiece": "Beginne auf einer Figur oder wähle „Freihand“, um auf einem leeren Feld anzufangen.",
+  "illegal": "Diese Figur darf in dieser Stellung nicht dorthin ziehen."
+ },
+ "pieces": {
+  "pawn": "Bauer",
+  "knight": "Springer",
+  "bishop": "Läufer",
+  "rook": "Turm",
+  "queen": "Dame",
+  "king": "König"
+ },
+ "square": {
+  "empty": "{{square}} ist leer",
+  "white": {
+   "pawn": "Weißer Bauer auf {{square}}",
+   "knight": "Weißer Springer auf {{square}}",
+   "bishop": "Weißer Läufer auf {{square}}",
+   "rook": "Weißer Turm auf {{square}}",
+   "queen": "Weiße Dame auf {{square}}",
+   "king": "Weißer König auf {{square}}"
+  },
+  "black": {
+   "pawn": "Schwarzer Bauer auf {{square}}",
+   "knight": "Schwarzer Springer auf {{square}}",
+   "bishop": "Schwarzer Läufer auf {{square}}",
+   "rook": "Schwarzer Turm auf {{square}}",
+   "queen": "Schwarze Dame auf {{square}}",
+   "king": "Schwarzer König auf {{square}}"
+  }
+ },
+ "engine": {
+  "notInstalled": "Stockfish ist nicht installiert.",
+  "gameOver": "In dieser Stellung ist die Partie zu Ende.",
+  "paused": "Die Analyse pausiert. Schalte sie ein, um die besten Züge zu sehen.",
+  "unavailable": "Die Analyse ist nicht verfügbar. Schalte sie aus und wieder ein.",
+  "finding": "Fortsetzungen werden gesucht …",
+  "depth": "TIEFE {{depth}} · WERTUNG FÜR WEISS",
+  "thinking": "Überlege …",
+  "on": "Analyse an",
+  "off": "Analyse aus",
+  "choose": "Analyse-Engine"
+ },
+ "copy": {
+  "copied": "Stellung als FEN kopiert.",
+  "blocked": "Kopieren fehlgeschlagen. Dein Browser blockiert den Zugriff auf die Zwischenablage."
+ },
+ "status": {
+  "thinking": "Stockfish rechnet …",
+  "whiteToMove": "Weiß am Zug",
+  "blackToMove": "Schwarz am Zug",
+  "check": "Schach",
+  "loading": "Wird geladen …"
+ },
+ "arrows": {
+  "playedInGame": "In der Partie gespielt",
+  "label": "Pfeile auf dem Brett",
+  "bestTitle": "Bester Zug laut Stockfish in dieser Stellung",
+  "best": "Bester Zug",
+  "playedTitle": "Der in der Partie gespielte Zug",
+  "sameMove": "Derselbe Zug"
+ },
+ "workspace": {
+  "label": "Schachbereich",
+  "flipTitle": "Brett drehen (F)",
+  "flip": "Brett drehen"
+ },
+ "moves": {
+  "heading": "Züge",
+  "inProgress": "LÄUFT",
+  "goTo": "Zu Zug {{number}} springen, {{san}}{{grade}}",
+  "label": "Partiezüge",
+  "empty": "Noch keine Züge.",
+  "progress": "Zug {{number}} von {{total}}",
+  "start": "Ausgangsstellung"
+ },
+ "eval": {
+  "pending": "Bewertung steht noch aus",
+  "title": "{{score}} für Weiß · {{verdict}}",
+  "unavailable": "Bewertung nicht verfügbar",
+  "evaluating": "Stellung wird bewertet …"
+ },
+ "explore": {
+  "open": "{{san}} ausprobieren",
+  "title": "Diese Variante auf dem Brett durchspielen",
+  "heading": "Variante mit {{move}}",
+  "score": "Die Engine bewertet den Zug mit {{score}}.",
+  "scoreInstead": "Die Engine bewertet den Zug mit {{score}}. {{san}} lag bei {{other}}.",
+  "hint": "Die Antworten entsprechen den Erwartungen der Engine. Geh die Züge durch oder zieh selbst eine Figur, um deine Idee auszuprobieren.",
+  "line": "Untersuchte Variante",
+  "more": "Fortsetzung zeigen",
+  "back": "Zurück zur Partie",
+  "idea": {
+   "mate": "Schachmatt.",
+   "castle": "Bringt den König in Sicherheit und aktiviert den Turm.",
+   "promote": "Umwandlung in {{piece}}.",
+   "take": "Schlägt auf {{square}} ({{piece}}).",
+   "recapture": "Schlägt auf {{square}} zurück.",
+   "check": "Gibt Schach.",
+   "fork": "Greift gleichzeitig zwei Figuren an ({{piece}} auf {{square}} und {{other}} auf {{otherSquare}}).",
+   "attack": "Greift die Figur auf {{square}} an ({{piece}}).",
+   "challenge": "Greift den Bauern auf {{square}} an.",
+   "escape": "Bringt die Figur in Sicherheit ({{piece}}).",
+   "protect": "Deckt die Figur auf {{square}} ({{piece}}).",
+   "develop": "Bringt eine Figur ins Spiel ({{piece}}).",
+   "centre": "Gewinnt Raum im Zentrum."
+  }
+ },
+ "verdict": {
+  "previewTitle": "Diesen Zug aus der vorherigen Stellung auf dem Brett zeigen",
+  "pick": "Wahl Nr. {{rank}} der Engine",
+  "better_one": "Es gab {{count}} besseren Zug",
+  "better_other": "Es gab {{count}} bessere Züge",
+  "you": "Du",
+  "played": "Gespielt",
+  "startTitle": "Bereit, wenn du es bist",
+  "startHint": "Geh mit den Pfeiltasten durch die Partie oder wähle unten einen Zug aus.",
+  "pendingTitle": "Noch nicht analysiert",
+  "pendingHint": "Dieser Zug wurde noch nicht bewertet. Schalte die Analyse ein, um ihn bewerten zu lassen.",
+  "is": "{{number}} {{san}} ist {{grade}}",
+  "preferred": "Stockfish bevorzugte <b>{{san}}</b>.",
+  "mateReply": "Nach {{san}} setzt {{reply}} matt.",
+  "showBefore": "Stellung vor dem Zug zeigen",
+  "seeBefore": "Vorher ansehen",
+  "accuracy": "Zuggenauigkeit {{value}} %",
+  "voiceOn": "Jeden Zug vorlesen",
+  "voiceOff": "Vorlesen der Züge beenden",
+  "why": {
+   "trap": "{{bait}} tappt in die Falle. Nur {{defense}} hält die Stellung.",
+   "mobility": "Dein Gegner hat statt {{before}} nur noch {{after}} legale Züge.",
+   "hasty": "In höchstens zwei Sekunden gespielt. Pass auf {{reply}} auf.",
+   "great": "Der einzige gute Zug. Der zweitbeste kostet {{n}} %.",
+   "brilliant": "Das Opfer auf {{square}} ({{piece}}) geht auf.",
+   "missMate": "Du hattest Matt in {{n}}.",
+   "missHanging": "Nach dem letzten gegnerischen Zug hing die Figur auf {{square}} ({{piece}}).",
+   "missChance": "Der letzte Zug deines Gegners gab dir eine Chance.",
+   "forced": "Der einzig legale Zug.",
+   "excellent": "Fast so gut wie {{san}}."
+  }
+ },
+ "players": {
+  "white": "WEISS",
+  "black": "SCHWARZ",
+  "ahead_one": "{{count}} Bauer Materialvorteil",
+  "ahead_other": "{{count}} Bauern Materialvorteil"
+ },
+ "playback": {
+  "first": "Erster Zug",
+  "previous": "Vorheriger Zug",
+  "previousTitle": "Vorheriger Zug (Pfeiltaste links)",
+  "pause": "Wiedergabe pausieren",
+  "autoplay": "Partie automatisch abspielen",
+  "next": "Nächster Zug",
+  "nextTitle": "Nächster Zug (Pfeiltaste rechts)",
+  "last": "Letzter Zug",
+  "copyFen": "Stellung als FEN kopieren"
+ },
+ "planning": {
+  "drawTitle": "Pfeile mit zweimal Klicken oder Tippen zeichnen",
+  "draw": "Pfeile zeichnen",
+  "mode": "Pfeilmodus",
+  "legal": "Legale Züge",
+  "freeform": "Freihand · leere Felder",
+  "chooseStart": "Erst Startfeld, dann Zielfeld wählen",
+  "rightDrag": "Zum Planen mit der rechten Maustaste ziehen",
+  "clearTitle": "Brettmarkierungen löschen (Esc)",
+  "clear": "Löschen"
+ },
+ "analysis": {
+  "queue_one": "{{count}} Partie ausstehend",
+  "queue_other": "{{count}} Partien ausstehend",
+  "batch_one": "1 Partie analysieren",
+  "batch_other": "Nächste {{count}} analysieren",
+  "hosted": "Der Server verwendet gespeicherte Analysen erneut. Starte die nächste Runde, wenn du bereit bist.",
+  "running": "Deine Partien werden analysiert",
+  "progress": "{{done}} von {{total}}",
+  "versus": "gegen {{opponent}}",
+  "unknown": "Unbekannt",
+  "progressLabel": "Analysefortschritt",
+  "stop": "Stoppen",
+  "stopped": "Analyse angehalten",
+  "retry": "Erneut versuchen",
+  "notAnalyzed_one": "{{count}} Partie nicht analysiert",
+  "notAnalyzed_other": "{{count}} Partien nicht analysiert",
+  "install": "Installiere Stockfish, um sie zu analysieren.",
+  "toAnalyze_one": "{{count}} Partie zu analysieren, davon {{outdated}} mit alter Bewertung",
+  "toAnalyze_other": "{{count}} Partien zu analysieren, davon {{outdated}} mit alter Bewertung",
+  "notAnalyzedYet_one": "{{count}} Partie noch nicht analysiert",
+  "notAnalyzedYet_other": "{{count}} Partien noch nicht analysiert",
+  "estimate": "Stockfish prüft jeden Zug · ca. {{minutes}} Min. · Du kannst das Studio weiter nutzen.",
+  "all": "Alle analysieren",
+  "mining": "Aus deinen Fehlern entstehen Aufgaben",
+  "mined_one": "Bisher {{count}} Aufgabe aus deinen Partien",
+  "mined_other": "Bisher {{count}} Aufgaben aus deinen Partien"
+ },
+ "coachRook": {
+  "reviewing": "Du schaust dir frühere Züge an? Kehre zur aktuellen Stellung zurück, um weiterzuspielen.",
+  "botThinking": "{{bot}} überlegt …",
+  "start": "Du bist am Zug. Viel Glück!",
+  "promoted": "Eine neue Dame! Nutze sie gut.",
+  "castled": "Rochiert. Dein König steht jetzt sicherer.",
+  "moved": "Solide. Schauen wir uns die Antwort an.",
+  "inCheck": "Schach! Bring deinen König in Sicherheit.",
+  "idle": "Lass dir Zeit. Hier läuft keine Uhr.",
+  "yourTurn": "Du bist am Zug. Was ist dein Plan?",
+  "enPassantYou": "En passant! Zieht ein Bauer zwei Felder an deinem vorbei, darfst du ihn so schlagen, als wäre er nur ein Feld gezogen.",
+  "enPassantBot": "Das war en passant. Dein Bauer ist zwei Felder am gegnerischen vorbeigezogen. Deshalb durfte ihn dein Gegner so schlagen, als wäre er nur ein Feld gezogen. Das ist tatsächlich erlaubt."
+ },
+ "openings": {
+  "name": "Der Name.",
+  "idea": "Die Idee.",
+  "lesson": "Zur Lektion",
+  "famousGame": "Berühmte Partie „{{label}}“",
+  "library": "Eröffnungsbibliothek",
+  "libraryIntro": "Woher die Namen stammen und welchen Plan jede Eröffnung verfolgt."
+ },
+ "stars_one": "{{count}} von 3 Sternen",
+ "stars_other": "{{count}} von 3 Sternen",
+ "chessboard": {
+  "illegalCastle": "Hier darfst du nicht rochieren. Der Weg muss frei sein. König und Turm dürfen noch nicht gezogen haben. Der König darf weder im Schach stehen noch über ein angegriffenes Feld ziehen oder dort landen.",
+  "label": "Interaktives Schachbrett",
+  "castleHere": "Hier rochieren",
+  "announce": "{{piece}} von {{from}}",
+  "typeMove": "Zug eingeben",
+  "typeMovePlaceholder": "Zug eingeben, z. B. e4, Sf3, O-O",
+  "typeMoveError": "Dieser Zug ist hier nicht erlaubt.",
+  "pieces": {
+   "pawn": "Bauer",
+   "knight": "Springer",
+   "bishop": "Läufer",
+   "rook": "Turm",
+   "queen": "Dame",
+   "king": "König"
+  },
+  "illegal": {
+   "pinned": "Die Figur ({{piece}}) ist gefesselt. Wenn sie wegzieht, greift die Figur auf {{attacker}} deinen König an.",
+   "inCheck": "Dein König steht durch die Figur auf {{attacker}} im Schach. Zieh den König weg, stell eine Figur dazwischen oder schlag den Angreifer.",
+   "kingAttacked": "Dein König darf kein Feld betreten, das der Gegner angreift.",
+   "exposesKing": "Nach diesem Zug stünde dein König im Schach.",
+   "castleInCheck": "Solange dein König im Schach steht, kannst du nicht rochieren.",
+   "castleThroughCheck": "Bei der Rochade darf dein König weder über ein angegriffenes Feld ziehen noch darauf landen.",
+   "castleRights": "König oder Turm haben schon gezogen. Deshalb kannst du hier nicht rochieren.",
+   "castleBlocked": "Für die Rochade müssen alle Felder zwischen König und Turm frei sein.",
+   "pathBlocked": "Die Figur ({{piece}}) kann nicht springen. Auf {{blocker}} steht ihr eine Figur im Weg.",
+   "pawnForward": "Ein Bauer kann nicht geradeaus schlagen. Die Figur vor ihm versperrt ihm den Weg.",
+   "pawnDiagonal": "Ein Bauer zieht nur beim Schlagen diagonal.",
+   "pawnDouble": "Ein Bauer darf nur von seinem Startfeld aus zwei Felder weit ziehen.",
+   "movement": "So darf diese Figur ({{piece}}) nicht ziehen."
+  }
+ },
+ "panel": {
+  "label": "Partieübersicht",
+  "moves": "Züge",
+  "engine": "Engine",
+  "summary": "Zusammenfassung",
+  "stepThrough": "Partie Zug für Zug durchgehen"
+ },
+ "phone": {
+  "back": "Zurück",
+  "movesEmpty": "Hier erscheinen die Züge. Tipp auf einen Zug, um zurückzugehen."
+ },
+ "promotion": {
+  "title": "Umwandeln in",
+  "piece": "Umwandeln in {{piece}}"
+ }
+}

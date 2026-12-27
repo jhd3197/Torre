@@ -1,0 +1,101 @@
+{
+ "title": "Die Partie des Jahrhunderts",
+ "summary": "New York 1956. Der dreizehnjährige Bobby Fischer opfert seine Dame und gewinnt mit einer Serie von Abzugsschachs, der sogenannten Zwickmühle.",
+ "unit": "Bobby Fischer",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "New York 1956",
+   "text": "Bobby Fischer ist dreizehn Jahre alt, als er bei einem Turnier in New York auf Donald Byrne trifft, einen der stärksten Spieler der USA. Fischer hat Schwarz. Was er in dieser Partie zeigt, ist für sein Alter so außergewöhnlich, dass Schachautoren sie bald die Partie des Jahrhunderts nennen. Du spielst Fischers Seite.",
+   "narration": "New York, 1956. Bobby Fischer ist dreizehn Jahre alt. Er spielt mit Schwarz gegen Donald Byrne. Gleich beginnt die Partie des Jahrhunderts. Du übernimmst Fischers Züge."
+  },
+  {
+   "id": "the-game",
+   "title": "D. Byrne – Fischer, New York 1956",
+   "text": "Byrne bringt seine Dame früh ins Spiel und gewinnt Raum. Fischer antwortet mit schneller Entwicklung und einer Reihe von Springersprüngen. Dann bietet er seine Dame zum Opfer an. Es wird eines der berühmtesten Damenopfer der Geschichte.",
+   "notes": [
+    {
+     "text": "6.Db3. Byrne bringt seine Dame früh heraus, um Druck auf das Zentrum zu machen."
+    },
+    {
+     "text": "12...Sxc3 13.bxc3. Der Springertausch schwächt die Deckung des weißen Bauern auf e4."
+    },
+    {
+     "text": "14.Lxe7. Byrne nimmt einen Bauern mit und greift den Turm auf f8 an. Fischer lässt ihn stehen."
+    },
+    {
+     "text": "14...Db6! Fischer lässt den Turm im Stich und richtet seine Dame auf den Bauern auf f2 und den weißen König."
+    },
+    {
+     "text": "16...Tfe8+. Schach auf der offenen e-Linie. Byrnes König muss nach f1 und kann nicht mehr rochieren."
+    },
+    {
+     "text": "18.Lxb6. Byrne schlägt die Dame. Achte jetzt auf die schwarzen Figuren."
+    },
+    {
+     "text": "23...axb6. Die Zwickmühle ist vorbei. Fischer hat Bauern und den Läufer eingesammelt. Den Turm auf d1 holt er gleich noch dazu."
+    },
+    {
+     "text": "25...Sxd1. Zwei Türme, zwei Läufer und ein Springer gegen Dame, Turm und Springer. Jetzt beginnt die Königsjagd."
+    },
+    {
+     "text": "36...Sg3+. Die schwarzen Figuren jagen den König quer übers Brett."
+    }
+   ],
+   "narration": "Byrne bringt seine Dame früh ins Spiel. Fischers Springer legen los. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Fischers Springer auf b6 hat einen kühnen Sprung. Wohin?",
+     "hint": "Greif den Springer auf c3 an. Er deckt den Bauern auf e4.",
+     "why": "11...Sa4! Der Springer greift den Springer auf c3 an. Verschwindet der, verliert der Bauer auf e4 seine Deckung und die lange Diagonale des Läufers auf g7 öffnet sich."
+    },
+    {
+     "prompt": "Der Bauer auf e4 hat seine Deckung verloren. Schlag ihn.",
+     "hint": "Dein Springer auf f6 kann im Zentrum schlagen.",
+     "why": "13...Sxe4 gewinnt den Zentrumsbauern und öffnet dem Läufer auf g7 die Diagonale in Richtung c3. Byrnes König steht immer noch in der Mitte."
+    },
+    {
+     "prompt": "Der Läufer auf c5 greift deine Dame auf b6 an. Fischer lässt sie stehen. Was spielt er?",
+     "hint": "Zieh den Läufer auf g4 so, dass er den Läufer auf c4 angreift.",
+     "why": "17...Le6!! Fischer bietet die Dame an. Nach Lxb6 folgt ...Lxc4+ und eine ganze Reihe von Schachgeboten gewinnt weit mehr zurück. Auch wenn Byrne ablehnt, gewinnt Schwarz Material."
+    },
+    {
+     "prompt": "Byrne hat die Dame geschlagen. Starte die Zwickmühle mit einem Schach.",
+     "hint": "Der Springer auf c3 kann von e2 aus Schach geben. Jedes Mal, wenn er danach e2 verlässt, gibt der Läufer auf c4 Schach.",
+     "why": "19...Se2+ 20.Kf1 Sxd4+. Der Springer zieht mit Abzugsschach des Läufers weg und schlägt einen Bauern. Die Zwickmühle geht weiter. Fischer gewinnt den Läufer auf b6 und den Turm auf d1."
+    },
+    {
+     "prompt": "Die Jagd ist vorbei. Matt in einem Zug.",
+     "hint": "Der Turm auf a2 kann direkt neben dem König landen, gedeckt von einem Läufer.",
+     "why": "41...Tc2# Der Läufer auf b3 deckt den Turm. Der Springer und der andere Läufer nehmen dem König alle Fluchtfelder."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Das Damenopfer",
+   "question": "Warum konnte Fischer zulassen, dass Byrne mit 18.Lxb6 seine Dame schlägt?",
+   "options": [
+    {
+     "text": "Durch die Abzugsschachs konnte sein Springer bei jedem Zug Material mitnehmen",
+     "why": "Genau. Der Läufer auf c4 und der Springer gaben abwechselnd Schach. Weiß konnte nur den König ziehen."
+    },
+    {
+     "text": "Die Dame war ohnehin schon verloren",
+     "why": "Sie hätte wegziehen können. Fischer ließ sie bewusst stehen, weil die Zwickmühle stärker war."
+    },
+    {
+     "text": "Byrne durfte mit einem Läufer keine Dame schlagen",
+     "why": "Natürlich durfte er das. Er schlug sie auch und verlor die Partie."
+    }
+   ],
+   "narration": "Warum war das Damenopfer so gut?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Schachgebote gewinnen Zeit",
+   "text": "Nach dem Damenopfer hatte Byrne keinen Zug frei. Fischer gab immer wieder Schach und nahm dabei Material mit. Ein Abzugsschach ist besonders stark. Die Figur, die wegzieht, hat fast freie Hand, während der Gegner das Schach abwehren muss.",
+   "narration": "Wenn du mit jedem Zug Schach gibst, kommt dein Gegner gar nicht dazu, einen eigenen Plan umzusetzen. Genau so funktioniert die Zwickmühle."
+  }
+ ]
+}

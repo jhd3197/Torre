@@ -1,0 +1,55 @@
+{
+ "title": "Der Turm auf der siebten Reihe",
+ "summary": "Auf der zweiten Reihe des Gegners greift ein Turm die Bauern von der Seite an und sperrt den König ein. Lerne, wie du dorthin kommst und was zwei Türme dort anrichten können.",
+ "unit": "Figurenspiel",
+ "steps": [
+  {
+   "id": "why-the-seventh",
+   "title": "Die Lieblingsreihe des Turms",
+   "text": "Die siebte Reihe ist aus schwarzer Sicht die zweite. Dort stehen am Anfang die schwarzen Bauern. Ein weißer Turm greift sie dort von der Seite an, wo sie einander nicht decken können. Gleichzeitig sperrt er den schwarzen König auf der Grundreihe ein. Der schwarze Turm musste nach a8, um den a-Bauern zu decken. Ein trauriger Job für einen Turm.",
+   "narration": "Auf der siebten Reihe kann dein Turm besonders viel ausrichten. Dort greift er die gegnerischen Bauern von der Seite an und sperrt den König auf der Grundreihe ein. Schau mal, dem schwarzen Turm bleibt nur noch die Aufgabe, einen Bauern zu bewachen."
+  },
+  {
+   "id": "get-there",
+   "title": "Dring ein",
+   "prompt": "Nutze die offene Linie, um deinen Turm auf die siebte Reihe zu bringen.",
+   "hint": "Zieh auf der offenen d-Linie geradewegs nach oben.",
+   "success": "Der Turm auf d7 greift gleichzeitig b7 und f7 an. Der schwarze Turm auf a8 und der König auf h8 sind zu weit weg, um beide zu decken. Ein Bauer fällt und der Turm bleibt aktiv.",
+   "narration": "Die d-Linie ist offen und führt direkt ins schwarze Lager. Zieh deinen Turm auf die siebte Reihe. Dann greift er zwei Bauern gleichzeitig an."
+  },
+  {
+   "id": "two-rooks",
+   "title": "Zwei Türme auf der siebten Reihe",
+   "text": "Ein Turm auf der siebten Reihe ist stark. Zwei Türme dort entscheiden oft die Partie. Sie decken sich gegenseitig auf der Reihe, räumen die Bauern vor dem König ab und können ein Mattnetz knüpfen. Hier schützen den schwarzen König nur noch der g- und der h-Bauer. Der eigene Turm blockiert das Fluchtfeld f8.",
+   "narration": "Jetzt stehen zwei weiße Türme auf der siebten Reihe. Sie decken sich gegenseitig und räumen gemeinsam die Reihe ab. Der schwarze König ist durch den eigenen Turm eingeengt und steckt in ernsten Schwierigkeiten."
+  },
+  {
+   "id": "pigs-on-the-seventh",
+   "title": "Räume die Reihe ab",
+   "prompt": "Setze den schwarzen König mit deinen beiden Türmen matt.",
+   "hint": "Schlag zuerst auf g7 mit Schach. Der andere Turm deckt den ersten.",
+   "success": "Jeder Schlagzug gab Schach und der jeweils andere Turm deckte seinen Partner auf der Reihe. Der eigene Turm auf f8 sperrte den König ein und auf g8 war er matt.",
+   "narration": "Zwei Türme auf der siebten Reihe spielen wunderbar zusammen. Schlag die Bauern vor dem König nacheinander mit Schach. Achte darauf, dass die Türme sich dabei gegenseitig decken. Dann kommt das Matt ganz schnell."
+  },
+  {
+   "id": "why-seventh",
+   "title": "Teste dich selbst",
+   "question": "Warum ist ein Turm auf der siebten Reihe so stark?",
+   "options": [
+    {
+     "text": "Er greift die gegnerischen Bauern von der Seite an und sperrt den König auf der Grundreihe ein",
+     "why": "Bauern können sich seitlich nicht decken und der König kommt nicht vor, um zu helfen. Deshalb sind die übrigen Figuren an die Verteidigung gebunden."
+    },
+    {
+     "text": "Türme bekommen in der Nähe der Umwandlungsfelder zusätzliche Kräfte",
+     "why": "Ein Turm zieht überall gleich. Auf der siebten Reihe ist er wegen seiner Angriffsziele so stark."
+    },
+    {
+     "text": "Der gegnerische Turm kann die siebte Reihe nicht erreichen",
+     "why": "Das kann er durchaus und oft versucht er, deinen Turm dort zu vertreiben. Dein Turm steht so stark, weil er die Bauern und den König in Schach hält."
+    }
+   ],
+   "narration": "Letzte Frage. Was macht die siebte Reihe für einen Turm so besonders? Denk an die Bauern und den König. Gut gespielt!"
+  }
+ ]
+}

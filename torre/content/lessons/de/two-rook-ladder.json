@@ -1,0 +1,55 @@
+{
+ "title": "Das Treppenmatt",
+ "summary": "Zwei Türme geben abwechselnd Schach und drängen den König Reihe für Reihe an den Rand. Dein eigener König braucht dafür gar nicht mitzuhelfen.",
+ "unit": "Einfache Mattführungen",
+ "steps": [
+  {
+   "id": "two-rooks-climb",
+   "title": "Stufe für Stufe",
+   "text": "Der Turm auf a4 versperrt dem schwarzen König die vierte Reihe. Der andere Turm gibt auf der fünften Schach. Der König muss auf die sechste Reihe ausweichen. Dort gibt der erste Turm wieder Schach. So treibst du den König Stufe für Stufe nach oben, bis das Brett zu Ende ist. Manche nennen das auch Rasenmähermatt.",
+   "narration": "Zwei Türme kommen ganz ohne deinen König aus. Einer hält eine Reihe, der andere gibt eine Reihe weiter oben Schach. Dann wechseln sie sich ab. Stufe für Stufe geht es für den König bis ganz nach oben. Dort kann er nicht mehr weiter."
+  },
+  {
+   "id": "start-climbing",
+   "title": "Die erste Stufe",
+   "prompt": "Lass den Turm auf der vierten Reihe stehen und gib mit dem anderen Schach. Dann geht es weiter nach oben.",
+   "hint": "Der Turm auf b1 gibt auf der fünften Reihe Schach. Weicht der König nach oben aus, gibt der Turm auf a4 auf der sechsten Reihe Schach.",
+   "success": "Erst Turm nach b5, dann Turm nach a6. Das Schach kommt jeweils von dem Turm, der vorher die Reihe darunter gedeckt hat. Der König kann nie zurück.",
+   "narration": "Jetzt bist du dran. Gib mit dem hinteren Turm auf der fünften Reihe Schach, während der andere die vierte hält. Dann ist der Turm auf a4 dran. Er zieht mit Schach auf die sechste Reihe."
+  },
+  {
+   "id": "top-of-the-ladder",
+   "title": "Die letzte Stufe",
+   "prompt": "Matt in zwei Zügen. Wechsle weiter zwischen den Türmen ab.",
+   "hint": "Gib erst auf der siebten und dann auf der achten Reihe Schach.",
+   "success": "Turm nach b7 gibt Schach und Turm nach a8 setzt matt. Ein Turm deckt die achte Reihe und der andere die siebte.",
+   "narration": "Noch zwei Stufen. Gib auf der siebten Reihe Schach und dann auf der achten. Ganz oben ist für den König Schluss."
+  },
+  {
+   "id": "switch-sides",
+   "title": "Wenn der König zu nahe kommt",
+   "text": "Hier greift der schwarze König den Turm auf b4 an. Gibst du jetzt Schach, verlierst du einen Turm. Geh die Züge durch. Zieh den angegriffenen Turm auf derselben Reihe ans andere Ende des Bretts. So bleibt die Reihe gesperrt. Sobald der König weit genug von beiden Türmen entfernt ist, geht es weiter mit dem Treppenmatt.",
+   "narration": "Pass auf, wenn der König deinen Türmen zu nahe kommt. Hier greift er den Turm auf b4 an. Bleib ruhig und warte noch mit dem Schach. Zieh diesen Turm auf derselben Reihe ganz auf die andere Seite. [move] Der König kommt näher, aber die Reihe bleibt gesperrt. [move] Und jetzt geht’s weiter mit dem Treppenmatt. [move]"
+  },
+  {
+   "id": "queen-and-rook",
+   "title": "Eine andere Treppe",
+   "question": "Du hast eine Dame und einen Turm statt zwei Türmen. Klappt das Treppenmatt trotzdem?",
+   "options": [
+    {
+     "text": "Ja. Die Dame kann auch auf einer Reihe ziehen und sich mit dem Turm abwechseln.",
+     "why": "Auf Reihen und Linien kann die Dame alles, was ein Turm kann. Deshalb funktioniert das Wechselspiel genauso, oft sogar noch schneller."
+    },
+    {
+     "text": "Nein, dafür brauche ich genau zwei Türme",
+     "why": "Zwei Figuren, die entlang einer Reihe Schach geben können, reichen aus. Dame und Turm sind sogar noch stärker."
+    },
+    {
+     "text": "Nur wenn mein König mithilft",
+     "why": "Beim Treppenmatt brauchst du deinen König gar nicht. Die beiden Schwerfiguren kontrollieren jeweils eine Reihe."
+    }
+   ],
+   "narration": "Letzte Frage. Was wäre, wenn du eine Dame und einen Turm statt zwei Türmen hättest? Überleg mal, wie die Dame zieht. Wenn du das weißt, beherrschst du das Treppenmatt. Klasse gemacht!"
+  }
+ ]
+}

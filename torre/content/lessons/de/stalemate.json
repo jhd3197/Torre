@@ -1,0 +1,55 @@
+{
+ "title": "Patt",
+ "summary": "Wer am Zug ist, nicht im Schach steht und keinen erlaubten Zug mehr hat, ist patt. Die Partie endet remis. So vermeidest du diese Falle in einer Gewinnstellung.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "no-legal-moves",
+   "title": "Kein Zug und kein Schach",
+   "text": "Schwarz ist am Zug. Der König steht nicht im Schach, aber die Dame greift jedes Feld an, auf das er ziehen könnte. Andere Figuren hat Schwarz nicht mehr. Wer am Zug ist, keinen erlaubten Zug hat und nicht im Schach steht, ist patt. Die Partie endet remis.",
+   "narration": "Der schwarze König steht nicht im Schach. Er kann aber nirgends hin, und Schwarz hat auch keine andere Figur zum Ziehen. Das ist Patt. Die Partie ist remis, und der ganze Vorteil von Weiß ist dahin."
+  },
+  {
+   "id": "the-winners-trap",
+   "title": "Eine Falle für die stärkere Seite",
+   "text": "Gerade wenn du auf Gewinn stehst, droht oft Patt. Mit der Dame gegen den alleinigen König möchtest du ihn immer enger einsperren. Hier sieht Dame nach f7 stark aus, aber dann hätte Schwarz keinen Zug mehr. Frag dich vor jedem Zug, ob dein Gegner danach noch ziehen kann.",
+   "narration": "Wer auf Gewinn steht, muss aufs Patt aufpassen. Hier sieht Dame nach f7 stark aus. Dann kann Schwarz aber gar nicht mehr ziehen. Prüfe immer, ob deinem Gegner noch ein Zug bleibt."
+  },
+  {
+   "id": "leave-a-square",
+   "title": "Lass dem König ein Feld",
+   "prompt": "Vorsicht vor Patt! Bring deinen König näher heran und lass Schwarz noch einen Zug. Dann setz matt.",
+   "hint": "Zieh mit dem König. Lass g8 für Schwarz frei und bring deinen König so nah heran, dass er gleich die Dame decken kann.",
+   "success": "Nach König f6 blieb Schwarz nur der Zug nach g8. Dann zog die Dame nach g7, gedeckt von deinem König. Schachmatt!",
+   "narration": "Deine Dame hat den König schon eingesperrt. Bring jetzt deinen eigenen König näher heran. Achte darauf, dass Schwarz noch ein Feld zum Ausweichen hat. Dann setz matt."
+  },
+  {
+   "id": "other-corner",
+   "title": "Gleiche Idee, andere Ecke",
+   "prompt": "Setze in zwei Zügen matt, ohne Schwarz pattzusetzen.",
+   "hint": "Dame nach b6 wäre patt. Geh stattdessen mit deinem König näher heran und lass dem schwarzen König noch ein Feld.",
+   "success": "Nach König b6 blieb Schwarz nur b8. Dann setzte die Dame auf der Grundreihe matt.",
+   "narration": "Andere Ecke, gleiche Falle. Mit der Dame nach b6 zu ziehen wäre patt. Bring zuerst deinen König näher heran und lass Schwarz noch einen Schritt machen. Dann schlag zu."
+  },
+  {
+   "id": "stalemate-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Schwarz ist am Zug und steht nicht im Schach, hat aber keinen erlaubten Zug mehr. Was passiert?",
+   "options": [
+    {
+     "text": "Die Partie endet remis.",
+     "why": "Das ist Patt. Niemand gewinnt, egal wie viel Material eine Seite mehr hat."
+    },
+    {
+     "text": "Weiß gewinnt.",
+     "why": "Hier würde nur Schachmatt gewinnen. Hat Schwarz keinen Zug und steht nicht im Schach, endet die Partie remis."
+    },
+    {
+     "text": "Schwarz setzt eine Runde aus.",
+     "why": "Im Schach darfst du nicht aussetzen. Kein erlaubter Zug und kein Schach bedeuten Patt. Die Partie endet remis."
+    }
+   ],
+   "narration": "Letzte Frage. Schwarz steht nicht im Schach, kann aber keine einzige Figur ziehen. Wie geht die Partie aus?"
+  }
+ ]
+}

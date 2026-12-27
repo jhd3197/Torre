@@ -1,7 +1,5 @@
 import english from '../i18n/locales/en/commentary.json';
-import portuguese from '../i18n/locales/pt/commentary.json';
-import spanish from '../i18n/locales/es/commentary.json';
-import { language } from '../i18n';
+import i18n, { language, LANGUAGES } from '../i18n';
 import {
   DOMAINS, captureLine, longThink, captureOf, clockEventOf, durationWords, evalEventOf, hangsOf, moveWords, sacrificeOf, openingFamily, recapLines, resetVariety, reviewLines, storyLine, storyOf, swingOf, themeOf,
   thinkTimes, type EvalEvent, type Theme,
@@ -38,6 +36,14 @@ const board = (pieces: Record<string, string>, control: Record<string, { white: 
   ({ pieces, control }) as unknown as BoardState;
 
 describe('moveWords', () => {
+  test('the German coach reads canonical moves, captures and promotions', () => {
+    language.set('de');
+    expect(moveWords('Nf3')).toEqual(['Springer nach f3']);
+    expect(moveWords('Bxe5+')).toEqual(['Läufer schlägt auf e5', 'mit Schach']);
+    expect(moveWords('bxc8=Q#')).toEqual(['Bauer schlägt auf c8', 'Umwandlung in eine Dame', 'Schachmatt']);
+    expect(moveWords('O-O-O')).toEqual(['lange Rochade']);
+  });
+
   test('says a SAN move as recorded fragments', () => {
     expect(moveWords('Nf3')).toEqual(['knight to f3']);
     expect(moveWords('Bxe5+')).toEqual(['bishop takes on e5', 'with check']);
@@ -381,7 +387,7 @@ const EVENTS: EvalEvent[] = [
   ...(['winning', 'better', 'flipped', 'mate'] as const).flatMap(kind => (['white', 'black'] as const).map(side => ({ kind, side }))),
 ];
 
-test('every line the commentary builds is one narrate.py records, in both languages', () => {
+test('every line the commentary builds is one narrate.py records, in every language', () => {
   const scenarios = () => [
     ...['Nf3', 'Bxe5+', 'exd5', 'bxc8=Q#', 'O-O-O', 'Kxh8', 'a1=N+'].flatMap(moveWords),
     ...(['brilliant', 'great', 'best', 'good', 'book', 'inaccuracy', 'mistake', 'blunder'] as const).flatMap(grade =>
@@ -406,9 +412,9 @@ test('every line the commentary builds is one narrate.py records, in both langua
     ...(['pawn', 'knight', 'bishop', 'rook', 'queen'] as const).flatMap(piece =>
       [true, false].flatMap(free => ['white', 'black'].map(mover => captureLine({ piece, mover: mover as 'white', free }, 'white')))),
   ];
-  for (const [lang, tree] of [['en', english], ['es', spanish], ['pt', portuguese]] as const) {
+  for (const lang of LANGUAGES) {
     language.set(lang);
-    const lines = recorded(tree), built = scenarios();
+    const lines = recorded(i18n.getResourceBundle(lang, 'commentary')), built = scenarios();
     expect(built.length).toBeGreaterThan(50);
     expect(built.filter(line => !lines.has(line))).toEqual([]);
   }

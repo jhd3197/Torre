@@ -1,0 +1,76 @@
+{
+ "browse": "Eröffnung suchen",
+ "find": "Name oder erste Züge",
+ "noMatch": "Keine passenden Varianten.",
+ "returnDeck": "Zurück zum Repertoire",
+ "practice": "Mit {{color}} üben",
+ "show": "Nächsten Zug zeigen",
+ "wrong": "{{move}} führt in eine andere Variante. Versuch es noch mal.",
+ "complete": "Variante abgeschlossen",
+ "again": "Wiederholen",
+ "switch": "Seiten wechseln",
+ "choose": "Wähle eine Variante zum Üben aus. Dein Repertoire bleibt unverändert.",
+ "page": {
+  "label": "Training für dein Eröffnungsrepertoire",
+  "modes": "Trainingsarten",
+  "drills": "Aus Fehlern lernen",
+  "endgames": "Endspieltraining"
+ },
+ "counts": {
+  "due": "Fällig",
+  "newToday": "Heute neu",
+  "learned": "Gelernt",
+  "ofTotal": "von {{total}}"
+ },
+ "tryAgain": "Erneut versuchen",
+ "loading": "Dein Repertoire wird geladen…",
+ "done": {
+  "title": "Repertoire wiederholt",
+  "nextReview": "Deine nächste Wiederholung ist {{when}} fällig.",
+  "comeBack": "Morgen warten neue Stellungen auf dich.",
+  "newWaiting_one": " {{count}} neue Stellung wartet auf dich. Du bekommst {{perDay}} pro Tag.",
+  "newWaiting_other": " {{count}} neue Stellungen warten auf dich. Du bekommst {{perDay}} pro Tag."
+ },
+ "empty": {
+  "title": "Noch kein Repertoire",
+  "body": "Aus häufigen Eröffnungsstellungen in deinen Partien werden hier Lernkarten. Importiere weitere Partien oder füge unten eine eigene Variante hinzu."
+ },
+ "source": {
+  "start": "Ausgangsstellung",
+  "after": "Nach {{line}}"
+ },
+ "prompt": {
+  "white": "<strong>Weiß am Zug.</strong> Spiele den Zug aus deinem Repertoire.",
+  "black": "<strong>Schwarz am Zug.</strong> Spiele den Zug aus deinem Repertoire.",
+  "seen_one": " Diese Stellung hattest du in {{count}} Partie.",
+  "seen_other": " Diese Stellung hattest du in {{count}} Partien.",
+  "custom": " Diese Stellung stammt aus einer Variante, die du hinzugefügt hast."
+ },
+ "verdict": {
+  "correct": "<strong>{{move}}</strong> ist der Zug aus deinem Repertoire.",
+  "missed": "<strong>{{move}}</strong> gehört nicht zu deinem Repertoire. Hier spielst du <best>{{best}}</best>."
+ },
+ "detail": {
+  "corrected": "In deinen Partien hast du hier noch keinen soliden Zug gespielt. Deshalb fragt diese Karte nach dem Zug der Engine.",
+  "played": "In deinen Partien: {{moves}}.",
+  "returns": "Diese Stellung kommt {{when}} wieder."
+ },
+ "actions": {
+  "next": "Nächste Stellung"
+ },
+ "color": {
+  "white": "Weiß",
+  "black": "Schwarz"
+ },
+ "lines": {
+  "title": "Deine eigenen Varianten",
+  "body": "Füge eine Variante zum Üben hinzu. Ihre Züge haben Vorrang vor den Zügen aus deinen Partien.",
+  "color": "Variante spielen mit",
+  "moves": "Züge",
+  "placeholder": "1. e4 e5 2. Sf3 Sc6",
+  "add": "Variante hinzufügen",
+  "added": "Variante zum Repertoire hinzugefügt.",
+  "remove": "Entfernen",
+  "removeLabel": "{{line}} entfernen"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "date": {
+  "undated": "Ohne Datum"
+ },
+ "result": {
+  "win": "Sieg",
+  "loss": "Niederlage",
+  "draw": "Remis",
+  "unknown": "Unbekannt"
+ },
+ "eval": {
+  "whiteMate": "Weiß hat Matt in {{count}}",
+  "blackMate": "Schwarz hat Matt in {{count}}",
+  "even": "Etwa ausgeglichen",
+  "whiteSlightly": "Weiß steht etwas besser",
+  "whiteBetter": "Weiß steht besser",
+  "blackSlightly": "Schwarz steht etwas besser",
+  "blackBetter": "Schwarz steht besser"
+ },
+ "relative": {
+  "moment": "gleich",
+  "minutes_one": "in {{value}} Min.",
+  "minutes_other": "in {{value}} Min.",
+  "hours_one": "in {{value}} Std.",
+  "hours_other": "in {{value}} Std.",
+  "days_one": "in {{value}} Tag",
+  "days_other": "in {{value}} Tagen"
+ },
+ "page": {
+  "loading": "Wird geladen …"
+ },
+ "share": {
+  "copied": "Link kopiert",
+  "signedOut": "Melde dich an, um Partien zu teilen",
+  "notFound": "Diese Partie lässt sich nicht teilen",
+  "tooMany": "Du hast zu viele Links auf einmal erstellt. Versuch es gleich noch mal.",
+  "failed": "Der Link konnte nicht erstellt werden",
+  "game": "Teilen",
+  "gameTitle": "Link zu dieser Partie teilen",
+  "move": "Diesen Zug teilen",
+  "moveTitle": "Link teilen, der direkt zu diesem Zug führt",
+  "brilliant": "Diesen brillanten Zug teilen",
+  "great": "Diesen starken Zug teilen",
+  "moveText": "{{move}} ({{grade}}) in {{game}}",
+  "plainMoveText": "{{move}} in {{game}}"
+ },
+ "celebrate": {
+  "brilliant": "Brillanter Zug!",
+  "great": "Starker Zug!"
+ },
+ "error": "Etwas ist schiefgegangen. Versuch es bitte noch mal.",
+ "stopping": "Nach der laufenden Partie geht es nicht weiter.",
+ "player": "Spieler"
+}

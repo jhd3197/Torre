@@ -1,0 +1,150 @@
+{
+ "from-your-games": {
+  "title": "Aus deinen Partien",
+  "summary": "Stellungen aus deinen eigenen Partien, in denen dir ein grober Fehler unterlaufen ist oder du einen Gewinn verpasst hast."
+ },
+ "mate-in-1": {
+  "title": "Matt in 1",
+  "summary": "Finde den Zug, der sofort mattsetzt."
+ },
+ "mate-in-2": {
+  "title": "Matt in 2",
+  "summary": "Erzwinge in zwei Zügen das Matt, egal wie sich dein Gegner verteidigt."
+ },
+ "mate-in-3": {
+  "title": "Matt in 3",
+  "summary": "Berechne längere Zugfolgen, die zwingend zum Matt führen."
+ },
+ "back-rank-mate": {
+  "title": "Grundreihenmatt",
+  "summary": "Setze den hinter seinen eigenen Bauern eingesperrten König matt."
+ },
+ "smothered-mate": {
+  "title": "Ersticktes Matt",
+  "summary": "Ein Springer setzt den König matt, dem die eigenen Figuren den Weg versperren."
+ },
+ "mate-in-4": {
+  "title": "Matt in 4",
+  "summary": "In diesen langen Zwangsvarianten ist jeder Zug ein Schach oder eine Drohung."
+ },
+ "arabian-mate": {
+  "title": "Arabisches Matt",
+  "summary": "Turm und Springer setzen den König in der Ecke matt."
+ },
+ "anastasia-mate": {
+  "title": "Anastasias Matt",
+  "summary": "Springer und Turm drängen den König an den Brettrand und setzen ihn dort matt."
+ },
+ "boden-mate": {
+  "title": "Bodens Matt",
+  "summary": "Zwei Läufer setzen den König auf sich kreuzenden Diagonalen matt."
+ },
+ "hook-mate": {
+  "title": "Hakenmatt",
+  "summary": "Turm, Springer und Bauer knüpfen ein Mattnetz um den König."
+ },
+ "fork": {
+  "title": "Gabeln",
+  "summary": "Eine Figur greift zwei Ziele gleichzeitig an."
+ },
+ "pin": {
+  "title": "Fesselungen",
+  "summary": "Nutze aus, dass eine Figur beim Wegziehen eine wertvollere Figur preisgeben würde."
+ },
+ "skewer": {
+  "title": "Spieße",
+  "summary": "Greife eine wertvolle Figur an und gewinne die Figur dahinter."
+ },
+ "discovered-attack": {
+  "title": "Abzugsangriffe",
+  "summary": "Zieh eine Figur weg, damit eine andere angreifen kann."
+ },
+ "double-check": {
+  "title": "Doppelschach",
+  "summary": "Zwei Figuren geben gleichzeitig Schach. Nur der König kann ziehen."
+ },
+ "x-ray": {
+  "title": "Röntgenangriffe",
+  "summary": "Eine Figur greift durch eine andere hindurch an oder deckt ein Feld hinter ihr."
+ },
+ "interference": {
+  "title": "Unterbrechung",
+  "summary": "Schiebe eine Figur zwischen zwei gegnerische Figuren, die sich gegenseitig decken."
+ },
+ "clearance": {
+  "title": "Räumung",
+  "summary": "Zieh eine Figur weg, um eine Linie oder ein Feld freizumachen."
+ },
+ "capturing-defender": {
+  "title": "Verteidiger schlagen",
+  "summary": "Schlage die Figur, die ein Schlüsselfeld deckt."
+ },
+ "exposed-king": {
+  "title": "Ungeschützter König",
+  "summary": "Greife einen König ohne Bauernschutz an."
+ },
+ "kingside-attack": {
+  "title": "Angriff am Königsflügel",
+  "summary": "Stürme die Stellung des rochierten Königs."
+ },
+ "hanging-piece": {
+  "title": "Hängende Figuren",
+  "summary": "Entdecke ungedeckte Figuren und schlage sie."
+ },
+ "trapped-piece": {
+  "title": "Gefangene Figuren",
+  "summary": "Gewinne eine Figur, die kein Fluchtfeld mehr hat."
+ },
+ "deflection": {
+  "title": "Ablenkung",
+  "summary": "Lenke einen Verteidiger von seiner Aufgabe ab."
+ },
+ "attraction": {
+  "title": "Hinlenkung",
+  "summary": "Locke eine Figur, oft den König, auf ein Feld, das ihr zum Verhängnis wird."
+ },
+ "sacrifice": {
+  "title": "Opfer",
+  "summary": "Gib Material her, um mehr dafür zu bekommen."
+ },
+ "zwischenzug": {
+  "title": "Zwischenzug",
+  "summary": "Schalte vor dem erwarteten Zurückschlagen einen anderen Zug ein."
+ },
+ "quiet-move": {
+  "title": "Stille Züge",
+  "summary": "Finde den Gewinnzug, der weder Schach gibt noch etwas schlägt."
+ },
+ "defensive-move": {
+  "title": "Verteidigungszüge",
+  "summary": "Finde den einzigen Zug, der die Stellung hält."
+ },
+ "promotion": {
+  "title": "Umwandlung",
+  "summary": "Bring einen Bauern bis zur letzten Reihe und hol dir eine neue Dame."
+ },
+ "underpromotion": {
+  "title": "Unterverwandlung",
+  "summary": "Wandle deinen Bauern in einen Springer, Turm oder Läufer um, wenn eine Dame die falsche Wahl wäre."
+ },
+ "rook-endgame": {
+  "title": "Turmendspiele",
+  "summary": "Übe präzises Turmspiel im häufigsten Endspieltyp."
+ },
+ "pawn-endgame": {
+  "title": "Bauernendspiele",
+  "summary": "Wenn nur noch Könige und Bauern übrig sind, zählt jedes Tempo."
+ },
+ "bishop-endgame": {
+  "title": "Läuferendspiele",
+  "summary": "Bei gleich- wie bei ungleichfarbigen Läufern geben oft die Bauern den Ausschlag."
+ },
+ "knight-endgame": {
+  "title": "Springerendspiele",
+  "summary": "Springer haben eine kurze Reichweite. Beim Wettlauf der Bauern zählt jedes Tempo."
+ },
+ "queen-endgame": {
+  "title": "Damenendspiele",
+  "summary": "Gib Schach, suche Schutz für deinen König und bring deinen Freibauern voran."
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "title": "Die Opposition",
+ "summary": "Im Bauernendspiel gewinnt oft die Seite, die gerade nicht ziehen muss. Lerne, wie du dir die Opposition sicherst.",
+ "steps": [
+  {
+   "id": "kings-face-off",
+   "title": "Die Könige stehen sich gegenüber",
+   "text": "Die Könige stehen auf derselben Linie, mit einem freien Feld dazwischen. Keiner darf nach e5 ziehen. Wer am Zug ist, muss also ausweichen. Die Seite, die gerade nicht ziehen muss, hat die Opposition. Hier ist Schwarz am Zug. Weiß hat also die Opposition und der schwarze König muss den weißen durchlassen.",
+   "narration": "Zwei Könige stehen sich gegenüber. Genau ein Feld liegt zwischen ihnen. Keiner darf vorwärtsgehen. Wer zuerst ziehen muss, hat also das Nachsehen und muss ausweichen. Manchmal ist es ein echter Vorteil, wenn der andere am Zug ist. Genau darum geht es bei der Opposition."
+  },
+  {
+   "id": "take-the-opposition",
+   "title": "Hol dir die Opposition",
+   "prompt": "Nur ein Zug gewinnt. Hol dir die Opposition.",
+   "hint": "Stell deinen König dem schwarzen König direkt gegenüber. Lass genau ein Feld dazwischen frei.",
+   "success": "Ke4. Jetzt muss Schwarz ziehen und Platz machen. Nach jedem anderen Zug könnte sich der schwarze König selbst die Opposition sichern und die Partie wäre remis.",
+   "narration": "Hier gewinnt nur ein Zug. Stell deinen König dem schwarzen König direkt gegenüber, mit einem Feld dazwischen. König nach e4. Jetzt muss Schwarz ausweichen. Bei jedem anderen Zug könnte sich Schwarz selbst die Opposition holen."
+  },
+  {
+   "id": "again",
+   "title": "Noch einmal",
+   "prompt": "Wieder gewinnt nur ein Zug.",
+   "hint": "Dieselbe Idee. Stell dich dem König auf seiner Linie gegenüber, mit einem freien Feld dazwischen.",
+   "success": "Mit Ke3 sicherst du dir die Opposition. Achte auf die Reihenfolge. Der König geht voran, der Bauer wartet. Ein zu frühes e2-e4 würde den Gewinn verspielen.",
+   "narration": "Noch einmal! Neue Stellung, gleiche Idee. Stell dich dem schwarzen König auf seiner Linie gegenüber. Lass ein Feld dazwischen frei. Und denk dran, der König geht voran, der Bauer wartet. Ziehst du den Bauern zu früh, verspielst du den Gewinn."
+  },
+  {
+   "id": "how-it-wins",
+   "title": "So gewinnst du",
+   "text": "Geh die Züge durch. Sobald der schwarze König ausweicht, zieht der weiße an ihm vorbei. Das nennt man Umgehung. Der Bauer bleibt erst einmal stehen. Erst wenn der König die Felder vor dem Bauern kontrolliert, rückt der Bauer vor und wandelt sich um.",
+   "narration": "So läuft der Gewinn ab. Der schwarze König weicht aus. [move] Der weiße König geht außen herum nach f5. [move] Schwarz kommt zurück. [move] König nach e5. [move] Schwarz weicht zur Seite. [move] König nach d6, direkt vorbei. Das ist die Umgehung. [move] Schwarz wartet. [move] Erst jetzt zieht der Bauer los. [move] Schwarz wartet wieder. [move] Bauer nach e5. [move] Zurück nach e8. [move] König nach e6. [move] Hinüber nach f8. [move] König nach d7. Er deckt das Umwandlungsfeld. [move] Schwarz wartet. [move] Bauer nach e6, Schach. [move] Der König weicht aus. [move] Und Bauer nach e7. Beim nächsten Schritt wird er zur Dame. [move]"
+  },
+  {
+   "id": "who-has-it",
+   "title": "Teste dich selbst",
+   "question": "Der weiße König steht auf e4, der schwarze auf e6 und Weiß ist am Zug. Wer hat die Opposition?",
+   "options": [
+    {
+     "text": "Schwarz",
+     "why": "Die Seite, die nicht ziehen muss, hat die Opposition. Weiß muss jetzt ausweichen."
+    },
+    {
+     "text": "Weiß",
+     "why": "Der weiße König steht gut. Das Problem ist die Zugpflicht. Weiß muss ausweichen."
+    },
+    {
+     "text": "Niemand, die Könige stehen zu weit auseinander",
+     "why": "Stehen die Könige auf derselben Linie mit genau einem freien Feld dazwischen, nennt man das direkte Opposition."
+    }
+   ],
+   "narration": "Letzte Frage! Der weiße König steht auf e4, der schwarze auf e6 und Weiß ist am Zug. Wer hat die Opposition? Wenn du das weißt, hast du eines der wichtigsten Geheimnisse des Endspiels gelüftet. Gut gemacht!"
+  }
+ ]
+}

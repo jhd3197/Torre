@@ -1,0 +1,77 @@
+{
+ "title": "Das Légal-Matt",
+ "summary": "Opfere die Dame und setze mit drei Leichtfiguren matt. Lerne die berühmteste Scheinfesselung im Schach kennen.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Ein ruhiger Anfang",
+   "text": "Diese Falle trägt den Namen des französischen Schachspielers Kermur de Legall aus dem 18. Jahrhundert. Schwarz entwickelt den weißfeldrigen Läufer nach g4 und fesselt den Springer auf f3 an die Dame. Dann folgt der langsame Bauernzug nach g6. Spiel die Züge nach.",
+   "narration": "Diese Falle ist fast dreihundert Jahre alt, und noch heute tappt jeden Tag jemand hinein. Springer nach f3. [move] Bauer nach d6. [move] Läufer nach c4. [move] Schwarz fesselt den Springer an die Dame. [move] Springer nach c3. [move] Und Schwarz macht einen langsamen Bauernzug. [move]"
+  },
+  {
+   "id": "a-fake-pin",
+   "title": "Nur scheinbar gefesselt",
+   "text": "Der Springer auf f3 scheint festzusitzen. Zieht er weg, schlägt der Läufer die Dame auf d1. Aber eine Fesselung an die Dame verbietet dem Springer nicht, zu ziehen. Weiß braucht nur etwas, das mehr wert ist als die Dame. Hier ist es das Matt.",
+   "narration": "Der Springer sieht gefesselt aus. Zieht er weg, schlägt Schwarz die Dame. Aber eine Fesselung an die Dame ist nur eine Warnung. Wenn du mit dem Springerzug mattsetzen kannst, wer braucht dann noch die Dame?"
+  },
+  {
+   "id": "spring-the-trap",
+   "title": "Lass die Falle zuschnappen",
+   "prompt": "Ignoriere die Fesselung. Biete deine Dame an und setze matt.",
+   "hint": "Schlag zuerst den Bauern auf e5 mit dem Springer, den Schwarz für gefesselt hält.",
+   "success": "Springer schlägt e5, Läufer schlägt die Dame, Läufer schlägt f7 mit Schach, König nach e7, Springer nach d5 matt. Drei Leichtfiguren nehmen dem König jedes Fluchtfeld.",
+   "narration": "Jetzt zeig Mut! Zieh den gefesselten Springer, lass Schwarz deine Dame schlagen und setze dann mit deinen drei Leichtfiguren matt."
+  },
+  {
+   "id": "if-black-says-no",
+   "title": "Wenn Schwarz ablehnt",
+   "prompt": "Schwarz hat den Trick erkannt und stattdessen deinen Springer geschlagen. Hol dir deine Belohnung.",
+   "hint": "Jetzt steht der Springer deiner Dame nicht mehr im Weg. Welche schwarze Figur ist ungedeckt?",
+   "success": "Dame schlägt g4. Für einen Springer hast du einen Bauern und einen Läufer bekommen. Du hast also einen Bauern mehr und eine gute Stellung.",
+   "narration": "Nicht jeder fällt darauf herein. Hier hat Schwarz klugerweise den Springer geschlagen. Keine Sorge, deine Dame hat jetzt freie Bahn. Was kann sie schlagen?"
+  },
+  {
+   "id": "the-picture",
+   "title": "Das Mattbild",
+   "text": "Schau dir das Mattnetz an. Der Springer auf d5 gibt Schach und deckt f6. Der Läufer auf f7 deckt e6 und e8. Der Springer auf e5 schützt den Läufer und deckt d7. Auf d6, d8 und f8 stehen schwarze Figuren im Weg. Entscheidend war der Springer von c3. Ohne ihn käme niemand nach d5.",
+   "narration": "Schau dir das Mattnetz an. Zwei Springer und ein Läufer decken alle Fluchtfelder. Den Rest versperren die eigenen Figuren von Schwarz. Achte auf den Springer, der von c3 kam. Ohne ihn gäbe es kein Matt."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Der Läufer hat deinen Springer auf f3 geschlagen. Wie schlägst du zurück, ohne deine Bauern auseinanderzureißen?",
+   "afterReply": "Schwarz hat einen Springer nach f6 entwickelt. Wie bringst du deinen König in Sicherheit?",
+   "nudge": "Vergleiche die Bauernstellung nach beiden möglichen Schlagzügen.",
+   "hint": "Schlag mit der Dame zurück, damit der g-Bauer stehen bleibt. Versuch dann zu rochieren.",
+   "success": "Dame schlägt f3 hält deine Bauern zusammen und nimmt f7 ins Visier. Nach Springer f6 kannst du rochieren oder einen Springer ins Zentrum bringen. Du hast das Läuferpaar und eine angenehme Stellung.",
+   "branches": [
+    {
+     "afterReply": "Die schwarze Dame deckt f7 von d7 aus. Wie bringst du deinen König in Sicherheit?",
+     "success": "Dame schlägt f3. Die schwarze Dame zog nach d7, um f7 zu decken. Rochiere oder zieh den Springer nach e2. Du hast das Läuferpaar und eine angenehme Stellung."
+    }
+   ],
+   "narration": "Der Läufer hat deinen Springer auf f3 geschlagen. Wie schlägst du zurück, ohne deine Bauern auseinanderzureißen?"
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Welche weiße Figur macht in der Ausgangsstellung der Falle das Damenopfer möglich?",
+   "options": [
+    {
+     "text": "Die Dame auf d1",
+     "why": "Die Dame ist gerade die Figur, die Weiß opfert. Das Matt gelingt ohne sie."
+    },
+    {
+     "text": "Der Springer auf c3",
+     "why": "Genau. Er springt zum letzten Schach nach d5. Ohne ihn würde das Opfer einfach die Dame kosten."
+    },
+    {
+     "text": "Der Turm auf h1",
+     "why": "Der Turm zieht bei dieser Falle kein einziges Mal."
+    }
+   ],
+   "narration": "Letzte Frage. Welche weiße Figur macht ganz unauffällig den ganzen Trick möglich? Denk daran, wer das letzte Schach gibt."
+  }
+ ]
+}

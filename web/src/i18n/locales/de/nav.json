@@ -1,0 +1,113 @@
+{
+ "brand": "Torre",
+ "splash": {
+  "games": "Deine Partien werden vorbereitet"
+ },
+ "titles": {
+  "Home": "Start",
+  "Play": "Spielen",
+  "Leaderboard": "Rangliste",
+  "Bots": "Bots",
+  "Games": "Partien",
+  "Train": "Training",
+  "Puzzles": "Aufgaben",
+  "Story": "Geschichte",
+  "Profile": "Profil",
+  "Lessons": "Lektionen",
+  "Awards": "Auszeichnungen",
+  "Settings": "Einstellungen",
+  "Insights": "Statistik",
+  "Import": "Import",
+  "Arena": "Arena",
+  "Openings": "Eröffnungen",
+  "Endgames": "Endspiele",
+  "Coach": "Trainer"
+ },
+ "rail": {
+  "home": "Start",
+  "story": "Geschichte",
+  "play": "Spielen",
+  "leaderboard": "Rangliste",
+  "puzzles": "Aufgaben",
+  "profile": "Profil",
+  "settings": "Einstellungen",
+  "arena": "Arena",
+  "closeMenu": "Menü schließen",
+  "fold": "Navigation einklappen",
+  "expand": "Navigation ausklappen",
+  "brandHome": "Torre-Startseite",
+  "sections": "Bereiche im Studio",
+  "closeNavigation": "Navigation schließen",
+  "openMenu": "Menü öffnen",
+  "coach": "Trainer",
+  "games": "Partien",
+  "train": "Training",
+  "openings": "Eröffnungen",
+  "endgames": "Endspiele",
+  "insights": "Statistik",
+  "awards": "Auszeichnungen",
+  "import": "Import",
+  "signOut": "Abmelden",
+  "admin": "Verwaltung"
+ },
+ "workspace": {
+  "label": "Arbeitsbereich",
+  "labelFor": "Arbeitsbereich „{{name}}“"
+ },
+ "xp": {
+  "title": "Stufe {{level}} · {{xp}} von {{goal}} XP bis zur nächsten Stufe",
+  "total": "{{xp}} XP"
+ },
+ "actions": {
+  "newGame": "Neue Partie"
+ },
+ "import": {
+  "title": "Partien importieren"
+ },
+ "help": {
+  "title": "Brettsteuerung",
+  "close": "Hilfe schließen",
+  "items": {
+   "move": {
+    "term": "Ziehen",
+    "text": "Klick auf eine Figur oder zieh sie mit der Maus."
+   },
+   "castle": {
+    "term": "Rochade",
+    "text": "Zieh den König zwei Felder weit. Du kannst auch den König auf den Turm ziehen oder umgekehrt."
+   },
+   "plan": {
+    "term": "Planen",
+    "text": "Zieh mit der rechten Maustaste, um legale Züge als Pfeile einzuzeichnen. Beim Springer knickt der Pfeil in L-Form ab. Jeder Pfeil zeigt einen Zug aus der aktuellen Stellung. Mit einem Rechtsklick markierst du ein Feld. Im Freihandmodus kannst du auch auf leeren Feldern anfangen. Auf dem Handy wählst du „Pfeile zeichnen“."
+   },
+   "analysis": {
+    "term": "Analyse",
+    "text": "Unter „Partien“ analysiert Stockfish automatisch jede Stellung. Der Balken zeigt die Bewertung, der Pfeil den besten Zug. Beides lässt sich im Stockfish-Menü einzeln ausschalten. Positive Werte bedeuten einen Vorteil für Weiß. Die Bewertung ist eine Einschätzung, der Ausgang bleibt offen."
+   },
+   "moveMarks": {
+    "term": "Zugbewertungen",
+    "text": "!! Brillant, ! Stark, Stern für den besten Zug, Häkchen für einen guten Zug, Buch für einen Buchzug, ?! Ungenauigkeit, ? Fehler, ?? Patzer. Jeder analysierte Zug zählt einmal."
+   },
+   "clear": {
+    "term": "Markierungen löschen",
+    "text": "Drück Esc oder klick auf „Löschen“."
+   },
+   "navigate": {
+    "term": "Navigieren",
+    "text": "Mit den Pfeiltasten links und rechts gehst du die Züge durch. Mit F drehst du das Brett."
+   },
+   "links": {
+    "term": "Links",
+    "text": "Jede Ansicht hat eine eigene Adresse, die auch den aktuellen Zug enthält. Du kannst sie als Lesezeichen speichern oder im Browser zurückgehen."
+   }
+  }
+ },
+ "star": {
+  "label": "Torre auf GitHub einen Stern geben",
+  "tip": "Stern auf GitHub geben",
+  "title": "Gefällt dir Torre?",
+  "body": "Torre ist kostenlos und quelloffen. Mit einem Stern auf GitHub hilfst du anderen, Torre zu entdecken.",
+  "go": "Stern auf GitHub geben",
+  "later": "Jetzt nicht"
+ }
+}

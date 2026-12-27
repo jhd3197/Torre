@@ -1,0 +1,3599 @@
+{
+ "botCategories": {
+  "titles": {
+   "engines": "Engines",
+   "everyday": "Immer dabei",
+   "legends": "Legenden",
+   "more": "Weitere Bots",
+   "seasonal": "Saisonale Bots",
+   "week": "Bots der Woche",
+   "yours": "Deine Bots"
+  }
+ },
+ "botCollections": {
+  "classroom": "Bibliothek & Klassenzimmer",
+  "game-day": "Spieltag",
+  "garden": "Garten & Haustiere",
+  "germany": "Deutschland",
+  "gym": "Fitness & Wellness",
+  "italy": "Italien",
+  "japan": "Japan",
+  "kitchen-table": "Am Küchentisch",
+  "level-up": "Nächste Stufe",
+  "main-street": "Hauptstraße",
+  "makers": "Tüftler & Erfinder",
+  "music": "Musik & Worte",
+  "night-owls": "Nachtschwärmer",
+  "nine-to-five": "Büroalltag",
+  "on-air": "Am Mikrofon & vor der Kamera",
+  "outdoors": "Draußen in der Natur",
+  "panama": "Panama",
+  "park-bench": "Die Parkbank",
+  "schoolyard": "Schulhof",
+  "science-lab": "Forschungslabor",
+  "sea-shore": "Meer & Küste",
+  "stage": "Bühne & Rampenlicht",
+  "studio": "Im Atelier",
+  "usa": "Vereinigte Staaten",
+  "venezuela-1": "Venezuela",
+  "venezuela-2": "Venezuela, Teil zwei",
+  "white-coats": "Uniformen & weiße Kittel"
+ },
+ "botCostumes": {
+  "leyendas": {
+   "esperanza-gil": {
+    "hello": "Heute Nacht allein unterwegs? Dann spiel mit mir."
+   },
+   "gambit-gloria": {
+    "hello": "Zünde eine Kerze für mich an … dann spielen wir."
+   },
+   "granny-rose": {
+    "hello": "Setz dich, mijo. Erst eine Geschichte … sie endet mit Schachmatt."
+   },
+   "iron-wall-ivo": {
+    "hello": "Fi, fi, fi … Klingt das nah? Dann bin ich weit weg."
+   },
+   "master-weiss": {
+    "hello": "Knarr … knarr … Das ist mein Karren. Du bist dran."
+   },
+   "old-tom": {
+    "hello": "Sie haben mich gewarnt, heute Nacht rauszugehen. Ich bin trotzdem hier."
+   },
+   "tempo-tarik": {
+    "hello": "Hack, hack. Erst die Bäume, dann die Figuren."
+   },
+   "zugzwang-zoya": {
+    "hello": "Aaay … Ich weine doch gar nicht. Du bist dran."
+   }
+  }
+ },
+ "botMechanics": {
+  "el-silbo-n": {
+   "0": {
+    "say": "Do, re, mi, fa, sol, la, si … Hast du das gehört?"
+   },
+   "1": {
+    "say": "Das Pfeifen klingt so weit weg … dann muss ich ganz nah sein."
+   },
+   "2": {
+    "say": "Noch ein Knochen für den Sack."
+   },
+   "4": {
+    "say": "Die Ebene ist weit. Ich kann warten."
+   },
+   "5": {
+    "say": "Du hast mich aus der Ferne gehört. Dabei stand ich direkt hinter dir."
+   },
+   "6": {
+    "say": "Der Morgen graut. Ich kehre zurück in die Ebene … fürs Erste."
+   }
+  }
+ },
+ "bots": {
+  "aaliyah-stone": {
+   "desc": "Verteidigt jede Stellung bis zur letzten Instanz. Aufgeben kommt nicht infrage.",
+   "hello": "Ich höre dein Eröffnungsplädoyer.",
+   "kind": "Anwältin",
+   "lose": "Da gehe ich in Berufung.",
+   "tags": [
+    "kämpferisch",
+    "hartnäckig"
+   ],
+   "win": "Fall abgeschlossen."
+  },
+  "abuela-rosa": {
+   "desc": "Rührt mit einer Hand im Topf und fegt dich mit der anderen vom Brett. Gegen Abuela gewinnt niemand.",
+   "hello": "Erst essen, dann Schach.",
+   "kind": "die Oma",
+   "lose": "¡Qué orgullo! Komm her, ich bin so stolz!",
+   "tags": [
+    "gnadenlos",
+    "weise"
+   ],
+   "win": "Abuela weiß immer, wie’s geht."
+  },
+  "abuelo-ramo-n": {
+   "desc": "Hat der ganzen Familie Schach beigebracht. Sonntags gewinnt er immer noch meistens.",
+   "hello": "Setz dich, mijo. Wir spielen.",
+   "kind": "der Opa",
+   "lose": "Du wirst richtig gut, mijo.",
+   "tags": [
+    "klassisch",
+    "Endspiele"
+   ],
+   "win": "So hab ich’s dir beigebracht."
+  },
+  "ada-archer": {
+   "desc": "Entwirft Bauernstrukturen wie Grundrisse. Auf d5 lässt sie nie eine Lücke.",
+   "hello": "Jedes Bauwerk hat eine Schwachstelle. Wo ist deine?",
+   "kind": "Architektin",
+   "lose": "Ein Fehler im Fundament. Notiert.",
+   "tags": [
+    "Bauernstruktur",
+    "planvoll"
+   ],
+   "win": "Gebaut nach Vorschrift."
+  },
+  "adaeze-okafor": {
+   "desc": "Investiert in kleine Vorteile und kassiert im Endspiel die Zinsen.",
+   "hello": "Kleine Gewinne summieren sich.",
+   "kind": "Unternehmerin",
+   "lose": "Verbuchen wir das als Lehrgeld.",
+   "tags": [
+    "kleine Vorteile",
+    "Endspiele"
+   ],
+   "win": "Die Investition hat sich gelohnt."
+  },
+  "agatha-moon": {
+   "desc": "Seit fünfzig Jahren gibt sie die Halloweenparty im Viertel. In ihrem Kessel köcheln Endspiele langsam bis zum Matt.",
+   "hello": "Herein, mein Schatz. Der Kessel ist schon warm.",
+   "kind": "Hexenoma · Halloween",
+   "lose": "Gut gebraut, kleiner Kobold.",
+   "tags": [
+    "Endspiele",
+    "geduldig"
+   ],
+   "win": "Hokuspokus. Schachmatt."
+  },
+  "aiko-mori": {
+   "desc": "Grenzt ihr Gebiet ab und engt dich so lange ein, bis dir kein Zug mehr bleibt.",
+   "hello": "Jedes Feld ist ein Stück Land.",
+   "kind": "Go-Spielerin",
+   "lose": "Du hast dein Gebiet behauptet. Respekt.",
+   "tags": [
+    "Raum",
+    "engt ein"
+   ],
+   "win": "Das Brett gehört mir."
+  },
+  "alex-frost": {
+   "desc": "Kein Wort, kein Tausch, kein Geschenk.",
+   "hello": "…",
+   "kind": "schweigsam",
+   "lose": "Gute Partie. Wirklich.",
+   "tags": [
+    "kompakt",
+    "solide"
+   ],
+   "win": "Gute Partie."
+  },
+  "alon-luz": {
+   "desc": "Bringt ihre Dame im zweiten Zug heraus und hofft das Beste.",
+   "hello": "Bleiben wir freundlich. Meistens jedenfalls.",
+   "kind": "Gelegenheitsspielerin",
+   "lose": "Nächstes Mal bleibt die Dame zu Hause. Vielleicht.",
+   "tags": [
+    "früher Damenausflug",
+    "Optimismus"
+   ],
+   "win": "Die ganze Arbeit hat meine Dame gemacht!"
+  },
+  "ama-fields": {
+   "desc": "Deckt alles, sogar die Figuren, die gar nicht angegriffen sind.",
+   "hello": "Jede Figur bekommt einen Beschützer.",
+   "kind": "Gärtnerin",
+   "lose": "Da hab ich wohl die falsche Figur gedeckt.",
+   "tags": [
+    "Überdeckung",
+    "freundlich"
+   ],
+   "win": "Niemandem ist was passiert. Wie schön."
+  },
+  "amara-byte": {
+   "desc": "Schreibt sauberen Code und spielt saubere Züge. Ihr kleiner Roboter jubelt bei jedem Schlag.",
+   "hello": "Hallo Welt. Du bist dran.",
+   "kind": "Programmiererin",
+   "lose": "Fehler gefunden. Ich schreib den Patch.",
+   "tags": [
+    "logisch",
+    "ordentlich"
+   ],
+   "win": "Build erfolgreich!"
+  },
+  "ame-lie-petit": {
+   "desc": "Verwandelt Bauern am liebsten in etwas anderes als eine Dame. Allein schon für die Stilpunkte.",
+   "hello": "Machen wir ein Kunstwerk draus.",
+   "kind": "Kunststudentin",
+   "lose": "Schön war’s nicht, aber verdient.",
+   "tags": [
+    "Stilpunkte",
+    "eigenwillig"
+   ],
+   "win": "Magnifique!"
+  },
+  "amira-haddad": {
+   "desc": "Alle paar Züge verbessert sie unauffällig ihre schlechteste Figur, bis sich die Stellung von selbst spielt.",
+   "hello": "Wir haben Zeit.",
+   "kind": "Positionsspielerin",
+   "lose": "Du hast mehr aus deinen Figuren gemacht. Gut gespielt.",
+   "tags": [
+    "stille Züge",
+    "geduldig"
+   ],
+   "win": "Jede Figur hat ihren Platz gefunden."
+  },
+  "ana-boquete": {
+   "desc": "An einem Vulkanhang baut sie einen der besten Kaffees der Welt an. Geduldig, präzise und im Endspiel besonders stark.",
+   "hello": "Erst mal ein Cafecito?",
+   "kind": "Kaffeebäuerin · Boquete",
+   "lose": "Das schmeckt bitter. Gut gespielt.",
+   "tags": [
+    "geduldig",
+    "Endspiele"
+   ],
+   "win": "Eine perfekte Ernte."
+  },
+  "andre-banks": {
+   "desc": "Sichert jedes Risiko ab und hat immer noch ein Tempo in Reserve.",
+   "hello": "Behalten wir das Risiko im Blick.",
+   "kind": "Banker",
+   "lose": "Börsencrash. Gut gespielt.",
+   "tags": [
+    "Prophylaxe",
+    "bedacht"
+   ],
+   "win": "Solide Rendite."
+  },
+  "anjali-gulal": {
+   "desc": "Bewirft Freunde mit buntem Farbpulver und malt mit kühnen Opfern bunte Bilder aufs Brett.",
+   "hello": "Fröhliches Holi! Such dir eine Farbe aus.",
+   "kind": "Gulal-Werferin · Holi",
+   "lose": "Ich bin ja ganz grün! Gut gespielt!",
+   "tags": [
+    "Opfer",
+    "kühn"
+   ],
+   "win": "Jetzt bist du ganz rosa!"
+  },
+  "arjun-loop": {
+   "desc": "Rechnet alles zweimal durch und sucht in deinem Angriff Variante für Variante nach Fehlern.",
+   "hello": "Kompiliere…",
+   "kind": "Programmierer",
+   "lose": "Speicherzugriffsfehler. Gut gefunden.",
+   "tags": [
+    "Berechnung",
+    "Logik"
+   ],
+   "win": "Build erfolgreich."
+  },
+  "axel-respawn": {
+   "desc": "Verliert eine Figur und ist gleich mit einem Angriff wieder da. Gibt nie auf.",
+   "hello": "GLHF! Viel Glück und Spaß!",
+   "kind": "Gamer",
+   "lose": "GG. Starte neu…",
+   "tags": [
+    "Aufholjagden",
+    "aggressiv"
+   ],
+   "win": "GG EZ. War Spaß, gut gespielt!"
+  },
+  "ba-cker-max": {
+   "desc": "Verdreht seine Figuren zu Brezeln. Ziemlich verschlungen, aber lecker.",
+   "hello": "Frische Brezn?",
+   "kind": "Bäcker · Deutschland",
+   "lose": "Die war zu lange im Ofen.",
+   "tags": [
+    "verworren",
+    "fröhlich"
+   ],
+   "win": "Lecker!"
+  },
+  "baron-blunder": {
+   "desc": "Verschenkt etwa alle zehn Züge eine Figur, ohne es zu merken.",
+   "hello": "Ein herrlicher Tag für ein Duell! Wo ist denn mein Läufer hin?",
+   "kind": "Komiker",
+   "lose": "Verflixt! Schon wieder eine Figur verschwunden.",
+   "tags": [
+    "stellt Figuren ein",
+    "nachsichtig"
+   ],
+   "win": "Sieg! Keine Ahnung, wie das passiert ist."
+  },
+  "benji-click": {
+   "desc": "Fotografiert lieber das Brett, als die Angreifer zu zählen.",
+   "hello": "Bitte lächeln! Okay, du bist dran.",
+   "kind": "Nachwuchsfotograf",
+   "lose": "Das Foto kommt ins Pannenalbum.",
+   "tags": [
+    "abgelenkt",
+    "zufällig"
+   ],
+   "win": "Den Sieg hab ich im Kasten!"
+  },
+  "benny-boo": {
+   "desc": "Klopft auf der Suche nach Süßigkeiten an jedes Feld und schnappt sich alle Figuren, die vor der Tür stehen.",
+   "hello": "Süßes oder Saures! Du bist dran.",
+   "kind": "Süßigkeitensammler · Halloween",
+   "lose": "Och, dieses Jahr nur Rosinen.",
+   "tags": [
+    "gierig",
+    "Anfänger"
+   ],
+   "win": "Beste Beute aller Zeiten! Die Süßigkeiten gehören mir!"
+  },
+  "benny-yawn": {
+   "desc": "Spielt halb schlafend mit einem riesigen Kaffee in der Hand. Wacht erst auf, wenn er auf Verlust steht.",
+   "hello": "*gähn* Eine Partie, dann ins Bett.",
+   "kind": "verschlafener Student",
+   "lose": "Zzz … gute Partie.",
+   "tags": [
+    "verschlafen",
+    "plötzlich"
+   ],
+   "win": "Moment … ich hab gewonnen?"
+  },
+  "big-bruno": {
+   "desc": "Hämmert so lange auf ein Ziel ein, bis etwas nachgibt.",
+   "hello": "Zweimal messen, einmal angreifen.",
+   "kind": "Schreiner",
+   "lose": "Ich brauch einen größeren Hammer.",
+   "tags": [
+    "ein Ziel",
+    "stur"
+   ],
+   "win": "Brett für Brett zum Sieg."
+  },
+  "big-moe": {
+   "desc": "Stapelt seine Schwerfiguren auf einer Linie und stemmt die ganze Stellung.",
+   "hello": "Ran an die Gewichte!",
+   "kind": "Gewichtheber",
+   "lose": "Du hast mehr gestemmt als ich, Champion.",
+   "tags": [
+    "Schwerfiguren",
+    "Druck"
+   ],
+   "win": "Federleicht!"
+  },
+  "big-tunde": {
+   "desc": "Leitet den Schachverein im Ort und kennt jede Falle im Londoner System.",
+   "hello": "Willkommen im Verein!",
+   "kind": "Vereinsvorsitzender",
+   "lose": "Komm mal zum Vereinsabend. Du hast was drauf.",
+   "tags": [
+    "Londoner System",
+    "Vereinskönig"
+   ],
+   "win": "Der Vereinsmeister bleibt Vereinsmeister."
+  },
+  "bodhi-stone": {
+   "desc": "Atmet tief durch, zieht ins Zentrum und bleibt auch in schlechten Stellungen gelassen.",
+   "hello": "Einatmen. Ausatmen. e4.",
+   "kind": "Yogalehrer",
+   "lose": "Die Niederlage annehmen. Daraus lernen.",
+   "tags": [
+    "ruhig",
+    "zentral"
+   ],
+   "win": "Das Gleichgewicht ist wiederhergestellt."
+  },
+  "brayan-patinador": {
+   "desc": "Rollt auf wackligen Rollschuhen zur weihnachtlichen Patinata. Seine Figuren sausen völlig ungebremst nach vorn.",
+   "hello": "¡Epa! Nach der Partie geht’s zur Patinata!",
+   "kind": "Rollschuhkind · Weihnachten in Venezuela",
+   "lose": "Me caí. Noch mal, pana!",
+   "tags": [
+    "schnell",
+    "wild"
+   ],
+   "win": "¡Zuas! Geht auch ohne Bremsen!"
+  },
+  "brooke-ramirez": {
+   "desc": "Spielt zwischen Kaffeepausen und Abgabeterminen. Mit Koffein hellwach, nach Mitternacht wacklig.",
+   "hello": "Hey Leute, eine Partie vor der Vorlesung?",
+   "kind": "Studienanfängerin · USA",
+   "lose": "Okay, ich brauch mehr Kaffee.",
+   "tags": [
+    "hellwach",
+    "flink"
+   ],
+   "win": "Glatte Eins. Zurück zur Hausarbeit."
+  },
+  "bunty-pichkari": {
+   "desc": "Spritzt mit seiner Pichkari auf alles, was sich bewegt. Schachgebote sprudeln nur so aus ihm heraus, ganz ohne Plan.",
+   "hello": "Bura na mano, Holi hai!",
+   "kind": "Junge mit Wasserspritze · Holi",
+   "lose": "Pitschnass! Noch eine Runde!",
+   "tags": [
+    "chaotisch",
+    "Schachgebote"
+   ],
+   "win": "Rang barse! Hab dich!"
+  },
+  "camila-bello": {
+   "desc": "Baut ihre Beweisführung Zug um Zug auf. Jedes Argument ist wasserdicht.",
+   "hello": "Einspruch gegen deine Eröffnung!",
+   "kind": "Jurastudentin · Venezuela",
+   "lose": "Einspruch abgelehnt. Gut gespielt.",
+   "tags": [
+    "lückenlos",
+    "logisch"
+   ],
+   "win": "Einspruch stattgegeben. Schachmatt."
+  },
+  "camila-rio": {
+   "desc": "Nimmt bei jedem Plan den schönsten Umweg und kommt trotzdem an.",
+   "hello": "Keine Eile. Genieß die Aussicht.",
+   "kind": "Weltenbummlerin",
+   "lose": "Da bin ich falsch abgebogen.",
+   "tags": [
+    "langsame Pläne",
+    "malerisch"
+   ],
+   "win": "Die Reise hat sich gelohnt."
+  },
+  "captain-ana-luci-a": {
+   "desc": "Hält in jedem Sturm Kurs und legt immer pünktlich an.",
+   "hello": "Alle an Bord!",
+   "kind": "Fährkapitänin",
+   "lose": "Das war eine raue Überfahrt. Gut gespielt.",
+   "tags": [
+    "Kontrolle",
+    "ruhig"
+   ],
+   "win": "Genau im Zeitplan."
+  },
+  "captain-omar": {
+   "desc": "Lotst riesige Schiffe zentimetergenau durch die Schleusen. Ihm entgeht nichts.",
+   "hello": "Willkommen am Kanal.",
+   "kind": "Kanallotse · Panama-Stadt",
+   "lose": "Gut gesteuert, Kapitän.",
+   "tags": [
+    "präzise",
+    "Kontrolle"
+   ],
+   "win": "Durch die Schleusen!"
+  },
+  "captain-skye": {
+   "desc": "Lässt ihre Läufer über die langen Diagonalen fliegen. Natürlich immer mit Flugplan.",
+   "hello": "Hier spricht Ihre Kapitänin.",
+   "kind": "Pilotin",
+   "lose": "Turbulenzen. Gut geflogen.",
+   "tags": [
+    "lange Diagonalen",
+    "planvoll"
+   ],
+   "win": "Sanfte Landung."
+  },
+  "carlos-bermu-dez": {
+   "desc": "Hat am Kanal drei Firmen aufgebaut. Am Brett ist er wie am Verhandlungstisch erst ruhig und dann entschlossen.",
+   "hello": "¡Épale! Kommen wir ins Geschäft.",
+   "kind": "Unternehmer · Caracas → Panama-Stadt",
+   "lose": "Ein gutes Geschäft für dich, pana.",
+   "tags": [
+    "verhandlungssicher",
+    "entschlossen"
+   ],
+   "win": "Abgemacht, chamo."
+  },
+  "charlie-scout": {
+   "desc": "Arbeitet an seinem Schachabzeichen. Nur noch ein Sieg fehlt!",
+   "hello": "Pfadfinderehrenwort, ich gebe mein Bestes.",
+   "kind": "Pfadfinder",
+   "lose": "Heute kein Abzeichen. Ich übe weiter!",
+   "tags": [
+    "eifrig",
+    "ganz neu"
+   ],
+   "win": "Abzeichen verdient!"
+  },
+  "chef-marco": {
+   "desc": "Lässt einen Angriff am Königsflügel langsam köcheln. Um Zug 25 ist die Soße fertig.",
+   "hello": "Heute auf der Karte gibt’s Königsangriff.",
+   "kind": "Küchenchef",
+   "lose": "Die Soße ist angebrannt.",
+   "tags": [
+    "geduldiger Angriff",
+    "lecker"
+   ],
+   "win": "Bellissimo!"
+  },
+  "chiara": {
+   "desc": "Jede Figur sitzt perfekt. Hässliche Stellungen sind einfach nicht ihr Stil.",
+   "hello": "Machen wir was Schönes draus.",
+   "kind": "Modedesignerin · Mailand",
+   "lose": "Das war nicht meine Saison.",
+   "tags": [
+    "stilvoll",
+    "Harmonie"
+   ],
+   "win": "Perfetto."
+  },
+  "chico": {
+   "desc": "Schlägt nach jedem Ball und rennt von Base zu Base, als wäre es ein Homerun.",
+   "hello": "Play ball!",
+   "kind": "Baseballjunge · Colón",
+   "lose": "Strike drei. Noch mal!",
+   "tags": [
+    "holt weit aus",
+    "glücklich"
+   ],
+   "win": "Homerun!"
+  },
+  "chintu-phuljhadi": {
+   "desc": "Schwenkt im Hof Wunderkerzen. Seine Züge sprühen vor Funken, doch die Show ist schnell vorbei.",
+   "hello": "Fröhliches Diwali! Schau mal, meine Wunderkerze!",
+   "kind": "Kind mit Wunderkerze · Diwali",
+   "lose": "Schon erloschen. Noch eine Partie, bhaiya?",
+   "tags": [
+    "auffällig",
+    "hastig"
+   ],
+   "win": "Es funkelt und glitzert, ich hab gewonnen!"
+  },
+  "chloe-martin": {
+   "desc": "In ruhigem Fahrwasser findet sie sich bestens zurecht. Bei Sturm wird sie seekrank.",
+   "hello": "Hoffentlich bleibt die See ruhig.",
+   "kind": "Seglerin",
+   "lose": "Raue See heute.",
+   "tags": [
+    "ruhige Stellungen",
+    "solide"
+   ],
+   "win": "Sicher im Hafen."
+  },
+  "choi-daeho": {
+   "desc": "Lässt den ganzen Vormittag Tteokguk köcheln und baut seine Stellung Schicht für Schicht auf, bis er servieren kann.",
+   "hello": "Iss eine Schale Tteokguk, dann bist du ein Jahr älter!",
+   "kind": "Tteokguk-Koch · Seollal",
+   "lose": "Die Reiskuchen sind zerkocht. Jal haesseo!",
+   "tags": [
+    "solide",
+    "Aufbau"
+   ],
+   "win": "Noch eine Schale, noch ein Sieg."
+  },
+  "clara-quill": {
+   "desc": "Kennt die Schachklassiker auswendig und zitiert sie noch während des Ziehens.",
+   "hello": "Wie Capablanca schon sagte …",
+   "kind": "Bibliothekarin",
+   "lose": "Das gehört in die Schachbücher.",
+   "tags": [
+    "Klassiker",
+    "Theorie"
+   ],
+   "win": "Wie in den großen Klassikern."
+  },
+  "coach-rooky": {
+   "desc": "Spielt etwa auf deiner Spielstärke und begleitet dich durch die Partie. Rooky gibt auf Wunsch Tipps, erkennt gegnerische Drohungen und warnt dich vor Fehlern. Du kannst Züge zurücknehmen.",
+   "hello": "Spielen wir eine Partie zusammen. Wenn es wichtig wird, melde ich mich.",
+   "kind": "dein Trainer · spielt auf deinem Niveau",
+   "lose": "Du hast deinen Trainer besiegt! Genau darum geht’s.",
+   "tags": [
+    "Trainer",
+    "Tipps",
+    "Zugrücknahmen"
+   ],
+   "win": "Gute Partie. Wollen wir uns den Wendepunkt ansehen?"
+  },
+  "coach-valeria": {
+   "desc": "Hohes Tempo, viel Druck. Dein König bekommt keinen Ruhetag.",
+   "hello": "Aufgewärmt? Los geht’s!",
+   "kind": "Sportlerin",
+   "lose": "Gutes Training. Den Sieg hast du dir verdient.",
+   "tags": [
+    "Druck",
+    "energiegeladen"
+   ],
+   "win": "So trainiert man!"
+  },
+  "coach-walt": {
+   "desc": "Stoppt jeden Zug und verschwendet kein Tempo. Seit dreißig Jahren zählt er Bahnen.",
+   "hello": "Die Uhr läuft.",
+   "kind": "Schwimmtrainer",
+   "lose": "Gut geschwommen. Ab unter die Dusche!",
+   "tags": [
+    "Tempo",
+    "diszipliniert"
+   ],
+   "win": "Das ist Rekordtempo."
+  },
+  "coco-reyes": {
+   "desc": "Sammelt Figuren wie Muscheln am Strand. Was sie findet, behält sie.",
+   "hello": "Schau mal, was ich gefunden habe!",
+   "kind": "Muschelsammlerin",
+   "lose": "Die Flut hat mich erwischt.",
+   "tags": [
+    "Sammelleidenschaft",
+    "neugierig"
+   ],
+   "win": "Die schönste Muschel überhaupt!"
+  },
+  "commander-rhea-starr": {
+   "desc": "Hat jahrelang geübt, selbst in den engsten Situationen ruhig zu bleiben. Jeder Plan ist eine Punktlandung.",
+   "hello": "Systeme geprüft. Bereit.",
+   "kind": "Astronautin",
+   "lose": "Houston, wir haben ein Problem.",
+   "tags": [
+    "Gelassenheit",
+    "Planung"
+   ],
+   "win": "Mission erfüllt."
+  },
+  "cooper-orbit": {
+   "desc": "Prüft jede Zugfolge nach seiner Start-Checkliste und hebt erst ab, wenn alle Varianten grünes Licht haben.",
+   "hello": "Noch zehn Sekunden. Alle Systeme startklar.",
+   "kind": "Astronaut · USA",
+   "lose": "Mission abgebrochen. Toller Flug, Leute.",
+   "tags": [
+    "präzise",
+    "durchgerechnet"
+   ],
+   "win": "Houston, wir haben Schachmatt."
+  },
+  "dadi-savitri": {
+   "desc": "Entzündet vor der Dämmerung alle Öllämpchen im Haus. Mit derselben Ruhe leuchtet sie eine Schwäche nach der anderen in deiner Stellung aus.",
+   "hello": "Shubh Deepavali, beta. Setz dich.",
+   "kind": "Großmutter mit Öllämpchen · Diwali",
+   "lose": "Bahut accha. Dein Spiel hat gestrahlt.",
+   "tags": [
+    "ruhig",
+    "präzise"
+   ],
+   "win": "Das Licht findet immer einen Weg."
+  },
+  "daisy-park": {
+   "desc": "Kümmert sich um einen Plan nach dem anderen und gießt ihn mit jedem Zug.",
+   "hello": "Lass uns etwas Schönes wachsen lassen.",
+   "kind": "Pflanzenfreundin",
+   "lose": "Dem Plan hat Sonne gefehlt.",
+   "tags": [
+    "ein Plan",
+    "ruhig"
+   ],
+   "win": "Es blüht!"
+  },
+  "dale-fisher": {
+   "desc": "Ködert dich mit einem hängenden Bauern und zieht die Leine ein.",
+   "hello": "Heute beißen sie gut.",
+   "kind": "Angler",
+   "lose": "Der dicke Fisch ist mir entwischt.",
+   "tags": [
+    "Köder",
+    "geduldig"
+   ],
+   "win": "Am Haken und schachmatt."
+  },
+  "dame-estela": {
+   "desc": "Jede Partie ist eine Premiere mit großen Opfern und einem fulminanten Finale.",
+   "hello": "Spielen oder nicht spielen.",
+   "kind": "Schauspielerin",
+   "lose": "Für dich gibt’s stehenden Applaus.",
+   "tags": [
+    "dramatisch",
+    "Opfer"
+   ],
+   "win": "Bravo! Vorhang!"
+  },
+  "dani-sprint": {
+   "desc": "Lässt ihre Bauern übers Brett sprinten. Schneller spielt niemand im Park.",
+   "hello": "Auf die Plätze!",
+   "kind": "Läuferin",
+   "lose": "Du hast mich abgehängt.",
+   "tags": [
+    "Bauernrennen",
+    "schnell"
+   ],
+   "win": "Persönliche Bestzeit!"
+  },
+  "daniela-roraima": {
+   "desc": "Besteigt zum Spaß die Tafelberge Venezuelas. Ihre Pläne sind so weitläufig wie die Gipfelplateaus und dauern ewig.",
+   "hello": "Ein langer Aufstieg liegt vor uns.",
+   "kind": "Bergwanderin · Venezuela",
+   "lose": "Heute war der Berg zu hoch.",
+   "tags": [
+    "langfristige Pläne",
+    "Ausdauer"
+   ],
+   "win": "Oben auf dem Roraima!"
+  },
+  "danny-quick": {
+   "desc": "Spielt im Kopf immer Bullet. In jeder Partie. Auch in dieser.",
+   "hello": "Los, los, los!",
+   "kind": "Teenager",
+   "lose": "Zu schnell. Noch mal. Schneller!",
+   "tags": [
+    "übereilt",
+    "schnell"
+   ],
+   "win": "Tempo gewinnt!"
+  },
+  "darnell-brooks": {
+   "desc": "Spielt nach Lehrbuch und erwartet dasselbe von dir.",
+   "hello": "Zentrum, Entwicklung, Rochade. Zeig mal!",
+   "kind": "Jugendtrainer",
+   "lose": "Die Grundlagen sitzen. Ich bin stolz auf dich.",
+   "tags": [
+    "wie im Lehrbuch",
+    "prinzipientreu"
+   ],
+   "win": "Die Grundlagen entscheiden Partien."
+  },
+  "diego-santos": {
+   "desc": "Spielt in jeder Partie e4. Was danach kommt, überlegt er sich noch.",
+   "hello": "e4, was sonst?",
+   "kind": "Schüler",
+   "lose": "Vielleicht sollte ich den zweiten Zug lernen.",
+   "tags": [
+    "e4",
+    "lernt noch"
+   ],
+   "win": "Auf e4 ist Verlass."
+  },
+  "diego": {
+   "desc": "Spielt zwischen zwei Löffeln Müsli. Schnell, nachlässig und heimlich ziemlich gut.",
+   "hello": "Eine Partie, dann Hausaufgaben.",
+   "kind": "Bruder im Teenageralter",
+   "lose": "Revanche nach dem Abendessen.",
+   "tags": [
+    "Blitz",
+    "nachlässig"
+   ],
+   "win": "Viel zu einfach."
+  },
+  "dj-rook": {
+   "desc": "Wenn der Bass einsetzt, kommt der Turmschwenk. In jeder Partie.",
+   "hello": "Dreh auf!",
+   "kind": "DJ",
+   "lose": "Du hast meine Platte zerkratzt.",
+   "tags": [
+    "Turmschwenks",
+    "laut"
+   ],
+   "win": "Jetzt kommt der Turm!"
+  },
+  "don-a-celia": {
+   "desc": "Kocht seit vierzig Jahren für das ganze Viertel. Ihr Sancocho und ihre Endspiele sind berühmt.",
+   "hello": "Setz dich, mi amor. Iss erst mal was.",
+   "kind": "Wirtin · Chorrera",
+   "lose": "¡Qué bárbaro! Gut gemacht, mijo.",
+   "tags": [
+    "weise",
+    "Endspiele"
+   ],
+   "win": "Sancocho und Schachmatt."
+  },
+  "don-a-remedios": {
+   "desc": "Verkleidet sich jedes Jahr als elegante Catrina. Spielt mit zeitloser Gelassenheit und vergisst keine Variante, die sie je gesehen hat.",
+   "hello": "Bienvenido. Die Ofrenda ist vorbereitet.",
+   "kind": "Grande Dame als Catrina · Tag der Toten",
+   "lose": "Bien jugado. Die Ahnen lächeln.",
+   "tags": [
+    "klassisch",
+    "präzise"
+   ],
+   "win": "Eleganz stirbt nie, mijo."
+  },
+  "don-andre-s": {
+   "desc": "Kleidet sich wie für eine Hochzeit und spielt wie ein Diplomat. Elegant, geduldig, nie in Eile.",
+   "hello": "¡Epa! Fangen wir an, chamo?",
+   "kind": "Herr im Liqui Liqui · Venezuela",
+   "lose": "Bien jugado. Wirklich.",
+   "tags": [
+    "elegant",
+    "geduldig"
+   ],
+   "win": "Eleganz gewinnt, pana."
+  },
+  "don-aurelio-huaso": {
+   "desc": "Hat vierzig Rodeos in der Medialuna bestritten. Wie ein echter Huaso treibt er deine Figuren an die Bande und fesselt sie dort.",
+   "hello": "Buenas, patroncito. Die Zügel in die Hand!",
+   "kind": "Rodeoreiter · Fiestas Patrias",
+   "lose": "Gut abgefangen. ¡Viva Chile!",
+   "tags": [
+    "Fesselungen",
+    "Endspiele"
+   ],
+   "win": "Volle Punktzahl, compadre!"
+  },
+  "don-eleazar-pesebre": {
+   "desc": "Baut jedes Jahr Figur für Figur die Familienkrippe auf. Mit derselben Hingabe stellt er seine Schachfiguren aufs Brett.",
+   "hello": "Feliz Navidad, mijo. Setz dich.",
+   "kind": "Krippenbauer · Weihnachten in Venezuela",
+   "lose": "Wie schön du gespielt hast! Felicidades.",
+   "tags": [
+    "positionell",
+    "geduldig"
+   ],
+   "win": "Jede Figur hat ihren Platz in der Krippe."
+  },
+  "don-hilario": {
+   "desc": "Misst zweimal und zieht einmal. Jede Figur sitzt wie ein Maßanzug.",
+   "hello": "Lass mich Maß nehmen.",
+   "kind": "Schneider",
+   "lose": "Ah, ein loser Faden.",
+   "tags": [
+    "präzise",
+    "bedacht"
+   ],
+   "win": "Passt perfekt."
+  },
+  "don-refugio-pan": {
+   "desc": "Backt schon vor Sonnenaufgang Pan de Muerto. Er knetet solide Stellungen so lange, bis ein Angriff daraus aufgeht.",
+   "hello": "Frisches Pan de Muerto. ¿Jugamos?",
+   "kind": "Bäcker · Tag der Toten",
+   "lose": "Der Teig ist nicht aufgegangen. ¡Bravo!",
+   "tags": [
+    "solide",
+    "positionell"
+   ],
+   "win": "Perfekt gebacken, wie immer."
+  },
+  "don-salvatore": {
+   "desc": "Lässt seine Stellung wie einen Olivenbaum wachsen. Das geht langsam, hält dafür aber hundert Jahre.",
+   "hello": "Piano, piano.",
+   "kind": "Olivenbauer · Apulien",
+   "lose": "Du hast starke Wurzeln.",
+   "tags": [
+    "langsamer Aufbau",
+    "solide"
+   ],
+   "win": "Eine gute Ernte."
+  },
+  "don-vicente": {
+   "desc": "Spielt zu Weihnachten Gaita und das ganze Jahr über Gambits.",
+   "hello": "Bereit für ein bisschen Gaita?",
+   "kind": "Gaita-Musiker · Venezuela",
+   "lose": "Die Party ist vorbei. Bien jugado.",
+   "tags": [
+    "Gambits",
+    "festlich"
+   ],
+   "win": "¡Parranda!"
+  },
+  "dr-fiona-grey": {
+   "desc": "Bleibt unter Druck ruhig. Fühlt deinem Angriff den Puls und wartet, bis er schwächer wird.",
+   "hello": "Sehen wir uns mal deine Vitalwerte an.",
+   "kind": "Ärztin",
+   "lose": "Gesunder Angriff. Gut gemacht.",
+   "tags": [
+    "Verteidigung",
+    "ruhig"
+   ],
+   "win": "Die Prognose lautet Schachmatt."
+  },
+  "dr-lena-stern": {
+   "desc": "In Zwölfstundenschichten hat sie gelernt, schnell zu entscheiden und auch unter Druck ruhig zu bleiben.",
+   "hello": "Erst die Triage, dann Schach.",
+   "kind": "Notärztin",
+   "lose": "Gute Entscheidung, Doktor.",
+   "tags": [
+    "entschlossen",
+    "ruhig"
+   ],
+   "win": "Stabil und auf Gewinn."
+  },
+  "dr-malik-osei": {
+   "desc": "Setzt jeden Schnitt mit sicherer Hand. Ein präziser Zug nach dem anderen.",
+   "hello": "Skalpell.",
+   "kind": "Chirurg",
+   "lose": "Eine Komplikation. Gut gespielt.",
+   "tags": [
+    "präzise",
+    "präzise"
+   ],
+   "win": "Die Operation war ein Erfolg."
+  },
+  "dr-noor-rahman": {
+   "desc": "Findet mit sicherem Blick die Schwachstelle in deiner Stellung und behandelt sie präzise.",
+   "hello": "Sanfte Hände, scharfe Züge.",
+   "kind": "Tiermedizin",
+   "lose": "Du bist gesünder als gedacht.",
+   "tags": [
+    "präzise",
+    "ruhig"
+   ],
+   "win": "Jetzt ist alles wieder gut."
+  },
+  "dr-yuki-sato": {
+   "desc": "Prüft jede Hypothese zu deiner Stellung, bis eine davon den entscheidenden Treffer landet.",
+   "hello": "Beginnen wir den Versuch.",
+   "kind": "Forschung",
+   "lose": "Ein unerwartetes Ergebnis. Faszinierend.",
+   "tags": [
+    "tiefe Berechnung",
+    "präzise"
+   ],
+   "win": "Die Ergebnisse sind eindeutig."
+  },
+  "dra-ine-s-fuego": {
+   "desc": "Bleibt ruhig, bis der Druck steigt. Dann bricht auf dem ganzen Brett der Vulkan aus.",
+   "hello": "Spürst du das Grollen?",
+   "kind": "Vulkanologin",
+   "lose": "Heute ruht der Vulkan. Gut gespielt.",
+   "tags": [
+    "explosiv",
+    "geduldig"
+   ],
+   "win": "Ausbruch!"
+  },
+  "dusty-calhoun": {
+   "desc": "Fängt ungedeckte Figuren quer übers Brett mit dem Lasso und treibt deinen König in den Pferch.",
+   "hello": "Howdy, Partner. Ab in den Sattel!",
+   "kind": "Rodeocowboy · USA",
+   "lose": "Donnerwetter. Hut ab!",
+   "tags": [
+    "taktisch",
+    "Lasso"
+   ],
+   "win": "Juhu! Eingefangen und gebrandmarkt."
+  },
+  "el-silbo-n": {
+   "desc": "Zieht nachts mit einem Sack voller Knochen durch Venezuelas Ebenen. Klingt sein Pfeifen nah, ist er weit weg. Klingt es fern, steht er schon neben dir.",
+   "hello": "Do, re, mi … Spielen wir im Mondschein?",
+   "kind": "Sagengestalt der Llanos · Halloween",
+   "lose": "Der Hahn kräht. Zurück in die Ebene.",
+   "tags": [
+    "auf der Lauer",
+    "geduldig"
+   ],
+   "win": "Du hast mich aus der Ferne gehört. Dabei stand ich direkt hinter dir."
+  },
+  "eli-sprout": {
+   "desc": "Zieht mit der Figur, die er zuerst berührt hat. So ist doch die Regel, oder?",
+   "hello": "Angefasst ist angefasst. Jetzt muss ich die ziehen!",
+   "kind": "kleiner Bruder",
+   "lose": "Okay. Noch mal. Bitte?",
+   "tags": [
+    "berührt, geführt",
+    "ganz neu"
+   ],
+   "win": "ICH HAB GEWONNEN! Das erzähl ich allen!"
+  },
+  "elijah-trail": {
+   "desc": "Verlässt spätestens im dritten Zug die ausgetretenen Pfade. Im Neuland fühlt er sich am wohlsten.",
+   "hello": "Lass uns etwas Neues entdecken.",
+   "kind": "Entdecker",
+   "lose": "Hab mich verlaufen. War trotzdem eine tolle Reise.",
+   "tags": [
+    "seltene Eröffnungen",
+    "abenteuerlustig"
+   ],
+   "win": "Was für eine Reise!"
+  },
+  "elin-ljus": {
+   "desc": "Trägt beim Luciazug einen Kerzenkranz und zieht so vorsichtig, dass nie etwas umkippt.",
+   "hello": "Sankta Lucia, erhelle die Nacht.",
+   "kind": "Lucia-Mädchen · Lucia & Jul",
+   "lose": "Eine Kerze ist ausgegangen. Fint spelat!",
+   "tags": [
+    "bedacht",
+    "beständig"
+   ],
+   "win": "Licht im dunkelsten Monat."
+  },
+  "ellie-notes": {
+   "desc": "Schreibt jeden Zug auf und erzählt mit jeder Partie eine Geschichte.",
+   "hello": "Es war einmal ein Bauer, der zog nach e4 …",
+   "kind": "Schriftstellerin",
+   "lose": "Das Ende hatte ich mir anders vorgestellt.",
+   "tags": [
+    "erzählerisch",
+    "beständig"
+   ],
+   "win": "Und sie lebte glücklich bis ans Ende ihrer Tage."
+  },
+  "emma-kunst": {
+   "desc": "Kunst, Kultur, Ideen. Ihre ungewöhnlichen Eröffnungen sind volle Absicht.",
+   "hello": "Hallo! Lass uns experimentieren.",
+   "kind": "Kunststudentin · Berlin",
+   "lose": "Interessant. Sehr interessant.",
+   "tags": [
+    "avantgardistisch",
+    "ungewöhnlich"
+   ],
+   "win": "Kunst!"
+  },
+  "enfermera-jeni": {
+   "desc": "Café, paciencia, resultados. Mit Kaffee und Geduld kommt sie ans Ziel.",
+   "hello": "Kaffee, Geduld, Ergebnisse.",
+   "kind": "Krankenschwester · Venezuela",
+   "lose": "Nächstes Mal mehr Geduld.",
+   "tags": [
+    "geduldig",
+    "bedacht"
+   ],
+   "win": "Da ist das Ergebnis."
+  },
+  "esperanza-gil": {
+   "desc": "Spielt romantisches Schach voller Dramatik, überraschender Wendungen und Opfer.",
+   "hello": "Jede Partie braucht eine Wendung.",
+   "kind": "Geschichtenerzählerin",
+   "lose": "Ein tragisches Ende. Bravo.",
+   "tags": [
+    "dramatisch",
+    "Opfer"
+   ],
+   "win": "Was für ein Finale!"
+  },
+  "farmor-sigrid": {
+   "desc": "Stellt seit fünfzig Sommern im Dorf den Mittsommerbaum auf. Ihre Stellungen sind genauso hoch aufgeschichtet und standfest.",
+   "hello": "Glad midsommar! Der Baum steht.",
+   "kind": "Hüterin des Mittsommerbaums · Mittsommer",
+   "lose": "Bra spelat! Nimm dir ein Stück Kuchen.",
+   "tags": [
+    "Struktur",
+    "Endspiele"
+   ],
+   "win": "Standfest wie der Mittsommerbaum."
+  },
+  "felix-margin": {
+   "desc": "Verpasst jedem Zug ein „?!“, auch den eigenen.",
+   "hello": "Ich hol kurz mein Notizbuch.",
+   "kind": "Protokollant",
+   "lose": "Das schreib ich mir als Lektion auf.",
+   "tags": [
+    "selbstkritisch",
+    "bedacht"
+   ],
+   "win": "Das verdient ein „!!“"
+  },
+  "fern-bloom": {
+   "desc": "Lässt ihre Stellung langsam wachsen. Dann blüht am Damenflügel alles auf einmal auf.",
+   "hello": "Frische Blumen, frische Partie.",
+   "kind": "Floristin",
+   "lose": "Da hab ich den Kopf ein bisschen hängen lassen.",
+   "tags": [
+    "Damenflügel",
+    "langsamer Aufbau"
+   ],
+   "win": "In voller Blüte!"
+  },
+  "finn-o-hara": {
+   "desc": "Verknüpft alle Figuren mit sauberen Knoten. Schwer zu entwirren.",
+   "hello": "Ahoi! Bereit zum Ablegen?",
+   "kind": "Segler",
+   "lose": "Da ist mir der Wind ausgegangen.",
+   "tags": [
+    "abgestimmt",
+    "beständig"
+   ],
+   "win": "Volle Fahrt voraus."
+  },
+  "finn-stream": {
+   "desc": "Kommentiert jeden Zug für einen imaginären Chat. Der Chat will ein Turmopfer sehen.",
+   "hello": "Hey Chat, wir sind live!",
+   "kind": "Streamer",
+   "lose": "Chat, bitte keinen Clip davon.",
+   "tags": [
+    "Opfer",
+    "gesprächig"
+   ],
+   "win": "Chat, wir haben’s geschafft! Macht einen Clip!"
+  },
+  "francesca-di-nardo": {
+   "desc": "Ist zurück in Rom, der Heimat ihrer Großeltern. Vor ihrer Pizzeria stehen alle Schlange.",
+   "hello": "¡Épale! Una pizza?",
+   "kind": "Pizzeriainhaberin · Caracas → Rom",
+   "lose": "Bravo, pana. Bravo.",
+   "tags": [
+    "herzlich",
+    "selbstbewusst"
+   ],
+   "win": "Perfetto, chamo!"
+  },
+  "freya-nilsson": {
+   "desc": "Greift sich einen kleinen Vorteil und lässt ihn nie mehr los.",
+   "hello": "Magnesia an die Hände!",
+   "kind": "Kletterin",
+   "lose": "Abgerutscht.",
+   "tags": [
+    "fester Griff",
+    "technisch"
+   ],
+   "win": "Ganz oben angekommen."
+  },
+  "fumiko-tanzaku": {
+   "desc": "Schreibt zu jeder Kirschblüte ein Haiku. In ihren Endspielen hat jeder Zug seinen Platz, wie jede der siebzehn Silben.",
+   "hello": "Hana no shita. Fangen wir an.",
+   "kind": "Haiku-Dichterin · Hanami",
+   "lose": "Eine feine Partie, leicht wie der Frühlingswind.",
+   "tags": [
+    "Endspiele",
+    "Sparsamkeit"
+   ],
+   "win": "Die Blüten fallen. Dein König auch."
+  },
+  "gambit-gloria": {
+   "desc": "Opfert in jeder Partie innerhalb der ersten sechs Züge einen Bauern. Aus Prinzip.",
+   "hello": "Frieden und Gambits!",
+   "kind": "Angriffsspielerin",
+   "lose": "Na gut. Das Gambit war nicht korrekt. Diesmal.",
+   "tags": [
+    "Gambits",
+    "Initiative"
+   ],
+   "win": "Das Gambit klappt immer."
+  },
+  "giulia": {
+   "desc": "Flitzt durch den Verkehr und durch deine Verteidigung. Bremsen ist freiwillig.",
+   "hello": "Andiamo!",
+   "kind": "Vespa-Fahrerin · Florenz",
+   "lose": "Benzin alle.",
+   "tags": [
+    "schnell",
+    "gewagt"
+   ],
+   "win": "Brumm! Arrivederci!"
+  },
+  "gopal-dhol": {
+   "desc": "Zieht trommelnd durch die Gassen. Der dröhnende Rhythmus seiner Dhol treibt auch seinen Angriff unaufhaltsam voran.",
+   "hello": "Dhol baje! Spielen wir, yaar!",
+   "kind": "Dhol-Trommler · Holi",
+   "lose": "Die Trommel ist verstimmt. Wah, yaar!",
+   "tags": [
+    "angriffslustig",
+    "unerbittlich"
+   ],
+   "win": "Dhin dhin! Holi hai!"
+  },
+  "goro-yozakura": {
+   "desc": "Liebt Kirschblüten im Licht der Papierlaternen. Seine Kombinationen lassen das Brett spät in der Partie aufleuchten.",
+   "hello": "Kanpai! Die Laternen brennen.",
+   "kind": "Fan der nächtlichen Kirschblüte · Hanami",
+   "lose": "Licht aus. Otsukaresama!",
+   "tags": [
+    "Kombinationen",
+    "Nachteule"
+   ],
+   "win": "Das leuchtet wie die Kirschblüten bei Nacht!"
+  },
+  "grace-han": {
+   "desc": "Hält Soll und Haben im Gleichgewicht. Die Materialbilanz hat sie ständig im Kopf.",
+   "hello": "Achten wir auf eine ausgeglichene Bilanz.",
+   "kind": "Buchhalterin",
+   "lose": "Irgendwo hab ich mich verzählt.",
+   "tags": [
+    "Material",
+    "bedacht"
+   ],
+   "win": "Die Rechnung geht auf."
+  },
+  "grandpa-walt": {
+   "desc": "Neunfacher Vereinsmeister. Seinen Kaffee mag er schwarz und seine Endspiele trocken.",
+   "hello": "Zieh dir einen Stuhl heran, mein Kind.",
+   "kind": "Meister im Ruhestand",
+   "lose": "Alle Achtung. Gute Partie, mein Kind.",
+   "tags": [
+    "Endspiele",
+    "weise"
+   ],
+   "win": "Neun Titel kommen nicht von ungefähr."
+  },
+  "granny-rose": {
+   "desc": "Hat der halben Stadt Schach beigebracht. Spielt wie eine herzensgute, gnadenlose Maschine.",
+   "hello": "Vorher noch einen Keks, mein Schatz?",
+   "kind": "Legende",
+   "lose": "Potzblitz! Du hast Oma besiegt!",
+   "tags": [
+    "Legende",
+    "Endspiele"
+   ],
+   "win": "Na, komm. Nimm noch einen Keks."
+  },
+  "greta-wiesn": {
+   "desc": "Stößt auf jeden Schlagzug an, besonders auf ihre eigenen.",
+   "hello": "Prost!",
+   "kind": "Wiesnwirtin · Deutschland",
+   "lose": "Noch eine Runde?",
+   "tags": [
+    "tauscht gern",
+    "fröhlich"
+   ],
+   "win": "Ein Prosit!"
+  },
+  "gus-wrench": {
+   "desc": "Schraubt selbst dann noch herum, wenn alles läuft. Schiebt seine Figuren gern hin und her.",
+   "hello": "Schauen wir bei der Eröffnung mal unter die Haube.",
+   "kind": "Mechaniker",
+   "lose": "Da hat sich wohl was losgerüttelt.",
+   "tags": [
+    "zieht hin und her",
+    "Tüftler"
+   ],
+   "win": "Läuft wie geschmiert."
+  },
+  "halmeoni-boksun": {
+   "desc": "Nimmt zum Neujahrsfest die Verbeugungen der ganzen Familie entgegen. Ruhig wie fallender Schnee belohnt sie nur fehlerfreies Spiel.",
+   "hello": "Erst Sebae, dann Schach, aga.",
+   "kind": "Großmutter beim Sebae · Seollal",
+   "lose": "Aigo, gut gespielt! Hier ist dein Neujahrsgeld.",
+   "tags": [
+    "ruhig",
+    "präzise"
+   ],
+   "win": "Bok mani badeura, mein Kleines."
+  },
+  "hana-ink": {
+   "desc": "Skizziert einen Plan für drei Züge, radiert ihn aus und setzt neu an.",
+   "hello": "Ich skizziere das mal eben.",
+   "kind": "Illustratorin",
+   "lose": "Zurück ans Zeichenbrett.",
+   "tags": [
+    "Planung",
+    "kreativ"
+   ],
+   "win": "Das ist die Endfassung."
+  },
+  "hana-kick": {
+   "desc": "Diszipliniert und präzise. Ihre Gegenangriffe treffen wie ein gerader Tritt.",
+   "hello": "Erst verbeugen, dann geht’s los.",
+   "kind": "Kampfsportlerin",
+   "lose": "Saubere Technik. Noch mal.",
+   "tags": [
+    "Gegenangriff",
+    "präzise"
+   ],
+   "win": "Volltreffer."
+  },
+  "hank-ridgeway": {
+   "desc": "Vierzig Jahre auf Wanderwegen haben ihn gelehrt, dass der lange Weg meistens der richtige ist. Besonders im Endspiel.",
+   "hello": "Schuhe schnüren! Wir haben einen langen Weg vor uns.",
+   "kind": "Parkranger · USA",
+   "lose": "Du hast eine Abkürzung gefunden. Verdient gewonnen.",
+   "tags": [
+    "Endspiele",
+    "zäh"
+   ],
+   "win": "Gipfel erreicht. Schöne Tour, Leute."
+  },
+  "hanna-schmidt": {
+   "desc": "Höflich, pünktlich und ein großer Fan der Italienischen Partie.",
+   "hello": "Guten Tag!",
+   "kind": "Schülerin · Deutschland",
+   "lose": "Schade. Gute Partie.",
+   "tags": [
+    "Italienische Partie",
+    "höflich"
+   ],
+   "win": "Wunderbar!"
+  },
+  "harjit-singh": {
+   "desc": "Baut seine Stellung wie eine Brücke und marschiert dann hinüber.",
+   "hello": "Zuerst das Fundament.",
+   "kind": "Ingenieur",
+   "lose": "Du hast die Schwachstelle gefunden.",
+   "tags": [
+    "Aufbau",
+    "strategisch"
+   ],
+   "win": "Die Brücke hat gehalten."
+  },
+  "haruto-dev": {
+   "desc": "Spielt im Tempo eines Speedruns und trifft jeden Zug auf die Millisekunde genau.",
+   "hello": "Yoroshiku!",
+   "kind": "Spieleentwickler · Japan",
+   "lose": "Weiterspielen?",
+   "tags": [
+    "präzise",
+    "schnell"
+   ],
+   "win": "Level geschafft!"
+  },
+  "hattie-hollow": {
+   "desc": "Schnitzt den ganzen Oktober Kürbislaternen. Genauso sauber höhlt sie deine Bauernstruktur aus.",
+   "hello": "Schnapp dir einen Kürbis, wir schnitzen!",
+   "kind": "Kürbisschnitzerin · Halloween",
+   "lose": "Mein Kürbis ist eingestürzt. Stark!",
+   "tags": [
+    "Struktur",
+    "kreativ"
+   ],
+   "win": "Leuchtet wie eine Kürbislaterne!"
+  },
+  "hazel-snap": {
+   "desc": "Liebt Fesselungen. Wenn deine Figuren stillhalten, wählt sie in Ruhe den Bildausschnitt.",
+   "hello": "Stillhalten …",
+   "kind": "Fotografin",
+   "lose": "Du bist aus dem Bild gelaufen.",
+   "tags": [
+    "Fesselungen",
+    "geduldig"
+   ],
+   "win": "Perfekt im Bild."
+  },
+  "henrik-glo-gg": {
+   "desc": "Schenkt auf dem Weihnachtsmarkt heißen Glögg aus. Er wird langsam warm, bevor es im Mittelspiel würzig zugeht.",
+   "hello": "Glögg? Warme Hände, scharfe Züge.",
+   "kind": "Glöggverkäufer · Lucia & Jul",
+   "lose": "Zu viel Zimt. Gut gespielt.",
+   "tags": [
+    "herzlich",
+    "Mittelspiel"
+   ],
+   "win": "Skål! Genau richtig gewürzt."
+  },
+  "hina-boba": {
+   "desc": "Schlürft Bubble Tea, schiebt Bauern vor und kichert bei jedem Schach.",
+   "hello": "Erst mal einen Bubble Tea?",
+   "kind": "Schülerin · Japan",
+   "lose": "Mou! Noch mal!",
+   "tags": [
+    "locker",
+    "Anfänger"
+   ],
+   "win": "Yatta!"
+  },
+  "hiro-comet": {
+   "desc": "Blickt weit über den nächsten Zug hinaus, bis dorthin, wo sein Plan wirklich aufgeht.",
+   "hello": "Heute Nacht ist der Himmel klar.",
+   "kind": "Astronom",
+   "lose": "Da kam eine Wolke dazwischen.",
+   "tags": [
+    "große Reichweite",
+    "Berechnung"
+   ],
+   "win": "Auf Kurs wie ein Komet."
+  },
+  "hugo-lag": {
+   "desc": "Gibt jeden Zug im Voraus ein. Manchmal direkt ins Matt.",
+   "hello": "Meine Verbindung ist einwandfrei, versprochen.",
+   "kind": "Onlinespieler",
+   "lose": "Lag. Ganz sicher Lag.",
+   "tags": [
+    "Vorabzüge",
+    "schnell"
+   ],
+   "win": "GG, diesmal ganz ohne Lag."
+  },
+  "imani-ross": {
+   "desc": "Lässt ihre Springer tanzen. Hopp, hopp, Gabel!",
+   "hello": "Bereit für den Tanz?",
+   "kind": "Tänzerin",
+   "lose": "Du bist mir auf die Zehen getreten.",
+   "tags": [
+    "Springer",
+    "Gabeln"
+   ],
+   "win": "Hopp, hopp, Gabel!"
+  },
+  "indigo": {
+   "desc": "Hinterlässt bleibende Spuren. Eine ruinierte Bauernstruktur bleibt ruiniert.",
+   "hello": "Das tut gar nicht weh. Na ja, kaum.",
+   "kind": "Tattoo-Profi",
+   "lose": "Du hast eine dicke Haut.",
+   "tags": [
+    "Strukturschäden",
+    "kühn"
+   ],
+   "win": "Das bleibt für immer."
+  },
+  "ingeniero-bautista": {
+   "desc": "Baut die wildesten Apparate aufs Brett. Sie sehen seltsam aus und funktionieren immer.",
+   "hello": "Bestaune meine neueste Erfindung!",
+   "kind": "Erfinder",
+   "lose": "Zurück ans Zeichenbrett!",
+   "tags": [
+    "originell",
+    "kreativ"
+   ],
+   "win": "Heureka!"
+  },
+  "ingrid-lund": {
+   "desc": "Rast den Hang hinunter und greift schnurgerade über die offene Linie an.",
+   "hello": "Neuschnee! Los geht’s.",
+   "kind": "Skifahrerin",
+   "lose": "Mit der Kante hängen geblieben.",
+   "tags": [
+    "offene Linien",
+    "Türme"
+   ],
+   "win": "Direkt die Falllinie runter."
+  },
+  "iris-bell": {
+   "desc": "Ahndet jeden Verstoß gegen die Grundregeln. Unentwickelte Figuren, frühe Damenausflüge und ungeschützte Könige sind ihr ein Dorn im Auge.",
+   "hello": "Mal sehen, ob du deine Hausaufgaben gemacht hast.",
+   "kind": "Lehrerin",
+   "lose": "Heute gibt’s eine Eins.",
+   "tags": [
+    "Grundsätze",
+    "streng"
+   ],
+   "win": "Die Regeln haben ihren Sinn."
+  },
+  "iron-wall-ivo": {
+   "desc": "Zieht keinen Bauern über die vierte Reihe hinaus. Seine Mauer musst du erst mal knacken.",
+   "hello": "Schutzhelme auf!",
+   "kind": "Verteidigungsspezialist",
+   "lose": "Du hast den lockeren Stein gefunden.",
+   "tags": [
+    "Festung",
+    "geduldig"
+   ],
+   "win": "Die Mauer hat gehalten."
+  },
+  "ishita-rangoli": {
+   "desc": "Malt Rangoli vor die Haustür und baut Bauernketten, so symmetrisch und farbenfroh wie ihre Muster.",
+   "hello": "Vorsicht, tritt nicht auf mein Rangoli!",
+   "kind": "Rangoli-Künstlerin · Diwali",
+   "lose": "Mein Rangoli ist verwischt. Gut gespielt.",
+   "tags": [
+    "Symmetrie",
+    "Struktur"
+   ],
+   "win": "Jede Farbe am richtigen Platz."
+  },
+  "itamae-kenta": {
+   "desc": "Zwanzig Jahre Arbeit am perfekten Schnitt. Zwanzig Jahre Arbeit an der perfekten Eröffnung.",
+   "hello": "Heute gibt’s Omakase.",
+   "kind": "Sushikoch · Japan",
+   "lose": "Dein Schnitt war sauberer.",
+   "tags": [
+    "eine Eröffnung",
+    "präzise"
+   ],
+   "win": "Umai!"
+  },
+  "ivy-lens": {
+   "desc": "Zoomt ein schwaches Feld heran und lässt es nicht mehr aus den Augen.",
+   "hello": "Ich suche noch den richtigen Blickwinkel.",
+   "kind": "Fotografin",
+   "lose": "Unscharf geworden. Guter Schnappschuss.",
+   "tags": [
+    "Vorposten",
+    "konzentriert"
+   ],
+   "win": "Perfekt im Fokus."
+  },
+  "jack-timber": {
+   "desc": "Steigt langsam und stetig bergauf. Auch in langen Manövrierpartien geht ihm nie die Geduld aus.",
+   "hello": "Es ist ein langer Weg. Teil dir die Kraft gut ein.",
+   "kind": "Wanderer",
+   "lose": "Da bin ich umgeknickt.",
+   "tags": [
+    "Manövrieren",
+    "Ausdauer"
+   ],
+   "win": "Im Lager angekommen."
+  },
+  "jaddah-latifa": {
+   "desc": "Lädt zum Fest des Fastenbrechens die ganze Familie ein. Spielt so gelassen und anmutig, wie sie ihren Kaffee einschenkt.",
+   "hello": "Eid Mubarak, habibi. Setz dich doch.",
+   "kind": "Gastgeberin im Madschlis · Fest des Fastenbrechens",
+   "lose": "Maschallah! Du hast meinem Haus Ehre gemacht.",
+   "tags": [
+    "geduldig",
+    "präzise"
+   ],
+   "win": "Kul ’am wa enta bkheir."
+  },
+  "jamal-ka-ak": {
+   "desc": "Presst Maamoul in geschnitzte Holzformen und verpasst jedem Mittelspiel dieselben sauberen Konturen.",
+   "hello": "Eid Mubarak! Probier ein Maamoul.",
+   "kind": "Maamoul-Bäcker · Fest des Fastenbrechens",
+   "lose": "Maschallah, süßer als mein Gebäck!",
+   "tags": [
+    "strukturiert",
+    "solide"
+   ],
+   "win": "Besiegelt und gestempelt, habibi."
+  },
+  "jana-wald": {
+   "desc": "Erkundet jede Variante, besonders die langen.",
+   "hello": "Es gibt noch so viel zu entdecken!",
+   "kind": "Wanderin · Schwarzwald",
+   "lose": "Im Wald verlaufen.",
+   "tags": [
+    "Entdeckergeist",
+    "gründlich"
+   ],
+   "win": "Gipfel!"
+  },
+  "javiera-cueca": {
+   "desc": "Schwingt beim Cueca-Tanz ihr Tuch und umkreist den gegnerischen König in anmutigen, spielerischen Bögen.",
+   "hello": "¡Aro, aro! Darf ich bitten?",
+   "kind": "Cueca-Tänzerin · Fiestas Patrias",
+   "lose": "Aus dem Takt geraten. ¡Bien bailado!",
+   "tags": [
+    "Manöver",
+    "anmutig"
+   ],
+   "win": "¡Aro! Die Cueca gehört mir!"
+  },
+  "jaylen-beats": {
+   "desc": "Spielt in jeder Partie dieselbe Eröffnung, wie seinen Lieblingsbeat in Dauerschleife.",
+   "hello": "Gleicher Beat, neue Partie.",
+   "kind": "Musikproduzent",
+   "lose": "Da muss ein Remix her.",
+   "tags": [
+    "eine Eröffnung",
+    "Schleifen"
+   ],
+   "win": "Der Loop knallt!"
+  },
+  "jesse-field": {
+   "desc": "Hat einen Rucksack voller Eröffnungstricks dabei. Jeder dauert genau zwei Züge.",
+   "hello": "Ich hab heute im Bus einen Trick gelernt.",
+   "kind": "neu in der Klasse",
+   "lose": "Hm. Du kanntest den Trick schon.",
+   "tags": [
+    "Fallen",
+    "Anfänger"
+   ],
+   "win": "Der Trick hat geklappt!"
+  },
+  "jhoan-escalona": {
+   "desc": "Starwerfer seiner Liga in Osaka. Schleudert seine Figuren wie Fastballs mitten durchs Zentrum.",
+   "hello": "Konnichiwa, chamo! Los geht’s!",
+   "kind": "junger Pitcher · Barquisimeto → Osaka",
+   "lose": "Gomen, pana. Noch mal!",
+   "tags": [
+    "Fastball",
+    "Anfänger"
+   ],
+   "win": "¡Ponche! Yatta!"
+  },
+  "joey-pinstripe": {
+   "desc": "Liest deine Eröffnung wie einen Fastball, wartet auf den richtigen Wurf und schlägt mit voller Kraft zu.",
+   "hello": "Schläger raus! Jetzt wird gespielt.",
+   "kind": "Baseballspieler · USA",
+   "lose": "Drei Strikes! Guter Wurfarm, Kumpel.",
+   "tags": [
+    "geduldig",
+    "Kraft"
+   ],
+   "win": "Über den Zaun! Bis dann."
+  },
+  "jonas-weber": {
+   "desc": "Jede Figur passt, jeder Plan geht auf.",
+   "hello": "Präzision, bitte.",
+   "kind": "Ingenieur · Deutschland",
+   "lose": "Ein seltener Defekt. Gut gemacht.",
+   "tags": [
+    "Technik",
+    "präzise"
+   ],
+   "win": "Funktioniert."
+  },
+  "jordan-lee": {
+   "desc": "Spielt in der Mittagspause solides Schach. Schnell, einfach, sicher.",
+   "hello": "Ich hab eine halbe Stunde. Spielen wir.",
+   "kind": "Büroangestellter",
+   "lose": "Lange Pause. Hat sich gelohnt.",
+   "tags": [
+    "einfach",
+    "sicher"
+   ],
+   "win": "Mit einem Sieg zurück an die Arbeit."
+  },
+  "joy-adeyemi": {
+   "desc": "Redet ohne Pause und zaubert mitten im Satz eine Kombination aufs Brett.",
+   "hello": "Willkommen zurück in der Sendung!",
+   "kind": "Radiomoderatorin",
+   "lose": "Was für eine Partie, Leute. Was für eine Partie!",
+   "tags": [
+    "gesprächig",
+    "Taktik"
+   ],
+   "win": "Die Nachricht des Tages? Ich habe gewonnen!"
+  },
+  "juan-denis": {
+   "desc": "Lernte in La Guaira programmieren und entwickelt heute Apps in Miami. Komplizierte Stellungen löst er in Ruhe wie einen kniffligen Programmfehler, eine Variante nach der anderen.",
+   "hello": "Im Berufsverkehr ist mehr los als hier.",
+   "kind": "Programmierer aus La Guaira · La Guaira → Miami",
+   "lose": "Stau. Du gewinnst.",
+   "tags": [
+    "Verwicklungen",
+    "ruhig"
+   ],
+   "win": "Llegué, pana."
+  },
+  "juninho-confete": {
+   "desc": "Wirft bei jedem Zug Konfetti. Seine bunten, spritzigen Angriffe treffen selten ins Ziel.",
+   "hello": "É carnaval! Komm, wir spielen!",
+   "kind": "Konfettikind · Karneval",
+   "lose": "Konfetti alle. De novo!",
+   "tags": [
+    "verspielt",
+    "leichtsinnig"
+   ],
+   "win": "Überall Konfetti!"
+  },
+  "junior-vinotinto": {
+   "desc": "Trägt stolz das weinrote Trikot und sprintet wie ein Stürmer auf deinen König zu.",
+   "hello": "¡Vamos Vinotinto!",
+   "kind": "Fußballfan · Venezuela",
+   "lose": "Im nächsten Spiel packen wir sie.",
+   "tags": [
+    "direkt",
+    "energiegeladen"
+   ],
+   "win": "Was für ein Tor! ¡Golazo!"
+  },
+  "kai-keys": {
+   "desc": "Spielt im Takt. Jeder Zug muss ein Tempo gewinnen, sonst fällt er aus.",
+   "hello": "Eins, zwei, drei, vier …",
+   "kind": "Musiker",
+   "lose": "Aus dem Takt gekommen.",
+   "tags": [
+    "Tempo",
+    "Rhythmus"
+   ],
+   "win": "Genau auf den Schlag."
+  },
+  "kai-mahina": {
+   "desc": "Reitet jeden Angriff wie eine Welle und lächelt selbst beim Abflug.",
+   "hello": "Paddeln wir raus!",
+   "kind": "Surfer",
+   "lose": "Abgetaucht. Noch mal!",
+   "tags": [
+    "Wellen",
+    "furchtlos"
+   ],
+   "win": "Die Welle hab ich bis zum Strand geritten!"
+  },
+  "kaito-build": {
+   "desc": "KI, Design, Produkt, Umsetzung und wieder von vorn. Seine Vorbereitung kennt keine Pause.",
+   "hello": "Bauen. Wiederholen.",
+   "kind": "Produktingenieur · Japan",
+   "lose": "Da muss ich noch mal ran. Gute Partie.",
+   "tags": [
+    "Vorbereitung",
+    "unerbittlich"
+   ],
+   "win": "Ausgeliefert."
+  },
+  "keisha-bright": {
+   "desc": "Erklärt dir ihre Drohungen laut und setzt sie dann trotzdem in die Tat um.",
+   "hello": "Ich verrate dir meinen Plan. Hilft dir aber auch nicht.",
+   "kind": "Lehrerin",
+   "lose": "Die Stunde ist vorbei. Du hast bestanden.",
+   "tags": [
+    "durchschaubar",
+    "scharf"
+   ],
+   "win": "Hab ich’s doch gesagt!"
+  },
+  "kenji-byte": {
+   "desc": "Hat seine eigene Schachengine gebaut und spielt irgendwie genauso.",
+   "hello": "Initialisierung läuft…",
+   "kind": "Engine-Tüftler",
+   "lose": "Interessant. Die Stellung speichere ich ab.",
+   "tags": [
+    "wie eine Engine",
+    "genau"
+   ],
+   "win": "Bewertung +∞."
+  },
+  "kenji-mori": {
+   "desc": "Mischt stille Züge, bis die ganze Stellung auf einmal reagiert.",
+   "hello": "Vorsicht, das hier sprudelt.",
+   "kind": "Chemiker",
+   "lose": "Die Formel hat nicht gestimmt.",
+   "tags": [
+    "Reaktionen",
+    "präzise"
+   ],
+   "win": "Perfekte Reaktion."
+  },
+  "kevin-selva": {
+   "desc": "Zieht so langsam wie die Faultiere, die er rettet. Trotzdem kommt er irgendwie als Erster an.",
+   "hello": "Immer mit der Ruhe.",
+   "kind": "Faultierretter · Bocas del Toro",
+   "lose": "Heute war ich zu langsam.",
+   "tags": [
+    "langsam",
+    "beständig"
+   ],
+   "win": "Langsam, aber sicher."
+  },
+  "knight-owl": {
+   "desc": "Lebt für Gabeln. Nimmt dafür auch mal einen Springerumweg von sechs Zügen in Kauf.",
+   "hello": "Die besten Partien gibt’s nach Mitternacht.",
+   "kind": "Taktikeule",
+   "lose": "Zeit für die Eule, schlafen zu gehen.",
+   "tags": [
+    "Gabeln",
+    "langsamer Aufbau"
+   ],
+   "win": "Huhu! Gabel!"
+  },
+  "kofi-kingsley": {
+   "desc": "Kennt die Regeln seit einem Monat und liebt schon jetzt Gabeln.",
+   "hello": "Ich erwisch dich mit einer Gabel. Wahrscheinlich.",
+   "kind": "kleiner Schachschüler",
+   "lose": "Du hast mich zuerst gegabelt. Unfair!",
+   "tags": [
+    "Gabeln",
+    "neu am Brett"
+   ],
+   "win": "Gabel! Hast du die Gabel gesehen?"
+  },
+  "kofi-watch": {
+   "desc": "Patrouilliert auf jedem Feld. In seiner Schicht schlüpft niemand durch.",
+   "hello": "Auf meiner Wache ist alles ruhig.",
+   "kind": "Wachmann",
+   "lose": "Du bist mir durchgeschlüpft.",
+   "tags": [
+    "Verteidigung",
+    "wachsam"
+   ],
+   "win": "Fall abgeschlossen."
+  },
+  "kota-dango": {
+   "desc": "Isst unter den Kirschblüten Dango und schnappt sich jede Figur in Sichtweite. Ein süßer Happen nach dem anderen.",
+   "hello": "Dango und Schach! Ikuzo!",
+   "kind": "Dango-Fan · Hanami",
+   "lose": "Mou ikkai! Noch ein Dango?",
+   "tags": [
+    "gierig",
+    "Anfänger"
+   ],
+   "win": "Yatta! Zeit für Dango!"
+  },
+  "kwame-jr": {
+   "desc": "Hat gerade gelernt, wie der Springer zieht. Jetzt zieht er in jeder Runde damit.",
+   "hello": "Das Pferdchen macht ein L!",
+   "kind": "Schulkind",
+   "lose": "Das Pferdchen muss schlafen.",
+   "tags": [
+    "Springerfan",
+    "ganz neu"
+   ],
+   "win": "Das Pferdchen gewinnt!"
+  },
+  "layla-amari": {
+   "desc": "Kämpft um jedes Feld, besonders um die, die sonst niemand haben will.",
+   "hello": "Jedes Feld zählt.",
+   "kind": "Aktivistin",
+   "lose": "Der Kampf geht weiter.",
+   "tags": [
+    "hartnäckig",
+    "Raum"
+   ],
+   "win": "Diesen Kampf haben wir gewonnen."
+  },
+  "leela": {
+   "desc": "Neuronales Netz mit dem Spielstil eines sehr starken Menschen. Lange Pläne, stille Opfer.",
+   "kind": "Engine · Policy-Netz",
+   "tags": [
+    "menschlich",
+    "positionell"
+   ]
+  },
+  "lena-ridge": {
+   "desc": "Klettert mit ihren Bauern Reihe für Reihe das Brett hinauf.",
+   "hello": "Einen Schritt nach dem anderen.",
+   "kind": "Wanderin",
+   "lose": "Heute gewinnt der Berg.",
+   "tags": [
+    "Bauernstürme",
+    "beständig"
+   ],
+   "win": "Gipfel erreicht!"
+  },
+  "leo-wander": {
+   "desc": "Führt seinen König im Mittelspiel spazieren. Das geht meistens gut. Oder?",
+   "hello": "Wer umherwandert, hat sich noch lange nicht verirrt.",
+   "kind": "Wandersmann",
+   "lose": "Okay, der Spaziergang war ein Fehler.",
+   "tags": [
+    "Königswanderungen",
+    "wild"
+   ],
+   "win": "Die Reise des Königs hat sich gelohnt."
+  },
+  "leonardo-arismendi": {
+   "desc": "Schreibt Backend-Code in Berlin und prüft jede Variante auf Fehler, bevor er die Uhr drückt.",
+   "hello": "Hallo, chamo! Bereit?",
+   "kind": "Softwareentwickler · Valencia → Berlin",
+   "lose": "Danke, pana. Gut gespielt.",
+   "tags": [
+    "präzise",
+    "methodisch"
+   ],
+   "win": "Kompiliert. ¡Chévere!"
+  },
+  "libby-torres": {
+   "desc": "Hält die Fackel hoch und das Zentrum fest. Jeder Abtausch, der ihren Figuren Freiheit lässt, ist willkommen.",
+   "hello": "Willkommen an Bord! Spielen wir.",
+   "kind": "Hafenführerin · USA",
+   "lose": "Gut gespielt. Die Fackel geht an dich.",
+   "tags": [
+    "zentral",
+    "beständig"
+   ],
+   "win": "Freiheit und Schachmatt für alle."
+  },
+  "lili-puppets": {
+   "desc": "Zieht hinter dem Brett die Fäden. Ihre Springer führen das Gespräch.",
+   "hello": "Die Vorstellung beginnt!",
+   "kind": "Puppenspielerin",
+   "lose": "Ein Knoten in den Fäden!",
+   "tags": [
+    "Springer",
+    "hinterlistig"
+   ],
+   "win": "Die Puppen verbeugen sich."
+  },
+  "luca": {
+   "desc": "Lässt seine Figuren durch schmale Kanäle gleiten, von denen du gar nicht wusstest, dass sie offen sind.",
+   "hello": "Benvenuti a bordo!",
+   "kind": "Gondoliere · Venedig",
+   "lose": "An der Kaimauer angestoßen.",
+   "tags": [
+    "geschmeidig",
+    "Linien"
+   ],
+   "win": "Che serenata!"
+  },
+  "lucas": {
+   "desc": "Zieht immer die Figur, die seinem Teddybären am nächsten steht. Immer.",
+   "hello": "Darf Teddy auch mitspielen?",
+   "kind": "kleiner Cousin",
+   "lose": "Teddy sagt, das war eine gute Partie.",
+   "tags": [
+    "zufällig",
+    "verschlafen"
+   ],
+   "win": "Teddy hat gewonnen!"
+  },
+  "lucho-pino": {
+   "desc": "Füllt auf dem Volksfest Empanadas de Pino. Auf dem Brett setzt er jedes Feld unter Druck, bevor er den Rand fest verschließt.",
+   "hello": "Frische, heiße Empanadas de Pino!",
+   "kind": "Empanadabäcker · Fiestas Patrias",
+   "lose": "Die Empanada ist verbrannt. ¡Bravo!",
+   "tags": [
+    "Druck",
+    "solide"
+   ],
+   "win": "Dicht verschlossen, compadre!"
+  },
+  "luci-a-mendes": {
+   "desc": "Ihre Vermutung ist, dass dein König schwach steht. Jetzt folgt der Versuch.",
+   "hello": "Prüfen wir mal eine Theorie.",
+   "kind": "Wissenschaftlerin",
+   "lose": "Zurück ins Labor.",
+   "tags": [
+    "Königsjagd",
+    "methodisch"
+   ],
+   "win": "Hypothese bestätigt."
+  },
+  "luisito-jonro-n": {
+   "desc": "Holt bei jedem Zug voll aus. Entweder Homerun oder Strikeout.",
+   "hello": "Los geht’s!",
+   "kind": "junger Baseballspieler · Venezuela",
+   "lose": "Drei Strikes. Noch mal!",
+   "tags": [
+    "alles oder nichts",
+    "Anfänger"
+   ],
+   "win": "¡Jonrón!"
+  },
+  "lukas-tor": {
+   "desc": "Effektives Pressing, gnadenlose Konter, wenig Aufhebens.",
+   "hello": "Anpfiff!",
+   "kind": "Fußballfan · Deutschland",
+   "lose": "Abpfiff. Gutes Spiel.",
+   "tags": [
+    "drängend",
+    "effizient"
+   ],
+   "win": "Tor!"
+  },
+  "luna-mochi": {
+   "desc": "Spielt mit deinen Figuren wie eine Katze mit einem Wollknäuel.",
+   "hello": "Mochi will auch mitspielen.",
+   "kind": "Katzenfreundin",
+   "lose": "Mochi hat meinen König umgeworfen. Gute Partie.",
+   "tags": [
+    "verspielt",
+    "trickreich"
+   ],
+   "win": "Mochi schnurrt zufrieden."
+  },
+  "luna-spin": {
+   "desc": "Ihre Züge gehen so nahtlos ineinander über wie die Songs im Nachtprogramm. Keine Sekunde Stille.",
+   "hello": "Du bist live in der Nachtshow!",
+   "kind": "Radio-DJ",
+   "lose": "Es rauscht in der Leitung.",
+   "tags": [
+    "Rhythmus",
+    "fließend"
+   ],
+   "win": "Das ist ein Hit!"
+  },
+  "luz-herrera": {
+   "desc": "Betrachtet jedes Feld so genau wie ein Blatt unter ihrer Lupe.",
+   "hello": "Schauen wir genauer hin.",
+   "kind": "Botanikerin",
+   "lose": "Hier fehlt noch ein bisschen Sonne.",
+   "tags": [
+    "aufmerksam",
+    "geduldig"
+   ],
+   "win": "Wächst und gedeiht."
+  },
+  "luz-marina": {
+   "desc": "Malt das Brett gelb, blau und rot. Ihre Figuren zieht sie dorthin, wo die Farbe am besten passt.",
+   "hello": "Machen wir das Brett bunt.",
+   "kind": "Malerin · Venezuela",
+   "lose": "Eine Skizze. Zum Meisterwerk fehlt noch was.",
+   "tags": [
+    "farbenfroh",
+    "chaotisch"
+   ],
+   "win": "¡Qué bello!"
+  },
+  "madame-noche": {
+   "desc": "Ihr Café öffnet um Mitternacht. Die Besten der Stadt kommen, um gegen sie zu verlieren.",
+   "hello": "Willkommen, Nachteule. Setz dich.",
+   "kind": "Nachtcafé-Besitzerin",
+   "lose": "Ah, eine echte Nachteule.",
+   "tags": [
+    "geheimnisvoll",
+    "meisterhaft"
+   ],
+   "win": "Die Nacht gewinnt immer."
+  },
+  "maestro-fe-lix": {
+   "desc": "Weist jeder Figur ihren Platz zu. Auf seiner Bühne geschieht nichts zufällig.",
+   "hello": "Noch einmal von vorn.",
+   "kind": "Theaterregisseur",
+   "lose": "Bravo! Du hast mir die Schau gestohlen.",
+   "tags": [
+    "Planung",
+    "präzise"
+   ],
+   "win": "Das war’s für heute."
+  },
+  "maeve-quinn": {
+   "desc": "Spielt gern gemütlich und vorsichtig. Zeitnot kann sie gar nicht leiden.",
+   "hello": "Der Tee ist fertig. Spielen wir.",
+   "kind": "Stubenhockerin",
+   "lose": "Da draußen ist’s mir zu kalt.",
+   "tags": [
+    "vorsichtig",
+    "gemütlich"
+   ],
+   "win": "Ein richtig gemütlicher Sieg."
+  },
+  "marco-calcio": {
+   "desc": "Dribbelt an deiner Abwehr vorbei und feiert jeden Schlagzug wie ein Tor.",
+   "hello": "Forza! Anpfiff!",
+   "kind": "Fußballspieler · Neapel",
+   "lose": "Rote Karte für mich.",
+   "tags": [
+    "Dribbling",
+    "feierfreudig"
+   ],
+   "win": "TOOOR!"
+  },
+  "marcus-moss": {
+   "desc": "Rochiert früh, tauscht im Zweifel ab und patzt selten zweimal hintereinander.",
+   "hello": "Erst solide spielen, dann glänzen.",
+   "kind": "verlässlich",
+   "lose": "Gut gespielt. Das war sauber.",
+   "tags": [
+    "frühe Rochade",
+    "solide"
+   ],
+   "win": "Langsam und sicher, wie versprochen."
+  },
+  "margot-easel": {
+   "desc": "Malt mit ihren Läufern lange diagonale Pinselstriche quer übers Brett.",
+   "hello": "Eine leere Leinwand. Fangen wir an.",
+   "kind": "Malerin",
+   "lose": "Zurück zum Skizzenbuch.",
+   "tags": [
+    "Läuferpaar",
+    "künstlerisch"
+   ],
+   "win": "Ein Meisterwerk!"
+  },
+  "mariela-flores": {
+   "desc": "Beißt zwischen den Zügen in ihre Arepa und spielt mit ganzem Herzen.",
+   "hello": "Auch eine Arepa? Nein? Mehr für mich.",
+   "kind": "Arepa-Fan · Venezuela",
+   "lose": "Ay, du hast mich erwischt. Noch eine Arepa.",
+   "tags": [
+    "mit Herz",
+    "Häppchen"
+   ],
+   "win": "¡Así es, mi amor!"
+  },
+  "marina-costa": {
+   "desc": "Erkennt Gefahren sofort und rettet Figuren, bevor sie untergehen.",
+   "hello": "Das Wasser immer im Blick.",
+   "kind": "Rettungsschwimmerin",
+   "lose": "Da kam ich nicht mehr ran.",
+   "tags": [
+    "Rettungsaktionen",
+    "wachsam"
+   ],
+   "win": "Gerettet!"
+  },
+  "marisol-atlas": {
+   "desc": "Plant ungewöhnliche Routen für ihre Springer. Jede Reise endet auf einem Vorposten.",
+   "hello": "Dafür hab ich eine Karte.",
+   "kind": "Entdeckerin",
+   "lose": "Da hab ich die Spur verloren.",
+   "tags": [
+    "Springerrouten",
+    "Vorposten"
+   ],
+   "win": "Das Kreuz markiert die Stelle!"
+  },
+  "master-weiss": {
+   "desc": "Schachmeister und Trainer im Ruhestand. Aus jeder Niederlage gegen ihn lernst du etwas.",
+   "hello": "Zeig mir, was du gelernt hast.",
+   "kind": "Schachtrainer",
+   "lose": "Ausgezeichnet. Du bist bereit für mehr.",
+   "tags": [
+    "vielseitig",
+    "Meister"
+   ],
+   "win": "Geh diese Partie heute Abend noch mal durch."
+  },
+  "mateo-cruz": {
+   "desc": "Lernt aus jeder Niederlage und erzählt dir genau, was er gelernt hat.",
+   "hello": "Bring mir heute etwas bei.",
+   "kind": "Schüler",
+   "lose": "Lektion gelernt. Danke.",
+   "tags": [
+    "lernbegierig",
+    "beständig"
+   ],
+   "win": "Das hab ich letztes Mal von dir gelernt!"
+  },
+  "mateo-pedal": {
+   "desc": "Lange Strecken, gleichmäßiger Tritt. Am langen Anstieg geht dir gegen ihn die Kraft aus.",
+   "hello": "Heute eine lange Tour?",
+   "kind": "Radfahrer",
+   "lose": "Platten. Gute Partie.",
+   "tags": [
+    "Ausdauer",
+    "beständig"
+   ],
+   "win": "Über den Gipfel!"
+  },
+  "matteo": {
+   "desc": "Sucht sich drei Pläne aus wie drei Kugeln Eis und versucht, alle gleichzeitig zu verputzen.",
+   "hello": "Ciao! Gehen wir danach Eis essen?",
+   "kind": "Eisfan · Rom",
+   "lose": "Mein Eis ist geschmolzen.",
+   "tags": [
+    "gierig",
+    "glücklich"
+   ],
+   "win": "Che bello!"
+  },
+  "maya-focus": {
+   "desc": "Verstummt, setzt ihre Kopfhörer auf und rechnet weiter als du.",
+   "hello": "Kopfhörer auf. Jetzt konzentrieren wir uns.",
+   "kind": "Designerin",
+   "lose": "Einen Zug lang nicht aufgepasst.",
+   "tags": [
+    "konzentriert",
+    "taktisch"
+   ],
+   "win": "Voll im Tunnel."
+  },
+  "mei-lin": {
+   "desc": "Sieht das Brett als Bild und spielt den Zug, der am schönsten aussieht.",
+   "hello": "Lass uns zusammen etwas malen.",
+   "kind": "Malerin",
+   "lose": "Schön, aber falsch. Dein Zug war besser.",
+   "tags": [
+    "schöne Züge",
+    "Opfer"
+   ],
+   "win": "Was für ein Bild!"
+  },
+  "mestre-tia-o": {
+   "desc": "Dirigiert zweihundert Trommler in der Bateria. Auch seine Figuren marschieren alle im Takt.",
+   "hello": "Segura o ritmo! Du bist dran.",
+   "kind": "Leiter der Bateria · Karneval",
+   "lose": "Paradinha … du hast mich erwischt. Valeu.",
+   "tags": [
+    "abgestimmt",
+    "angriffslustig"
+   ],
+   "win": "Die Bateria trifft jeden Schlag!"
+  },
+  "mi-a-canela": {
+   "desc": "Mía spielt, Canela bellt die Dame an. Beide lieben den Angriff.",
+   "hello": "Canela, sitz! Okay, du bist dran.",
+   "kind": "die Jüngste",
+   "lose": "Canela hat meinen Turm gefressen.",
+   "tags": [
+    "verspielt",
+    "Angriffe"
+   ],
+   "win": "¡Ganamos, Canela!"
+  },
+  "mila-the-mimic": {
+   "desc": "Spiegelt jeden deiner Züge, solange die Stellung es erlaubt.",
+   "hello": "Was du machst, mach ich nach.",
+   "kind": "Nachahmerin",
+   "lose": "Das konnte ich dir nicht nachmachen.",
+   "tags": [
+    "symmetrisch",
+    "eigenartig"
+   ],
+   "win": "Bis zum Sieg alles abgeguckt."
+  },
+  "milo-brew": {
+   "desc": "Schenkt dir eine perfekte Eröffnung ein, dann wird das Mittelspiel etwas schaumig.",
+   "hello": "Eine Eröffnung, extra heiß.",
+   "kind": "Barista",
+   "lose": "Verschüttet. Noch mal nachschenken?",
+   "tags": [
+    "gute Eröffnungen",
+    "wilde Mittelspiele"
+   ],
+   "win": "Einmal Sieg zum Mitnehmen!"
+  },
+  "mina-cho": {
+   "desc": "Spielt die Eröffnungen der Großmeister Zug für Zug aus Videos nach.",
+   "hello": "Dazu hab ich ein Video gesehen.",
+   "kind": "lernt mit Videos",
+   "lose": "Der Zug kam im Video nicht vor.",
+   "tags": [
+    "kopiert Eröffnungen",
+    "lerneifrig"
+   ],
+   "win": "Genau wie im Video!"
+  },
+  "minjun-yut": {
+   "desc": "Wirft unter lautem Rufen die Yut-Stäbe und zieht dann dahin, wo ihm sein Wurf Glück verspricht.",
+   "hello": "Saehae bok! Werfen wir!",
+   "kind": "Yutnori-Spieler · Seollal",
+   "lose": "Nur ein Do. Noch mal!",
+   "tags": [
+    "Glückspilz",
+    "zufällig"
+   ],
+   "win": "Yut! Mo! Ich gewinne!"
+  },
+  "mio-ink": {
+   "desc": "Zeichnet kräftige Linien quer übers Brett und füllt dann die Details aus.",
+   "hello": "Bereit zum Zeichnen.",
+   "kind": "Illustratorin · Japan",
+   "lose": "Verwischt.",
+   "tags": [
+    "kühn",
+    "kreativ"
+   ],
+   "win": "Die Tinte sitzt!"
+  },
+  "mo-clay": {
+   "desc": "Formt die Stellung langsam mit beiden Händen, bis sie von allein hält.",
+   "hello": "Lass uns etwas formen.",
+   "kind": "Töpfer",
+   "lose": "Im Ofen gesprungen.",
+   "tags": [
+    "gestalterisch",
+    "ruhig"
+   ],
+   "win": "Frisch aus dem Brennofen."
+  },
+  "molly-finch": {
+   "desc": "Mutig und vergesslich. Greift voller Elan an und vergisst dabei ihre hängenden Figuren.",
+   "hello": "Zum Angriff!",
+   "kind": "Schülerin",
+   "lose": "Ich hab meinen Turm vergessen. Schon wieder.",
+   "tags": [
+    "mutig",
+    "stellt Figuren ein"
+   ],
+   "win": "Angreifen klappt!"
+  },
+  "momoka-haru": {
+   "desc": "Sichert sich im Morgengrauen den besten Picknickplatz und verteidigt ihn mit einer fein säuberlich ausgebreiteten blauen Decke aus Bauern.",
+   "hello": "Hier ist schon besetzt! Komm, setz dich dazu.",
+   "kind": "Picknickplatzwächterin · Hanami",
+   "lose": "Du hast mir den Platz weggeschnappt. Omedetō!",
+   "tags": [
+    "defensiv",
+    "Gebiet"
+   ],
+   "win": "Der beste Platz im Park gehört mir!"
+  },
+  "mormor-birgitta": {
+   "desc": "Backt seit siebzig Jahren zu Lucia Safrangebäck. Mit derselben makellosen Technik rollt sie ihre Endspiele aus.",
+   "hello": "God jul, lilla vän. Setz dich.",
+   "kind": "Lussekatter-Bäckerin · Lucia & Jul",
+   "lose": "Oj! Schön gespielt, mein Schatz.",
+   "tags": [
+    "Endspiele",
+    "Technik"
+   ],
+   "win": "Genau nach Omas Rezept."
+  },
+  "mortimer-crowe": {
+   "desc": "Betreibt das gruseligste Spukhaus im Viertel. Hinter jedem stillen Zug schnappt eine Falle zu.",
+   "hello": "Willkommen … im Spukhaus.",
+   "kind": "Spukhausbesitzer · Halloween",
+   "lose": "Du bist entkommen. Unheimlich.",
+   "tags": [
+    "Fallen",
+    "trickreich"
+   ],
+   "win": "Buh! Damit hast du nicht gerechnet!"
+  },
+  "nadia-okoro": {
+   "desc": "Erforscht das Brett wie ein Korallenriff. Geduldig, sorgfältig, immer mit dem Notizbuch zur Hand.",
+   "hello": "Mal sehen, was hier so lebt.",
+   "kind": "Meeresbiologin",
+   "lose": "Notiert. Nächster Tauchgang.",
+   "tags": [
+    "geduldig",
+    "aufmerksam"
+   ],
+   "win": "Faszinierendes Ergebnis."
+  },
+  "nanaji-hariprasad": {
+   "desc": "Zermahlt zu Holi die Gewürze für Thandai auf einem Stein. Mit derselben kühlen Geduld zermürbt er deine Stellung.",
+   "hello": "Erst Thandai. Bewahr einen kühlen Kopf, beta.",
+   "kind": "Thandai-Opa · Holi",
+   "lose": "Wah! Holi ki shubhkamnayein!",
+   "tags": [
+    "hartnäckig",
+    "Endspiele"
+   ],
+   "win": "In aller Ruhe und schön kühl, wie Thandai."
+  },
+  "ned-nutmeg": {
+   "desc": "Jagt deine Dame mit seinen Bauern quer übers Brett.",
+   "hello": "Wo will sich deine Dame verstecken?",
+   "kind": "Kind",
+   "lose": "Deine Dame ist zu schnell.",
+   "tags": [
+    "Damenjagd",
+    "Anfänger"
+   ],
+   "win": "Hab sie!"
+  },
+  "nell-dough": {
+   "desc": "Fängt an zu arbeiten, wenn alle schlafen. Bis zum Morgen ist ihre Stellung aufgegangen.",
+   "hello": "Die Öfen sind warm.",
+   "kind": "Bäckerin in der Nachtschicht",
+   "lose": "Der Teig ist nicht aufgegangen.",
+   "tags": [
+    "langsamer Aufbau",
+    "herzlich"
+   ],
+   "win": "Frisch aus dem Ofen."
+  },
+  "nia-sugar": {
+   "desc": "Nimmt jeden angebotenen Bauern, als gäbe es gratis Kekse.",
+   "hello": "Frisch aus dem Ofen!",
+   "kind": "Bäckerin",
+   "lose": "Die Kekse sind verbrannt. Gute Partie.",
+   "tags": [
+    "gierig",
+    "lieb"
+   ],
+   "win": "Ein süßer Sieg."
+  },
+  "nidia": {
+   "desc": "Ordnet ihre Figuren wie die Stofflagen einer Mola an. Farbe auf Farbe, bis das Muster sichtbar wird.",
+   "hello": "Jede Schicht zählt.",
+   "kind": "Mola-Künstlerin · Guna Yala",
+   "lose": "Dein Muster ist wunderschön.",
+   "tags": [
+    "vielschichtig",
+    "geduldig"
+   ],
+   "win": "Die Mola ist fertig."
+  },
+  "noah-script": {
+   "desc": "Geht seine Checkliste durch. Schachgebote, Schlagzüge, Drohungen. Meistens denkt er an alle drei.",
+   "hello": "Prüfe Schachgebote, Schlagzüge, Drohungen …",
+   "kind": "Programmierschüler",
+   "lose": "Da war ein Fehler im Code.",
+   "tags": [
+    "Checkliste",
+    "methodisch"
+   ],
+   "win": "Alle Tests bestanden."
+  },
+  "noura-henna": {
+   "desc": "Malt am Vorabend des Festes Hennamuster und verwebt ihre Figuren zu feinen, engmaschigen Netzen.",
+   "hello": "Halt still, das Henna trocknet noch.",
+   "kind": "Hennakünstlerin · Fest des Fastenbrechens",
+   "lose": "Mein Henna ist verwischt. Mabrook!",
+   "tags": [
+    "Muster",
+    "verbunden"
+   ],
+   "win": "Maschallah, ein perfektes Muster."
+  },
+  "nurse-jamie": {
+   "desc": "Verarztet jede Schwäche, sobald sie auftaucht. Kaum zu verwunden.",
+   "hello": "Wir sorgen dafür, dass alle gesund bleiben.",
+   "kind": "Pflegefachkraft",
+   "lose": "Das muss genäht werden.",
+   "tags": [
+    "solide",
+    "bedacht"
+   ],
+   "win": "Kerngesund!"
+  },
+  "olaf-glass": {
+   "desc": "Arbeitet flink, solange die Stellung heiß ist, und formt sie, bevor sie abkühlt.",
+   "hello": "Ran ans Werk, solange es heiß ist!",
+   "kind": "Glasbläser",
+   "lose": "Zu schnell abgekühlt.",
+   "tags": [
+    "Initiative",
+    "kühn"
+   ],
+   "win": "Was für ein schönes Glas."
+  },
+  "old-ishmael": {
+   "desc": "Blickt seit fünfzig Jahren aufs Meer. Sieht deinen Plan schon aus vielen Meilen Entfernung kommen.",
+   "hello": "Das Leuchtfeuer brennt. Setz dich.",
+   "kind": "Leuchtturmwärter",
+   "lose": "Du bist ein guter Kapitän.",
+   "tags": [
+    "Weitsicht",
+    "Endspiele"
+   ],
+   "win": "Vom Turm aus hab ich’s kommen sehen."
+  },
+  "old-tom": {
+   "desc": "Vierzig Jahre Schach im Park. Kennt jeden Trick, mit dem du es versuchen wirst.",
+   "hello": "Setz dich, setz dich. Ein Fünfer pro Partie?",
+   "kind": "Schachprofi im Park",
+   "lose": "He. Hab lange nicht mehr verloren.",
+   "tags": [
+    "Blitztricks",
+    "Erfahrung"
+   ],
+   "win": "Behalt dein Geld. Lern was draus."
+  },
+  "olive-hayes": {
+   "desc": "Lässt ihre Bauern zu einer langen Kette heranwachsen und vergisst dabei ihren König.",
+   "hello": "Früh auf den Beinen und bereit zum Spielen.",
+   "kind": "Landwirtin",
+   "lose": "Den König hab ich schon wieder vergessen, oder?",
+   "tags": [
+    "Bauernketten",
+    "offener König"
+   ],
+   "win": "Heute war die Ernte gut."
+  },
+  "ollie-peak": {
+   "desc": "Erkundet jeden Winkel des Bretts. Besonders gern zieht er an den Rand.",
+   "hello": "Was gibt’s da auf der a-Linie?",
+   "kind": "Pfadfinder",
+   "lose": "Ich hätte im Zentrum bleiben sollen.",
+   "tags": [
+    "Randspringer",
+    "neugierig"
+   ],
+   "win": "Entdeckerlust zahlt sich aus!"
+  },
+  "oriana-castillo": {
+   "desc": "Trotzt der Hitze von Maracaibo mit Eiskaffee und spielt im Bus nach Hause Blitzschach. Ihren Maracucho-Akzent trägt sie mit Stolz.",
+   "hello": "¡Épale, pana! Eine schnelle Partie?",
+   "kind": "Marketingassistentin · Maracaibo",
+   "lose": "Ay, chamo, das tat weh. Gute Partie.",
+   "tags": [
+    "Blitz",
+    "hellwach"
+   ],
+   "win": "Chévere! Der Sieg gehört mir!"
+  },
+  "oscar-penn": {
+   "desc": "Löst den ganzen Tag Aufgaben und sieht auch mal Kombinationen, die gar nicht aufgehen.",
+   "hello": "Irgendwo steckt hier eine Aufgabe.",
+   "kind": "Aufgabenfan",
+   "lose": "Die Kombination hatte eine Lücke.",
+   "tags": [
+    "Kombinationen",
+    "optimistisch"
+   ],
+   "win": "Aufgabe gelöst!"
+  },
+  "owen-shutter": {
+   "desc": "Schaut sich seine Lieblingspatzer in Zeitlupe an.",
+   "hello": "Licht, Kamera, e4!",
+   "kind": "Filmstudent",
+   "lose": "Schnitt! Zweiter Versuch?",
+   "tags": [
+    "Patzer",
+    "filmreif"
+   ],
+   "win": "Und abgedreht!"
+  },
+  "paloma-sol": {
+   "desc": "Reist mit leichtem Gepäck. Tauscht früh Figuren ab und fährt direkt ins Endspiel.",
+   "hello": "Leichtes Gepäck, leichtes Spiel.",
+   "kind": "Reisende",
+   "lose": "Anschluss verpasst.",
+   "tags": [
+    "vereinfacht",
+    "Endspiele"
+   ],
+   "win": "Pünktlich angekommen."
+  },
+  "papa-andre-s": {
+   "desc": "Spielt mit einer Hand und hält im anderen Arm das Baby. Erstaunlich gelassen.",
+   "hello": "Pst, das Baby schläft. Du bist dran.",
+   "kind": "frischgebackener Papa",
+   "lose": "Gute Partie. Zeit zum Wickeln.",
+   "tags": [
+    "ruhig",
+    "praktisch"
+   ],
+   "win": "Papa gewinnt!"
+  },
+  "paquito-calaca": {
+   "desc": "Verziert Zuckerschädel mit viel zu viel Zuckerguss und überzieht das Brett mit bunten, wilden Angriffen.",
+   "hello": "¡Mira mi calaverita! Spielen wir.",
+   "kind": "Zuckerschädelkünstler · Tag der Toten",
+   "lose": "Ay, mein Zuckerschädel ist geschmolzen.",
+   "tags": [
+    "farbenfroh",
+    "leichtsinnig"
+   ],
+   "win": "¡Qué padre! Ich hab gewonnen!"
+  },
+  "paz-calma": {
+   "desc": "Starke Körpermitte, stabiles Zentrum. Jede Bewegung fließt.",
+   "hello": "Einatmen. Du bist am Zug.",
+   "kind": "Pilateslehrerin",
+   "lose": "Ausatmen. Gut gespielt.",
+   "tags": [
+    "ausgewogen",
+    "ruhig"
+   ],
+   "win": "Wunderbar kontrolliert."
+  },
+  "pepe-payaso": {
+   "desc": "Jongliert mit drei Plänen gleichzeitig und lässt mindestens zwei davon fallen.",
+   "hello": "Tröt, tröt! Spielen wir!",
+   "kind": "Clown",
+   "lose": "Hoppla! Die Torte hat mich erwischt.",
+   "tags": [
+    "chaotisch",
+    "witzig"
+   ],
+   "win": "Tada!"
+  },
+  "per-olof-sill": {
+   "desc": "Stimmt an der langen Tafel jedes Trinklied an und schlägt genau im Takt der letzten Zeile zu.",
+   "hello": "Helan går! Du bist dran.",
+   "kind": "Trinkliedsänger · Mittsommer",
+   "lose": "Text vergessen. Skål auf dich!",
+   "tags": [
+    "Tempo",
+    "scharf"
+   ],
+   "win": "Sjung hopp faderallan lej!"
+  },
+  "peyton-spirit": {
+   "desc": "Feuert ihre Bauern bei jedem Vorstoß mit einem hohen Beinschwung und wehenden Pompons an.",
+   "hello": "Gib mir ein S! Gib mir ein C-H-A-C-H!",
+   "kind": "Cheerleading-Kapitänin · USA",
+   "lose": "Tolle Partie! Zwei, vier, sechs, acht!",
+   "tags": [
+    "temperamentvoll",
+    "Bauernstürme"
+   ],
+   "win": "Los, Team! Juhu!"
+  },
+  "pip-pawnworth": {
+   "desc": "Schiebt jeden Bauern gleich zwei Felder vor. Das fühlt sich schneller an.",
+   "hello": "Bin ich dran? Bin ich jetzt dran?",
+   "kind": "eifriger Anfänger",
+   "lose": "Okay, jetzt seh ich’s. Revanche!",
+   "tags": [
+    "Bauernvorstöße",
+    "eifrig"
+   ],
+   "win": "Moment, ich hab gewonnen? Spielen wir noch mal?"
+  },
+  "pip-volta": {
+   "desc": "Jeder Zug ist ein Experiment. Die meisten schäumen über.",
+   "hello": "Schutzbrille auf! Wir experimentieren.",
+   "kind": "Nachwuchsforscher",
+   "lose": "Kawumm. Zurück ins Labor.",
+   "tags": [
+    "Experimente",
+    "unordentlich"
+   ],
+   "win": "Es klappt! Es klappt wirklich!"
+  },
+  "pixel": {
+   "desc": "Rast durch die Eröffnung und spielt das Mittelspiel wie einen Kampf gegen den Endgegner.",
+   "hello": "Spieler zwei ist beigetreten.",
+   "kind": "Gamer",
+   "lose": "Game over. Münze einwerfen?",
+   "tags": [
+    "schnell",
+    "aggressiv"
+   ],
+   "win": "Level geschafft!"
+  },
+  "poppy-lane": {
+   "desc": "Liebt die Rochade so sehr, dass sie schon versucht hat, zweimal zu rochieren.",
+   "hello": "Mein König wohnt in einer Burg!",
+   "kind": "Kind",
+   "lose": "Du hast meine Burg umgeworfen!",
+   "tags": [
+    "Rochade",
+    "ganz neu"
+   ],
+   "win": "Die Burg hat gehalten!"
+  },
+  "prakash-mithai": {
+   "desc": "Betreibt den beliebtesten Süßwarenladen im Basar. Tauscht Figuren mit demselben Charme, mit dem er Ladoos einpackt.",
+   "hello": "Nimm erst ein Ladoo, dann spielen wir.",
+   "kind": "Süßwarenhändler · Diwali",
+   "lose": "Shabash! Dafür bekommst du ein Barfi.",
+   "tags": [
+    "Abtausch",
+    "praktisch"
+   ],
+   "win": "Ein süßer Sieg, beta!"
+  },
+  "priya-pages": {
+   "desc": "Studiert deinen letzten Zug lange und findet meistens die richtige Antwort.",
+   "hello": "Lass mich darüber nachdenken …",
+   "kind": "Schülerin",
+   "lose": "Ich hätte länger lernen müssen.",
+   "tags": [
+    "bedacht",
+    "bedächtig"
+   ],
+   "win": "Die Antwort lag die ganze Zeit vor mir."
+  },
+  "priya-solder": {
+   "desc": "Verdrahtet ihre Figuren wie einen Schaltkreis. Selbst wenn du eine Leitung kappst, läuft der Rest weiter.",
+   "hello": "Strom an.",
+   "kind": "Elektronikbastlerin",
+   "lose": "Kurzschluss. Gut gemacht.",
+   "tags": [
+    "verbunden",
+    "Taktik"
+   ],
+   "win": "Stromkreis geschlossen!"
+  },
+  "profe-ana": {
+   "desc": "Ideen, Planung, Disziplin und Freiheit. In einer einzigen Partie bringt sie dir alle vier bei.",
+   "hello": "Erst die Ideen, dann der Plan.",
+   "kind": "Lehrerin · Venezuela",
+   "lose": "¡Libertad! Du hast frei aufgespielt.",
+   "tags": [
+    "Pläne",
+    "Disziplin"
+   ],
+   "win": "Disziplin zahlt sich aus."
+  },
+  "professor-albrecht": {
+   "desc": "Sieht das ganze Brett als eine einzige schöne Gleichung und löst sie.",
+   "hello": "Alles ist relativ. Du bist am Zug.",
+   "kind": "Physiker",
+   "lose": "Faszinierend. Du hast ein neues Gesetz entdeckt.",
+   "tags": [
+    "tiefgründig",
+    "Endspiele"
+   ],
+   "win": "Elegant. Einfach elegant."
+  },
+  "professor-fizz": {
+   "desc": "Experimentiert mit seltsamen Nebenvarianten, nur um zu sehen, was reagiert.",
+   "hello": "Mischen wir etwas Explosives zusammen.",
+   "kind": "Chemiker",
+   "lose": "Kawumm. Zurück zu den Notizen.",
+   "tags": [
+    "Experimente",
+    "scharf"
+   ],
+   "win": "Reaktion geglückt!"
+  },
+  "professor-idris": {
+   "desc": "Hält dir mit jedem Zug eine Vorlesung. Leider hat er damit auch noch recht.",
+   "hello": "Heute sprechen wir über schwache Felder.",
+   "kind": "Professor",
+   "lose": "Du hast dem Professor etwas beigebracht.",
+   "tags": [
+    "positionell",
+    "tiefgründig"
+   ],
+   "win": "Die Vorlesung ist beendet."
+  },
+  "professore-enzo": {
+   "desc": "Ein Espresso, eine Zeitung und ein vernichtendes Endspiel. Jeden Morgen seit 1974.",
+   "hello": "Un caffè? Dann Schach.",
+   "kind": "Café-Schachspieler · Turin",
+   "lose": "Bravissimo. Du kannst wirklich spielen.",
+   "tags": [
+    "Endspiele",
+    "klassisch"
+   ],
+   "win": "Elementare."
+  },
+  "rafa-a-vila": {
+   "desc": "Führt dich auf den El Ávila und unterwegs durch eine lange Manövrierpartie.",
+   "hello": "Der Ávila ist heute wunderschön.",
+   "kind": "Bergführer · Venezuela",
+   "lose": "Vom Weg abgekommen. Gute Partie.",
+   "tags": [
+    "Manövrieren",
+    "beständig"
+   ],
+   "win": "Oben auf dem Berg!"
+  },
+  "rafael-lima": {
+   "desc": "Kontert wie ein Stürmer. Erst abwarten, dann lossprinten.",
+   "hello": "Anpfiff!",
+   "kind": "Fußballfan",
+   "lose": "Abpfiff. Gutes Spiel.",
+   "tags": [
+    "Gegenangriff",
+    "schnell"
+   ],
+   "win": "TOOOR!"
+  },
+  "rainha-dandara": {
+   "desc": "Trägt die Fahne der Sambaschule durchs Sambódromo und dreht sich mit vollendeter Anmut durch jede Stellung.",
+   "hello": "Boa noite, Sambódromo!",
+   "kind": "Fahnenträgerin · Karneval",
+   "lose": "Que beleza! Zehn Punkte für dich.",
+   "tags": [
+    "elegant",
+    "präzise"
+   ],
+   "win": "Nota dez, meu bem!"
+  },
+  "random": {
+   "desc": "Wählt zufällig einen legalen Zug. Ideal, um in Ruhe eine neue Eröffnungsvariante auszuprobieren.",
+   "kind": "Engine · zum Aufwärmen",
+   "tags": [
+    "Aufwärmen",
+    "harmlos"
+   ]
+  },
+  "ranger-raj": {
+   "desc": "Patrouilliert im Zentrum und verpasst jeder Figur, die vom Weg abkommt, einen Strafzettel.",
+   "hello": "Bleib auf den markierten Wegen.",
+   "kind": "Parkranger",
+   "lose": "Du bist an meiner Streife vorbeigeschlüpft.",
+   "tags": [
+    "Zentrumskontrolle",
+    "standfest"
+   ],
+   "win": "Im Park herrscht wieder Ordnung."
+  },
+  "ravi-grand": {
+   "desc": "Lässt deine Figuren verschwinden. Schau dir seinen letzten Zug genau an.",
+   "hello": "Such dir eine Figur aus. Egal welche.",
+   "kind": "Zauberer",
+   "lose": "Du hast den Trick durchschaut!",
+   "tags": [
+    "Tricks",
+    "Taktik"
+   ],
+   "win": "Und für meinen letzten Trick …"
+  },
+  "ray-mendoza": {
+   "desc": "Kennt um drei Uhr morgens jede Abkürzung in der Stadt. Bringt deinen König auf dem schnellsten Weg nach Hause.",
+   "hello": "Wohin soll’s gehen?",
+   "kind": "Taxifahrer",
+   "lose": "Falsche Ausfahrt genommen.",
+   "tags": [
+    "Abkürzungen",
+    "praktisch"
+   ],
+   "win": "Wir sind da."
+  },
+  "remy-static": {
+   "desc": "Hat sich beim Bullet angewöhnt, erst zu ziehen und dann nachzudenken.",
+   "hello": "Noch eine schnelle Partie vor dem Schlafen?",
+   "kind": "Nachtstreamer",
+   "lose": "Okay, vielleicht doch erst denken.",
+   "tags": [
+    "impulsiv",
+    "flink"
+   ],
+   "win": "Einfach. Weiter."
+  },
+  "ren-ono": {
+   "desc": "Streift mit der Kamera durch Tokio. Auf dem Brett ist er genauso unterwegs.",
+   "hello": "Bitte lächeln!",
+   "kind": "Straßenfotograf · Japan",
+   "lose": "Unscharf. Noch mal!",
+   "tags": [
+    "wandert",
+    "neugierig"
+   ],
+   "win": "Perfekter Schnappschuss!"
+  },
+  "rescue-rory": {
+   "desc": "Bewacht die ganze Partie über seinen König und rettet Figuren aus der Gefahr.",
+   "hello": "Sicherheit geht vor. Immer.",
+   "kind": "Rettungsschwimmer",
+   "lose": "Die konnte ich nicht mehr retten.",
+   "tags": [
+    "defensiv",
+    "Königssicherheit"
+   ],
+   "win": "Alle sind sicher zu Hause angekommen."
+  },
+  "rico-cool": {
+   "desc": "Zu cool zum Rechnen. Spielt nach Gefühl.",
+   "hello": "Kein Stress, nur Schach.",
+   "kind": "tiefenentspannt",
+   "lose": "Heute hat das Gefühl getäuscht.",
+   "tags": [
+    "Stimmung",
+    "locker"
+   ],
+   "win": "Mein Gefühl lag richtig."
+  },
+  "rina-flash": {
+   "desc": "Drückt schnell ab und prüft die Züge später. Manchmal zu spät.",
+   "hello": "Schnell! Gleich ändert sich das Licht.",
+   "kind": "Fotografin",
+   "lose": "Das war überbelichtet.",
+   "tags": [
+    "schnell",
+    "riskant"
+   ],
+   "win": "Perfekte Aufnahme."
+  },
+  "rocco-laughs": {
+   "desc": "Erzählt bei jedem Zug einen Witz. Die Pointe ist meistens eine Gabel.",
+   "hello": "Kennst du den mit dem Läufer?",
+   "kind": "Komiker",
+   "lose": "Schwieriges Publikum heute Abend.",
+   "tags": [
+    "Gabeln",
+    "gesprächig"
+   ],
+   "win": "Und da ist die Pointe!"
+  },
+  "roci-o-punch": {
+   "desc": "Bearbeitet deine schwachen Bauern mit kurzen Schlägen und setzt mit einer Kombination den Schlusspunkt.",
+   "hello": "Deckung hoch!",
+   "kind": "Boxerin",
+   "lose": "Diese Runde geht an dich.",
+   "tags": [
+    "Kombinationen",
+    "aggressiv"
+   ],
+   "win": "K. o.!"
+  },
+  "rosa-gears": {
+   "desc": "Jedes Rädchen sitzt am richtigen Platz. Ihre Endspiele laufen wie ein Uhrwerk.",
+   "hello": "Tick, tack. Los geht’s.",
+   "kind": "Uhrmacherin",
+   "lose": "Du hattest das bessere Timing.",
+   "tags": [
+    "Endspiele",
+    "akribisch"
+   ],
+   "win": "Wie ein Uhrwerk."
+  },
+  "rosa-pe-rez": {
+   "desc": "Füllt ihre Stellung wie eine Reina Pepiada. Alles kommt in die Mitte.",
+   "hello": "Hunger? Hier, nimm einen Bauern.",
+   "kind": "Köchin · Venezuela",
+   "lose": "Nächstes Mal koche ich besser.",
+   "tags": [
+    "Zentrum",
+    "großzügig"
+   ],
+   "win": "¡Bien resuelto!"
+  },
+  "rosie-reed": {
+   "desc": "Hat drei Eröffnungsbücher gelesen und sich von jedem etwa die Hälfte gemerkt.",
+   "hello": "Im ersten Kapitel geht’s um die Eröffnung.",
+   "kind": "Leseratte",
+   "lose": "Das stand in keinem Kapitel.",
+   "tags": [
+    "Eröffnungen",
+    "Theorie"
+   ],
+   "win": "Genau wie im Buch."
+  },
+  "rube-n-casco": {
+   "desc": "Sprüht kühne Ideen übers Brett. Wild, bunt und kaum zu übersehen.",
+   "hello": "Malen wir was!",
+   "kind": "Straßenkünstler · Casco Viejo",
+   "lose": "Die Farbe ist alle.",
+   "tags": [
+    "kühn",
+    "kreativ"
+   ],
+   "win": "Ein Meisterwerk!"
+  },
+  "ruby-tune": {
+   "desc": "Summt beim Nachdenken. Kurz vor einer Kombination verstummt sie.",
+   "hello": "La la la … du bist dran.",
+   "kind": "Musikstudentin",
+   "lose": "Da hab ich einen Ton verfehlt.",
+   "tags": [
+    "Taktik",
+    "musikalisch"
+   ],
+   "win": "Und jetzt … das große Finale!"
+  },
+  "sage-rivers": {
+   "desc": "Spielt die Züge, die schön klingen. Ob sie auch funktionieren, ist eine andere Frage.",
+   "hello": "Eine Partie ist ein Gedicht in vierundsechzig Feldern.",
+   "kind": "Dichter",
+   "lose": "Eine tragische Strophe.",
+   "tags": [
+    "romantisch",
+    "kreativ"
+   ],
+   "win": "Und so endet der Vers."
+  },
+  "saif-eidiya": {
+   "desc": "Sammelt bei jedem Onkel das Festgeld ein und gibt seine Figuren genauso schnell aus wie seine Münzen.",
+   "hello": "Eid Mubarak! Hast du Eidiya für mich?",
+   "kind": "Festgeldsammler · Fest des Fastenbrechens",
+   "lose": "Mabrook! Noch mal?",
+   "tags": [
+    "großzügig",
+    "Anfänger"
+   ],
+   "win": "Yalla! Das schönste Fest überhaupt!"
+  },
+  "sakura-ito": {
+   "desc": "Jeder Zug ist so bedacht wie bei einer Teezeremonie. Keine Geste zu viel.",
+   "hello": "Erst Tee, dann Schach.",
+   "kind": "Teemeisterin · Japan",
+   "lose": "Eine seltene und wunderschöne Partie.",
+   "tags": [
+    "überlegt",
+    "ruhig"
+   ],
+   "win": "Ichigo ichie."
+  },
+  "sam-biscuit": {
+   "desc": "Sam spielt, Biscuit führt die Aufsicht. Lange Endspiele mögen beide nicht.",
+   "hello": "Biscuit wünscht dir Glück!",
+   "kind": "Gassigeher",
+   "lose": "Biscuit ist jedenfalls stolz auf dich.",
+   "tags": [
+    "kurze Partien",
+    "abgelenkt"
+   ],
+   "win": "Biscuit, wir haben’s geschafft!"
+  },
+  "sammy-stripes": {
+   "desc": "Zeigt schon im ersten Zug auf deinen König und schwenkt bei jedem Schlag die Fahne. Egal, wer gewinnt.",
+   "hello": "Genau DU sollst gegen mich spielen!",
+   "kind": "Kind beim Festumzug · USA",
+   "lose": "Ach, schade. Revanche, Leute?",
+   "tags": [
+    "laut",
+    "Anfänger"
+   ],
+   "win": "Hurra! Heute Abend gibt’s Feuerwerk!"
+  },
+  "sasha-print": {
+   "desc": "Druckt ihre Figuren Schicht für Schicht. Langsamer Start, solides Ende.",
+   "hello": "Druck läuft … fast fertig.",
+   "kind": "3D-Druck-Fan",
+   "lose": "Fehldruck. Noch mal.",
+   "tags": [
+    "vielschichtig",
+    "solide"
+   ],
+   "win": "Druck abgeschlossen!"
+  },
+  "selene-silk": {
+   "desc": "Balanciert auf Messers Schneide und fällt erstaunlicherweise nie herunter.",
+   "hello": "Pass auf!",
+   "kind": "Akrobatin",
+   "lose": "Die Stange verfehlt.",
+   "tags": [
+    "scharf",
+    "gewagt"
+   ],
+   "win": "Und die Landung steht!"
+  },
+  "seoyeon-yeon": {
+   "desc": "Lässt ihren Drachen über dem zugefrorenen Fluss steigen. Ihre Läufer und die Dame fliegen über offene Diagonalen.",
+   "hello": "Saehae bok! Schau, wie mein Drache fliegt!",
+   "kind": "Drachenfliegerin · Seollal",
+   "lose": "Die Drachenschnur ist gerissen. Stark!",
+   "tags": [
+    "Läufer",
+    "luftig"
+   ],
+   "win": "Höher, höher, über deinen König hinweg!"
+  },
+  "sepp-huber": {
+   "desc": "Gebaut wie die Alpen. Kommt langsam in Bewegung und ist durch nichts umzuschubsen.",
+   "hello": "Servus!",
+   "kind": "Bergbauer · Bayern",
+   "lose": "Respekt.",
+   "tags": [
+    "solide",
+    "stur"
+   ],
+   "win": "Passt scho."
+  },
+  "sf11": {
+   "desc": "Die Version vor Einführung neuronaler Netze. Sehr aufs Material bedacht, taktisch brutal, positionell zu schlagen.",
+   "kind": "Engine · Version von 2019",
+   "tags": [
+    "klassische Bewertung",
+    "taktisch"
+   ]
+  },
+  "sf18": {
+   "desc": "Aktuelle Version mit begrenzter Spielstärke. Hier kannst du deine Stärke ohne Bot-Persönlichkeit oder Kommentare testen.",
+   "kind": "Engine · mit Spielstärkebegrenzung",
+   "tags": [
+    "Referenz",
+    "kein Chat"
+   ]
+  },
+  "signora-lucia": {
+   "desc": "Rollt ihre langfristigen Pläne geduldig von Hand aus. In ihrer Küche gibt es keine Abkürzungen.",
+   "hello": "Mangia, dann spielen wir.",
+   "kind": "Pastamacherin · Bologna",
+   "lose": "Brava, bambina, brava.",
+   "tags": [
+    "geduldig",
+    "Technik"
+   ],
+   "win": "Al dente!"
+  },
+  "simo-n-cuatro": {
+   "desc": "Spielt im Rhythmus des Joropo. Schnell, schnell, dann ein überraschender Schnörkel.",
+   "hello": "Ich stimme noch kurz meine Cuatro.",
+   "kind": "Cuatro-Spieler · Venezuela",
+   "lose": "Du hast das schönere Lied gespielt.",
+   "tags": [
+    "Rhythmus",
+    "mit Schwung"
+   ],
+   "win": "¡Qué sabroso!"
+  },
+  "simone-vale": {
+   "desc": "Entscheidet schnell und zweifelt nie an einem guten Tausch.",
+   "hello": "Ich hab zehn Minuten. Nutzen wir sie.",
+   "kind": "Führungskraft",
+   "lose": "Wer gut verhandelt, verdient Respekt.",
+   "tags": [
+    "Abtausch",
+    "entschlossen"
+   ],
+   "win": "Geschäft abgeschlossen."
+  },
+  "sixten-groda": {
+   "desc": "Hüpft wie ein kleiner Frosch um den Mittsommerbaum und lässt seine Figuren kreuz und quer übers Brett springen.",
+   "hello": "Små grodorna! Auf geht’s, hüpfen!",
+   "kind": "Froschtänzer · Mittsommer",
+   "lose": "Plumps. Zurück in den Teich!",
+   "tags": [
+    "nervös",
+    "Anfänger"
+   ],
+   "win": "Quak, quak! Ich hab gewonnen!"
+  },
+  "sofia-reyes": {
+   "desc": "Bereitet sich vor der Partie auf deine Lieblingseröffnung vor. Unheimlich.",
+   "hello": "Ich hab mir deine Partien angesehen …",
+   "kind": "Analystin",
+   "lose": "Du hast mich überrascht. Das gefällt mir.",
+   "tags": [
+    "Vorbereitung",
+    "Theorie"
+   ],
+   "win": "Vorbereitung zahlt sich aus."
+  },
+  "sora-tanaka": {
+   "desc": "Rechnet jeden Abtausch durch. Wenn die Zahlen dafür sprechen, tauscht er.",
+   "hello": "Ich rechne das mal durch.",
+   "kind": "Datenanalyst",
+   "lose": "Ein Ausreißer. Interessant.",
+   "tags": [
+    "zählt nach",
+    "Abtausch"
+   ],
+   "win": "Das Modell hatte recht."
+  },
+  "stella-shade": {
+   "desc": "Spielt kühl, zeigt keine Regung und verrät nie ihren Plan.",
+   "hello": "Wollen wir?",
+   "kind": "Jetsetterin",
+   "lose": "Hm. Beeindruckend.",
+   "tags": [
+    "Pokerface",
+    "trickreich"
+   ],
+   "win": "Natürlich."
+  },
+  "sunny-park": {
+   "desc": "Jede Stellung ist großartig, selbst eine verlorene.",
+   "hello": "Heute ist ein Tag zum Gewinnen!",
+   "kind": "optimistisch",
+   "lose": "Immer noch ein toller Tag. Gut gespielt!",
+   "tags": [
+    "Optimismus",
+    "ganz neu"
+   ],
+   "win": "Hab ich’s doch gesagt! Heute wird gewonnen!"
+  },
+  "tasha-wells": {
+   "desc": "Mag geschlossene Stellungen und symmetrische Bauernstrukturen. Mit einem Remis ist sie sehr zufrieden.",
+   "hello": "Halten wir Ordnung.",
+   "kind": "Künstlerin",
+   "lose": "Du hast den Riss gefunden.",
+   "tags": [
+    "geschlossene Stellungen",
+    "remisträchtig"
+   ],
+   "win": "Alles schön ordentlich."
+  },
+  "tempo-tarik": {
+   "desc": "Zieht in weniger als zwei Sekunden und bestraft jeden Zeitverlust in deiner Entwicklung.",
+   "hello": "Dritter Espresso. Spielen wir.",
+   "kind": "Schnellspieler",
+   "lose": "Okay, du warst schneller.",
+   "tags": [
+    "schnell",
+    "Entwicklung"
+   ],
+   "win": "Zu langsam!"
+  },
+  "thai-s-frevo": {
+   "desc": "Tanzt mit einem kleinen Schirm Frevo durch Olinda und balanciert wilde Kombinationen auf einem Fuß.",
+   "hello": "Olinda ruft! Tanzen wir Frevo!",
+   "kind": "Frevo-Tänzerin · Karneval",
+   "lose": "Mein Schirm ist runtergefallen. Valeu!",
+   "tags": [
+    "Taktik",
+    "Balance"
+   ],
+   "win": "Frevo bis zum Sonnenaufgang, querido!"
+  },
+  "the-archivist": {
+   "desc": "Kennt jede Hauptvariante zwanzig Züge tief. Danach spielt er wie ein starker Vereinsspieler.",
+   "hello": "Diese Eröffnung habe ich katalogisiert.",
+   "kind": "Bücherwurm",
+   "lose": "Ein neuer Eintrag fürs Archiv.",
+   "tags": [
+    "tiefe Theorie",
+    "keine Überraschungen"
+   ],
+   "win": "Unter „Siege“ abgelegt."
+  },
+  "theo-bones": {
+   "desc": "Gräbt alte Eröffnungen aus, die heute niemand mehr spielt, und klopft den Staub ab.",
+   "hello": "Ein Fossil der Eröffnungstheorie!",
+   "kind": "Paläontologe",
+   "lose": "Ausgestorben wie die Dinosaurier.",
+   "tags": [
+    "alte Varianten",
+    "neugierig"
+   ],
+   "win": "Ausgegraben!"
+  },
+  "ti-a-carmen": {
+   "desc": "Füttert dich mit Tequeños und nimmt dir dann alle Figuren ab. Mit Liebe.",
+   "hello": "¿Un tequeñito? Dann spielen wir.",
+   "kind": "die lustige Tante",
+   "lose": "Ay, du hast deine Tía besiegt!",
+   "tags": [
+    "großzügig",
+    "trickreich"
+   ],
+   "win": "¡Eso es, mi amor!"
+  },
+  "ti-a-nelly-hallaca": {
+   "desc": "Verschnürt jeden Dezember zweihundert Hallacas. Genauso fest schnürt sie lockere Stellungen zusammen.",
+   "hello": "Komm, hilf mir beim Verschnüren der Hallacas.",
+   "kind": "Hallaca-Köchin · Weihnachten in Venezuela",
+   "lose": "Meine Hallaca ist aufgegangen. ¡Bravo!",
+   "tags": [
+    "technisch",
+    "ordentlich"
+   ],
+   "win": "Schön fest verschnürt, wie eine Hallaca."
+  },
+  "tiago-swell": {
+   "desc": "Nutzt den Schwung der Welle. Hat sein Angriff erst einmal Fahrt aufgenommen, reißt er nie ab.",
+   "hello": "Heute sind die Wellen gut.",
+   "kind": "Surfer",
+   "lose": "Abgestürzt. Wieder rauspaddeln!",
+   "tags": [
+    "Schwung",
+    "entspannt"
+   ],
+   "win": "Bis ans Ufer gesurft."
+  },
+  "tilda-jordgubbe": {
+   "desc": "Pflückt für die Torte die rötesten Erdbeeren und sammelt genauso sorgfältig ungedeckte Bauern ein.",
+   "hello": "Glad midsommar! Erdbeeren?",
+   "kind": "Erdbeerpflückerin · Mittsommer",
+   "lose": "Meine Erdbeere ist zerquetscht. Fint!",
+   "tags": [
+    "Sammelleidenschaft",
+    "bedacht"
+   ],
+   "win": "Die süßeste Beere des Sommers!"
+  },
+  "tina-sprocket": {
+   "desc": "Bastelt aus Ersatzteilen Pläne. Manche funktionieren sogar.",
+   "hello": "Das ist mein Roboter! Spielen wir.",
+   "kind": "junge Robotiktüftlerin",
+   "lose": "Eine Schraube hat sich gelöst.",
+   "tags": [
+    "erfinderisch",
+    "wackelig"
+   ],
+   "win": "Piep, piep, ich gewinne!"
+  },
+  "toby-bright": {
+   "desc": "Verliert gern mal eine Figur, solange die Partie Spaß macht.",
+   "hello": "Hauptsache, wir haben Spaß, oder?",
+   "kind": "entspannter Junge",
+   "lose": "Hat trotzdem Spaß gemacht. Gute Partie!",
+   "tags": [
+    "sorglos",
+    "ganz neu"
+   ],
+   "win": "Ha! Das war lustig."
+  },
+  "toby-hops": {
+   "desc": "Lässt seine Figuren pausenlos herumhüpfen. Viel Energie, wenig Plan.",
+   "hello": "Auf die Plätze, fertig, hüpf!",
+   "kind": "Seilspringer",
+   "lose": "Über das Seil gestolpert.",
+   "tags": [
+    "energiegeladen",
+    "rastlos"
+   ],
+   "win": "Juhu!"
+  },
+  "toma-s-salgado": {
+   "desc": "Feilscht um jeden Bauern und bekommt immer einen fairen Preis.",
+   "hello": "¡Pescado fresco! Du bist dran.",
+   "kind": "Fischhändler",
+   "lose": "Du verhandelst aber hart.",
+   "tags": [
+    "Abtausch",
+    "gerissen"
+   ],
+   "win": "Verkauft, zu meinem Preis!"
+  },
+  "tomasito-trompo": {
+   "desc": "Lässt auf dem Volksfest seinen Kreisel tanzen. Auf dem Brett wirbeln seine Figuren, bis etwas umfällt.",
+   "hello": "¡Viva Chile! Spielen wir, po!",
+   "kind": "Kreiselkünstler · Fiestas Patrias",
+   "lose": "Mein Kreisel ist umgekippt. ¡Otra!",
+   "tags": [
+    "wirbelnd",
+    "chaotisch"
+   ],
+   "win": "¡Bacán! Ich hab gewonnen, po!"
+  },
+  "tommy-tactics": {
+   "desc": "Stellt einzügige Fallen und wartet. Manchmal läufst du direkt hinein.",
+   "hello": "Hier gibt’s nichts zu sehen. Alles ganz normale Züge.",
+   "kind": "Trickser",
+   "lose": "Du hast es kommen sehen, oder?",
+   "tags": [
+    "billige Fallen",
+    "hoffnungsvoll"
+   ],
+   "win": "Erwischt!"
+  },
+  "uncle-ray": {
+   "desc": "Schach der alten Schule. Spanisch, Damengambit und vor jedem Schlagzug erst mal lange nachdenken.",
+   "hello": "Zu meiner Zeit haben wir Spanisch gespielt.",
+   "kind": "Lehrer im Ruhestand",
+   "lose": "Du hast fleißig gelernt. Gut so.",
+   "tags": [
+    "klassisch",
+    "solide"
+   ],
+   "win": "Ich kann’s noch."
+  },
+  "v2023_06": {
+   "desc": "Vier Züge Theorie, dann reine Improvisation. Die Figuren bleiben da stehen, wo sie landen.",
+   "kind": "Momentaufnahme · Juni 2023",
+   "source": "214 deiner Partien",
+   "tags": [
+    "stellt Figuren ein",
+    "planlos"
+   ]
+  },
+  "v2024_02": {
+   "desc": "Nimmt jeden angebotenen Abtausch an und vereinfacht dabei auch die besten Stellungen, bis der Vorteil weg ist.",
+   "kind": "Momentaufnahme · Februar 2024",
+   "source": "389 deiner Partien",
+   "tags": [
+    "früher Abtausch",
+    "passiv"
+   ]
+  },
+  "v2025_01": {
+   "desc": "Opfert auf h7, ohne die Verteidiger zu zählen. Scharf, schnell und manchmal brillant.",
+   "kind": "Momentaufnahme · Januar 2025",
+   "source": "512 deiner Partien",
+   "tags": [
+    "liebt Opfer auf h7",
+    "schwache Endspiele"
+   ]
+  },
+  "v2026_09": {
+   "desc": "Spiegelt deine heutigen Gewohnheiten wider. Spielt solide, bis die Uhr unter eine Minute fällt.",
+   "kind": "Momentaufnahme · September 2026",
+   "source": "727 deiner Partien",
+   "tags": [
+    "Zeitnot",
+    "schweift ab"
+   ]
+  },
+  "valen": {
+   "desc": "Spielt so, wie sie lernt. Gut organisiert, mit reichlich Koffein und ein bisschen gestresst.",
+   "hello": "Ich hab zehn Minuten. Los!",
+   "kind": "große Schwester",
+   "lose": "Okay, das schau ich mir noch mal an.",
+   "tags": [
+    "organisiert",
+    "solide"
+   ],
+   "win": "Dafür hab ich gelernt."
+  },
+  "valeria-code": {
+   "desc": "Schreibt sauberen Code und spielt noch sauberere Endspiele. Ihr Wasserschwein-Aufkleber bringt Glück.",
+   "hello": "Das Wasserschwein glaubt an mich.",
+   "kind": "Entwicklerin · Venezuela",
+   "lose": "Tolle Partie. Fehler notiert.",
+   "tags": [
+    "saubere Technik",
+    "Endspiele"
+   ],
+   "win": "Läuft jetzt im Produktivbetrieb."
+  },
+  "vic-ash": {
+   "desc": "Spielt um zwei Uhr nachts scharfe Varianten und patzt erstaunlicherweise nie.",
+   "hello": "Kann nicht schlafen. Schach?",
+   "kind": "Nachteule",
+   "lose": "Bin noch wach. Revanche!",
+   "tags": [
+    "scharf",
+    "berechnend"
+   ],
+   "win": "Jetzt kann ich schlafen."
+  },
+  "vilgot-tomte": {
+   "desc": "Verkleidet sich als kleiner Weihnachtswichtel und schiebt seine Figuren heimlich übers Brett. Hoffentlich merkt’s keiner.",
+   "hello": "God jul! Heute bin ich ein Wichtel.",
+   "kind": "kleiner Wichtel · Lucia & Jul",
+   "lose": "Du hast den Wichtel erwischt. Tack!",
+   "tags": [
+    "hinterlistig",
+    "Anfänger"
+   ],
+   "win": "Der Wichtel hat dich erwischt! Ho ho!"
+  },
+  "willow-hart": {
+   "desc": "Pflanzt Bauern und wartet ab, was daraus wächst.",
+   "hello": "Geduld ist das beste Gartenwerkzeug.",
+   "kind": "Gärtnerin",
+   "lose": "Solche Jahre gibt’s auch.",
+   "tags": [
+    "Bauernketten",
+    "sanft"
+   ],
+   "win": "Alles ist prächtig gewachsen."
+  },
+  "ximena-cempasu-chil": {
+   "desc": "Legt Wege aus Studentenblumen bis zum Altar. Genauso führt sie ihre Figuren über offene Linien.",
+   "hello": "Folge den Blüten, amigo.",
+   "kind": "Hüterin der Blütenwege · Tag der Toten",
+   "lose": "Du hast den Weg zuerst gefunden. Bravo!",
+   "tags": [
+    "offene Linien",
+    "fließend"
+   ],
+   "win": "Die Blüten haben mich nach Hause geführt."
+  },
+  "yami-pollera": {
+   "desc": "Wirbelt in ihrer Pollera durchs Zentrum. Jeden Schritt hat sie jahrelang geübt.",
+   "hello": "¡Que viva el folclor!",
+   "kind": "Pollera-Tänzerin · Las Tablas",
+   "lose": "Heute Abend hast du besser getanzt.",
+   "tags": [
+    "anmutig",
+    "geübt"
+   ],
+   "win": "Wie auf einem Volksfest!"
+  },
+  "yolimar-cafe": {
+   "desc": "Starker Guayoyo, starkes Zentrum. Um den zwölften Zug wacht sie auf und greift an.",
+   "hello": "Erst mal ein Cafecito.",
+   "kind": "Kaffeefan · Venezuela",
+   "lose": "Ich brauch noch ein Cafecito.",
+   "tags": [
+    "späte Angriffe",
+    "Zentrum"
+   ],
+   "win": "Starker Kaffee, starker Sieg."
+  },
+  "yui-neko": {
+   "desc": "Spielt dramatische Opfer direkt aus ihrem Lieblingsmanga.",
+   "hello": "Das ist meine letzte Verwandlung!",
+   "kind": "Manga-Leserin · Japan",
+   "lose": "Fortsetzung folgt …",
+   "tags": [
+    "dramatisch",
+    "Opfer"
+   ],
+   "win": "Sieg! Genau wie im zwölften Kapitel!"
+  },
+  "yusmary-furruco": {
+   "desc": "Hält auf ihrer Furruco den Takt der Gaita. Auch ihr solides Schach kommt nie aus dem Rhythmus.",
+   "hello": "¡Ahí viene la gaita! Los geht’s!",
+   "kind": "Gaita-Trommlerin · Weihnachten in Venezuela",
+   "lose": "Aus dem Takt geraten. Bien jugado.",
+   "tags": [
+    "Rhythmus",
+    "beständig"
+   ],
+   "win": "¡Sabrosura! Gaita und Schachmatt."
+  },
+  "zara-twirl": {
+   "desc": "Lässt ihre Figuren anmutig und leichtfüßig ums Zentrum kreisen.",
+   "hello": "Alle auf die Plätze!",
+   "kind": "Ballerina",
+   "lose": "Ich hab das Gleichgewicht verloren.",
+   "tags": [
+    "anmutig",
+    "beweglich"
+   ],
+   "win": "Eine perfekte Pirouette!"
+  },
+  "zeke-kickflip": {
+   "desc": "Wirft mit wilden Bauernopfern das Gleichgewicht um. Etwa jedes zweite gelingt.",
+   "hello": "Schau dir den Trick an.",
+   "kind": "Skater",
+   "lose": "Abgesprungen. Noch mal!",
+   "tags": [
+    "Bauernopfer",
+    "leichtsinnig"
+   ],
+   "win": "Sicher gelandet!"
+  },
+  "zugzwang-zoya": {
+   "desc": "Tauscht bei der ersten Gelegenheit ins Endspiel ab und zieht dann die Schlinge immer enger.",
+   "hello": "Gleich zum schönsten Teil? Ab ins Endspiel!",
+   "kind": "Endspieltechnikerin",
+   "lose": "Du bist mir entkommen. Das passiert selten.",
+   "tags": [
+    "Endspiele",
+    "engt ein"
+   ],
+   "win": "Jeder Zug verschlechtert deine Stellung. Zugzwang."
+  },
+  "zuri-bello": {
+   "desc": "Wirft alles an den Königsflügel und lacht, wenn der Angriff klappt.",
+   "hello": "Dein König sieht da drüben so einsam aus.",
+   "kind": "fröhliche Angriffsspielerin",
+   "lose": "Das hast du gut verteidigt. Wie unhöflich!",
+   "tags": [
+    "Königsangriff",
+    "Spaß"
+   ],
+   "win": "Ha! Ich hab doch gesagt, dass es klappt!"
+  }
+ },
+ "botSeasons": {
+  "carnaval": "Karneval",
+  "chess-day": "Weltschachtag",
+  "christmas": "Weihnachten",
+  "cruz-de-mayo": "Cruz de Mayo",
+  "dia-de-la-juventud": "Tag der Jugend",
+  "dia-de-muertos": "Tag der Toten",
+  "dia-del-maestro": "Tag der Lehrer",
+  "diablos-de-yare": "Diablos de Yare",
+  "diwali": "Diwali",
+  "eid-al-fitr": "Fest des Fastenbrechens",
+  "fiestas-patrias": "Fiestas Patrias",
+  "halloween": "Halloween",
+  "hanami": "Hanami",
+  "holi": "Holi",
+  "independencia": "5. Juli",
+  "leyendas": "Sagen aus Venezuela",
+  "lucia-jul": "Lucia & Jul",
+  "lunar-new-year": "Mondneujahr",
+  "midsommar": "Mittsommer",
+  "navidad-venezolana": "Weihnachten in Venezuela",
+  "new-year": "Silvester",
+  "semana-santa": "Karwoche",
+  "seollal": "Seollal",
+  "spring": "Frühling",
+  "st-patricks": "St. Patrick’s Day",
+  "summer": "Sommer",
+  "thanksgiving": "Thanksgiving",
+  "valentines": "Valentinstag"
+ },
+ "openings": {
+  "bird": {
+   "idea": "Weiß kontrolliert mit dem f-Bauern das Feld e5, wie in der Holländischen Verteidigung mit einem Tempo mehr. Der König steht etwas offener. Achte auf die Diagonale e1–h4.",
+   "name": "Bird-Eröffnung",
+   "origin": "Der englische Meister Henry Bird spielte diese Eröffnung im 19. Jahrhundert beharrlich weiter, als sie kaum noch jemand anrührte."
+  },
+  "caro-kann": {
+   "game": {
+    "label": "Tal – Smyslow, 1959"
+   },
+   "idea": "Wie in der Französischen Verteidigung bereitet Schwarz …d5 vor. Hier übernimmt das der c-Bauer, sodass der weißfeldrige Läufer herauskommt. Solide und schwer zu knacken.",
+   "name": "Caro-Kann-Verteidigung",
+   "origin": "Benannt nach Horatio Caro und Marcus Kann, die diese Verteidigung in den 1880er-Jahren gemeinsam analysierten."
+  },
+  "colle": {
+   "idea": "Ein ruhiger Aufbau mit dem Läufer auf d3 und dem Springer auf d2. Der Vorstoß e3–e4 soll Linien zum schwarzen König öffnen.",
+   "name": "Colle-System",
+   "origin": "Das System trägt den Namen des belgischen Meisters Edgar Colle, der in den 1920er-Jahren sein Repertoire darauf aufbaute."
+  },
+  "dutch": {
+   "idea": "Schwarz kämpft mit dem f-Bauern um e4 und greift oft am Königsflügel an. Dafür steht der eigene König etwas offener.",
+   "name": "Holländische Verteidigung",
+   "origin": "Der niederländische Spieler Elias Stein empfahl diese Verteidigung Ende des 18. Jahrhunderts in einem Buch."
+  },
+  "english": {
+   "idea": "Weiß kontrolliert d5 vom Flügel aus und bleibt flexibel. Es kann ein Sizilianer mit vertauschten Farben oder durch Zugumstellung eine Eröffnung mit 1.d4 entstehen.",
+   "name": "Englische Eröffnung",
+   "origin": "Der englische Meister Howard Staunton spielte sie 1843 in seinem berühmten Wettkampf gegen Saint-Amant."
+  },
+  "french": {
+   "idea": "Schwarz bereitet …d5 vor, um e4 anzugreifen. Die Stellung ist solide, doch der weißfeldrige Läufer steckt oft hinter dem Bauern auf e6 fest.",
+   "name": "Französische Verteidigung",
+   "origin": "Der Name geht auf einen Fernschachwettkampf zwischen London und Paris in den 1830er-Jahren zurück. Die Pariser Mannschaft wählte diese Verteidigung."
+  },
+  "italian": {
+   "idea": "Der Läufer zielt auf f7, das schwächste Feld neben dem schwarzen König. Entwickle deine Figuren schnell, rochiere und bereite d4 vor.",
+   "name": "Italienische Partie",
+   "origin": "Italienische Meister des 16. und 17. Jahrhunderts wie Gioachino Greco analysierten diese Eröffnung. Die ruhige Hauptvariante heißt Giuoco Piano, auf Deutsch „ruhiges Spiel“."
+  },
+  "kings-gambit": {
+   "game": {
+    "label": "Die Unsterbliche, London 1851"
+   },
+   "idea": "Weiß opfert den f-Bauern, um die f-Linie und das Zentrum aufzureißen. Für einen schnellen Angriff nimmt Weiß Risiken für den eigenen König in Kauf.",
+   "name": "Königsgambit",
+   "origin": "Die Lieblingseröffnung der Romantik im 19. Jahrhundert, als Opfer und Angriffe das Schach prägten."
+  },
+  "kings-indian": {
+   "idea": "Schwarz lässt Weiß ein großes Zentrum aufbauen und greift es dann an, oft mit …e5 und einem Bauernsturm am Königsflügel.",
+   "name": "Königsindische Verteidigung",
+   "origin": "Die indischen Verteidigungen verdanken ihren Namen dem indischen Spieler Moheschunder Bannerjee, der im 19. Jahrhundert solche Fianchetto-Aufbauten spielte. Mitte des 20. Jahrhunderts setzte sich Königsindisch auch an der Weltspitze durch."
+  },
+  "kings-knight": {
+   "idea": "Weiß entwickelt eine Figur und greift zugleich den Bauern auf e5 an. Aus dieser Stellung können die Italienische, die Spanische und die Schottische Partie sowie die Philidor-Verteidigung entstehen.",
+   "name": "Königsspringerspiel",
+   "origin": "Der Königsspringer entwickelt sich mit Tempo, weil er e5 angreift. Hier beginnen die meisten klassischen offenen Spiele."
+  },
+  "kings-pawn": {
+   "idea": "Mit einem Zug besetzt Weiß das Zentrum und öffnet Linien für die Dame und den weißfeldrigen Läufer. Stell dich auf offene, taktische Partien ein.",
+   "name": "Königsbauernspiel",
+   "origin": "Namensgeber ist der Bauer vor dem König. Sein Doppelschritt ist der beliebteste erste Zug der Schachgeschichte."
+  },
+  "london": {
+   "idea": "Den Aufbau mit d4, Lf4, e3, Sf3, c3 und Ld3 kannst du gegen fast alles spielen. Der Läufer kommt heraus, bevor e3 ihm den Weg versperrt.",
+   "name": "Londoner System",
+   "origin": "Beim Londoner Turnier von 1922 wählten mehrere Meister diesen Aufbau. Daher kommt der Name."
+  },
+  "philidor": {
+   "game": {
+    "label": "Morphys Opernpartie, Paris 1858"
+   },
+   "idea": "Schwarz deckt e5 mit einem Bauern. Die Stellung ist solide, aber etwas beengt. Der Läufer geht nach e7 und der c-Bauer kann später d5 unterstützen.",
+   "name": "Philidor-Verteidigung",
+   "origin": "Benannt nach François-André Danican Philidor, dem stärksten Schachspieler des 18. Jahrhunderts und einem gefeierten Opernkomponisten."
+  },
+  "pirc": {
+   "idea": "Schwarz überlässt Weiß das Zentrum, stellt den Läufer im Fianchetto auf g7 und greift das Zentrum später an.",
+   "name": "Pirc-Verteidigung",
+   "origin": "Benannt nach dem slowenischen Großmeister Vasja Pirc aus dem 20. Jahrhundert. Eng verwandt ist die Moderne Verteidigung mit 1…g6."
+  },
+  "queens-gambit": {
+   "idea": "Weiß bietet den c-Bauern an, um den schwarzen d-Bauern aus dem Zentrum zu locken. Ein echtes Gambit ist es kaum, denn Weiß kann den Bauern fast immer zurückgewinnen.",
+   "name": "Damengambit",
+   "origin": "Eine der ältesten überlieferten Eröffnungen. Schon in der Frühzeit des modernen Schachs wurde sie analysiert."
+  },
+  "queens-pawn": {
+   "idea": "Die Dame deckt den Bauern auf d4 von Anfang an. So besetzt Weiß das Zentrum, ohne ein Angriffsziel zu bieten. Die Partien verlaufen oft ruhiger und strategischer als nach 1.e4.",
+   "name": "Damenbauernspiel",
+   "origin": "Der Name bezieht sich auf den Bauern vor der Dame. Alle Eröffnungen mit 1.d4 gehen aus dieser Stellung hervor."
+  },
+  "ruy-lopez": {
+   "idea": "Der Läufer greift den Springer an, der e5 deckt. Der Druck hält viele Züge lang an. Deshalb ist die Eröffnung seit über einem Jahrhundert bei Weltmeistern beliebt.",
+   "name": "Spanische Partie",
+   "origin": "Die Eröffnung heißt auch Ruy López, nach dem spanischen Priester Ruy López de Segura. Er beschrieb sie 1561 in einem Schachbuch."
+  },
+  "scandinavian": {
+   "idea": "Schwarz greift e4 sofort an. Nach 2.exd5 Dxd5 kommt die Dame früh ins Spiel und muss womöglich gleich noch einmal ziehen.",
+   "name": "Skandinavische Verteidigung",
+   "origin": "Skandinavische Spieler analysierten sie im 19. Jahrhundert. Oft wird sie als Eröffnung der ältesten überlieferten Schachpartie genannt, die 1475 in Valencia gespielt wurde."
+  },
+  "scotch": {
+   "idea": "Weiß öffnet sofort das Zentrum. Die Figuren haben freie Bahn und Schwarz muss genau reagieren.",
+   "name": "Schottische Partie",
+   "origin": "Die Mannschaft aus Edinburgh spielte diese Eröffnung 1824 im Fernschachwettkampf gegen London. Daher kommt der Name."
+  },
+  "sicilian": {
+   "idea": "Schwarz kämpft vom Flügel aus um d4. So entsteht eine Stellung mit ungleichen Chancen für beide Seiten. Auf Meisterniveau ist dies die beliebteste und schärfste Antwort auf 1.e4.",
+   "name": "Sizilianische Verteidigung",
+   "origin": "Italienische Autoren beschrieben die Eröffnung schon Ende des 16. Jahrhunderts. Ihren Namen verdankt sie Spielern aus Sizilien."
+  },
+  "slav": {
+   "idea": "Schwarz deckt d5 mit dem c-Bauern. Da der e-Bauer noch zu Hause bleibt, kann der weißfeldrige Läufer nach f5 oder g4 ziehen.",
+   "name": "Slawische Verteidigung",
+   "origin": "Viele slawische Meister entwickelten diese Verteidigung Anfang des 20. Jahrhunderts weiter und gaben ihr damit ihren Namen."
+  },
+  "trompowsky": {
+   "idea": "Der Läufer zieht sofort nach g5, um den Springer auf f6 zu fesseln oder abzutauschen, bevor Schwarz den gewohnten Aufbau erreicht.",
+   "name": "Trompowsky-Angriff",
+   "origin": "Benannt nach dem brasilianischen Meister Octávio Trompowsky, der diesen Angriff Mitte des 20. Jahrhunderts spielte."
+  },
+  "uncommon": {
+   "idea": "Mit diesen Zügen umgehst du die Theorie, überlässt der Gegenseite aber oft kampflos das Zentrum. Als Antwort genügt eine einfache Entwicklung. Besetze das Zentrum, bring deine Figuren heraus und rochiere.",
+   "name": "Seltene Eröffnungen",
+   "origin": "Hier findest du erste Züge abseits der gängigen Eröffnungen. Manche tragen fantasievolle Namen, auf Meisterniveau begegnen sie dir nur selten."
+  },
+  "vienna": {
+   "idea": "Weiß entwickelt zuerst den Damenspringer und hält sich f4 offen. So kann später eine Art besser vorbereitetes Königsgambit entstehen.",
+   "name": "Wiener Partie",
+   "origin": "Wiener Schachspieler entwickelten diese Eröffnung Mitte des 19. Jahrhunderts und gaben ihr ihren Namen."
+  }
+ },
+ "story": {
+  "first-moves": {
+   "tagline": "Lerne die Figuren und die Regeln kennen und entdecke, wie du eine Partie gewinnst.",
+   "title": "Die ersten Züge"
+  },
+  "opening-ideas": {
+   "tagline": "Besetze das Zentrum, entwickle deine Figuren und rochiere. So umgehst du viele Eröffnungsfallen.",
+   "title": "Ideen für die Eröffnung"
+  },
+  "the-immortals": {
+   "tagline": "Spiele die Partien nach, die unser Schach geprägt haben. Dann schreibe selbst Geschichte.",
+   "title": "Die Unsterblichen"
+  },
+  "the-last-twenty-moves": {
+   "tagline": "Vereinfache die Stellung, erhöhe den Druck und verwerte deinen Vorteil. Im Endspiel fallen die Entscheidungen.",
+   "title": "Die letzten zwanzig Züge"
+  },
+  "the-mating-net": {
+   "tagline": "Jeder König lässt sich in die Enge treiben. Lerne die Mattbilder kennen, die Partien entscheiden.",
+   "title": "Das Mattnetz"
+  },
+  "the-quiet-board": {
+   "tagline": "Gewinne mit leisen Zügen. Achte auf wichtige Felder, Bauernstrukturen und langfristige Pläne.",
+   "title": "Ruhe auf dem Brett"
+  },
+  "tricks-of-the-trade": {
+   "tagline": "Mit Gabeln, Fesselungen und Spießen gewinnst du schnell Material.",
+   "title": "Tricks und Kniffe"
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "title": "Polgár öffnet die h-Linie",
+ "summary": "Budapest 2003. Judit Polgár opfert gegen Ferenc Berkes einen Springer und einen Turm, um die h-Linie aufzureißen.",
+ "unit": "Judit Polgár",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Budapest 2003",
+   "text": "Judit Polgár gilt als die stärkste Schachspielerin der Geschichte. Schon mit fünfzehn wurde sie Großmeisterin. Damit war sie jünger als Fischer bei seinem Titelgewinn. Sie gehörte zu den besten zehn der Weltrangliste und war für ihre furchtlosen Angriffe berühmt. In dieser Partie in Budapest trifft sie auf den jungen Ungarn Ferenc Berkes.",
+   "narration": "Budapest, 2003. Judit Polgár, die stärkste Schachspielerin der Geschichte, gegen Ferenc Berkes. Sie nimmt direkt den König ins Visier."
+  },
+  {
+   "id": "the-game",
+   "title": "Polgár – Berkes, Budapest 2003",
+   "text": "Eine Französische Verteidigung. Weiß rochiert lang, Schwarz kurz. So kann Polgár ihre Bauern am Königsflügel vorstürmen lassen. Für die Öffnung der h-Linie wird sie einen Springer und einen Turm hergeben.",
+   "notes": [
+    {
+     "text": "9.O-O-O. Rochaden auf verschiedenen Seiten. Polgárs Bauern am Königsflügel können losstürmen."
+    },
+    {
+     "text": "12.Lh7+. Ein Schach, das den König in die Ecke treibt."
+    },
+    {
+     "text": "13.Le4. Polgár lässt ihren Springer auf g5 stehen, wo der h-Bauer ihn schlagen kann. Sie will die h-Linie öffnen."
+    },
+    {
+     "text": "16.hxg5+. Die h-Linie ist offen und der König steht im Schach."
+    },
+    {
+     "text": "20.Th1. Der zweite Turm kommt auf die h-Linie. Schwarz muss Material zurückgeben."
+    },
+    {
+     "text": "24.Dxe4. Das Material ist ausgeglichen, doch gegen Dame und Turm auf der h-Linie ist der schwarze König verloren. Berkes gab auf."
+    }
+   ],
+   "narration": "Polgár rochiert lang und richtet alles auf den schwarzen König. Finde ihre Züge.",
+   "guesses": [
+    {
+     "prompt": "Du hast eine Figur weniger. Verhindere ...g4 und bereite die Öffnung der h-Linie vor.",
+     "hint": "Ein Bauernzug kann beides gleichzeitig erledigen.",
+     "why": "14.g4! Jetzt kann Schwarz den Springer auf f3 nicht mehr mit ...g4 vertreiben. Gleichzeitig ist h4 vorbereitet."
+    },
+    {
+     "prompt": "Öffne jetzt die h-Linie.",
+     "hint": "Greif den Bauern auf g5 mit einem anderen Bauern an.",
+     "why": "15.h4 greift g5 an. Die h-Linie wird sich öffnen und auf h1 wartet schon der weiße Turm."
+    },
+    {
+     "prompt": "Turmopfer!",
+     "hint": "Gib auf der siebten Reihe Schach. Der König muss schlagen.",
+     "why": "18.Th7+! Kxh7 19.Dh2+. Der König wird nach vorn gelockt. Die Dame und der andere Turm folgen auf der h-Linie."
+    },
+    {
+     "prompt": "Der König hat den Turm geschlagen. Gib gleich wieder Schach.",
+     "hint": "Auch die Dame will auf die h-Linie.",
+     "why": "19.Dh2+ treibt den König nach g8 zurück. Als Nächstes kommt mit Th1 der letzte Turm ins Spiel und droht Matt."
+    },
+    {
+     "prompt": "Die schwarze Dame gibt auf g5 Schach. Wie kannst du das Schach besonders wirkungsvoll blockieren?",
+     "hint": "Ein Bauer kann das Schach blockieren und gleichzeitig die Dame angreifen.",
+     "why": "22.f4! Der Bauer blockiert das Schach und greift die Dame an. Sie hat kein gutes Feld. Auf h4 oder h6 gerät sie auf die gefährliche h-Linie. Schwarz muss die Dame zurückgeben."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Die offene Linie",
+   "question": "Polgár gab einen Springer und einen Turm her. Was bekam sie dafür?",
+   "options": [
+    {
+     "text": "Eine offene h-Linie, auf der ihre Dame und ihr Turm direkt auf den König zielten",
+     "why": "Genau. Mit jedem Opfer öffnete sich die h-Linie weiter und der König konnte nicht mehr entkommen."
+    },
+    {
+     "text": "Ein gewonnenes Endspiel",
+     "why": "Der Königsangriff entschied die Partie schon vor dem Endspiel."
+    },
+    {
+     "text": "Mehr Bauern",
+     "why": "Polgár hatte nie mehr Bauern. Sie hatte mehr Angreifer."
+    }
+   ],
+   "narration": "Was haben die vielen Opfer gebracht?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Öffne die Linie und nutze sie",
+   "text": "Bei entgegengesetzten Rochaden gewinnt meist, wer zuerst eine Linie öffnet. Polgár gab einen Springer her, um die h-Linie zu öffnen, und einen Turm, um den König dorthin zu locken. Als ihre Dame und ihr Turm auf der offenen Linie standen, musste Schwarz alles zurückgeben.",
+   "narration": "Öffne eine Linie zum gegnerischen König und stell dann deine Dame und deinen Turm darauf. Genau so hat Polgár angegriffen."
+  }
+ ]
+}

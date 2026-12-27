@@ -43,7 +43,17 @@ function Brazil() {
   );
 }
 
-const FLAGS: Record<string, () => ReactNode> = { en: UnitedStates, es: Mexico, pt: Brazil };
+function Germany() {
+  return (
+    <>
+      <rect width="30" height="20" fill="#ffce00" />
+      <rect width="30" height={40 / 3} fill="#d00" />
+      <rect width="30" height={20 / 3} fill="#000" />
+    </>
+  );
+}
+
+const FLAGS: Record<string, () => ReactNode> = { en: UnitedStates, es: Mexico, pt: Brazil, de: Germany };
 
 export function Flag({ lang, size = 28 }: { lang: Language | string; size?: number }) {
   const Country = FLAGS[lang] ?? UnitedStates;

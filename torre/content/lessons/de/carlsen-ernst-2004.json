@@ -1,0 +1,92 @@
+{
+ "title": "Der dreizehnjährige Carlsen greift an",
+ "summary": "Wijk aan Zee 2004. Mit dreizehn Jahren opfert Magnus Carlsen einen Springer, einen Läufer und einen Turm und setzt matt.",
+ "unit": "Magnus Carlsen",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Wijk aan Zee 2004",
+   "text": "Der Norweger Magnus Carlsen wird später Weltmeister und erreicht die höchste Elo-Zahl der Schachgeschichte. Im Januar 2004 ist er dreizehn und spielt in der dritten Gruppe des großen Turniers im niederländischen Wijk aan Zee. Gegen den Niederländer Sipke Ernst gelingt ihm ein Angriff, der die Schachwelt auf ihn aufmerksam macht.",
+   "narration": "Wijk aan Zee, 2004. Magnus Carlsen ist dreizehn Jahre alt. Schau dir an, was er mit dem gegnerischen König anstellt."
+  },
+  {
+   "id": "the-game",
+   "title": "Carlsen – Ernst, Wijk aan Zee 2004",
+   "text": "Eine Caro-Kann-Verteidigung. Carlsen schiebt seinen h-Bauern bis nach h5 und rochiert lang. Dann opfert er eine Figur nach der anderen. Erst einen Springer, dann einen Läufer und schließlich einen Turm.",
+   "notes": [
+    {
+     "text": "8.h5. Der h-Bauer gewinnt Raum am Königsflügel und engt Schwarz ein."
+    },
+    {
+     "text": "12.O-O-O. Weiß rochiert lang. Schwarz wird kurz rochieren."
+    },
+    {
+     "text": "16.Se5. Der Springer besetzt ein starkes Feld im Zentrum."
+    },
+    {
+     "text": "19.Dxe6+. Die Dame nimmt mit Schach zurück. Der schwarze König flieht nach h8."
+    },
+    {
+     "text": "23.Dxe7. Nach dem Turmopfer sammelt die Dame den Läufer ein. Der schwarze König steht schutzlos da."
+    },
+    {
+     "text": "24.gxf7. Der Bauer auf f7 schirmt den weißen Angriff ab und droht sich umzuwandeln."
+    }
+   ],
+   "narration": "Carlsen gewinnt mit dem h-Bauern Raum und rochiert lang. Dann fängt er an, Figuren zu opfern. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Carlsen opfert einen Springer. Wo?",
+     "hint": "Ein Springer auf g6 greift e7 und f8 an. Schlägt ihn der Bauer auf f7, öffnet sich etwas.",
+     "why": "18.Sg6! fxg6 19.Dxe6+. Der Schlag öffnet die Diagonale zum schwarzen König und der Bauer auf h5 greift ebenfalls g6 an."
+    },
+    {
+     "prompt": "Der schwarze König ist nach h8 geflohen. Schlag mit dem Bauern.",
+     "hint": "Dein h-Bauer kann auf g6 schlagen.",
+     "why": "Nach 20.hxg6 steht ein Bauer auf g6 in der Nähe des schwarzen Königs. Die h-Linie ist für den Turm auf h1 offen."
+    },
+    {
+     "prompt": "Reiß den Schutz vor dem König auf. Opfere einen Läufer.",
+     "hint": "Der Bauer auf h6 ist der letzte schützende Bauer.",
+     "why": "21.Lxh6! gxh6 22.Txh6+. Der Läufer beseitigt einen schützenden Bauern und der Turm folgt mit Schach."
+    },
+    {
+     "prompt": "Setz nach. Die h-Linie ist offen.",
+     "hint": "Der Turm kann auf h6 Schach geben.",
+     "why": "22.Txh6+ Sxh6 23.Dxe7. Jetzt ist auch der Turm weg. Dafür schlägt die Dame den Läufer und dem schwarzen König bleibt kein Schutz mehr."
+    },
+    {
+     "prompt": "Bring es zu Ende. Matt in einem Zug.",
+     "hint": "Die Dame kann auf der siebten Reihe Schach geben. Welche Felder deckt der Turm auf g3?",
+     "why": "29.Dd7# Die Dame gibt auf der siebten Reihe Schach und deckt e8 und e6. Der Turm auf g3 kontrolliert die g-Linie."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Den König bloßlegen",
+   "question": "Warum opferte Carlsen einen Springer, einen Läufer und einen Turm?",
+   "options": [
+    {
+     "text": "Jedes Opfer beseitigte einen Bauern oder eine Figur, die den schwarzen König schützten",
+     "why": "Genau. Nach den Opfern stand der schwarze König völlig offen. Die weiße Dame und die Bauern waren schon ganz nah."
+    },
+    {
+     "text": "Er wollte durch Abtausch ein Endspiel erreichen",
+     "why": "Zum Endspiel kam es gar nicht. Die Partie endete mit Schachmatt."
+    },
+    {
+     "text": "Er hatte damit gerechnet, dass Schwarz patzt",
+     "why": "Die Opfer funktionierten auch gegen die beste Verteidigung. Der schwarze König stand einfach zu offen."
+    }
+   ],
+   "narration": "Drei Figuren geopfert. Was hat Carlsen dafür bekommen?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Räume den Bauernschutz ab",
+   "text": "Nach der Rochade schützen den König die Bauern vor ihm. Carlsen gab einen Springer, einen Läufer und einen Turm her, um diese Bauern einen nach dem anderen zu beseitigen. Seine Dame und seine Bauern erledigten den Rest. Verliert der gegnerische König seinen Schutz, kommt es vor allem darauf an, wie viele Angreifer du hast.",
+   "narration": "Ein König ist nur so sicher wie die Bauern vor ihm. Carlsen hat sie mit einem Opfer nach dem anderen beseitigt."
+  }
+ ]
+}

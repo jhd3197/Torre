@@ -1,0 +1,108 @@
+{
+ "title": "Schach und Schachmatt",
+ "summary": "Wird dein König angegriffen, musst du ihn retten. Lerne drei Wege kennen, ein Schach abzuwehren, und finde heraus, wie du die Partie mit einem Matt beendest.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "what-is-check",
+   "title": "Was bedeutet Schach?",
+   "text": "Greift eine Figur den König an, steht er im Schach. Wer im Schach steht, muss den Angriff gleich im nächsten Zug abwehren. Kein anderer Zug ist erlaubt. Hier gibt der weiße Turm auf der achten Reihe Schach.",
+   "narration": "Wird dein König angegriffen, steht er im Schach. Dann musst du sofort etwas dagegen tun. Du kannst das Schach nicht einfach übergehen und etwas anderes spielen."
+  },
+  {
+   "id": "three-ways-card",
+   "title": "Was ist Schach?",
+   "text": "Wenn eine Figur den König angreift, steht er im **Schach**. Du musst das Schach sofort abwehren. Dafür gibt es drei Möglichkeiten.",
+   "points": [
+    {
+     "label": "Wegziehen"
+    },
+    {
+     "label": "Dazwischenziehen"
+    },
+    {
+     "label": "Schlagen"
+    }
+   ],
+   "narration": "Schach bedeutet, dass der König angegriffen wird. Du hast nur drei Möglichkeiten. Zieh den König weg, stell eine Figur dazwischen oder schlag den Angreifer."
+  },
+  {
+   "id": "three-ways-out",
+   "title": "Drei Auswege",
+   "prompt": "Du stehst im Schach. Du kannst den König wegziehen, den Läufer dazwischenstellen oder den Turm schlagen. Was ist am besten?",
+   "hint": "Bei einem dieser Züge gewinnst du auch noch den schwarzen Turm.",
+   "success": "Oft ist es am besten, die Figur zu schlagen, die Schach gibt. Du hast das Schach abgewehrt und einen Turm gewonnen.",
+   "narration": "Wie kommst du aus dem Schach? Du kannst mit dem König ausweichen, eine Figur dazwischenziehen oder den Angreifer schlagen. Hier geht alles drei. Was ist am besten?"
+  },
+  {
+   "id": "what-is-checkmate",
+   "title": "Schachmatt",
+   "text": "Schachmatt ist ein Schach ohne Ausweg. Der König hat kein sicheres Feld, keine Figur kann sich dazwischenstellen und der Angreifer lässt sich nicht schlagen. Hier sperren die schwarzen Bauern ihren eigenen König ein. Gegen das Turmschach gibt es keine Rettung. Damit ist die Partie vorbei.",
+   "narration": "Schachmatt heißt, du stehst im Schach und kommst nicht mehr raus. Der König kann nicht fliehen. Niemand kann dazwischenziehen oder den Angreifer schlagen. So ein Matt zu geben ist das Ziel der ganzen Partie."
+  },
+  {
+   "id": "which-is-mate",
+   "title": "Wähle das Brett",
+   "question": "Wo ist der König schachmatt?",
+   "options": [
+    {
+     "text": "A",
+     "why": "Genau! Der König steht im Schach, und seine eigenen Bauern versperren ihm alle Fluchtfelder."
+    },
+    {
+     "text": "B",
+     "why": "Das ist Schach, aber der König kann nach h7 entkommen."
+    },
+    {
+     "text": "C",
+     "why": "Hier steht der König nicht einmal im Schach! Schwarz kann nichts mehr ziehen. Das ist Patt, also remis."
+    },
+    {
+     "text": "D",
+     "why": "Das ist Schach, aber niemand deckt die Dame. Der König kann sie einfach schlagen."
+    }
+   ],
+   "narration": "Schau dir alle vier Bretter an. Nur auf einem steht der König matt. Auf welchem?"
+  },
+  {
+   "id": "back-rank-mate",
+   "title": "Dein erstes Schachmatt",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Die eigenen Bauern sperren den schwarzen König ein. Greif ihn auf der Grundreihe an.",
+   "success": "Turm nach d8 ist matt. Die Bauern auf f7, g7 und h7 sperren ihren eigenen König ein.",
+   "narration": "Jetzt bist du dran. Der schwarze König versteckt sich hinter seinen Bauern. Aber die halten ihn auch gefangen. Mit welchem Turmzug beendest du die Partie?"
+  },
+  {
+   "id": "queen-and-king-mate",
+   "title": "Dame und König als Team",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Dein König deckt schon g7 und h7. Gib auf der achten Reihe Schach.",
+   "success": "Dame nach b8 ist matt. Die Dame beherrscht die ganze Grundreihe und dein König deckt die Fluchtfelder.",
+   "narration": "Dein König hilft hier mit. Er deckt die Felder direkt vor dem schwarzen König. Wo kann deine Dame so Schach geben, dass sie niemand mehr aufhält?"
+  },
+  {
+   "id": "check-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Nach welchem Zug stünde dein König immer noch im Schach?",
+   "options": [
+    {
+     "text": "Der Läufer schlägt den Bauern auf a6",
+     "why": "Genau. Der Läufer schlägt zwar einen Bauern, aber auf der e-Linie greift der Turm deinen König immer noch an."
+    },
+    {
+     "text": "König nach d1",
+     "why": "Der König verlässt die Linie des Turms. Damit ist das Schach abgewehrt."
+    },
+    {
+     "text": "Läufer nach e2",
+     "why": "Der Läufer stellt sich dem Turm in den Weg. Dein König ist sicher."
+    },
+    {
+     "text": "Der Läufer schlägt den Turm auf e8",
+     "why": "Wenn du den Turm schlägst, ist der Angreifer weg und das Schach abgewehrt."
+    }
+   ],
+   "narration": "Schau, wie der schwarze Turm angreift. Nach welchem Zug stünde dein König immer noch im Schach?"
+  }
+ ]
+}

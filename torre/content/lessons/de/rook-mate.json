@@ -1,0 +1,57 @@
+{
+ "title": "Matt mit König und Turm",
+ "summary": "Auch ein Turm kann mit Hilfe deines Königs mattsetzen. Sperr den gegnerischen König ein, dräng ihn an den Rand und stell deinen König gegenüber.",
+ "unit": "Einfache Mattführungen",
+ "steps": [
+  {
+   "id": "the-fence",
+   "title": "Der Turm zieht eine Grenze",
+   "text": "Der schwarze König kommt am Turm auf der vierten Reihe nicht vorbei. Ein Turm kontrolliert weniger Felder als eine Dame. Deshalb muss dein König mehr mithelfen. Das Ziel bleibt gleich. Dräng den König an den Brettrand und setze ihn dort matt.",
+   "narration": "Mit dem Turm funktioniert es ähnlich wie mit der Dame, es dauert nur etwas länger. Der Turm zieht eine Grenze quer übers Brett und dein König drängt den schwarzen König Schritt für Schritt zum Rand."
+  },
+  {
+   "id": "face-to-face",
+   "title": "König gegen König",
+   "prompt": "Die Könige stehen sich gegenüber. Setze in einem Zug matt.",
+   "hint": "Dein König deckt schon d7, e7 und f7. Gib auf der Grundreihe Schach.",
+   "success": "Turm nach a8 ist matt. Der Turm kontrolliert die ganze achte Reihe und dein König deckt die Fluchtfelder auf der siebten.",
+   "narration": "Schau dir die beiden Könige an. Sie stehen sich direkt gegenüber, mit genau einem freien Feld dazwischen. Das nennt man Opposition. Dein König deckt die Fluchtfelder auf der siebten Reihe. Ein Turmschach auf der Grundreihe ist also matt."
+  },
+  {
+   "id": "take-the-opposition",
+   "title": "Geh in die Opposition",
+   "prompt": "Matt in zwei Zügen. Zieh zuerst deinen König.",
+   "hint": "Der Turm versperrt dem König schon den Weg auf die g-Linie. Stell deinen König so, dass der schwarze König ihm gegenübertreten muss.",
+   "success": "Zieh deinen König nach e6. Schwarz bleibt nur e8, direkt gegenüber deinem König. Dann setzt der Turm auf g8 matt.",
+   "narration": "Der Turm auf der g-Linie sperrt schon eine Seite ab. Zieh deinen König nach e6. Dem schwarzen König bleibt nur ein Feld, nämlich e8. Dort steht er deinem König direkt gegenüber und der Turm erledigt den Rest."
+  },
+  {
+   "id": "waiting-move",
+   "title": "Der Wartezug",
+   "prompt": "Matt in zwei Zügen. Nimm dem König mit dem Turm so viele Felder, dass er in die Opposition gehen muss.",
+   "hint": "Kontrolliere die d-Linie. Dann kann der König nur noch auf deinen König zugehen.",
+   "success": "Turm nach d4 nimmt dem König d7 und d8. Ihm bleibt nur der Zug nach f8, direkt gegenüber deinem König. Turm nach d8 ist matt.",
+   "narration": "Manchmal brauchst du gar kein Schach. Zieh den Turm auf die d-Linie und warte einfach ab. Der schwarze König muss nach f8 ziehen, direkt in die Opposition. Dann setzt der Turm auf der Grundreihe matt."
+  },
+  {
+   "id": "when-to-check",
+   "title": "Wann reicht das Schach zum Matt?",
+   "question": "Wo muss dein König stehen, damit es matt ist?",
+   "options": [
+    {
+     "text": "König auf e6",
+     "why": "Auf e6 steht dein König dem schwarzen König mit genau einem freien Feld dazwischen gegenüber. Er deckt d7, e7 und f7. Der Turm kontrolliert die oberste Reihe. Schachmatt!"
+    },
+    {
+     "text": "König auf d6",
+     "why": "Dein König deckt d7 und e7, aber der schwarze König kann rechts über f7 entkommen."
+    },
+    {
+     "text": "König auf f6",
+     "why": "Dein König deckt e7 und f7, aber der schwarze König kann links über d7 entkommen."
+    }
+   ],
+   "narration": "Dein Turm gibt auf der obersten Reihe Schach. Probier die drei Felder für deinen König aus. Kann er d7, e7 und f7 gleichzeitig decken?"
+  }
+ ]
+}

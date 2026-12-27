@@ -1,0 +1,64 @@
+{
+ "title": "Die Falle im Englund-Gambit",
+ "summary": "Gegen 1.d4 opfert Schwarz einen Bauern und hofft, dass der weiße Läufer nach c3 zieht. Dann gewinnt eine Fesselung den Turm oder führt sogar zum Matt.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "the-gambit",
+   "title": "Ein riskantes Gambit",
+   "text": "Im Englund-Gambit beantwortet Schwarz den Bauernzug nach d4 mit dem Bauernzug nach e5 und opfert so einen Bauern. Die Eröffnung ist zweifelhaft. Wer mit Weiß gut vorbereitet ist, behält den Bauern und steht besser. Trotzdem fallen viele auf die Fallen herein.",
+   "narration": "Beim Englund-Gambit opfert Schwarz gleich im ersten Zug einen Bauern. Bauer nach d4. [move] Schwarz antwortet e5! [move] Weiß schlägt. [move] Springer nach c6. [move] Springer nach f3. [move] Dame nach e7. [move] Gegen aufmerksame Gegner ist das keine gute Eröffnung. Die Fallen solltest du aber mit beiden Farben kennen."
+  },
+  {
+   "id": "the-check",
+   "title": "Schach geben und zugreifen",
+   "text": "Läufer nach f4 deckt den Bauern auf e5. Die schwarze Dame gibt auf b4 Schach und greift zugleich den Bauern auf b2 an. Weiß stellt den Läufer dazwischen. Die Dame schlägt auf b2 und greift den Turm auf a1 an. Am besten wäre jetzt Springer nach c3. Dann könnte die schwarze Dame in Schwierigkeiten geraten.",
+   "narration": "Der weiße Läufer deckt den Mehrbauern. [move] Die schwarze Dame gibt auf b4 Schach. [move] Der Läufer stellt sich dazwischen. [move] Jetzt schnappt sich die Dame den Bauern auf b2. [move] Der Turm in der Ecke ist angegriffen."
+  },
+  {
+   "id": "the-pin",
+   "title": "Der Läufer sitzt fest",
+   "prompt": "Der weiße Läufer ist nach c3 gezogen und greift deine Dame an. Finde die entscheidende Antwort.",
+   "hint": "Darf der Läufer auf c3 wirklich ziehen? Schau dir die Diagonale von deinem Läufer auf f8 bis zum weißen König an.",
+   "success": "Läufer nach b4 fesselt den Läufer auf c3 an den weißen König. Damit kann er deine Dame nicht mehr schlagen. Weiß zieht sich zurück, und Dame schlägt a1 gewinnt den Turm.",
+   "narration": "Der weiße Läufer zieht nach c3, um deine Dame zu verjagen. Aber er steht auf einer gefährlichen Diagonale. Mit welchem Zug hältst du ihn dort fest?"
+  },
+  {
+   "id": "mate-on-c1",
+   "title": "Matt auf der Grundreihe",
+   "prompt": "Weiß hat den Läufer mit der Dame gedeckt. Beende die Partie.",
+   "hint": "Schlag den gefesselten Läufer. Schau dann auf der ersten Reihe nach den Feldern rund um den weißen König.",
+   "success": "Läufer schlägt c3. Nimmt die Dame zurück, setzt Dame nach c1 matt. Nimmt der Springer zurück, gewinnt Dame schlägt a1 mit Schach immer noch den Turm.",
+   "narration": "Weiß hat die Dame zur Deckung des Läufers herangezogen. Dadurch ist die Grundreihe kaum noch geschützt. Schlag den Läufer und such das Matt."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Weiß hat statt Läufer nach c3 die starke Antwort Springer nach c3 gewählt. Ein Turm auf b1 würde deine Dame jagen. Bring sie in Sicherheit.",
+   "nudge": "Deine Dame hat kaum Felder. Hindere den weißen Springer daran, sich an der Jagd zu beteiligen.",
+   "hint": "Läufer nach b4 fesselt den Springer auf c3 an den Läufer auf d2. Kommt der Turm nach b1, entwischt die Dame nach a3.",
+   "success": "Läufer nach b4 fesselt den Springer. Nach Turm b1 entkommt deine Dame nach a3. Du stehst noch etwas schlechter. Genug der Tricks! Entwickle deine Figuren, rochiere und kämpfe um den Bauern auf e5.",
+   "narration": "Wer aufpasst, antwortet mit Springer nach c3. Jetzt ist deine Dame in Gefahr. Fessle den Springer und bring die Dame in Sicherheit. Geht ein Gambit schief, spiel solide weiter."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Was sollte Weiß nach dem Damenschlag auf b2 statt Läufer nach c3 spielen?",
+   "options": [
+    {
+     "text": "Läufer nach c3 mit Angriff auf die Dame",
+     "why": "Genau dieser Zug läuft in die Fesselung."
+    },
+    {
+     "text": "Springer nach c3, um eine Figur zu entwickeln und die Dame mit dem Turm einzufangen",
+     "why": "Genau. Der Springer entwickelt sich sicher. Im nächsten Zug kann Turm nach b1 die gierige Dame verjagen oder sogar einfangen."
+    },
+    {
+     "text": "Bauer nach e4 für mehr Raum",
+     "why": "Der Turm auf a1 hängt noch. Mit Dame schlägt a1 gewinnt Schwarz Material."
+    }
+   ],
+   "narration": "Letzte Frage, diesmal aus Sicht von Weiß. Die schwarze Dame hat gerade auf b2 geschlagen. Was ist die beste Antwort für Weiß?"
+  }
+ ]
+}

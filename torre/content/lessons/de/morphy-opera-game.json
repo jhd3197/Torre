@@ -1,0 +1,79 @@
+{
+ "title": "Die Opernpartie",
+ "summary": "Paris 1858. In einer Opernloge schlägt Paul Morphy zwei Adlige mit dem wohl berühmtesten Damenopfer der Schachgeschichte.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "paris-1858",
+   "title": "Paris 1858",
+   "text": "Paul Morphy ist einundzwanzig, kommt aus New Orleans und schlägt in Europa einen Gegner nach dem anderen. Eines Abends laden ihn der Herzog von Braunschweig und Graf Isouard in der Pariser Oper in ihre Loge ein. Mitten in der Vorstellung fordern sie ihn zum Schach heraus. Während die Oper weiterläuft, spielt Morphy die Partie seines Lebens. Siebzehn Züge. Drück auf „Abspielen“.",
+   "narration": "Paris, 1858. In der Oper fordern zwei Adlige den einundzwanzigjährigen Paul Morphy während der Vorstellung zum Schach heraus. Siebzehn Züge später ist Schachgeschichte geschrieben. Drück auf „Abspielen“."
+  },
+  {
+   "id": "the-game",
+   "title": "Morphy – Herzog Karl und Graf Isouard, Paris 1858",
+   "text": "Morphys beide Gegner beraten sich vor jedem Zug. Es nützt ihnen nichts. Diese Partie ist bis heute ein Lehrstück für schnelle Entwicklung. Jede Figur bringt Morphy mit einer Drohung ins Spiel.",
+   "notes": [
+    {
+     "text": "3.d4! Morphy öffnet sofort das Zentrum. Entwicklung ist für ihn alles."
+    },
+    {
+     "text": "6.Lc4. Eine Figur nach der anderen kommt ins Spiel, jede mit einer Drohung."
+    },
+    {
+     "text": "7.Db3! Doppelangriff auf b7 und f7. Die beiden Gegner stehen schon unter Druck."
+    },
+    {
+     "text": "9.Lg5. Der Springer ist an die Dame gefesselt. Der Druck lässt keinen Zug lang nach."
+    },
+    {
+     "text": "10.Sxb5! Morphy opfert einen Springer, um die Linien zum König aufzureißen."
+    },
+    {
+     "text": "12.O-O-O. Der König steht sicher und der Turm landet auf der offenen Linie. Zwei Ziele mit einem Zug."
+    },
+    {
+     "text": "13.Txd7! Das Turmopfer. Die schwarzen Verteidiger werden einer nach dem anderen von ihren Feldern weggelockt."
+    },
+    {
+     "text": "15.Lxd7+ Sxd7. Jetzt sind kaum noch Verteidiger auf der Grundreihe übrig."
+    },
+    {
+     "text": "16.Db8+!! Das Damenopfer. Der Springer muss schlagen …"
+    },
+    {
+     "text": "17.Td8# Schachmatt! Vielleicht das berühmteste Finale der Schachgeschichte, gespielt zwischen zwei Akten in der Oper."
+    }
+   ],
+   "narration": "Zwei Gegner, die sich vor jedem Zug beraten. Es hilft ihnen nichts. Schau dir dieses Lehrstück über schnelle Entwicklung an."
+  },
+  {
+   "id": "the-finish",
+   "title": "Morphys Finale",
+   "prompt": "Der schwarze König und der Turm stehen auf der Grundreihe. Finde Morphys berühmtes Matt in zwei Zügen.",
+   "hint": "Die Dame darf sich zum Schlag anbieten, wenn sich dadurch die d-Linie öffnet.",
+   "success": "Db8+!! Sxb8 Td8#. Das unsterbliche Finale der Opernpartie. Du hast gespielt wie Morphy.",
+   "narration": "Jetzt sitzt du in der Oper. Matt in zwei Zügen. Findest du Morphys Finale?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Die wichtigste Lektion",
+   "question": "Seit über 160 Jahren studieren Schachspieler die Opernpartie. Was ist die wichtigste Lektion dieser Partie?",
+   "options": [
+    {
+     "text": "Alle Figuren schnell entwickeln und Linien zum König öffnen",
+     "why": "Genau. Alle Figuren von Morphy machten beim Angriff mit. Der schwarze Turm und der Läufer dagegen zogen kein einziges Mal."
+    },
+    {
+     "text": "Die Dame bis zum Endspiel zu Hause lassen",
+     "why": "Morphys Dame führte den Angriff an und opferte sich sogar für das Finale."
+    },
+    {
+     "text": "Erst Material gewinnen, dann angreifen",
+     "why": "Morphy gab Material her. Zeit und offene Linien waren ihm mehr wert als Figuren."
+    }
+   ],
+   "narration": "Zum Abschluss eine Frage. Was lehrt uns diese Partie?"
+  }
+ ]
+}

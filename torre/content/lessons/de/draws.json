@@ -1,0 +1,59 @@
+{
+ "title": "Remis",
+ "summary": "Nicht jede Partie hat einen Sieger. Hier lernst du die Stellungswiederholung, die 50-Züge-Regel, das Remis bei unzureichendem Material und das Remis durch Vereinbarung kennen.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "ways-to-draw",
+   "title": "Für jeden einen halben Punkt",
+   "text": "Remis heißt unentschieden. Das Patt kennst du schon. Weitere Gründe sind zu wenig Material zum Mattsetzen, dreimal dieselbe Stellung, je fünfzig Züge ohne Schlag- oder Bauernzug und die Einigung beider Spieler. Hier können König und Läufer allein den anderen König niemals mattsetzen. Die Partie ist sofort remis.",
+   "narration": "Nicht jede Partie hat einen Sieger. König und Läufer allein können den gegnerischen König nie mattsetzen. Hier ist die Partie also schon remis. Wann kann eine Partie sonst noch unentschieden enden?"
+  },
+  {
+   "id": "repetition",
+   "title": "Dreifache Stellungswiederholung",
+   "text": "Kommt dieselbe Stellung bei gleichem Zugrecht dreimal vor, kann man Remis beanspruchen. Das kann die schlechter stehende Seite retten. Gibt sie immer wieder Schach, ohne dass der König entkommt, nennt man das Dauerschach. Hier liegt Weiß weit zurück. Schwarz droht mit der Dame auf c1 mattzusetzen.",
+   "narration": "Kommt genau dieselbe Stellung dreimal vor, kannst du Remis beanspruchen. Das kann dich in einer schlechten Stellung retten. Hier steht Weiß kurz vor dem Matt, aber die weiße Dame kann endlos Schach geben."
+  },
+  {
+   "id": "perpetual-check",
+   "title": "Rette die Partie",
+   "prompt": "Du liegst weit zurück. Gib immer wieder Schach, bis sich die Stellung wiederholt.",
+   "hint": "Gib von e8 aus Schach. Versteckt sich der König auf h7, gib von h5 aus Schach. Dann geht es von vorn los.",
+   "success": "Der schwarze König kann nur zwischen g8 und h7 hin und her ziehen. Deine Dame gibt ständig Schach. Die Stellung wiederholt sich, und du rettest dich ins Remis.",
+   "narration": "Schwarz hat eine Dame und einen Turm mehr und droht mattzusetzen. Gib noch nicht auf! Gib Schach und gleich noch einmal Schach. Immer hin und her. Der König kommt nicht davon."
+  },
+  {
+   "id": "fifty-moves",
+   "title": "Die 50-Züge-Regel",
+   "text": "Haben beide Seiten je fünfzig Züge lang weder eine Figur geschlagen noch einen Bauern gezogen, kann jede Seite Remis beanspruchen. So dauert die Partie nicht ewig, wenn keiner vorankommt, etwa hier mit einem Turm auf jeder Seite.",
+   "narration": "Dann gibt es noch die Fünfzig-Züge-Regel. Wenn beide Seiten je fünfzig Züge lang nichts schlagen und keinen Bauern ziehen, kann man Remis beanspruchen. Niemand muss seine Figuren ewig hin und her schieben."
+  },
+  {
+   "id": "by-agreement",
+   "title": "Ein Handschlag",
+   "text": "Beide Spieler können sich auch auf Remis einigen. Einer bietet es an, der andere nimmt an. In ausgeglichenen Stellungen wie diesem Bauernendspiel vereinbaren starke Spieler häufig Remis.",
+   "narration": "Am einfachsten ist es, wenn ihr euch einig seid. Steht die Partie völlig ausgeglichen, bietet einer Remis an, der andere schlägt ein und die Partie ist vorbei."
+  },
+  {
+   "id": "draws-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Welches Endspiel ist sofort remis, weil keine Seite je mattsetzen kann?",
+   "options": [
+    {
+     "text": "König und Springer gegen den alleinigen König",
+     "why": "König und Springer allein können keinen einzelnen König mattsetzen. Das Material reicht dafür nicht aus."
+    },
+    {
+     "text": "König und Turm gegen den alleinigen König",
+     "why": "König und Turm können das Matt erzwingen. Dieses Endspiel ist gewonnen."
+    },
+    {
+     "text": "König und Bauer gegen den alleinigen König",
+     "why": "Der Bauer könnte sich noch in eine Dame umwandeln. Also geht die Partie weiter."
+    }
+   ],
+   "narration": "Noch eine Frage, dann hast du die Spielregeln geschafft! Welches dieser Endspiele ist auf jeden Fall remis?"
+  }
+ ]
+}

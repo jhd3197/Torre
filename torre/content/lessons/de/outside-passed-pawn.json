@@ -1,0 +1,54 @@
+{
+ "title": "Der entfernte Freibauer",
+ "summary": "Ein Freibauer weit weg von den anderen Bauern ist ein Köder. Der gegnerische König muss ihm nachlaufen und dein König kann am anderen Flügel Bauern einsammeln.",
+ "steps": [
+  {
+   "id": "far-away",
+   "title": "Weit weg vom Geschehen",
+   "text": "Am Königsflügel steht es zwei Bauern gegen zwei. Weiß hat einen Mehrbauern auf der a-Linie, weit weg von den anderen. Das ist ein entfernter Freibauer. Der schwarze König muss hinüberlaufen und ihn aufhalten. Währenddessen zieht der weiße König zum Königsflügel und sammelt dort die schwarzen Bauern ein.",
+   "narration": "Zähl mal die Bauern. Zwei gegen zwei am Königsflügel und ein einzelner weißer Bauer ganz drüben auf der a-Linie. Das ist ein entfernter Freibauer. Er dient als Köder. Der schwarze König muss ihm nachlaufen und schon hat der weiße König am Königsflügel freie Bahn."
+  },
+  {
+   "id": "the-decoy",
+   "title": "Gib den Bauern her",
+   "prompt": "Der schwarze König steht kurz davor, deinen a-Bauern zu schlagen. Lass ihn dafür Zeit verlieren und mach dich dann auf den Weg zum Königsflügel.",
+   "hint": "Zieh den a-Bauern noch einen Schritt vor, damit der König ganz bis zur a-Linie laufen muss. Dann steuere auf g7 zu.",
+   "success": "Der schwarze König hängt auf der a-Linie fest, während dein König erst den g-Bauern und dann den h-Bauern schlägt. Dein h-Bauer wird lange vor der Rückkehr des schwarzen Königs zur Dame.",
+   "narration": "Dein a-Bauer ist ohnehin verloren. Verkauf ihn so teuer wie möglich. Zieh ihn noch ein Feld vor, damit der schwarze König bis ganz an den Rand muss. Dann mach kehrt und lauf zu den Bauern am Königsflügel."
+  },
+  {
+   "id": "count-the-moves",
+   "title": "Warum das funktioniert",
+   "text": "Vergleiche die beiden Könige. Der schwarze König steht auf der a-Linie, fünf oder sechs Züge vom Königsflügel entfernt. Der weiße König steht direkt neben den schwarzen Bauern. Bis der schwarze König zurück ist, hat Weiß beide geschlagen und schon einen Bauern auf dem Weg zur Dame. Je weiter der Freibauer entfernt ist, desto weiter lockt er den gegnerischen König weg.",
+   "narration": "Schau dir die beiden Könige jetzt an. Der schwarze König steht ganz am Brettrand, weit weg vom Geschehen. Der weiße König steht direkt neben den schwarzen Bauern. Genau um diesen Unterschied bei den Laufwegen geht es beim entfernten Freibauern."
+  },
+  {
+   "id": "pick-the-road",
+   "title": "Wähle den richtigen Weg",
+   "prompt": "Dieselbe Idee mit mehr Bauern. Locke den König weg und finde dann den Weg zum Gewinn.",
+   "hint": "Nachdem der a-Bauer gefallen ist, ist der Bauer auf f7 die Schwachstelle. Dein König erreicht ihn durchs Zentrum über d6 und e7.",
+   "success": "Dein König läuft über d6 und e7, um den Bauern auf f7 von hinten anzugreifen. Dort können die schwarzen Bauern ihn nicht vertreiben. Der direkte Weg über f5 oder g4 führt vor eine Bauernmauer und reicht nur zum Remis.",
+   "narration": "Diesmal sind mehr Bauern auf dem Brett. Deshalb kommt es auf den Weg an. Sobald du den König weggelockt hast, lauf durchs Zentrum und greif die schwarzen Bauern von hinten an. So umgehst du ihre Verteidigung."
+  },
+  {
+   "id": "what-makes-it-strong",
+   "title": "Teste dich selbst",
+   "question": "Warum ist ein entfernter Freibauer im Bauernendspiel so stark?",
+   "options": [
+    {
+     "text": "Er lockt den gegnerischen König von den anderen Bauern weg",
+     "why": "Während der gegnerische König dem Köder nachläuft, kann dein König am anderen Flügel ungestört die Bauern gewinnen."
+    },
+    {
+     "text": "Er wandelt sich immer ganz allein um",
+     "why": "Meistens kommt er gar nicht zur Umwandlung. Er soll weit weg von den anderen Bauern geschlagen werden und den gegnerischen König damit Zeit kosten."
+    },
+    {
+     "text": "Er schützt deinen König",
+     "why": "Er ist zu weit weg, um etwas zu schützen. Gerade der lange Weg macht ihn so stark."
+    }
+   ],
+   "narration": "Letzte Frage. Warum ist ein entfernter Freibauer so stark? Wenn du das verstehst, weißt du genau, warum auch Meister so gern einen haben. Gut gemacht!"
+  }
+ ]
+}

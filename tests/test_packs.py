@@ -45,11 +45,17 @@ class CommentaryLineTests(unittest.TestCase):
 class CoachVoiceTests(unittest.TestCase):
     """A female and a male coach per language, each its own pack and audio folder."""
 
-    def test_each_language_has_both_voices_in_their_own_folders(self):
+    def test_each_language_can_serve_both_packs_in_its_own_folders(self):
         for lang in translations.LANGS:
+            for gender in narrate.GENDERS:
+                self.assertIn(narrate.pack_folder(lang, gender), packs.VOICES)
+        self.assertEqual((narrate.pack_folder('de', 'female'), narrate.pack_folder('de', 'male')), ('de', 'de-male'))
+        self.assertEqual((narrate.pack_folder('en', 'female'), narrate.pack_folder('es', 'male')), ('en', 'es-male'))
+
+    def test_kokoro_presets_keep_both_voices(self):
+        for lang in ('en', 'es', 'pt'):
             self.assertEqual(set(narrate.VOICES[lang]), {'female', 'male'})
             self.assertNotEqual(narrate.VOICES[lang]['female'], narrate.VOICES[lang]['male'])
-        self.assertEqual((narrate.pack_folder('en', 'female'), narrate.pack_folder('es', 'male')), ('en', 'es-male'))
 
     def test_the_male_voice_is_served_from_its_own_pack(self):
         with tempfile.TemporaryDirectory() as tmp:
