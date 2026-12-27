@@ -1,0 +1,48 @@
+{
+ "title": "Der Zwischenzug",
+ "summary": "Bevor du wie erwartet zurückschlägst, prüfe, ob du zuerst mit einem Schach oder einem Schlagzug etwas gewinnen kannst.",
+ "steps": [
+  {
+   "id": "not-so-fast",
+   "title": "Nicht so schnell",
+   "text": "Der schwarze Läufer hat gerade auf d2 geschlagen. Es liegt nahe, sofort mit dem König zurückzuschlagen. Doch wenn das auch im nächsten Zug noch geht, hast du Zeit. Frag dich, ob du vorher mit einem Schach oder einem Schlagzug etwas gewinnen kannst. So einen eingeschobenen Zug nennt man Zwischenzug.",
+   "narration": "Schwarz hat gerade auf d2 geschlagen und du willst schon zurückschlagen. Warte kurz. Wenn der Läufer nicht wegläuft, kannst du vielleicht zuerst mit Schach etwas anderes mitnehmen und danach zurückschlagen."
+  },
+  {
+   "id": "check-first",
+   "title": "Erst Schach geben, dann zurückschlagen",
+   "prompt": "Gewinne Material, bevor du den Läufer zurückschlägst.",
+   "hint": "Der schwarze Turm auf g8 ist ungedeckt. Wenn du ihn schlägst, gibst du Schach.",
+   "success": "Dxg8+ gewinnt den Turm mit Schach. Schwarz muss das Schach abwehren und danach kannst du den Läufer immer noch mit Kxd2 schlagen. Dazwischen hast du einen ganzen Turm gewonnen.",
+   "narration": "Der Turm auf g8 steht ungedeckt. Wenn du ihn schlägst, gibst du Schach. Nimm ihn zuerst mit. Schwarz muss das Schach abwehren und der Läufer auf d2 ist im nächsten Zug immer noch für deinen König da."
+  },
+  {
+   "id": "rook-first",
+   "title": "Erst den Turm schlagen, dann die Dame",
+   "prompt": "Die schwarze Dame hat gerade deine Dame auf d4 geschlagen. Gewinne noch etwas dazu, bevor du zurückschlägst.",
+   "hint": "Nimmt der Springer sofort zurück, schlägt der schwarze Turm deinen auf e1 und setzt matt. Nutze zuerst die e-Linie.",
+   "success": "Txe8+! Du gewinnst den Turm mit Schach und nimmst erst dann mit Sxd4 die Dame. Nach einem voreiligen Sxd4 hätte Schwarz mit Txe1 mattgesetzt.",
+   "narration": "Schwarz hat gerade deine Dame geschlagen. Dein Springer steht schon zum Zurückschlagen bereit. Aber schau dir die beiden Türme auf der e-Linie an. Wenn du jetzt zurückschlägst, schlägt der schwarze Turm deinen und setzt matt. Nimm also zuerst den Turm mit Schach und im nächsten Zug die Dame."
+  },
+  {
+   "id": "zwischenzug-quiz",
+   "title": "Wann lohnt sich die Suche?",
+   "question": "Wann solltest du nach einem Zwischenzug suchen?",
+   "options": [
+    {
+     "text": "Immer wenn du scheinbar zurückschlagen musst. Prüfe, ob vorher ein Schach oder ein Schlagzug möglich ist.",
+     "why": "Gerade wenn du ganz automatisch zurückschlagen willst, versteckt sich oft ein Zwischenzug. Kann die Figur nicht weglaufen, hast du vielleicht vorher noch einen Zug frei."
+    },
+    {
+     "text": "Nur wenn du auf Verlust stehst",
+     "why": "Mit Zwischenzügen kannst du in jeder Stellung Material gewinnen. Entscheidend ist, welche Antworten du erzwingen kannst."
+    },
+    {
+     "text": "Nie. Immer sofort zurückschlagen.",
+     "why": "Oft ist Zurückschlagen richtig. Aber wie du gerade gesehen hast, kann ein Schach davor einen ganzen Turm gewinnen."
+    }
+   ],
+   "narration": "Letzte Frage. Wann lohnt es sich, nach einem Zwischenzug zu suchen? Denk an den Moment, in dem du ganz automatisch zurückschlagen möchtest. Jetzt denkst du schon wie die Profis!"
+  }
+ ]
+}

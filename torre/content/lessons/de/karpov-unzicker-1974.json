@@ -1,0 +1,91 @@
+{
+ "title": "Wie Karpow den Gegner einengt",
+ "summary": "Nizza 1974. Anatoli Karpow nimmt seinem Gegner einen sinnvollen Zug nach dem anderen, bis er bei gleichem Material aufgibt.",
+ "unit": "Karpow und Kasparow",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Nizza 1974",
+   "text": "Anatoli Karpow wurde 1975 Weltmeister, als Bobby Fischer seinen Titel nicht verteidigte. Er behielt ihn zehn Jahre lang. Karpow engte seine Gegner Stück für Stück ein. Er gewann Raum, nahm ihnen die guten Felder und wartete ab. Bei der Schacholympiade 1974 in Nizza spielte er gegen den westdeutschen Großmeister Wolfgang Unzicker.",
+   "narration": "Nizza, 1974. Der junge Anatoli Karpow, bald schon Weltmeister, gegen Wolfgang Unzicker. Schau, wie Karpow seinem Gegner immer weniger Platz lässt."
+  },
+  {
+   "id": "the-game",
+   "title": "Karpow – Unzicker, Schacholympiade Nizza 1974",
+   "text": "Eine geschlossene Spanische Partie. Lange passiert nichts Spektakuläres. Karpow schließt das Zentrum, besetzt die a-Linie und drängt die schwarzen Figuren langsam zurück, bis sie nichts mehr ausrichten können.",
+   "notes": [
+    {
+     "text": "13.d5. Karpow schließt das Zentrum. Jetzt verlagert sich der Kampf auf die Flügel."
+    },
+    {
+     "text": "15.axb5. Die a-Linie öffnet sich. Karpow möchte sie für seine Türme haben."
+    },
+    {
+     "text": "22...c4. Unzicker schließt auch den Damenflügel. Für seine Figuren wird es eng."
+    },
+    {
+     "text": "24.La7! Ein überraschendes Feld. Der Läufer sitzt tief im schwarzen Lager, kein Bauer kann ihn vertreiben und dem schwarzen Turm auf a8 fehlt eine freie Linie."
+    },
+    {
+     "text": "26.Tea1. Beide weißen Türme stehen auf der a-Linie."
+    },
+    {
+     "text": "30.f4. Am Damenflügel ist alles verriegelt. Karpow eröffnet am Königsflügel eine zweite Front."
+    },
+    {
+     "text": "31.f5. Jetzt ist auch der Königsflügel geschlossen. Weiß hat überall mehr Raum."
+    },
+    {
+     "text": "41.Lxf7+. Die weißfeldrigen Läufer verschwinden vom Brett. Jetzt ist g6 ein Loch."
+    },
+    {
+     "text": "44.Sh5. Das Material ist völlig ausgeglichen und doch gab Unzicker auf. Seine Figuren sitzen fest und die weiße Dame und die Springer rücken dem König auf den Leib."
+    }
+   ],
+   "narration": "Hier gibt es kein Feuerwerk. Mit jedem ruhigen Zug gewinnt Karpow Felder, Linien und Raum.",
+   "guesses": [
+    {
+     "prompt": "Karpow möchte den besten schwarzen Verteidiger der weißen Felder abtauschen.",
+     "hint": "Dein weißfeldriger Läufer kann dem Läufer auf f7 einen Tausch anbieten.",
+     "why": "35.Lh5 bietet den Tausch der weißfeldrigen Läufer an. Sobald sie weg sind, werden g6 und f7 zu Löchern in der Nähe des schwarzen Königs."
+    },
+    {
+     "prompt": "Die Läufer sind weg. Wohin zieht die Dame?",
+     "hint": "Nutze das Feld, das der Läufer gerade verlassen hat.",
+     "why": "42.Dh5 zielt auf g6, das Loch vor dem König. Als Nächstes kommt Dg6 und dann ein Springer nach h5."
+    },
+    {
+     "prompt": "Die Dame steht auf h5. Zieh sie ins Loch.",
+     "hint": "Welches Feld vor dem schwarzen König kann kein schwarzer Bauer mehr decken?",
+     "why": "43.Dg6 bringt die Dame direkt neben den schwarzen König. Kein Bauer kann sie vertreiben und die Springer eilen ihr zu Hilfe."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Warum aufgeben?",
+   "question": "Am Ende war das Material genau ausgeglichen. Warum gab Unzicker auf?",
+   "options": [
+    {
+     "text": "Seine Figuren hatten keine guten Züge mehr und konnten die weißen Drohungen nicht abwehren",
+     "why": "Richtig. Karpow hatte seinem Gegner alle nützlichen Felder genommen. Da spielte das Material keine Rolle mehr."
+    },
+    {
+     "text": "Seine Zeit war abgelaufen",
+     "why": "Dafür gibt es in der Partie keinen Hinweis. Schon die Stellung war verloren."
+    },
+    {
+     "text": "Ihm drohte ein erzwungenes Matt in einem Zug",
+     "why": "Es gab kein Matt in einem Zug. Die Drohungen bauten sich langsam auf, ließen sich aber nicht mehr abwehren."
+    }
+   ],
+   "narration": "Das Material war gleich. Warum hat Schwarz aufgegeben?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Nimm dem Gegner die guten Züge",
+   "text": "Karpow gewann ohne ein einziges Opfer. Er gewann Raum, stellte einen Läufer auf ein Feld, von dem ihn niemand vertreiben konnte, und beherrschte die a-Linie. Dann tauschte er die Verteidiger der schwachen schwarzen Felder ab. Hat der Gegner keine sinnvollen Züge mehr, kann seine Stellung selbst bei gleichem Material verloren sein.",
+   "narration": "Du musst nicht immer Material gewinnen. Nimm deinem Gegner die guten Züge. Dann gewinnt sich die Stellung fast von selbst."
+  }
+ ]
+}

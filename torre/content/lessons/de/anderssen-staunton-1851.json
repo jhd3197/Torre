@@ -1,0 +1,99 @@
+{
+ "title": "Anderssen in London 1851",
+ "summary": "Beim ersten internationalen Schachturnier besiegt Adolf Anderssen den Organisator Howard Staunton mit einem Bauernsturm gegen dessen König.",
+ "unit": "Die Schachromantik",
+ "steps": [
+  {
+   "id": "london-1851",
+   "title": "London 1851",
+   "text": "1851 lockt die Weltausstellung zahlreiche Besucher nach London. Gleichzeitig findet dort das erste internationale Schachturnier statt. Organisiert hat es Howard Staunton, Englands führender Spieler. Adolf Anderssen, ein Mathematiklehrer aus Breslau, gewinnt das Turnier und schlägt auf dem Weg zum Sieg auch Staunton selbst. In dieser Partie antwortet Staunton auf 1.e4 mit der Sizilianischen Verteidigung.",
+   "narration": "London, 1851. Das erste internationale Schachturnier. Ein Lehrer aus Breslau namens Adolf Anderssen besiegt den Organisator Howard Staunton. Achte darauf, wie seine Bauern vorrücken."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Staunton, London 1851",
+   "text": "Anderssen richtet Dame und Läufer auf den schwarzen König. Dann lässt er am Königsflügel einen Bauern nach dem anderen vorrücken. Staunton sucht Gegenspiel am Damenflügel. Bei Anderssens entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "9.Dh5. Die Dame geht direkt an den Königsflügel. Zusammen mit dem Läufer auf d3 zielt sie auf h7."
+    },
+    {
+     "text": "10.e5. Der Bauer gewinnt Raum und nimmt dem schwarzen Springer sein bestes Verteidigungsfeld f6."
+    },
+    {
+     "text": "12.f4. Der f-Bauer stützt e5 und steht zum Vormarsch bereit."
+    },
+    {
+     "text": "16.g4. Jetzt macht auch der g-Bauer mit. Die weißen Bauern rücken auf den König zu."
+    },
+    {
+     "text": "18.Tf3. Der Turm kommt auf die dritte Reihe. Von dort kann er zum König hinüberschwenken."
+    },
+    {
+     "text": "20...Dxa2. Staunton schnappt sich am Damenflügel einen Bauern, weit weg von seinem eigenen König."
+    },
+    {
+     "text": "22...Txd3. Staunton gibt einen Turm für den gefährlichen Läufer, um den Angriff zu bremsen."
+    },
+    {
+     "text": "26.h7+. Jetzt steht ein weißer Bauer direkt neben dem schwarzen König."
+    },
+    {
+     "text": "29.f5. Der letzte Bauer schließt sich dem Sturm an."
+    },
+    {
+     "text": "33.Tg3. Die Schachgebote sind vorbei und nichts kann das Matt mehr verhindern. Staunton gab auf."
+    }
+   ],
+   "narration": "Anderssen richtet alles auf den schwarzen König. Dann setzen sich seine Bauern in Bewegung. Staunton zieht in die andere Richtung. Findest du Anderssens wichtigste Züge?",
+   "guesses": [
+    {
+     "prompt": "Stauntons Dame hat sich auf a2 einen Bauern geholt. Bring eine weitere Figur in den Angriff.",
+     "hint": "Dein Turm auf f3 kann seitlich auf eine Linie ziehen, die direkt zum König führt.",
+     "why": "21.Th3! Der Turm gesellt sich auf der h-Linie zur Dame. Jetzt ist h7 doppelt angegriffen. Staunton musste mit 21...h6 seinen König schwächen."
+    },
+    {
+     "prompt": "Der schwarze Springer hat sich nach e7 zurückgezogen. Reiß den Schutz des schwarzen Königs auf.",
+     "hint": "Einer deiner Bauern kann direkt neben dem König schlagen.",
+     "why": "25.gxh6! Nimmt Schwarz zurück, öffnet sich die g-Linie zum König. Staunton versuchte stattdessen 25...g6, doch der Bauer zog einfach mit Schach weiter nach h7."
+    },
+    {
+     "prompt": "Finde das Schach, mit dem deine Dame ganz nah an den schwarzen König herankommt.",
+     "hint": "Deine Dame auf g5 kann auf ein Feld ziehen, das dein Bauer auf e5 deckt.",
+     "why": "28.Df6+! Der Bauer auf e5 deckt die Dame und Schwarz muss auf g7 den Springer dazwischenstellen. Jetzt ist dieser Springer an den König auf h8 gefesselt."
+    },
+    {
+     "prompt": "Der schwarze Springer auf g7 ist gefesselt. Greif ihn mit einer weiteren Figur an.",
+     "hint": "Dein Läufer auf e3 kann g7 ebenfalls angreifen.",
+     "why": "30.Lh6! Dame und Läufer greifen g7 an. Nur der König deckt das Feld. Staunton bleiben ein paar Schachgebote, dann ist Schluss."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Bauern als Rammböcke",
+   "text": "Anderssen gewann mit einem Bauernsturm. Der e-, der f- und der g-Bauer rückten auf den schwarzen König zu, die Figuren dicht dahinter. Zielen deine Figuren auf den gegnerischen König, können Bauern wie Rammböcke seinen Schutz einreißen. Stauntons Dame gewann am anderen Flügel einen Bauern, doch ein Bauer auf a2 hilft bei der Verteidigung von h7 überhaupt nicht.",
+   "narration": "Drei Bauern marschierten auf den schwarzen König zu und die Figuren folgten dicht dahinter. Der Bauer, den Staunton am Damenflügel eingesammelt hatte, half seinem König überhaupt nicht."
+  },
+  {
+   "id": "quiz",
+   "title": "Zu langsam",
+   "question": "Warum war Stauntons 20...Dxa2 zu langsam?",
+   "options": [
+    {
+     "text": "Gerade als der weiße Angriff ins Rollen kam, entfernte sich seine Dame weit von seinem König",
+     "why": "Genau. Den Mehrbauern hatte er, aber die Dame kam nicht rechtzeitig zur Verteidigung zurück."
+    },
+    {
+     "text": "Bauern zu schlagen ist immer falsch",
+     "why": "Oft lohnt es sich, einen ungedeckten Bauern mitzunehmen. Hier kostete es einfach zu viel Zeit."
+    },
+    {
+     "text": "Die Dame saß auf a2 in der Falle",
+     "why": "Die Dame war nie gefangen. Sie war einfach zu weit von ihrem eigenen König entfernt."
+    }
+   ],
+   "narration": "Eine Frage noch. Was war daran falsch, den Bauern auf a2 mitzunehmen?"
+  }
+ ]
+}

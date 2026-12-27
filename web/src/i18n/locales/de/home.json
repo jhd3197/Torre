@@ -1,0 +1,133 @@
+{
+ "label": "Was du jetzt tun kannst",
+ "hero": {
+  "resumeStep": "Bei Schritt {{step}} von {{total}} weitermachen",
+  "label": "Setze deine Reise fort",
+  "failedTitle": "Die Karte zur Geschichte ist nicht erreichbar.",
+  "failedText": "Dein Fortschritt ist gespeichert. Versuche, die Karte direkt zu öffnen.",
+  "openStory": "Geschichte öffnen",
+  "loading": "Dein nächster Schritt wird gesucht…",
+  "doneEyebrow": "Alle Kapitel geschafft",
+  "doneTitle": "Reise abgeschlossen.",
+  "doneText": "Alle Lektionen gemeistert, alle Aufgabenserien gelöst, alle Endgegner besiegt. Jetzt gehört das Brett dir!",
+  "revisit": "Zurück zur Karte",
+  "chapter": "Kapitel {{number}} · {{title}} · {{kind}}",
+  "start": {
+   "lesson": "Lektion starten",
+   "gauntlet": "Aufgabenserie starten",
+   "boss": "Gegen den Endgegner antreten"
+  },
+  "gauntletTitle": "Aufgabenserie",
+  "bossTitle": "Endgegner: {{name}}",
+  "kind": {
+   "lesson": "Lektion",
+   "gauntlet": "Aufgabenserie",
+   "boss": "Duell mit dem Endgegner"
+  }
+ },
+ "practice": {
+  "remember": "Eine Stellung aus deinem Training",
+  "recall": "Schaffst du es diesmal ohne Hilfe?",
+  "reviewOne": "Noch einmal versuchen",
+  "returnLesson": "Weiter mit „{{title}}“",
+  "returnStep": "Bei Schritt {{step}} von {{total}} weitermachen",
+  "again": "Bereit für die nächste Herausforderung?",
+  "fresh": "Versuch dich an einer neuen Stellung zum Thema „{{theme}}“",
+  "puzzles": {
+   "title": "Aufgaben",
+   "rating": "Wertung {{rating}}",
+   "text": "Taktikaufgaben auf deinem Niveau gegen die Uhr."
+  },
+  "review": {
+   "title": "Lerne aus deinen Fehlern",
+   "due_one": "Heute gibt es {{count}} Fehler zu korrigieren.",
+   "due_other": "Heute gibt es {{count}} Fehler zu korrigieren.",
+   "caughtUp": "Für heute ist alles erledigt.",
+   "text": "Übe deine Fehlerstellen, bis du den richtigen Zug sicher findest."
+  },
+  "bot": {
+   "title": "Gegen einen Bot spielen",
+   "text": "Ein Gegner auf deinem Niveau wartet auf dich."
+  },
+  "label": "Üben",
+  "heading": "Wie geht’s weiter?"
+ },
+ "today": {
+  "label": "Heute",
+  "streak_one": "{{count}} Tag in Folge",
+  "streak_other": "{{count}} Tage in Folge",
+  "goalLabel": "Heutiges XP-Ziel",
+  "goalMet": "Ziel erreicht",
+  "progress": "Heute {{xp}} von {{goal}} XP",
+  "days": {
+   "mon": "Mo",
+   "tue": "Di",
+   "wed": "Mi",
+   "thu": "Do",
+   "fri": "Fr",
+   "sat": "Sa",
+   "sun": "So"
+  }
+ },
+ "resume": {
+  "oneMove": "<strong>Laufende Partie:</strong> Du gegen {{bot}}, {{count}} Zug gespielt",
+  "moves": "<strong>Laufende Partie:</strong> Du gegen {{bot}}, {{count}} Züge gespielt",
+  "continue": "Weiter"
+ },
+ "journey": {
+  "title": "Deine Reise",
+  "progress": "Kapitel {{number}} von {{total}}",
+  "done": "Alle Kapitel geschafft",
+  "open": "Karte öffnen",
+  "state": {
+   "done": "{{title}} · geschafft",
+   "current": "{{title}} · hier bist du",
+   "locked": "{{title}} · liegt noch vor dir"
+  }
+ },
+ "phone": {
+  "hello": {
+   "morning": "Guten Morgen, {{name}}",
+   "afternoon": "Guten Tag, {{name}}",
+   "evening": "Guten Abend, {{name}}"
+  },
+  "helloPlain": {
+   "morning": "Guten Morgen",
+   "afternoon": "Guten Tag",
+   "evening": "Guten Abend"
+  },
+  "ready": {
+   "lesson": "Bereit für die heutige Lektion?",
+   "gauntlet": "Bereit für die Aufgabenserie?",
+   "boss": "Bereit für den Endgegner?"
+  },
+  "continue": "Partie fortsetzen",
+  "versus": "Gegen {{name}} · Zug {{move}}",
+  "yourTurn": "Du bist am Zug",
+  "theirTurn": "{{name}} ist am Zug",
+  "recent": "Letzte Partien",
+  "seeAll": "Alle anzeigen",
+  "result": {
+   "won": "S",
+   "lost": "N",
+   "drew": "R",
+   "unknown": "·"
+  },
+  "vs": "Gegen {{name}}",
+  "moves_one": "{{count}} Zug",
+  "moves_other": "{{count}} Züge",
+  "accuracy": "Deine Genauigkeit",
+  "days_one": "{{count}} Tag",
+  "days_other": "{{count}} Tage",
+  "settings": "Einstellungen",
+  "doors": {
+   "bot": "Wähle einen Gegner auf deinem Niveau",
+   "puzzles": "Taktikaufgaben passend zu deiner Wertung",
+   "arenaTitle": "Arena",
+   "arena": "Steig in der Bot-Rangliste auf",
+   "reviewTitle": "Analyse",
+   "review": "Finde den Wendepunkt deiner letzten Partie",
+   "noGames": "Deine Partien, Zug für Zug"
+  }
+ }
+}

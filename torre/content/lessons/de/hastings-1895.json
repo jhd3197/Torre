@@ -1,0 +1,102 @@
+{
+ "title": "Hastings 1895",
+ "summary": "Gleich bei seinem ersten großen Turnier gewinnt der junge Amerikaner Harry Nelson Pillsbury eines der stärksten Turniere aller Zeiten. Hier schlägt er Tarrasch.",
+ "unit": "Große Turniere",
+ "steps": [
+  {
+   "id": "hastings",
+   "title": "Hastings 1895",
+   "text": "1895 trifft sich im englischen Seebad Hastings fast die gesamte Schachelite. Mit dabei sind Weltmeister Emanuel Lasker, sein Vorgänger Wilhelm Steinitz, Siegbert Tarrasch und Michail Tschigorin. Sieger wird ein 22-jähriger Amerikaner, den kaum jemand kennt. Harry Nelson Pillsbury spielt sein erstes großes internationales Turnier. Hier siehst du seine Partie gegen Tarrasch, einen der Favoriten.",
+   "narration": "Hastings, 1895. Fast die gesamte Schachelite ist da. Und es gewinnt ein junger Amerikaner, den kaum jemand kennt, Harry Nelson Pillsbury. Hier spielt er gegen Siegbert Tarrasch."
+  },
+  {
+   "id": "the-game",
+   "title": "Pillsbury – Tarrasch, Hastings 1895",
+   "text": "Diese Partie ist ein Wettrennen. Tarrasch schiebt seine Bauern am Damenflügel vor und gewinnt dort Material. Pillsbury stellt einen Springer nach e5, zieht seinen f-Bauern vor und richtet alles auf den schwarzen König. Bei Pillsburys entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "11...c4. Tarrasch gewinnt Raum am Damenflügel. Dort will er seine Bauern vorantreiben."
+    },
+    {
+     "text": "13.Se5. Ein Springer landet im Zentrum."
+    },
+    {
+     "text": "14.f4. Der f-Bauer stützt den Springer. Pillsbury verfolgt den entgegengesetzten Plan und greift den König an."
+    },
+    {
+     "text": "21.f5. Mehr Raum am Königsflügel. Für die schwarzen Figuren wird es eng."
+    },
+    {
+     "text": "27...b4. Tarraschs Bauern am Damenflügel kommen ins Rollen. Das Rennen läuft."
+    },
+    {
+     "text": "31...c3. Die schwarzen Bauern stehen kurz vor dem Durchbruch."
+    },
+    {
+     "text": "35.g4. Jetzt setzen sich Pillsburys Bauern gegen den schwarzen König in Bewegung."
+    },
+    {
+     "text": "38...Lxb3. Tarrasch bricht am Damenflügel durch und gewinnt Material."
+    },
+    {
+     "text": "40.gxf6. Die g-Linie zum schwarzen König öffnet sich."
+    },
+    {
+     "text": "45.Kh1. Ein ruhiger Königszug. Der König macht die g-Linie für einen Turm frei."
+    },
+    {
+     "text": "52.Dxh7# Schachmatt! Dem schwarzen c-Bauern fehlt nur ein Schritt zur Dame."
+    }
+   ],
+   "narration": "Tarrasch greift am Damenflügel an, Pillsbury am Königsflügel. Wer kommt zuerst ans Ziel? Finde Pillsburys entscheidende Züge.",
+   "guesses": [
+    {
+     "prompt": "Mit ...f6 vertreibt Schwarz deinen Springer von e5. Wo bleibt er nah am schwarzen König?",
+     "hint": "Geh zum Königsflügel, in die Nähe von f6 und h6.",
+     "why": "20.Sg4! Der Springer bleibt in der Nähe des schwarzen Königs und zielt auf f6 und h6. Pillsbury hält seine Figuren dort, wo er angreift."
+    },
+    {
+     "prompt": "Tarrasch hat am Damenflügel Material gewonnen. Pillsbury muss am Königsflügel zuschlagen. Finde den Springerzug.",
+     "hint": "Dein Springer kann auf ein Feld in der Nähe des schwarzen Königs springen und g8 decken.",
+     "why": "42.Sh6! Der Springer deckt g8. Jetzt wäre Tg8 matt. Tarrasch musste mit 42...Tg7 dazwischenziehen. Nach dem Turmtausch wurde sein König ins Freie gelockt."
+    },
+    {
+     "prompt": "Der schwarze König ist nach h6 herausgekommen. Hol deine letzte Figur zur Jagd dazu.",
+     "hint": "Die g-Linie ist offen und dein Turm auf f1 kann sie nutzen.",
+     "why": "46.Tg1! Der Turm besetzt die g-Linie und der König hat noch weniger Felder. Tarrasch schnappte sich den Bauern auf f5, doch die folgenden Damenschachs kosten ihn seine Dame."
+    },
+    {
+     "prompt": "Du hast die Dame für einen Turm gewonnen, aber der schwarze c-Bauer steht kurz vor der Umwandlung. Finde das entscheidende Schach.",
+     "hint": "Gib von d6 aus Schach. Was greift die Dame von dort aus noch an?",
+     "why": "50.Dd6+! Der König geht nach h5, die Dame schlägt den Springer auf d7 und das Matt auf h7 kommt, bevor der c-Bauer zur Dame werden kann."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Das Ziel ist der König",
+   "text": "Tarrasch hatte am Damenflügel die Nase vorn, aber Pillsburys Figuren umringten den schwarzen König. Greifen beide Seiten an verschiedenen Flügeln an, achte darauf, wie nah jeder Angriff schon am König ist. Ein Bauerngewinn zählt da weniger. Pillsbury gewann in Hastings vor Tschigorin, Lasker, Tarrasch und Steinitz.",
+   "narration": "Tarrasch gewann Bauern. Pillsbury erwischte den König. Und der junge Amerikaner gewann das ganze Turnier, noch vor dem Weltmeister."
+  },
+  {
+   "id": "quiz",
+   "title": "Das Wettrennen",
+   "question": "Pillsbury und Tarrasch griffen an entgegengesetzten Flügeln an. Warum gewann Pillsburys Angriff?",
+   "options": [
+    {
+     "text": "Er zielte auf den König und entschied so die Partie, obwohl Tarrasch Material gewann",
+     "why": "Genau. Ein Matt beendet die Partie. Mit einem Mehrbauern muss man noch weiterspielen."
+    },
+    {
+     "text": "Angriffe am Damenflügel funktionieren nie",
+     "why": "Sie funktionieren oft. Tarraschs Bauern brachen tatsächlich durch. Sie waren nur einen Schritt zu langsam."
+    },
+    {
+     "text": "Pillsbury hatte die ganze Partie über mehr Material",
+     "why": "Pillsbury lag lange materiell zurück. Sein Angriff war mehr wert."
+    }
+   ],
+   "narration": "Eine Frage zum Wettrennen. Warum hat Pillsbury es gewonnen?"
+  }
+ ]
+}

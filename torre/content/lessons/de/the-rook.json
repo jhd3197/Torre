@@ -1,0 +1,96 @@
+{
+ "title": "Der Turm",
+ "summary": "Der Turm zieht gerade über Reihen und Linien. Hier lernst du, wie weit er kommt, was ihn aufhält und wann du eine Figur gefahrlos schlagen kannst.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "straight-lines",
+   "title": "Immer geradeaus",
+   "text": "Der Turm zieht beliebig weit nach oben, unten, links oder rechts. Die waagerechten Felder bilden Reihen, die senkrechten Linien. Von d4 aus erreicht dieser Turm jedes andere Feld auf der d-Linie oder der vierten Reihe.",
+   "narration": "Ich bin der Turm! Ich ziehe immer geradeaus, nach oben oder unten, nach links oder rechts. Wie weit, entscheide ich selbst. Von der Mitte eines leeren Bretts aus erreiche ich vierzehn Felder."
+  },
+  {
+   "id": "watch-the-stars",
+   "title": "So sammelt Rooky die Sterne",
+   "narration": "Schau mir zu. Ich ziehe immer geradeaus und kann dabei in einem einzigen Zug das ganze Brett überqueren."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Sammle die Sterne",
+   "narration": "Du bist dran! Sammle alle drei Sterne. Jeder Punkt zeigt dir ein Feld, das ich in einem Zug erreiche."
+  },
+  {
+   "id": "one-move-or-two",
+   "title": "Ein Zug genügt?",
+   "question": "Kommt der Turm in einem einzigen Zug auf das eingekreiste Feld?",
+   "options": [
+    {
+     "text": "Ja",
+     "why": "f6 liegt weder auf der Linie noch auf der Reihe des Turms. Du brauchst zwei Züge. Zieh erst hoch nach d6 und dann zur Seite."
+    },
+    {
+     "text": "Nein",
+     "why": "Genau! f6 liegt weder auf der d-Linie noch auf der vierten Reihe. Du brauchst zwei Züge. Erst nach d6, dann nach f6."
+    }
+   ],
+   "narration": "Kurze Frage. Schaffe ich es in einem Zug auf das eingekreiste Feld?"
+  },
+  {
+   "id": "blocked-lines",
+   "title": "Was hält den Turm auf?",
+   "text": "Ein Turm kann nicht springen. Der eigene Bauer auf b4 lässt ihn nur bis c4 ziehen. Eine gegnerische Figur darf er schlagen. Dann nimmt er ihren Platz ein und bleibt dort stehen. Hier kann er den Bauern auf d6 oder den Springer auf g4 schlagen. Klick dich durch die Züge und schau, wie er den Springer schlägt.",
+   "narration": "Ich kann über nichts hinwegspringen. Mein Bauer auf b4 versperrt mir den Weg. Also ist auf c4 Schluss. Steht da aber eine gegnerische Figur, kann ich sie schlagen und ihren Platz einnehmen. Schau mal, der Springer auf g4! [move] Schon ist er weg. Hier bleibe ich stehen. Weiter darf ich in diesem Zug nicht ziehen."
+  },
+  {
+   "id": "count-the-squares",
+   "title": "Wie viele Felder erreicht der Turm?",
+   "narration": "Zähle in alle vier Richtungen. Hör vor deinem eigenen Bauern auf. Steht eine gegnerische Figur im Weg, zähl ihr Feld noch mit. Dann ist Schluss."
+  },
+  {
+   "id": "find-a-way-around",
+   "title": "Finde einen Umweg",
+   "narration": "Meine Bauern versperren mir den direkten Weg, und springen kann ich nicht. Findest du einen anderen Weg zur Fahne?"
+  },
+  {
+   "id": "capture-drill",
+   "title": "Schlag zu!",
+   "narration": "Ich schlage eine gegnerische Figur, indem ich auf ihr Feld ziehe. Nur eine kann ich erreichen. Schnapp sie dir!"
+  },
+  {
+   "id": "grab-the-bishop",
+   "title": "Hol dir den ungedeckten Läufer",
+   "prompt": "Niemand deckt den schwarzen Läufer. Schlag ihn mit deinem Turm.",
+   "hint": "Schau auf der a-Linie gerade nach oben.",
+   "success": "Die a-Linie war bis a6 frei. So konnte der Turm hochziehen und den Läufer schlagen. Keine schwarze Figur kann zurückschlagen.",
+   "narration": "Schau mal, ein Geschenk! Der schwarze Läufer steht auf derselben Linie wie dein Turm. Niemand deckt ihn. Zieh deinen Turm nach oben und hol ihn dir!"
+  },
+  {
+   "id": "pick-the-safe-capture",
+   "title": "Wo kannst du gefahrlos schlagen?",
+   "prompt": "Dein Turm kann zwei Figuren schlagen. Nur bei einer ist das ungefährlich. Welche ist es?",
+   "hint": "Neben welcher schwarzen Figur steht der König?",
+   "success": "Der Läufer auf h4 war ungedeckt. Du hast ihn gewonnen, ohne etwas dafür herzugeben. Hättest du den Springer auf d7 geschlagen, hätte der schwarze König direkt daneben deinen Turm geschlagen.",
+   "narration": "Pass auf! Dein Turm kann den Springer oder den Läufer schlagen. Eine der beiden Figuren ist gedeckt. Schlägst du sie, verlierst du den Turm. Welche Figur ist ungedeckt?"
+  },
+  {
+   "id": "rook-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Auf c4 steht ein weißer Bauer direkt neben dem weißen Turm. Kann der Turm nach a4 ziehen?",
+   "options": [
+    {
+     "text": "Nein, der Bauer auf c4 steht im Weg.",
+     "why": "Ein Turm kann nicht springen. Eine eigene Figur versperrt ihm den Weg."
+    },
+    {
+     "text": "Ja, der Turm darf über eigene Figuren springen.",
+     "why": "Nur der Springer kann springen. Für den Turm ist Schluss, sobald etwas im Weg steht."
+    },
+    {
+     "text": "Ja, wenn er vorher den Bauern schlägt.",
+     "why": "Du darfst keine eigenen Figuren schlagen. Der Bauer bleibt im Weg."
+    }
+   ],
+   "narration": "Letzte Frage. Mein eigener Bauer steht direkt neben mir auf c4. Komme ich an ihm vorbei nach a4? Denk daran, was du gerade gelernt hast."
+  }
+ ]
+}

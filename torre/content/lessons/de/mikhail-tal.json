@@ -1,0 +1,88 @@
+{
+ "title": "Michail Tal, der Zauberer von Riga",
+ "summary": "Jugoslawien 1959. Der 22-jährige Tal opfert gegen einen früheren Weltmeister seine Dame und gewinnt den Schönheitspreis.",
+ "unit": "Michail Tal",
+ "steps": [
+  {
+   "id": "the-magician",
+   "title": "Der Zauberer von Riga",
+   "text": "Michail Tal spielte Schach wie ein Zauberer. Figuren verschwanden von seinem Brett und tauchten in den Albträumen seiner Gegner wieder auf. Beim Kandidatenturnier 1959 geht es um einen Platz im Weltmeisterschaftskampf. Der zweiundzwanzigjährige Tal trifft auf Wassili Smyslow, den früheren Weltmeister mit der scheinbar unüberwindlichen Verteidigung. Tal gewinnt mit einem Damenopfer, erhält den Schönheitspreis und wird ein Jahr später der bis dahin jüngste Weltmeister der Geschichte. Drück auf „Abspielen“.",
+   "narration": "Michail Tal, der Zauberer von Riga. 1959 trifft er auf den früheren Weltmeister Smyslow. Es geht um einen Platz im Titelkampf. Was Tal in dieser Partie zeigt, bringt ihm den Schönheitspreis ein. Drück auf „Abspielen“."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Smyslow, Kandidatenturnier 1959",
+   "text": "Smyslow antwortet auf 1.e4 mit der soliden Caro-Kann-Verteidigung. Tal spielt ganz in seinem Stil. Er öffnet Linien, bringt die Figuren nach vorn und opfert seine Dame auf eine Weise, über die die Schachwelt bis heute spricht.",
+   "notes": [
+    {
+     "text": "5.d4! Tal öffnet sofort das Zentrum. Mit ruhigen Manövern würde er Smyslow in die Hände spielen."
+    },
+    {
+     "text": "9.O-O-O. Tal rochiert lang. Die Könige stehen sich auf offenem Brett gegenüber."
+    },
+    {
+     "text": "10.Sd6! Der Springer setzt sich mitten in der schwarzen Stellung fest und lässt sich nicht mehr vertreiben."
+    },
+    {
+     "text": "13.Sf5! Der Springer hat h6 und e7 im Blick. Für den schwarzen König wird es gefährlich."
+    },
+    {
+     "text": "14.Dh4! Die Dame zieht zum Königsflügel. Smyslow spürt, dass sich da etwas zusammenbraut."
+    },
+    {
+     "text": "15.Dg5! Jetzt zielen alle weißen Figuren auf den König. Der schwarze Springer stellt sich auf h5 in den Weg."
+    },
+    {
+     "text": "16.Sh6+! Ein überraschendes Schach. Den Springer zu schlagen würde die g-Linie aufreißen."
+    },
+    {
+     "text": "17.Dxh5! Tal schlägt den Springer. Smyslow schnappt sich den Bauern auf a2 und startet einen Gegenangriff …"
+    },
+    {
+     "text": "19.Dxf7!! Das ist der berühmte Zug. Aus heiterem Himmel opfert Tal seine Dame."
+    },
+    {
+     "text": "20.Kd2! Der König tritt ganz ruhig vor. Schwarz muss die Dame schlagen und läuft in die vorbereitete Kombination."
+    },
+    {
+     "text": "21.Sxf7+! Schach! Jetzt ist die schwarze Dame auf a1 verloren. Genau das hatte Tal von Anfang an im Sinn."
+    },
+    {
+     "text": "22.Txa1. Tal gewinnt die Dame zurück. Am Ende der Kombination hat er mehr Material und eine überwältigende Stellung."
+    },
+    {
+     "text": "26.Ld4! Smyslow gab auf. Die Jury zeichnete Tal mit dem Schönheitspreis des Turniers aus."
+    }
+   ],
+   "narration": "Smyslow wählt die solide Caro-Kann-Verteidigung. Tal spielt so, wie wir ihn kennen. Linien öffnen, Figuren nach vorn und dann der Paukenschlag."
+  },
+  {
+   "id": "the-sacrifice",
+   "title": "Finde Tals Überraschungszug",
+   "prompt": "Der schwarze Springer greift deine Dame an und die schwarze Dame auf a2 droht Schach zu geben. Wer nur an Verteidigung denkt, rettet die Dame. Tal hat etwas ganz anderes vor. Finde seinen Zug und spiel die Kombination weiter.",
+   "hint": "Die Dame läuft nicht weg. Auf f7 hat sie noch eine letzte Aufgabe.",
+   "success": "Dxf7!! Da1+ Kd2! Txf7 Sxf7+. Du gewinnst die Dame mit Zinsen zurück. Du hast die Kombination genauso gesehen wie Tal.",
+   "narration": "Jetzt ist es so weit. Deine Dame ist angegriffen. Tals Antwort hat diese Partie unsterblich gemacht. Findest du sie?"
+  },
+  {
+   "id": "his-style",
+   "title": "Tals Spielstil",
+   "question": "Warum war Michail Tal selbst für Weltmeister ein so gefürchteter Gegner?",
+   "options": [
+    {
+     "text": "Seine Opfer zogen die Gegner in Verwicklungen, in denen sich oft nur er selbst zurechtfand",
+     "why": "Genau. Tal sagte einmal, es gebe zwei Arten von Opfern, korrekte und seine. Die Verwicklungen erledigten den Rest."
+    },
+    {
+     "text": "Er verwertete über achtzig Züge hinweg winzige Endspielvorteile",
+     "why": "Das war die Stärke von Smyslow und Karpow. Tal wollte möglichst früh ein wildes Durcheinander auf dem Brett."
+    },
+    {
+     "text": "Er ging nie Risiken ein und wartete auf Fehler",
+     "why": "Tal ging in fast jeder Partie Risiken ein. Gerade der Druck, den er damit erzeugte, brachte seine Gegner zu Fehlern."
+    }
+   ],
+   "narration": "Letzte Frage. Was genau machte Tal als Gegner so gefürchtet?"
+  }
+ ]
+}

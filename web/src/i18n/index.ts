@@ -12,21 +12,23 @@ import { initReactI18next } from 'react-i18next';
 import { placeholderText } from '../lib/notation';
 import { createSetting } from '../lib/settings';
 
-export const LANGUAGES = ['en', 'es', 'pt'] as const;
+export const LANGUAGES = ['en', 'es', 'pt', 'de'] as const;
 export type Language = typeof LANGUAGES[number];
-export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Español', pt: 'Português' };
-/** The language as a page or a browser voice names it: our Portuguese is Brazilian. */
-export const languageTag = (lang: string) => (lang === 'pt' ? 'pt-BR' : lang);
+export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Español', pt: 'Português', de: 'Deutsch' };
+/** Use the same locale for browser narration and the document. */
+export const languageTag = (lang: string) => (lang === 'pt' ? 'pt-BR' : lang === 'de' ? 'de-DE' : lang);
 
-const loaders = import.meta.glob<Record<string, unknown>>('./locales/*/*.json', { import: 'default' });
+// The English content file mirrors the text already in the data modules. Keep it
+// for translators and parity checks without shipping a second copy to browsers.
+const CONTENT_NS = 'content';
+const loaders = import.meta.glob<Record<string, unknown>>(
+  ['./locales/*/*.json', '!./locales/en/content.json'], { import: 'default' });
 
-/** Every namespace, read off the English files. */
-export const NAMESPACES = Object.keys(loaders)
+/** Read UI namespaces off the English files. Other languages also load content. */
+const uiNamespaces = Object.keys(loaders)
   .map(path => path.match(/^\.\/locales\/en\/([\w-]+)\.json$/)?.[1])
   .filter((ns): ns is string => Boolean(ns));
-
-/** The namespace too big to load up front; see requireContent. */
-const CONTENT_NS = 'content';
+export const NAMESPACES = [...uiNamespaces, CONTENT_NS];
 
 /** Opening names, part by part ("Najdorf Variation" → "Variante Najdorf"): not UI strings but
  * torre/content/<lang>/openings.json, which torre/tools/opening_names.py writes and the Python reads
@@ -78,7 +80,7 @@ export const i18nReady: Promise<unknown> = i18n.use(lazyLocales).use(moveFormatt
   supportedLngs: [...LANGUAGES],
   fallbackLng: false,
   defaultNS: 'common',
-  ns: NAMESPACES.filter(ns => ns !== CONTENT_NS),
+  ns: uiNamespaces,
   interpolation: { escapeValue: false, alwaysFormat: true },
   returnNull: false,
   // Re-render t() users when a namespace lands (the content namespace arrives after first paint).

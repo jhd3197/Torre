@@ -1,0 +1,193 @@
+{
+  "leaderboard": {
+    "edit": "Profil bearbeiten",
+    "title": "Rangliste",
+    "shortcut": "Vergleiche Punkte, Siege gegen Bots, gelöste Aufgaben und Lektionssterne.",
+    "scoring": "Wertung zum Vergleichen",
+    "private": "Wenn du mitmachst, gibt dir Torre einen zufälligen Spitznamen.",
+    "joinNote": "Angemeldete Spieler sehen deinen Spitznamen oder Spielernamen, deine Flagge, deine Wochenpunkte und deine bisherigen Siege gegen Bots. Dein Kontoname bleibt privat.",
+    "join": "An der Rangliste teilnehmen",
+    "leave": "Rangliste verlassen",
+    "rank": "Platz",
+    "player": "Spieler",
+    "wins": "Siege",
+    "you": "Du",
+    "empty": "In dieser Rangliste ist noch niemand.",
+    "loading": "Rangliste wird geladen …",
+    "failed": "Wir konnten nicht feststellen, ob du auf der Rangliste stehst. Prüfe es bitte noch mal.",
+    "retry": "Erneut prüfen",
+    "flag": "Landesflagge (optional)",
+    "noFlag": "Keine Flagge",
+    "worldPlace": "von {{total}} weltweit",
+    "week": "Diese Woche",
+    "allWins": "Siege gegen Bots",
+    "pointsNote": "1 Punkt pro XP · 10 pro Sieg gegen einen Bot · Neustart montags (UTC)",
+    "winsNote": "Alle Mattsetzungen aus der normalen Grundstellung ohne Hilfe des Trainers.",
+    "compare": "Vergleichen mit",
+    "world": "Welt",
+    "friends": "Freunde",
+    "country": "Mein Land",
+    "find": "Liste filtern",
+    "friendsNote": "Folge unter „Welt“ anderen Spielern, um deine private Liste zu erstellen.",
+    "points": "Punkte",
+    "follow": "Folgen",
+    "unfollow": "Entfolgen",
+    "followName": "{{name}} folgen",
+    "unfollowName": "{{name}} entfolgen",
+    "noMatch": "Kein passender Name in dieser Liste.",
+    "openJoin": "Mitmachen",
+    "nickname": "Du erscheinst als {{alias}}.",
+    "useTag": "Öffentlichen Spielernamen anzeigen",
+    "tag": "Spielername",
+    "invalid": "Verwende 3–20 Buchstaben, Ziffern, Unterstriche oder Bindestriche. Mindestens ein Buchstabe oder eine Ziffer muss dabei sein.",
+    "taken": "Dieser Name ist schon vergeben. Versuch einen anderen.",
+    "shareProgress": "Anzahl gelöster Aufgaben und Lektionssterne teilen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "puzzleTab": "Aufgaben",
+    "storyTab": "Lektionssterne",
+    "puzzlesNote": "Alle fehlerfrei gelösten Aufgaben. Jede zählt nur einmal.",
+    "starsNote": "Alle bisher gesammelten Lektionssterne. Übersprungene Lektionen, Einstufung und Endgegner zählen nicht mit.",
+    "puzzles": "Gelöst",
+    "stars": "Sterne"
+  },
+  "label": "Dein Profil",
+  "title": "Dein Profil",
+  "level": "Stufe {{level}}",
+  "levelUnknown": "Stufe unbekannt",
+  "progress": "Dein Fortschritt",
+  "xp": "{{xp}} XP",
+  "progressLabel": "Fortschritt bis zur nächsten Stufe",
+  "toNext": "{{xp}} von {{goal}} XP bis Stufe {{level}}",
+  "loading": "Dein Profil wird geladen …",
+  "streak": {
+    "days_one": "{{count}} Tag in Folge",
+    "days_other": "{{count}} Tage in Folge",
+    "goalMet": "Tagesziel erreicht. Bis morgen!",
+    "progress": "{{xp}} von {{goal}} XP für dein Tagesziel."
+  },
+  "cards": {
+    "journal": {
+      "title": "Mein Fortschritt",
+      "text": "Training, Rekorde in Minispielen und Partiestatistik."
+    },
+    "games": {
+      "title": "Partiearchiv",
+      "text": "Geh deine eigenen und importierten Partien Zug für Zug durch."
+    },
+    "insights": {
+      "title": "Statistik",
+      "text": "Deine Form, Eröffnungen und häufigsten Fehler im gesamten Archiv."
+    },
+    "awards": {
+      "title": "Auszeichnungen",
+      "text": "Deine bisher verdienten Pokale und Abzeichen."
+    },
+    "lessons": {
+      "title": "Lektionsbibliothek",
+      "text": "Stöbere frei in allen Lektionen, unabhängig von der Geschichte."
+    },
+    "train": {
+      "title": "Training und Analyse",
+      "text": "Übe an Stellungen aus deinen eigenen Partien und festige das Gelernte in immer größeren Abständen."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "text": "Brett, Figuren, Töne und Engine anpassen."
+    }
+  },
+  "crests": {
+    "title": "Eventwappen"
+  },
+  "archive_one": "{{value}} Partie im Archiv",
+  "archive_other": "{{value}} Partien im Archiv",
+  "archiveEmpty": "Noch keine Partien im Archiv",
+  "ratings": {
+    "snapshots": "Wertungsverlauf",
+    "latest": "Aktuelle Wertungszahl",
+    "baseline": "Frühere Wertungszahl",
+    "hide": "Verlauf schließen",
+    "label": "Deine Zahlen",
+    "play": {
+      "title": "Spielstärke",
+      "month": "{{change}} in 30 Tagen",
+      "last": "Aus deiner Partie vom {{date}}"
+    },
+    "puzzles": {
+      "title": "Aufgabenwertung",
+      "trend": "{{change}} bei {{count}} gewerteten Aufgaben",
+      "count_one": "{{value}} gewertete Aufgabe",
+      "count_other": "{{value}} gewertete Aufgaben"
+    },
+    "accuracy": {
+      "title": "Genauigkeit",
+      "games_one": "Aus {{value}} analysierten Partie",
+      "games_other": "Aus {{value}} analysierten Partien"
+    },
+    "awards": {
+      "title": "Auszeichnungen",
+      "next": "Als Nächstes kommt „{{title}}“",
+      "done": "Alle Auszeichnungen auf Gold"
+    }
+  },
+  "record": {
+    "title": "Bilanz",
+    "all": "Alle Statistiken",
+    "win": "Siege",
+    "draw": "Remis",
+    "loss": "Niederlagen",
+    "last_one": "Letzte Partie",
+    "last_other": "Letzte {{count}} Partien",
+    "short": {
+      "win": "S",
+      "draw": "R",
+      "loss": "N"
+    },
+    "tip": "{{result}} gegen {{opponent}} am {{date}}"
+  },
+  "openings": {
+    "title": "Deine Eröffnungen",
+    "all": "Alle Eröffnungen",
+    "games_one": "{{value}} Partie",
+    "games_other": "{{value}} Partien",
+    "white": "Mit Weiß",
+    "black": "Mit Schwarz",
+    "score": "Punktausbeute {{score}} %",
+    "note": "Das Quadrat zeigt deine Farbe, der Balken deine Punktausbeute."
+  },
+  "awards": {
+    "title": "Auszeichnungen",
+    "earned": "{{earned}} von {{total}} erhalten",
+    "all": "Alle Auszeichnungen"
+  },
+  "games": {
+    "title": "Letzte Partien",
+    "all": "Alle Partien",
+    "vs": "gegen {{opponent}}",
+    "moves_one": "{{count}} Zug",
+    "moves_other": "{{count}} Züge",
+    "replay": "Nachspielen",
+    "replayLabel": "Partie gegen {{opponent}} nachspielen",
+    "result": {
+      "win": "Sieg",
+      "draw": "Remis",
+      "loss": "Niederlage"
+    }
+  },
+  "opponents": {
+    "title": "Am häufigsten gespielt",
+    "record_one": "{{value}} Partie · {{record}}",
+    "record_other": "{{value}} Partien · {{record}}"
+  },
+  "empty": {
+    "title": "Noch keine Partien",
+    "text": "Importiere deine Partien oder spiel gegen einen Bot. Hier siehst du dann deine Bilanz, deine Eröffnungen und deine Gegner.",
+    "import": "Partien importieren",
+    "play": "Gegen einen Bot spielen"
+  },
+  "more": "Schnellzugriff",
+  "account": {
+    "label": "Dein Konto",
+    "signedIn": "Angemeldet als {{email}}"
+  }
+}

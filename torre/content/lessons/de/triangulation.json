@@ -1,0 +1,54 @@
+{
+ "title": "Das Dreiecksmanöver",
+ "summary": "Gib die Zugpflicht an den Gegner ab. Geh mit deinem König im Dreieck und kehre aufs Ausgangsfeld zurück. Jetzt ist die andere Seite am Zug.",
+ "steps": [
+  {
+   "id": "who-moves",
+   "title": "Wenn nur Schwarz am Zug wäre",
+   "text": "Der schwarze König auf b7 ist stark eingeengt. Die weißen Bauern decken c7 und b6, der weiße König deckt c6. Ist Schwarz am Zug, muss der König zurückweichen und den weißen König durchlassen, zum Bauern auf a6 oder außen herum nach d7. Das ist Zugzwang. Könnte Schwarz einfach aussetzen, wäre alles in Ordnung.",
+   "narration": "Schau, wie wenig Platz der schwarze König hat. Die Bauern nehmen ihm c7 und b6, der weiße König deckt c6. Muss Schwarz jetzt ziehen, weicht der König zurück und der weiße König dringt ein. Es gibt nur ein Problem. Hier ist Weiß am Zug."
+  },
+  {
+   "id": "lose-a-move",
+   "title": "Verliere ein Tempo",
+   "prompt": "Weiß ist am Zug. Nur ein Zug gewinnt. Beginne ein Dreiecksmanöver.",
+   "hint": "Du möchtest in drei Zügen nach d5 zurückkehren. Die erste Station liegt direkt neben d5. Von dort drohst du, nach b6 einzudringen.",
+   "success": "König nach c5 ist der erste Schritt im Dreieck. Nach jedem anderen Zug käme der schwarze König nach c6 und würde deinen Bauern auf d6 gewinnen.",
+   "narration": "Hier ist der Trick. Du darfst nicht aussetzen, aber du kannst mit deinem König ein kleines Dreieck laufen und wieder am Ausgangspunkt ankommen. Der schwarze König hat dafür zu wenig Platz. Mach den ersten Schritt."
+  },
+  {
+   "id": "the-triangle",
+   "title": "Einmal ums Dreieck",
+   "text": "Geh die Züge durch. Der weiße König läuft von d5 über c5 und d4 zurück nach d5. Das dauert drei Züge. Der schwarze König muss b6 gedeckt halten und kann deshalb nur nach a7 und zurück ziehen. Jetzt sieht das Brett genauso aus wie am Anfang. Aber diesmal ist Schwarz am Zug und damit im Zugzwang.",
+   "narration": "Achte auf das Dreieck. Der weiße König zieht nach c5. [move] Der schwarze König muss weiter decken und kann nur zur Seite gehen. [move] Jetzt nach d4. [move] Schwarz geht zurück. [move] Und wieder nach Hause auf d5. [move] Dieselbe Stellung, aber jetzt muss Schwarz ziehen. Und das verliert."
+  },
+  {
+   "id": "another-triangle",
+   "title": "Findest du es noch einmal?",
+   "prompt": "Wäre Schwarz am Zug, würde Schwarz verlieren. Jetzt ist Weiß am Zug. Finde den einzigen Gewinnzug.",
+   "hint": "Lauf nicht geradewegs auf die Bauern zu. Geh zur Seite, damit du später mit Schwarz am Zug nach e5 zurückkehren kannst. Behalte dabei c6 im Blick.",
+   "success": "König nach d5. Von dort aus hast du auch c6 im Blick, also muss der schwarze König das Feld weiter decken. Weiß kann nach e5 zurückkehren und Schwarz muss ziehen. Nach jedem anderen Königszug käme der schwarze König nach d6 und der Bauer auf e6 wäre verloren.",
+   "narration": "Gleiche Idee, andere Bauern. Schwarz würde verlieren, wenn es am Zug wäre. Gib also die Zugpflicht ab. Geh zuerst zur Seite."
+  },
+  {
+   "id": "why-triangle",
+   "title": "Teste dich selbst",
+   "question": "Warum funktioniert das Dreiecksmanöver nur, wenn der verteidigende König eingeengt ist?",
+   "options": [
+    {
+     "text": "Hätte er selbst Platz für ein Dreieck, könnte er es mir nachmachen und die Zugpflicht gleich zurückgeben",
+     "why": "Der Trick mit dem Tempo funktioniert nur, wenn der andere König nicht dieselbe Runde in drei Zügen drehen kann."
+    },
+    {
+     "text": "Weil ein eingeengter König kein Schach geben kann",
+     "why": "Schachgebote spielen hier keine Rolle. Es geht nur darum, wer ziehen muss."
+    },
+    {
+     "text": "Es funktioniert in jeder Stellung mit Königen",
+     "why": "Auf einem offenen Brett können beide Könige im Dreieck laufen. Dann hat niemand etwas davon."
+    }
+   ],
+   "narration": "Letzte Frage. Warum klappt das Dreiecksmanöver nur, wenn der andere König wenig Platz hat? Wenn du das verstehst, kennst du eine der raffiniertesten Ideen im Bauernendspiel. Großartig!"
+  }
+ ]
+}

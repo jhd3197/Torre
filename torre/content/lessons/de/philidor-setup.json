@@ -1,0 +1,55 @@
+{
+ "title": "Der Philidor-Aufbau",
+ "summary": "Antworte auf 1.e4 e5 2.Sf3 mit ...d6. So sicherst du e5. Dann folgen ...Sf6, ...Le7, die Rochade und ...c6.",
+ "unit": "Philidor-Verteidigung",
+ "steps": [
+  {
+   "id": "the-move",
+   "title": "Bauer nach d6",
+   "text": "Der weiße Springer auf f3 greift deinen Bauern auf e5 an. In der Philidor-Verteidigung deckst du ihn mit dem d-Bauern durch 2...d6. Die Eröffnung ist nach François-André Danican Philidor benannt, dem stärksten Schachspieler des 18. Jahrhunderts und einem erfolgreichen Opernkomponisten. Der Zug ist solide. Dein Bauer auf e5 ist sicher und dein weißfeldriger Läufer kann ins Spiel kommen.",
+   "narration": "Bauer nach e4. [move] Bauer nach e5. [move] Der weiße Springer greift deinen Bauern auf e5 an. [move] Und du deckst ihn ganz in Ruhe mit dem d-Bauern. [move] Das ist die Philidor-Verteidigung. Ihr Namensgeber François-André Philidor war der beste Schachspieler des achtzehnten Jahrhunderts und hat auch Opern komponiert."
+  },
+  {
+   "id": "the-wall",
+   "title": "Bau die Mauer auf",
+   "text": "Der übliche Plan geht so. Ein Springer geht nach f6 und greift e4 an. Der andere zieht nach d7 und deckt e5 ein zweites Mal. Dann folgen Läufer nach e7 und die Rochade. Mit dem Bauernzug nach c6 machst du c7 für die Dame frei und bereitest ...b5 oder ...d5 vor. Das sieht unscheinbar aus, aber deine Figuren arbeiten gut zusammen und e5 hält.",
+   "narration": "So baust du die Philidor-Mauer auf. Weiß zieht den Bauern nach d4. [move] Springer nach f6. [move] Springer nach c3. [move] Der andere Springer nach d7. Jetzt ist e5 doppelt gedeckt. [move] Läufer nach c4. [move] Läufer nach e7. [move] Weiß rochiert. [move] Du auch. [move] Turm nach e1. [move] Und Bauer nach c6. [move] Deine Figuren halten zusammen und e5 ist sicher."
+  },
+  {
+   "id": "win-it-back",
+   "title": "Weiß schlägt auf e5",
+   "prompt": "Weiß hat auf e5 geschlagen. Hol dir gleich einen Bauern zurück und bring dann deinen Springer in Sicherheit.",
+   "hint": "Dein Springer auf f6 kann auch einen Bauern schlagen. Greift die weiße Dame ihn an, zieh ihn auf ein sicheres Feld zurück.",
+   "success": "Mit Sxe4 holst du dir den Bauern zurück. Wenn die Dame den Springer angreift, bringst du ihn mit Sc5 in Sicherheit. Das Material ist ausgeglichen und du kannst deine übrigen Figuren entwickeln.",
+   "narration": "Weiß hat deinen Bauern auf e5 geschlagen. Bleib ruhig. Statt mit dem d-Bauern zurückzuschlagen, kannst du mit dem Springer den weißen e-Bauern nehmen. Wird der Springer angegriffen, bringst du ihn in Sicherheit."
+  },
+  {
+   "id": "be7-guards-g5",
+   "title": "Der Springer kommt zu früh",
+   "prompt": "Weiß ist mit dem Springer nach g5 gesprungen und greift f7 an. Nutze den Fehler aus.",
+   "hint": "Welche deiner Figuren hat g5 schon im Blick?",
+   "success": "Dein Läufer auf e7 deckt g5. Der Springer stand also einfach ein. Ein Grund mehr für ...Le7 im Philidor-Aufbau.",
+   "narration": "Der weiße Springer ist nach g5 gesprungen, um f7 anzugreifen. Schau mal auf deinen Läufer auf e7. Der hat den Springer schon im Visier."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Welche Aufgabe hat der Bauer auf d6 in der Philidor-Verteidigung?",
+   "options": [
+    {
+     "text": "Er deckt den Bauern auf e5 und macht den Weg für den weißfeldrigen Läufer frei",
+     "why": "Genau. Auf e5 ist der Bauer sicher und dein Läufer auf c8 kann ins Spiel kommen."
+    },
+    {
+     "text": "Er greift den weißen Bauern auf e4 an",
+     "why": "Ein Bauer auf d6 greift c5 und e5 an. Das Feld e4 erreicht er nicht. Dafür hast du den Springer auf f6, der e4 angreift."
+    },
+    {
+     "text": "Er bereitet die lange Rochade vor",
+     "why": "In der Philidor-Verteidigung rochiert Schwarz meistens kurz, nach ...Sf6 und ...Le7."
+    }
+   ],
+   "narration": "Letzte Frage. Was leistet der kleine Bauer auf d6 für dich? Das weißt du bestimmt. Schön gemacht!"
+  }
+ ]
+}

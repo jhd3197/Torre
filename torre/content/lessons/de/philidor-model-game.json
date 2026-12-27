@@ -1,0 +1,76 @@
+{
+ "title": "Morphy spielt die Philidor-Verteidigung",
+ "summary": "London 1858. Paul Morphy schlägt auf d4, entwickelt in Ruhe seine Figuren und gewinnt nach dem Vorstoß ...d5 im Zentrum Material.",
+ "unit": "Philidor-Verteidigung",
+ "steps": [
+  {
+   "id": "the-scene",
+   "title": "London 1858",
+   "text": "1858 reiste der junge Amerikaner Paul Morphy nach Europa und besiegte die besten Spieler, denen er begegnete. In London spielte er mit Schwarz gegen Thomas Wilson Barnes und wählte die Philidor-Verteidigung. Achte darauf, wie ruhig er sich aufbaut und wie schnell sich das Blatt wendet, als er das Zentrum öffnet. An wichtigen Stellen hält die Partie an. Findest du Morphys Zug?",
+   "narration": "London, 1858. Der junge Amerikaner Paul Morphy spielt mit Schwarz die Philidor-Verteidigung. Achte auf den ruhigen Aufbau und den Vorstoß im Zentrum. Wenn die Partie anhält, versuch Morphys Zug zu finden."
+  },
+  {
+   "id": "the-game",
+   "title": "Barnes – Morphy, London 1858",
+   "text": "Morphy schlägt auf d4, entwickelt seine Figuren, rochiert und wartet auf den richtigen Moment, um das Zentrum zu öffnen.",
+   "notes": [
+    {
+     "text": "Mit 3...exd4 gibt Morphy das Zentrum auf. Er will seine Figuren ins Spiel bringen."
+    },
+    {
+     "text": "7...c5 vertreibt den Springer aus der Brettmitte."
+    },
+    {
+     "text": "Mit 12...Te8 zielt der Turm auf der e-Linie auf den Bauern auf e4."
+    },
+    {
+     "text": "Mit 19...Lxa1 gewinnt Schwarz einen Turm. Der weiße Läufer schlägt zwar den Turm auf c8, doch Schwarz nimmt zurück und hat eine Figur mehr."
+    }
+   ],
+   "narration": "Hier ist die Partie. Sobald sie anhält, spiel Morphys Zug auf dem Brett.",
+   "guesses": [
+    {
+     "prompt": "Du hast alle Figuren entwickelt und Weiß hat am Königsflügel Bauern vorgezogen. Schlag im Zentrum zu.",
+     "hint": "Dein d-Bauer wartet schon die ganze Partie auf d6.",
+     "why": "15...d5! Das Zentrum öffnet sich, während der weiße König ungeschützt steht und die weißen Figuren weit verstreut sind."
+    },
+    {
+     "prompt": "Das Zentrum ist offen. Dein schwarzfeldriger Läufer hat jetzt eine lange Diagonale. Nutze sie.",
+     "hint": "Schau auf den weißen Turm in der Ecke auf a1.",
+     "why": "18...Lf6! Der Läufer zielt auf den Turm auf a1. Weiß schnappt sich Bauern und den Turm auf c8, aber am Ende hat Morphy eine ganze Figur mehr."
+    },
+    {
+     "prompt": "Du hast eine Figur mehr. Tausch den besten Verteidiger von Weiß ab.",
+     "hint": "Biete mitten auf dem Brett einen Läufertausch an.",
+     "why": "Mit 22...Ld4 bietet Morphy den Tausch gegen den letzten weißen Läufer an. Wenn du in Führung liegst, fällt deine Mehrfigur mit jedem Figurentausch stärker ins Gewicht. Das war der letzte Zug der Partie."
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "title": "Erst Ruhe, dann der Vorstoß",
+   "text": "Hier siehst du die Stellung kurz vor ...dxe4. Schwarz hat alle Figuren entwickelt. Der Turm auf e8 zielt auf e4 und der d-Bauer ist gerade nach d5 gezogen. Das ist typisch für die Philidor-Verteidigung. Solide beginnen, keine Schwächen zulassen und das Zentrum mit einem Bauernhebel öffnen, sobald die Figuren bereitstehen.",
+   "narration": "Hier siehst du die Stellung, kurz bevor Morphy auf e4 geschlagen hat. Alle Figuren sind entwickelt und stehen bereit. Jetzt kann er mit dem Bauernvorstoß im Zentrum die Stellung zu seinem Vorteil öffnen. Erst solide aufbauen, dann zuschlagen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum war gerade jetzt der richtige Moment für Morphys 15...d5?",
+   "options": [
+    {
+     "text": "Er hatte alle Figuren entwickelt. Das offene Zentrum half ihm deshalb mehr als Weiß.",
+     "why": "Genau. Offene Linien helfen der Seite, deren Figuren schon bereitstehen. Und das war bei Morphy der Fall."
+    },
+    {
+     "text": "Der Zug erzwang sofort einen Bauerngewinn",
+     "why": "Morphy wollte Linien öffnen. Material gewann er erst ein paar Züge später."
+    },
+    {
+     "text": "Der Zug schützte seinen König vor den weißen Bauern am Königsflügel",
+     "why": "Mit dem Vorstoß ...d5 im Zentrum wollte Morphy das Spiel öffnen. Sein König brauchte hier keinen zusätzlichen Schutz."
+    }
+   ],
+   "narration": "Eine letzte Frage zu Morphys Partie. Warum war der Vorstoß nach d5 gerade jetzt so stark? Denk an seine Figuren. Sehr schön gemacht!"
+  }
+ ]
+}

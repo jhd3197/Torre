@@ -1,0 +1,17 @@
+{
+  "title": "Willkommen bei Torre",
+  "lead": "Lerne, spiele und werde Zug für Zug stärker. Noch zwei kurze Einstellungen, dann geht’s los.",
+  "language": "Sprache",
+  "voice": "Trainerstimme",
+  "voiceNote": "Lade die Aufnahmen für eine natürliche Stimme herunter, die auch offline funktioniert. Du kannst deine Wahl später in den Einstellungen ändern.",
+  "start": "Los geht’s",
+  "waiting": "Download läuft…",
+  "skip": "Vorerst überspringen und die Browserstimme verwenden",
+  "hosted": {
+    "hello": "Hallo, {{name}}!",
+    "title": "Willkommen bei torre.sh",
+    "lead": "Ich bin Rooky, dein Trainer. Wähl aus, was zu dir passt, dann geht’s los.",
+    "voiceNote": "Tippe auf eine Stimme, um sie anzuhören. In den Einstellungen kannst du sie jederzeit ändern.",
+    "start": "Los geht’s"
+  }
+}

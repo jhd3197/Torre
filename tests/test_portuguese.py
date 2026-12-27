@@ -54,14 +54,16 @@ class MoveLetters(unittest.TestCase):
 
 
 class Texts(unittest.TestCase):
+    lang = LANG
+
     def test_every_text_the_app_shows_has_its_translation(self):
         for source in tc.SOURCES.values():
-            for label, _, items, write in source.groups(LANG):
+            for label, _, items, write in source.groups(self.lang):
                 with self.subTest(group=label):
                     written = self.written(write, items)
                     self.assertEqual([key for key in items if key not in written], [])
                     wrong = {tc.place(key): issues for key, english in items.items()
-                             if english and (issues := tc.problems(english, written[key], LANG))}
+                             if english and (issues := tc.problems(english, written[key], self.lang))}
                     self.assertEqual(wrong, {})
 
     def written(self, write, items):
@@ -77,7 +79,7 @@ class Texts(unittest.TestCase):
         for position in endgames.POSITIONS:
             for field in ('title', 'explain'):
                 self.assertEqual(set(position[field]), set(translations.LANGS), position['id'])
-                self.assertEqual(tc.problems(position[field]['en'], position[field][LANG], LANG), [], position['id'])
+                self.assertEqual(tc.problems(position[field]['en'], position[field][self.lang], self.lang), [], position['id'])
 
 
 class ServerMessages(unittest.TestCase):
@@ -88,7 +90,7 @@ class ServerMessages(unittest.TestCase):
 
     def test_engines_are_described_in_every_language(self):
         from torre.analysis import engines
-        for lang in ('es', 'pt'):
+        for lang in ('es', 'pt', 'de'):
             for engine in engines.BUILTIN_ENGINES:
                 with self.subTest(lang=lang, engine=engine['id']):
                     self.assertNotEqual(translations.message(engine['description'], lang), engine['description'])
@@ -102,17 +104,20 @@ class ServerMessages(unittest.TestCase):
 
 
 class QuotedMoves(unittest.TestCase):
+    lang = LANG
+    english_letters = ENGLISH_LETTERS
+
     def test_moves_quoted_in_the_lessons_are_legal(self):
         loaded, errors = lessons.load_all()
         self.assertFalse(errors)
         quoted = 0
         for slug, lesson in loaded.items():
-            overlay = json.loads((lessons.LESSONS_DIR / LANG / f'{slug}.json').read_text(encoding='utf-8'))
+            overlay = json.loads((lessons.LESSONS_DIR / self.lang / f'{slug}.json').read_text(encoding='utf-8'))
             moves = playable(lesson)
             for path, text in tc._flatten(overlay):
-                for san in tc.SAN_IN[LANG].findall(text):
+                for san in tc.SAN_IN[self.lang].findall(text):
                     quoted += 1
-                    english = san.rstrip('+#').translate(ENGLISH_LETTERS)
+                    english = san.rstrip('+#').translate(self.english_letters)
                     if (slug, english) not in COULD_FOLLOW:
                         with self.subTest(lesson=slug, at=path, move=san):
                             self.assertIn(english, moves)

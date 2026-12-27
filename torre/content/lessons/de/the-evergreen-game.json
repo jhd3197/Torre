@@ -1,0 +1,82 @@
+{
+ "title": "Die Immergrüne Partie",
+ "summary": "Berlin 1852. Wieder spielt Anderssen. Diesmal zeigt er das Evans-Gambit, ein Damenopfer und ein so schönes Finale, dass Steinitz der Partie ihren Namen gab.",
+ "unit": "Die Schachromantik",
+ "steps": [
+  {
+   "id": "berlin-1852",
+   "title": "Berlin 1852",
+   "text": "Ein Jahr nach der Unsterblichen Partie trifft Adolf Anderssen in Berlin auf Jean Dufresne, einen starken Spieler und beliebten Schachautor. Anderssen gelingt ein weiteres Meisterwerk. Es wirkt so frisch und lebendig, dass der erste Weltmeister Wilhelm Steinitz es später das Immergrün in Anderssens Lorbeerkranz nennt. Der Name bleibt. Drück auf „Abspielen“.",
+   "narration": "Berlin, 1852. Ein Jahr nach der Unsterblichen Partie gelingt Anderssen ein neues Meisterwerk. Die Partie wirkt so frisch, dass ein späterer Weltmeister sie die Immergrüne Partie nennt. Drück auf „Abspielen“."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Dufresne, Berlin 1852",
+   "text": "Diesmal eröffnet Anderssen mit dem Evans-Gambit. Schon im vierten Zug opfert er einen Bauern für einen stürmischen Angriff. Achte darauf, wie ein Opfer das nächste vorbereitet, bis zum verblüffenden Finale.",
+   "notes": [
+    {
+     "text": "4.b4!? Das Evans-Gambit. Ein Bauer für Tempo und offene Linien. So entfacht Anderssen besonders gern einen Angriff."
+    },
+    {
+     "text": "7.O-O. Weiß hat zwei Bauern weniger, aber schau dir den Entwicklungsvorsprung an. Alle Figuren stehen bereit."
+    },
+    {
+     "text": "16.Lxd3. Die weißen Figuren umzingeln die schwarze Dame. Sie hat kein gutes Feld mehr."
+    },
+    {
+     "text": "17.Sf6+! gxf6 18.exf6. Der Bauernschutz vor dem König bricht auf und die Türme rücken an."
+    },
+    {
+     "text": "19.Tad1! Anderssen lässt seinen angegriffenen Springer stehen und holt einfach die letzte Figur in den Angriff."
+    },
+    {
+     "text": "19...Dxf3. Schwarz schlägt den Springer und droht Matt. Hat Anderssen das übersehen? Keine Spur."
+    },
+    {
+     "text": "20.Txe7+! Mit diesem Turmopfer beginnt die Kombination, die dieser Partie ihren Namen einbrachte."
+    },
+    {
+     "text": "21.Dxd7+!! Das Damenopfer! Kxd7 ist erzwungen. Jetzt gehen die Läufer auf die Jagd."
+    },
+    {
+     "text": "22.Lf5+ ist Doppelschach! Der Läufer und der Turm auf d1 geben gleichzeitig Schach. Der König muss fliehen."
+    },
+    {
+     "text": "23.Ld7+! Kf8. Der König kann den Läufer nicht schlagen, weil der Turm auf d1 ihn deckt. Der andere Läufer wartet auf a3."
+    },
+    {
+     "text": "24.Lxe7# Schachmatt! Die beiden Läufer vollenden, was die Dame begonnen hat. Die Immergrüne Partie."
+    }
+   ],
+   "narration": "Diesmal das Evans-Gambit. Schon im vierten Zug fällt ein Bauernopfer. Achte darauf, wie jedes Opfer das nächste vorbereitet."
+  },
+  {
+   "id": "the-finish",
+   "title": "Matt in zwei Zügen",
+   "prompt": "Die Dame ist weg, doch der schwarze König findet keinen Schutz. Finde das Matt in zwei Zügen, das die Immergrüne Partie beendet.",
+   "hint": "Ein Läufer gibt von d7 aus Schach, gedeckt vom Turm. Der andere setzt matt.",
+   "success": "Ld7+! Kf8 Lxe7#. Zwei Läufer, keine Dame, kein Problem. Du hast die Immergrüne Partie zu Ende gespielt.",
+   "narration": "Jetzt bist du dran. Weiß hat keine Dame mehr und setzt trotzdem in zwei Zügen matt. Findest du das Matt?"
+  },
+  {
+   "id": "the-name",
+   "title": "Wer gab ihr den Namen?",
+   "question": "Wer nannte diese Partie das „Immergrün in Anderssens Lorbeerkranz“ und gab ihr damit ihren berühmten Namen?",
+   "options": [
+    {
+     "text": "Wilhelm Steinitz, der erste Weltmeister",
+     "why": "Richtig. Steinitz bewunderte Anderssens geniales Angriffsspiel, auch wenn er selbst einen wissenschaftlicheren Stil lehrte."
+    },
+    {
+     "text": "Howard Staunton, der Organisator des Londoner Turniers von 1851",
+     "why": "Staunton organisierte das Turnier von 1851. Den Namen gab der Partie Steinitz."
+    },
+    {
+     "text": "Paul Morphy, das amerikanische Wunderkind",
+     "why": "Morphy war 1852 noch ein Jugendlicher. Der Name „Immergrüne Partie“ geht auf Steinitz zurück."
+    }
+   ],
+   "narration": "Eine letzte Frage. Woher hat diese Partie ihren Namen?"
+  }
+ ]
+}

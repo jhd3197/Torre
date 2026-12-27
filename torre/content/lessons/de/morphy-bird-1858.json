@@ -1,0 +1,97 @@
+{
+ "title": "Morphys Turmopfer gegen Bird",
+ "summary": "London 1858. Henry Bird rochiert lang und Morphy opfert einen Turm, damit seine Dame in die Nähe des weißen Königs kommt.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "london-1858",
+   "title": "London 1858",
+   "text": "Vor seiner Reise nach Paris verbringt Morphy den Sommer 1858 in London und spielt gegen die Besten Englands. Henry Bird ist ein starker englischer Meister mit einer Vorliebe für ungewöhnliche Eröffnungen. Der Doppelschritt des f-Bauern im ersten Zug heißt noch heute Bird-Eröffnung. Hier hat Bird Weiß. Morphy antwortet auf 1.e4 mit einem frühen, aggressiven ...f5. Du spielst mit Schwarz wie Morphy.",
+   "narration": "London, 1858. Morphy trifft auf Henry Bird, einen englischen Meister, der Überraschungen liebt. Diesmal kommt die Überraschung von Morphy. Du spielst mit Schwarz."
+  },
+  {
+   "id": "the-game",
+   "title": "Bird – Morphy, London 1858",
+   "text": "Die Partie wird früh scharf. Bird rochiert lang und sein König scheint hinter den Bauern sicher zu stehen. Morphy opfert einen Turm, um seine Dame in die Nähe des Königs zu bringen. Bei Morphys entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "3...f5. Morphy greift sofort das Zentrum an. Ein riskanter Zug, der die Partie von Anfang an scharf macht."
+    },
+    {
+     "text": "12...Dxh5. Nach einem kurzen Schlagabtausch am Königsflügel hat Morphy einen Bauern mehr."
+    },
+    {
+     "text": "15...bxc6. So öffnet sich beim Zurückschlagen die b-Linie für einen schwarzen Turm."
+    },
+    {
+     "text": "16...Tb8. Der Turm besetzt die offene Linie und zielt auf b2."
+    },
+    {
+     "text": "17.O-O-O. Bird rochiert lang. Sein König steht hinter den drei Bauern auf a2, b2 und c2."
+    },
+    {
+     "text": "17...Txf2!? Morphy opfert auf f2 einen Turm, um den Läufer von e3 wegzulocken. Moderne Schachprogramme bevorzugen hier einen ruhigeren Zug. Achte aber darauf, was der Läufer jetzt nicht mehr deckt."
+    },
+    {
+     "text": "18.Lxf2. Bird schlägt den Turm. Morphy hat einen ganzen Turm weniger, aber nicht für lange."
+    },
+    {
+     "text": "20...Da1+. Die Dame gibt aus der Ecke Schach und der weiße König muss loslaufen."
+    },
+    {
+     "text": "23...Txb4+. Die b-Linie ist offen und der Turm greift mit Schach ein."
+    },
+    {
+     "text": "26...Lf5+. Die letzte schwarze Figur schaltet sich mit Schach in den Angriff ein."
+    },
+    {
+     "text": "29...Db1+. Im nächsten Zug schlägt die Dame den Turm auf h1. Bird gab auf."
+    }
+   ],
+   "narration": "Bird rochiert lang und sein König sieht sicher aus. Schau, wie Morphy trotzdem an ihn herankommt, und finde die entscheidenden Züge.",
+   "guesses": [
+    {
+     "prompt": "Birds Läufer hat deinen Turm auf f2 geschlagen. Welcher Damenzug erklärt das Opfer?",
+     "hint": "Der Läufer hat e3 verlassen. Welches Feld in der Nähe des weißen Königs ist jetzt ungedeckt?",
+     "why": "18...Da3!! Die Dame kommt dem weißen König gefährlich nahe. Schlägt der b-Bauer die Dame, nimmt der Läufer auf a3 zurück und setzt matt. Bird musste 19.c3 spielen und die Dame schlug stattdessen auf a2."
+    },
+    {
+     "prompt": "Der weiße König ist nach b2 geflohen. Opfere noch eine Figur, um die b-Linie zu öffnen.",
+     "hint": "Dein Läufer auf d6 kann einen Bauern auf der b-Linie schlagen.",
+     "why": "22...Lxb4! Schlägt der c-Bauer zurück, öffnet sich die b-Linie und der Turm auf b8 greift mit Schach ein."
+    },
+    {
+     "prompt": "Beide Damen sind noch auf dem Brett und der weiße König steht völlig offen. Welcher Bauernzug bringt deine letzte Figur mit Schach ins Spiel?",
+     "hint": "Dein Läufer will von f5 aus Schach geben, aber dein eigener Bauer auf e4 blockiert die Diagonale.",
+     "why": "25...e3! Der Bauer macht den Weg frei. Jetzt kann der Läufer von f5 aus auf der langen Diagonale Schach geben. Bird schlug den Bauern und es folgte 26...Lf5+."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Was lässt der Verteidiger zurück?",
+   "text": "Morphys Turmopfer hatte einen einzigen Zweck. Es sollte den Läufer von e3 weglocken, damit die Dame nach a3 konnte. Frag dich vor einem Opfer, was die gegnerische Figur nach dem Schlagen nicht mehr deckt. Hier hing die Sicherheit des weißen Königs an einem einzigen Läufer.",
+   "narration": "Das Turmopfer lockte den Läufer von e3 weg. So konnte die Dame nach a3 kommen. Frag dich immer, was ein Verteidiger nach dem Schlagen nicht mehr deckt."
+  },
+  {
+   "id": "quiz",
+   "title": "Die Idee hinter dem Opfer",
+   "question": "Was bezweckte Morphy mit 17...Txf2?",
+   "options": [
+    {
+     "text": "Den Läufer von e3 weglocken, damit die schwarze Dame nach a3 kommt",
+     "why": "Genau. Sobald der Läufer auf f2 schlug, war a3 ungedeckt und die Dame konnte sich dem König nähern."
+    },
+    {
+     "text": "Den Bauern auf f2 ohne Gegenleistung gewinnen",
+     "why": "Der Bauer war teuer. Bird schlug dafür einen Turm. Morphy hatte etwas anderes im Sinn."
+    },
+    {
+     "text": "Türme tauschen und ins Endspiel übergehen",
+     "why": "Es wurden keine Türme getauscht. Morphy opferte seinen Turm für einen Königsangriff."
+    }
+   ],
+   "narration": "Letzte Frage. Was steckte wirklich hinter dem Turmopfer?"
+  }
+ ]
+}

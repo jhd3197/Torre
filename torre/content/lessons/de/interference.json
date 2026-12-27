@@ -1,0 +1,48 @@
+{
+ "title": "Verstellung",
+ "summary": "Stell eine Figur zwischen den Verteidiger und sein Ziel. Sobald du die Linie unterbrichst, ist die Deckung aufgehoben.",
+ "steps": [
+  {
+   "id": "cut-the-line",
+   "title": "Unterbrich die Linie",
+   "text": "Der schwarze Turm auf a8 deckt e8 entlang der Grundreihe und verhindert so die Umwandlung des Bauern. Türme, Läufer und Damen können aus der Ferne decken. Das kannst du ausnutzen. Stell eine Figur zwischen den Verteidiger und das Feld, das er deckt. Damit unterbrichst du die Deckung. Das nennt man Verstellung.",
+   "narration": "Der schwarze Turm deckt e8 von ganz drüben auf a8. Wer aus der Ferne deckt, hat eine Schwäche. Stellst du etwas dazwischen, ist der Weg versperrt. Finde das richtige Feld zwischen dem Turm und e8. Dann hat dein Bauer freie Bahn."
+  },
+  {
+   "id": "block-the-rook",
+   "title": "Blockiere den Verteidiger",
+   "prompt": "Schneide den schwarzen Turm von e8 ab und hol dir eine neue Dame.",
+   "hint": "Dein Turm kann auf der achten Reihe zwischen a8 und e8 landen. Der Bauer deckt das Feld.",
+   "success": "Td8! Der Turm ist von e8 abgeschnitten. Nach Txd8 exd8=D ist die Stellung für Schwarz aussichtslos. Nach Kf6 kannst du den Turm auf a8 schlagen oder den Bauern in eine Dame umwandeln.",
+   "narration": "Zieh deinen Turm nach d8. Er versperrt dem schwarzen Turm den Weg nach e8. Schlägt der schwarze Turm zu, nimmt dein Bauer zurück und wird zur Dame. Schwarz kann nicht beides verhindern."
+  },
+  {
+   "id": "block-the-diagonal",
+   "title": "Blockiere die Diagonale",
+   "prompt": "Du möchtest auf g7 mattsetzen, doch die schwarze Dame deckt das Feld von b2 aus. Ändere das mit einem Zug.",
+   "hint": "Stell eine gedeckte Figur so auf die lange Diagonale, dass sie auch g7 deckt.",
+   "success": "Le5! Der Läufer schneidet die Dame von g7 ab und unterstützt gleichzeitig das Matt durch Dg7. Schlägt die Dame den Läufer, nimmt dein Turm sie.",
+   "narration": "Deine Dame will nach g7, aber die schwarze Dame deckt das Feld von b2 aus und deine Dame hat keine Unterstützung. Stell deinen Läufer auf e5, mitten in den Weg. Jetzt deckt der Läufer g7. Schlägt ihn die schwarze Dame, nimmt dein Turm sie."
+  },
+  {
+   "id": "interference-quiz",
+   "title": "Welche Figuren kannst du abschneiden?",
+   "question": "Gegen welche Verteidiger funktioniert eine Verstellung?",
+   "options": [
+    {
+     "text": "Gegen Türme, Läufer und Damen, die aus der Ferne entlang einer Linie decken",
+     "why": "Nur eine Linie lässt sich versperren. König und Bauern decken direkt benachbarte Felder, der Springer überspringt Hindernisse. Da kannst du nichts dazwischenstellen."
+    },
+    {
+     "text": "Gegen Springer",
+     "why": "Ein Springer springt über andere Figuren hinweg. Du kannst ihm den Weg zu dem Feld, das er deckt, nicht versperren."
+    },
+    {
+     "text": "Gegen Bauern",
+     "why": "Ein Bauer deckt die Felder direkt schräg vor ihm. Dazwischen ist kein Platz."
+    }
+   ],
+   "narration": "Letzte Frage. Gegen welche Verteidiger funktioniert eine Verstellung? Überleg, welche Figuren aus der Ferne entlang einer Linie decken. Heute hast du einen Trick für Fortgeschrittene gelernt. Gut gemacht!"
+  }
+ ]
+}

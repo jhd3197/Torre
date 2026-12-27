@@ -1,0 +1,96 @@
+{
+ "title": "Steinitz, der erste Weltmeister",
+ "summary": "1886. Im ersten offiziellen Weltmeisterschaftskampf blockiert Steinitz einen isolierten Bauern und setzt Zukertort immer stärker unter Druck.",
+ "unit": "Wilhelm Steinitz",
+ "steps": [
+  {
+   "id": "the-first-title-match",
+   "title": "Der erste Titelkampf",
+   "text": "1886 spielen Wilhelm Steinitz und Johannes Zukertort in den USA den Wettkampf, der als erste offizielle Schachweltmeisterschaft gilt. Steinitz gewinnt und wird der erste Weltmeister. Er lehrt eine neue Idee. Sammle vor dem Angriff kleine Vorteile, etwa einen schwachen gegnerischen Bauern oder ein starkes Feld. In dieser Partie hat er Schwarz. Du spielst seine Seite.",
+   "narration": "1886, der erste offizielle Weltmeisterschaftskampf. Wilhelm Steinitz setzte auf kleine Vorteile. Hier ein schwacher Bauer, da ein starkes Feld. Schau, wie sich das summiert. Du spielst mit Schwarz wie Steinitz."
+  },
+  {
+   "id": "the-game",
+   "title": "Zukertort – Steinitz, Weltmeisterschaft 1886",
+   "text": "Schon früh wird der weiße d-Bauer isoliert. Kein Nachbarbauer kann ihn schützen. Steinitz stellt einen Springer davor, tauscht Figuren und wartet. Als Zukertort am Königsflügel angreift, ist Steinitz vorbereitet. Bei seinen entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "7.exd4. Der weiße d-Bauer steht jetzt allein. Auf der c- und e-Linie gibt es keine weißen Bauern mehr, die ihn decken könnten. Er ist isoliert."
+    },
+    {
+     "text": "11...Sbd5. Ein Springer landet direkt vor dem isolierten Bauern. Kein weißer Bauer kann ihn je von d5 vertreiben."
+    },
+    {
+     "text": "18.bxc3. Die weißen Bauern auf c3 und d4 stehen jetzt zusammen. Beide sind aber Angriffsziele."
+    },
+    {
+     "text": "19...Sd5. Der andere Springer übernimmt das Blockadefeld."
+    },
+    {
+     "text": "22.c4. Der weiße c- und der d-Bauer stehen nebeneinander, ohne weitere Nachbarn. Stark, wenn sie vorrücken können, schwach, wenn sie angegriffen werden."
+    },
+    {
+     "text": "25.Th3. Zukertort schwenkt einen Turm zum schwarzen König hinüber und startet einen Angriff."
+    },
+    {
+     "text": "30...f5. Steinitz gewinnt am Königsflügel Raum und bereitet auf e4 ein starkes Feld für seinen Läufer vor."
+    },
+    {
+     "text": "33.c5. Weiß zieht einen Bauern vor und greift die Dame an. Das sieht stark aus, doch Schwarz hat einen taktischen Trick."
+    },
+    {
+     "text": "38...Dxe4. Schwarz hat mehr Material und der weiße Springer auf d1 ist gebunden. Zukertort gab auf."
+    }
+   ],
+   "narration": "Weiß bekommt einen einsamen Bauern auf d4. Steinitz blockiert ihn, macht Druck und wartet auf seine Chance. Finde seine entscheidenden Züge.",
+   "guesses": [
+    {
+     "prompt": "Weiß hat gerade deinen Springer auf d5 geschlagen. Womit solltest du zurückschlagen?",
+     "hint": "Nimmst du mit dem Bauern zurück, bekommst du selbst einen isolierten Bauern. Halte den Druck auf d4 aufrecht.",
+     "why": "21...Txd5! Der Turm schlägt zurück und greift sofort d4 an. Mit dem e-Bauern hätte Schwarz die d-Linie blockiert und selbst einen isolierten Bauern bekommen."
+    },
+    {
+     "prompt": "Zukertorts Turm ist auf g6 angekommen. Finde ein starkes Feld im Zentrum für deinen Läufer.",
+     "hint": "Such ein Feld, auf dem der Läufer die weiße Dame angreift und von einem Bauern gedeckt ist.",
+     "why": "31...Le4! Der Läufer greift die Dame auf d3 an und besetzt einen starken Posten im Zentrum, gedeckt vom Bauern auf f5. Der weiße Angriff verliert an Schwung."
+    },
+    {
+     "prompt": "33.c5 greift deine Dame an. Lass sie stehen und finde etwas Stärkeres.",
+     "hint": "Wenn der weiße d-Bauer auf c5 schlägt, was hat deine Dame dann auf der d-Linie im Visier?",
+     "why": "33...Txc5! Der Bauer auf d4 ist gefesselt. Schlägt er zurück, nimmt die Dame den Turm auf d2. Steinitz gewinnt den Bauern, den er die ganze Partie unter Druck gesetzt hat."
+    },
+    {
+     "prompt": "Weiß hat auf e6 geschlagen. Wie kann dein Turm mit Schach in den Angriff eingreifen?",
+     "hint": "Die weiße Grundreihe ist unverteidigt.",
+     "why": "34...Tc1+! Der Turm dringt mit Schach ein. Der Springer muss auf d1 dazwischenziehen und sitzt dort fest."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Kleine Vorteile summieren sich",
+   "text": "Steinitz stürzte sich in dieser Partie nie übereilt auf den König. Er blockierte den einsamen d-Bauern mit einem Springer, tauschte Figuren und hielt den Druck aufrecht, bis die weißen Bauern nachgaben. Das war seine große Idee. Sammle kleine Vorteile, dann ergeben sich die taktischen Chancen von selbst.",
+   "narration": "Steinitz brauchte keinen wilden Angriff. Er blockierte den schwachen Bauern und hielt den Druck aufrecht. Die taktischen Chancen kamen von allein. So spielte der erste Weltmeister."
+  },
+  {
+   "id": "quiz",
+   "title": "Gegen den isolierten Bauern",
+   "question": "Weiß hat einen isolierten Bauern auf d4. Wohin möchte Schwarz eine Figur stellen?",
+   "options": [
+    {
+     "text": "Auf d5, direkt vor den Bauern",
+     "why": "Genau. Eine Figur auf d5 hält den Bauern auf und kein weißer Bauer kann sie dort vertreiben."
+    },
+    {
+     "text": "Auf d8, weit hinter die eigenen Bauern",
+     "why": "Zu passiv. Auf d8 blockiert die Figur den Bauern nicht und nutzt auch das Feld vor ihm nicht."
+    },
+    {
+     "text": "Irgendwohin, solange sie den König angreift",
+     "why": "Steinitz lehrte die umgekehrte Reihenfolge. Erst die Schwächen bearbeiten, dann angreifen."
+    }
+   ],
+   "narration": "Eine Frage noch. Wohin stellst du deine Figur, wenn du gegen einen isolierten Bauern spielst?"
+  }
+ ]
+}

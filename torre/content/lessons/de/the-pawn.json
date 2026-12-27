@@ -1,0 +1,55 @@
+{
+ "title": "Der Bauer",
+ "summary": "Bauern ziehen geradeaus und schlagen schräg. Beim ersten Zug dürfen sie zwei Felder vorrücken. Probiere das aus und lerne die Bauerngabel kennen.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "forward-only",
+   "title": "Vorwärts, nie rückwärts",
+   "text": "Ein Bauer zieht ein Feld geradeaus nach vorn. Zurück darf er nie. Bei seinem ersten Zug kann er zwei Felder vorrücken. Dieser Bauer darf also nach e3 oder e4 ziehen.",
+   "narration": "Die Bauern sind die kleinen Soldaten im Schach. Sie ziehen immer nur vorwärts, ein Feld nach dem anderen. Aber beim ersten Zug darf ein Bauer gleich zwei Felder vorrücken. [move]"
+  },
+  {
+   "id": "diagonal-captures",
+   "title": "Schräg schlagen",
+   "text": "Ein Bauer zieht geradeaus, schlägt aber ein Feld schräg nach vorn. Der Bauer auf e4 kommt nicht voran, weil ihm der Bauer auf e5 den Weg versperrt. Den Bauern auf d5 darf er aber schlagen.",
+   "narration": "Jetzt kommt der Trick. Bauern ziehen geradeaus, aber sie schlagen schräg. Der Bauer auf e5 versperrt unserem Bauern den Weg. Trotzdem kann er den Bauern auf d5 schlagen."
+  },
+  {
+   "id": "pawn-takes-knight",
+   "title": "Wo lohnt sich das Schlagen?",
+   "prompt": "Dein e-Bauer hat zwei Ziele. Schlag die wertvollere Figur.",
+   "hint": "Ein Springer ist ungefähr drei Bauern wert.",
+   "success": "Bauer schlägt Springer! Einen Bauern gegen einen ganzen Springer zu tauschen, lohnt sich.",
+   "narration": "Dein Bauer auf e4 kann einen Bauern oder einen Springer schlagen. Beide stehen schräg vor ihm. Welchen würdest du lieber haben?"
+  },
+  {
+   "id": "pawn-fork",
+   "title": "Eine Gabel mit dem Doppelschritt",
+   "prompt": "Schwarz hat einen Springer mehr. Greif mit einem Doppelschritt deines Bauern beide Springer gleichzeitig an.",
+   "hint": "Von welchem Feld aus greift dein Bauer sowohl c5 als auch e5 an? Dein d-Bauer kommt in einem Zug dorthin.",
+   "success": "Auf d4 greift der Bauer beide Springer an. Schwarz hat mit einem davon noch Schach gegeben, und du hast ihn geschlagen. Damit hast du den fehlenden Springer zurückgewonnen.",
+   "narration": "Schwarz hat einen Springer mehr. Schau dir die beiden Springer nebeneinander an. Wenn dein d-Bauer zwei Felder vorrückt, greift er beide an. Schwarz kann nur einen retten!"
+  },
+  {
+   "id": "pawn-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Ein weißer Bauer steht auf e4. Direkt vor ihm steht ein schwarzer Bauer auf e5. Was kann der weiße Bauer tun?",
+   "options": [
+    {
+     "text": "Geradeaus kommt er nicht weiter.",
+     "why": "Bauern schlagen nur schräg. Eine Figur direkt vor ihnen blockiert also den Weg. Auf d5 oder f5 könnte der Bauer noch schlagen, wenn dort eine gegnerische Figur stünde."
+    },
+    {
+     "text": "Den Bauern auf e5 schlagen",
+     "why": "Bauern dürfen nie geradeaus schlagen. Dieser Zug ist nicht erlaubt."
+    },
+    {
+     "text": "Über ihn hinweg nach e6 springen",
+     "why": "Nur der Springer kann springen. Steht einem Bauern etwas im Weg, kommt er geradeaus nicht weiter."
+    }
+   ],
+   "narration": "Letzte Frage. Zwei Bauern stehen sich direkt gegenüber. Kann einer von ihnen vorwärts ziehen?"
+  }
+ ]
+}

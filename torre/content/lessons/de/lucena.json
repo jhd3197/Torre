@@ -1,0 +1,48 @@
+{
+ "title": "Der Brückenbau in der Lucena-Stellung",
+ "summary": "Die wichtigste Gewinntechnik im Turmendspiel. Bau mit dem Turm eine Brücke, um deinen König vor den Schachgeboten zu schützen.",
+ "steps": [
+  {
+   "id": "the-position",
+   "title": "Die Lucena-Stellung",
+   "text": "Der weiße Bauer ist nur einen Schritt von der Umwandlung entfernt und der Turm auf der c-Linie hält den schwarzen König fern. Doch der eigene König steht dem Bauern im Weg. Tritt er zur Seite, gibt der schwarze Turm von hinten Schach. Die Lösung ist der Brückenbau. Stell deinen Turm auf die vierte Reihe, damit er sich später bei einem Schach dazwischenstellen kann.",
+   "narration": "Das ist die berühmte Lucena-Stellung. Dem weißen Bauern fehlt nur ein Feld bis zur Dame. Doch der eigene König steckt vor ihm fest und der schwarze Turm wartet nur darauf, ihn mit endlosen Schachgeboten zu verfolgen. Der Trick ist, unseren Turm auf die vierte Reihe zu bringen. Das nennt man Brückenbau."
+  },
+  {
+   "id": "cut-and-bridge",
+   "title": "Erst den König vertreiben, dann die Brücke bauen",
+   "prompt": "Treib den schwarzen König mit einem Schach noch eine Linie weiter weg. Stell dann den Turm auf die vierte Reihe.",
+   "hint": "Gib von der d-Linie aus Schach und zieh den Turm dann nach d4.",
+   "success": "Td1+ drängt den König auf die e-Linie und mit Td4 baust du die Brücke. Der Turm wartet auf der vierten Reihe auf die kommenden Schachgebote.",
+   "narration": "Bauen wir die Brücke. Gib dem schwarzen König zuerst von der d-Linie aus Schach, damit er noch eine Linie weiter weg muss. Dann zieh deinen Turm nach d4. Schon steht die Brücke bereit."
+  },
+  {
+   "id": "walk-out",
+   "title": "Komm heraus und blockiere das Schach",
+   "prompt": "Geh mit dem König auf deinen Turm zu. Sobald du nah genug bist, stell den Turm beim nächsten Schach dazwischen.",
+   "hint": "Geh bei jedem Schach auf deinen Turm zu und bleib dabei in der Nähe des Bauern. Sobald dein König b5 erreicht, kann der Turm auf d4 das nächste Schach abfangen.",
+   "success": "Tb4. Die Schachgebote sind vorbei und dein Bauer wird zur Dame. Die Brücke steht.",
+   "narration": "Jetzt kommt der König heraus. Jedes Mal, wenn der schwarze Turm Schach gibt, gehst du auf deinen eigenen Turm zu. Bleib dabei in der Nähe deines Bauern. Sobald du nah genug bist, stellst du den Turm auf b4 dazwischen und der Bauer läuft durch zur Dame!"
+  },
+  {
+   "id": "which-rank",
+   "title": "Teste dich selbst",
+   "question": "Dein Bauer steht auf der siebten Reihe. Auf welche Reihe gehört der Turm für den Brückenbau?",
+   "options": [
+    {
+     "text": "Auf die vierte Reihe",
+     "why": "Von der vierten Reihe aus kann der Turm ein Schach auf der b-Linie abfangen, sobald der König bis b5 gekommen ist."
+    },
+    {
+     "text": "Auf die achte Reihe",
+     "why": "Dort stehen dein eigener König und dein Bauer im Weg. Der Turm kann den König beim Herauslaufen nicht schützen."
+    },
+    {
+     "text": "Auf die erste Reihe",
+     "why": "Das ist zu weit weg. Der König müsste fast über das ganze Brett laufen, bevor der Turm ein Schach abfangen könnte."
+    }
+   ],
+   "narration": "Letzte Frage. Dein Bauer steht auf der siebten Reihe. Auf welche Reihe stellst du den Turm für den Brückenbau? Wenn du das weißt, beherrschst du die wichtigste Gewinntechnik im Turmendspiel. Klasse gemacht!"
+  }
+ ]
+}

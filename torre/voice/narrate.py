@@ -260,7 +260,11 @@ def run(lang='en', gender='female', voice=None, base_url=None, force=False, list
     if not shutil.which('ffmpeg'):
         print('ffmpeg is needed to normalize the audio: install it and make sure it is on PATH.')
         return 1
-    voice = voice or VOICES[lang][gender]
+    # Some locales have browser speech and installable packs but no default Kokoro voice.
+    voice = voice or VOICES.get(lang, {}).get(gender)
+    if not voice:
+        print(f'No default Kokoro voice for {lang}. Specify --voice for a compatible local server or use --list.')
+        return 1
     folder = OUT_DIR / pack_folder(lang, gender)
     folder.mkdir(parents=True, exist_ok=True)
     manifest_path = folder / 'manifest.json'

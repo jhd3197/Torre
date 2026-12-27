@@ -1,0 +1,55 @@
+{
+ "title": "Vorposten",
+ "summary": "Ein Feld, das kein gegnerischer Bauer angreifen kann, ist ideal für einen Springer. Lerne, Vorposten zu finden und mit deinen Figuren zu besetzen.",
+ "unit": "Figurenspiel",
+ "steps": [
+  {
+   "id": "what-is-an-outpost",
+   "title": "Ein Feld außerhalb der Reichweite der Bauern",
+   "text": "Schau auf d5. Schwarz hat keinen c-Bauern mehr und der e-Bauer ist schon vorbeigezogen. Kein schwarzer Bauer kann dieses Feld je angreifen. Dazu deckt der weiße Bauer auf e4 das Feld. So ein Feld in der gegnerischen Hälfte, sicher vor gegnerischen Bauern, ist ein Vorposten. Eine Figur dort kann der Gegner oft nur noch abtauschen. Besonders Springer lieben Vorposten, weil sie aus der Nähe am stärksten sind.",
+   "narration": "Das Feld d5 ist ein Vorposten. Kein schwarzer Bauer kann es mehr angreifen und dein Bauer auf e4 deckt es. Einen Springer auf diesem Feld kann Schwarz nur noch abtauschen. Von dort aus beherrscht er das Brett."
+  },
+  {
+   "id": "jump-in",
+   "title": "Besetze den Vorposten",
+   "prompt": "Bring deinen Springer auf sein bestes Feld.",
+   "hint": "Das Feld vor dem rückständigen schwarzen Bauern kann kein schwarzer Bauer mehr angreifen.",
+   "success": "Von d5 aus greift der Springer den Läufer an und kontrolliert c7, e7, b6 und f6. Der schwarze Läufer ist hinter seinen eigenen Bauern eingesperrt und der Springer lässt sich nicht vertreiben.",
+   "narration": "Spring auf den Vorposten. Von dort greift dein Springer den schwarzen Läufer an und kontrolliert wichtige Felder in der schwarzen Stellung. Kein Bauer kann ihn je von dort vertreiben."
+  },
+  {
+   "id": "good-knight-bad-bishop",
+   "title": "Springer gegen Läufer",
+   "text": "Das Material ist ausgeglichen. Doch der schwarze Läufer zieht auf schwarzen Feldern. Auf derselben Farbe stehen seine eigenen Bauern auf d6 und e5. Sie blockieren ihn und um das weiße Feld d5 kann er nicht kämpfen. Der weiße Springer ist nur einen Sprung von diesem Vorposten entfernt. Ist er erst dort, bleibt er für den Rest der Partie stärker als der Läufer.",
+   "narration": "Das Material ist gleich, aber schau mal, wie die eigenen Bauern den schwarzen Läufer einengen. Er kann das weiße Feld d5 nie erreichen. Der weiße Springer dagegen ist nur einen Sprung davon entfernt."
+  },
+  {
+   "id": "outpost-endgame",
+   "title": "Setz den Springer fest",
+   "prompt": "Finde den Zug, der Weiß klar in Vorteil bringt.",
+   "hint": "Welches Feld kann der Läufer nie angreifen?",
+   "success": "Auf d5 greift der Springer den Läufer an und lässt sich nicht vertreiben. Als Nächstes läuft der weiße König zum Damenflügel. Die schwarzen Figuren können nur zusehen.",
+   "narration": "Stell den Springer auf den Vorposten. Dort greift er den Läufer an und kontrolliert das ganze Gebiet um sich herum. Schwarz hat nichts, womit er ihn vertreiben könnte."
+  },
+  {
+   "id": "best-piece",
+   "title": "Teste dich selbst",
+   "question": "Warum sind Vorposten besonders gut für Springer?",
+   "options": [
+    {
+     "text": "Ein Springer hat eine kurze Reichweite. Deshalb braucht er ein sicheres Feld weit vorn, um stark zu sein.",
+     "why": "Auf den eigenen hinteren Reihen bewirkt ein Springer wenig. Auf einem Vorposten nahe dem gegnerischen Lager greift er viele wichtige Felder an und lässt sich kaum vertreiben."
+    },
+    {
+     "text": "Läufer können keine Springer schlagen",
+     "why": "Läufer können sehr wohl Springer schlagen. Ein Vorposten schützt den Springer nur vor gegnerischen Bauern."
+    },
+    {
+     "text": "Springer auf Vorposten geben häufiger Schach",
+     "why": "Schachgebote sind hier nebensächlich. Wertvoll ist der Springer, weil er viele Felder kontrolliert und dabei sicher steht."
+    }
+   ],
+   "narration": "Letzte Frage. Warum passen Vorposten so gut zu Springern? Vergleich die Reichweite eines Springers mal mit der eines Läufers oder Turms. Ausgezeichnet!"
+  }
+ ]
+}

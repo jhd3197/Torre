@@ -1,0 +1,48 @@
+{
+ "title": "Der Spieß",
+ "summary": "Greife eine wertvolle Figur an. Weicht sie aus, fällt die Figur dahinter. Das ist eine umgekehrte Fesselung.",
+ "steps": [
+  {
+   "id": "what-is-a-skewer",
+   "title": "Was ist ein Spieß?",
+   "text": "Beim Spieß stehen zwei Figuren hintereinander in der Angriffslinie, die wertvollere vorn. Hier gibt der Läufer von g2 aus Schach. Hinter dem König steht der Turm auf a8. Der König muss die Diagonale verlassen und der Läufer schlägt den Turm. Bei einer Fesselung steht die wertvollere Figur hinten. Beim Spieß steht sie vorn und muss ausweichen.",
+   "narration": "Ein Spieß ist eine umgekehrte Fesselung. Die wertvollere Figur steht vorn und direkt dahinter wartet die Beute. Gib von g2 aus Schach. [move] Der König muss aus dem Weg. [move] Und der Läufer zieht über die ganze Diagonale und schlägt den Turm. [move]"
+  },
+  {
+   "id": "rook-skewer",
+   "title": "Ein Spieß auf der Reihe",
+   "prompt": "Der schwarze König und die Dame stehen auf derselben Reihe. Spieße sie auf.",
+   "hint": "Gib auf der fünften Reihe von der Seite Schach. Such dir ein Feld, auf dem niemand deinen Turm schlagen kann.",
+   "success": "Ta5+ zwingt den König, die fünfte Reihe zu verlassen. Dann schlägt der Turm die Dame auf g5. Einen Turm geschenkt zu bekommen wäre schon gut, eine Dame ist noch besser.",
+   "narration": "Schau dir den schwarzen König und die Dame an. Beide stehen auf der fünften Reihe. Zieh deinen Turm mit Schach auf diese Reihe. Der König muss ausweichen und dein Turm hat freie Bahn zur Dame."
+  },
+  {
+   "id": "bishop-skewer",
+   "title": "Ein Spieß auf der Diagonale",
+   "prompt": "Finde ein Läuferschach, das die schwarze Dame gewinnt.",
+   "hint": "Der König auf d5 und die Dame auf f7 stehen auf derselben Diagonale. Gib vom anderen Ende aus Schach.",
+   "success": "Lb3+ gibt Schach. Der König verlässt die Diagonale und du gewinnst mit Lxf7 die Dame.",
+   "narration": "Diesmal geht es um eine Diagonale. Der schwarze König auf d5 und die Dame auf f7 stehen genau hintereinander. Von welchem Feld aus kann dein Läufer von der anderen Seite Schach geben? Dann gehört die Dame dahinter dir."
+  },
+  {
+   "id": "skewer-or-pin",
+   "title": "Spieß oder Fesselung?",
+   "question": "Ein weißer Turm greift die schwarze Dame an. Hinter ihr steht auf derselben Linie ein schwarzer Turm. Was ist das?",
+   "options": [
+    {
+     "text": "Ein Spieß. Die wertvolle Dame vorn muss weg und der Turm dahinter fällt.",
+     "why": "Die wertvollere Figur steht vorn. Deshalb ist es ein Spieß. Weicht die Dame aus, steht der Turm dahinter schutzlos da."
+    },
+    {
+     "text": "Eine Fesselung. Die Dame kann nicht ziehen.",
+     "why": "Bei einer Fesselung steht die wertvollere Figur hinten. Hier steht die Dame vorn und kann ausweichen. Genau dadurch geht der Turm verloren."
+    },
+    {
+     "text": "Eine Gabel",
+     "why": "Bei einer Gabel greift eine Figur in zwei Richtungen an. Stehen die Ziele hintereinander, ist es eine Fesselung oder ein Spieß."
+    }
+   ],
+   "narration": "Letzte Frage. Dein Turm greift eine Dame an und dahinter steht auf derselben Linie ein Turm. Fesselung, Spieß oder Gabel? Wenn du das weißt, erkennst du auch den nächsten Spieß. Stark gemacht!"
+  }
+ ]
+}

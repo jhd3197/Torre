@@ -1,0 +1,90 @@
+{
+ "title": "Capablancas Türme auf der siebten Reihe",
+ "summary": "New York 1909. Der junge José Raúl Capablanca tauscht die Damen und schlägt Frank Marshall mit einem Turm auf der siebten Reihe.",
+ "unit": "José Raúl Capablanca",
+ "steps": [
+  {
+   "id": "new-york-1909",
+   "title": "New York 1909",
+   "text": "Der Kubaner José Raúl Capablanca lernte schon als kleines Kind Schach und wurde dafür berühmt, wie leicht es bei ihm aussah. 1909 gewann er einen Wettkampf gegen Frank Marshall, einen der stärksten Spieler Amerikas, mit großem Vorsprung. Diese Partie zeigt seinen Stil. Besser platzierte Figuren, ein Damentausch im richtigen Moment und ein Turm auf der siebten Reihe reichen ihm zum Sieg.",
+   "narration": "New York, 1909. Ein junger Kubaner namens Capablanca spielt gegen Frank Marshall. Schau, wie leicht das bei ihm aussieht."
+  },
+  {
+   "id": "the-game",
+   "title": "Capablanca – Marshall, New York 1909",
+   "text": "Marshall wählt eine scharfe Variante gegen die Spanische Partie. Capablanca bleibt ruhig. Als Marshalls Dame einen Läufer schlägt, holt sich Capablanca einen zurück und stellt einen Turm auf die siebte Reihe. Bei Capablancas entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "3...f5. Ein scharfes Gambit. Marshall möchte eine wilde Partie."
+    },
+    {
+     "text": "18...De2. Marshalls Dame dringt ins weiße Lager ein und greift den Läufer auf d2 an."
+    },
+    {
+     "text": "19...Dxd2. Der Läufer fällt, aber Capablanca hat eine Antwort parat."
+    },
+    {
+     "text": "22.Dxh6. Capablanca tauscht gern die Damen. Im Endspiel werden sein Turm auf e7 und sein Bauer auf f6 den Ton angeben."
+    },
+    {
+     "text": "26.Txa7. Noch ein Bauer fällt. Der Turm räumt die siebte Reihe ab."
+    },
+    {
+     "text": "30.f5. Die f-Bauern rollen vor und halten den schwarzen Turm und Läufer auf Trab."
+    },
+    {
+     "text": "32.Txc5. Weiß hat drei Bauern mehr. Marshall gab auf."
+    }
+   ],
+   "narration": "Marshall sucht den Kampf. Capablanca möchte ein gutes Endspiel und bekommt es. Finde seine entscheidenden Züge.",
+   "guesses": [
+    {
+     "prompt": "Marshalls Dame hat gerade deinen Läufer auf d2 geschlagen. Hol dir eine Figur zurück und bring dabei deinen Turm auf ein starkes Feld.",
+     "hint": "Auf der e-Linie steht ein schwarzer Läufer vor deinem Turm.",
+     "why": "20.Txe7! Das Material ist wieder ausgeglichen und der Turm greift jetzt auf der siebten Reihe die schwarzen Bauern an."
+    },
+    {
+     "prompt": "Dein Turm steht auf der siebten Reihe. Mach ihn mit einem Bauernvorstoß noch stärker.",
+     "hint": "Einer deiner Bauern kann vorrücken und g7 angreifen.",
+     "why": "21.f6! Der Bauer greift g7 an. Mit dem Turm auf e7 und der Dame auf h5 ist der schwarze König in ernster Gefahr. Marshall bot mit 21...Dh6 den Damentausch an, um sich zu retten."
+    },
+    {
+     "prompt": "Die Damen sind vom Brett. Bring deinen anderen Turm ins Spiel.",
+     "hint": "Dein erster Turm steht auf der e-Linie. Der zweite kann dazukommen.",
+     "why": "23.Tfe1! Beide Türme arbeiten jetzt auf der e-Linie zusammen. Schwarz kann sie nicht mehr von seiner zweiten Reihe fernhalten."
+    },
+    {
+     "prompt": "Marshalls Läufer hat den Bauern auf a4 geschlagen. Fang an, Bauern einzusammeln.",
+     "hint": "Dein Turm auf e7 kann auf der siebten Reihe zur Seite ziehen.",
+     "why": "24.Txb7! Der Turm schlägt einen Bauern und bleibt auf der siebten Reihe. Er steht bereit für den nächsten."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Türme lieben die siebte Reihe",
+   "text": "Capablanca nahm den Damentausch an, weil seine Figuren fürs Endspiel besser standen. Ein Turm auf der siebten Reihe greift Bauern an, die noch auf ihren Ausgangsfeldern stehen. Gleichzeitig hält er den gegnerischen König auf der Grundreihe fest. Der Bauer auf f6 machte den Käfig noch enger.",
+   "narration": "Ein Turm auf der siebten Reihe greift Bauern an, die nicht weglaufen können, und sperrt den König auf der Grundreihe ein. Genau dieses Endspiel wollte Capablanca mit dem Damentausch erreichen."
+  },
+  {
+   "id": "quiz",
+   "title": "Der Damentausch",
+   "question": "Warum kam Capablanca der Damentausch im 22. Zug gelegen?",
+   "options": [
+    {
+     "text": "Mit dem Turm auf der siebten Reihe und dem Bauern auf f6 konnte er das Endspiel leicht gewinnen",
+     "why": "Genau. Nachdem die Damen vom Brett waren, konnte niemand den Turm mehr daran hindern, Bauern einzusammeln."
+    },
+    {
+     "text": "Er hatte weniger Material und wollte remis spielen",
+     "why": "Das Material war ausgeglichen und das Endspiel für Weiß gewonnen."
+    },
+    {
+     "text": "Damen sollte man immer früh tauschen",
+     "why": "So eine Regel gibt es nicht. Capablanca tauschte, weil gerade dieses Endspiel für ihn günstig war."
+    }
+   ],
+   "narration": "Eine Frage noch. Warum tauschte Capablanca so gern die Damen?"
+  }
+ ]
+}

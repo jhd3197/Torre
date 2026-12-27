@@ -1,0 +1,65 @@
+{
+ "title": "Der Läufer",
+ "summary": "Läufer ziehen diagonal und bleiben die ganze Partie über auf derselben Feldfarbe. Hier lernst du, wie sie ziehen und wie du eine ungedeckte Figur gewinnst.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "diagonals",
+   "title": "Die Diagonalen",
+   "text": "Der Läufer zieht schräg in alle vier Richtungen, so weit er möchte. Wie der Turm kann er nicht springen. Eine Figur im Weg hält ihn auf. Gehört sie der Gegenseite, darf er sie schlagen. Aus der Brettmitte erreicht ein Läufer dreizehn Felder.",
+   "narration": "Das ist der Läufer. Er zieht schräg von Ecke zu Ecke, so weit er möchte. Springen kann er nicht. Steht ihm aber eine gegnerische Figur im Weg, darf er sie schlagen."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Sammle die Sterne",
+   "narration": "Sammle mit dem Läufer die Sterne. Denk dran, du darfst beliebig weit ziehen, aber immer nur diagonal."
+  },
+  {
+   "id": "light-and-dark",
+   "title": "Eine Farbe fürs ganze Spiel",
+   "text": "Wer diagonal zieht, landet immer auf derselben Feldfarbe. Der Läufer, der auf c1 startet, bleibt die ganze Partie auf dunklen Feldern. Der Läufer von f1 bleibt auf hellen. Deswegen hat jede Seite einen von jeder Sorte. Zusammen erreichen sie das ganze Brett.",
+   "narration": "Ist dir schon aufgefallen, dass ein Läufer nie die Feldfarbe wechselt? Der von c1 bleibt immer auf dunklen Feldern und der von f1 immer auf hellen. Deshalb bekommst du einen von jeder Sorte."
+  },
+  {
+   "id": "count-the-squares",
+   "title": "Wie viele Felder erreicht dieser Läufer?",
+   "narration": "Zähle eine Diagonale nach der anderen. Hör vor einer eigenen Figur auf. Triffst du auf eine gegnerische Figur, zähl ihr Feld noch mit. Dann ist Schluss."
+  },
+  {
+   "id": "win-the-rook",
+   "title": "Schlag den Turm",
+   "prompt": "Schwarz hat einen Turm in der Ecke stehen lassen, genau auf der Diagonale deines Läufers. Schlag ihn!",
+   "hint": "Folge der langen hellen Diagonale von e4 nach links oben in die Ecke.",
+   "success": "Die Diagonale von e4 bis a8 war frei. So hat dein Läufer einen ganzen Turm gewonnen.",
+   "narration": "Folge der langen Diagonale von deinem Läufer bis in die Ecke. Dort steht der schwarze Turm ganz ohne Deckung. Schnapp ihn dir!"
+  },
+  {
+   "id": "safe-target",
+   "title": "Wähle das richtige Ziel",
+   "prompt": "Dein Läufer greift den Bauern auf h7 und den Springer auf a6 an. Wo kannst du gefahrlos schlagen?",
+   "hint": "Auf welchem der beiden Felder könnte der schwarze König zurückschlagen?",
+   "success": "Den Springer auf a6 hat niemand gedeckt. So hast du ihn ohne Verlust gewonnen. Auf h7 hättest du zwar Schach gegeben, aber der König hätte deinen Läufer einfach geschlagen.",
+   "narration": "Dein Läufer hat zwei Ziele im Blick. Der Bauer auf h7 ist verlockend, denn dort gibst du Schach. Aber der König steht gleich daneben. Hol dir die Figur, die niemand deckt."
+  },
+  {
+   "id": "bishop-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Der weiße Läufer steht auf c1, einem dunklen Feld. Kann er jemals das helle Feld e4 erreichen?",
+   "options": [
+    {
+     "text": "Nein, niemals.",
+     "why": "Ein Läufer zieht nur diagonal. Dabei wechselt er nie die Feldfarbe. Dieser Läufer bleibt also die ganze Partie auf dunklen Feldern."
+    },
+    {
+     "text": "Ja, in zwei Zügen.",
+     "why": "Bei jedem diagonalen Zug bleibt der Läufer auf einem dunklen Feld, egal wie oft du ziehst."
+    },
+    {
+     "text": "Ja, aber nur wenn er dabei schlägt.",
+     "why": "Auch beim Schlagen zieht der Läufer diagonal. Er bleibt also auf derselben Feldfarbe."
+    }
+   ],
+   "narration": "Kurze Frage. Der Läufer von c1 zieht auf dunklen Feldern. Kann er jemals auf das helle Feld e4 kommen? Denk daran, was wir über die Feldfarben gesagt haben."
+  }
+ ]
+}

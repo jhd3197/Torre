@@ -1,0 +1,93 @@
+{
+ "title": "Morphy gegen Paulsen",
+ "summary": "New York 1857. Der zwanzigjährige Morphy gibt seine Dame für einen Läufer und jagt den weißen König mit Turm und Läufer.",
+ "unit": "Paul Morphy",
+ "steps": [
+  {
+   "id": "new-york-1857",
+   "title": "New York 1857",
+   "text": "1857 treffen sich die besten Spieler Amerikas in New York zum ersten amerikanischen Schachkongress. Das Turnier gewinnt der zwanzigjährige Paul Morphy aus New Orleans. Diese Partie stammt aus dem Finale gegen Louis Paulsen, einen umsichtigen und geduldigen Spieler. Du sitzt heute auf Morphys Seite und spielst mit Schwarz.",
+   "narration": "New York, 1857. Der junge Paul Morphy trifft im Finale des ersten amerikanischen Schachkongresses auf Louis Paulsen. Du spielst mit Schwarz wie Morphy. Behalte seine Dame im Auge. Sie bleibt nicht lange auf dem Brett."
+  },
+  {
+   "id": "the-game",
+   "title": "Paulsen – Morphy, New York 1857",
+   "text": "Morphy gibt einen Bauern her, um seine Figuren schnell zu entwickeln. Dann stellt er seine Dame tief ins weiße Lager. Als Paulsen die Damen tauschen möchte, hat Morphy eine viel größere Idee. Bei Morphys wichtigsten Zügen hält die Partie an. Findest du sie?",
+   "notes": [
+    {
+     "text": "6...Te8. Morphy gibt den Bauern auf e5 her und stellt seinen Turm auf die offene e-Linie. Ihm sind Zeit und offene Linien wichtiger als Bauern."
+    },
+    {
+     "text": "10...Txe4. Der Bauer ist zurückgewonnen und alle schwarzen Figuren sind aktiv."
+    },
+    {
+     "text": "12...Dd3! Die Dame setzt sich auf d3 fest. Sie blockiert den weißen d-Bauern. So kommen der Läufer auf c1 und der Turm auf a1 kaum ins Spiel."
+    },
+    {
+     "text": "17.Da6. Paulsens Dame greift Morphys Dame auf d3 an. Die meisten würden jetzt die Damen tauschen oder zurückweichen."
+    },
+    {
+     "text": "18.gxf3. Paulsen muss schlagen. Seinem König fehlt jetzt der schützende Bauer auf g2."
+    },
+    {
+     "text": "22...Lg2+. Der Läufer tanzt um den König herum und gibt ein Schach nach dem anderen. Die weiße Dame und die Türme schauen vom Damenflügel aus zu."
+    },
+    {
+     "text": "24...Lxf2. Der andere Läufer greift mit an. Jetzt muss die weiße Dame zur Verteidigung zurückeilen."
+    },
+    {
+     "text": "25...Lxf1. Morphy schlägt die Dame. Er hat mehr zurückgewonnen, als er geopfert hat."
+    }
+   ],
+   "narration": "Morphy entwickelt sich schnell und stellt seine Dame mitten in die weiße Stellung. Pass gut auf, wenn Paulsen sie vertreiben will. Jetzt suchst du Morphys entscheidende Züge.",
+   "guesses": [
+    {
+     "prompt": "Paulsens Dame greift deine an. Morphy tauscht nicht und zieht sich auch nicht zurück. Was spielt er?",
+     "hint": "Nur der Läufer auf f3 schützt den weißen König. Was passiert, wenn er verschwindet?",
+     "why": "17...Dxf3!! Morphy gibt seine Dame für einen Läufer. Nach 18.gxf3 steht auf der g-Linie kein Bauer mehr vor dem weißen König. Der schwarze Turm und der Läufer können ihm ein Schach nach dem anderen geben."
+    },
+    {
+     "prompt": "Paulsen hat die Dame geschlagen. Starte den Angriff auf den ungeschützten König.",
+     "hint": "Die g-Linie ist gerade aufgegangen. Welche Figur kann dort Schach geben?",
+     "why": "18...Tg6+ nutzt sofort die offene g-Linie. Der König muss sich in der Ecke auf h1 verstecken."
+    },
+    {
+     "prompt": "Der König steht in der Ecke. Hol mit einer Drohung eine weitere Figur dazu.",
+     "hint": "Dein weißfeldriger Läufer kann ein Feld ganz in der Nähe des weißen Königs erreichen.",
+     "why": "19...Lh3! Der Läufer will nach g2. Dort gibt er Schach und wenn er weiterzieht, öffnet er die Linie für ein Abzugsschach des Turms auf g6. Die weiße Dame und die Türme sind zu weit weg, um zu helfen."
+    },
+    {
+     "prompt": "Nach Paulsens 28.d4 greift sein Läufer auf c1 deinen Turm auf h6 an. Morphy lässt den Turm stehen. Was spielt er?",
+     "hint": "Der Läufer greift h6 auf einer Diagonale an. Kann sich eine deiner Figuren dazwischenstellen?",
+     "why": "28...Le3! Der Läufer blockiert die Diagonale. Der Turm auf h6 ist sicher und die Türme drohen auf h2 durchzubrechen. Paulsen gab auf."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Eine Dame für einen schutzlosen König",
+   "text": "Morphy gab seine Dame für einen Läufer. Doch Paulsen kam nie dazu, seinen Materialvorteil zu nutzen. Der Tausch riss den Schutz des weißen Königs auf. Turm und Läufer leisteten die Arbeit einer ganzen Armee. Mehr Material hilft nur, wenn die Figuren rechtzeitig eingreifen können. Paulsens Dame und Türme saßen am Damenflügel fest.",
+   "narration": "Mit dem Damenopfer legte Morphy den weißen König bloß. Sein Turm und sein Läufer erledigten den Rest. Die zusätzlichen weißen Figuren standen viel zu weit weg."
+  },
+  {
+   "id": "quiz",
+   "title": "Warum das funktionierte",
+   "question": "Warum konnte Morphy seine Dame für einen Läufer hergeben?",
+   "options": [
+    {
+     "text": "Der weiße König verlor seinen Bauernschutz und die weiße Dame und die Türme waren zu weit weg, um zu helfen",
+     "why": "Genau. Morphys Turm und Läufer erreichten den König lange bevor die weißen Schwerfiguren zurückkehren konnten."
+    },
+    {
+     "text": "Paulsens Dame wäre ohnehin gleich gefangen gewesen",
+     "why": "Paulsens Dame stand auf a6 völlig sicher. Morphy opferte seine eigene Dame ganz bewusst."
+    },
+    {
+     "text": "Im Mittelspiel ist ein Läufer so viel wert wie eine Dame",
+     "why": "Eine Dame ist ungefähr drei Läufer wert. Als Gegenleistung für das Material bekam Morphy einen starken Angriff."
+    }
+   ],
+   "narration": "Eine Frage noch. Warum konnte Morphy es sich leisten, seine Dame zu opfern?"
+  }
+ ]
+}

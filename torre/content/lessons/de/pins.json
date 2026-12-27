@@ -1,0 +1,40 @@
+{
+ "title": "Fesselungen",
+ "summary": "Zieht eine gefesselte Figur weg, gibt sie das Ziel dahinter preis. Lerne, wie du eine Figur fesselst und gewinnst.",
+ "steps": [
+  {
+   "id": "what-is-a-pin",
+   "title": "Was ist eine Fesselung?",
+   "text": "Der weiße Läufer auf b5 greift den Springer auf c6 an. Auf derselben Diagonale steht dahinter der schwarze König. Zöge der Springer weg, stünde der König im Schach. Deshalb darf der Springer gar nicht ziehen. Das ist eine absolute Fesselung. Steht dahinter etwa eine Dame oder ein Turm, ist der Zug erlaubt, kostet aber Material. Das ist eine relative Fesselung.",
+   "narration": "Schau auf den weißen Läufer auf b5. Auf seiner Diagonale steht der Springer auf c6 und direkt dahinter der schwarze König. Würde der Springer wegziehen, stünde der König im Schach. Der Springer darf also gar nicht ziehen. Er ist gefesselt!"
+  },
+  {
+   "id": "pin-the-queen",
+   "title": "Fesseln und gewinnen",
+   "prompt": "Die schwarze Dame und der König stehen auf derselben Diagonale. Fessle die Dame und gewinne sie.",
+   "hint": "Stell den Läufer auf dieser Diagonale auf ein Feld, das dein Bauer deckt.",
+   "success": "Lc4 fesselt die Dame an den König. Sie kann nur den Läufer schlagen. Dann nimmt der b-Bauer zurück. Du gewinnst die Dame für einen Läufer.",
+   "narration": "Die schwarze Dame und der König stehen auf derselben Diagonale. Kannst du die Dame fesseln und gewinnen? Zieh deinen Läufer nach c4. Keine Sorge, dein Bauer auf b3 deckt ihn. Schlägt die Dame zu, nimmt dein Bauer sie gleich mit."
+  },
+  {
+   "id": "absolute-or-relative",
+   "title": "Absolut oder relativ?",
+   "question": "Ein weißer Läufer auf g5 greift den schwarzen Springer auf f6 an. Dahinter steht auf d8 die schwarze Dame. Was für eine Fesselung ist das?",
+   "options": [
+    {
+     "text": "Eine relative Fesselung",
+     "why": "Der Springer darf wegziehen, aber dann schlägt der Läufer die Dame. Der Zug ist erlaubt, kostet aber viel Material."
+    },
+    {
+     "text": "Eine absolute Fesselung",
+     "why": "Nur eine Fesselung an den König ist absolut. Hier steht die Dame dahinter."
+    },
+    {
+     "text": "Das ist keine Fesselung",
+     "why": "Doch. Hinter dem angegriffenen Springer steht auf derselben Diagonale eine wertvollere Figur."
+    }
+   ],
+   "narration": "Eine letzte Frage. Ein Läufer auf g5 greift einen Springer auf f6 an. Dahinter steht die schwarze Dame auf d8. Ist das eine absolute Fesselung, eine relative oder gar keine? Wenn du das weißt, hast du den Dreh raus!"
+  }
+ ]
+}

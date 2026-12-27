@@ -1,0 +1,53 @@
+{
+ "title": "Bauernketten",
+ "summary": "Bauern, die einander auf einer Diagonale decken, bilden eine Kette. Greif die Basis an und spiel am Flügel, auf den deine Kette zeigt.",
+ "unit": "Bauernstruktur",
+ "steps": [
+  {
+   "id": "what-is-a-chain",
+   "title": "Spitze und Basis",
+   "text": "In dieser Stellung aus der Französischen Verteidigung bilden die weißen Bauern auf d4 und e5 eine Kette. Der Bauer auf d4 deckt e5. Auch Schwarz hat eine Kette. Der Bauer auf e6 deckt d5. Der vorderste Bauer ist die Spitze der Kette, der hinterste die Basis. Die Spitze ist gedeckt. Hinter der Basis steht kein weiterer Bauer. Deshalb ist sie die Schwachstelle.",
+   "narration": "Bauern, die sich auf einer Diagonale decken, bilden eine Kette. Der vorderste Bauer ist die Spitze und der hinterste die Basis. Und hier ist der entscheidende Punkt. Die Basis hat keinen Bauern, der sie deckt. Genau dort greifst du an."
+  },
+  {
+   "id": "attack-the-base",
+   "title": "Greif die Basis an",
+   "text": "Geh die Züge durch. Schwarz greift mit dem c-Bauern die Basis der weißen Kette an und erhöht dann den Druck auf d4. Der Springer kommt nach c6 und die Dame nach b6. Fällt d4, verliert der Bauer auf e5 seine Stütze und die ganze Kette wackelt. Weiß braucht mehrere Züge, um d4 mit c3 und dem Springer zu halten.",
+   "narration": "Achte darauf, wie Schwarz die Basis angreift. Der c-Bauer greift d4 an. [move] Weiß stützt den Bauern. [move] Der Springer greift mit an. [move] Weiß holt seinen Springer dazu. [move] Und die Dame macht noch mehr Druck. [move] Fällt die Basis, ist die Spitze auf e5 ungedeckt. Weiß muss also einiges in die Verteidigung stecken."
+  },
+  {
+   "id": "which-side",
+   "title": "Spiel dort, wohin deine Kette zeigt",
+   "text": "In dieser königsindischen Struktur sind die Ketten ineinander verkeilt. Die weiße Kette e4-d5 zeigt zum Damenflügel. Dort hat Weiß mehr Raum und greift mit dem c-Bauern die schwarze Basis auf d6 an. Die schwarze Kette d6-e5 zeigt zum Königsflügel. Schwarz zieht den f-Bauern vor, greift die weiße Basis auf e4 an und startet einen Königsangriff. Beide spielen am Flügel, auf den ihre Kette zeigt.",
+   "narration": "Hier ist eine praktische Regel. Eine Bauernkette weist dir wie ein Pfeil die Richtung für deinen Angriff. Die weiße Kette zeigt zum Damenflügel, deshalb zieht Weiß den c-Bauern vor. Die schwarze zeigt zum Königsflügel, also rückt Schwarz mit dem f-Bauern vor."
+  },
+  {
+   "id": "kings-attack-the-base",
+   "title": "Der König greift die Basis an",
+   "prompt": "Beide Könige wollen die gegnerische Basis erobern. Finde den kürzesten Weg und gewinne das Rennen.",
+   "hint": "Die schwarze Basis steht auf e6. Dein König muss von der Seite über f6 herankommen.",
+   "success": "Dein König hat die Basis auf e6 geschlagen, der schwarze König den Bauern auf d4. Jetzt hat dein e-Bauer freie Bahn, mit deinem König direkt neben ihm. Er wird zuerst zur Dame.",
+   "narration": "In diesem Endspiel möchte jeder König die Basis der gegnerischen Kette erobern. Die schwarze Basis steht auf e6. Nimm den kürzesten Weg außen herum über f6. Wenn du zuerst dort bist, ist dein e-Bauer nicht mehr aufzuhalten."
+  },
+  {
+   "id": "which-break",
+   "title": "Teste dich selbst",
+   "question": "Schwarz will die weiße Kette d4-e5 untergraben. Welcher Bauernzug greift die Basis an?",
+   "options": [
+    {
+     "text": "Der c-Bauer nach c5, mit Angriff auf d4",
+     "why": "Die Basis ist d4. Kein Bauer deckt sie und wenn sie fällt, verliert e5 seine Stütze."
+    },
+    {
+     "text": "Der f-Bauer nach f6, mit Angriff auf e5",
+     "why": "Damit greifst du die Spitze an. Die ist noch durch d4 gedeckt. Das kann später sinnvoll sein, aber das klassische Angriffsziel ist die Basis."
+    },
+    {
+     "text": "Der h-Bauer nach h5",
+     "why": "Damit greifst du die weiße Kette überhaupt nicht an."
+    }
+   ],
+   "narration": "Letzte Frage. Schwarz will die weiße Kette untergraben. Welcher Bauernzug greift ihre Basis an, also das Glied, das kein Bauer deckt? Stark gemacht!"
+  }
+ ]
+}

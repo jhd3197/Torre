@@ -1,0 +1,146 @@
+{
+  "resumeFrom": "Bei Schritt {{step}} weitermachen",
+  "resumeLesson": "Weiter mit „{{title}}“ · Schritt {{step}} von {{total}}",
+  "inProgress": "Alle angefangenen Lektionen",
+  "strengths": "Was gut läuft",
+  "focus": "Dein Schwerpunkt",
+  "drill": {
+    "puzzles": "Aufgaben lösen",
+    "lessons": "Lektion öffnen",
+    "openings": "Eröffnungen wiederholen",
+    "play": "Partie spielen"
+  },
+  "stale": "Es gibt neue Ergebnisse. Dein gespeicherter Plan bleibt erhalten, bis du ihn aktualisierst.",
+  "empty": "Importiere und analysiere ein paar Partien. Dann kannst du deinen Trainer um einen Plan bitten.",
+  "thinking": "Dein Trainer sieht sich deine Partien an…",
+  "error": "Dein Trainer konnte nicht antworten. {{error}}",
+  "model": "Modell: {{model}}.",
+  "regenerate": "Plan aktualisieren",
+  "ask": "Trainer fragen",
+  "setup": {
+    "off": "Der KI-Trainer ist hier deaktiviert. Lektionen, Aufgaben und Partieanalysen funktionieren auch ohne ihn.",
+    "prompture_missing": "Der KI-Trainer analysiert deine Partien und erstellt daraus einen Trainingsplan. Dafür musst du einmalig die kleine Python-Bibliothek Prompture installieren.",
+    "install": "KI-Trainer installieren",
+    "installing": "Prompture wird installiert… Das dauert ein bis zwei Minuten.",
+    "installFailed": "Installation fehlgeschlagen. {{error}}",
+    "no_model": "Dein Trainer braucht ein KI-Modell, um dir Tipps zu geben.",
+    "button": "KI-Trainer einrichten"
+  },
+  "modelAuto": "Modell: {{model}} (auf diesem Computer gefunden).",
+  "explain": {
+    "ask": "Warum war {{move}} ein Fehler?",
+    "thinking": "Dein Trainer schaut sich die Stellung an…",
+    "title": "Trainer:"
+  },
+  "review": {
+    "ask": "Trainer um eine Partieanalyse bitten",
+    "thinking": "Dein Trainer geht die Partie durch…",
+    "lesson": "Merke dir:"
+  },
+  "saved": "Dein gespeicherter Plan ist aktuell. Eine neue KI-Anfrage ist nicht nötig.",
+  "savedAt": "Gespeichert am {{date}}",
+  "onDemand": "Du bekommst Tipps, wenn du danach fragst.",
+  "loading": "Dein gespeicherter Plan wird geladen…",
+  "loadFailed": "Dein Plan konnte nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "hub": {
+    "journal": "Fortschritt",
+    "myProgress": "Mein Fortschritt",
+    "seeStats": "Partiestatistik ansehen",
+    "offline": "Der KI-Trainer ist gerade nicht verfügbar.",
+    "label": "Trainer",
+    "navigation": "Trainingsbereiche",
+    "plan": "Dein Plan",
+    "progress": "Statistik",
+    "learn": "Lernbereiche",
+    "planIntro": "Ein kurzer Trainingsplan aus deinen Partien. Je mehr du übst, desto mehr wächst dein Plan.",
+    "progressIntro": "So verändert sich dein Spiel von Partie zu Partie.",
+    "learnIntro": "Hier kannst du lernen, üben und deine Partien nachspielen.",
+    "open": "Entdecken",
+    "level": "Stufe {{level}}",
+    "levelLabel": "Stufe {{level}} · {{xp}} von {{goal}} XP bis zur nächsten Stufe",
+    "xpLevel": "{{xp}}/{{goal}} XP",
+    "coverage": "{{analyzed}} von {{total}} Partien analysiert",
+    "coverageMoves": "{{analyzed}} von {{total}} Partien analysiert · {{moves}} deiner Züge von Stockfish geprüft"
+  },
+  "tasks": {
+    "title": "Trainingsplan",
+    "complete": "{{count}} von {{total}} geschafft",
+    "progress": "{{count}} / {{goal}} geschafft",
+    "done": "Abgeschlossen",
+    "again": "Noch einmal üben",
+    "kind": {
+      "puzzles": "Schärfe deinen taktischen Blick",
+      "lessons": "Lerne eine nützliche Idee kennen",
+      "openings": "Übe deine Eröffnungen",
+      "play": "Wende das Gelernte an"
+    },
+    "goal": {
+      "puzzles": "Löse {{count}} Aufgaben ohne Tipps oder Fehler.",
+      "lessons": "Schließe {{count}} Lektion ab.",
+      "openings": "Beantworte {{count}} Fragen zu deinem Repertoire richtig.",
+      "play": "Spiele unter „Spielen“ {{count}} Partie zu Ende."
+    }
+  },
+  "centers": {
+    "lessons": {
+      "title": "Lektionen",
+      "body": "Erklärungen, Beispiele und Stellungen zum Lösen."
+    },
+    "puzzles": {
+      "title": "Aufgaben",
+      "body": "Übe ein bestimmtes taktisches Motiv oder löse gemischte Aufgaben."
+    },
+    "train": {
+      "title": "Deine Fehler",
+      "body": "Schau dir Stellungen aus deinen eigenen Partien noch einmal an."
+    },
+    "openings": {
+      "title": "Eröffnungen",
+      "body": "Baue dein eigenes Repertoire auf und präge es dir ein."
+    },
+    "endgames": {
+      "title": "Endspiele",
+      "body": "Übe, wie du in wichtigen Endspielen deinen Vorteil verwertest."
+    },
+    "story": {
+      "title": "Geschichte",
+      "body": "Entdecke die Welt des Schachs Schritt für Schritt."
+    }
+  },
+  "notes": {
+    "title": "Das ist Rooky aufgefallen"
+  },
+  "menu": {
+    "local": "{{model}} · auf diesem Computer",
+    "change": "KI-Modell des Trainers wechseln",
+    "settings": "KI-Einstellungen"
+  },
+  "stats": {
+    "rangeLabel": "Anzeigen",
+    "range": {
+      "month": "Letzte 30 Tage",
+      "half": "6 Monate",
+      "all": "Gesamter Zeitraum"
+    },
+    "inRange": "Analysierte Partien in diesem Zeitraum",
+    "rangeEmpty": "In diesem Zeitraum gibt es keine analysierten Partien.",
+    "read": {
+      "title": "So schätzt Rooky deine Statistik ein",
+      "phase": "Deine schwächste Phase: {{phase}}",
+      "phaseText": "Hier erreichst du {{accuracy}} % Genauigkeit, in deiner besten Phase ({{best}}) {{bestAccuracy}} %.",
+      "peakText": "{{rate}} % deiner Züge in dieser Phase sind ungenau oder schlechter."
+    },
+    "peak": "Höchstwert bei den Zügen {{bucket}}",
+    "heatNote": "Anteil ungenauer oder schlechterer Züge in % nach Zugnummer",
+    "strengthNote": "Punktausbeute in % nach Wertungsunterschied zum Gegner",
+    "timeBlunders": "Patzer",
+    "timeErrors": "sonstige Fehler",
+    "colors": "Nach Farbe",
+    "colorGames_one": "{{color}} · {{count}} Partie",
+    "colorGames_other": "{{color}} · {{count}} Partien",
+    "colorNote": "ACPL {{acpl}} · {{blunders}} Patzer pro Partie",
+    "opponentsAll": "Alle {{count}} anzeigen",
+    "opponentsTop": "Beste {{count}} anzeigen"
+  }
+}
