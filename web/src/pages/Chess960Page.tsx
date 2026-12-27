@@ -262,7 +262,7 @@ export function Chess960Page() {
 
   return <div className="shuffle">
     <header className="shuffle-top">
-      <Link to="/play/bots"><NavIcon to="previous" size={20} />Bots</Link>
+      <Link to="/play/bots">Bots</Link>
       <h1>{variant} <span>#{seed}</span></h1>
       <button type="button" onClick={openLibrary} disabled={busy || dirty}>{tr('Saved','Guardadas', 'Salvas', 'Gespeicherte Partien')}</button>
     </header>
