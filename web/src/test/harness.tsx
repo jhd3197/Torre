@@ -59,7 +59,7 @@ export const engineEntry = (id: string, name: string, extra: Record<string, unkn
 /** Settings > AI's view (/api/ai): Prompture installed, Claude Code signed in, Ollama off, and two
  *  cloud services, one with a key. Tests change what they need. */
 export const aiView = (extra: Partial<AiView> = {}): AiView => ({
-  hosted: false,
+  hosted: false, policy: 'own', unused_keys: false,
   prompture: { installed: true, version: '1.13.11', install: { running: false, error: null, done: false } },
   desk: { running: false, version: null },
   providers: [
@@ -97,7 +97,7 @@ export function fakeServer(): FakeServer {
   server.on('api/arena', () => ({ running: false, match: null, recent: [] }));
   server.on('api/ai', () => aiView());
   server.on('api/ai/usage', () => ({ usage: [] }));
-  server.on(/^api\/ai\/status/, () => ({ available: false, model: null, source: null, reason: 'no_model', setup_seen: true, hosted: false }));
+  server.on(/^api\/ai\/status/, () => ({ available: false, model: null, source: null, reason: 'no_model', setup_seen: true, hosted: false, policy: 'own' }));
   server.on('api/review', body => {
     if (body?.cachedOnly) return { plies: [] }; // nothing reviewed before, unless a test says so
     const moves = body?.moves as string[], from = Number(body?.from), to = Number(body?.to);

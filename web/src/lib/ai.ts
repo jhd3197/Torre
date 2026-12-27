@@ -8,9 +8,10 @@ import { api } from './api';
 export type AiEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 export type AiFeature = 'coach' | 'explain';
 export const AI_FEATURES: AiFeature[] = ['coach', 'explain'];
-/** cloud: an API key; local: a server on this computer; login: a coding CLI you are signed in to. */
-export type AiProviderKind = 'login' | 'local' | 'cloud';
-export type AiProviderDetail = 'signed_in' | 'not_installed' | 'running' | 'no_models' | 'not_running' | 'key_saved' | 'needs_key';
+/** cloud: an API key; local: a server on this computer; login: a coding CLI you are signed in to;
+ *  host: whoever runs this Torre provides them. */
+export type AiProviderKind = 'login' | 'local' | 'cloud' | 'host';
+export type AiProviderDetail = 'signed_in' | 'not_installed' | 'running' | 'no_models' | 'not_running' | 'key_saved' | 'needs_key' | 'included';
 
 export interface AiModel {
   id: string;
@@ -38,8 +39,14 @@ export interface AiProvider {
 /** auto: a model served on this computer, picked because none was chosen. */
 export type AiSource = 'feature' | 'default' | 'auto' | null;
 
+/** Whose AI this Torre uses, set by whoever runs it (torre/ai/policy.py): your own, none, or theirs. */
+export type AiPolicy = 'own' | 'off' | 'host';
+
 export interface AiView {
   hosted: boolean;
+  policy: AiPolicy;
+  /** The player saved keys before, and this Torre no longer uses them. */
+  unused_keys: boolean;
   prompture: { installed: boolean; version: string | null; install: { running: boolean; error: string | null; done: boolean } };
   desk: { running: boolean; version: string | null };
   providers: AiProvider[];
@@ -58,9 +65,10 @@ export interface AiStatus {
   available: boolean;
   model: string | null;
   source: AiSource;
-  reason: 'prompture_missing' | 'no_model' | null;
+  reason: 'off' | 'prompture_missing' | 'no_model' | null;
   setup_seen: boolean;
   hosted: boolean;
+  policy: AiPolicy;
 }
 
 export interface AiTest { ok: boolean; seconds: number; reply?: string; error?: string }
@@ -70,6 +78,7 @@ export const loadAi = () => api<AiView>('api/ai');
 export const saveAiSettings = (changes: { model?: string | null; features?: Partial<Record<AiFeature, string | null>> }) =>
   api<AiView>('api/ai/settings', changes);
 export const saveAiKey = (provider: string, key: string) => api<AiView>('api/ai/key', { provider, key });
+export const forgetUnusedKeys = () => api<AiView>('api/ai/key/forget', {});
 export const testAiModel = (model: string) => api<AiTest>('api/ai/test', { model });
 export const providerModels = (provider: string) =>
   api<{ models: AiModel[]; error?: 'key' }>(`api/ai/models?provider=${encodeURIComponent(provider)}`);

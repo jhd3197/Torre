@@ -24,7 +24,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-from torre.ai import calls, config, runtime
+from torre.ai import calls, config, policy, runtime
 from torre.learning import drills
 from torre.server import jobs
 from torre.analysis import game_stats
@@ -269,10 +269,7 @@ def generate(data_dir='data', lang='en', model=None, data=None, force=False):
     """Ask the model unless the cache already answers this brief; returns the cache entry.
     Raises RuntimeError when the coach is unavailable."""
     model = model or config.choose_model(data_dir, 'coach')[0]
-    if not runtime.prompture_installed():
-        raise calls.AiError(runtime.MISSING_PROMPTURE)
-    if not model:
-        raise calls.AiError(runtime.NO_MODEL)
+    calls.require(model)
     data = data if data is not None else brief(data_dir)
     key = brief_key(data, lang, model)
     cached = cached_entry(load_cache(data_dir), key, lang, model)
@@ -328,7 +325,7 @@ def view(data_dir='data', lang='en', stats=None, job=None, auto=False):
     focus_skills = [f['skill'] for f in coach_focus.load(data_dir)['active']]
     out['tasks'] = coach_plan.view(data_dir, out['advice'], data, lang, focus_skills)
     if not out['available']:
-        out['error'] = runtime.MISSING_PROMPTURE if out['reason'] == 'prompture_missing' else runtime.NO_MODEL
+        out['error'] = {'off': policy.TURNED_OFF, 'prompture_missing': runtime.MISSING_PROMPTURE}.get(out['reason'], runtime.NO_MODEL)
     return out
 
 

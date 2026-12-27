@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { AiSetupDialog } from './ai/AiSetupDialog';
+import { StudioSlot } from './StudioSlot';
 import { ModelPicker } from './ai/ModelPicker';
 import { loadAi, modelName, resetAiStatus, saveAiSettings, type AiSource, type AiView } from '../lib/ai';
 import { usePoll } from '../hooks/usePoll';
@@ -35,7 +36,7 @@ export interface CoachData {
   model: string | null;
   /** Where the coach's model came from: its own choice, the default, or picked automatically. */
   source?: AiSource;
-  reason: 'prompture_missing' | 'no_model' | null;
+  reason: 'off' | 'prompture_missing' | 'no_model' | null;
   /** The one-time AI setup dialog was shown already. */
   setup_seen?: boolean;
   advice: CoachAdvice | null;
@@ -133,6 +134,14 @@ export function CoachCard({ state }: { state: CoachState }) {
 
   const heading = <h2 id="coach-notes-title">{t('notes.title')}</h2>;
   const tasks = coach.tasks ?? [];
+
+  // Whoever runs this Torre turned AI off: nothing to set up. A host may offer its own way in.
+  if (coach.reason === 'off') return <section className="coach-notes" aria-labelledby="coach-notes-title">
+    {heading}
+    <Tasks tasks={tasks} />
+    <p className="coach-notes-text">{t('setup.off')}</p>
+    <StudioSlot name="ai" />
+  </section>;
 
   if (coach.reason === 'prompture_missing') {
     if (isHosted()) return <section className="coach-notes">{heading}<Tasks tasks={tasks} /><p>{t('hub.offline')}</p></section>;

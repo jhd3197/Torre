@@ -160,7 +160,7 @@ test('AI models take a seat with a help level and an effort, under a spending ca
 
 test('the picker offers the newest models of each provider, with prices and only the efforts a model takes', async () => {
   const server = serveArena();
-  server.on('api/arena/models', () => ({ providers: [
+  server.on('api/arena/models', () => ({ policy: 'own', providers: [
     { id: 'claude', name: 'Anthropic Claude', local: false, has_key: true, models: [
       { id: 'claude/claude-haiku-5-5', name: 'Claude Haiku 5.5', released: '2026-10-07', efforts: ['low', 'high'], cost: { input: 0.1, output: 0.5 } },
     ] },
@@ -191,6 +191,17 @@ test('the picker offers the newest models of each provider, with prices and only
   await waitFor(() => expect(server.calls.find(c => c.path === 'api/arena/start')?.body).toMatchObject({
     players: [{ ai: { model: 'claude/claude-haiku-5-5', level: 1, effort: 'high' } }, { ai: { model: 'ollama/qwen3:8b', level: 1, effort: null } }],
   }));
+});
+
+test('where AI is off no model can sit down', async () => {
+  serveArena().on('api/arena/models', () => ({ policy: 'off', providers: [] }));
+  renderAt('/arena');
+  const setup = await screen.findByRole('region', { name: 'Match setup' });
+  await waitFor(() => expect(seat(setup, 'Player 1').getByText('Magnus Carlsen')).toBeInTheDocument());
+  fireEvent.click(seat(setup, 'Player 1').getByRole('button', { name: 'Change player' }));
+  const picker = await screen.findByRole('group', { name: /Player 1/ });
+  expect(within(picker).queryByText(/^AI/)).not.toBeInTheDocument();
+  expect(within(picker).queryByRole('textbox')).not.toBeInTheDocument();
 });
 
 test('explicit no-help and model-default effort choices survive submission', async () => {

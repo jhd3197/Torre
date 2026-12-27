@@ -3,7 +3,8 @@
 Kept in data/settings.json under "ai": {"model": the default, "features": {feature: model},
 "setup_seen": the one-time setup was shown}. Without a default, a model served on this computer
 is picked automatically (catalogue.local_models), so Torre works with Ollama and no setup.
-TORRE_AI_MODEL in the environment stands in for a default that was never saved.
+TORRE_AI_MODEL in the environment stands in for a default that was never saved. Where the host
+provides the AI (policy.py), only its models count, and the first is the default.
 
 Earlier versions kept the coach's model in "coach_model" and the dialog flag in
 "coach_setup_seen"; they are read as the default and the flag until the first save moves them.
@@ -12,7 +13,7 @@ import json
 import os
 from pathlib import Path
 
-from torre.ai import catalogue, keys, runtime
+from torre.ai import catalogue, keys, policy, runtime
 
 FEATURES = ('coach', 'explain')  # the coach's advice; move explanations and game reviews
 ENV_MODEL = 'TORRE_AI_MODEL'
@@ -34,8 +35,11 @@ def valid_model(model):
 
 
 def read(data_dir):
-    """{'model', 'features', 'setup_seen'}: what the player chose (legacy keys included)."""
-    return read_block(_settings(data_dir))
+    """{'model', 'features', 'setup_seen'}: what the player chose (legacy keys included), without
+    the models the host does not offer."""
+    chosen = read_block(_settings(data_dir))
+    offered = lambda m: m if m and not policy.refusal(m) else None
+    return {**chosen, 'model': offered(chosen['model']), 'features': {f: m for f, m in chosen['features'].items() if offered(m)}}
 
 
 def apply(settings, model=..., features=None, setup_seen=None):
@@ -82,6 +86,9 @@ def choose_model(data_dir, feature=None):
         return chosen['features'][feature], 'feature'
     if chosen['model']:
         return chosen['model'], 'default'
+    if policy.mode() != policy.OWN:
+        offer = policy.host()
+        return (offer.models[0], 'default') if offer else (None, None)
     env = (os.environ.get(ENV_MODEL) or os.environ.get(LEGACY_ENV_MODEL) or '').strip()
     if valid_model(env):
         return env, 'default'
@@ -92,10 +99,10 @@ def choose_model(data_dir, feature=None):
 
 
 def availability(data_dir, feature=None):
-    """{available, model, source, reason, setup_seen, hosted}: whether a feature can ask a model.
-    reason is 'prompture_missing' or 'no_model' when it cannot."""
+    """{available, model, source, reason, setup_seen, hosted, policy}: whether a feature can ask a
+    model. reason is 'off', 'prompture_missing' or 'no_model' when it cannot."""
     model, source = choose_model(data_dir, feature)
-    reason = None if runtime.prompture_installed() else 'prompture_missing'
+    reason = 'off' if policy.mode() == policy.OFF else None if runtime.prompture_installed() else 'prompture_missing'
     reason = reason or (None if model else 'no_model')
     return {'available': reason is None, 'model': model, 'source': source, 'reason': reason,
-            'setup_seen': read(data_dir)['setup_seen'], 'hosted': keys.hosted()}
+            'setup_seen': read(data_dir)['setup_seen'], 'hosted': keys.hosted(), 'policy': policy.mode()}

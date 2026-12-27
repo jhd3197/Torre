@@ -59,6 +59,7 @@
   },
   "aiModels": "Modelos de IA",
   "aiProvider": "IA · {{provider}}",
+  "aiIncluded": "Incluído",
   "aiNoKey": "nenhuma chave salva ainda",
   "aiModelLabel": "Qualquer modelo de IA",
   "aiModelPlaceholder": "provedor/modelo, ex.: ollama/llama3.2:3b",

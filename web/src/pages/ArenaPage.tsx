@@ -16,6 +16,7 @@ import { usePlanning } from '../hooks/usePlanning';
 import { usePoll } from '../hooks/usePoll';
 import { openingName } from '../lib/openingNames';
 import { ArenaLadder } from '../components/ArenaLadder';
+import type { AiPolicy } from '../lib/ai';
 import { api } from '../lib/api';
 import { dollars, START_FEN } from '../lib/format';
 import { arenaGamePath } from '../lib/routes';
@@ -121,13 +122,14 @@ export function ArenaPage() {
   const models = useMemo(() => installed.flatMap(engine => (engine.models ?? []).filter(model => model.installed).map(model => ({ engine, model }))), [installed]);
   // The AI models on offer, by provider (Prompture's catalogue); null until it answers, or if it cannot.
   const [aiProviders, setAiProviders] = useState<ArenaAiProvider[] | null>(null);
+  const [aiPolicy, setAiPolicy] = useState<AiPolicy>('own');
   useEffect(() => {
     const controller = new AbortController();
-    api<{ providers: ArenaAiProvider[] }>('api/arena/models', undefined, controller.signal)
-      .then(data => setAiProviders(data.providers)).catch(() => { /* the featured pair stands in */ });
+    api<{ providers: ArenaAiProvider[]; policy: AiPolicy }>('api/arena/models', undefined, controller.signal)
+      .then(data => { setAiProviders(data.providers); setAiPolicy(data.policy); }).catch(() => { /* the featured pair stands in */ });
     return () => controller.abort();
   }, []);
-  const roster: Roster = { engines: installed, models, masters, ai: aiProviders };
+  const roster: Roster = { engines: installed, models, masters, ai: aiProviders, aiPolicy };
 
   // Fill the seats with something sensible once the lists arrive: a legend against Stockfish if there is one.
   useEffect(() => {
@@ -295,7 +297,7 @@ function Choice<T extends string | number>({ label, options, value, disabled, on
 type Model = NonNullable<EngineInfo['models']>[number];
 /** Everyone who can take a seat: installed engines, their installed models, the legends on disk,
  *  and the AI models on offer (null: only the featured pair). */
-interface Roster { engines: EngineInfo[]; models: { engine: EngineInfo; model: Model }[]; masters: MasterInfo[]; ai: ArenaAiProvider[] | null }
+interface Roster { engines: EngineInfo[]; models: { engine: EngineInfo; model: Model }[]; masters: MasterInfo[]; ai: ArenaAiProvider[] | null; aiPolicy: AiPolicy }
 
 /** What the catalogue knows about an AI model, if it offers it. */
 const aiInfo = (roster: Roster, model: string): ArenaAiModel | undefined =>
@@ -481,7 +483,7 @@ function PlayerPicker({ label, current, roster, onPick, onClose }: {
         {/* The newest models of each provider (prices per million tokens in and out), or the featured pair. */}
         {roster.ai ? roster.ai.filter(provider => provider.models.length).map(provider => (
           <section key={provider.id}>
-            <h3>{t('setup.aiProvider', { provider: provider.name })}{provider.has_key ? '' : ` · ${t('setup.aiNoKey')}`}</h3>
+            <h3>{t('setup.aiProvider', { provider: roster.aiPolicy === 'host' ? t('setup.aiIncluded') : provider.name })}{provider.has_key ? '' : ` · ${t('setup.aiNoKey')}`}</h3>
             <div>{provider.models.map(m => tile(`ai:${m.id}`, m.name, aiFigure(m.id), priceOf(m)))}</div>
           </section>
         )) : (
@@ -490,7 +492,7 @@ function PlayerPicker({ label, current, roster, onPick, onClose }: {
             <div>{AI_FEATURED.map(model => tile(`ai:${model}`, model.slice(model.indexOf('/') + 1), aiFigure(model), model.split('/')[0]))}</div>
           </section>
         )}
-        <section>
+        {roster.aiPolicy === 'own' && <section>
           <h3>{t('setup.aiModelLabel')}</h3>
           <form className="arena-ai-model" onSubmit={e => {
             e.preventDefault();
@@ -500,7 +502,7 @@ function PlayerPicker({ label, current, roster, onPick, onClose }: {
             <input name="model" aria-label={t('setup.aiModelLabel')} placeholder={t('setup.aiModelPlaceholder')} defaultValue={aiModel(current) ?? ''} />
             <button type="submit" className="button">{t('setup.aiSeat')}</button>
           </form>
-        </section>
+        </section>}
       </div>
     </>
   );

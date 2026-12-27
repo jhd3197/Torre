@@ -2,6 +2,7 @@
 /api/ai routes. No model is ever called: python -m unittest tests.test_ai -v"""
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -9,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from torre.ai import calls, catalogue, config, keys, runtime
+from torre.ai import calls, catalogue, config, keys, policy, runtime
 
 KEY_NAMES = set(keys.KNOWN_VARS.values()) | {a for names in keys.ALIASES.values() for a in names}
 # The catalogue's real lookups, before isolate() replaces them for a test.
@@ -28,7 +29,7 @@ def isolate(test):
     data = Path(tmp.name) / 'data'
     data.mkdir()
     env = {k: v for k, v in os.environ.items() if k not in KEY_NAMES and not k.endswith('_API_KEY')}
-    env.update({config.ENV_MODEL: '', config.LEGACY_ENV_MODEL: '', keys.HOSTED_ENV: ''})
+    env.update({config.ENV_MODEL: '', config.LEGACY_ENV_MODEL: '', keys.HOSTED_ENV: '', policy.ENV: ''})
     for patch in (mock.patch.dict(os.environ, env, clear=True),
                   mock.patch.object(keys, 'STORE_PATH', Path(tmp.name) / 'credentials.yaml'),
                   mock.patch.object(catalogue, 'local_servers', return_value=[]),
@@ -43,6 +44,12 @@ def isolate(test):
 
 def hosted(test):
     patch = mock.patch.dict(os.environ, {keys.HOSTED_ENV: '1'})
+    patch.start()
+    test.addCleanup(patch.stop)
+
+
+def set_policy(test, mode, url='http://host.test/v1', key='hub-key-1234567890abcd', models='claude/claude-haiku-5-5, openai/gpt-6-luna'):
+    patch = mock.patch.dict(os.environ, {policy.ENV: mode, policy.URL_ENV: url, policy.KEY_ENV: key, policy.MODELS_ENV: models})
     patch.start()
     test.addCleanup(patch.stop)
 
@@ -127,6 +134,120 @@ class ConfigTests(unittest.TestCase):
             self.assertTrue(config.valid_model(good), good)
         for bad in ('', 'qwen3', '/x', 'ollama/ qwen', None, 'a/' + 'b' * 300):
             self.assertFalse(config.valid_model(bad), bad)
+
+
+class PolicyTests(unittest.TestCase):
+    """Whose AI it is: TORRE_AI (torre.ai.policy)."""
+    def setUp(self):
+        self.data = isolate(self)
+        keys.save_key(self.data, 'openai', 'sk-abcdefgh1234')
+        write_settings(self.data, ai={'model': 'openai/gpt-6-sol', 'features': {'explain': 'openai/gpt-6-luna'}})
+
+    def test_players_bring_their_own_unless_the_host_says_otherwise(self):
+        self.assertEqual(policy.mode(), policy.OWN)
+        self.assertEqual(config.choose_model(self.data), ('openai/gpt-6-sol', 'default'))
+
+    def test_a_typo_or_a_half_finished_host_setup_is_off(self):
+        for changes in ({'mode': 'offf'}, {'mode': '0'}, {'mode': 'host', 'url': ''}, {'mode': 'host', 'key': ''}, {'mode': 'host', 'models': 'haiku, '}):
+            with self.subTest(changes), mock.patch.dict(os.environ):
+                set_policy(self, **changes)
+                self.assertEqual(policy.mode(), policy.OFF)
+
+    def test_off_asks_no_model_and_offers_none(self):
+        set_policy(self, 'off')
+        with mock.patch.object(catalogue, 'local_models', return_value=['ollama/qwen3:8b']), \
+                mock.patch.object(runtime, 'prompture_installed', return_value=True):
+            state = config.availability(self.data, 'coach')
+            self.assertEqual((state['available'], state['reason'], state['model'], state['policy']), (False, 'off', None, 'off'))
+            self.assertEqual(catalogue.providers(self.data), [])
+            self.assertIsNone(keys.key_for(self.data, 'openai/gpt-6-sol'))
+            with self.assertRaisesRegex(calls.AiError, 'turned off'):
+                calls.ask(object, 'openai/gpt-6-sol', 'hi', data_dir=self.data)
+            with self.assertRaisesRegex(calls.AiError, 'turned off'):
+                calls.driver('openai/gpt-6-sol', self.data)
+            self.assertFalse(calls.test('openai/gpt-6-sol', self.data)['ok'])
+
+    def test_the_host_s_models_are_the_only_ones_and_the_first_is_the_default(self):
+        set_policy(self, 'host')
+        self.assertEqual(config.choose_model(self.data, 'coach'), ('claude/claude-haiku-5-5', 'default'))  # gpt-6-sol is not offered
+        self.assertEqual(config.choose_model(self.data, 'explain'), ('openai/gpt-6-luna', 'feature'))  # this one is
+        found, = catalogue.providers(self.data)
+        self.assertEqual((found['id'], found['kind'], found['ready'], found['key']), ('host', 'host', True, None))
+        self.assertEqual([(m['id'], m['cost']) for m in found['models']], [('claude/claude-haiku-5-5', None), ('openai/gpt-6-luna', None)])
+        self.assertIsNone(keys.key_for(self.data, 'openai/gpt-6-luna'))  # the player's own key is not spent
+        with mock.patch.object(runtime, 'prompture_installed', return_value=True), self.assertRaisesRegex(calls.AiError, 'included here'):
+            calls.ask(object, 'openai/gpt-6-sol', 'hi', data_dir=self.data)
+
+    def test_saved_keys_can_only_be_forgotten_together_where_they_are_not_used(self):
+        folder = self.data / 'player'
+        keys._write_file(folder, {'openai': 'sk-abcdefgh1234', 'claude': 'sk-ant-12345678'})
+        self.assertFalse(keys.unused(folder))
+        keys.forget_unused(folder)
+        self.assertTrue((folder / keys.SECRETS_FILE).exists())  # in use: left alone
+        for mode in ('off', 'host'):
+            with self.subTest(mode), mock.patch.dict(os.environ):
+                set_policy(self, mode)
+                keys._write_file(folder, {'openai': 'sk-abcdefgh1234'})
+                self.assertTrue(keys.unused(folder))
+                keys.forget_unused(folder)
+                self.assertFalse(keys.unused(folder))
+                self.assertFalse((folder / keys.SECRETS_FILE).exists())
+
+    def test_own_keys_and_choices_come_back_with_own(self):
+        set_policy(self, 'off')
+        settings = json.loads((self.data / 'settings.json').read_text(encoding='utf-8'))
+        config.apply(settings, setup_seen=True)
+        self.assertEqual(settings['ai']['model'], 'openai/gpt-6-sol')
+        set_policy(self, 'own')
+        self.assertEqual(keys.key_for(self.data, 'openai/gpt-6-sol'), 'sk-abcdefgh1234')
+
+    def test_a_host_s_refusal_says_what_it_means_without_its_address(self):
+        set_policy(self, 'host')
+        failed = 'OpenAI-compatible API request failed: {} Client Error: for url: http://host.test/v1/chat/completions'
+        with self.assertLogs('torre.ai.calls', 'WARNING'):
+            self.assertEqual(calls.message(RuntimeError(failed.format('402'))), calls.LIMIT)
+            self.assertEqual(calls.message(RuntimeError(failed.format('429'))), calls.BUSY)
+            self.assertEqual(calls.message(RuntimeError(failed.format('502'))), calls.UNREACHABLE)
+        self.assertEqual(calls.message('e9 is not a legal move'), 'e9 is not a legal move')
+
+    @unittest.skipUnless(runtime.prompture_installed(), 'needs Prompture')
+    def test_every_call_goes_to_the_host_s_address_with_its_key(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        from pydantic import BaseModel
+        seen, status = [], [200]
+
+        class Answer(BaseModel):
+            text: str
+
+        class Gateway(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                seen.append((self.path, self.headers['Authorization'], body['model']))
+                reply = {'choices': [{'message': {'role': 'assistant', 'content': '{"text": "The rook was free."}'}, 'finish_reason': 'stop'}],
+                         'usage': {'prompt_tokens': 5, 'completion_tokens': 5, 'total_tokens': 10}}
+                out = json.dumps(reply if status[0] == 200 else {'detail': 'Spend cap of $3.00 per month reached.'}).encode()
+                self.send_response(status[0])
+                self.send_header('Content-Length', str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Gateway)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        set_policy(self, 'host', url=f'http://127.0.0.1:{server.server_port}/v1/')
+        self.assertEqual(calls.ask(Answer, 'openai/gpt-6-luna', 'Why?', data_dir=self.data), {'text': 'The rook was free.'})
+        self.assertTrue(calls.test('claude/claude-haiku-5-5', self.data)['ok'])
+        self.assertEqual(seen, [('/v1/chat/completions', 'Bearer hub-key-1234567890abcd', 'openai/gpt-6-luna'),
+                                ('/v1/chat/completions', 'Bearer hub-key-1234567890abcd', 'claude/claude-haiku-5-5')])
+        status[0] = 402
+        with self.assertLogs('torre.ai.calls', 'WARNING'), self.assertRaises(calls.AiError) as caught:
+            calls.ask(Answer, 'openai/gpt-6-luna', 'Why?', data_dir=self.data)
+        self.assertEqual(str(caught.exception), calls.LIMIT)
 
 
 class CatalogueTests(unittest.TestCase):
@@ -289,6 +410,14 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(job.status(), {'running': False, 'error': None, 'done': True})
         self.assertIn(runtime.PACKAGE, run.call_args[0][0])
 
+    def test_every_install_brings_the_packages_cloud_keys_need(self):
+        # Prompture installs without them, then every call to these providers fails.
+        root = Path(__file__).resolve().parent.parent
+        extras = set(re.search(r'\[(.+)\]', runtime.PACKAGE)[1].split(','))
+        self.assertLessEqual({'openai', 'anthropic', 'google', 'groq'}, extras)
+        self.assertIn(runtime.PACKAGE, (root / 'requirements.txt').read_text(encoding='utf-8').splitlines())
+        self.assertIn(f'coach = ["{runtime.PACKAGE}"]', (root / 'pyproject.toml').read_text(encoding='utf-8'))
+
     def test_pylib_joins_the_import_path(self):
         pylib = self.data / runtime.PYLIB
         runtime.use_data_dir(self.data)
@@ -380,6 +509,45 @@ class RouteTests(unittest.TestCase):
             self.assertEqual(self.call('/api/ai/test', {'model': 'ollama/qwen3:8b'})['reply'], 'ready')
         test.assert_called_once()
         self.assertEqual(self.call('/api/ai/test', {'model': 'nope'})['status'], 400)
+
+    def test_where_the_host_provides_the_ai_players_only_choose_among_its_models(self):
+        set_policy(self, 'host')
+        view = self.call('/api/ai')
+        self.assertEqual((view['policy'], view['model'], [p['id'] for p in view['providers']]), ('host', 'claude/claude-haiku-5-5', ['host']))
+        self.assertNotIn('hub-key', json.dumps(view))
+        self.assertNotIn('host.test', json.dumps(view))
+        self.assertEqual(self.call('/api/ai/settings', {'model': 'openai/gpt-6-luna'})['model'], 'openai/gpt-6-luna')
+        self.assertEqual(self.call('/api/ai/settings', {'model': 'openai/gpt-6-sol'})['status'], 400)
+        self.assertEqual(self.call('/api/ai/settings', {'features': {'coach': 'openai/gpt-6-sol'}})['status'], 400)
+        self.assertEqual(self.call('/api/ai/key', {'provider': 'openai', 'key': 'sk-mine-00001111'})['status'], 403)
+        offered = self.call('/api/arena/models')
+        self.assertEqual((offered['policy'], [m['id'] for p in offered['providers'] for m in p['models']]),
+                         ('host', ['claude/claude-haiku-5-5', 'openai/gpt-6-luna']))
+
+    def test_where_ai_is_off_every_route_says_so(self):
+        set_policy(self, 'off')
+        self.assertEqual(self.call('/api/ai/status')['reason'], 'off')
+        self.assertEqual(self.call('/api/ai')['providers'], [])
+        self.assertEqual(self.call('/api/arena/models'), {'policy': 'off', 'providers': []})
+        self.assertEqual(self.call('/api/ai/settings', {'model': 'openai/gpt-6-sol'})['status'], 400)
+        self.assertEqual(self.call('/api/ai/key', {'provider': 'openai', 'key': 'sk-mine-00001111'})['status'], 403)
+        self.assertEqual(self.call('/api/coach')['reason'], 'off')
+
+    def test_unused_saved_keys_are_reported_and_deleted_on_request(self):
+        keys._write_file(self.data, {'openai': 'sk-mine-00001111'})
+        self.assertFalse(self.call('/api/ai')['unused_keys'])
+        set_policy(self, 'off')
+        view = self.call('/api/ai')
+        self.assertTrue(view['unused_keys'])
+        self.assertNotIn('1111', json.dumps(view))
+        self.assertFalse(self.call('/api/ai/key/forget', {})['unused_keys'])
+        self.assertEqual(keys._file_keys(self.data), {})
+
+    def test_hosted_players_do_not_see_what_everyone_s_models_cost(self):
+        with mock.patch.object(runtime, 'usage', return_value=[{'model': 'claude/x'}]):
+            self.assertEqual(self.call('/api/ai/usage'), {'usage': [{'model': 'claude/x'}]})
+            hosted(self)
+            self.assertEqual(self.call('/api/ai/usage'), {'usage': []})
 
 
 if __name__ == '__main__':

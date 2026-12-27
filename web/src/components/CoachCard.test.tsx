@@ -106,6 +106,15 @@ describe('CoachCard', () => {
     expect(server.calls.find(c => c.path === 'api/ai/settings')?.body).toEqual({ features: { coach: 'ollama/mistral:latest' } });
   });
 
+  test('where AI is off the card offers no setup', async () => {
+    const server = fakeServer();
+    server.on('api/coach', () => coach({ available: false, model: null, reason: 'off', advice: null, setup_seen: false }));
+    show();
+    expect(await screen.findByText(/The AI coach is off on this Torre/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Set up the AI coach' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   test('installs Prompture from the card and surfaces model errors', async () => {
     const server = fakeServer();
     let installing = false;

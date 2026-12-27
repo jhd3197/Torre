@@ -9,12 +9,17 @@ Where Torre is hosted for several people (TORRE_HOSTED=1), each player's keys st
 data folder (<data>/secrets.json, owner-only) and never reach the shared store. So do keys saved
 before Prompture is installed; they move to the shared store once it is (migrate).
 
+Where the host provides the AI or turns it off (policy.py), these keys are kept but not used, and
+the player can delete those in their folder (unused, forget_unused).
+
 Keys never leave the server: the interface sees which providers have one and its last four
 characters.
 """
 import json
 import os
 from pathlib import Path
+
+from torre.ai import policy
 
 SECRETS_FILE = 'secrets.json'
 HOSTED_ENV = 'TORRE_HOSTED'  # set by a hosting gateway: keys per player, no local servers or logins
@@ -100,7 +105,10 @@ def _write_file(data_dir, keys):
 
 def keys(data_dir):
     """{provider: {'key', 'source'}} for every provider with a key: source is 'saved' (Torre or
-    another Prompture app saved it) or 'environment' (a variable Torre cannot change)."""
+    another Prompture app saved it) or 'environment' (a variable Torre cannot change). Empty where
+    players do not use their own (policy.py)."""
+    if policy.mode() != policy.OWN:
+        return {}
     out = {}
     store = _store()
     if store is None:
@@ -149,6 +157,17 @@ def save_key(data_dir, provider, key):
         store.unset(var)
         if provider in _file_keys(data_dir):  # a copy left from before the move
             _write_file(data_dir, {p: k for p, k in _file_keys(data_dir).items() if p != provider})
+
+
+def unused(data_dir):
+    """Whether the player's folder holds keys that this Torre does not use (policy.py)."""
+    return policy.mode() != policy.OWN and bool(_file_keys(data_dir))
+
+
+def forget_unused(data_dir):
+    """Delete the keys in the player's folder where they are not used."""
+    if unused(data_dir):
+        _write_file(data_dir, {})
 
 
 def migrate(data_dir):

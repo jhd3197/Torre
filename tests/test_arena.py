@@ -367,6 +367,22 @@ class AiPlayerTests(unittest.TestCase):
         self.assertEqual(player.name, 'Fable')
         self.assertEqual(arena.make_player(self.ai('openai/gpt-6-astra')).name, 'gpt-6-astra')
 
+    def test_only_the_models_the_host_offers_may_sit_down(self):
+        from torre.ai import policy, runtime
+        with mock.patch.dict('os.environ', {policy.ENV: 'off'}), self.assertRaisesRegex(ValueError, 'turned off'):
+            arena.make_player(self.ai(), None)
+        env = {policy.ENV: 'host', policy.URL_ENV: 'http://host.test/v1', policy.KEY_ENV: 'k', policy.MODELS_ENV: 'claude/claude-haiku-5-5'}
+        with mock.patch.dict('os.environ', env):
+            with self.assertRaisesRegex(ValueError, 'included here'):
+                arena.make_player(self.ai('openai/gpt-6-luna'), None)
+            player = arena.make_player(self.ai('claude/claude-haiku-5-5', level=1), None)
+            harness = mock.Mock()
+            with mock.patch.object(sys.modules['prompture.games.chess'], 'ChessHarness', harness), \
+                    mock.patch.object(runtime, 'prompture_installed', return_value=True), \
+                    mock.patch.object(policy, 'driver', return_value='the host') as driver, player.process():
+                self.assertEqual(harness.call_args[1]['driver'], 'the host')
+            driver.assert_called_once_with('claude/claude-haiku-5-5')
+
     def test_bad_ai_players_are_refused(self):
         for spec in ({'model': 'gpt-6-astra'}, {'model': 'openai/gpt-6-astra', 'level': 6},
                      {'model': 'openai/gpt-6-astra', 'level': True}, {'model': 'openai/gpt-6-astra', 'effort': 'huge'}):

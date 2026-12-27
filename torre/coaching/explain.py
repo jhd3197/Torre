@@ -22,7 +22,7 @@ from pathlib import Path
 import chess
 import chess.pgn
 
-from torre.ai import calls, config, runtime
+from torre.ai import calls, config
 from torre.coaching import coach
 from torre.analysis import motifs
 from torre.analysis import opening_book
@@ -199,10 +199,7 @@ def answer(data_dir, kind, ident, facts, lang='en', model=None, cached_only=Fals
         return {'answer': hit['answer'], 'model': model, 'cached': True}
     if cached_only:
         return {'answer': None, 'model': model, 'cached': False}
-    if not runtime.prompture_installed():
-        raise calls.AiError(runtime.MISSING_PROMPTURE)
-    if not model:
-        raise calls.AiError(runtime.NO_MODEL)
+    calls.require(model)
     facts = facts()
     prompt = mistake_prompt(facts, lang) if kind == 'mistake' else game_prompt(facts, lang)
     # The model keeps the notation of the facts (English letters); the reader sees their own.
