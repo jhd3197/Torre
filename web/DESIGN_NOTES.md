@@ -135,7 +135,7 @@ A reviewer who saw only screenshots flagged these, now fixed:
 - The streak heading was red on Home and orange elsewhere; it's orange
   everywhere.
 - Home's doors and the lesson and puzzle cards didn't look clickable. They
-  now end in an arrow that steps forward on hover.
+  now react to the pointer, and the cards end in a word: Start or Continue.
 - Smaller fixes: Story's all-caps START is now "Start". Phones lost the
   doubled hairline under the top bar. Story got top spacing on phones. The
   Puzzles sparkline no longer overflows on phones. Arena's waiting board is no
