@@ -4,9 +4,9 @@
 //
 // Locales load on demand: at startup only the active language's UI namespaces are fetched (one
 // chunk per language, see vite.config.ts), another language when the reader switches to it, and
-// the large `content` namespace (bot, opening and story copy) only once a data module that uses
-// it is imported (requireContent, called by i18n/content.ts). There is no runtime fallback
-// language: parity.test.ts keeps every namespace key-for-key with en.
+// the large `content` namespace (bot and opening copy) only once a data module that uses it is
+// imported (requireContent, called by i18n/content.ts). There is no runtime fallback language:
+// parity.test.ts keeps every namespace key-for-key with en.
 import i18n, { type BackendModule, type FormatterModule, type ReadCallback } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { placeholderText } from '../lib/notation';
@@ -18,15 +18,17 @@ export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Es
 /** The language as a page or a browser voice names it: our Portuguese is Brazilian. */
 export const languageTag = (lang: string) => (lang === 'pt' ? 'pt-BR' : lang);
 
-const loaders = import.meta.glob<Record<string, unknown>>('./locales/*/*.json', { import: 'default' });
+// The English content file repeats what the data modules say, for the translators and the tests.
+const loaders = import.meta.glob<Record<string, unknown>>(['./locales/*/*.json', '!./locales/en/content.json'], { import: 'default' });
 
-/** Every namespace, read off the English files. */
-export const NAMESPACES = Object.keys(loaders)
+/** The namespaces of the interface, read off the English files. */
+const UI_NAMESPACES = Object.keys(loaders)
   .map(path => path.match(/^\.\/locales\/en\/([\w-]+)\.json$/)?.[1])
   .filter((ns): ns is string => Boolean(ns));
 
 /** The namespace too big to load up front; see requireContent. */
 const CONTENT_NS = 'content';
+export const NAMESPACES = [...UI_NAMESPACES, CONTENT_NS];
 
 /** Opening names, part by part ("Najdorf Variation" → "Variante Najdorf"): not UI strings but
  * torre/content/<lang>/openings.json, which torre/tools/opening_names.py writes and the Python reads
@@ -78,7 +80,7 @@ export const i18nReady: Promise<unknown> = i18n.use(lazyLocales).use(moveFormatt
   supportedLngs: [...LANGUAGES],
   fallbackLng: false,
   defaultNS: 'common',
-  ns: NAMESPACES.filter(ns => ns !== CONTENT_NS),
+  ns: UI_NAMESPACES,
   interpolation: { escapeValue: false, alwaysFormat: true },
   returnNull: false,
   // Re-render t() users when a namespace lands (the content namespace arrives after first paint).

@@ -6,6 +6,26 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Look after your torre.sh account in Settings → Account.** See who is signed in, sign out, change
+  your leaderboard nickname or hide yourself, and find your shared links, privacy choices and account
+  deletion in one place. When torre.sh sends reminder emails, you turn them off there too. Torre on
+  your own computer has no account, so it does not show this page.
+
+### Changed
+
+- **Torre opens faster, most of all on phones and slow connections.** Your language and the first page
+  now load side by side instead of one after the other, and a Torre mark shows while they arrive. The
+  bots and their texts load only on the pages that show them, and the long bot list on a phone draws only
+  the cards near the screen. The interface font comes with Torre instead of from Google, so it also looks
+  right without internet.
+- **The torre.sh leaderboard keeps players private.** Everyone appears under a random nickname, such as
+  Quiet Bishop 47, until they choose their own. It shows the top 20, the friends you follow and your own
+  place, and no longer says how many people play. To leave it, choose Hide me from the leaderboard on
+  that page, or turn off Show me on the leaderboard in Settings → Account. The people who make Torre
+  have a DEV badge.
+
 ## 0.6.5 - 2026-12-27
 
 ### Added

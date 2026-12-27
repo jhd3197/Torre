@@ -1,5 +1,6 @@
 // The story campaign config: real bosses on a rising curve, real puzzle packs.
-import { chapterBoss, chapterById, STORY_CHAPTERS } from './story';
+import { chapterById, STORY_CHAPTERS } from './story';
+import { chapterBoss } from './storyBoss';
 import { PUZZLE_ART } from '../lib/art';
 
 describe('STORY_CHAPTERS', () => {

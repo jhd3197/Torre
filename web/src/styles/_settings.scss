@@ -143,6 +143,36 @@
   gap: 8px;
 }
 
+/* Account: who is signed in, and rows that open another page. */
+.settings-group h2 + .settings-account { border-top: 0; }
+.settings-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: $gold-300;
+  color: $forest;
+  font: 900 #{$fs-lg} $font-sans;
+}
+.settings-account .settings-row-text {
+  flex-basis: 160px;
+  overflow-wrap: anywhere;
+}
+.settings-door {
+  flex-wrap: nowrap;
+  color: inherit;
+  text-decoration: none;
+  @include focus-ring;
+}
+.settings-door svg {
+  flex: none;
+  color: $lobby-muted;
+}
+.settings-door:hover strong {
+  text-decoration: underline;
+}
+
 /* The name and its (i): the description shows on hover, keyboard focus or a tap (TooltipLayer). */
 .settings-row-name {
   display: inline-flex;

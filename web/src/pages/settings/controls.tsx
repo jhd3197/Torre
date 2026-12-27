@@ -40,13 +40,13 @@ export function Row({ id, label, note, disabled, keepNote, children }: {
 }
 
 // The name labels the switch; the (i) sits outside that label, or a click on the name would press it instead.
-export function Switch({ id, label, note, checked, disabled, onChange }: {
-  id?: string; label: string; note: string; checked: boolean; disabled?: boolean; onChange: (value: boolean) => void;
+export function Switch({ id, label, note, checked, disabled, keepNote, onChange }: {
+  id?: string; label: string; note: string; checked: boolean; disabled?: boolean; keepNote?: boolean; onChange: (value: boolean) => void;
 }) {
   const control = useId();
   return (
     <div id={id} className={`settings-row settings-switch${disabled ? ' disabled' : ''}`}>
-      <RowText label={label} note={note} show={disabled} htmlFor={control} />
+      <RowText label={label} note={note} show={keepNote || disabled} htmlFor={control} />
       <input id={control} type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={e => onChange(e.target.checked)} />
     </div>
   );

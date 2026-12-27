@@ -176,5 +176,35 @@
   "goal": "Meta de hoy {{xp}}/{{goal}} XP",
   "freezes_one": "1 protector de racha: un día perdido no la rompe.",
   "freezes_other": "{{count}} protectores de racha: cada uno cubre un día perdido."
+ },
+ "chapters": {
+  "first-moves": {
+   "title": "Primeros Movimientos",
+   "tagline": "Conoce las piezas, aprende las reglas y mira cómo se gana una partida."
+  },
+  "the-mating-net": {
+   "title": "La Red de Mate",
+   "tagline": "Todo rey puede quedar acorralado. Aprende los patrones que terminan las partidas."
+  },
+  "opening-ideas": {
+   "title": "Ideas de Apertura",
+   "tagline": "Controla el centro, desarrolla tus piezas, enroca y esquiva las trampas que esperan a quienes no lo hacen."
+  },
+  "tricks-of-the-trade": {
+   "title": "Trucos del Oficio",
+   "tagline": "Horquillas, clavadas y enfiladas: los atajos para ganar material."
+  },
+  "the-quiet-board": {
+   "title": "El Tablero Silencioso",
+   "tagline": "Gana sin fuegos artificiales: casillas, estructuras y planes lentos."
+  },
+  "the-last-twenty-moves": {
+   "title": "Los Últimos Veinte Movimientos",
+   "tagline": "Simplifica, aprieta, convierte. Los finales son donde se deciden las partidas."
+  },
+  "the-immortals": {
+   "title": "Los Inmortales",
+   "tagline": "Camina por las partidas que hicieron del ajedrez lo que es, y luego crea las tuyas propias."
+  }
  }
 }

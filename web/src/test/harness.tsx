@@ -117,7 +117,8 @@ export function fakeServer(): FakeServer {
       const result = await match[1](body, path);
       return new Response(JSON.stringify(result), { status: 200, headers: { 'Content-Type': 'application/json' } });
     } catch (error) {
-      return new Response(JSON.stringify({ error: (error as Error).message }), { status: 400 });
+      const { message, status = 400 } = error as Error & { status?: number };
+      return new Response(JSON.stringify({ error: message }), { status });
     }
   }));
   return server;

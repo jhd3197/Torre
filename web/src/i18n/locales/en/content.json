@@ -3565,35 +3565,5 @@
    "name": "Vienna Game",
    "origin": "Named after the Vienna players who developed it in the middle of the 19th century."
   }
- },
- "story": {
-  "first-moves": {
-   "tagline": "Meet the pieces, learn the rules, and see how a game is won.",
-   "title": "First Moves"
-  },
-  "opening-ideas": {
-   "tagline": "Centre, develop, castle, and dodge the traps waiting for those who don’t.",
-   "title": "Opening Ideas"
-  },
-  "the-immortals": {
-   "tagline": "Walk the games that made chess what it is, then make your own.",
-   "title": "The Immortals"
-  },
-  "the-last-twenty-moves": {
-   "tagline": "Simplify, squeeze, convert. Endgames are where games are decided.",
-   "title": "The Last Twenty Moves"
-  },
-  "the-mating-net": {
-   "tagline": "Every king can be cornered. Learn the patterns that end games.",
-   "title": "The Mating Net"
-  },
-  "the-quiet-board": {
-   "tagline": "Win without fireworks: squares, structures and slow plans.",
-   "title": "The Quiet Board"
-  },
-  "tricks-of-the-trade": {
-   "tagline": "Forks, pins and skewers: the shortcuts to winning material.",
-   "title": "Tricks of the Trade"
-  }
  }
 }

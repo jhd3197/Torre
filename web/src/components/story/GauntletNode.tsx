@@ -13,7 +13,8 @@ import { completeGauntlet } from '../../lib/story';
 import { useToast } from '../../state/AppData';
 import type { Puzzle, PuzzleAttempt } from '../../types';
 import { moveLabel } from '../../pages/LessonsPage';
-import { chapterBoss, type StoryChapter } from '../../data/story';
+import type { StoryChapter } from '../../data/story';
+import { chapterBoss } from '../../data/storyBoss';
 
 export const GAUNTLET_SIZE = 3;
 /** Error marker for "no fresh puzzle", translated when shown. */

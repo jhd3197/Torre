@@ -176,5 +176,35 @@
   "goal": "Meta de hoje: {{xp}}/{{goal}} XP",
   "freezes_one": "1 proteção de sequência: um dia sem jogar não vai quebrá-la.",
   "freezes_other": "{{count}} proteções de sequência: cada uma cobre um dia sem jogar."
+ },
+ "chapters": {
+  "first-moves": {
+   "title": "Primeiros lances",
+   "tagline": "Conheça as peças, aprenda as regras e veja como se ganha uma partida."
+  },
+  "the-mating-net": {
+   "title": "A rede de mate",
+   "tagline": "Todo rei pode ser encurralado. Aprenda os padrões que encerram partidas."
+  },
+  "opening-ideas": {
+   "title": "Ideias de abertura",
+   "tagline": "Ocupe o centro, desenvolva, faça o roque e escape das armadilhas que esperam quem não faz isso."
+  },
+  "tricks-of-the-trade": {
+   "title": "Truques do ofício",
+   "tagline": "Garfos, cravadas e espetos: os atalhos para ganhar material."
+  },
+  "the-quiet-board": {
+   "title": "O tabuleiro silencioso",
+   "tagline": "Vença sem fogos de artifício: casas, estruturas e planos lentos."
+  },
+  "the-last-twenty-moves": {
+   "title": "Os últimos vinte lances",
+   "tagline": "Simplifique, aperte, converta. É no final que a partida se decide."
+  },
+  "the-immortals": {
+   "title": "Partidas imortais",
+   "tagline": "Percorra as partidas que fizeram do xadrez o que ele é. Depois, crie as suas."
+  }
  }
 }
