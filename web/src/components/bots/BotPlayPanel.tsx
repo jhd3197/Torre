@@ -111,8 +111,8 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
       {bot.outfit && season && <span className="bot-outfit">{bot.regular ? t('bots.panel.playedBy', { name: bot.regular }) : t('bots.panel.wearing', { title: season.title })}</span>}
       {move && <p className="bot-move">{move}</p>}
       {bot.hello && <p className="bot-hello">“{bot.hello}”</p>}
-      {/* With the move above, "chef · Valencia → Madrid" only needs "chef". */}
-      <div className="bot-panel-row"><span>{t('bots.panel.plays')}</span><b>{move ? kind.replace(/\s*·[^·]*→[^·]*$/, '') : kind}</b></div>
+      {/* With the move above, "chef · Valencia to Madrid" only needs "chef". */}
+      <div className="bot-panel-row"><span>{t('bots.panel.plays')}</span><b>{move ? kind.split(' · ')[0] : kind}</b></div>
       {playableBot && !bot.coach && (
         <div className="bot-panel-row bot-best">
           <span>{t('lobby.yourBest')}</span><Stars count={stars} size={18} label={t('lobby.bestStars', { count: stars })} />

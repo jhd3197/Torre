@@ -28,6 +28,9 @@ the GitHub release's notes.
   place, and no longer says how many people play. To leave it, choose Hide me from the leaderboard on
   that page, or turn off Show me on the leaderboard in Settings → Account. The people who make Torre
   have a DEV badge.
+- **Links and buttons are plain words now.** The small arrows beside them are gone from every page
+  and language. Someone who moved abroad reads “Valencia to Berlin”, a key moment reads “win chance
+  from 45% to 62%”, and your profile shows a rating change as +58 or −12.
 
 ## 0.6.5 - 2026-12-27
 

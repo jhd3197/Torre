@@ -96,7 +96,7 @@
   "correct": "Você encontrou {{move}}! Percorra a linha para ver o que vem depois.",
   "alternative": "Esse também funciona. O motor aprova seu lance.",
   "line": "Percorrer a variante",
-  "evaluation": "Avaliação das brancas antes e depois de {{san}} · {{before}} → {{after}}",
+  "evaluation": "Avaliação das brancas antes e depois de {{san}}: {{before}} e {{after}}",
   "again": "Tentar de novo",
   "failure": "Não foi possível analisar esta posição. Tente de novo ou volte ao resultado.",
   "thinking": "Conferindo seu lance…"
@@ -494,7 +494,8 @@
    "from": "De {{from}}",
    "neighbourMoved": "{{name}} saiu de {{from}}, na Venezuela, e está fazendo sucesso em {{to}}.",
    "movedFrom": "De {{from}}",
-   "movedTo": "hoje em {{to}}"
+   "movedTo": "hoje em {{to}}",
+   "move": "de {{from}} para {{to}}"
   },
   "panel": {
    "plays": "Perfil",

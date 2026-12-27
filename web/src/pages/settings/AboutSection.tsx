@@ -17,7 +17,7 @@ interface About {
 }
 
 /** The keys that do something, and where (the board's own controls are under Help on board pages). */
-const SHORTCUTS = [['[', 'rail'], ['← →', 'step'], ['F', 'flip'], ['Esc', 'clear']] as const;
+const SHORTCUTS = [['[', 'rail'], ['arrows', 'step'], ['F', 'flip'], ['Esc', 'clear']] as const;
 
 /** What Torre is built on; installed engines are credited from their own entries below these. */
 const CREDITS = [
@@ -114,8 +114,8 @@ function StudioDetails() {
 
       <Subheading id={anchorId('about.shortcuts')}>{t('about.shortcuts')}</Subheading>
       <dl className="settings-shortcuts">
-        {SHORTCUTS.map(([keys, what]) => [
-          <dt key={what}>{keys.split(' ').map(key => <kbd key={key}>{key}</kbd>)}</dt>,
+        {SHORTCUTS.map(([key, what]) => [
+          <dt key={what}><kbd>{key === 'arrows' ? t('about.keys.arrows') : key}</kbd></dt>,
           <dd key={`${what}-d`}>{t(`about.keys.${what}`)}</dd>,
         ])}
       </dl>

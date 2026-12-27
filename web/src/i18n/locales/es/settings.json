@@ -345,7 +345,8 @@
       "rail": "Plegar o abrir la barra lateral",
       "step": "Retroceder y avanzar por las jugadas",
       "flip": "Girar el tablero",
-      "clear": "Borrar las flechas y círculos dibujados en el tablero"
+      "clear": "Borrar las flechas y círculos dibujados en el tablero",
+      "arrows": "Flechas"
     },
     "credits": "Hecho con",
     "uses": {

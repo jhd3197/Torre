@@ -96,7 +96,7 @@
     "correct": "Du hast {{move}} gefunden! Spiel die Variante Zug für Zug nach, um die Fortsetzung zu sehen.",
     "alternative": "Das geht auch. Die Engine akzeptiert deinen Zug.",
     "line": "Variante Zug für Zug durchgehen",
-    "evaluation": "Bewertung aus Sicht von Weiß vor und nach {{san}} · {{before}} → {{after}}",
+    "evaluation": "Bewertung aus Sicht von Weiß vor und nach {{san}}: {{before}} und {{after}}",
     "again": "Noch mal versuchen",
     "failure": "Die Stellung konnte nicht geprüft werden. Versuch es erneut oder kehre zum Ergebnis zurück.",
     "thinking": "Dein Zug wird geprüft …"
@@ -494,7 +494,8 @@
       "from": "Aus {{from}}",
       "neighbourMoved": "{{name}} stammt aus {{from}} in Venezuela und hat jetzt in {{to}} Erfolg.",
       "movedFrom": "Aus {{from}}",
-      "movedTo": "jetzt in {{to}}"
+      "movedTo": "jetzt in {{to}}",
+      "move": "von {{from}} nach {{to}}"
     },
     "panel": {
       "plays": "Spielt",

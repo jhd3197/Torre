@@ -100,7 +100,7 @@
   "sort": "Fehler sortieren",
   "cost": "Größter Verlust",
   "recent": "Neueste zuerst",
-  "chance": "Gewinnchance {{before}} % → {{after}} %",
+  "chance": "Gewinnchance von {{before}} % auf {{after}} %",
   "empty": "Noch keine analysierten Fehler.",
   "intro": "Diese Züge haben dich am meisten gekostet. Versuch es noch einmal oder schau dir die Partie an.",
   "before": "Stellung vor dem Zug",

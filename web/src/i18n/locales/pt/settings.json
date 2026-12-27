@@ -345,7 +345,8 @@
    "rail": "Recolher ou abrir a barra lateral",
    "step": "Voltar e avançar nos lances",
    "flip": "Girar o tabuleiro",
-   "clear": "Limpar setas e círculos desenhados no tabuleiro"
+   "clear": "Limpar setas e círculos desenhados no tabuleiro",
+   "arrows": "Setas"
   },
   "credits": "Feito com",
   "uses": {

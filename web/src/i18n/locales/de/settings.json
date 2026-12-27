@@ -345,7 +345,8 @@
       "rail": "Seitenleiste ein- oder ausklappen",
       "step": "Zug für Zug vor- und zurückgehen",
       "flip": "Brett drehen",
-      "clear": "Alle Pfeile und Kreise vom Brett entfernen"
+      "clear": "Alle Pfeile und Kreise vom Brett entfernen",
+      "arrows": "Pfeiltasten"
     },
     "credits": "Verwendete Projekte",
     "uses": {

@@ -90,7 +90,7 @@
   "allMoves": "Todos os lances",
   "keyMoments": "Vale a pena rever",
   "keyMomentMove": "Lance {{move}}: {{san}}",
-  "keyMomentSwing": "chance de vitória {{before}}% → {{after}}%",
+  "keyMomentSwing": "chance de vitória: de {{before}}% para {{after}}%",
   "keyMomentsNote": "Cada um abre a posição antes do seu lance, para você procurar um melhor.",
   "byPhase": "Precisão por fase",
   "youVs": "Você contra {{name}}",

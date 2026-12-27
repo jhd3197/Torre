@@ -96,7 +96,7 @@
     "correct": "¡Encontraste {{move}}! Recorre la línea para ver cómo sigue.",
     "alternative": "También funciona. El motor acepta tu jugada.",
     "line": "Recorrer la variante",
-    "evaluation": "Evaluación para las blancas antes y después de {{san}} · {{before}} → {{after}}",
+    "evaluation": "Evaluación para las blancas antes y después de {{san}}: {{before}} y {{after}}",
     "again": "Reintentar",
     "failure": "No se pudo comprobar la posición. Inténtalo otra vez o vuelve al resultado.",
     "thinking": "Analizando tu jugada…"
@@ -494,7 +494,8 @@
       "from": "De {{from}}",
       "neighbourMoved": "{{name}} salió de {{from}}, Venezuela, y está triunfando en {{to}}.",
       "movedFrom": "De {{from}}",
-      "movedTo": "ahora en {{to}}"
+      "movedTo": "ahora en {{to}}",
+      "move": "de {{from}} a {{to}}"
     },
     "panel": {
       "plays": "Juega",

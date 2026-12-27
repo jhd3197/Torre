@@ -90,7 +90,7 @@
   "allMoves": "Todas las jugadas",
   "keyMoments": "Vale la pena mirar otra vez",
   "keyMomentMove": "Jugada {{move}}: {{san}}",
-  "keyMomentSwing": "probabilidad de ganar {{before}}% → {{after}}%",
+  "keyMomentSwing": "probabilidad de ganar: de {{before}}% a {{after}}%",
   "keyMomentsNote": "Cada uno abre la posición antes de tu jugada, para que busques una mejor.",
   "byPhase": "Precisión por fase",
   "youVs": "Tú vs {{name}}",

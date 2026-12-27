@@ -1165,12 +1165,6 @@ $replay: 'body[data-mode="replay"]';
   font-size: $fs-sm;
   color: $sage-600;
 }
-#{$replay} .key-moment > i {
-  margin-left: auto;
-  font-style: normal;
-  font-size: $fs-xl;
-  color: $sage-400;
-}
 #{$replay} .key-moments-note {
   margin: 0;
   font-size: $fs-xs;

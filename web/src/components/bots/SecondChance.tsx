@@ -75,7 +75,7 @@ export function SecondChance({ moment, onBack }: { moment: Moment; onBack: () =>
 
   return <section className="turning-point" aria-labelledby="moment-title">
     <header>
-      <button type="button" ref={back} className="text-button" onClick={onBack}>‹ {t('turning.back')}</button>
+      <button type="button" ref={back} className="text-button" onClick={onBack}>{t('turning.back')}</button>
       <h2 id="moment-title">{title}</h2>
     </header>
     <div className="turning-board">
