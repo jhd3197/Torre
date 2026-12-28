@@ -11,7 +11,7 @@ const PromotionContext = createContext<Choose>(() => Promise.resolve('q'));
 
 export const usePromotion = () => useContext(PromotionContext);
 
-export function PromotionProvider({ children }: { children: ReactNode }) {
+export function PromotionProvider({ children, pieceImage }: { children: ReactNode; pieceImage?: (symbol: string) => string }) {
   const [color, setColor] = useState<Color | null>(null);
   const resolver = useRef<((piece: string | null) => void) | null>(null);
 
@@ -37,7 +37,7 @@ export function PromotionProvider({ children }: { children: ReactNode }) {
         <div id="promotion-options" className={`pieces-${pieceSet}`}>
           {['q', 'r', 'b', 'n'].map(p => (
             <button key={p} type="button" aria-label={t('promotion.piece', { piece: pieceNames[p] })} onClick={() => finish(p)}>
-              <img alt="" src={pieceSrc(color === 'white' ? p.toUpperCase() : p, pieceSet)} />
+              <img alt="" src={pieceImage?.(color === 'white' ? p.toUpperCase() : p) ?? pieceSrc(color === 'white' ? p.toUpperCase() : p, pieceSet)} />
             </button>
           ))}
         </div>

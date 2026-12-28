@@ -5,7 +5,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { STORY_CHAPTERS } from '../data/story';
 import { primeMoveSound } from '../hooks/useSounds';
-import { usePhone } from '../hooks/usePhone';
+import { usePhone, useWidePhone } from '../hooks/usePhone';
 import { TopbarSlot, MoreMenu } from '../components/TopbarSlot';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { MiniBoard } from '../components/MiniBoard';
@@ -29,7 +29,7 @@ import { measureBot, startPlay } from '../lib/botMeasures';
 import { useEngines, useGameData, useToast } from '../state/AppData';
 import type { BoardState, BookHit, Color } from '../types';
 import { CoachRook } from '../components/CoachRook';
-import { PlayCoach, type CoachMarks } from '../components/PlayCoach';
+import { PlayCoach, useCoachTurn } from '../components/PlayCoach';
 import { BotReport, DrawRule } from '../components/BotReport';
 import { whyItFails } from '../lib/whyItFails';
 import { useMoveTiming } from '../hooks/useMoveTiming';
@@ -47,6 +47,9 @@ import { playPgn } from '../lib/playPgn';
 import { FLIP_ICON, PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
 import { useShare } from '../hooks/useShare';
 import { ShareButton } from '../components/ShareButton';
+import { PlayScene, ViewPicker, reaction } from '../components/immersive/PlayScene';
+import { TableContext, useTableVisit } from '../components/immersive/tableVisit';
+import { layer, people, playView, playViews, type PlayView } from '../components/immersive/views';
 
 /** A finished game's id, when it was already sent to the server (reopened after it ended). */
 const savedGameId = (game: PlaySave | null) => (game?.rewarded && game.gameId ? game.gameId : null);
@@ -77,6 +80,10 @@ export function PlayPage() {
   const [busy, setBusy] = useState(false);
   const [placing, setPlacing] = useState<string | null>(null);
   const phone = usePhone();
+  const widePhone = useWidePhone();
+  const preferredView = playView.use();
+  const visit = useTableVisit(game);
+  const [camera, setCamera] = useState<PlayView | null>(null);
   // A bot selected far down the lobby should still open on the entire board.
   useLayoutEffect(() => { document.scrollingElement?.scrollTo?.(0, 0); }, [location.key]);
   const [engineError, setEngineError] = useState(false);
@@ -97,8 +104,6 @@ export function PlayPage() {
   /** The finished game's id once the server has it (a game reopened after it was saved has it too). */
   const [savedId, setSavedId] = useState<string | null>(() => savedGameId(game));
   const [exporting, setExporting] = useState(false);
-  /** What the coach points at on the board while you play with it. */
-  const [coachMarks, setCoachMarks] = useState<CoachMarks>({});
   /** A move the coach stopped before it was played: it would be a mistake. */
   const [held, setHeld] = useState<{ uci: string; judged: MoveJudgement & { best: { uci: string; san: string } | null } } | null>(null);
   const { t: tl } = useTranslation('lessons');
@@ -112,6 +117,7 @@ export function PlayPage() {
   useEffect(() => {
     const saved = loadPlay();
     setGame(saved);
+    setCamera(null);
     setCursor(saved?.moves.length ?? 0);
     setFlipped(saved?.playerColor === 'black');
     setConfirmResign(false);
@@ -147,6 +153,12 @@ export function PlayPage() {
   }, [atLive, moves]);
   const boardOver = !!(live && live.fen && atLive && live.result);
   const result = game?.resigned ? game.result : boardOver ? live!.result : null;
+  const traveller = visit.traveller ?? (!game || game.botId || game.masterId || game.engineId ? undefined : people.find(person => person.name === game.botName));
+  const coach = useCoachTurn({
+    initialFen: game?.initialFen ?? START_FEN, moves: game?.moves ?? NO_MOVES, botName: opponentName,
+    yourTurn: !!game?.coached && !held && !result && atLive && turn === game.playerColor && !busy,
+    assisting: !!traveller, speak: line => { if (!quiet) voice.speak({ narration: line }); },
+  });
   const readTiming = useMoveTiming(location.key, total,
     !!game && !!live && !result && !busy && atLive && turn === game.playerColor
     && live.fen.split(' ')[1] === (turn === 'white' ? 'w' : 'b'));
@@ -346,16 +358,26 @@ export function PlayPage() {
     navigate('/play', { state: { started: Date.now() } });
   }
 
+  // Inspecting a previous position is temporary. Restore the preferred view at the live edge.
+  const livePlay = atLive && !game.result && !result;
+  const localCamera = visit.room ? { view: camera ?? (phone || widePhone ? 'journey' as const : 'immersive' as const), set: setCamera } : undefined;
+  const view = livePlay ? localCamera?.view ?? preferredView : 'classic';
+  const phoneJourney = view === 'journey' && (phone || widePhone);
+  const atTable = view === 'immersive' || phoneJourney;
+  // On a phone the view menu takes the room of the name, which stands right below.
+  const brief = atTable || (phone && playViews.length > 1);
   const you = insights?.user || t('common:player');
   const botName = opponentName;
-  // Level-based Stockfish saves intentionally omit botId so each level keeps its own stars.
-  const portrait = bot ? botPicture(bot) : !game.botId && !game.masterId ? engineFigure(game.engineId ?? 'stockfish', game.modelId) : undefined;
+  const pose = atLive ? reaction(busy && turn !== game.playerColor, game.moves.at(-1)?.san, turn !== game.playerColor, result) : 'sit';
+  const portrait = traveller ? layer(traveller.prefix + 'sit')
+    : bot ? botPicture(bot) : engineFigure(game.engineId ?? 'stockfish', game.modelId);
+  const scene = view === 'classic' ? null : <PlayScene room={visit.room} trainAvailable={visit.trainAvailable} rooky={bot?.coach} name={botName} avatar={portrait} traveller={traveller} pose={pose}
+    immersive={atTable} resting={!atLive || !!result} />;
   if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor
-    ? { name: <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
+    ? { name: phoneJourney ? (insights?.user || t('board:verdict.you')) : <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
     : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: portrait };
-  const yourTurn = !result && atLive && turn === game.playerColor && !busy;
 
   // In a phone game give the bot the floor when it has something to say.
   const form = rival && !total && !result && chatterOn ? streak(meetings(rival)) : null;
@@ -364,15 +386,15 @@ export function PlayPage() {
   const rook = !result && !held && !game.coached && <CoachRook initialFen={game.initialFen} moves={game.moves} you={game.playerColor} botName={botName} board={live}
     thinking={busy && turn !== game.playerColor} reviewing={!atLive} />;
   const say = <>
-    {!phone && mechanics.line && <p key={mechanics.line} className="bot-speech" role="status">“{mechanics.line}”</p>}
+    {!phone && !game.coached && (atTable ? botLine : mechanics.line) && <p key={botLine} className="bot-speech" role="status">“{botLine}”</p>}
     {game.masterId && bookNote !== undefined && !result && (
       <p className={`legend-book-note${bookNote ? '' : ' out'}`} role="status">{bookNote
         ? t('legend.fromGame', { name: botName, count: bookNote.count, total: bookNote.total, opponent: bookNote.game.opponent, year: bookNote.game.year ?? '?' })
         : t('legend.outOfBook', { name: botName, elo: game.elo })}</p>
     )}
-    {!phone && rook}
+    {!phone && (!phoneJourney || !botLine) && rook}
     {held && (
-      <div className="coach-hold" role="alert">
+      <div className="coach-hold" data-helper={traveller ? true : undefined} role="alert">
         <Mascot pose="alarm" size={56} />
         <div>
           <strong>{t('coach.holdOn', { san: held.judged.line[0] ?? held.uci })}</strong>
@@ -384,10 +406,9 @@ export function PlayPage() {
         </div>
       </div>
     )}
-    {game.coached && !held && !result && <PlayCoach initialFen={game.initialFen} moves={game.moves} yourTurn={yourTurn}
-      botName={botName} onMarks={setCoachMarks} onHint={() => measureBot('hint', game)} />}
+    {game.coached && !held && !result && <PlayCoach atTable={atTable} coach={coach} onHint={() => measureBot('hint', game)} />}
   </>;
-  const leave = () => { clearPlay(); navigate('/play/bots'); };
+  const leave = () => { clearPlay(); navigate(visit.returnTo ?? '/play/bots'); };
   const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
   // Keep the live game controls within thumb reach.
   const phoneActions = result ? <>
@@ -407,30 +428,80 @@ export function PlayPage() {
     <PhoneAction icon="plus" label={t('phone.new')} tone="primary" onClick={() => navigate('/play/bots')} />
   </>;
 
+  const actions = (
+    <div className="play-actions">
+      {game.coached && total >= 1 && !busy && (
+        <button type="button" className="button" id="take-back" onClick={takeBack}>{t('coach.takeBack')}</button>
+      )}
+      {result ? <>
+        <button type="button" className="button primary" onClick={() => setResultOpen(true)}>{t('game.seeResult')}</button>
+        <button type="button" className="button" onClick={rematch}>{t('game.rematch')}</button>
+      </> : confirmResign ? <>
+        <Mascot pose="salute" size={40} className="resign-mascot" />
+        <button type="button" className="button danger" id="confirm-resign" onClick={resign}>{t('game.confirmResign')}</button>
+        <button type="button" className="button" onClick={() => setConfirmResign(false)}>{t('game.keepPlaying')}</button>
+      </> : yourMoveCount(game) === 0 ? (
+        // Before your first move there is nothing to resign: leave, and the game never counts.
+        <button type="button" className="button" id="leave-game" title={t('game.leaveNote')}
+          onClick={leave}>
+          {t('game.leave')}
+        </button>
+      ) : (
+        <button type="button" className="button" id="resign" onClick={() => setConfirmResign(true)}>
+          <img src={brandIcon('resign')} alt="" width="14" height="14" /> {t('game.resign')}
+        </button>
+      )}
+    </div>
+  );
+  const settings = (
+    <div className="settings-fields">
+      {!game.elo && !game.engineId && (
+        <label>{t('game.opponentStrength')}
+          <select id="level" value={game.level} onChange={e => update({ ...game, level: Number(e.target.value) })}>
+            {LEVELS.map(level => <option key={level} value={level}>{t(`game.levels.${level}`)}</option>)}
+          </select>
+        </label>
+      )}
+      <button className="button primary" id="new-game" type="button" onClick={() => navigate('/play/bots')}>{t('game.newGame')}</button>
+    </div>
+  );
+  const exportsMenu = <>
+    <button type="button" role={atTable ? undefined : "menuitem"} disabled={exporting || busy} title={t('game.exportTorreTitle')}
+      onClick={async () => {
+        setExporting(true);
+        try { await exportPlay(game, you, botName); }
+        catch (error) { toast((error as Error).message); }
+        finally { setExporting(false); }
+      }}>{t('game.exportTorre')}</button>
+    <button type="button" role={atTable ? undefined : "menuitem"} id="copy-pgn" disabled={!total} onClick={copyPgn}>{t('game.copyPgn')}</button>
+  </>;
   return (
-    <>
-      {!phone && <TopbarSlot slot="tools">
+    <TableContext.Provider value={{ ...visit, camera: localCamera }}>
+      {!phone && !atTable && <TopbarSlot slot="tools">
+        {livePlay && <ViewPicker />}
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
           onClick={() => setFlipped(!flipped)}>{FLIP_ICON}</button>
         <MoreMenu label={t('games:game.more')}>
-          <button type="button" role="menuitem" disabled={exporting || busy} title={t('game.exportTorreTitle')}
-            onClick={async () => {
-              setExporting(true);
-              try { await exportPlay(game, you, botName); }
-              catch (error) { toast((error as Error).message); }
-              finally { setExporting(false); }
-            }}>{t('game.exportTorre')}</button>
-          <button type="button" role="menuitem" id="copy-pgn" disabled={!total} onClick={copyPgn}>{t('game.copyPgn')}</button>
+          {exportsMenu}
         </MoreMenu>
       </TopbarSlot>}
       <BoardWorkspace mode="play" heading={false} placing={atLive ? placing : null} initialFen={game.initialFen} moves={game.moves} cursor={cursor}
         onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
-        players={{ white: info('white'), black: info('black') }} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
-        busyText={busy && game.coached && turn === game.playerColor ? t('coach.looking') : t('game.thinking', { name: botName })} onBoard={onBoard}
-        coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coachMarks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
-        phoneHead={{ title: botName, back: '/play/bots' }}
-        phoneTalk={game.coached ? undefined : botLine && atLive && !result
-          ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
+        players={{ white: info('white'), black: info('black') }} you={game.playerColor} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
+        busyText={busy && game.coached && turn === game.playerColor ? t(brief ? 'coach.lookingShort' : 'coach.looking') : t(brief ? 'game.thinkingShort' : 'game.thinking', { name: botName })} onBoard={onBoard}
+        coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coach.marks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
+        tableMenu={atTable ? { name: botName,
+          strength: game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? undefined : t('game.botLevel', { level: game.level }),
+          onClose: () => setConfirmResign(false), settings: <>
+          {settings}
+          {actions}
+          {(phone || phoneJourney) && <PhoneTableOptions />}
+          <div className="table-exports">{exportsMenu}</div>
+        </> } : undefined}
+        showEmptyRook={!phoneJourney && ((!bot?.coach && !(traveller && game.coached)) || view === 'classic')}
+        tableScene={atTable ? scene : null} journeyTable={phoneJourney}
+        phoneHead={{ title: botName, back: '/play/bots', tools: livePlay && <ViewPicker compact /> }}
+        phoneTalk={game.coached ? undefined : botLine && atLive && !result ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
           <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
             <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
@@ -438,44 +509,18 @@ export function PlayPage() {
         phoneActions={phoneActions}
         boardFooter={!atLive ? <button id="live-return" type="button" className="button" onClick={() => setCursor(total)}>{t('game.returnToLive')}</button> : undefined}
         panelTop={<>
-          {bot && <OpponentCard bot={bot} elo={game.elo} mode={game.rivalMode} welcome={chatterOn ? welcome : undefined} />}
+          {view === 'journey' && !phoneJourney && scene}
+          {!atTable && bot && <OpponentCard showPortrait={view === 'classic'} bot={bot} elo={game.elo} mode={game.rivalMode} welcome={chatterOn ? welcome : undefined} />}
+          {!atTable && !bot && traveller && <div className="opponent-card">
+            {view === 'classic' && <img src={portrait} alt="" width="56" height="56" />}
+            <div><strong>{botName}</strong><small>{traveller.home}, Venezuela</small></div>
+          </div>}
           {say}
-          <div className="play-actions">
-            {game.coached && total >= 1 && !busy && (
-              <button type="button" className="button" id="take-back" onClick={takeBack}>{t('coach.takeBack')}</button>
-            )}
-            {result ? <>
-              <button type="button" className="button primary" onClick={() => setResultOpen(true)}>{t('game.seeResult')}</button>
-              <button type="button" className="button" onClick={rematch}>{t('game.rematch')}</button>
-            </> : confirmResign ? <>
-              <Mascot pose="salute" size={40} className="resign-mascot" />
-              <button type="button" className="button danger" id="confirm-resign" onClick={resign}>{t('game.confirmResign')}</button>
-              <button type="button" className="button" onClick={() => setConfirmResign(false)}>{t('game.keepPlaying')}</button>
-            </> : yourMoveCount(game) === 0 ? (
-              // Before your first move there is nothing to resign: leave, and the game never counts.
-              <button type="button" className="button" id="leave-game" title={t('game.leaveNote')}
-                onClick={leave}>
-                {t('game.leave')}
-              </button>
-            ) : (
-              <button type="button" className="button" id="resign" onClick={() => setConfirmResign(true)}>
-                <img src={brandIcon('resign')} alt="" width="14" height="14" /> {t('game.resign')}
-              </button>
-            )}
-          </div>
-          <details id="play-settings">
+          {!atTable && actions}
+          {!atTable && <details id="play-settings">
             <summary>{t('game.settings')} <span>{game.elo ? t('game.settingsOpponent') : t('game.settingsStrength')}</span></summary>
-            <div className="settings-fields">
-              {!game.elo && !game.engineId && (
-                <label>{t('game.opponentStrength')}
-                  <select id="level" value={game.level} onChange={e => update({ ...game, level: Number(e.target.value) })}>
-                    {LEVELS.map(level => <option key={level} value={level}>{t(`game.levels.${level}`)}</option>)}
-                  </select>
-                </label>
-              )}
-              <button className="button primary" id="new-game" type="button" onClick={() => navigate('/play/bots')}>{t('game.newGame')}</button>
-            </div>
-          </details>
+            {settings}
+          </details>}
         </>}
         panelBottom={(engineError || !engineAvailable) ? (
           <div className="coach-note"><div>
@@ -494,15 +539,15 @@ export function PlayPage() {
             text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton> : undefined}
           review={review} />
       )}
-    </>
+    </TableContext.Provider>
   );
 }
 
-function OpponentCard({ bot, elo, mode, welcome }: { bot: Bot; elo?: number; mode?: RivalMode; welcome?: string }) {
+function OpponentCard({ bot, elo, mode, welcome, showPortrait }: { bot: Bot; showPortrait: boolean; elo?: number; mode?: RivalMode; welcome?: string }) {
   const { t } = useTranslation('play');
   return (
     <div className="opponent-card">
-      {(bot.avatar ?? bot.portrait) && <img src={bot.avatar ?? bot.portrait} alt="" width="56" height="56" />}
+      {showPortrait && (bot.avatar ?? bot.portrait) && <img src={bot.avatar ?? bot.portrait} alt="" width="56" height="56" />}
       <div>
         <strong>{bot.name}</strong>
         <small>{elo ?? bot.elo} · {mode ? t(`rivalry.names.${mode}`) : bot.kind}</small>

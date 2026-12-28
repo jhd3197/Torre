@@ -1,0 +1,887 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// The immersive stage belongs only to the live Play workspace. Leaving it
+// restores layout, rail width and scrolling without changing saved preferences.
+.shell[data-rail]:has(> main > .workspace[data-mode='play'] :is(.play-table, .journey-table)) {
+  --rail-offset: 0px;
+  > .rail-shell,
+  > .rail-backdrop,
+  > .tabbar,
+  > main > .topbar,
+  > main > .rail-menubar {
+    display: none;
+  }
+  > main {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    height: var(--app-vh, 100dvh);
+    overflow: hidden;
+    background: $table-walnut;
+  }
+}
+
+.shell main > .workspace[data-mode='play']:has(:is(.play-table, .journey-table)) {
+  &.workspace {
+    --play-size: 100%;
+  }
+  --bar-edge: max(14px, 2vw);
+  --bar-bottom: calc(max(9px, 1.6dvh) + env(safe-area-inset-bottom));
+  --bar-height: clamp(40px, 5.8dvh, 54px);
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  isolation: isolate;
+  .board-column {
+    display: block;
+    position: static;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+  }
+  .board-column[data-bump] .board-wrap {
+    animation: none;
+  }
+  .player,
+  .moves-heading,
+  .empty-moves {
+    display: none;
+  }
+  .analysis-panel,
+  .panel-moves,
+  .phone-talk,
+  .phone-say,
+  .panel-moves .move-list,
+  .panel-moves .moves-empty {
+    display: contents;
+    contain: none;
+  }
+  .play-table {
+    height: 100%;
+    border-radius: 0;
+  }
+  .play-table::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(0deg, rgba($table-shadow, 0.47), transparent 13%),
+      radial-gradient(ellipse at 50% 40%, transparent 61%, rgba($table-shadow, 0.19));
+  }
+  .table-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    position: absolute;
+    z-index: 4;
+    bottom: var(--bar-bottom);
+    left: max(var(--bar-edge), env(safe-area-inset-left));
+    right: max(var(--bar-edge), env(safe-area-inset-right));
+    color: $table-cream;
+    font-size: clamp(14px, 1.8dvh, 17px);
+    font-weight: 650;
+    .table-buttons,
+    .table-turn,
+    .play-views,
+    .play-view-compact {
+      display: flex;
+      align-items: center;
+      height: var(--bar-height);
+      box-sizing: border-box;
+      background: linear-gradient(rgba($board-maple-shadow, 0.94), rgba($table-shadow, 0.96));
+      border: 1px solid rgba($table-inlay, 0.69);
+      border-radius: 99px;
+      box-shadow:
+        inset 0 1px 1px rgba($table-light, 0.23),
+        0 2px 5px rgba($table-shadow, 0.44);
+      padding: 3px;
+      gap: 2px;
+      pointer-events: auto;
+    }
+    button {
+      appearance: none;
+      display: grid;
+      place-items: center;
+      height: 100%;
+      border: none;
+      color: inherit;
+      background: none;
+      border-radius: 99px;
+      font: inherit;
+      cursor: pointer;
+      &:hover {
+        background: rgba($wheat-100, 0.14);
+      }
+      &:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 2px;
+      }
+    }
+    .table-turn {
+      padding-inline: 16px;
+      gap: 10px;
+      max-width: 28vw;
+      line-height: 1.08;
+      #board-status {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+    .turn-stone {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 24%, white, $table-cream 35%, $peach-500 85%);
+      box-shadow: 0 1px 4px $black;
+      &[data-black='true'] {
+        background: radial-gradient(circle at 35% 24%, $sage-500, $neutral-900 40%, $black);
+        box-shadow: 0 0 0 1px rgba($board-maple-light, 0.79);
+      }
+    }
+    .play-views,
+    .play-view-compact {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .play-views button {
+      padding: 0 clamp(12px, 1.6vw, 27px);
+      &[aria-pressed='true'] {
+        background: linear-gradient($board-maple-edge, $table-inlay);
+        color: $table-shadow;
+        box-shadow:
+          inset 0 1px $ivory,
+          0 2px 3px rgba($black, 0.73);
+      }
+    }
+    .table-buttons {
+      padding-inline: 6px;
+    }
+    .table-buttons button {
+      width: var(--bar-height);
+      padding: 0;
+    }
+    .table-buttons button.drawing {
+      width: auto;
+      padding: 0 10px;
+      background: $wheat-100;
+      color: $table-shadow;
+    }
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .play-view-compact {
+      display: block;
+      color: inherit;
+      font: inherit;
+      padding-inline: 10px;
+      width: auto;
+      max-width: 31vw;
+    }
+  }
+  // The existing opening mascot sits next to the turn, then reacts to moves.
+  .moves-empty > .cursor-rook,
+  .coach-rook {
+    position: absolute;
+    z-index: 5;
+    bottom: var(--bar-bottom);
+    left: var(--bar-edge);
+    margin: 0;
+  }
+  .moves-empty > .cursor-rook {
+    width: calc(1.65 * var(--bar-height)) !important;
+    height: calc(1.65 * var(--bar-height)) !important;
+    bottom: calc(var(--bar-bottom) - 0.15 * var(--bar-height));
+  }
+  &:has(.moves-empty .cursor-rook) .table-turn {
+    margin-left: calc(1.45 * var(--bar-height));
+  }
+  .coach-rook {
+    max-width: 28vw;
+    padding: 0;
+    background: none;
+    border: 0;
+    gap: 6px;
+    align-items: flex-end;
+    box-shadow: none;
+    img {
+      width: calc(1.45 * var(--bar-height));
+      height: calc(1.45 * var(--bar-height));
+    }
+    .coach-bubble {
+      min-height: 0;
+      justify-content: center;
+      max-height: calc(var(--bar-height) + 10px);
+      overflow-y: auto;
+      margin: 0;
+      padding: 10px 14px;
+      background: $table-cream;
+      color: $board-maple-shadow;
+      border: 1px solid $orange-600;
+      font-size: clamp(14px, 1.75dvh, 17px);
+      line-height: 1.2;
+      border-radius: 18px 18px 18px 5px;
+      box-shadow: 0 3px 9px rgba($table-shadow, 0.4);
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+  &:has(.play-table):has(.coach-rook):not(:has(.moves-empty)) .table-turn {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .table-buttons {
+    margin-left: auto;
+  }
+  .play-coach,
+  .bot-speech,
+  .opponent-line,
+  .coach-hold,
+  .coach-note,
+  .legend-book-note {
+    position: absolute;
+    z-index: 3;
+    left: calc(50% + 12dvh);
+    top: 14%;
+    // Their entrance animation owns `transform`.
+    translate: 0 -50%;
+    width: fit-content;
+    max-width: min(310px, calc(46% - 15dvh));
+    max-height: 24%;
+    overflow-y: auto;
+    margin: 0;
+    padding: clamp(12px, 1.15vw, 19px);
+    background: $table-cream;
+    color: $board-maple-shadow;
+    border-radius: 23px 23px 23px 5px;
+    border: 1px solid $table-inlay;
+    box-shadow:
+      0 4px 0 $orange-600,
+      0 8px 22px rgba($table-shadow, 0.33);
+    font-size: clamp(15px, 1.95dvh, 20px);
+    line-height: 1.28;
+    font-weight: 650;
+    p {
+      font: inherit;
+      color: inherit;
+      margin: 0;
+    }
+    .play-coach-head {
+      display: block;
+      color: inherit;
+    }
+    .play-coach-actions button[aria-pressed='true'],
+    .play-coach-actions button[aria-pressed='true']:hover {
+      background: $table-light;
+      color: $board-maple-shadow;
+      box-shadow: inset 0 0 0 2px $table-walnut;
+    }
+    .play-coach-head img,
+    .play-coach-lines {
+      display: none;
+    }
+    .play-coach-actions,
+    .coach-hold-actions {
+      margin: 11px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0;
+      button {
+        background: $table-walnut;
+        color: $table-cream;
+        font: inherit;
+        font-size: $fs-md;
+        min-height: 34px;
+        padding: 5px 13px;
+        border: none;
+        border-radius: 16px;
+        &:hover {
+          background: $board-maple-shadow;
+        }
+      }
+    }
+  }
+  .coach-note,
+  .coach-hold {
+    z-index: 6;
+  }
+  .coach-hold > img {
+    display: none;
+  }
+  .play-coach[data-helper] .play-coach-head,
+  .coach-hold[data-helper] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    img.mascot {
+      display: block;
+      flex-shrink: 0;
+    }
+  }
+  .coach-note {
+    left: 3%;
+  }
+  .legend-book-note {
+    left: 3%;
+    width: 19%;
+  }
+  .play-table > .move-entry {
+    position: absolute;
+    z-index: 4;
+    right: 2%;
+    bottom: 15%;
+    width: min(19%, 220px);
+  }
+}
+
+#table-sheet {
+  position: fixed;
+  inset: auto max(14px, 2vw) calc(9dvh + env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  padding: 20px;
+  max-height: 84dvh;
+  overflow: auto;
+  width: min(390px, 94vw);
+  background: $table-cream;
+  color: $board-maple-shadow;
+  border: 1px solid $table-inlay;
+  border-radius: 22px;
+  box-shadow: 0 12px 45px rgba($table-shadow, 0.42);
+  font-size: $fs-base;
+  &::backdrop {
+    background: rgba($table-shadow, 0.2);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  h2 {
+    font-size: $fs-2xl;
+    margin: 0;
+    color: $board-maple-shadow;
+  }
+  header span {
+    font-size: $fs-md;
+    color: $table-rim;
+  }
+  button,
+  select {
+    cursor: pointer;
+    border-radius: 12px;
+    color: inherit;
+    border: 1px solid $board-maple-light;
+    background: $board-maple-edge;
+    font: inherit;
+    font-weight: 650;
+    padding: 6px 10px;
+    min-height: 38px;
+    box-shadow: none;
+    margin: 0;
+    &:hover {
+      background: $table-light;
+    }
+    &:disabled {
+      opacity: 0.55;
+    }
+  }
+  select {
+    width: auto;
+    min-width: 0;
+    background: $ivory;
+  }
+  header button {
+    font-size: $fs-3xl;
+    line-height: 1;
+    width: 38px;
+    border-radius: 50%;
+  }
+  .window-controls,
+  .settings-fields label,
+  .window-controls > div,
+  .table-exports,
+  .planning-toolbar,
+  .play-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 0;
+  }
+  .window-controls,
+  .settings-fields,
+  .table-exports,
+  .planning-toolbar,
+  .play-actions {
+    margin: 10px 0;
+    border: none;
+    background: none;
+  }
+  .planning-toolbar {
+    border-top: 1px solid $board-maple-light;
+    margin: 14px 0 0;
+    padding-top: 14px;
+    font-size: $fs-sm;
+    color: $board-maple-shadow;
+  }
+  .planning-toolbar :is(button, select) {
+    color: inherit;
+  }
+  // The two buttons in one row leave too little room for the mode's name.
+  #draw-mode {
+    flex: 1 1 100%;
+  }
+  .planning-toolbar select {
+    flex: 1;
+    max-width: none;
+  }
+  .planning-toolbar button[aria-pressed='true'],
+  .window-controls button[aria-pressed='true'] {
+    background: $table-walnut;
+    color: $table-cream;
+  }
+  .window-controls button {
+    display: grid;
+    place-items: center;
+  }
+  .window-controls select {
+    flex: 1;
+    width: 0;
+  }
+  #table-options {
+    width: 100%;
+    min-height: 36px;
+    flex-direction: row;
+  }
+  #table-options svg {
+    margin-right: 5px;
+  }
+  .window-controls svg {
+    width: 18px;
+    height: 18px;
+  }
+  .table-exports button {
+    font-size: $fs-sm;
+  }
+  .play-actions button,
+  .table-exports button {
+    flex: 1;
+  }
+  #new-game {
+    width: 100%;
+    background: $table-walnut;
+    color: $table-cream;
+    margin-top: 10px;
+  }
+  .move-list {
+    max-height: 48dvh;
+    overflow: auto;
+    padding: 0;
+    min-height: 0;
+    background: none;
+  }
+  .move-row button {
+    background: none;
+    border: none;
+    min-height: 35px;
+  }
+  .move-row button:is(.current, :hover) {
+    background: $table-light;
+  }
+  .playback {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    padding: 8px 0 0;
+  }
+  .playback-buttons {
+    display: flex;
+    gap: 2px;
+  }
+  .playback button {
+    padding: 4px;
+  }
+  #move-progress {
+    width: 100%;
+    font-size: $fs-md;
+    color: $table-walnut;
+  }
+  @include down(md) {
+    button,
+    select,
+    #table-options {
+      min-height: 44px;
+    }
+    header button {
+      width: 44px;
+    }
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .shell main > .workspace[data-mode='play']:has(:is(.play-table, .journey-table)) {
+    .play-table {
+      --near-size: min(92cqw, calc(49cqh / var(--table-depth)));
+      .scene-openings {
+        height: 42%;
+        left: 50%;
+        width: max(100%, 110cqh);
+        transform: translateX(-50%);
+      }
+      .scene-desk {
+        top: 33%;
+        border-radius: 12px 12px 0 0;
+      }
+      .seat {
+        width: 56cqw;
+        height: min(25cqh, 57cqw);
+        top: auto;
+        bottom: 64%;
+        left: 22cqw;
+      }
+      .seat.figure {
+        width: 100%;
+        left: 0;
+        bottom: 67%;
+        height: 24%;
+      }
+      .board-wrap {
+        top: 64%;
+      }
+    }
+    .play-coach,
+    .bot-speech,
+    .opponent-line,
+    .coach-hold,
+    .coach-note,
+    .legend-book-note {
+      top: max(10px, env(safe-area-inset-top));
+      translate: -50% 0;
+      left: 50%;
+      width: max-content;
+      max-width: 92vw;
+      max-height: 17%;
+      padding: 9px 12px;
+      font-size: $fs-md;
+      border-radius: 15px;
+      .play-coach-actions,
+      .coach-hold-actions {
+        margin-top: 5px;
+      }
+      .play-coach-actions button,
+      .coach-hold-actions button {
+        padding: 3px 9px;
+        font-size: $fs-sm;
+        min-height: 30px;
+      }
+    }
+    &:has(.play-coach, .coach-hold, .opponent-line, .bot-speech) .play-table .seat {
+      height: 19%;
+    }
+    .play-table > .move-entry {
+      width: 44%;
+      bottom: auto;
+      top: 36%;
+    }
+  }
+}
+@include down(md) {
+  .shell main > .workspace[data-mode='play']:has(:is(.play-table, .journey-table)) {
+    --bar-edge: 8px;
+    --bar-height: 40px;
+    .table-bar {
+      font-size: $fs-sm;
+    }
+    .table-bar .table-buttons {
+      padding: 2px;
+    }
+    .table-bar .table-buttons button {
+      width: clamp(30px, 9vw, 40px);
+    }
+    .table-bar .table-turn {
+      padding: 5px 7px;
+      gap: 5px;
+      max-width: 30vw;
+      font-size: $fs-xs;
+    }
+    .table-bar .table-turn #board-status {
+      white-space: normal;
+      max-height: 2.2em;
+    }
+    .table-bar .turn-stone {
+      width: 10px;
+      height: 10px;
+    }
+    .table-bar .play-view-compact {
+      padding-inline: 5px;
+      max-width: 32vw;
+    }
+    .table-bar:has(.drawing) .play-view-compact {
+      visibility: hidden;
+    }
+    .coach-rook {
+      max-width: 30vw;
+      left: 6px;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .coach-rook .coach-bubble {
+      font-size: $fs-xs;
+      padding: 6px 8px;
+      max-height: 9dvh;
+      overflow-y: auto;
+      border-radius: 11px 11px 11px 3px;
+    }
+    .coach-rook img {
+      width: 44px;
+      height: 44px;
+    }
+    &:has(.drawing) .table-turn {
+      visibility: hidden;
+    }
+    @media (orientation: portrait) {
+      // Fit the board between the opponent and the controls. Reserve the same
+      // space while Rooky thinks, offers a hint or double-checks a move.
+      --help-height: clamp(94px, 13dvh, 116px);
+      --help-bottom: calc(var(--bar-height) + var(--bar-bottom) + 16px);
+      --table-foot: calc(var(--help-bottom) + 24px);
+      --table-head: calc(36cqh + 16px);
+      &:has(.coach-rook) {
+        --table-foot: calc(var(--help-bottom) + 68px);
+      }
+      &:has([data-helper]) {
+        --table-foot: calc(var(--help-bottom) + var(--help-height) + clamp(17px, 3.2dvh, 27px));
+        --table-head: calc(18cqh + 12px + env(safe-area-inset-top));
+      }
+      .play-table {
+        --near-size: min(96cqw, calc((100cqh - var(--table-foot) - var(--table-head)) / var(--table-depth)));
+        --board-height: calc(var(--near-size) * var(--table-depth));
+        .board-wrap {
+          top: calc(100cqh - var(--table-foot) - var(--board-height) / 2);
+        }
+        #board {
+          box-shadow:
+            0 0 0 1px $board-maple-shadow,
+            0 0 0 2px $table-inlay,
+            0 0 0 5px $table-walnut,
+            0 0 0 6px $board-maple-shadow,
+            0 3px 0 6px $table-shadow,
+            0 9px 12px 5px rgba($table-shadow, 0.52);
+        }
+      }
+      &:has([data-helper]) .play-table {
+        --elbows: calc(100cqh - var(--table-foot) - var(--board-height) - 23px);
+        .scene-openings {
+          height: calc(var(--elbows) * 1.18);
+          width: max(100%, calc(var(--elbows) * 3));
+        }
+        .scene-desk {
+          top: calc(var(--elbows) - 17px);
+        }
+        .seat {
+          bottom: calc(100% - var(--elbows));
+          height: min(61cqw, calc(var(--elbows) - 12px - env(safe-area-inset-top)));
+        }
+      }
+      .play-coach[data-helper],
+      .coach-hold[data-helper] {
+        --rook-size: min(23vw, var(--help-height));
+        top: auto;
+        bottom: var(--help-bottom);
+        right: 16px;
+        left: calc(var(--rook-size) + 18px);
+        width: auto;
+        max-width: none;
+        max-height: none;
+        min-height: calc(var(--help-height) - 16px);
+        overflow: visible;
+        translate: none;
+        border-radius: 18px 18px 18px 4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px;
+        font-size: $fs-base;
+        .play-coach-head img.mascot,
+        > img.mascot {
+          position: absolute;
+          right: calc(100% + 6px);
+          bottom: -4px;
+          width: var(--rook-size);
+          height: var(--rook-size);
+          object-fit: contain;
+          filter: drop-shadow(1px 4px 3px rgba($table-shadow, 0.44));
+        }
+        p {
+          max-height: max(2.6em, calc(var(--help-height) - 56px));
+          overflow-y: auto;
+        }
+        .play-coach-actions,
+        .coach-hold-actions {
+          margin: 0;
+          flex-wrap: nowrap;
+          button {
+            flex: 1 1 auto;
+            min-height: clamp(34px, 5dvh, 42px);
+            padding: 3px 6px;
+            font-size: $fs-md;
+          }
+        }
+      }
+      .coach-hold[data-helper] {
+        display: block;
+        font-size: $fs-sm;
+        p {
+          max-height: max(2.6em, calc(var(--help-height) - 68px));
+          margin-bottom: 4px;
+        }
+      }
+    }
+  }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .shell main > .workspace[data-mode='play']:has(.play-table) {
+    --bar-height: 36px;
+    --bar-bottom: 6px;
+    .play-table {
+      --near-size: calc(49cqh / var(--table-depth));
+    }
+    .play-coach .play-coach-actions {
+      margin-top: 6px;
+      gap: 4px;
+    }
+    .play-coach .play-coach-actions button {
+      min-height: 29px;
+      padding: 4px 8px;
+      font-size: $fs-sm;
+    }
+    .play-table .board-wrap {
+      top: 59%;
+    }
+    .play-coach,
+    .bot-speech,
+    .opponent-line,
+    .coach-hold,
+    .coach-note {
+      left: auto;
+      right: 2vw;
+      width: fit-content;
+      max-width: calc(47vw - 37dvh);
+      max-height: 42%;
+      top: 4%;
+      translate: none;
+      padding: 10px;
+      font-size: $fs-md;
+    }
+    .coach-rook .coach-bubble {
+      font-size: $fs-sm;
+    }
+    // In landscape the control clusters can sit beside the board.
+    @media (pointer: coarse) and (min-aspect-ratio: 5/3) and (max-height: 520px) {
+      --bar-bottom: max(8px, env(safe-area-inset-bottom));
+      --bar-edge: 10px;
+      .play-table {
+        --near-size: min(46cqw, calc(62cqh / var(--table-depth)));
+        .seat:not(.figure) {
+          height: 27.5%;
+        }
+        .board-wrap {
+          top: 64.5%;
+        }
+        .table-map {
+          top: 23%;
+        }
+      }
+      .table-bar {
+        .play-view-compact {
+          left: auto;
+          right: 0;
+          bottom: calc(100% + 8px);
+          transform: none;
+          width: 124px;
+        }
+        .table-turn {
+          max-width: calc(26vw - max(14px, env(safe-area-inset-left)));
+          padding-inline: 8px;
+          font-size: $fs-sm;
+        }
+        .table-buttons button {
+          width: clamp(28px, 4.3vw, 38px);
+        }
+      }
+      &:has([data-helper]) .table-drink {
+        display: none;
+      }
+      .coach-rook {
+        max-width: calc(26vw - max(14px, env(safe-area-inset-left)));
+      }
+      .play-coach[data-helper],
+      .coach-hold[data-helper] {
+        left: max(var(--bar-edge), env(safe-area-inset-left));
+        top: auto;
+        bottom: calc(var(--bar-bottom) + var(--bar-height) + 14px);
+        max-width: calc(26vw - max(14px, env(safe-area-inset-left)));
+        max-height: 62%;
+        border-radius: 16px 16px 16px 4px;
+        font-size: $fs-sm;
+        .play-coach-actions button,
+        .coach-hold-actions button {
+          min-height: 34px;
+          flex: 1 1 auto;
+        }
+      }
+    }
+  }
+}
+// These buttons stay small beside the board. A thumb gets the space around them too.
+@media (pointer: coarse) {
+  .shell main > .workspace[data-mode='play']:has(:is(.play-table, .journey-table)) {
+    .table-buttons button,
+    .play-coach-actions button,
+    .coach-hold-actions button {
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -6px -2px;
+      }
+    }
+  }
+}

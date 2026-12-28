@@ -9,7 +9,8 @@ import { sanText } from '../../lib/notation';
 
 
 /** Moves in rows of two, each analyzed move marked with its grade's icon (?!, ?, ??, !!). */
-export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
+export function MoveList({ initialFen, moves, cursor, onSelect, judgments, showEmptyRook = true }: {
+  showEmptyRook?: boolean;
   initialFen: string;
   moves: Move[];
   cursor: number;
@@ -57,7 +58,7 @@ export function MoveList({ initialFen, moves, cursor, onSelect, judgments }: {
     <div id="move-list" className="move-list" aria-label={t('moves.label')} ref={listRef}>
       {rows.size ? [...rows].map(([n, [white, black]]) => (
         <div className="move-row" key={n}><span className="move-number">{n}.</span>{white ?? <span>…</span>}{black ?? <span />}</div>
-      )) : <div className="moves-empty"><CursorRook size={110} /><p className="empty-moves">{t('moves.empty')}</p></div>}
+      )) : <div className="moves-empty">{showEmptyRook && <CursorRook size={110} />}<p className="empty-moves">{t('moves.empty')}</p></div>}
     </div>
   );
 }

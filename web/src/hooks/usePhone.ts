@@ -5,3 +5,6 @@ import { useMedia } from '../components/rail/useRail';
 export const PHONE_QUERY = '(max-width: 740px)';
 
 export const usePhone = () => useMedia(PHONE_QUERY);
+
+/** A rotated phone can exceed the normal phone breakpoint. */
+export const useWidePhone = () => useMedia('(pointer: coarse) and (min-aspect-ratio: 5/3) and (max-height: 520px)');

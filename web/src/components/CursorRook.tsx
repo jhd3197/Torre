@@ -50,7 +50,12 @@ export function bodyFor(dx: number, dy: number, size: number): BodyFrame {
   return dy < -size * 0.45 ? 'body-arms-up' : 'body-reach';
 }
 
-export function CursorRook({ size = 140, className = '' }: { size?: number; className?: string }) {
+export function CursorRook({ size = 140, className = '', frameSrc = src }: {
+  size?: number;
+  className?: string;
+  /** An offline player can supply embedded art instead of fetching individual frames. */
+  frameSrc?: (frame: RookFrame) => string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [look, setLook] = useState({ x: 0, y: 0, tilt: 0, body: 'body' as BodyFrame });
   const [reaction, setReaction] = useState<ReactionFrame | null>(null);
@@ -130,7 +135,7 @@ export function CursorRook({ size = 140, className = '' }: { size?: number; clas
     window.addEventListener('pointermove', onMove);
     document.documentElement.addEventListener('pointerleave', onLeave);
     // Load every frame up front, so a reaction never flashes an empty box.
-    FRAMES.forEach(name => { const image = new Image(); image.src = src(name); });
+    FRAMES.forEach(name => { const image = new Image(); image.src = frameSrc(name); });
     return () => {
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
@@ -139,7 +144,7 @@ export function CursorRook({ size = 140, className = '' }: { size?: number; clas
       pending.forEach(window.clearTimeout);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [frameSrc]);
 
   const shown: RookFrame = reaction ?? (hovered ? 'tickled' : fidget ?? look.body);
   const face = !hasFace(shown);
@@ -152,7 +157,7 @@ export function CursorRook({ size = 140, className = '' }: { size?: number; clas
       onPointerUp={() => {
         timers.current.push(window.setTimeout(() => setReaction(current => current === 'boop' ? null : current), 350));
       }}>
-      <img src={src(shown)} alt="" width={size} height={size} draggable={false} />
+      <img src={frameSrc(shown)} alt="" width={size} height={size} draggable={false} />
       {face && (
         <svg viewBox={`0 0 ${VIEW} ${VIEW}`} width={size} height={size}>
           <g className="cursor-rook-eyes" style={{ transform: `translate(${look.x}px, ${look.y}px)` }}>

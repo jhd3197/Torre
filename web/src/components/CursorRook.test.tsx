@@ -26,6 +26,17 @@ describe('the rook that watches the cursor', () => {
     expect(bodyFor(0, -120, 150)).toBe('body-arms-up');
   });
 
+  test('an offline board can supply both the watching body and reaction frames', () => {
+    const { container } = render(<CursorRook frameSrc={name => 'embedded/' + name} />);
+    const rook = container.querySelector('.cursor-rook')!;
+    const frame = () => rook.querySelector('img')!.getAttribute('src');
+    expect(frame()).toBe('embedded/body');
+    fireEvent.pointerEnter(rook);
+    expect(frame()).toBe('embedded/tickled');
+    fireEvent.pointerDown(rook);
+    expect(frame()).toBe('embedded/boop');
+  });
+
   test('hovering tickles it, a click boops it, and its own eyes show only on the faceless body', () => {
     const { container } = render(<CursorRook size={120} />);
     const rook = container.querySelector('.cursor-rook')!;
