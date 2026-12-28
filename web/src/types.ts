@@ -466,6 +466,24 @@ export interface PuzzleAttempt {
   score?: number; time_bonus?: number;
   /** Awards this attempt unlocked or raised a tier. */
   improved?: { id: string; title: string; tier: string }[];
+  /** XP this attempt earned, and whether it finished the player's set of today's puzzles. */
+  xp?: number; set_done?: boolean;
+}
+/** Why a puzzle is in today's set: everybody's puzzle of the day, one missed before, one from an own game, or a new one. */
+export type TodayKind = 'day' | 'again' | 'mine' | 'new';
+/** Solved on the first try without help, solved with a slip or a hint, or missed. */
+export type TodayResult = 'clean' | 'solved' | 'missed';
+/** GET /api/puzzles/today: the day's set for this player (daily_set.py). POST starts another one. */
+export interface TodaySet {
+  day: string;
+  /** The site's number for its puzzle of the day, when it sent one. */
+  number: number | null;
+  /** 1 for the day's first set, 2 for the one after it. */
+  set: number;
+  steps: { id: string; kind: TodayKind; result: TodayResult | null }[];
+  done: number; clean: number; rating: number;
+  /** What this set has moved the rating by, and the XP it has paid. */
+  gain: number; xp: number;
 }
 export interface PuzzleCatalog {
   review_id?: string | null;
@@ -479,6 +497,8 @@ export interface PuzzleCatalog {
   runs?: Record<PuzzleRunMode, { best: number; played: number }>;
   /** Rating change from rated attempts in the last seven days. */
   week?: number;
+  /** How far today's set is; set 0 means it was not opened yet. */
+  today?: { done: number; total: number; set: number };
   /** Mean seconds of the recent solves; null before any timed solve. */
   avg_seconds?: number | null;
 }

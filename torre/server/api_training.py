@@ -7,6 +7,7 @@ from pathlib import Path
 from torre.learning import achievements
 from torre.server import appdata
 from torre.coaching import coach_lessons
+from torre.learning import daily_set
 from torre.learning import drills
 from torre.learning import endgames
 from torre.analysis import engine_service
@@ -16,6 +17,7 @@ from torre.learning import openings
 from torre.learning import packs
 from torre.learning import puzzles
 from torre.learning import story
+from torre.learning import story_check
 from torre.learning import trainer
 from torre.analysis.board_view import position
 from torre.server.routes import MEDIA_TYPES, BadRequest, Conflict, NotFound, Response, Routes, Unavailable
@@ -163,7 +165,8 @@ def endgames_move(req):
 @ROUTES.get('/api/puzzles')
 def puzzles_catalog(req):
     with puzzles.LOCK:
-        return puzzles.catalog(puzzles.load_packs(), puzzles.load_state(appdata.DATA_DIR / 'puzzles.json'), req.lang)
+        packs, progress = puzzles.load_packs(), puzzles.load_state(appdata.DATA_DIR / 'puzzles.json')
+        return {**puzzles.catalog(packs, progress, req.lang), 'today': daily_set.summary(packs, progress, puzzles.now_utc())}
 
 
 @ROUTES.get('/api/puzzles/next')
@@ -180,6 +183,29 @@ def puzzles_next(req):
     except ValueError as exc:
         raise NotFound(str(exc)) from exc
     return {'id': found}
+
+
+@ROUTES.get('/api/puzzles/today')
+def puzzles_today(req):
+    return _todays_set(req)
+
+
+@ROUTES.post('/api/puzzles/today')
+def puzzles_another_set(req):  # today's set is done and the player wants more
+    return _todays_set(req, more=True)
+
+
+def _todays_set(req, more=False):
+    # torre.sh adds its own puzzle of the day, so the app and the public page show the same one.
+    number = req.arg('number')
+    with puzzles.LOCK:
+        state_path = appdata.DATA_DIR / 'puzzles.json'
+        progress = puzzles.load_state(state_path)
+        view, changed = daily_set.today(puzzles.load_packs(), progress, puzzles.now_utc(), first=req.arg('first'),
+                                        number=int(number) if number.isdecimal() and len(number) < 8 else None, more=more)
+        if changed:
+            puzzles.save_state(state_path, progress)
+    return view
 
 
 @ROUTES.get('/api/puzzles/(?P<rest>.*)')
@@ -215,34 +241,31 @@ def puzzles_attempt(req):
         progress = puzzles.load_state(state_path)
         result = puzzles.record(puzzles.load_packs(), progress, str(payload.get('id')), payload.get('misses', []),
                                 payload.get('hint'), payload.get('revealed'), payload.get('seconds'), puzzles.now_utc())
+        set_done = daily_set.finish(puzzles.load_packs(), progress, puzzles.now_utc())
         puzzles.save_state(state_path, progress)
-    if result['rated'] and result['result'] == 'solved':  # a first-attempt solve; partial solves count (puzzles.SOLVED_MIN)
-        appdata.award_profile_xp(story.XP_PER_PUZZLE)
-    return {**result, 'improved': achievements.improvements(before, appdata.award_counts(), req.lang)}
+    # A first-attempt solve pays (partial solves count, puzzles.SOLVED_MIN), and so does the last step of today's set.
+    xp = (story.XP_PER_PUZZLE if result['rated'] and result['result'] == 'solved' else 0) + (story.XP_PER_SET if set_done else 0)
+    if xp:
+        appdata.award_profile_xp(xp)
+    return {**result, 'xp': xp, 'set_done': set_done, 'improved': achievements.improvements(before, appdata.award_counts(), req.lang)}
 
 
 def _first_moves():
     loaded, _ = lessons.load_all()
     basics = [lesson for lesson in loaded.values() if lesson['category'] == 'basics']
     check = basics[:story.PLACEMENT_SIZE]
-    if len(check) != story.PLACEMENT_SIZE or not all(lessons.placement_exercise(l) for l in check):
+    if [lesson['slug'] for lesson in check] != list(story_check.TASKS):
         raise Unavailable('The Story check is unavailable.')
     return basics, check
 
 
 @ROUTES.get('/api/story/placement')
-def story_check(req):
-    # Unlike the library check, every run covers exactly the same skills. Nothing
+def story_positions(req):
+    # Every run asks for the same eight skills, each in a position made up for it. Nothing
     # writes to a generated lesson or reuses a previous run's best answers.
     _, check = _first_moves()
-    exercises = []
-    for lesson in check:
-        localized = lessons.localize(lesson, req.lang)
-        step = lessons.placement_exercise(localized)
-        # The normal lesson narration can give the solution away.
-        step.pop('narration', None)
-        exercises.append({'slug': localized['slug'], 'title': localized['title'], 'step': step})
-    return {'exercises': exercises}
+    return {'exercises': [{'slug': lesson['slug'], 'title': lessons.localize(lesson, req.lang)['title'],
+                           **story_check.exercise(lesson['slug'])} for lesson in check]}
 
 
 @ROUTES.post('/api/story/placement')

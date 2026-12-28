@@ -1,5 +1,5 @@
 // One puzzle being solved: the opponent's scripted replies, the solver's tries, hints and the solution reveal.
-// PuzzlesPage's Solver and the story gauntlet share it and keep only their own panels.
+// The puzzle screen (PuzzleStage) and the story gauntlet share it and keep only their own panels.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { judgeMove, playMove, usePosition } from './useChess';
 import { usePlanning } from './usePlanning';
@@ -85,6 +85,7 @@ export function usePuzzleSolver(puzzle: Puzzle, { onSolve, onMiss, endOnMiss = f
       const judged = puzzle.defense ? null : await judgeMove(puzzle.fen, played, uci, expected.uci).catch(() => null);
       if (judged?.verdict === 'good') {
         if (final) return accept({ uci, san: after.san }, true);
+        setWrong(null);
         setAlsoGood(after.san);
         return;
       }
@@ -110,6 +111,6 @@ export function usePuzzleSolver(puzzle: Puzzle, { onSolve, onMiss, endOnMiss = f
     line, played, misses, wrong, alsoGood, hinted, revealed, showHint, showMove, busy, finished,
     board, current, planning, solver, solverTurn, expected, elapsed,
     clean: finished && !misses.length && !hinted && !revealed,
-    onMove, hint, reveal, retry, clearWrong: () => setWrong(null),
+    onMove, hint, reveal, retry, clearWrong: () => { setWrong(null); setAlsoGood(null); },
   };
 }

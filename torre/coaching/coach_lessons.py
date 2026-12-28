@@ -305,7 +305,7 @@ def plan_session(data_dir, skill, day, ledger_row=None, used_moments=(), used_le
         picked.append(rng.choice(mine)['id'])
     pool = [p for p in _puzzle_pool(packs, skill) if p['id'] not in progress['puzzles'] and p['id'] not in picked]
     while len(picked) < PRACTICE and pool:
-        found = puzzles._near(pool, progress['rating'], rng)
+        found = puzzles.near(pool, progress['rating'], rng)
         if not found:
             break
         picked.append(found)

@@ -17,7 +17,7 @@
     "again": "Try again",
     "pass": "Practice this later",
     "level": "Story level · {{level}} · {{score}}/{{total}}",
-    "private": "Your level is private. You can replay the check or take any skipped lesson.",
+    "private": "Your level is private. You can take the check again with new positions, or go back to any lesson you skipped.",
     "starter": "Learning the pieces",
     "learning": "Spotting tactics",
     "ready": "Strong fundamentals",
@@ -28,7 +28,37 @@
     "next": "Recommended next lesson · {{title}}",
     "skip_one": "Skip 1 lesson",
     "skip_other": "Skip {{count}} lessons",
-    "known": "Skipped · Play anytime"
+    "known": "Skipped · Play anytime",
+    "tasks": {
+      "rook": "Your rook can make two captures. Only one of them is safe. Which?",
+      "bishop": "Your bishop can make two captures. Only one of them is safe. Which?",
+      "queen": "Your queen can make two captures. Only one of them is safe. Which?",
+      "knight": "Your knight can make two captures. Only one of them is safe. Which?",
+      "guarded": {
+        "hint": "Before you take, look for a black piece that could take back.",
+        "success": "Nothing was guarding {{take}}, so you won that piece for free. {{leave}} was guarded: Black would have taken back."
+      },
+      "king": {
+        "prompt": "Your king stands next to two black pieces. It can take only one of them. Which?",
+        "hint": "A king can never step onto a square that is under attack.",
+        "success": "Nothing was guarding {{take}}. {{leave}} was guarded, and a king can never step onto a square under attack."
+      },
+      "pawn": {
+        "prompt": "Your pawn can make two captures. Take the piece that is worth more.",
+        "hint": "Pawn 1, knight 3, bishop 3, rook 5, queen 9.",
+        "success": "The piece on {{take}} was worth more than the one on {{leave}}."
+      },
+      "mate": {
+        "prompt": "Give checkmate in one move.",
+        "hint": "Look for a check that leaves the king nowhere to go.",
+        "success": "Checkmate. The king is in check and has no way out."
+      },
+      "stalemate": {
+        "prompt": "Give checkmate in one move. Careful: some queen moves end in a draw.",
+        "hint": "If Black has no move and is not in check, it is stalemate, a draw. Give check.",
+        "success": "Checkmate. With no move and no check, Black would have been in stalemate, and the game would have been a draw."
+      }
+    }
   },
   "chapter": {
     "lockedLabel": "Chapter {{number}}, locked",

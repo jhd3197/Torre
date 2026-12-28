@@ -331,8 +331,8 @@ class ServerTests(unittest.TestCase):
         slugs = [e["slug"] for e in exercises]
         self.assertEqual(slugs, ["the-rook", "the-bishop", "the-queen", "the-knight", "the-king",
                                  "the-pawn", "check-and-checkmate", "stalemate"])
-        self.assertTrue(all(e["step"]["kind"] == "play" and "narration" not in e["step"] for e in exercises))
-        self.assertEqual(len(exercises[-1]["step"]["moves"]), 3)  # mate in two
+        self.assertTrue(all(e["step"]["kind"] == "play" and len(e["step"]["moves"]) == 1 for e in exercises))
+        self.assertEqual([e["task"] for e in exercises], ["rook", "bishop", "queen", "knight", "king", "pawn", "mate", "stalemate"])
         self.assertTrue(exercises[-1]["step"]["mate"])
 
         # A finished lesson and one in progress must both survive the check.
@@ -361,8 +361,10 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(bishop["stars"], 0)
         self.assertEqual(self.get("/api/profile")["xp"], profile["xp"])
 
-        # A subsequent clean check sees all eight again and offers only missing lessons.
-        self.assertEqual(self.get(check)["exercises"], exercises)
+        # The next check asks for all eight again, in new positions, and offers only missing lessons.
+        again = self.get(check)["exercises"]
+        self.assertEqual([e["slug"] for e in again], slugs)
+        self.assertLess(sum(a["step"]["fen"] == b["step"]["fen"] for a, b in zip(again, exercises)), 3)
         second = self.post(check, {"results": solved})
         self.assertEqual(second["eligible"], ["the-knight"])
         self.assertEqual(second["next"], "Castling")

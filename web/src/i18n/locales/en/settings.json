@@ -31,6 +31,8 @@
     "signOut": "Sign out",
     "emails": "Emails",
     "emailWords": "email notifications unsubscribe",
+    "daily": "Puzzle of the day",
+    "dailyNote": "A new puzzle every morning, with yesterday’s answer and your practice so far.",
     "reminders": "Practice reminders",
     "remindersNote": "When your streak is about to end, or you’ve been away for a few days.",
     "weekly": "Weekly recap",

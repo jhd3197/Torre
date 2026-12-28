@@ -112,8 +112,16 @@ export function LessonHeader({ lesson, index, reached, onNavigate, tools }: {
   );
 }
 
-export interface FooterAction { label: string; onClick?: () => void; disabled?: boolean; to?: string }
-export interface FooterHint { label: string; used: number; total: number; onClick: () => void; disabled?: boolean }
+export interface FooterAction {
+  label: string; onClick?: () => void; disabled?: boolean; to?: string;
+  /** For a button that shows or hides a part of the page: whether it is open, and that part's id. */
+  expanded?: boolean; controls?: string;
+}
+export interface FooterHint {
+  label: string; used: number; total: number; onClick: () => void; disabled?: boolean;
+  /** The word on the button, when the next press gives more than a hint. */
+  word?: string;
+}
 export type Tone = 'neutral' | 'correct' | 'wrong';
 
 /** Enter runs the primary action and H asks for a hint, unless focus is on another control. */
@@ -164,7 +172,7 @@ export function LessonFooter({ tone = 'neutral', primary, secondary = [], hint }
             <span className="hint-word">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"
                 strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z" /></svg>
-              {t('footer.hint')}
+              {hint.word ?? t('footer.hint')}
             </span>
             <span className="hint-pips" aria-hidden="true">
               {Array.from({ length: hint.total }, (_, i) => <i key={i} className={i < hint.used ? 'on' : ''} />)}
@@ -174,7 +182,8 @@ export function LessonFooter({ tone = 'neutral', primary, secondary = [], hint }
         )}
         {secondary.map(action => action.to
           ? <Link key={action.label} className="lesson-soft-button" to={action.to}>{action.label}</Link>
-          : <button key={action.label} type="button" className="lesson-soft-button" disabled={action.disabled} onClick={action.onClick}>{action.label}</button>)}
+          : <button key={action.label} type="button" className="lesson-soft-button" disabled={action.disabled}
+              aria-expanded={action.expanded} aria-controls={action.controls} onClick={action.onClick}>{action.label}</button>)}
         <span className="lesson-footer-gap" />
         {primary && (primary.to
           ? <Link className="lesson-go verdict-primary" to={primary.to}>{primaryBody}</Link>

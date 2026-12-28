@@ -6,6 +6,32 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Play eight puzzles picked for you every day.** Today's puzzles has the puzzle of the day, up to two you
+  missed before, one from your own games when there is one, and new ones that start easy for you and get
+  harder. A bar fills up for each, and the end shows how many you solved on the first try and what you
+  earned. If eight are not enough, play eight more, as often as you like. Start them from Home or Puzzles.
+  On torre.sh the puzzle of the day is the one from the website, and solving it here keeps that streak too.
+- **Get a puzzle every morning by email on torre.sh.** The board plays your opponent's last move, you tap
+  the piece you would move, and that puzzle opens with it. The next morning brings the answer. It only
+  comes if you ask for it, at the end of today's puzzles or under Account in Settings.
+
+### Changed
+
+- **A puzzle fits on one screen.** On phones, on tablets and in small windows, the board, what Rooky says
+  and the next button stay in view, so you no longer scroll to see how it went. The solution, the themes
+  and the original game are one tap away, under Details.
+- **Check my level has new positions every time.** The eight tasks are set up on the spot, so you can take the
+  check again without knowing the answers already.
+
+### Fixed
+
+- **A puzzle that does not load can be asked for again.** When the connection drops, use Try again. Before,
+  the only way on was to leave the page.
+- **Typing a move no longer zooms the page on an iPhone.** The box for typed moves has larger letters on phones
+  and tablets, and is easier to tap.
+
 ## 0.6.6 - 2026-12-28
 
 ### Added

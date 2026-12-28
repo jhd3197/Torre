@@ -31,6 +31,8 @@
     "signOut": "Cerrar sesión",
     "emails": "Correos",
     "emailWords": "correo email notificaciones avisos darse de baja",
+    "daily": "Problema del día",
+    "dailyNote": "Un problema nuevo cada mañana, con la solución del anterior y tu práctica hasta ahora.",
     "reminders": "Recordatorios de práctica",
     "remindersNote": "Cuando tu racha está por terminar o llevas unos días sin jugar.",
     "weekly": "Resumen semanal",

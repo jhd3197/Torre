@@ -9,6 +9,14 @@
   margin: 18px 0;
   font-size: $fs-md;
   color: $sage-600;
+  .text-button {
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: inherit;
+    font-weight: 800;
+    color: $pine-deep;
+    text-decoration: underline;
+  }
 }
 .puzzles-empty code {
   font: #{$fs-sm} $font-mono;
@@ -63,6 +71,58 @@
   border-radius: $radius;
   background: $white;
   box-shadow: 0 3px 0 $lobby-line;
+}
+
+// Today's puzzles: the first thing on the page, in the colours of the screen it opens.
+.puzzle-today {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 26px;
+  border-radius: 24px;
+  background: $lesson-banner;
+  color: $ivory;
+  @include press(4px, $pine-deep);
+  @include focus-ring;
+  &:hover {
+    color: $ivory;
+  }
+  .mascot {
+    flex: none;
+    height: auto;
+  }
+}
+.puzzle-today-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  strong {
+    font-size: $fs-4xl;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  small {
+    font-size: $fs-md;
+    font-weight: 700;
+    color: $sage-light;
+  }
+}
+.puzzle-today .today-bars {
+  margin-top: 8px;
+}
+.puzzle-today-go {
+  flex: none;
+  min-width: 132px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: $sunlight;
+  color: $pine-deep;
+  font-size: $fs-lg;
+  font-weight: 900;
+  text-align: center;
 }
 
 .puzzle-top {
@@ -210,12 +270,10 @@
     font-weight: 900;
   }
   small {
-    overflow: hidden;
     font-size: $fs-xs;
     font-weight: 700;
+    line-height: 1.3;
     color: $lobby-muted;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   &:hover {
     background: $lobby-selected;
@@ -531,6 +589,20 @@
   .puzzles-overview .puzzles-title {
     font-size: $fs-7xl;
   }
+  .puzzle-today {
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    padding: 16px 18px;
+    .mascot {
+      width: 64px;
+    }
+  }
+  .puzzle-today-text strong {
+    font-size: $fs-3xl;
+  }
+  .puzzle-today-go {
+    flex: 1 1 100%;
+  }
   .puzzle-rating-card {
     padding: 16px 18px;
   }
@@ -563,43 +635,387 @@
 
 // ── Solving ─────────────────────────────────────────────────────────────────
 
-.puzzle-header-rating {
-  margin-left: auto;
-}
-.puzzle-rating-change {
-  margin: 8px 0 0;
-  font-size: $fs-md;
-}
-.puzzle-rating-change .puzzle-delta {
-  margin-left: 6px;
-}
 .puzzle-info {
   margin: 0;
   font-size: $fs-sm;
-  color: $sage-600;
-}
-.puzzle-info a {
-  text-decoration: underline;
-  text-decoration-color: $sage-300;
-  text-underline-offset: 3px;
-}
-
-@include down(md) {
-  .puzzle-header-rating {
-    margin-left: 0;
+  color: $lesson-faint;
+  a {
+    text-decoration: underline;
+    text-decoration-color: $sage-300;
+    text-underline-offset: 3px;
   }
 }
 
-/* After the puzzle: the solution, step by step. */
-.puzzle-solution {
-  margin: 12px 0;
+// One puzzle on one screen, in the lesson's frame (_lesson-screen.scss). The board is as big as it can be
+// with the rest in view, and never changes size while Rooky talks. Beside Rooky its size follows from the
+// screen's height, less --puzzle-bars: the header, the footer and the gaps. --puzzle-typing is the box for typed
+// moves, when Settings has it on. Its room stays once it is gone, so the end of a puzzle moves nothing.
+.puzzle-screen {
+  --puzzle-bars: 230px;
+  --puzzle-typing: 0px;
+  &.typing {
+    --puzzle-typing: 52px;
+  }
+  .puzzles-empty {
+    margin: auto;
+    padding: 24px;
+    text-align: center;
+  }
+  .lesson-board {
+    width: min(100%, calc(100dvh - var(--puzzle-bars) - var(--puzzle-typing)), 640px);
+  }
+  // "Not a legal move" stays beside the box: under it there is no room.
+  .move-entry {
+    flex-wrap: nowrap;
+    input {
+      flex-basis: 110px;
+      min-width: 0;
+    }
+  }
+  .lesson-bars {
+    > .solved {
+      background: $sunlight;
+    }
+    > .missed {
+      background: $lesson-bad-line;
+    }
+    > .current {
+      background: $ivory;
+    }
+  }
+  .bubble-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .puzzle-delta {
+      letter-spacing: 0;
+    }
+  }
+  .puzzle-delta {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: $white;
+    font: 900 #{$fs-md} $font-sans;
+    font-variant-numeric: tabular-nums;
+    color: $lesson-faint;
+    &.up {
+      color: $lesson-good-ink;
+    }
+    &.down {
+      color: $lesson-bad-ink;
+    }
+  }
 }
-.puzzle-solution .lesson-line button[aria-current="step"] {
-  font-weight: 800;
+.puzzle-revisit {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
+// The right end of the header: the rating, or a run's clock and score.
+.puzzle-top-stat {
+  flex: none;
+  font: 900 #{$fs-md} $font-sans;
+  font-variant-numeric: tabular-nums;
+  color: $ivory;
+}
+.puzzle-top-clock {
+  font-size: $fs-2xl;
+}
+.puzzle-top-best {
+  flex: none;
+  font-size: $fs-sm;
+  font-weight: 700;
+  color: $sage-light;
+}
+
+.puzzle-blind-toggle {
+  align-self: flex-start;
+  min-height: 44px;
+  color: $pine-deep;
+}
+
+// The day's steps beside the board. A dot tells how one went before its word does.
+.puzzle-screen .outline-aside {
+  li {
+    padding: 8px 14px;
+  }
+  .outline-section {
+    color: $lesson-faint;
+  }
+  li.solved .outline-dot {
+    border-color: $rail-ring;
+    background: $sunlight;
+    color: $lesson-ink;
+  }
+  li.missed .outline-dot {
+    border-color: $lesson-bad-ink;
+    background: $lesson-bad-ink;
+  }
+}
+
+// What there is to look back at: the line, move by move, and what the try was worth.
+.puzzle-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  .text-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $pine-deep;
+  }
+  .lesson-actions .text-button {
+    font-size: $fs-sm;
+  }
+}
 .puzzle-solution {
-  &:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-  .text-button { min-height: 44px; }
+  padding: 12px 16px 4px;
+  border-radius: 18px;
+  border: 1.5px solid $line;
+  background: $white;
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+  .lesson-line button[aria-current="step"] {
+    font-weight: 800;
+    text-decoration: underline;
+  }
+  // A long line of moves wraps. A mouse needs less room between its rows than a thumb.
+  @media (hover: hover) and (pointer: fine) {
+    .lesson-line {
+      row-gap: 0;
+      button {
+        min-height: 30px;
+      }
+    }
+  }
+}
+
+// The end of a set or a run.
+.puzzle-done {
+  .mascot {
+    height: auto;
+  }
+  h2 {
+    max-width: 640px;
+    text-wrap: balance;
+  }
+}
+.puzzle-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  min-height: 54px;
+  margin: 0;
+  font-size: $fs-sm;
+  color: $pine;
+}
+.puzzle-streak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+// With Rooky under it the board takes the room that is left, up to $most. $talk is kept for Rooky, so one line
+// from him or three leave the board where it is.
+@mixin board-fills($most, $talk) {
+  .lesson-board {
+    flex: 1 1 0;
+    align-self: stretch;
+    width: auto;
+    min-height: 190px;
+    max-height: calc($most + 6px + var(--puzzle-typing));
+    container-type: size;
+    .board-wrap {
+      width: min(100cqw, 100cqh - 6px - var(--puzzle-typing));
+      margin: 0 auto;
+    }
+  }
+  .coach-row {
+    min-height: $talk;
+  }
+}
+
+// Beside the board there is room for the details, always open. On a phone, a tablet held upright and a screen
+// that is not tall there is not: a button puts them in Rooky's place, so nothing ever scrolls.
+.puzzle-screen .lesson-soft-button[aria-controls="puzzle-details"] {
+  display: none;
+}
+@media (max-width: $bp-md), (orientation: portrait), (max-height: 600px) {
+  .puzzle-screen {
+    .lesson-soft-button[aria-controls="puzzle-details"] {
+      display: inline-flex;
+    }
+    .puzzle-details {
+      display: none;
+    }
+    .lesson-stage:has(.show-details) {
+      .coach-row {
+        display: none;
+      }
+      .puzzle-details {
+        display: flex;
+      }
+    }
+    // Blindfold is switched on in Settings here. Once it is on, the way out of it stays.
+    .lesson-stage:not(.blindfold) .puzzle-blind-toggle,
+    .puzzle-run-rules,
+    .lesson-in-this {
+      display: none;
+    }
+  }
+}
+// The list of the day's steps needs a taller screen than the rest.
+@media (max-height: 760px) {
+  .puzzle-screen .lesson-in-this {
+    display: none;
+  }
+}
+// A tablet held upright: Rooky under the board and as wide as it.
+@media (min-width: $bp-md + 1px) and (orientation: portrait) {
+  .puzzle-screen {
+    @include board-fills(640px, 96px);
+    .lesson-stage {
+      flex-flow: column nowrap;
+      align-items: center;
+    }
+    .lesson-aside {
+      flex: none;
+      width: min(100%, 640px);
+      max-width: none;
+    }
+  }
+}
+// A phone on its side: the bars get out of the way.
+@media (max-height: 600px) {
+  .puzzle-screen {
+    --puzzle-bars: 146px;
+    .lesson-top,
+    .lesson-footer-inner {
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+    .lesson-stage {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .lesson-board {
+      min-width: 0;
+    }
+  }
+}
+// On a small board the letters and numbers would sit under the pieces.
+@media (max-height: 480px) {
+  .puzzle-screen .coordinate {
+    display: none;
+  }
+}
+@container (max-height: 300px) {
+  .puzzle-screen .lesson-stage:not(.blindfold) .coordinate {
+    display: none;
+  }
+}
+
+@include down(md) {
+  .puzzle-screen {
+    @include board-fills(calc(100vw - 16px), 108px);
+    .lesson-top {
+      justify-content: space-between;
+      padding: 8px 14px;
+    }
+    .lesson-stage {
+      gap: 10px;
+      padding: 4px 0 10px;
+    }
+    .lesson-footer-inner {
+      flex-wrap: nowrap;
+      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+    }
+    .lesson-soft-button {
+      flex: none;
+      min-height: 54px;
+    }
+    .lesson-go {
+      flex: 1 1 0;
+    }
+    .lesson-stage.blindfold .coach-row {
+      min-height: 65px;
+    }
+    .puzzle-details {
+      gap: 4px;
+    }
+    // What the player did a moment ago needs no telling here. It is on the list of recent puzzles.
+    .puzzle-told {
+      display: none;
+    }
+    // The moves and the two ways through them share their lines.
+    .puzzle-solution {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 12px;
+      padding: 2px 12px;
+      > strong {
+        display: none;
+      }
+      .lesson-line {
+        display: contents;
+        button {
+          min-height: 40px;
+        }
+      }
+      .lesson-actions {
+        margin-left: auto;
+      }
+    }
+    .puzzle-done {
+      padding: 12px 20px;
+    }
+  }
+  .puzzle-top-best {
+    display: none;
+  }
+}
+// A small phone on its side: the board on the left, as tall as the screen allows, and Rooky beside it.
+@media (max-width: $bp-md) and (orientation: landscape) and (max-height: 480px) {
+  .puzzle-screen {
+    --puzzle-bars: 142px;
+    .lesson-top {
+      padding: 5px 14px;
+    }
+    .lesson-stage {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 0;
+      padding: 8px 6px;
+    }
+    .lesson-board {
+      flex: none;
+      align-self: flex-start;
+      width: calc(100dvh - var(--puzzle-bars) - var(--puzzle-typing) + 16px);
+      min-height: 0;
+      max-height: none;
+      container-type: normal;
+      .board-wrap {
+        width: 100%;
+      }
+    }
+    .coach-row {
+      min-height: 0;
+    }
+    .lesson-aside {
+      display: flex;
+      flex: 1 1 0;
+      gap: 8px;
+      min-width: 0;
+      max-width: none;
+    }
+    .lesson-footer-inner {
+      padding: 5px 14px calc(5px + env(safe-area-inset-bottom));
+    }
+  }
 }

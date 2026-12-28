@@ -17,7 +17,7 @@
   "again": "Erneut versuchen",
   "pass": "Später üben",
   "level": "Deine Stufe in der Geschichte · {{level}} · {{score}}/{{total}}",
-  "private": "Nur du siehst deine Stufe. Du kannst den Test wiederholen und übersprungene Lektionen jederzeit nachholen.",
+  "private": "Nur du siehst deine Stufe. Du kannst den Test mit neuen Stellungen wiederholen und übersprungene Lektionen jederzeit nachholen.",
   "starter": "Figuren kennenlernen",
   "learning": "Taktische Motive erkennen",
   "ready": "Sichere Grundlagen",
@@ -28,7 +28,37 @@
   "next": "Empfohlene nächste Lektion · {{title}}",
   "skip_one": "1 Lektion überspringen",
   "skip_other": "{{count}} Lektionen überspringen",
-  "known": "Übersprungen · jederzeit spielbar"
+  "known": "Übersprungen · jederzeit spielbar",
+  "tasks": {
+   "rook": "Dein Turm kann auf zwei Feldern schlagen. Nur eines davon ist sicher. Welches?",
+   "bishop": "Dein Läufer kann auf zwei Feldern schlagen. Nur eines davon ist sicher. Welches?",
+   "queen": "Deine Dame kann auf zwei Feldern schlagen. Nur eines davon ist sicher. Welches?",
+   "knight": "Dein Springer kann auf zwei Feldern schlagen. Nur eines davon ist sicher. Welches?",
+   "guarded": {
+    "hint": "Achte vor dem Schlagen darauf, ob eine schwarze Figur zurückschlagen könnte.",
+    "success": "{{take}} war ungedeckt, also bekommst du die Figur umsonst. {{leave}} war gedeckt: Dort hätte Schwarz zurückgeschlagen."
+   },
+   "king": {
+    "prompt": "Dein König steht neben zwei schwarzen Figuren. Nur eine davon darf er schlagen. Welche?",
+    "hint": "Ein König darf nie auf ein angegriffenes Feld ziehen.",
+    "success": "{{take}} war ungedeckt. {{leave}} war gedeckt, und ein König darf nie auf ein angegriffenes Feld ziehen."
+   },
+   "pawn": {
+    "prompt": "Dein Bauer kann auf zwei Feldern schlagen. Nimm die Figur, die mehr wert ist.",
+    "hint": "Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9.",
+    "success": "Die Figur auf {{take}} war mehr wert als die auf {{leave}}."
+   },
+   "mate": {
+    "prompt": "Setze in einem Zug matt.",
+    "hint": "Suche ein Schach, nach dem der König nirgendwohin mehr ziehen kann.",
+    "success": "Schachmatt. Der König steht im Schach und hat keinen Ausweg."
+   },
+   "stalemate": {
+    "prompt": "Setze in einem Zug matt. Vorsicht: Manche Damenzüge enden remis.",
+    "hint": "Hat Schwarz keinen Zug und steht nicht im Schach, ist es patt, also remis. Gib Schach.",
+    "success": "Schachmatt. Ohne Zug und ohne Schach wäre Schwarz patt gewesen, und die Partie wäre remis ausgegangen."
+   }
+  }
  },
  "chapter": {
   "lockedLabel": "Kapitel {{number}}, gesperrt",
