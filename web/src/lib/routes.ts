@@ -12,6 +12,7 @@
 //   /train/mistakes/:id    walk through one analyzed game, finding better moves at your errors
 //   /train/guess/:master/:game  guess a legend's moves in one of their games
 //   /puzzles/:theme/:id    puzzles by theme (or mixed, missed); /puzzles is the overview
+//   /puzzles/today         the day's set of eight, picked for this player
 //   /insights/:section     overview, openings, learn, blunders
 //   /arena                 two players (engines, Maia models, legends) fight a match; /engines/arena redirects
 //   /arena/:match/:game   replay one game of a match
@@ -34,6 +35,7 @@ export const lessonPath = (slug?: string, step?: number) =>
 
 export const endgamePath = (id?: string) => (id ? `/endgames/${encodeURIComponent(id)}` : '/endgames');
 
+export const PUZZLE_TODAY = 'today';
 export const PUZZLE_MIXED = 'mixed';
 export const PUZZLE_MISSED = 'missed';
 export const PUZZLE_WEAK = 'weak';

@@ -99,7 +99,8 @@
   "ready": {
    "lesson": "Vamos à lição de hoje?",
    "gauntlet": "Vamos ao desafio?",
-   "boss": "Vamos encarar o chefe?"
+   "boss": "Vamos encarar o chefe?",
+   "puzzles": "Vamos aos problemas de hoje?"
   },
   "continue": "Continuar a partida",
   "versus": "contra {{name}} · lance {{move}}",

@@ -7,11 +7,13 @@ import { DevBadge } from '../../components/DevBadge';
 import { initials, useHostedAccount } from '../../hooks/useHostedAccount';
 import { language } from '../../i18n';
 import { api } from '../../lib/api';
+import { mailChoice } from '../../lib/dailyMail';
 import { countsBlocked, shareCounts, sharesCounts } from '../../lib/playCounts';
 import { useToast } from '../../state/AppData';
 import { anchorId, Row, Subheading, Switch } from './controls';
 
-interface Emails { reminders: boolean; weekly: boolean }
+/** `daily` is there once the gateway sends the puzzle of the day. */
+interface Emails { daily?: boolean; reminders: boolean; weekly: boolean }
 interface Listing { joined: boolean; alias: string | null; tag: string | null }
 
 /** Choices the server keeps. Each switch moves at once and saves on its own, or moves back. */
@@ -29,12 +31,12 @@ function useSaved<T extends object>(path: string, wanted = true) {
     return () => controller.abort();
   }, [path, wanted, attempt]);
 
-  async function change(choice: Partial<T>) {
+  async function change(choice: Partial<T>, sent: object = choice) {
     const before = saved;
     setBusy(true);
     setSaved(old => old && { ...old, ...choice });
     try {
-      setSaved(await api<T>(path, choice));
+      setSaved(await api<T>(path, sent));
     } catch {
       setSaved(before);
       toast(t('account.unsaved'));
@@ -92,10 +94,10 @@ export function AccountSection() {
 
       {account.emails && <>
         <Subheading>{t('account.emails')}</Subheading>
-        {emails.failed ? <Retry onRetry={emails.retry} /> : (['reminders', 'weekly'] as const).map(key => (
+        {emails.failed ? <Retry onRetry={emails.retry} /> : (['daily', 'reminders', 'weekly'] as const).filter(key => key !== 'daily' || emails.saved?.daily !== undefined).map(key => (
           <Switch key={key} id={anchorId(`account.${key}`)} label={t(`account.${key}`)} note={t(`account.${key}Note`)} keepNote
             checked={emails.saved?.[key] ?? false} disabled={!emails.saved || emails.busy}
-            onChange={on => void emails.change({ [key]: on })} />
+            onChange={on => void emails.change({ [key]: on }, mailChoice(key, on))} />
         ))}
       </>}
 

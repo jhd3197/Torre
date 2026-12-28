@@ -17,7 +17,7 @@
   "again": "Tentar de novo",
   "pass": "Praticar mais tarde",
   "level": "Nível da História · {{level}} · {{score}}/{{total}}",
-  "private": "Seu nível é privado. Você pode refazer o teste ou voltar às lições que pulou.",
+  "private": "Seu nível é privado. Você pode refazer o teste com posições novas ou voltar às lições que pulou.",
   "starter": "Conhecendo as peças",
   "learning": "Descobrindo táticas",
   "ready": "Base sólida",
@@ -28,7 +28,37 @@
   "next": "Próxima lição sugerida · {{title}}",
   "skip_one": "Pular 1 lição",
   "skip_other": "Pular {{count}} lições",
-  "known": "Pulada · Disponível"
+  "known": "Pulada · Disponível",
+  "tasks": {
+   "rook": "Sua torre pode fazer duas capturas. Só uma delas é segura. Qual?",
+   "bishop": "Seu bispo pode fazer duas capturas. Só uma delas é segura. Qual?",
+   "queen": "Sua dama pode fazer duas capturas. Só uma delas é segura. Qual?",
+   "knight": "Seu cavalo pode fazer duas capturas. Só uma delas é segura. Qual?",
+   "guarded": {
+    "hint": "Antes de capturar, procure uma peça preta que possa recapturar.",
+    "success": "Nada defendia {{take}}, então você ganhou essa peça de graça. A casa {{leave}} estava defendida: as pretas teriam recapturado."
+   },
+   "king": {
+    "prompt": "Seu rei está ao lado de duas peças pretas. Ele só pode capturar uma delas. Qual?",
+    "hint": "Um rei nunca pode entrar em uma casa atacada.",
+    "success": "Nada defendia {{take}}. A casa {{leave}} estava defendida, e um rei nunca pode entrar em uma casa atacada."
+   },
+   "pawn": {
+    "prompt": "Seu peão pode fazer duas capturas. Tome a peça que vale mais.",
+    "hint": "Peão 1, cavalo 3, bispo 3, torre 5, dama 9.",
+    "success": "A peça em {{take}} valia mais que a peça em {{leave}}."
+   },
+   "mate": {
+    "prompt": "Dê xeque-mate em um lance.",
+    "hint": "Procure um xeque que deixe o rei sem nenhuma casa para ir.",
+    "success": "Xeque-mate. O rei está em xeque e não tem saída."
+   },
+   "stalemate": {
+    "prompt": "Dê xeque-mate em um lance. Cuidado: alguns lances da dama terminam em empate.",
+    "hint": "Se as pretas não têm lances e não estão em xeque, é afogamento: empate. Dê xeque.",
+    "success": "Xeque-mate. Sem lances e sem xeque, as pretas teriam ficado afogadas e a partida terminaria em empate."
+   }
+  }
  },
  "chapter": {
   "lockedLabel": "Capítulo {{number}}, bloqueado",

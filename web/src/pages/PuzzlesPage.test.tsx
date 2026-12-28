@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { boardAfter, fakeServer, renderAt, START, playMove } from '../test/harness';
 import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleTheme } from '../types';
 import voice from '../i18n/locales/en/voice.json';
-import { cleanMoment, piecesInWords } from './PuzzlesPage';
+import { cleanMoment, piecesInWords } from '../components/puzzles/words';
 import { puzzleAutoNext, puzzleHelp, showRatings } from '../lib/settings';
 import { PUZZLE_ART } from '../lib/art';
 
@@ -167,7 +167,7 @@ describe('Puzzles', () => {
     await move('d7', 'd5');
     expect(await screen.findByText(/is not it/)).toBeInTheDocument();
     await move('e7', 'e5');
-    expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('Nf3', { selector: '.bubble-text strong' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
 
@@ -210,7 +210,7 @@ describe('Puzzles', () => {
     renderAt('/puzzles/fork/abc12');
     await shows('White pawn on e4');
     await move('e7', 'e5');
-    expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('Nf3', { selector: '.bubble-text strong' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
     expect(await screen.findByText('Solved')).toBeInTheDocument();
@@ -218,11 +218,13 @@ describe('Puzzles', () => {
     expect(screen.getByText('Your rating 1498')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Hint' }, { timeout: 3000 }));
-    expect(screen.getByText(/circled piece/)).toBeInTheDocument();
     await shows('White pawn on e4');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Hint' })).toBeEnabled()); // once the opponent has moved
+    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    expect(screen.getByText(/circled piece/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show the solution' })).toBeEnabled(); // the next press gives it away
     await move('e7', 'e5');
-    expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('Nf3', { selector: '.bubble-text strong' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
     expect(await screen.findByText('Solved with help')).toBeInTheDocument();
@@ -237,16 +239,26 @@ describe('Puzzles', () => {
     serve();
     const { location } = renderAt('/puzzles/fork/abc12');
     await shows('White pawn on e4');
-    expect(screen.getByRole('button', { name: 'Hint' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Show the solution/ })).not.toBeInTheDocument();
     await move('e7', 'e5');
-    expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('Nf3', { selector: '.bubble-text strong' }, { timeout: 3000 })).toBeInTheDocument();
     await shows('White knight on f3');
     await move('b8', 'c6');
     expect(await screen.findByText('Solved')).toBeInTheDocument();
     expect(screen.queryByText('+9')).not.toBeInTheDocument();
     expect(screen.queryByText(/Your rating/)).not.toBeInTheDocument();
     await waitFor(() => expect(location().pathname).toBe('/puzzles/fork/zzz99'), { timeout: 4000 });
+  });
+
+  test('with only hints allowed in Settings, the solution is never offered', async () => {
+    puzzleHelp.set('hint');
+    serve();
+    renderAt('/puzzles/fork/abc12');
+    await shows('White pawn on e4');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Hint' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    expect(screen.getByText(/circled piece/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hint' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Show the solution' })).not.toBeInTheDocument();
   });
 
   test('the coach acknowledges a recovered solve after a wrong try', async () => {
@@ -340,7 +352,7 @@ describe('Puzzles', () => {
     expect(screen.getByText('Score 0')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'End run' }));
-    expect(await screen.findByRole('heading', { name: 'Time’s up' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Storm over' })).toBeInTheDocument();
     await waitFor(() => expect(server.calls.find(c => c.path === 'api/puzzles/run')?.body).toEqual({ mode: 'storm', score: 0 }));
     expect(server.calls.some(c => c.path === 'api/puzzles/attempt')).toBe(false);
   });
@@ -358,7 +370,7 @@ describe('Puzzles', () => {
     expect(square('e4')).toHaveClass('last-move');
     await act(async () => { fireEvent.click(square('e7')); });
     await act(async () => { fireEvent.click(square('e5')); });
-    expect(await screen.findByText(/Nf3/, { selector: '.lesson-line li' }, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('Nf3', { selector: '.bubble-text strong' }, { timeout: 3000 })).toBeInTheDocument();
     expect(server.calls.some(c => c.path === 'api/move')).toBe(false); // the expected move needs no server check
 
     fireEvent.click(screen.getByRole('button', { name: 'Show the pieces' }));
@@ -411,6 +423,31 @@ test('a delayed grade never flashes a miss and cannot overwrite a restarted boar
   expect(screen.queryByText(/Score [0-9]/)).toBeNull();
 });
 
+test('a puzzle that does not load can be asked for again, and so can the next one', async () => {
+  const server = serve();
+  let down = true;
+  const unless = (answer: unknown) => () => {
+    if (down) throw new Error('The connection dropped.');
+    return answer;
+  };
+  server.on('api/puzzles/abc12', unless(PUZZLE));
+  server.on(/^api\/puzzles\/next/, unless({ id: 'zzz99' }));
+  const { location } = renderAt('/puzzles/fork/abc12');
+  expect(await screen.findByRole('alert')).toHaveTextContent('The connection dropped.');
+  down = false;
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await shows('White pawn on e4');
+  await move('e7', 'e5');
+  await shows('White knight on f3');
+  await move('b8', 'c6');
+  down = true;
+  fireEvent.click(await screen.findByRole('button', { name: /Next puzzle/ }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('The connection dropped.');
+  down = false;
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await waitFor(() => expect(location().pathname).toBe('/puzzles/fork/zzz99'));
+});
+
 test('the optional spaced retry links to the saved position and leaves Next available', async () => {
   serve({ retry_id: 'earlier' });
   renderAt('/puzzles/fork/abc12');
@@ -422,9 +459,10 @@ test('the optional spaced retry links to the saved position and leaves Next avai
   expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
 });
 
-test('home opens a due position directly', async () => {
+test('home opens a due position directly once today’s puzzles are done', async () => {
   const server = serve();
-  server.on('api/puzzles', () => catalog({ review_id: 'abc12' }));
+  server.on('api/puzzles', () => catalog({ review_id: 'abc12', today: { done: 8, total: 8, set: 1 } }));
   renderAt('/');
   expect(await screen.findByRole('link', { name: /One position from your practice/ })).toHaveAttribute('href', '/puzzles/missed/abc12');
+  expect(screen.queryByRole('link', { name: /Today’s puzzles/ })).toBeNull();
 });

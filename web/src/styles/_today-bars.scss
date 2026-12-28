@@ -1,0 +1,17 @@
+@use "tokens" as *;
+
+// The bars of today's set (components/puzzles/TodayBars.tsx), on a green card: the same as on the screen it opens.
+.today-bars {
+  display: flex;
+  gap: 5px;
+  max-width: 460px;
+  i {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba($white, 0.23);
+  }
+  .done {
+    background: $sage-light;
+  }
+}

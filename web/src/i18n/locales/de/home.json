@@ -99,7 +99,8 @@
   "ready": {
    "lesson": "Bereit für die heutige Lektion?",
    "gauntlet": "Bereit für die Aufgabenserie?",
-   "boss": "Bereit für den Endgegner?"
+   "boss": "Bereit für den Endgegner?",
+   "puzzles": "Bereit für die heutigen Aufgaben?"
   },
   "continue": "Partie fortsetzen",
   "versus": "Gegen {{name}} · Zug {{move}}",

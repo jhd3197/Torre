@@ -44,6 +44,8 @@ export interface ChessBoardProps {
   flash?: string | null;
   /** Blindfold: draw the squares only; moves still work by clicking squares. */
   hidePieces?: boolean;
+  /** A square whose piece is already picked up when this position can be played. */
+  startSelected?: string | null;
   /** Optional display adaptations. The position and legal moves always come from board. */
   project?: BoardProjection;
   pieceImage?: (symbol: string) => string;
@@ -57,7 +59,7 @@ const ARROW_TRIM = 28;
 type Input = 'tap' | 'keyboard' | { landing: string };
 
 export function ChessBoard({ board, flipped, planning, lastMove, placing, movable, onMove, busy = false, bestMove, nextMove,
-  highlight = [], annotations = [], squareOverlay, evalBar, gradeMark, flash = null, hidePieces = false,
+  highlight = [], annotations = [], squareOverlay, evalBar, gradeMark, flash = null, hidePieces = false, startSelected = null,
   project, pieceImage, offline = false, animate = true, onSelectionChange }: ChessBoardProps) {
   const toast = useToast();
   const choosePromotion = usePromotion();
@@ -78,7 +80,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   const pieces = board && pending ? placedPieces(board, pending) : board?.pieces;
   const shownMove = pending ?? lastMove;
   const fen = board?.fen;
-  useLayoutEffect(() => setSelected(null), [fen, flipped, busy, movable]);
+  useLayoutEffect(() => setSelected(movable ? startSelected : null), [fen, flipped, busy, movable, startSelected]);
   const animation = moveAnimation.use();
   const showCoordinates = coordinates.use();
   const showLast = lastMoveHighlight.use();

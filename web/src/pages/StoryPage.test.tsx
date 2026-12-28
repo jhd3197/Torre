@@ -1,5 +1,5 @@
 // The story map: chapter banners, hard locks, node links; and the boss focus screen.
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, playMove, renderAt, START, type FakeServer } from '../test/harness';
 import { savePlay } from '../lib/storage';
 import { recordStars } from '../lib/stars';
@@ -144,9 +144,10 @@ describe('StoryPage', () => {
 describe('Story level check', () => {
   const lessons = ['the-rook', 'the-bishop', 'the-queen', 'the-knight', 'the-king', 'the-pawn', 'check-and-checkmate', 'stalemate']
     .map(slug => card(slug, 'basics'));
-  const exercises = lessons.map(({ slug, title }) => ({
-    slug, title,
-    step: { id: slug, kind: 'play', fen: START, title, prompt: 'Push the e-pawn.', hint: 'Two squares.',
+  const tasks = ['rook', 'bishop', 'queen', 'knight', 'king', 'pawn', 'mate', 'stalemate'];
+  const exercises = lessons.map(({ slug, title }, i) => ({
+    slug, title, task: tasks[i], squares: { take: 'e4', leave: 'd4' },
+    step: { id: slug, kind: 'play', fen: START, title: null, prompt: '', hint: null, success: null,
       marks: [], moves: [{ uci: 'e2e4', san: 'e4' }], alternatives: [], mate: false },
   }));
   const pass = () => fireEvent.click(screen.getByRole('button', { name: 'Practice this later' }));
@@ -181,8 +182,11 @@ describe('Story level check', () => {
     });
     renderAt('/story');
     fireEvent.click(await screen.findByRole('link', { name: 'Check my level' }));
+    expect(await screen.findByText(/Your rook can make two captures/)).toBeInTheDocument();
     await playMove(/on e2$/, /e4$/);
+    expect(screen.getByText(/Nothing was guarding e4.*d4 was guarded/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    expect(screen.getByText(/Your bishop can make two captures/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }));
     await playMove(/on e2$/, /e4$/);
     fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
@@ -199,8 +203,32 @@ describe('Story level check', () => {
     expect(within(skipped).queryByRole('img', { name: /stars/ })).toBeNull();
     expect(screen.getByText('0 / 8 lessons')).toBeInTheDocument();
     expect(screen.getByText(/Story level .*Learning the pieces .*1\/8/)).toBeInTheDocument();
-    expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-bishop');
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-bishop'));
     expect(server.calls.find(c => c.path === 'api/lessons/skip')?.body).toEqual({ slugs: ['the-rook'] });
+  });
+
+  test('every task has its words', async () => {
+    const server = lessonsServer(lessons);
+    server.on('api/story/placement', () => ({ exercises }));
+    renderAt('/story/placement');
+    for (const words of [/Your rook can/, /Your bishop can/, /Your queen can/, /Your knight can/, /Your king stands next to/, /worth more/, /in one move/, /end in a draw/]) {
+      expect(await screen.findByText(words)).toBeInTheDocument();
+      if (words.source !== 'end in a draw') pass();
+    }
+  });
+
+  test('a player with a puzzle rating and the basics behind them is not asked to check their level', async () => {
+    const done = lessons.map(l => ({ ...l, completed: 'today', skipped: true }));
+    const server = lessonsServer(done);
+    server.on('api/puzzles', () => ({ rating: 1100, rated: 30 }));
+    const first = renderAt('/story');
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('link', { name: 'Check my level' })).toBeNull());
+    first.unmount();
+    // With lessons still to skip, the check is worth taking.
+    lessonsServer(lessons).on('api/puzzles', () => ({ rating: 1100, rated: 30 }));
+    renderAt('/story');
+    expect(await screen.findByRole('link', { name: 'Check my level' })).toBeInTheDocument();
   });
 
   test('leaving a check early changes neither the level nor the path', async () => {

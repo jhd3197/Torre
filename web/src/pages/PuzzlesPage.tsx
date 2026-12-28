@@ -1,33 +1,31 @@
-// /puzzles — rated puzzles by theme from the Lichess database (puzzles.py), with every miss tracked, plus the unrated Streak and Storm runs.
+// /puzzles: today's set, rated puzzles by theme from the Lichess database (puzzles.py) with every miss tracked,
+// and the unrated Streak and Storm runs. PuzzleStage is the one screen they are all solved on.
+import '../styles/_lesson-screen.scss';
 import '../styles/_puzzles.scss';
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ChessBoard } from '../components/ChessBoard';
 import { LeaderboardLink } from '../components/LeaderboardLink';
 import { Segments } from '../components/Segments';
-import { usePuzzleSolver, type PuzzleSolve } from '../hooks/usePuzzleSolver';
-import { usePosition } from '../hooks/useChess';
-import { hardMode, puzzleAutoNext, puzzleBlindfold, puzzleHelp, showRatings } from '../lib/settings';
+import { PuzzleFrame, PuzzleStage } from '../components/puzzles/PuzzleStage';
+import { TodayBars } from '../components/puzzles/TodayBars';
+import { TodaysPuzzles } from '../components/puzzles/TodaysPuzzles';
+import { signed } from '../components/puzzles/words';
+import { showRatings } from '../lib/settings';
 import { api } from '../lib/api';
 import { relativeTime } from '../lib/format';
-import { puzzlePath, PUZZLE_MISSED, PUZZLE_MIXED, PUZZLE_STORM, PUZZLE_STREAK, PUZZLE_WEAK } from '../lib/routes';
+import { puzzlePath, PUZZLE_MISSED, PUZZLE_MIXED, PUZZLE_STORM, PUZZLE_STREAK, PUZZLE_TODAY, PUZZLE_WEAK } from '../lib/routes';
 import { useToast } from '../state/AppData';
 import type { Puzzle, PuzzleAttempt, PuzzleCatalog, PuzzleRunMode, PuzzleRunResult, PuzzleTheme } from '../types';
-import { moveLabel } from './LessonsPage';
-import { brandIcon, Mascot } from '../components/Reward';
-import { CursorRook } from '../components/CursorRook';
+import { LessonFooter } from './LessonsPage/LessonChrome';
+import { Mascot } from '../components/Reward';
 import { PUZZLE_ART } from '../lib/art';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { useSounds } from '../hooks/useSounds';
-import { useNarration } from '../hooks/useNarration';
-import i18n from '../i18n';
 import { Glyph } from '../components/Glyph';
 
 const STORM_SECONDS = 180;
 const STORM_PENALTY = 10; // seconds off the Storm clock for a wrong move
-const AUTO_NEXT_MS = 1800; // a clean solve's pause before the next puzzle, when it moves on by itself
 const isRun = (theme?: string): theme is PuzzleRunMode => theme === PUZZLE_STREAK || theme === PUZZLE_STORM;
 
 export function PuzzlesPage() {
@@ -36,7 +34,9 @@ export function PuzzlesPage() {
   useEffect(() => { document.body.dataset.page = 'puzzles'; }, []);
   return (
     <section id="puzzles" className="puzzles" aria-label={t('page.label')}>
-      {isRun(theme) ? <PuzzleRun key={theme} mode={theme} /> : theme ? <PuzzleStream key={theme} theme={theme} id={id} /> : <Overview />}
+      {isRun(theme) ? <PuzzleRun key={theme} mode={theme} />
+        : theme === PUZZLE_TODAY ? <TodaysPuzzles />
+        : theme ? <PuzzleStream key={theme} theme={theme} id={id} /> : <Overview />}
     </section>
   );
 }
@@ -67,7 +67,6 @@ function themeTitle(t: TFunction<'puzzles'>, catalog: PuzzleCatalog | null, them
 type ThemeFilter = 'all' | 'started' | 'new';
 const FILTERS: ThemeFilter[] = ['all', 'started', 'new'];
 const FILTER_LABEL = { all: 'overview.filterAll', started: 'overview.filterStarted', new: 'overview.filterNew' } as const;
-const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
 
 function Overview() {
   const { t } = useTranslation('puzzles');
@@ -113,6 +112,7 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
 
   return (
     <>
+      {catalog.today && <TodayCard today={catalog.today} />}
       <div className="puzzle-top">
         <RatingCard catalog={catalog} />
         <nav className="puzzle-modes" aria-label={t('overview.modesLabel')}>
@@ -187,6 +187,24 @@ function OverviewBody({ catalog }: { catalog: PuzzleCatalog }) {
         </details>
       )}
     </>
+  );
+}
+
+/** The day's set, first on the page: a bar per puzzle and the way in. */
+function TodayCard({ today }: { today: NonNullable<PuzzleCatalog['today']> }) {
+  const { t } = useTranslation('puzzles');
+  const { done, total } = today;
+  const finished = done >= total;
+  return (
+    <Link className={`puzzle-today${finished ? ' done' : ''}`} to={puzzlePath(PUZZLE_TODAY)}>
+      <Mascot pose={finished ? 'happy' : 'ready'} size={84} />
+      <span className="puzzle-today-text">
+        <strong>{t('today.title')}</strong>
+        <small>{finished ? t('today.cardDone') : done ? t('today.progress', { done, total }) : t('today.card', { count: total })}</small>
+        <TodayBars done={done} total={total} />
+      </span>
+      <span className="puzzle-today-go">{finished ? t('today.finish') : done ? t('today.resume') : t('today.start')}</span>
+    </Link>
   );
 }
 
@@ -293,61 +311,63 @@ function PuzzleStream({ theme, id }: { theme: string; id?: string }) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [rating, setRating] = useState<number | null>(null);
   const ratingsShown = showRatings.use();
+  const [picking, setPicking] = useState(false);
   const [empty, setEmpty] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ said: string; again: () => void } | null>(null);
+  const [loads, setLoads] = useState(0);
   useEffect(() => { if (catalog) setRating(r => r ?? catalog.rating); }, [catalog]);
 
   const pick = useCallback(async (after?: string) => {
     setError(null);
+    setPicking(true);
     try {
       const query = new URLSearchParams({ theme, ...(after ? { after } : {}) });
       const next = await api<{ id: string | null }>(`api/puzzles/next?${query}`);
       if (next.id) navigate(puzzlePath(theme, next.id), { replace: !after });
       else setEmpty(true);
-    } catch (e) { setError((e as Error).message); }
+    } catch (e) { setError({ said: (e as Error).message, again: () => void pick(after) }); }
+    setPicking(false);
   }, [navigate, theme]);
 
   useEffect(() => { if (!id) void pick(); }, [id, pick]);
+  // The solved puzzle stays on the board until the next one has loaded, so nothing flashes in between.
   useEffect(() => {
     if (!id) return;
     let live = true;
-    setPuzzle(null);
     setEmpty(false);
+    setError(null);
     api<Puzzle>(`api/puzzles/${encodeURIComponent(id)}`)
       .then(p => { if (live) setPuzzle(p); })
-      .catch(e => { if (live) setError((e as Error).message); });
+      .catch(e => { if (live) setError({ said: (e as Error).message, again: () => setLoads(n => n + 1) }); });
     return () => { live = false; };
-  }, [id]);
+  }, [id, loads]);
 
   const title = themeTitle(t, catalog, theme);
-  // The top bar reads "Puzzles / Forks"; its "Puzzles" is the way back to every theme.
   usePageTitle({ title, art: PUZZLE_ART[theme] });
   let body;
-  if (error) body = <p className="puzzles-empty" role="alert">{error} <Link className="text-button" to={puzzlePath()}>{t('stream.allPuzzles')}</Link></p>;
+  if (error) body = <p className="puzzles-empty" role="alert">{error.said} <button type="button" className="text-button" onClick={error.again}>{t('overview.tryAgain')}</button></p>;
   else if (empty) {
+    const all = { label: t('stream.allPuzzles'), to: puzzlePath() };
     body = (
-      <div className="lesson-finished">
-        <Mascot pose="happy" size={96} />
-        <h3>{theme === PUZZLE_MISSED ? t('stream.emptyMissedTitle') : t('stream.emptyAllTitle')}</h3>
-        <p>{theme === PUZZLE_MISSED ? t('stream.emptyMissedBody') : t('stream.emptyAllBody')}</p>
-        <div className="lesson-actions">
-          <Link className="button primary" to={puzzlePath(PUZZLE_MIXED)}>{t('stream.ratedPuzzles')}</Link>
-          <Link className="button" to={puzzlePath()}>{t('stream.allPuzzles')}</Link>
+      <>
+        <div className="lesson-done puzzle-done">
+          <Mascot pose="happy" size={120} />
+          <h2>{theme === PUZZLE_MISSED ? t('stream.emptyMissedTitle') : t('stream.emptyAllTitle')}</h2>
+          <p className="done-sub">{theme === PUZZLE_MISSED ? t('stream.emptyMissedBody') : t('stream.emptyAllBody')}</p>
         </div>
-      </div>
+        {theme === PUZZLE_MIXED ? <LessonFooter primary={all} />
+          : <LessonFooter primary={{ label: t('stream.ratedPuzzles'), to: puzzlePath(PUZZLE_MIXED) }} secondary={[all]} />}
+      </>
     );
   } else if (!puzzle) body = <p className="puzzles-empty" role="status">{t('stream.loading')}</p>;
-  else body = <Solver key={puzzle.id} puzzle={puzzle} onNext={() => pick(puzzle.id)} onResult={r => setRating(r.rating)} />;
+  else body = <PuzzleStage key={puzzle.id} puzzle={puzzle} onResult={r => setRating(r.rating)}
+    next={{ label: t('solver.nextPuzzle'), onClick: () => void pick(puzzle.id), disabled: picking || puzzle.id !== id }} />;
 
   return (
-    <>
-      {rating !== null && ratingsShown && (
-        <header className="lesson-header puzzle-header">
-          <span className="lesson-count puzzle-header-rating">{t('stream.yourRating', { rating })}</span>
-        </header>
-      )}
+    <PuzzleFrame kicker={t('page.label')} title={title} exit={{ label: t('stream.allPuzzles'), to: puzzlePath() }}
+      end={rating !== null && ratingsShown && <span className="puzzle-top-stat">{t('stream.yourRating', { rating })}</span>}>
       {body}
-    </>
+    </PuzzleFrame>
   );
 }
 
@@ -357,6 +377,7 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
   const toast = useToast();
   const { catalog } = useCatalog();
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
+  const [first, setFirst] = useState(true);
   const [score, setScore] = useState(0);
   const [left, setLeft] = useState(STORM_SECONDS);
   const [penalized, setPenalized] = useState(false);
@@ -382,14 +403,16 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
   // The next puzzle climbs with the number served; none from this run comes back.
   const next = useCallback(async () => {
     setError(null);
+    const at = served.current;  // a new list for every run and every puzzle: an answer that comes too late is dropped
     try {
       const query = new URLSearchParams({ run: mode, index: String(served.current.length) });
       if (served.current.length) query.set('exclude', served.current.join(','));
       const found = await api<{ id: string | null }>(`api/puzzles/next?${query}`);
-      if (ended.current) return;
+      if (ended.current || served.current !== at) return;
       if (!found.id) return void finish();
       const p = await api<Puzzle>(`api/puzzles/${encodeURIComponent(found.id)}`);
-      if (ended.current) return;
+      if (ended.current || served.current !== at) return;
+      setFirst(!served.current.length);
       served.current = [...served.current, p.id];
       setPuzzle(p);
     } catch (e) { setError((e as Error).message); }
@@ -430,337 +453,36 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
   if (error) body = <p className="puzzles-empty" role="alert">{error} <button type="button" className="text-button" onClick={start}>{t('overview.tryAgain')}</button></p>;
   else if (over) {
     body = (
-      <div className="lesson-finished" id="puzzle-run-over">
-        <Mascot pose={over.result?.new_best ? 'happy' : 'thinking'} size={96} />
-        <h3>{mode === PUZZLE_STORM ? t('run.timeUp') : t('run.over')}</h3>
-        <p>
-          {t('run.final', { count: over.score })}
-          {over.tried && over.answer && <> {t('run.missedMove', { tried: over.tried, answer: over.answer })}</>}
-        </p>
-        {over.result && <p className="puzzle-sub">{over.result.new_best ? t('run.newBest') : t('run.best', { best: over.result.best })}</p>}
-        <div className="lesson-actions">
-          <button type="button" className="button primary" onClick={start}>{t('run.again')}</button>
-          <Link className="button" to={puzzlePath()}>{t('stream.allPuzzles')}</Link>
+      <>
+        <div className="lesson-done puzzle-done" id="puzzle-run-over">
+          <Mascot pose={over.result?.new_best ? 'happy' : 'thinking'} size={120} />
+          <h2>{t(mode === PUZZLE_STREAK ? 'run.over' : left ? 'run.stormOver' : 'run.timeUp')}</h2>
+          <p className="done-sub">
+            {t('run.final', { count: over.score })}
+            {over.tried && over.answer && <> {t('run.missedMove', { tried: over.tried, answer: over.answer })}</>}
+          </p>
+          {over.result && over.result.best > 0 && <p className="done-review">{over.result.new_best ? t('run.newBest') : t('run.best', { best: over.result.best })}</p>}
         </div>
-      </div>
+        <LessonFooter primary={{ label: t('run.again'), onClick: start }} secondary={[{ label: t('stream.allPuzzles'), to: puzzlePath() }]} />
+      </>
     );
   } else if (!puzzle) body = <p className="puzzles-empty" role="status">{t('stream.loading')}</p>;
-  else body = <Solver key={puzzle.id} puzzle={puzzle} run={run} onNext={() => {}} onResult={() => {}} />;
+  else body = (
+    <PuzzleStage key={puzzle.id} puzzle={puzzle} run={run} tag={first && t(mode === PUZZLE_STREAK ? 'overview.streakNew' : 'overview.stormNew')}>
+      {first && <p className="puzzle-info puzzle-run-rules">{t(`run.${mode}Rules`)}</p>}
+    </PuzzleStage>
+  );
 
   return (
-    <>
-      <header className="lesson-header puzzle-header">
-        {mode === PUZZLE_STORM && <span className="lesson-count puzzle-header-rating" id="puzzle-run-clock" aria-label={t('run.clockLabel', { time: clock })}>{clock}</span>}
-        <span className="lesson-count puzzle-header-rating" id="puzzle-run-score">{t('run.score', { score })}</span>
-        {penalized && !over && <span className="puzzle-delta down" role="status">{t('run.penalty', { seconds: STORM_PENALTY })}</span>}
-        {best > 0 && <span className="puzzle-sub">{t('run.best', { best })}</span>}
-        {!over && <button type="button" className="text-button" onClick={() => void finish()}>{t('run.end')}</button>}
-      </header>
-      {!over && <p className="puzzle-sub">{t(`run.${mode}Rules`)}</p>}
+    <PuzzleFrame kicker={t('page.label')} title={t(`titles.${mode}`)}
+      exit={over ? { label: t('stream.allPuzzles'), to: puzzlePath() } : { label: t('run.end'), onClick: () => void finish() }}
+      end={!over && <>
+        {penalized && <span className="puzzle-delta down" role="status">{t('run.penalty', { seconds: STORM_PENALTY })}</span>}
+        {mode === PUZZLE_STORM && <span className="puzzle-top-stat puzzle-top-clock" id="puzzle-run-clock" aria-label={t('run.clockLabel', { time: clock })}>{clock}</span>}
+        <span className="puzzle-top-stat" id="puzzle-run-score">{t('run.score', { score })}</span>
+        {best > 0 && <span className="puzzle-top-best">{t('run.best', { best })}</span>}
+      </>}>
       {body}
-    </>
+    </PuzzleFrame>
   );
-}
-
-/** One side's pieces in words, "Kg1, Re1, b2, f2" (pawns as bare squares); `letters` is K, Q, R, B, N in the language. */
-export function piecesInWords(fen: string, white: boolean, letters = 'KQRBN') {
-  const found: [number, string][] = [];
-  fen.split(' ')[0].split('/').forEach((row, r) => {
-    let file = 0;
-    for (const c of row) {
-      if (/\d/.test(c)) { file += Number(c); continue; }
-      if ((c === c.toUpperCase()) === white) {
-        const order = 'kqrbnp'.indexOf(c.toLowerCase());
-        found.push([order * 100 + file * 10 + (8 - r), `${order < 5 ? letters[order] : ''}${'abcdefgh'[file]}${8 - r}`]);
-      }
-      file += 1;
-    }
-  });
-  return found.sort((a, b) => a[0] - b[0]).map(([, name]) => name).join(', ');
-}
-
-// What the coach says when a puzzle ends or a move misses (coach.* in puzzles.json); picked by the puzzle, so it varies.
-const lineFor = (lines: string[], key: string) => lines[[...key].reduce((sum, c) => sum + c.charCodeAt(0), 0) % lines.length];
-
-/** The coach's quips for a moment (voice.json, written natively per language). */
-export type VoiceMoment = 'capture' | 'check' | 'mate' | 'wrong' | 'great' | 'fast' | 'hint' | 'streak' | 'lostPiece';
-export const voiceLines = (moment: VoiceMoment) => i18n.t(`voice:${moment}`, { returnObjects: true }) as string[];
-
-/** Clean solves in a row this session (the solver remounts per puzzle, so the count lives here). */
-let cleanStreak = 0;
-const FAST_SOLVE = 12; // seconds
-const STREAK = 3;
-
-/** Which quip a finished puzzle earns: mate first, then a streak, a fast solve, a capture, plain praise.
- *  A missed puzzle earns none (the coach's kinder "missed" lines are used instead). */
-export function cleanMoment({ clean, mate, captured, seconds, streak }: {
-  clean: boolean; mate: boolean; captured: boolean; seconds: number; streak: number;
-}): VoiceMoment | null {
-  if (!clean) return null;
-  if (mate) return 'mate';
-  if (streak > 0 && streak % STREAK === 0) return 'streak';
-  if (seconds < FAST_SOLVE) return 'fast';
-  return captured ? 'capture' : 'great';
-}
-
-/** In a run the solver reports each puzzle to the run instead of the rated attempt endpoint. */
-interface RunHooks { onSolve: () => void; onFail: (tried: string, answer: string) => void }
-
-function Solver({ puzzle, onNext, onResult, run }: {
-  puzzle: Puzzle; onNext: () => void; onResult: (attempt: PuzzleAttempt) => void; run?: RunHooks;
-}) {
-  const { t } = useTranslation('puzzles');
-  const blindfold = puzzleBlindfold.use();
-  const coachLines = (key: 'missed' | 'assisted' | 'recovered') => t(`coach.${key}`, { returnObjects: true }) as string[];
-  const toast = useToast();
-  const [result, setResult] = useState<PuzzleAttempt | null>(null);
-  const sounds = useSounds();
-  const coach = useNarration();
-  const solve = usePuzzleSolver(puzzle, {
-    onSolve: run ? run.onSolve : attempt => void report(attempt),
-    onMiss: run?.onFail,
-    endOnMiss: !!run,
-  });
-  const { line, played, misses, wrong, alsoGood, hinted, revealed, showHint, showMove, busy, finished, board, current, planning, solver, solverTurn, expected, clean } = solve;
-  const hard = hardMode.use();
-  const hintOnly = puzzleHelp.use() === 'hint';
-  const ratings = showRatings.use();
-  const autoNext = puzzleAutoNext.use();
-  // Once the puzzle is over, the solution can be stepped through: `step` plies of the line are on
-  // the board (1 is the puzzle's start, after the opponent's setup move); null is the board as played.
-  const [step, setStep] = useState<number | null>(null);
-  const stepped = usePosition(puzzle.fen, line.slice(0, step ?? 0), step !== null);
-
-  // Every move that lands knocks; a correct move mid-puzzle chimes too, and a check gets a word.
-  const landed = useRef(0);
-  const onLanded = useEffectEvent(() => {
-    if (!run) coach.stop();
-    sounds.move(played.at(-1)?.san);
-    const mine = played.length > 1 && played.length % 2 === 0;
-    if (mine && played.length < line.length) {
-      sounds.correct();
-      if (played.at(-1)?.san.includes('+')) coach.speak({ narration: lineFor(voiceLines('check'), `${puzzle.id}${played.length}`) });
-    }
-  });
-  useEffect(() => {
-    if (played.length > landed.current) onLanded();
-    landed.current = played.length;
-  }, [played.length]);
-
-  // Only name a tactical consequence when this position has a verified reply.
-  const onMiss = useEffectEvent(() => {
-    sounds.wrong();
-    if (!run) {
-      const reply = wrong && puzzle.defense?.mates[wrong];
-      coach.speak({ narration: reply ? t('solver.defenseWrong', { move: wrong, reply }) :
-        lineFor(voiceLines('wrong'), puzzle.id + misses.length) });
-    }
-  });
-  useEffect(() => {
-    if (misses.length) onMiss();
-  }, [misses.length]);
-
-  const [saveFailed, setSaveFailed] = useState(false);
-  const generation = useRef(0);
-  useEffect(() => () => { generation.current++; }, []);
-
-  async function report({ misses: wrongMoves, hinted: hint, revealed: shown, seconds }: PuzzleSolve) {
-    const request = ++generation.current;
-    try {
-      const attempt = await api<PuzzleAttempt>('api/puzzles/attempt', { id: puzzle.id, misses: wrongMoves, hint, revealed: shown, seconds });
-      if (generation.current !== request) return;
-      setResult(attempt);
-      onResult(attempt);
-      for (const gain of attempt.improved ?? []) toast(gain.tier === 'unlocked' ? t('toasts.awardUnlocked', { title: gain.title }) : t('toasts.tierReached', { title: gain.title, tier: gain.tier }));
-    } catch (e) {
-      if (generation.current !== request) return;
-      setSaveFailed(true);
-      toast((e as Error).message);
-    }
-  }
-
-  function retry() {
-    generation.current++;
-    coach.stop();
-    setSaveFailed(false);
-    solve.retry();
-    setResult(null);
-    setStep(null);
-  }
-
-  // Solved after a wrong move or a hint: the server's graded score still counts it (puzzles.SOLVED_MIN).
-  const correct = clean && result?.result === 'solved';
-  const partial = !clean && result?.result === 'solved';
-  const revisit = result?.retry_id;
-  const feedback = partial ? lineFor(coachLines(hinted ? 'assisted' : 'recovered'), puzzle.id)
-    : result?.result === 'missed' ? lineFor(coachLines('missed'), puzzle.id) : null;
-
-  // The end of the puzzle: a fanfare and praise for a clean solve, a kind word otherwise.
-  const onFinished = useEffectEvent(() => {
-    if (run ? clean : correct) sounds.complete();
-    if (run) return;
-    cleanStreak = correct ? cleanStreak + 1 : 0;
-    const moment = cleanMoment({
-      clean: correct, mate: puzzle.mate, captured: !!played.at(-1)?.san.includes('x'),
-      seconds: result?.seconds ?? solve.elapsed(), streak: cleanStreak,
-    });
-    coach.speak({ narration: moment ? lineFor(voiceLines(moment), puzzle.id) : feedback ?? undefined });
-  });
-  const readyForFeedback = !!run || !!result;
-  useEffect(() => {
-    if (finished && readyForFeedback) onFinished();
-  }, [finished, readyForFeedback]);
-  // A clean solve moves on by itself when Settings asks, once the result is in and the praise has had a moment.
-  const goNext = useEffectEvent(() => onNext());
-  useEffect(() => {
-    if (!autoNext || run || !finished || !correct || !result || revisit || step !== null) return;
-    const timer = setTimeout(() => goNext(), AUTO_NEXT_MS);
-    return () => clearTimeout(timer);
-  }, [autoNext, run, finished, correct, result, revisit, step]);
-  const solverMoves = played.slice(1);
-
-  return (
-    <div className="lesson-layout">
-      <div className="lesson-board-column">
-        <ChessBoard board={step !== null ? stepped.board : board} flipped={solver === 'black'} planning={planning}
-          movable={!finished && solverTurn && current ? 'turn' : false} onMove={solve.onMove} busy={busy}
-          lastMove={step !== null ? line[step - 1]?.uci ?? null : played.at(-1)?.uci ?? null}
-          annotations={showHint && expected ? [{ from: expected.uci.slice(0, 2), to: expected.uci.slice(0, 2) }] : []}
-          bestMove={showMove && expected ? expected.uci : null} hidePieces={blindfold} />
-      </div>
-      <div className="lesson-panel" aria-live="polite">
-        <p className="lesson-prompt">
-          <strong>{solver === 'white' ? t('solver.whiteToMove') : t('solver.blackToMove')}</strong>{' '}
-          {played.length === 0 ? t('solver.watchOpponent') : finished ? '' : puzzleGoal(t, puzzle)}
-        </p>
-        <div className="lesson-actions">
-          <button type="button" className="text-button" aria-pressed={blindfold} onClick={() => puzzleBlindfold.set(!blindfold)}>{blindfold ? t('blind.off') : t('blind.on')}</button>
-        </div>
-        {blindfold && (
-          <div className="puzzle-info" id="puzzle-blindfold">
-            <p>{t('blind.white', { pieces: piecesInWords(puzzle.fen, true, t('blind.letters')) })}</p>
-            <p>{t('blind.black', { pieces: piecesInWords(puzzle.fen, false, t('blind.letters')) })}</p>
-            <p>{t(solver === 'white' ? 'blind.blackPlayed' : 'blind.whitePlayed', { move: puzzle.setup.san })}</p>
-          </div>
-        )}
-        {solverMoves.length > 0 && (
-          <ol className="lesson-line" aria-label={t('solver.movesSoFar')}>
-            {solverMoves.map((m, i) => <li key={i} className={i % 2 ? 'reply' : ''}>{moveLabel(fenAfterSetup(puzzle), i, m.san)}</li>)}
-          </ol>
-        )}
-
-        {!finished && <>
-          {wrong && <p className="lesson-verdict missed">
-            {puzzle.defense?.mates[wrong]
-              ? t('solver.defenseWrong', { move: wrong, reply: puzzle.defense.mates[wrong] })
-              : <Trans t={t} i18nKey="solver.wrong" values={{ move: wrong }} components={{ strong: <strong /> }} />}
-          </p>}
-          {alsoGood && <p className="lesson-verdict"><Trans t={t} i18nKey="solver.alsoGood" values={{ move: alsoGood }} components={{ strong: <strong /> }} /></p>}
-          {showHint && expected && <p className="lesson-hint with-mascot"><Mascot pose="idea" size={44} /><span><Trans t={t} i18nKey="solver.hint" components={{ strong: <strong /> }} /></span></p>}
-          {showMove && expected && <p className="lesson-hint"><Trans t={t} i18nKey="solver.showMove" values={{ move: expected.san }} components={{ strong: <strong /> }} /></p>}
-          {solverTurn && !run && !hard && (
-            <div className="lesson-actions">
-              {!showHint && <button type="button" className="text-button icon-text" onClick={() => { solve.hint(); coach.speak({ narration: lineFor(voiceLines('hint'), puzzle.id) }); }}><img src={brandIcon('hint')} alt="" width="14" height="14" />{t('solver.hintButton')}</button>}
-              {!showMove && !hintOnly && <button type="button" className="text-button" onClick={solve.reveal}>{t('solver.showSolution')}</button>}
-            </div>
-          )}
-          {/* The rook keeps the panel's empty room company while you think. */}
-          <div className="panel-mascot">{wrong || showHint ? <Mascot pose={wrong ? 'confused' : 'pointer'} size={150} /> : <CursorRook size={150} />}</div>
-        </>}
-
-        {finished && !run && <>
-          <div className={`lesson-verdict ${!result ? '' : correct || partial ? 'correct' : 'missed'}`} id="puzzle-result">
-            <Mascot pose={correct || partial ? 'check' : misses.length >= 3 ? 'dizzy' : 'thinking'} size={64} className="verdict-mascot" />
-            {!result ? <strong>{t(saveFailed ? 'solver.unsaved' : 'solver.checking')}</strong> : <>
-              <strong>{correct ? t('solver.solved') : partial ? t('solver.partial') : t('solver.missed')}</strong>{' '}
-              {correct ? (puzzle.mate ? t('solver.checkmate') : t('solver.wholeLine')) : missText(t, misses, hinted, revealed, partial)}
-              {feedback && <p>{feedback}</p>}
-            </>}
-            {puzzle.defense && <p>{t('solver.defenseResult', {
-              played: puzzle.defense.played, reply: puzzle.defense.mates[puzzle.defense.played],
-            })}</p>}
-            {result?.score != null && <p className="puzzle-rating-change puzzle-score">{scoreText(t, result)}</p>}
-            {result && ratings && (
-              <p className="puzzle-rating-change">
-                {result.rated
-                  ? <Trans t={t} i18nKey="solver.rating" values={{ rating: result.rating, delta: `${result.delta > 0 ? '+' : ''}${result.delta}` }}
-                    components={{ strong: <strong />, delta: <span className={`puzzle-delta${result.delta > 0 ? ' up' : result.delta < 0 ? ' down' : ''}`} /> }} />
-                  : t('solver.notRated')}
-              </p>
-            )}
-          </div>
-          <p className="puzzle-info">
-            {t('solver.puzzleRating', { rating: puzzle.rating })}
-            {puzzle.themes.length > 0 && <> · {puzzle.themes.map((th, i) => <span key={th.slug}>{i > 0 && ', '}<Link to={puzzlePath(th.slug)}>{th.title}</Link></span>)}</>}
-          </p>
-          <div className="puzzle-solution" role="group" aria-label={t('reviewKeys')} tabIndex={0}
-            onKeyDown={event => {
-              if (event.altKey || event.ctrlKey || event.metaKey) return;
-              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-              event.preventDefault();
-              setStep(value => event.key === 'ArrowLeft'
-                ? Math.max(1, (value ?? line.length) - 1)
-                : Math.min(line.length, (value ?? 0) + 1));
-            }}>
-            <strong>{t('solver.solution')}</strong>
-            <ol className="lesson-line" aria-label={t('solver.solution')}>
-              {line.slice(1).map((m, i) => (
-                <li key={i} className={i % 2 ? 'reply' : ''}>
-                  <button type="button" className="text-button" aria-current={step === i + 2 ? 'step' : undefined}
-                    onClick={() => setStep(i + 2)}>{moveLabel(fenAfterSetup(puzzle), i, m.san)}</button>
-                </li>
-              ))}
-            </ol>
-            <div className="lesson-actions">
-              <button type="button" className="text-button" disabled={step === 1}
-                onClick={() => setStep(s => Math.max(1, (s ?? line.length) - 1))}>{t('solver.stepBack')}</button>
-              <button type="button" className="text-button" disabled={step === line.length}
-                onClick={() => setStep(s => Math.min(line.length, (s ?? 0) + 1))}>{t('solver.stepForward')}</button>
-              {step !== null && <button type="button" className="text-button" onClick={() => setStep(null)}>{t('solver.asPlayed')}</button>}
-            </div>
-          </div>
-          {revisit && <div className="lesson-hint">
-            <p>{t('solver.spaced')}</p>
-            <Link className="button primary" to={puzzlePath(PUZZLE_MISSED, revisit)}>{t('solver.revisit')}</Link>
-          </div>}
-          <div className="lesson-actions">
-            <button type="button" className={revisit ? 'button' : 'button primary'} onClick={onNext}>{t('solver.nextPuzzle')}</button>
-            <button type="button" className="text-button" onClick={retry}>{t('solver.tryAgain')}</button>
-            {puzzle.game && <a className="text-button" href={puzzle.game} target="_blank" rel="noreferrer">{puzzle.game.includes('lichess.org') ? t('solver.lichess') : t('solver.originalGame')}</a>}
-          </div>
-        </>}
-      </div>
-    </div>
-  );
-}
-
-/** The FEN the solver starts from, for move numbers. */
-function fenAfterSetup(puzzle: Puzzle) {
-  const [placement, turn, castling, ep, half, full] = puzzle.fen.split(' ');
-  return [placement, turn === 'w' ? 'b' : 'w', castling, ep, half, turn === 'b' ? String(Number(full) + 1) : full].join(' ');
-}
-
-/** What the solver is after, said up front: mate in so many moves, a lasting advantage, or saving the game. */
-export function puzzleGoal(t: TFunction<'puzzles'>, puzzle: Puzzle) {
-  if (puzzle.defense) return t('solver.goalDefense');
-  if (puzzle.mate) return t('solver.goalMate', { count: Math.ceil(puzzle.moves.length / 2) });
-  if (puzzle.themes.some(theme => theme.slug === 'equality')) return t('solver.goalHold');
-  return t('solver.goalWin');
-}
-
-function missText(t: TFunction<'puzzles'>, misses: string[], hinted: boolean, revealed: boolean, partial = false) {
-  const parts = [];
-  if (misses.length) parts.push(t('missText.triedFirst', { moves: misses.join(', ') }));
-  if (revealed) parts.push(t('missText.lookedAtSolution'));
-  else if (hinted) parts.push(t('missText.usedHint'));
-  parts.push(partial ? t('missText.partialCredit') : t('missText.inList'));
-  return parts.join(' ');
-}
-
-/** "Score 112% · 4s · speed bonus +12%": the graded score behind the rating change. */
-export function scoreText(t: TFunction<'puzzles'>, result: PuzzleAttempt) {
-  const parts = [t('score.score', { percent: Math.round((result.score ?? 0) * 100) })];
-  if (result.seconds != null) parts.push(t('attempt.seconds', { seconds: result.seconds }));
-  if (result.time_bonus) parts.push(t('score.speedBonus', { percent: Math.round(result.time_bonus * 100) }));
-  return parts.join(' · ');
 }

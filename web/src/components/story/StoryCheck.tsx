@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNarration } from '../../hooks/useNarration';
@@ -9,8 +9,13 @@ import { Mascot } from '../Reward';
 import { Glyph } from '../Glyph';
 import { Toast } from '../Toast';
 
-interface Exercise { slug: string; title: string; step: PlayStep }
+/** One position of the check, made up by the server (story_check.py): `task` says what to do in it,
+ *  `squares` where the right piece and the tempting one stand. */
+interface Exercise { slug: string; title: string; task: string; squares: { take?: string; leave?: string }; step: PlayStep }
 interface Outcome { placement: StoryCheckResult; eligible: string[]; next: string | null }
+
+/** Rook, bishop, queen and knight each have their own question and share its hint and answer. */
+const TWO_CAPTURES = ['rook', 'bishop', 'queen', 'knight'];
 
 /** The real lesson board and hints, with this attempt's results kept out of the XP ledger. */
 export function StoryCheckPage() {
@@ -42,6 +47,12 @@ export function StoryCheckPage() {
   }, [at, outcome]);
 
   const exercise = exercises[at];
+  // Every position of a task asks the same thing, so its words live here and not with the position.
+  const step = useMemo<PlayStep | null>(() => {
+    if (!exercise) return null;
+    const guarded = TWO_CAPTURES.includes(exercise.task), words = `check.tasks.${guarded ? 'guarded' : exercise.task}`;
+    return { ...exercise.step, prompt: t(guarded ? `check.tasks.${exercise.task}` : `${words}.prompt`), hint: t(`${words}.hint`), success: t(`${words}.success`, exercise.squares) };
+  }, [exercise, t]);
   const last = at + 1 === exercises.length;
   function next() {
     if (busy) return;
@@ -70,7 +81,7 @@ export function StoryCheckPage() {
   const level = outcome && t(`check.${outcome.placement.band}`);
   return (
     <section ref={frame} className="lesson-screen story-check" tabIndex={-1} aria-label={t('check.start')}>
-      {!exercise || (!outcome && (busy || error)) ? (
+      {!step || (!outcome && (busy || error)) ? (
         <div className="lessons-empty">
           {error ? <p role="alert">{error}</p> : <p role="status">{t('page.loading')}</p>}
           {exercise && error && <button type="button" className="button" onClick={next}>{t('gauntlet.retry')}</button>}
@@ -118,7 +129,7 @@ export function StoryCheckPage() {
             </div>
             <span className="lesson-top-count">{at + 1} / {exercises.length}</span>
           </header>
-          <PlayView key={exercise.slug} step={exercise.step} cinema={{ ...voice, autoplay: false, slug: exercise.slug }}
+          <PlayView key={exercise.slug} step={step} cinema={{ ...voice, autoplay: false, slug: exercise.slug }}
             report={run => setResults(prev => ({ ...prev, [exercise.slug]: run.firstTry && !run.hintsUsed && !run.revealsUsed }))}
             onContinue={next} pass={{ label: t('check.pass'), onClick: next }} last={last} />
         </>

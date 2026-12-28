@@ -31,6 +31,8 @@
     "signOut": "Abmelden",
     "emails": "E-Mails",
     "emailWords": "e-mail email benachrichtigungen mitteilungen abbestellen",
+    "daily": "Aufgabe des Tages",
+    "dailyNote": "Jeden Morgen eine neue Aufgabe, dazu die Lösung vom Vortag und dein bisheriges Training.",
     "reminders": "Erinnerungen ans Üben",
     "remindersNote": "Wenn deine Serie bald endet oder du ein paar Tage nicht da warst.",
     "weekly": "Wochenrückblick",
