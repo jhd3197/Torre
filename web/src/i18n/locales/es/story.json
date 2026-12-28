@@ -150,13 +150,13 @@
    ]
   ],
   "days": {
-   "mon": "Lunes",
-   "tue": "Martes",
-   "wed": "Miércoles",
-   "thu": "Jueves",
-   "fri": "Viernes",
-   "sat": "Sábado",
-   "sun": "Domingo"
+   "mon": "Lun",
+   "tue": "Mar",
+   "wed": "Mié",
+   "thu": "Jue",
+   "fri": "Vie",
+   "sat": "Sáb",
+   "sun": "Dom"
   },
   "label": "Tu progreso",
   "title": "Tu progreso",

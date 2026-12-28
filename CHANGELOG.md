@@ -36,6 +36,8 @@ the GitHub release's notes.
 
 - **Pages no longer open blank now and then on Windows.** A page loads many small files at once, and
   Windows turned some of them away when they all arrived together. Now they wait their turn.
+- **Story fits the screen of a phone in Spanish.** The days of your streak were written in full and made
+  the page wider than the screen. They are short now, as on Home.
 
 ## 0.6.5 - 2026-12-27
 
