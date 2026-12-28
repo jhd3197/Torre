@@ -121,7 +121,7 @@
     "range": {
       "month": "Letzte 30 Tage",
       "half": "6 Monate",
-      "all": "Gesamter Zeitraum"
+      "all": "Gesamt"
     },
     "inRange": "Analysierte Partien in diesem Zeitraum",
     "rangeEmpty": "In diesem Zeitraum gibt es keine analysierten Partien.",

@@ -32,6 +32,13 @@ the GitHub release's notes.
   and language. Someone who moved abroad reads “Valencia to Berlin”, a key moment reads “win chance
   from 45% to 62%”, and your profile shows a rating change as +58 or −12.
 
+### Fixed
+
+- **Pages no longer open blank now and then on Windows.** A page loads many small files at once, and
+  Windows turned some of them away when they all arrived together. Now they wait their turn.
+- **Story fits the screen of a phone in Spanish.** The days of your streak were written in full and made
+  the page wider than the screen. They are short now, as on Home.
+
 ## 0.6.5 - 2026-12-27
 
 ### Added

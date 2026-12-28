@@ -103,6 +103,7 @@ function LocalWelcome({ onFinish }: { onFinish: () => void }) {
   const lang = language.use();
   const packs = usePacks();
   const downloading = !!packs.state?.job.running;
+  const offered = packs.state?.packs.some(pack => pack.lang === lang) ?? true;
   return (
     <>
       <h1 id="welcome-title">{t('title')}</h1>
@@ -110,7 +111,7 @@ function LocalWelcome({ onFinish }: { onFinish: () => void }) {
       <LanguageChoice />
 
       <h2>{t('voice')}</h2>
-      <p className="welcome-note">{t('voiceNote')}</p>
+      {offered && <p className="welcome-note">{t('voiceNote')}</p>}
       <VoicePackList lang={lang} packs={packs} />
 
       <button type="button" className="button primary squishy welcome-start" disabled={downloading} onClick={onFinish}>

@@ -731,12 +731,17 @@ a.trail-node:active .trail-circle {
   .story-hero-title {
     font-size: $fs-7xl;
   }
+  // A long title ("Geschichte") takes its room from the picture, so the page still fits the phone.
+  .story-hero-text {
+    flex: 1;
+  }
   .story-hero-art {
+    flex-shrink: 1;
     width: 150px;
     height: 150px;
   }
   .hero-rook {
-    width: 130px;
+    width: min(130px, 100%);
     right: 0;
   }
   .hero-cloud,
