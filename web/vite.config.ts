@@ -2,7 +2,7 @@
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyPublic } from './scripts/bot-art.mjs';
-import { cpSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // The Python server (torre/server/studio.py) serves the built app from ../torre/ui.
@@ -82,6 +82,9 @@ const devBase: Plugin = {
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? './' : '/',
   plugins: [react(), devBase, fastStart, shipLocales],
+  // Sitting across the table needs its own pictures, which the public art download does not have.
+  // A build without them offers the flat board only, so nobody sees an empty room.
+  define: { TABLE_ART: !!process.env.VITEST || existsSync(resolve(import.meta.dirname, 'public/art/story/ride-south/walnut.webp')) },
   resolve: { alias: { '#jdm-reader': resolve(import.meta.dirname, 'src/vendor/jdm/jdm.js') } },
   build: {
     outDir: '../torre/ui',

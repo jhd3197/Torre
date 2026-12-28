@@ -681,6 +681,10 @@ sheets stay in the private art pipeline. `./dev.ps1 art publish built` updates
 the pinned image checksum in `Dockerfile`; commit that change when replacing
 the art release. The public image and release ZIP remain downloadable by anyone.
 
+The rooms and companions of the Journey and Immersive views
+(`art/story/ride-south`) are not in `art-built.zip`. A build without them
+offers the Classic board only.
+
 </details>
 
 <details>

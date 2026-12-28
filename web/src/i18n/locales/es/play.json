@@ -1,4 +1,28 @@
 {
+  "view": {
+    "label": "Vista del tablero",
+    "classic": "Clásica",
+    "journey": "Viaje",
+    "immersive": "Inmersiva",
+    "scenery": "Paisaje",
+    "train": "Expreso de los Andes",
+    "sea": "Crucero por el Pacífico",
+    "air": "Sobre las nubes",
+    "short": {
+      "train": "Tren",
+      "sea": "Mar",
+      "air": "Nubes"
+    },
+    "shade": "Abrir o cerrar las persianas",
+    "pause": "Pausar paisaje",
+    "resume": "Reanudar paisaje",
+    "greet": "Saludar a {{name}}",
+    "yourMove": "Te toca. ¿Quieres una pista?",
+    "threat": "¿Amenaza?",
+    "predict": "¿Qué jugarías en lugar de {{bot}}?",
+    "assist": "Practica con Rooky · sin estrellas",
+    "companion": "Compañero de mesa"
+  },
   "suggest": {
     "start": "Una partida tranquila y sin reloj.",
     "story": "Calienta con un rival elegido según tu reto de Historia.",
@@ -117,6 +141,7 @@
     "whitePieces": "Piezas blancas",
     "blackPieces": "Piezas negras",
     "thinking": "{{name}} está pensando…",
+    "thinkingShort": "Pensando…",
     "resigned": "{{result}} · se rindió",
     "exportTorre": "Exportar datos",
     "exportTorreTitle": "Descarga la partida y los tiempos registrados en un archivo .torre.json",
@@ -310,9 +335,11 @@
   "coach": {
     "ready": "Te toca. Pídeme una pista, o pregúntame qué amenazo.",
     "looking": "El entrenador está mirando tu jugada…",
+    "lookingShort": "Rooky está mirando…",
     "hint": "Pista",
     "whichPiece": "¿Qué pieza?",
     "showMove": "Mostrar la jugada",
+    "threatButton_helper": "¿Qué amenaza {{bot}}?",
     "threatButton": "¿Qué amenazas?",
     "hideThreat": "Ocultar la amenaza",
     "takeBack": "Deshacer",
@@ -336,17 +363,23 @@
       "fork": "Una de tus piezas puede atacar dos cosas a la vez.",
       "free": "Hay algo gratis para capturar. Mira lo que no está defendido.",
       "promotion": "Un peón está cerca de convertirse en dama.",
+      "general_helper": "Busca jaques, capturas y amenazas.",
       "general": "Antes de mover, mira jaques, capturas y amenazas, tuyas y del bot."
     },
     "threat": {
+      "none_helper": "{{bot}} no tiene amenazas inmediatas.",
       "none": "Ahora no tengo ninguna amenaza directa. La jugada es tuya.",
+      "mate_helper": "¡{{bot}} amenaza mate con {{san}}!",
       "mate": "¡Amenazo jaque mate con {{san}}!",
+      "fork_helper": "{{bot}} amenaza una horquilla con {{san}}.",
       "fork": "Amenazo una horquilla con {{san}}.",
+      "material_helper": "{{bot}} puede ganar material con {{san}}.",
       "material": "Amenazo {{san}}, y eso gana material."
     },
     "hello": "Hola, soy Rooky. Voy a jugar contigo y te diré cuando algo importe. Pídeme una pista cuando quieras.",
     "myMove": "Me toca. Déjame pensar…",
     "unasked": {
+      "threat_helper": "¿Ves la amenaza de {{bot}}?",
       "threat": "Cuidado: tengo una amenaza. ¿Puedes verla antes de mover?",
       "mate": "Tienes un jaque mate en el tablero. Mira cada jaque.",
       "chance": "Aquí hay algo para que ganes. Míralo bien."

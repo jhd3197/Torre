@@ -1,0 +1,294 @@
+@use 'tokens' as *;
+
+// The square board and the coaching space have first claim on the screen.
+// The travel window takes the remaining height, including during a reply.
+.shell main > .workspace[data-mode='play']:has(.journey-table) {
+  --journey-foot: calc(var(--help-bottom) + var(--help-height) + 16px);
+  --journey-head: calc(85px + env(safe-area-inset-top));
+  .journey-table {
+    position: relative;
+    container-type: size;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    --edge: min(100cqw, 100cqh - var(--journey-head) - var(--journey-foot));
+    &::before {
+      position: absolute;
+      content: '';
+      inset: 0;
+      background: linear-gradient(100deg, rgba($table-shadow, 0.1), rgba($table-walnut, 0.32)),
+        linear-gradient(transparent 59%, rgba($table-shadow, 0.52));
+    }
+    .board-wrap {
+      position: absolute;
+      inset: auto auto var(--journey-foot) 50%;
+      transform: translateX(-50%);
+      width: var(--edge);
+      height: var(--edge);
+      max-width: none;
+      margin: 0;
+      box-shadow: 0 0 0 2px $table-inlay, 0 4px 0 3px $table-shadow, 0 8px 14px rgba($table-shadow, 0.6);
+      #board {
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  }
+  .journey-mini {
+    position: absolute;
+    inset: 0 0 calc(var(--journey-foot) + var(--edge) + 2px);
+    container-type: size;
+    overflow: hidden;
+    --caption: clamp(25px, 4dvh, 35px);
+    .play-scene {
+      height: 100%;
+    }
+    .scene-openings {
+      width: max(100%, 210cqh);
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--caption) * 0.3);
+      height: auto;
+    }
+    .scene-window {
+      inset: 8% 5% 18%;
+    }
+    .scene-desk {
+      height: calc(var(--caption) + 6cqh);
+      background-size: cover;
+      &::before {
+        background: linear-gradient(rgba($table-shadow, 0.24), rgba($table-shadow, 0.88));
+      }
+      img {
+        display: none;
+      }
+    }
+    .seat {
+      width: min(65%, 100cqh);
+      left: 50%;
+      transform: translateX(-50%);
+      height: calc(97% - var(--caption) - env(safe-area-inset-top));
+      bottom: calc(var(--caption) - 2px);
+      &.figure {
+        bottom: var(--caption);
+      }
+    }
+  }
+  .journey-players {
+    display: flex;
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--caption);
+    padding: 0 13px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: $table-cream;
+    font-size: $fs-md;
+    text-shadow: 0 1px 3px $table-shadow;
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      &::before {
+        content: '';
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px $table-inlay, 0 1px 4px $table-shadow;
+        background: radial-gradient(circle at 32% 25%, $sage-500, $neutral-900 62%);
+      }
+      &[data-color='white']::before {
+        background: radial-gradient(circle at 32% 25%, $white, $table-cream 40%, $peach-500);
+      }
+    }
+    strong {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    b {
+      color: $table-inlay;
+    }
+    small {
+      color: $table-light;
+      font-size: $fs-xs;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+  }
+  .play-coach-actions button, .coach-hold-actions button {
+    flex: auto;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  .coach-hold .coach-hold-actions button {
+    padding: 4px 6px;
+    font-size: $fs-sm;
+    min-height: 35px;
+    box-shadow: none;
+  }
+  .opponent-line, .bot-speech {
+    background: $table-cream;
+    color: $board-maple-shadow;
+    font-style: normal;
+    font-weight: 650;
+  }
+  .journey-table > .move-entry {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 4;
+    max-width: 45%;
+  }
+  @media (orientation: portrait) {
+    .play-coach:not([data-helper]),
+    .coach-hold:not([data-helper]),
+    .bot-speech,
+    .opponent-line,
+    .coach-note,
+    .legend-book-note,
+    .coach-rook {
+      top: auto;
+      translate: none;
+      left: 12px;
+      right: 12px;
+      bottom: var(--help-bottom);
+      width: auto;
+      max-width: none;
+      max-height: var(--help-height);
+      font-size: $fs-md;
+    }
+    .coach-rook {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      img.mascot {
+        width: min(23vw, var(--help-height));
+        height: min(23vw, var(--help-height));
+      }
+      .coach-bubble {
+        padding: 12px;
+        max-height: var(--help-height);
+        font-size: $fs-base;
+      }
+    }
+    .coach-hold[data-helper] {
+      --rook-size: min(18vw, 80px);
+      line-height: 1.18;
+      padding: 6px 8px;
+      p {
+        margin-bottom: 5px;
+        max-height: calc(var(--help-height) - 65px);
+      }
+    }
+    .play-coach:not([data-helper]) {
+      padding: 10px 14px;
+      .play-coach-actions button {
+        min-height: 36px;
+      }
+    }
+    .coach-note {
+      z-index: 8;
+    }
+  }
+  @media (orientation: landscape) {
+    --bar-height: 40px;
+    --bar-bottom: max(7px, env(safe-area-inset-bottom));
+    --side-start: calc(min(var(--app-vh, 100dvh), 57%) + env(safe-area-inset-left) + 10px);
+    .journey-table {
+      --edge: min(100cqh, 57cqw);
+      .board-wrap {
+        top: 50%;
+        left: env(safe-area-inset-left);
+        transform: translateY(-50%);
+      }
+    }
+    .journey-mini {
+      inset: 0 0 calc(var(--bar-bottom) + var(--bar-height) + clamp(120px, 34cqh, 158px)) calc(var(--edge) + env(safe-area-inset-left) + 3px);
+    }
+    .table-bar {
+      left: var(--side-start);
+      right: max(8px, env(safe-area-inset-right));
+      gap: 4px;
+      font-size: $fs-sm;
+      .play-view-compact {
+        position: static;
+        transform: none;
+        width: auto;
+        max-width: 42%;
+      }
+      .table-turn {
+        gap: 4px;
+        font-size: $fs-xs;
+        padding-inline: 6px;
+        min-width: 0;
+        #board-status {
+          white-space: normal;
+        }
+      }
+      .table-buttons button {
+        width: clamp(28px, 4.3vw, 38px);
+      }
+      @media (max-aspect-ratio: 2/1) {
+        .table-turn #board-status {
+          position: absolute;
+          clip-path: inset(50%);
+        }
+        .table-turn {
+          background: transparent;
+          border: 0;
+          box-shadow: none;
+          padding: 0 2px;
+        }
+      }
+    }
+    .play-coach,
+    .coach-hold,
+    .coach-note,
+    .bot-speech,
+    .opponent-line,
+    .legend-book-note,
+    .coach-rook {
+      top: auto;
+      bottom: calc(var(--bar-bottom) + var(--bar-height) + 12px);
+      left: var(--side-start);
+      right: max(8px, env(safe-area-inset-right));
+      translate: none;
+      width: auto;
+      max-width: none;
+      max-height: clamp(100px, 30dvh, 134px);
+      padding: 7px 10px;
+      font-size: $fs-md;
+      border-radius: 15px 15px 15px 4px;
+      .play-coach-actions, .coach-hold-actions {
+        flex-wrap: nowrap;
+        margin-top: 5px;
+        button {
+          padding: 4px 7px;
+          font-size: $fs-sm;
+        }
+      }
+    }
+    .coach-hold[data-helper] {
+      p {
+        max-height: 2.5em;
+        overflow-y: auto;
+      }
+      > img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    .coach-rook {
+      align-items: center;
+      flex-direction: row;
+    }
+  }
+}

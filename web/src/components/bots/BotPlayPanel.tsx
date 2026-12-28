@@ -15,6 +15,7 @@ import { LEVELS, PHASE_ELO_RANGE, PHASES, resumablePlay, type PhaseElo } from '.
 import { startPlay } from '../../lib/botMeasures';
 import { useEngines, useGameData } from '../../state/AppData';
 import type { MasterInfo } from '../../types';
+import { people } from '../immersive/views';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
 import { RivalOptions } from './Rivalry';
@@ -57,6 +58,8 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
   const installed = loaded ? installedIds : undefined;
   const rating = Number(archive.rated[0]?.user_rating) || null;
   const [color, setColor] = useState<Side>('White');
+  const [companion, setCompanion] = useState('');
+  const [assist, setAssist] = useState(false);
   const [byPhase, setByPhase] = useState(false);
   const [phaseElo, setPhaseElo] = useState<PhaseElo | null>(null);
   const [choice, setChoice] = useState<{ id: string; mode: RivalMode }>();
@@ -83,6 +86,7 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
     const side = color === 'Random' ? (Math.random() < 0.5 ? 'White' : 'Black') : color;
     const otherEngine = bot.engineId && bot.engineId !== 'stockfish' ? bot.engineId : undefined;
     startPlay({ initialFen: START_FEN, moves: [], playerColor: side === 'White' ? 'white' : 'black', level, result: null,
+      ...(bot.id === 'sf18' && companion ? { botName: companion, ...(assist ? { coached: true, practice: true } : {}) } : {}),
       ...(bot.avatar || otherEngine || bot.masterId ? { botId: bot.id } : {}),
       ...(bot.masterId ? { masterId: bot.masterId, elo: bot.elo, botName: bot.name } : {}),
       ...(bot.avatar ? { elo, botName: bot.name } : {}),
@@ -131,7 +135,18 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
           {bot.id === 'sf18' && <>
             <label className="bot-field-label">{t('lobby.engineStrength')}</label>
             <Segments className="bots-segments bot-levels">{LEVELS.map(l => <Pill key={l} active={level === l} onClick={() => onLevel(l)}>{l}</Pill>)}</Segments>
-            <p className="bot-option-note">{t('suggest.stockfish')} <Link className="text-button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }}>{t('suggest.coach')}</Link></p>
+            {people.length > 0 && <label className="travel-choice">{t('view.companion')}
+              <select value={companion} onChange={e => setCompanion(e.target.value)}>
+                <option value="">{bot.name}</option>
+                {people.map(person => <option key={person.id} value={person.name}>{person.name} · {person.home}</option>)}
+              </select>
+            </label>}
+            {companion ? (
+              <label className="travel-choice">
+                <input type="checkbox" checked={assist} onChange={e => setAssist(e.target.checked)} />
+                {t('view.assist')}
+              </label>
+            ) : <p className="bot-option-note">{t('suggest.stockfish')} <Link className="text-button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }}>{t('suggest.coach')}</Link></p>}
           </>}
           <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>

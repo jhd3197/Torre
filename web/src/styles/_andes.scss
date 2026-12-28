@@ -1,0 +1,40 @@
+@use 'tokens' as *;
+
+// The salon's opening is narrower than the liner's. Match its alpha edge so
+// the whole valley remains visible when the phone crops the sides of the car.
+.shell main > .workspace[data-mode='play'] .play-scene[data-room='train'] .scene-openings .scene-window {
+  inset: 16% 12% 29%;
+  background: linear-gradient($blue-500, $mist-200 48%, $sage-600 66%, $forest);
+}
+.play-scene[data-room='train'] {
+  .scene-shade {
+    background-size: cover;
+  }
+  .scene-desk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(rgba($table-shadow, 0.54), transparent 28%);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-frame, .seat img {
+      transition: filter 0.38s ease;
+    }
+    .scene-desk::after {
+      transition: opacity 0.38s ease;
+    }
+  }
+  &:has(canvas[data-tunnel]) {
+    .scene-frame {
+      filter: brightness(0.64) saturate(1.12);
+    }
+    .seat img {
+      filter: brightness(0.8) sepia(0.14);
+    }
+    .scene-desk::after {
+      opacity: 1;
+    }
+  }
+}

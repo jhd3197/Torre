@@ -1,6 +1,16 @@
 import { useEffectEvent, useLayoutEffect, useRef, type PointerEvent } from 'react';
 
+/** Map normalized screen coordinates to a square board, including a perspective view. */
+export type BoardProjection = (x: number, y: number) => { x: number; y: number };
+
+export function boardPoint(bounds: DOMRect, point: { clientX: number; clientY: number }, project?: BoardProjection) {
+  const x = (point.clientX - bounds.left) / bounds.width;
+  const y = (point.clientY - bounds.top) / bounds.height;
+  return project ? project(x, y) : { x, y };
+}
+
 interface Grip {
+  project?: BoardProjection;
   id: number;
   startX: number;
   startY: number;
@@ -18,9 +28,9 @@ interface Grip {
 }
 
 function targetAt(grip: Grip, event: PointerEvent) {
-  const { left, top, width, height } = grip.bounds;
-  const file = Math.floor(8 * (event.clientX - left) / width);
-  const rank = Math.floor(8 * (event.clientY - top) / height);
+  const { x, y } = boardPoint(grip.bounds, event, grip.project);
+  const file = Math.floor(8 * x);
+  const rank = Math.floor(8 * y);
   if (file < 0 || file >= 8 || rank < 0 || rank >= 8) return;
   // The DOM is already in display order, including when flipped.
   return grip.board.children[rank * 8 + file] as HTMLElement;
@@ -38,6 +48,13 @@ function release(grip: Grip) {
 // landing. The reference point changes from the origin to the destination.
 function lifted(grip: Grip, point: PointerEvent, cx: number, cy: number) {
   const size = grip.bounds.width / 8;
+  if (grip.project) {
+    const start = boardPoint(grip.bounds, { clientX: cx, clientY: cy }, grip.project);
+    const target = boardPoint(grip.bounds, point, grip.project);
+    const dx = (Math.max(1/16, Math.min(target.x, 15/16)) - start.x) * grip.board.offsetWidth;
+    const dy = (Math.min(target.y, 15/16) - start.y - (grip.touch ? 0.78/8 : 0)) * grip.board.offsetHeight;
+    return `translate3d(${dx}px,${dy}px,0) scale(${grip.touch ? 1.4 : 1.12})`;
+  }
   const x = Math.max(grip.bounds.left + size / 2, Math.min(point.clientX, grip.bounds.right - size / 2));
   const y = Math.min(point.clientY, grip.bounds.bottom - size / 2);
   const dx = (x - cx) * grip.scale;
@@ -47,7 +64,8 @@ function lifted(grip: Grip, point: PointerEvent, cx: number, cy: number) {
 
 /** One captured pointer. Only the start and end of a drag need a React render. */
 export function usePieceDrag(position: string | undefined, flipped: boolean, enabled: boolean,
-  select: ((from: string | null) => void) | null, drop: (from: string, to: string, landing: string) => void) {
+  select: ((from: string | null) => void) | null, drop: (from: string, to: string, landing: string) => void,
+  project?: BoardProjection) {
   const active = useRef<Grip | null>(null);
   const suppressClick = useRef(false);
   const touch = useRef<{ id: number; x: number; y: number; square: string } | null>(null);
@@ -75,7 +93,7 @@ export function usePieceDrag(position: string | undefined, flipped: boolean, ena
       window.removeEventListener('keydown', escape);
       stop();
     };
-  }, [position, flipped, enabled]);
+  }, [position, flipped, enabled, project]);
 
   function lift(grip: Grip) {
     grip.board.setAttribute('data-dragging', '');
@@ -102,7 +120,7 @@ export function usePieceDrag(position: string | undefined, flipped: boolean, ena
     // Capture on the button so taps still produce its ordinary accessible click.
     origin.setPointerCapture?.(event.pointerId);
     const grip: Grip = {
-      id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      id: event.pointerId, startX: event.clientX, startY: event.clientY, project,
       touch: event.pointerType === 'touch', board, bounds, scale: board.offsetWidth / bounds.width,
       origin, from, image, cx: square.left + square.width / 2, cy: square.top + square.height / 2, moving: false,
     };
