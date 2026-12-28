@@ -1600,14 +1600,14 @@ body[data-mode="play"] .move-list {
 #arrow-mode {
   display: inline-block;
   width: auto;
-  max-width: 145px;
+  max-width: 160px;
   margin: 0;
   padding: 4px 6px;
   font-size: $fs-2xs;
   background: transparent;
 }
 .planning-toolbar {
-  gap: 9px;
+  gap: 6px;
 }
 .planning-toolbar #planning-help {
   display: none;
@@ -1623,7 +1623,7 @@ body[data-mode="play"] .move-list {
   }
   #arrow-mode {
     font-size: $fs-2xs;
-    max-width: 145px;
+    max-width: 160px;
   }
 }
 @include reduced-motion {

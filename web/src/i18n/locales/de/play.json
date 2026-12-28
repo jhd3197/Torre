@@ -1,4 +1,28 @@
 {
+  "view": {
+    "label": "Brettansicht",
+    "classic": "Klassisch",
+    "journey": "Reise",
+    "immersive": "Immersiv",
+    "scenery": "Landschaft",
+    "train": "Anden-Express",
+    "sea": "Pazifik-Kreuzfahrt",
+    "air": "Über den Wolken",
+    "short": {
+      "train": "Zug",
+      "sea": "Meer",
+      "air": "Wolken"
+    },
+    "shade": "Rollos öffnen oder schließen",
+    "pause": "Landschaft anhalten",
+    "resume": "Landschaft weiterlaufen lassen",
+    "greet": "{{name}} begrüßen",
+    "yourMove": "Du bist dran. Möchtest du einen Tipp?",
+    "threat": "Drohung?",
+    "predict": "Was würdest du anstelle von {{bot}} spielen?",
+    "assist": "Mit Rooky üben · ohne Sterne",
+    "companion": "Begleitung am Tisch"
+  },
   "suggest": {
     "start": "Eine lockere Partie zum Aufwärmen, ohne Uhr.",
     "story": "Eine Aufwärmpartie passend zu deiner Herausforderung in der Geschichte.",
@@ -117,6 +141,7 @@
     "whitePieces": "Weiße Figuren",
     "blackPieces": "Schwarze Figuren",
     "thinking": "{{name}} denkt nach …",
+    "thinkingShort": "Denkt nach …",
     "resigned": "{{result}} · durch Aufgabe",
     "exportTorre": "Partiedaten exportieren",
     "exportTorreTitle": "Diese Partie samt Bedenkzeiten als .torre.json-Datei herunterladen",
@@ -310,9 +335,11 @@
   "coach": {
     "ready": "Du bist dran. Frag mich nach einem Tipp oder danach, was ich gerade drohe.",
     "looking": "Der Trainer prüft deinen Zug …",
+    "lookingShort": "Rooky prüft …",
     "hint": "Tipp",
     "whichPiece": "Welche Figur?",
     "showMove": "Zug anzeigen",
+    "threatButton_helper": "Welche Drohung hat {{bot}}?",
     "threatButton": "Was drohst du?",
     "hideThreat": "Drohung ausblenden",
     "takeBack": "Zug zurücknehmen",
@@ -336,17 +363,23 @@
       "fork": "Eine deiner Figuren kann zwei Ziele gleichzeitig angreifen.",
       "free": "Hier kannst du etwas umsonst schlagen. Was steht ungedeckt?",
       "promotion": "Ein Bauer steht kurz vor der Umwandlung zur Dame.",
+      "general_helper": "Such nach Schachgeboten, Schlagzügen und Drohungen.",
       "general": "Bevor du ziehst, prüf die Schachgebote, Schlagzüge und Drohungen beider Seiten."
     },
     "threat": {
+      "none_helper": "Von {{bot}} kommt gerade keine direkte Drohung.",
       "none": "Ich drohe gerade nichts Konkretes. Du bist dran.",
+      "mate_helper": "{{bot}} droht mit {{san}} mattzusetzen!",
       "mate": "Ich drohe mit {{san}} mattzusetzen!",
+      "fork_helper": "{{bot}} droht mit {{san}} eine Gabel.",
       "fork": "Ich drohe mit {{san}} eine Gabel.",
+      "material_helper": "{{bot}} kann mit {{san}} Material gewinnen.",
       "material": "Ich drohe mit {{san}} Material zu gewinnen."
     },
     "hello": "Hallo, ich bin Rooky. Ich spiele gegen dich und sag dir Bescheid, wenn es spannend wird. Frag mich jederzeit nach einem Tipp.",
     "myMove": "Ich bin dran. Lass mich kurz nachdenken …",
     "unasked": {
+      "threat_helper": "Siehst du die Drohung von {{bot}}?",
       "threat": "Vorsicht, ich hab eine Drohung. Siehst du sie, bevor du ziehst?",
       "mate": "Du kannst hier mattsetzen. Prüf jedes Schachgebot.",
       "chance": "Hier kannst du etwas gewinnen. Schau genau hin."
