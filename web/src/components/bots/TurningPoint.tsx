@@ -97,7 +97,7 @@ export function TurningPoint({ point, color, name, onBack }: {
 
   return <section className="turning-point" aria-labelledby="turning-title">
     <header>
-      <button type="button" ref={back} className="text-button" onClick={onBack}>‹ {t('turning.back')}</button>
+      <button type="button" ref={back} className="text-button" onClick={onBack}>{t('turning.back')}</button>
       <h2 id="turning-title">{t('turning.title')} · {moveNumber} {offset ? '?' : sanText(point.san)}</h2>
     </header>
     <div className="turning-board">

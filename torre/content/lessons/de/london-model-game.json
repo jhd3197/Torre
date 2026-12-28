@@ -1,0 +1,81 @@
+{
+ "title": "Kramnik spielt das Londoner System",
+ "summary": "Ein ehemaliger Weltmeister zeigt in 22 Zügen den ganzen Plan. Springer nach e5, f4, der Durchbruch e4 und ein Angriff auf den König.",
+ "unit": "Londoner System",
+ "steps": [
+  {
+   "id": "the-scene",
+   "title": "Berlin, 2015",
+   "text": "Blitzweltmeisterschaft in Berlin, Oktober 2015. Exweltmeister Wladimir Kramnik führt die weißen Steine gegen Allan Rasmussen. Er wählt den vertrauten Londoner Aufbau und setzt nacheinander beide Pläne dieser Lektion um. An wichtigen Stellen hält die Partie an. Finde Kramniks Zug.",
+   "narration": "Berlin, 2015, die Blitzweltmeisterschaft. Exweltmeister Wladimir Kramnik spielt das Londoner System. Schau, wie er beide Pläne aus dieser Lektion nutzt. Wenn die Partie stoppt, versuch seine Züge zu finden."
+  },
+  {
+   "id": "the-game",
+   "title": "Kramnik – Rasmussen, Berlin 2015",
+   "text": "Achte darauf, wie jeder Zug den nächsten vorbereitet. Wenn die Partie anhält, spiel den weißen Zug auf dem Brett.",
+   "notes": [
+    {
+     "text": "7.Lg3 weicht dem schwarzen Läufer aus und behält e5 im Blick."
+    },
+    {
+     "text": "10...Sd7 folgt, weil der Bauer auf e5 den schwarzen Springer von f6 vertrieben hat."
+    },
+    {
+     "text": "14.O-O bringt erst jetzt den König in Sicherheit. Der Turm auf f1 stützt den f-Bauern."
+    },
+    {
+     "text": "18.Le4 bringt den Läufer auf die Diagonalen nach b7 und h7."
+    }
+   ],
+   "narration": "Hier ist die Partie. Wenn sie anhält, bist du dran. Finde Kramniks Zug.",
+   "guesses": [
+    {
+     "prompt": "Die schwarze Dame hat d8 verlassen. Zeit für den ersten Plan. Wohin zieht der Springer?",
+     "hint": "Auf das Feld vor dem schwarzen Bauern auf e6.",
+     "why": "9.Se5 besetzt das Schlüsselfeld. Schwarz tauschte den Springer ab. Beim Zurückschlagen mit dxe5 vertrieb der Bauer den schwarzen Springer von f6."
+    },
+    {
+     "prompt": "Der Springer auf d7 greift deinen Bauern auf e5 an. Stütze ihn ganz im Stil des Londoner Systems.",
+     "hint": "Denk an den f-Bauern.",
+     "why": "11.f4 sichert e5 und bereitet dem Turm später den Weg auf der f-Linie."
+    },
+    {
+     "prompt": "Der schwarze Bauernschutz vor dem König hat Lücken. Jetzt kommt der zweite Plan. Öffne das Zentrum.",
+     "hint": "Dein e-Bauer kann d5 angreifen.",
+     "why": "16.e4 sprengt das Zentrum. Dem schwarzen König fehlt der Schutz des g-Bauern. Jetzt führt jede offene Linie zu ihm."
+    },
+    {
+     "prompt": "Der schwarze Springer ist zum Blockieren nach e5 gezogen. Bring den Angriff zu Ende.",
+     "hint": "Dein Springer auf c4 kann ihn schlagen. Schau dann auf f7 und f8.",
+     "why": "22.Sxe5 beseitigt den Blockierer. Die weiße Dame, der Turm, der Springer und der Läufer zielen alle auf den schwarzen König. Das war der letzte Zug der Partie."
+    }
+   ]
+  },
+  {
+   "id": "takeaway",
+   "title": "Kramniks Plan",
+   "text": "Schau dir die Schlussstellung an. Der Springer ist wieder auf e5. Über die vom f-Bauern geöffnete Linie kam der Turm nach f4. Die Dame steht auf h5, der Läufer auf e4 zielt auf h7. Keine Zauberei! Erst Springer nach e5, dann Bauer nach f4, dann der Durchbruch e4.",
+   "narration": "Schau dir das Ende an. Springer auf e5, Turm auf der f-Linie, Dame und Läufer zielen auf den König. Jede dieser Figuren ist genau nach den Plänen dorthin gelangt, die du kennengelernt hast."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Schwarz tauschte auf e5 und Weiß schlug mit dem d-Bauern zurück. Was bewirkte der Bauer auf e5?",
+   "options": [
+    {
+     "text": "Er vertrieb den schwarzen Springer von f6, den wichtigsten Verteidiger des Königs.",
+     "why": "Genau. Ohne den Springer auf f6 war der schwarze Königsflügel viel leichter anzugreifen."
+    },
+    {
+     "text": "Er gewann einen Bauern.",
+     "why": "Der Tausch war ausgeglichen. Wichtig war, wo der Bauer danach stand."
+    },
+    {
+     "text": "Er versperrte dem eigenen Läufer den Weg.",
+     "why": "Der Läufer auf g3 wurde später auf h4 und dann auf f6 noch sehr aktiv."
+    }
+   ],
+   "narration": "Letzte Frage zur Partie. Was hat der Bauer auf e5 für Weiß bewirkt? Denk daran, welche schwarze Figur weichen musste. Gut analysiert!"
+  }
+ ]
+}

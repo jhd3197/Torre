@@ -1,0 +1,54 @@
+{
+ "title": "Remis halten mit der Philidor-Stellung",
+ "summary": "Ein Bauer weniger im Turmendspiel? Halte den gegnerischen König mit dem Turm auf deiner dritten Reihe fern und gib dann von hinten Schach.",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Die Philidor-Stellung",
+   "text": "Schwarz hat einen Bauern weniger, doch die Stellung ist remis. Der schwarze König steht vor dem Bauern und der Turm kontrolliert von Schwarz aus gesehen die dritte Reihe, also die sechste Reihe des Bretts. Der weiße König kann weder nach d6 noch nach e6 ziehen, ohne ins Schach zu laufen. Ohne die Hilfe seines Königs kann der Bauer nicht sicher vorrücken.",
+   "narration": "Willkommen bei der wichtigsten Remisstellung im Turmendspiel. Sie ist nach dem großen französischen Schachspieler Philidor benannt. Der schwarze König blockiert den Bauern und der schwarze Turm hält die sechste Reihe. So kommt der weiße König nicht näher."
+  },
+  {
+   "id": "checks-from-behind",
+   "title": "Wenn der Bauer vorrückt",
+   "text": "Weiß kann nur versuchen, mit dem Bauern nach e6 vorzurücken. Jetzt schützt der Bauer seinen König aber nicht mehr vor Schachgeboten. Der schwarze Turm zieht bis ans andere Ende des Bretts und gibt von hinten Schach. Geh die Züge durch. Der König findet keinen Unterschlupf und die Schachgebote nehmen kein Ende.",
+   "narration": "Weiß kommt nur weiter, wenn der Bauer vorzieht. [move] Sofort zieht der schwarze Turm auf die erste Reihe. [move] Der König geht vor. [move] Schach von hinten! [move] Der König geht weiter. [move] Wieder Schach. [move] Noch einen Schritt vor. [move] Und schon wieder Schach. [move] Der Bauer steht zu weit vorn. Der weiße König findet keinen Schutz."
+  },
+  {
+   "id": "stop-the-mate",
+   "title": "Es droht Matt",
+   "prompt": "Weiß droht mit Turm nach h8 mattzusetzen. Rette die Partie.",
+   "hint": "Wenn du sofort Schach gibst, bleibt Weiß keine Zeit fürs Matt.",
+   "success": "Schach! Der weiße König muss sich vom Bauern entfernen und es folgen weitere Schachgebote. Nach jedem ruhigen Zug wäre Turm nach h8 matt gewesen.",
+   "narration": "Vorsicht, Weiß droht ein Grundreihenmatt. Du hast keine Zeit zu verlieren. Gib Schach und halte den König auf Trab."
+  },
+  {
+   "id": "from-behind",
+   "title": "Schach von hinten",
+   "prompt": "Wieder droht Matt. Nur ein Zug hält remis.",
+   "hint": "Dein Turm steht weit weg auf der ersten Reihe. Wie gibst du dem weißen König von hinten Schach?",
+   "success": "Turm nach f1, Schach von hinten. Der weiße König kann den Schachgeboten nur entkommen, wenn er seinen Bauern im Stich lässt. Deshalb ist die Partie remis.",
+   "narration": "Dieselbe Gefahr. Turm nach h8 ist matt. Diesmal hält nur ein einziges Schach remis. Gib es von hinten, ganz vom anderen Ende des Bretts."
+  },
+  {
+   "id": "where-does-the-rook-go",
+   "title": "Teste dich selbst",
+   "question": "Schwarz ist am Zug. Der weiße König steht auf der fünften Reihe und will weiter vor. Wohin gehört der schwarze Turm?",
+   "options": [
+    {
+     "text": "Nach b6 auf die sechste Reihe",
+     "why": "Das ist Philidors Verteidigung. Der Turm hält den weißen König von der sechsten Reihe fern. Zieht der Bauer vor, wechselt der Turm nach hinten und gibt von dort Schach."
+    },
+    {
+     "text": "Nach b8, um die Grundreihe zu decken",
+     "why": "Ein passiver Turm verliert hier. Weiß gibt auf h8 Schach und der Turm auf b8 fällt."
+    },
+    {
+     "text": "Nach d1, um die d-Linie im Auge zu behalten",
+     "why": "Zu langsam. Der weiße König kommt auf die sechste Reihe und die Verteidigung bricht zusammen."
+    }
+   ],
+   "narration": "Letzte Frage. Der weiße König will vorrücken. Wo gehört der schwarze Turm hin? Merk dir Philidors Idee. Damit rettest du noch viele Turmendspiele mit einem Bauern weniger. Prima gemacht!"
+  }
+ ]
+}

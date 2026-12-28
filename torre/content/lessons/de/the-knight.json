@@ -1,0 +1,71 @@
+{
+ "title": "Der Springer",
+ "summary": "Der Springer zieht in L-Form. Er ist die einzige Figur, die andere überspringen kann. Sieh dir seinen Sprung an und finde heraus, warum er ungern in der Ecke steht.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "the-l-jump",
+   "title": "Ein Sprung wie ein L",
+   "text": "Der Springer zieht in L-Form. Er springt zwei Felder in eine Richtung und eins zur Seite. Von d4 aus erreicht er jedes der acht eingekreisten Felder. Achte mal auf die Farben. Bei jedem Sprung wechselt er die Feldfarbe.",
+   "narration": "Der Springer fällt aus der Reihe. Sein Sprung sieht aus wie ein L. Zwei Felder in eine Richtung und eins zur Seite. Mitten auf dem Brett hat er acht Landemöglichkeiten."
+  },
+  {
+   "id": "collect-the-stars",
+   "title": "Sammle die Sterne",
+   "narration": "Spring mit dem Springer zu jedem Stern. Denk an das L. Zwei Felder in eine Richtung und eins zur Seite."
+  },
+  {
+   "id": "jumping-over",
+   "title": "Über andere Figuren springen",
+   "text": "Nur der Springer darf über andere Figuren springen. Was dazwischen steht, spielt keine Rolle. Nur das Zielfeld zählt. So kann der Springer gleich im ersten Zug über die eigenen Bauern springen.",
+   "narration": "Der Springer hat eine besondere Fähigkeit. Er kann springen! Gleich zu Beginn der Partie hüpft er einfach über seine Bauern. [move] Nichts dazwischen kann ihn aufhalten."
+  },
+  {
+   "id": "reach-the-flag",
+   "title": "Spring zur Fahne",
+   "narration": "Überall Bauern? Für den Springer kein Problem! Spring mit ihm bis zur Fahne."
+  },
+  {
+   "id": "knight-in-the-corner",
+   "title": "Springer mögen keine Ecken",
+   "text": "In der Ecke erreicht ein Springer nur zwei Felder, im Zentrum dagegen acht. Daher der Merksatz „Springer am Rand bringt Kummer und Schand“. Stell deine Springer möglichst nahe ans Zentrum, wo sie die meisten Felder kontrollieren.",
+   "narration": "Der arme Springer! In der Ecke kommt er nur auf zwei Felder. Merk dir den Spruch „Springer am Rand bringt Kummer und Schand“. Bring deine Springer lieber Richtung Zentrum."
+  },
+  {
+   "id": "hop-and-capture",
+   "title": "Fang den Eindringling",
+   "prompt": "Ein schwarzer Turm ist auf deine zweite Reihe vorgedrungen. Schlag ihn mit dem Springer.",
+   "hint": "Zähle von b1 aus zwei Felder in eine Richtung und eins zur Seite.",
+   "success": "Der Springer schlägt den Turm auf d2. Eben hat der schwarze Turm noch deine Bauern angegriffen. Jetzt ist er weg!",
+   "narration": "Ein schwarzer Turm ist bis nach d2 in dein Lager vorgedrungen. Dein Springer auf b1 ist ganz in der Nähe. Siehst du den Sprung in L-Form, mit dem du den Turm schlagen kannst?"
+  },
+  {
+   "id": "safe-knight-capture",
+   "title": "Wo kannst du gefahrlos schlagen?",
+   "prompt": "Dein Springer kann den Läufer auf c5 oder den Bauern auf f6 schlagen. Hol dir die ungedeckte Figur.",
+   "hint": "Welche der beiden Figuren wird von einem Bauern gedeckt?",
+   "success": "Den Läufer hat niemand gedeckt. Damit hast du eine Figur gewonnen. Auf f6 hätte der Bauer von g7 deinen Springer geschlagen.",
+   "narration": "Dein Springer hat zwei Ziele. Der Bauer auf f6 gibt Schach. Schau aber genau hin, wer ihn deckt. Der Läufer auf c5 steht dagegen ganz allein."
+  },
+  {
+   "id": "knight-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Welche Aussage über den Springer stimmt?",
+   "options": [
+    {
+     "text": "Er kann über andere Figuren springen",
+     "why": "Nur der Springer darf über andere Figuren springen. Auf seinem Zielfeld darf aber keine eigene Figur stehen."
+    },
+    {
+     "text": "In der Ecke ist er am stärksten",
+     "why": "In der Ecke erreicht er nur zwei Felder. In der Mitte sind es acht."
+    },
+    {
+     "text": "Er zieht immer geradeaus",
+     "why": "So zieht der Turm. Der Springer springt in L-Form. Zwei Felder in eine Richtung und eins zur Seite."
+    }
+   ],
+   "narration": "Letzte Frage zum Springer. Welche dieser Aussagen stimmt?"
+  }
+ ]
+}

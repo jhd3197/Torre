@@ -1,0 +1,73 @@
+{
+ "title": "Der isolierte Damenbauer",
+ "summary": "Ein d-Bauer ohne Nachbarn ist Angriffsziel und Waffe zugleich. Lerne, wann du ihn blockieren und wann du seinen Raumvorteil nutzen solltest.",
+ "unit": "Bauernstruktur",
+ "steps": [
+  {
+   "id": "the-isolani",
+   "title": "Ein Bauer ohne Nachbarn",
+   "text": "Neben dem weißen d-Bauern stehen auf der c- und e-Linie keine eigenen Bauern. So einen Bauern nennt man isoliert. Der isolierte Damenbauer auf d4 kommt so oft vor, dass er einen eigenen Namen hat, Isolani. Kein anderer Bauer kann ihn decken. Das müssen die Figuren übernehmen. Diese Struktur entsteht in vielen Eröffnungen, vom Damengambit bis zur Caro-Kann-Verteidigung.",
+   "narration": "Das ist der Isolani, ein isolierter Damenbauer. Der weiße d-Bauer hat auf beiden Nachbarlinien keinen eigenen Bauern mehr. Deshalb kann ihn kein Bauer decken. Das macht ihn anfällig. Gleich siehst du aber, wie viel Schwung er auch ins Spiel bringen kann."
+  },
+  {
+   "id": "the-weakness",
+   "title": "Das schwache Feld vor dem Bauern",
+   "text": "Kein weißer Bauer kann das Feld direkt vor diesem isolierten Bauern angreifen. Der schwarze Springer ist nach d5 gesprungen. Dort steht er sicher und hindert den Bauern am Vorrücken. Das nennt man eine Blockade. Die übrigen schwarzen Figuren können jetzt Druck auf d4 machen und Weiß muss den Bauern ständig mit Figuren verteidigen.",
+   "narration": "Hier siehst du den Nachteil. Das Feld vor dem isolierten Bauern ist ideal für einen schwarzen Springer. Kein weißer Bauer kann ihn dort vertreiben. Der Springer blockiert den Bauern und die anderen schwarzen Figuren können ihn gemeinsam angreifen."
+  },
+  {
+   "id": "the-strength",
+   "title": "Raum und offene Linien als Stärke",
+   "text": "Betrachte die Stellung jetzt aus weißer Sicht. Der Bauer kontrolliert e5 und c5. Ein weißer Springer auf e5 ist deshalb schwer zu vertreiben. Auf den halboffenen c- und e-Linien finden die weißen Türme Platz und der Läufer auf d3 zielt auf den schwarzen König. Außerdem kann Weiß versuchen, im richtigen Moment mit d5 die Blockade zu sprengen und die Stellung zu öffnen. Mit vielen Figuren auf dem Brett sorgt der Isolani meist für aktives Spiel.",
+   "narration": "Jetzt die andere Seite. Der isolierte Bauer gibt Weiß Raum, einen Vorposten für den Springer auf e5 und offene Linien für die Türme. Dazu kommt die Chance, im richtigen Moment von d4 nach d5 vorzustoßen. Im Mittelspiel ist der Isolani oft eine echte Waffe."
+  },
+  {
+   "id": "tarrasch-break",
+   "title": "Der Isolani schlägt zu",
+   "prompt": "Diesmal hat Schwarz den isolierten Bauern. Nutze ihn zum Materialgewinn.",
+   "hint": "Ein vorrückender isolierter Bauer greift zwei Felder gleichzeitig an. Welche weißen Figuren stehen dort?",
+   "success": "Der Vorstoß des Isolanis nach d4 griff gleichzeitig den Springer auf c3 und den Läufer auf e3 an. Der Springer wich aus und der Bauer schlug den Läufer.",
+   "narration": "Diesmal hat Schwarz den isolierten Bauern. Weiß hat gerade einen Läufer auf e3 gestellt. Zieh den Bauern vor. Siehst du, welche beiden weißen Figuren er angreift? So gefährlich wird ein aktiver Isolani, wenn der Gegner nicht aufpasst."
+  },
+  {
+   "id": "blockade-square",
+   "title": "Wohin gehört die Blockadefigur?",
+   "question": "Schwarz möchte gegen den weißen Isolani spielen. Wo steht ein schwarzer Springer am besten?",
+   "options": [
+    {
+     "text": "Auf d5, direkt vor dem Bauern",
+     "why": "Kein weißer Bauer kann d5 angreifen. Ein Springer blockiert dort den Isolani und kontrolliert wichtige Felder."
+    },
+    {
+     "text": "Auf e4, tief in der weißen Bretthälfte",
+     "why": "Weiß kann ihn mit f2-f3 vertreiben oder abtauschen. Außerdem hält er den d-Bauern dort nicht auf."
+    },
+    {
+     "text": "Auf b4, mit Angriff auf den Läufer",
+     "why": "Weiß kann ihn mit a2-a3 vertreiben und er blockiert den Bauern nicht. Ein lästiger Angriff, aber kein dauerhafter Vorposten."
+    }
+   ],
+   "narration": "Prüfen wir die Grundidee. Du spielst gegen einen isolierten Bauern. Wo steht dein Springer am besten? Überleg, welches Feld kein gegnerischer Bauer jemals angreifen kann."
+  },
+  {
+   "id": "when-is-it-weak",
+   "title": "Teste dich selbst",
+   "question": "Wann wird ein isolierter Damenbauer meistens zu einer echten Schwäche?",
+   "options": [
+    {
+     "text": "Wenn viele Figuren abgetauscht sind, besonders im Endspiel",
+     "why": "Mit weniger Figuren gibt es weniger Angriffschancen als Ausgleich. Der einsame Bauer wird zum leichten Ziel."
+    },
+    {
+     "text": "Gleich nach der Eröffnung, wenn noch alle Figuren auf dem Brett sind",
+     "why": "Dann ist der Isolani am stärksten. Er bringt Raum, offene Linien und Angriffschancen."
+    },
+    {
+     "text": "Nie, weil er im Zentrum steht",
+     "why": "Die zentrale Stellung hilft ihm. Doch wenn die Figuren knapp werden, kann ein Bauer verloren gehen, den kein anderer Bauer deckt."
+    }
+   ],
+   "narration": "Letzte Frage. Wann wird der Isolani von einer Waffe zur Schwäche? Überleg, was sich ändert, wenn nach und nach die Figuren vom Brett verschwinden. Gut gemacht!"
+  }
+ ]
+}

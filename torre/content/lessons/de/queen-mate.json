@@ -1,0 +1,55 @@
+{
+ "title": "Matt mit König und Dame",
+ "summary": "Setze den alleinstehenden König mit König und Dame matt. Enge ihn ein, hol deinen König dazu und lass dem Gegner bis zum Matt immer einen Zug.",
+ "unit": "Einfache Mattführungen",
+ "steps": [
+  {
+   "id": "the-box",
+   "title": "Grenze den Raum ein",
+   "text": "Der schwarze König kommt weder über die e-Linie noch über die vierte Reihe, weil die Dame beides kontrolliert. Stell dir diese Grenzen wie die Wände eines Kästchens vor. Mach das Kästchen immer kleiner, bis der König am Brettrand festsitzt. Dann hol deinen eigenen König zur Hilfe.",
+   "narration": "Eine Dame allein kann nicht mattsetzen, aber sie kann den König einsperren. Hier kontrolliert sie die ganze e-Linie und die ganze vierte Reihe. Der schwarze König steckt also rechts oben in der Ecke fest. Jetzt engen wir ihn immer weiter ein, bis er am Rand bleiben muss."
+  },
+  {
+   "id": "lock-the-edge",
+   "title": "Halte den König am Rand fest",
+   "prompt": "Sperr den König mit einem Damenzug auf der Grundreihe ein. Hol deinen König heran und setze matt.",
+   "hint": "Eine Dame auf der siebten Reihe hält den König auf der achten fest. Wähle ein Feld außerhalb seiner Reichweite.",
+   "success": "Mit Dame nach f7 ziehst du eine Grenze auf der siebten Reihe. Dein König kommt nach c6 und deckt die Felder neben dem schwarzen König. Die Dame setzt matt.",
+   "narration": "Der König steht schon am Rand. Mach die Tür zu. Stell deine Dame auf die siebte Reihe, weit genug weg, damit der König sie nicht schlagen kann. Hol dann deinen eigenen König heran und setze mit der Dame matt."
+  },
+  {
+   "id": "king-comes-up",
+   "title": "Jetzt hilft der König",
+   "prompt": "Matt in zwei Zügen. Bring zuerst deinen König näher und setze dann mit der Dame matt.",
+   "hint": "Stell deinen König so, dass er die Felder vor dem schwarzen König deckt. Mit Damenschachs allein jagst du den König nur hin und her.",
+   "success": "König nach e6 deckt d7, e7 und f7. Der schwarze König kann nur nach f8 ausweichen. Dann setzt die Dame auf h8 entlang der Grundreihe matt.",
+   "narration": "Mit Schachgeboten allein kommst du hier nicht weiter. Zieh deinen König nach e6, damit er die Felder vor dem schwarzen König deckt. Schwarz kann nur zur Seite ausweichen und deine Dame setzt auf der Grundreihe matt."
+  },
+  {
+   "id": "stalemate-trap",
+   "title": "Vorsicht vor Patt",
+   "text": "Geh die Züge durch. Dame nach b6 sieht vernichtend aus, aber der schwarze König steht nicht im Schach und hat keinen legalen Zug. Das ist Patt und die Partie endet remis. Wenn der König kaum noch Felder hat, gib entweder Schach oder lass ihm mindestens ein Feld.",
+   "narration": "Aufgepasst, jetzt kommt ein klassischer Fehler. Dame nach b6. [move] Die Dame nimmt dem König jedes Feld, gibt aber kein Schach. Schwarz kann nicht mehr ziehen. Das ist Patt, also remis. Lass dem König immer ein Feld oder gib Schach."
+  },
+  {
+   "id": "find-the-mate",
+   "title": "Matt oder Patt?",
+   "question": "Weiß ist am Zug. Welcher Damenzug setzt matt?",
+   "options": [
+    {
+     "text": "Dame nach a6",
+     "why": "Die Dame gibt Schach und deckt a7. Dein König deckt b7 und b8. Schwarz kann nicht entkommen. Schachmatt!"
+    },
+    {
+     "text": "Dame nach b6",
+     "why": "Schwarz kann nicht ziehen, aber die Dame auf b6 gibt kein Schach. Das ist Patt, also remis."
+    },
+    {
+     "text": "Dame nach c6",
+     "why": "Die Dame gibt Schach, doch der schwarze König kann nach a7 entkommen."
+    }
+   ],
+   "narration": "Probiere jeden Zug aus. Gibt die Dame Schach? Kann der schwarze König entkommen? Such ein Schach, aus dem es keinen Ausweg gibt."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "remaining": "Noch {{value}} bis {{tier}}",
+ "completeTier": "Alle Stufen erreicht",
+ "families": {
+  "milestones": "Meilensteine",
+  "tactics": "Taktik",
+  "strategy": "Strategie"
+ },
+ "tiers": {
+  "locked": "Gesperrt",
+  "unlocked": "Freigeschaltet",
+  "bronze": "Bronze",
+  "silver": "Silber",
+  "gold": "Gold"
+ },
+ "loading": "Deine Auszeichnungen werden gezählt…",
+ "label": "Auszeichnungen",
+ "earned_one": "{{count}} von {{total}} Auszeichnungen verdient",
+ "earned_other": "{{count}} von {{total}} Auszeichnungen verdient",
+ "intro": "Jede Partie und jede gelöste Aufgabe zählt. Schalte Auszeichnungen frei und hol dir dann Bronze, Silber und Gold.",
+ "maxed": "{{value}} {{unit}} · höchste Stufe",
+ "toNext": "{{value}} / {{next}} {{unit}}"
+}

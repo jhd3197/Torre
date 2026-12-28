@@ -384,7 +384,7 @@ export function GamePage() {
     <>
       {/* The top bar carries this page's controls: back to the games, flip, copy, and the rest under More. */}
       <TopbarSlot slot="lead">
-        <Link className="board-back" id="all-games" to={returnTo} state={location.state?.library}>‹ {t(returnTo === '/play' ? 'play:lobby.backToGame'
+        <Link className="board-back" id="all-games" to={returnTo} state={location.state?.library}>{t(returnTo === '/play' ? 'play:lobby.backToGame'
           : returnTo.startsWith('/play/bots') ? 'play:lobby.title' : returningToStats ? 'game.backStats' : 'game.allGames')}</Link>
         {!phone && <div className="review-head">
           <h1 title={title}>{title}</h1>

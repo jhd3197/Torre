@@ -1,0 +1,69 @@
+{
+ "title": "Die Elefantenfalle",
+ "summary": "Im abgelehnten Damengambit hält Weiß den schwarzen Springer für gefesselt und schlägt den Bauern auf d5. Ein überraschendes Läuferschach gewinnt eine Figur.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "the-setup",
+   "title": "Eine Fesselung auf f6",
+   "text": "Im abgelehnten Damengambit fesselt der weiße Läufer auf g5 den schwarzen Springer auf f6 an die Dame. Schwarz zieht den anderen Springer nach d7. Nach dem Tausch auf d5 greift der weiße Springer von c3 den Bauern dort an. Sein einziger Verteidiger scheint der gefesselte Springer zu sein.",
+   "narration": "Der weiße Läufer fesselt den schwarzen Springer an die Dame. Schwarz zieht den anderen Springer nach d7. [move] Weiß tauscht auf d5 die Bauern. [move] Schwarz schlägt zurück. [move] Jetzt sieht der Bauer wie ein Geschenk aus. Nur der gefesselte Springer deckt ihn."
+  },
+  {
+   "id": "take-back-anyway",
+   "title": "Schlag trotzdem zurück",
+   "prompt": "Weiß hat den Bauern auf d5 genommen. Finde die beste Antwort.",
+   "hint": "Eine Fesselung an die Dame ist nicht absolut. Was passiert, wenn Weiß deine Dame nimmt?",
+   "success": "Springer schlägt d5! Schlägt Weiß deine Dame auf d8, hast du ein Schach, mit dem du alles und noch mehr zurückgewinnst.",
+   "narration": "Weiß hat deinen Bauern geschlagen und glaubt, dein Springer könne nicht ziehen. Schau genauer hin. Wie schlimm wäre es wirklich, die Dame zu verlieren?"
+  },
+  {
+   "id": "the-greedy-bishop",
+   "title": "Die Dame fällt",
+   "text": "Nimmt Weiß die Dame, gibt der schwarze Läufer zuerst auf b4 Schach. Weiß kann nur die Dame auf d2 dazwischenstellen. Dort ist sie gefesselt. Nach dem Abtausch hat Schwarz eine Figur mehr.",
+   "narration": "Wenn Weiß deine Dame schlägt, bleib ganz ruhig. [move] Dein Läufer gibt zuerst auf b4 Schach. [move] Weiß kann nur die Dame dazwischenstellen. Am Ende hast du eine Figur mehr."
+  },
+  {
+   "id": "cash-in",
+   "title": "Hol dir den Gewinn",
+   "prompt": "Weiß hat das Schach mit der Dame abgewehrt. Gewinne jetzt Material.",
+   "hint": "Der weiße Läufer auf d8 ist abgeschnitten und die Dame auf d2 an den König gefesselt.",
+   "success": "König schlägt d8. Die gefesselte weiße Dame wird gegen deinen Läufer getauscht. Insgesamt gewinnst du einen Springer für einen Bauern. Du kannst auch zuerst die Dame auf d2 schlagen.",
+   "narration": "Die weiße Dame hat sich dazwischengestellt. Jetzt hängen der weiße Läufer und die Dame. Greif zu!"
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Weiß hat auf d5 getauscht. Schlag zurück. Falls Weiß den Bauern stehen lässt, entwickle deine Figuren weiter.",
+   "nudge": "Schlag zuerst zurück. Denk dann an die Fesselung deines Springers.",
+   "hint": "Läufer nach e7 löst die Fesselung und bereitet die Rochade vor. Die Bauernzüge nach c6 oder h6 sind ebenfalls gut.",
+   "success": "Weiß hat den Bauern nach e3 gezogen und d5 in Ruhe gelassen. Das ist die richtige Verteidigung. Dein Bauer auf d5 steht sicher. Entwickle dich einfach weiter. Läufer nach e7, Rochade, dann Bauer nach c6.",
+   "branches": [
+    {
+     "success": "Weiß entwickelt den Springer nach f3, statt zuzugreifen. Löse die Fesselung mit Läufer e7 oder greif den Läufer mit dem Bauernzug nach h6 an. Dann rochiere. Dein Bauer auf d5 ist sicher, und du stehst solide."
+    }
+   ],
+   "narration": "Ein guter Gegner lässt deinen Bauern stehen. Schlag auf d5 zurück. Entwickelt Weiß einfach seine Figuren, verzichte auf weitere Tricks. Löse die Fesselung und rochiere."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum durfte der Springer auf f6 auf d5 zurückschlagen?",
+   "options": [
+    {
+     "text": "Nimmt Weiß die Dame, gewinnt das Schach auf b4 die Dame zurück.",
+     "why": "Richtig. Der Springer war nur an die Dame gefesselt. Durch das Läuferschach bekommst du die Dame und noch Material dazu."
+    },
+    {
+     "text": "Der Springer auf d7 deckte die Dame.",
+     "why": "Der Springer auf d7 deckt d8 nicht. Entscheidend ist das Läuferschach auf b4."
+    },
+    {
+     "text": "Weiß darf die Dame nicht schlagen, solange ein Springer gefesselt ist.",
+     "why": "Weiß darf das durchaus. Es kostet nur Material."
+    }
+   ],
+   "narration": "Letzte Frage. Dein Springer schien gefesselt, und trotzdem hast du ihn gezogen. Warum ging das gut?"
+  }
+ ]
+}

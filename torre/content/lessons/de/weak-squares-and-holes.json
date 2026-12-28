@@ -1,0 +1,55 @@
+{
+ "title": "Schwache Felder und Löcher",
+ "summary": "Mit jedem Bauernzug bleiben Felder zurück, die kein Bauer mehr decken kann. Lerne, solche Löcher zu erkennen und mit deinen Figuren zu besetzen.",
+ "unit": "Planung",
+ "steps": [
+  {
+   "id": "what-is-a-hole",
+   "title": "Felder, die kein Bauer decken kann",
+   "text": "Bauern ziehen nur vorwärts. Ist ein Bauer erst an einem Feld vorbeigezogen, kann er es nie wieder decken. Schwarz hat den g-Bauern nach g6 gezogen und der e-Bauer ist weg. Kein schwarzer Bauer kann also je wieder f6 oder h6 kontrollieren. So ein Feld heißt Loch oder schwaches Feld. Schwarz hat außerdem den schwarzfeldrigen Läufer verloren, der diese Felder decken könnte. Jetzt können weiße Figuren dort eindringen.",
+   "narration": "Bauern können nicht zurückziehen. Bei jedem Bauernzug bleiben deshalb Felder zurück, die dieser Bauer nie wieder decken kann. Der schwarze g-Bauer ist nach g6 gezogen. Jetzt sind f6 und h6 Löcher, die kein schwarzer Bauer mehr decken kann."
+  },
+  {
+   "id": "land-in-the-hole",
+   "title": "Hinein ins Loch",
+   "prompt": "Nutze das Loch auf f6, um Material zu gewinnen.",
+   "hint": "Kein Bauer kann einen Springer auf f6 angreifen. Was würde der Springer von dort aus angreifen?",
+   "success": "Der Springer ist mit Schach ins Loch gesprungen und hat gleichzeitig die Dame auf d7 angegriffen. Kein Bauer konnte ihm dort etwas anhaben und die Dame ging verloren.",
+   "narration": "Das Loch auf f6 liegt direkt neben dem schwarzen König und kein schwarzer Bauer kann es je wieder decken. Spring mit Schach hinein. Was greift dein Springer außerdem an?"
+  },
+  {
+   "id": "holes-around-the-king",
+   "title": "Löcher rund um den König",
+   "text": "Hier sitzt der weiße Läufer schon im Loch auf f6 und deckt g7. Schwarz hat keinen schwarzfeldrigen Läufer mehr, der die schwarzen Felder um den König verteidigen könnte. Entstehen solche Löcher neben dem König, können Dame und Leichtfiguren oft eindringen und mattsetzen.",
+   "narration": "Der weiße Läufer sitzt schon im Loch auf f6 und zielt auf g7. Schwarz hat nichts, womit sich die schwarzen Felder um den König decken lassen. Da liegt ein Matt in der Luft."
+  },
+  {
+   "id": "queen-to-the-hole",
+   "title": "Die Dame kommt dazu",
+   "prompt": "Nutze das andere Loch und erzwinge das Matt.",
+   "hint": "Stell die Dame auf h6. Was droht sie zusammen mit dem Läufer?",
+   "success": "Die Dame ist ins Loch auf h6 gezogen und hat Matt auf g7 gedroht, gedeckt vom Läufer. Schwarz hatte weder einen Bauern noch einen Läufer, um g7 zu decken. Also war es matt.",
+   "narration": "Dein Läufer deckt g7. Bring die Dame in das andere Loch auf h6 und droh mit Matt. Keine schwarze Figur kann die schwarzen Felder rechtzeitig decken."
+  },
+  {
+   "id": "why-holes",
+   "title": "Teste dich selbst",
+   "question": "Was macht ein Feld zu einem Loch?",
+   "options": [
+    {
+     "text": "Kein Bauer der verteidigenden Seite kann es je wieder angreifen",
+     "why": "Weil Bauern nicht zurückziehen können, lässt sich eine gegnerische Figur auf so einem Feld oft nur noch abtauschen."
+    },
+    {
+     "text": "Es ist ein leeres Feld in der Nähe des Königs",
+     "why": "Leere Felder gibt es überall. Ein Loch ist deshalb besonders, weil kein verteidigender Bauer es je wieder decken kann."
+    },
+    {
+     "text": "Gegnerische Bauern greifen es an",
+     "why": "Das beschreibt ein Feld, das dein Gegner kontrolliert. Ein Loch in deiner Stellung muss es deshalb noch lange nicht sein."
+    }
+   ],
+   "narration": "Letzte Frage. Wann wird aus einem gewöhnlichen Feld ein Loch? Überleg, welche Steine es nie wieder decken können. Gut gemacht!"
+  }
+ ]
+}

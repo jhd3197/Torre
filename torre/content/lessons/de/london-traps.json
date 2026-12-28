@@ -1,0 +1,55 @@
+{
+ "title": "Fallen im Londoner System",
+ "summary": "Hüte dich vor dem Trick mit ...c4 gegen b2. Stell selbst eine Falle mit dem Läuferopfer auf h7.",
+ "unit": "Londoner System",
+ "steps": [
+  {
+   "id": "autopilot",
+   "title": "Die Gefahr der Routine",
+   "text": "Der vertraute Aufbau verführt dazu, die Züge blind zu spielen. Hier zieht Weiß den Läufer nach d3, obwohl die Dame auf b6 schon auf b2 zielt. Schwarz greift den Läufer mit ...c4! an. Er muss weg, und die Dame schlägt auf b2 mit Angriff auf deinen Turm auf a1. Spiel die Züge nach.",
+   "narration": "Die größte Gefahr im Londoner System ist der Autopilot. Bauer nach d4. [move] Schwarz antwortet d5. [move] Läufer nach f4. [move] Springer nach f6. [move] Bauer nach e3. [move] Schwarz spielt c5. [move] Springer nach f3. [move] Die schwarze Dame kommt nach b6. [move] Weiß zieht wie immer den Läufer nach d3. [move] Ein Bauernzug greift ihn an. [move] Der Läufer muss weg. [move] Und b2 fällt. [move]"
+  },
+  {
+   "id": "limit-the-damage",
+   "title": "Begrenze den Schaden",
+   "prompt": "Du bist in die Falle getappt und b2 ist weg. Jetzt zielt die schwarze Dame auf deinen Turm auf a1. Rette ihn mit einem nützlichen Zug.",
+   "hint": "Deine Dame auf d1 könnte a1 entlang der ersten Reihe decken, wenn eine Figur aus dem Weg ginge.",
+   "success": "Springer nach d2 entwickelt eine Figur und räumt die erste Reihe. Die Dame deckt jetzt den Turm. Du verlierst nur einen Bauern. Deck nächstes Mal b2 mit der Dame, bevor der Läufer nach d3 zieht.",
+   "narration": "Nehmen wir an, dir ist das passiert. Der Bauer ist weg und der Turm auf a1 in Gefahr. Verlier nicht noch mehr! Wie kannst du eine Figur entwickeln und den Turm schützen?"
+  },
+  {
+   "id": "greek-gift-setup",
+   "title": "Eine Falle für Schwarz mit dem Läufer auf h7",
+   "text": "Jetzt die gute Nachricht. Dein Bauer auf e5 hat den schwarzen Springer von f6 vertrieben, der sonst h7 deckt. Die schwarze Dame auf b6 erreicht weder g5 noch h5. Wenn der Läufer auf d3, ein Springer mit Sprung nach g5 und die Dame bereitstehen, entscheidet oft das klassische Läuferopfer auf h7. Man nennt es auch das griechische Geschenk.",
+   "narration": "Jetzt wird es spannend. Der schwarze Springer musste von f6 weg. Nur noch der König deckt h7. Dein Läufer, dein Springer und deine Dame stehen bereit. Das ist die ideale Stellung für ein berühmtes Opfer, das griechische Geschenk."
+  },
+  {
+   "id": "greek-gift",
+   "title": "Das griechische Geschenk",
+   "prompt": "Opfere den Läufer auf h7 und hol Springer und Dame dazu.",
+   "hint": "Schlag auf h7 mit Schach und spring mit Schach nach g5. Geht der König nach g6, bring die Dame auf die g-Linie.",
+   "success": "Mit Dame g4 stehen Dame und König auf g6 auf einer Linie. Jeder Springerzug gibt jetzt Abzugsschach. Der schwarze König ist in großer Gefahr und Schwarz muss meist Material zurückgeben. Nach dem Rückzug des Königs nach g8 hätte Dame h5 zum Matt geführt.",
+   "narration": "Los geht’s! Der Läufer schlägt auf h7 mit Schach. Der Springer gibt auf g5 Schach. Sobald der König nach g6 kommt, zieh deine Dame auf die g-Linie hinter den Springer."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum hat das Läuferopfer auf h7 hier funktioniert?",
+   "options": [
+    {
+     "text": "Kein Springer auf f6 deckte h7. Der weiße Springer und die Dame konnten schnell eingreifen.",
+     "why": "Genau. Ohne den Springer auf f6 deckt nur der König h7. Das Springerschach auf g5 und die Dame entscheiden die Partie."
+    },
+    {
+     "text": "Das Opfer funktioniert nach der schwarzen Rochade immer.",
+     "why": "Die Voraussetzungen müssen stimmen. Steht ein Springer auf f6 oder deckt eine schwarze Figur g5, kostet das Opfer meist einfach einen Läufer."
+    },
+    {
+     "text": "Die schwarze Dame saß auf b6 fest.",
+     "why": "Die Dame konnte ziehen. Sie war nur zu weit weg, um ihrem König zu helfen."
+    }
+   ],
+   "narration": "Letzte Frage. Warum hat das griechische Geschenk hier funktioniert? Merk dir die Voraussetzungen, dann erkennst du die Gelegenheit auch in deinen eigenen Partien. Gut gemacht!"
+  }
+ ]
+}

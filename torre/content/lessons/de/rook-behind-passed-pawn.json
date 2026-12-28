@@ -1,0 +1,54 @@
+{
+ "title": "Türme hinter die Freibauern",
+ "summary": "Die Tarrasch-Regel besagt, dass der Turm im Turmendspiel hinter den Freibauern gehört. Das gilt für eigene und gegnerische Freibauern.",
+ "steps": [
+  {
+   "id": "tarrasch-rule",
+   "title": "Die Tarrasch-Regel",
+   "text": "Der deutsche Meister Siegbert Tarrasch lehrte eine einfache Regel fürs Turmendspiel. Stell deinen Turm hinter die Freibauern. Von hinten unterstützt der Turm den Vormarsch des eigenen Bauern. Mit jedem Schritt des Bauern wächst der Spielraum des Turms. Steht er vor dem Bauern, wird er dagegen immer weiter eingeengt.",
+   "narration": "Vom deutschen Schachmeister Siegbert Tarrasch stammt eine berühmte Regel fürs Turmendspiel. Türme gehören hinter die Freibauern. Von hinten unterstützt der Turm den Bauern beim Vorrücken und mit jedem Schritt des Bauern hat der Turm mehr Platz."
+  },
+  {
+   "id": "defend-from-behind",
+   "title": "Geh hinter deinen Bauern",
+   "prompt": "Dein a-Bauer ist angegriffen. Wie deckst du ihn am besten?",
+   "hint": "Auf welcher Linie steht dein Freibauer? Stell den Turm auf dieselbe Linie, auf die vom Umwandlungsfeld abgewandte Seite.",
+   "success": "Turm nach a1. Er deckt den Bauern von hinten und unterstützt seinen Vormarsch. Der schwarze Turm sitzt vor dem Bauern fest, während der weiße König ungehindert zum Damenflügel laufen kann.",
+   "narration": "Der schwarze Turm hat deinen a-Bauern im Visier. Deck den Bauern von hinten. So kann dein Turm ihn den ganzen Weg bis ans andere Ende des Bretts begleiten."
+  },
+  {
+   "id": "rook-in-front",
+   "title": "Der Turm vor dem Bauern",
+   "text": "Hier steht der weiße Turm vor seinem eigenen Bauern. Er muss dort bleiben, um ihn zu decken, und kann auf der a-Linie überhaupt nicht ziehen. Der schwarze Turm hält den Bauern von hinten aus der Ferne im Blick. So bleibt der schwarze König frei. Solche Stellungen sind meist remis, auch mit einem Bauern weniger.",
+   "narration": "Jetzt siehst du den umgekehrten Fall. Der weiße Turm sitzt vor seinem eigenen Bauern fest und kann nichts ausrichten. Der schwarze Turm passt von hinten auf. Das macht den entscheidenden Unterschied. Solche Stellungen sind oft remis, selbst mit einem Bauern weniger."
+  },
+  {
+   "id": "defend-behind",
+   "title": "Hinter den gegnerischen Bauern",
+   "prompt": "Du spielst mit Schwarz. Der weiße a-Bauer läuft los. Wie hältst du ihn am besten auf?",
+   "hint": "Die Regel gilt auch in der Verteidigung. Komm dem weißen Turm zuvor und geh hinter den Bauern.",
+   "success": "Turm nach a1. Dein Turm hält den Bauern von hinten auf. Stellt sich der weiße Turm vor den Bauern, wird er passiv. Hätte Schwarz den eigenen Turm vor den Bauern gestellt, wäre die Stellung passiv und verloren.",
+   "narration": "Jetzt verteidigst du. Der weiße Bauer ist gefährlich und der weiße Turm möchte hinter ihn. Komm ihm zuvor! Die Regel gilt für beide Seiten. Der Turm gehört hinter den Bauern."
+  },
+  {
+   "id": "where-does-it-go",
+   "title": "Teste dich selbst",
+   "question": "Im Turmendspiel steht ein Freibauer auf dem Brett. Wohin gehört dein Turm?",
+   "options": [
+    {
+     "text": "Hinter den Freibauern, egal wem er gehört",
+     "why": "Hinter deinem eigenen Bauern unterstützt du seinen Vormarsch. Hinter dem gegnerischen Bauern behältst du ihn im Blick, wie weit er auch vorzieht."
+    },
+    {
+     "text": "Vor den Bauern, um ihn zu blockieren",
+     "why": "Vor dem Bauern wird der Turm eingeengt. Den Bauern zu blockieren ist Aufgabe des Königs."
+    },
+    {
+     "text": "Neben den Bauern auf dieselbe Reihe",
+     "why": "Von der Seite kann der Turm den Bauern decken. Dort lässt er sich aber leicht vom gegnerischen König und Turm vertreiben."
+    }
+   ],
+   "narration": "Letzte Frage. Wo gehört dein Turm hin, wenn es einen Freibauern gibt? Merk dir die Tarrasch-Regel. Sie wird dir schon im nächsten Turmendspiel helfen. Gut gemacht!"
+  }
+ ]
+}

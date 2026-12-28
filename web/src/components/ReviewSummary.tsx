@@ -93,7 +93,6 @@ export function WorthALook({ moments, cursor, onGo, note, allMoves }: {
               onClick={() => onGo(moment.target)}>
               <img src={gradeIcon(moment.grade)} alt="" width="28" height="28" />
               <span><strong>{moment.title}</strong><small>{moment.detail}</small></span>
-              <i aria-hidden="true">›</i>
             </button>
           </li>
         ))}

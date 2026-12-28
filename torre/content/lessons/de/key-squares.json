@@ -1,0 +1,62 @@
+{
+ "title": "Schlüsselfelder",
+ "summary": "Jeder Bauer hat einige Schlüsselfelder. Erreicht dein König eines davon, kannst du den Bauern umwandeln, egal wer am Zug ist.",
+ "steps": [
+  {
+   "id": "what-are-key-squares",
+   "title": "Zwei Reihen voraus",
+   "text": "Steht der Bauer noch in der eigenen Bretthälfte, liegen seine drei Schlüsselfelder zwei Reihen vor ihm. Beim Bauern auf e4 sind das d6, e6 und f6. Erreicht der weiße König eines davon, kann sich der Bauer in eine Dame umwandeln, egal wer am Zug ist. Statt lange zu rechnen, musst du nur noch klären, ob dein König rechtzeitig dort ankommt.",
+   "narration": "Für jeden Bauern gibt es ein paar ganz besondere Felder, die Schlüsselfelder. Steht der Bauer noch in der eigenen Bretthälfte, sind das die drei Felder zwei Reihen vor ihm. Bring deinen König auf eines davon und der Bauer wird zur Dame, ganz gleich, wer am Zug ist."
+  },
+  {
+   "id": "far-behind",
+   "title": "Der Bauer kann warten",
+   "prompt": "Die Schlüsselfelder des Bauern auf f2 sind e4, f4 und g4. Erreiche eines davon.",
+   "hint": "Dein König ist von einem dieser Felder nur einen Schritt entfernt.",
+   "success": "Mit dem Königszug nach e4 besetzt du ein Schlüsselfeld. Die Partie ist schon gewonnen, obwohl der Bauer noch gar nicht gezogen hat. Nach einem Bauernzug könnte der schwarze König dir die Schlüsselfelder nehmen.",
+   "narration": "Der Bauer steht noch auf seinem Ausgangsfeld. Das macht nichts. Seine Schlüsselfelder sind e4, f4 und g4. Dein König steht nur einen Schritt neben einem davon. Besetze es und der Sieg ist dir sicher."
+  },
+  {
+   "id": "beat-the-king-there",
+   "title": "Sei schneller als der andere König",
+   "prompt": "Die Schlüsselfelder des Bauern auf c3 sind b5, c5 und d5. Sei zuerst dort.",
+   "hint": "Welches Schlüsselfeld kann dein König sofort erreichen?",
+   "success": "Mit dem Königszug nach b5 erreichst du ein Schlüsselfeld, bevor der schwarze König es decken kann. Von dort führt dein König den Bauern bis ans Ziel.",
+   "narration": "Hier ist der schwarze König ganz in der Nähe. Du musst also schnell sein. Die Schlüsselfelder des Bauern auf c3 sind b5, c5 und d5. Schnapp dir sofort eines davon."
+  },
+  {
+   "id": "further-up",
+   "title": "Weiter vorn auf dem Brett",
+   "text": "Sobald der Bauer in die gegnerische Bretthälfte kommt, hat er mehr Schlüsselfelder. Zu den drei Feldern zwei Reihen vor ihm kommen die drei Felder direkt vor ihm dazu. Beim Bauern auf e5 sind das d6, e6, f6, d7, e7 und f7. Je weiter der Bauer gekommen ist, desto leichter wird der Gewinn.",
+   "narration": "Überquert der Bauer die Brettmitte, bekommt er zusätzliche Schlüsselfelder. Jetzt zählen die drei Felder direkt vor ihm und die drei in der Reihe davor. Für einen Bauern auf e5 sind das insgesamt sechs Felder."
+  },
+  {
+   "id": "six-squares",
+   "title": "Sechs Felder zur Auswahl",
+   "prompt": "Stell deinen König auf ein Schlüsselfeld des Bauern auf e5.",
+   "hint": "Zwei Schlüsselfelder liegen direkt neben deinem König. Eines davon grenzt aber auch an den schwarzen König.",
+   "success": "König nach d6. Von dort begleitet dein König den Bauern. Wohin der schwarze König auch geht, der Bauer rückt mit deinem König an seiner Seite vor.",
+   "narration": "Dein König kann sofort ein Schlüsselfeld erreichen. Eines der beiden Felder ist aber tabu, weil der schwarze König es deckt. Wähle das sichere."
+  },
+  {
+   "id": "name-them",
+   "title": "Teste dich selbst",
+   "question": "Welche Schlüsselfelder hat ein weißer Bauer auf d3?",
+   "options": [
+    {
+     "text": "c5, d5 und e5",
+     "why": "Der Bauer steht in der weißen Bretthälfte. Seine drei Schlüsselfelder liegen also zwei Reihen vor ihm."
+    },
+    {
+     "text": "c4, d4 und e4",
+     "why": "Diese Felder liegen nur eine Reihe vor dem Bauern. Von dort aus kann sich der schwarze König noch die Opposition sichern und remis halten."
+    },
+    {
+     "text": "Nur d8",
+     "why": "Dort wandelt sich der Bauer um. Auf einem Schlüsselfeld muss dein König stehen, um die Umwandlung zu erzwingen."
+    }
+   ],
+   "narration": "Eine letzte Frage! Welche Schlüsselfelder hat ein weißer Bauer auf d3? Wenn du sie kennst, wird aus manchem Bauernendspiel ein einfaches Wettrennen. Gut gemacht!"
+  }
+ ]
+}

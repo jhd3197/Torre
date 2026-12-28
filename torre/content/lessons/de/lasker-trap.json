@@ -1,0 +1,78 @@
+{
+ "title": "Die Lasker-Falle",
+ "summary": "In Albins Gegengambit marschiert ein schwarzer Bauer bis zur ersten Reihe und verwandelt sich mit Schach in einen Springer.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "albin",
+   "title": "Albins Gegengambit",
+   "text": "Auf das Damengambit kann Schwarz mit dem Bauernzug nach e5 sofort zum Gegenangriff übergehen. Nachdem Weiß geschlagen hat, engt der Bauer auf d4 die weiße Stellung ein. Die folgende Falle ist nach Weltmeister Emanuel Lasker benannt.",
+   "narration": "Das ist Albins Gegengambit. Bauer nach d4. [move] Bauer nach d5. [move] Weiß bietet das Damengambit an. [move] Schwarz kontert mit dem Bauernzug nach e5. [move] Weiß schlägt. [move] Und der schwarze Bauer landet auf d4, direkt im Weg von Weiß. [move]"
+  },
+  {
+   "id": "white-errs",
+   "title": "Zu sorglos zugegriffen",
+   "text": "Bauer nach e3 sieht natürlich aus, bietet Schwarz aber ein Ziel. Nach Läufer b4 mit Schach und Läufer d2 schlägt der schwarze Bauer auf e3. Weiß muss mit dem f-Bauern zurückschlagen. Stattdessen holt sich Weiß mit Läufer schlägt b4 eine Figur und vergisst den Bauern auf e3.",
+   "narration": "Weiß spielt den naheliegenden Bauernzug nach e3. [move] Läufer nach b4, Schach. [move] Weiß stellt den Läufer dazwischen. [move] Der schwarze d-Bauer schlägt und nähert sich dem weißen König. [move] Wenn Weiß jetzt den Läufer statt des Bauern schlägt, [move] geht es böse aus."
+  },
+  {
+   "id": "the-pawn-runs",
+   "title": "Der Bauer marschiert",
+   "prompt": "Weiß hat deinen Läufer geschlagen. Bring deinen Bauern durch!",
+   "hint": "Schlag zuerst mit Schach. Überlege auf der letzten Reihe genau, welche Figur du wählen solltest.",
+   "success": "Bauer schlägt f2 mit Schach treibt den König nach e2. Dann schlägt der Bauer auf g1 und wird mit Schach zum Springer. Bei einer Umwandlung in eine Dame könnte Weiß auf d8 mit Schach die Damen tauschen und alles retten.",
+   "narration": "Dein Bauer auf e3 ist nur noch zwei Schritte vom Brettrand entfernt. Schlag mit Schach und wandle ihn dann um. Aber Vorsicht, eine neue Dame ist hier nicht die beste Wahl!"
+  },
+  {
+   "id": "why-a-knight",
+   "title": "Warum keine Dame?",
+   "text": "Eine neue Dame gäbe kein Schach. Weiß könnte auf d8 mit Schach die schwarze Dame schlagen. Nach dem Rückschlag des Königs nähme der Turm die neue Dame. Das Material wäre ausgeglichen und der Angriff vorbei. Der Springer auf g1 gibt Schach. So hat Weiß keine Zeit für diesen Zwischenzug.",
+   "narration": "Warum ein Springer? Nehmen wir an, Schwarz holt sich auf g1 eine Dame. [move] Sie gibt kein Schach. Also tauscht Weiß auf d8 mit Schach die Damen. [move] Der König schlägt zurück. [move] Und der Turm schlägt die neue Dame. [move] Ein Springer gibt dagegen Schach, und das hat Vorrang."
+  },
+  {
+   "id": "skewer-the-queen",
+   "title": "Gewinne die Dame",
+   "prompt": "Der Turm hat deinen neuen Springer geschlagen. Hol dir jetzt die weiße Dame.",
+   "hint": "Der weiße König und die Dame stehen auf derselben Diagonale. Gib auf dieser Diagonale Schach.",
+   "success": "Läufer g4 mit Schach spießt den König und die Dame dahinter auf. Weicht der König aus, schlägst du die Dame. Wäre der weiße König stattdessen nach e1 gegangen, ginge der Angriff mit Dame h4 Schach weiter.",
+   "narration": "Der weiße Turm hat deinen Springer geschlagen. Schau mal, der weiße König und die Dame stehen auf einer Diagonale. Ein einziges Läuferschach gewinnt die Dame."
+  },
+  {
+   "id": "if-they-dont-fall",
+   "title": "Wenn die Falle nicht zuschnappt",
+   "prompt": "Die meisten spielen den Bauern gar nicht nach e3. Der Hauptzug ist Springer nach f3. Entwickle deine Figuren und greif den Bauern auf e5 an.",
+   "nudge": "Entwickle einen Springer, der dir hilft, den Bauern zurückzugewinnen.",
+   "hint": "Springer nach c6 greift e5 an. Der andere Springer zieht über e7 nach g6.",
+   "success": "Springer nach c6, dann der andere Springer über e7 nach g6. Beide nehmen e5 ins Visier, und oft gewinnst du den Bauern zurück. Auch Bauer nach a5 ist gut.",
+   "branches": [
+    {
+     "success": "Weiß will den Läufer nach g2 stellen. Zieh den Springer über e7 nach g6 und greif den Bauern auf e5 an, bevor Weiß ihn deckt."
+    },
+    {
+     "success": "Weiß will den Bauern nach b4 ziehen. Auch hier greift der Springer über e7 und g6 den Bauern auf e5 an. Die Bauernzüge nach a5 oder g6 sind ebenfalls gut."
+    }
+   ],
+   "narration": "Ein aufmerksamer Gegner fällt nicht auf die Lasker-Falle herein. Weiß entwickelt einfach den Springer nach f3. Dann ist deine Aufgabe, den geopferten Bauern auf e5 zurückzugewinnen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum ist die Umwandlung in einen Springer hier stärker als die in eine Dame?",
+   "options": [
+    {
+     "text": "Der Springer gibt Schach. Weiß hat keine Zeit, auf d8 die Damen zu tauschen.",
+     "why": "Richtig. Eine Dame auf g1 gibt kein Schach. Weiß würde zuerst auf d8 mit Schach schlagen."
+    },
+    {
+     "text": "Im Endspiel sind Springer mehr wert als Damen.",
+     "why": "Eine Dame ist etwa drei Springer wert. Hier entscheidet das Schach."
+    },
+    {
+     "text": "Eine Dame auf g1 würde pattsetzen.",
+     "why": "Hier gibt es kein Patt. Das Problem ist der Damentausch mit Schach auf d8."
+    }
+   ],
+   "narration": "Letzte Frage. Warum haben wir den Springer der Dame vorgezogen? Überleg dir, was Weiß zuerst spielen könnte, wenn die neue Figur kein Schach gäbe."
+  }
+ ]
+}

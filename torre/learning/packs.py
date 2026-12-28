@@ -17,6 +17,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from torre import translations
 from torre.server import jobs
 log = logging.getLogger(__name__)
 
@@ -71,7 +72,7 @@ def installed(data_dir):
     return out
 
 
-VOICES = ('en', 'en-male', 'es', 'es-male', 'pt', 'pt-male')
+VOICES = tuple(voice for lang in translations.LANGS for voice in (lang, f'{lang}-male'))
 
 
 def audio_file(data_dir, voice, name):

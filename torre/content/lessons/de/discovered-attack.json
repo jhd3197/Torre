@@ -1,0 +1,48 @@
+{
+ "title": "Abzugsangriffe",
+ "summary": "Zieh eine Figur aus dem Weg und lass die Figur dahinter angreifen. Gibt die hintere Figur Schach, heißt das Abzugsschach.",
+ "steps": [
+  {
+   "id": "hidden-attacker",
+   "title": "Der versteckte Angreifer",
+   "text": "Der weiße Läufer auf b2 zielt auf den Turm auf h8. Doch der eigene Springer auf d4 steht im Weg. Springt er weg, ist der Weg für den Läufer frei. Das ist ein Abzugsangriff. Ein Zug schafft hier zwei Drohungen. Der Springer gibt Schach, Schwarz muss den König retten und der Läufer schlägt den Turm.",
+   "narration": "Siehst du den Läufer auf b2? Er möchte den Turm auf h8 schlagen, aber dein eigener Springer steht im Weg. Also springt er mit Schach nach c6! [move] Schwarz muss den König retten. [move] Und jetzt schlägt der Läufer den Turm. [move]"
+  },
+  {
+   "id": "discovered-check-queen",
+   "title": "Abzugsschach",
+   "prompt": "Zieh den Läufer von der e-Linie, sodass du Schach gibst und gleichzeitig die Dame angreifst.",
+   "hint": "Sobald der Läufer zieht, gibt der Turm auf e1 Schach. Von welchem Feld aus greift der Läufer auch noch a4 an?",
+   "success": "Lc2+ öffnet die e-Linie für das Turmschach. Gleichzeitig zielt der Läufer über b3 auf die Dame. Schwarz muss das Schach abwehren und du gewinnst mit Lxa4 die Dame.",
+   "narration": "Dein Läufer steht zwischen deinem Turm und dem schwarzen König. Egal wohin der Läufer zieht, der Turm gibt Schach. Nutze das aus. Finde das Feld, von dem aus der Läufer auch die Dame auf a4 angreift."
+  },
+  {
+   "id": "bishop-sac-check",
+   "title": "Mit Schach schlagen",
+   "prompt": "Dein Turm und die schwarze Dame stehen sich auf der e-Linie gegenüber. Gewinne die Dame.",
+   "hint": "Der Läufer blockiert die e-Linie. Zieh ihn mit Schach weg und nimm dabei einen Bauern mit.",
+   "success": "Mit Lxh7+ gibt der Läufer Schach und der Turm greift die Dame an. Schwarz muss auf das Schach reagieren und du schlägst die Dame mit Txe8+.",
+   "narration": "Im Moment steht dein Läufer zwischen deinem Turm und der schwarzen Dame. Schlag den Bauern auf h7 mit Schach. Schwarz muss sich um den König kümmern und dein Turm schlägt die Dame."
+  },
+  {
+   "id": "why-discovered-works",
+   "title": "Warum das funktioniert",
+   "question": "Was macht ein Abzugsschach so stark?",
+   "options": [
+    {
+     "text": "Die ziehende Figur kann fast überall hin und Material mitnehmen, weil der Gegner zuerst das Schach abwehren muss",
+     "why": "Das Schach kommt von der hinteren Figur. Die vordere kann angreifen, schlagen oder sogar selbst ungedeckt stehen bleiben. Der Gegner hat nur Zeit für seinen König."
+    },
+    {
+     "text": "Ein Abzugsschach kann man nie blockieren",
+     "why": "Du kannst es wie jedes andere Schach von Turm, Läufer oder Dame blockieren. So stark wird es durch die zweite Drohung der anderen Figur."
+    },
+    {
+     "text": "Die ziehende Figur kann nicht geschlagen werden",
+     "why": "Sie kann schon geschlagen werden, aber nur, wenn der König danach nicht mehr im Schach steht. Deshalb hat die Figur so viel Spielraum."
+    }
+   ],
+   "narration": "Zum Schluss noch eine Frage. Was macht ein Abzugsschach so gefährlich? Überleg mal, welche Figur Schach gibt und was die andere in der Zeit machen kann. Gut gemacht!"
+  }
+ ]
+}

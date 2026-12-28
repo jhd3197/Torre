@@ -1,0 +1,48 @@
+{
+ "title": "Die Springergabel",
+ "summary": "Ein Springer, zwei Ziele. Finde Felder, von denen aus ein Springer gleichzeitig den König und eine wertvolle Figur angreift.",
+ "steps": [
+  {
+   "id": "how-a-knight-attacks",
+   "title": "So greift ein Springer an",
+   "text": "Ein Springer in der Brettmitte greift acht Felder an, alle einen L-förmigen Sprung entfernt. Seine Angriffe lassen sich nicht blockieren. Weil keine andere Figur so zieht, kann er eine Dame oder einen Turm angreifen, ohne selbst von dieser Figur angegriffen zu werden. Greift eine Figur mit einem Zug zwei Ziele gleichzeitig an, nennt man das eine Gabel.",
+   "narration": "Schau dir den Springer an. Von der Brettmitte aus greift er mit seinem typischen L-förmigen Sprung acht Felder gleichzeitig an. Und niemand kann ihm den Weg versperren. Greift der Springer mit einem Zug zwei Figuren an, nennt man das eine Gabel. Das ist einer der stärksten Tricks im Schach."
+  },
+  {
+   "id": "win-the-queen",
+   "title": "Gabel auf König und Dame",
+   "prompt": "Gewinne die schwarze Dame mit einer Springergabel.",
+   "hint": "Von welchem Feld aus greift der Springer gleichzeitig g8 und c8 an?",
+   "success": "Mit Se7+ gibt der Springer Schach und greift die Dame an. Schwarz muss das Schach abwehren und verliert die Dame.",
+   "narration": "Auf die Jagd! Dein Springer auf d5 kann auf ein Feld springen, von dem aus er dem König auf g8 Schach gibt und gleichzeitig die Dame auf c8 angreift. Finde das Feld und die Dame gehört dir."
+  },
+  {
+   "id": "royal-fork",
+   "title": "Gabel auf König und Turm",
+   "prompt": "Das Feld c7 ist ungedeckt. Nutze es, um einen Turm zu gewinnen.",
+   "hint": "Von c7 aus greift ein Springer e8 und a8 an.",
+   "success": "Mit Sc7+ gabelst du König und Turm. Du gewinnst einen ganzen Turm, ohne etwas dafür herzugeben.",
+   "narration": "Jetzt kommt meine Lieblingsgabel. Niemand deckt das Feld c7. Spring mit deinem Springer dorthin. Er gibt Schach und greift gleichzeitig den Turm in der Ecke an. Der König muss weg und du bekommst einen ganzen Turm geschenkt!"
+  },
+  {
+   "id": "why-check-matters",
+   "title": "Warum Schach so hilfreich ist",
+   "question": "Warum ist eine Gabel mit Schach besonders stark?",
+   "options": [
+    {
+     "text": "Der Gegner muss das Schach abwehren und kann die andere Figur nicht retten",
+     "why": "Das Schach lässt dem Gegner keine Wahl. Er hat keine Zeit, die zweite Figur wegzuziehen, sie zu decken oder mit ihr einen Gegenangriff zu starten."
+    },
+    {
+     "text": "Ein Springer, der Schach gibt, kann nicht geschlagen werden",
+     "why": "Auch ein Springer, der Schach gibt, kann geschlagen werden, wenn ihn eine Figur angreift. Die Gabel ist stark, weil das Schach eine Antwort erzwingt."
+    },
+    {
+     "text": "Für Schachgebote gibt es Extrapunkte",
+     "why": "Für Schachgebote gibt es keine Punkte. Entscheidend ist, welches Material du gewinnst."
+    }
+   ],
+   "narration": "Letzte Frage. Warum ist eine Gabel mit Schach so stark? Überleg, wozu das Schach deinen Gegner zwingt. Wenn du das weißt, hast du die Springergabel drauf. Klasse gemacht!"
+  }
+ ]
+}

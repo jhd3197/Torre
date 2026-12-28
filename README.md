@@ -30,7 +30,7 @@
 
 Torre is an **open-source chess study app**. Import a game from **Chess.com**, **Lichess** or a **PGN** file. Stockfish finds the turning points. Torre puts you back on the board just before a mistake, lets you try again and brings the position back for practice.
 
-New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English, Spanish or Brazilian Portuguese.
+New to chess? Start with **Story** and play through your first lessons. The desktop app includes Stockfish and works offline. You can study in English, Spanish, Brazilian Portuguese or German.
 
 ## Black just took your queen. Can you mate in two?
 
@@ -605,7 +605,7 @@ Options: `-Port 1886`, `-UiPort 5173`.
 
 | folder | what is in it |
 |---|---|
-| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish and Portuguese text |
+| `torre/` | the Python app, one package (see below); `torre/content/` holds its data: lessons, puzzle packs, catalogs and the Spanish, Portuguese and German text |
 | `web/` | the React interface (pages in `web/src/pages`, the board in `web/src/components`), built into `torre/ui/` |
 | `tests/` | the Python tests: `.\dev.ps1 test`, or `.\dev.ps1 test tests.test_coach` for one file |
 | `vela-app/` | the Vela app manifest and icon |

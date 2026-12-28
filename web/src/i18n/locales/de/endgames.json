@@ -1,0 +1,77 @@
+{
+ "skill": "Endspieltechnik",
+ "allSkills": "Alle Techniken",
+ "unfinished": "Nicht abgeschlossen",
+ "continueDrill": "Als Nächstes üben",
+ "lastMove": "Letzten Zug wiederholen",
+ "reply": "Stockfish hat {{move}} gespielt",
+ "played": "Du bist am Zug",
+ "empty": "Hier gibt es keine offenen Stellungen.",
+ "showAll": "Alle anzeigen",
+ "page": {
+  "label": "Endspieltraining",
+  "modes": "Trainingsarten",
+  "drills": "Aus Fehlern lernen",
+  "openings": "Eröffnungsrepertoire"
+ },
+ "tryAgain": "Erneut versuchen",
+ "loading": "Endspiele werden geladen…",
+ "notFound": "Dieses Endspiel gibt es nicht.",
+ "noEngine": "Installiere Stockfish, um diese Stellungen auszuspielen.",
+ "intro": "Spiele klassische Endspiele gegen Stockfish aus. {{completed}} von {{total}} hast du schon geschafft.",
+ "groups": {
+  "mates": "Einfache Mattführungen",
+  "pawns": "Bauernendspiele",
+  "pieces": "Figuren gegen Bauern",
+  "rooks": "Turmendspiele"
+ },
+ "goal": {
+  "win": {
+   "white": "Weiß am Zug gewinnt",
+   "black": "Schwarz am Zug gewinnt"
+  },
+  "draw": {
+   "white": "Weiß am Zug hält remis",
+   "black": "Schwarz am Zug hält remis"
+  }
+ },
+ "meta": {
+  "win_one": "in höchstens {{count}} Zug",
+  "win_other": "in höchstens {{count}} Zügen",
+  "draw_one": "{{count}} Zug durchhalten",
+  "draw_other": "{{count}} Züge durchhalten"
+ },
+ "status": {
+  "new": "Noch nicht versucht",
+  "tried_one": "{{count}} Versuch",
+  "tried_other": "{{count}} Versuche",
+  "done_one": "In {{count}} Zug geschafft",
+  "done_other": "In {{count}} Zügen geschafft"
+ },
+ "left": {
+  "win_one": "Noch {{count}} Zug Zeit, um zu gewinnen.",
+  "win_other": "Noch {{count}} Züge Zeit, um zu gewinnen.",
+  "draw_one": "Halte noch {{count}} Zug durch.",
+  "draw_other": "Halte noch {{count}} Züge durch."
+ },
+ "result": {
+  "success": {
+   "mate": "Schachmatt! Geschafft in {{count}} Zügen.",
+   "converted": "Gewonnen! Du hast eine klare Gewinnstellung erreicht.",
+   "held": "Du hast die Stellung {{count}} Züge lang remis gehalten.",
+   "drawn": "Remis. Gut verteidigt!"
+  },
+  "failed": {
+   "drawn": "Die Partie ging remis aus. Du hast den Gewinn aus der Hand gegeben.",
+   "limit": "Keine Züge mehr übrig. Suche einen direkteren Weg zum Sieg.",
+   "mated": "Du wurdest mattgesetzt.",
+   "lost": "Diese Stellung ist jetzt verloren.",
+   "slipped": "Laut Endspieldatenbank ist der Gewinn dahin."
+  }
+ },
+ "actions": {
+  "retry": "Erneut versuchen",
+  "next": "Nächstes Endspiel",
+  "all": "Alle Endspiele"
+ }
+}

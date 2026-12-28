@@ -7,6 +7,7 @@ from pathlib import Path
 
 import chess
 
+from torre import translations
 from torre.learning import lessons
 NOW = datetime(2026, 10, 3, 12, tzinfo=timezone.utc)
 FORK = "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1"
@@ -29,7 +30,7 @@ class BundledLessonTests(unittest.TestCase):
 
     def test_queen_mate_choices_keep_their_moves_in_translation(self):
         loaded, _ = lessons.load_all()
-        for lang in ("en", "es", "pt"):
+        for lang in translations.LANGS:
             with self.subTest(lang=lang):
                 item = lessons.localize(loaded["queen-mate"], lang)
                 step = next(s for s in item["steps"] if s["id"] == "find-the-mate")
@@ -42,7 +43,7 @@ class BundledLessonTests(unittest.TestCase):
 
     def test_rook_quiz_diagrams_match_the_named_kings_and_escapes(self):
         loaded, _ = lessons.load_all()
-        for lang in ("en", "es", "pt"):
+        for lang in translations.LANGS:
             step = lessons.localize(loaded["rook-mate"], lang)["steps"][-1]
             self.assertTrue(step["fen"])
             for option in step["options"]:

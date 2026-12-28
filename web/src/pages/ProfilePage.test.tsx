@@ -61,14 +61,14 @@ describe('Profile', () => {
     const { location } = renderAt('/profile');
     await act(async () => {});
     const tiles = within(screen.getByRole('navigation', { name: 'Your numbers' }));
-    const play = tiles.getByRole('link', { name: /Play rating\s*1,642\s*↑ 58 in 30 days/ });
+    const play = tiles.getByRole('link', { name: /Play rating\s*1,642\s*\+58 in 30 days/ });
     fireEvent.click(play);
     await act(async () => {});
     expect(location().search).toBe('?rating=play');
     const history = within(screen.getByRole('region', { name: 'Rating history' }));
     expect(history.getByRole('link', { name: /Replay 2026 \/ 10/ })).toHaveAttribute('href', '/games/g3');
     expect(history.getByRole('link', { name: /Replay 2026 \/ 08/ })).toHaveAttribute('href', '/games/g1');
-    expect(tiles.getByRole('link', { name: /Puzzle rating\s*1,773\s*↑ 73 over 3 rated puzzles/ })).toHaveAttribute('href', '/puzzles');
+    expect(tiles.getByRole('link', { name: /Puzzle rating\s*1,773\s*\+73 over 3 rated puzzles/ })).toHaveAttribute('href', '/puzzles');
     expect(tiles.getByRole('link', { name: /Accuracy\s*82\.3%\s*Across 2 analyzed games/ })).toHaveAttribute('href', '/coach/progress');
     expect(tiles.getByRole('link', { name: /Awards\s*1 \/ 2\s*Next: First win/ })).toHaveAttribute('href', '/awards');
   });

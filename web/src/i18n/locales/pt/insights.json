@@ -100,7 +100,7 @@
   "sort": "Ordenar erros",
   "cost": "Maior perda",
   "recent": "Mais recentes",
-  "chance": "Chance de vitória {{before}}% → {{after}}%",
+  "chance": "Chance de vitória: de {{before}}% para {{after}}%",
   "empty": "Ainda não há erros analisados.",
   "intro": "Os lances que mais custaram caro. Tente a posição ou reveja o que aconteceu.",
   "before": "Posição antes do lance",

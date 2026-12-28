@@ -1,0 +1,920 @@
+{
+ "_domains": {
+  "percent": [
+   0,
+   100
+  ],
+  "mate": [
+   1,
+   15
+  ],
+  "seconds": [
+   2,
+   59
+  ],
+  "minutes": [
+   2,
+   60
+  ],
+  "move": [
+   1,
+   80
+  ],
+  "count": [
+   2,
+   20
+  ],
+  "rating": [
+   400,
+   3000,
+   50
+  ]
+ },
+ "grade": {
+  "brilliant": [
+   "Brillant!",
+   "Wow, was für ein genialer Zug!",
+   "Dafür gibt’s zwei Ausrufezeichen!",
+   "Wie hast du das denn gesehen? Genial!",
+   "Ein echter Glanzzug.",
+   "Unglaublicher Zug.",
+   "Ein Geniestreich.",
+   "Das nenne ich Schach!",
+   "Den Zug muss man sich merken.",
+   "Mit solchen Zügen gewinnt man Partien.",
+   "Spektakulär!",
+   "Damit hat wohl niemand gerechnet."
+  ],
+  "great": [
+   "Klasse Zug!",
+   "Stark gesehen.",
+   "Das war der einzige gute Zug. Gut gefunden!",
+   "Die einzige Möglichkeit. Gut gesehen!",
+   "Sehr präzise.",
+   "Scharf und stark gespielt.",
+   "Ausgezeichnet.",
+   "Genau so musste man hier spielen.",
+   "Den einzigen Zug gefunden.",
+   "Genau richtig.",
+   "Der hat es in sich.",
+   "Erstklassig gespielt."
+  ],
+  "inaccuracy": [
+   "Eine Ungenauigkeit.",
+   "Das ging noch genauer.",
+   "Ein kleiner Ausrutscher.",
+   "Knapp daneben.",
+   "Da gab es etwas Besseres.",
+   "Fast der beste Zug.",
+   "Ein bisschen zu locker gespielt.",
+   "Hm, etwas ungenau.",
+   "Das gibt ein bisschen vom Vorteil zurück.",
+   "Nah dran, aber es ging noch besser.",
+   "Nicht ganz ideal.",
+   "Ein wenig zu langsam.",
+   "So bleibt eine Chance ungenutzt.",
+   "In dieser Stellung war mehr drin."
+  ],
+  "mistake": [
+   "Ein Fehler.",
+   "Das kostet etwas.",
+   "Hm, das war ein Fehler.",
+   "Das war ein echter Fehler.",
+   "Autsch, das schadet der Stellung.",
+   "Ein klarer Fehler.",
+   "So schwindet der Vorteil.",
+   "So lieber nicht.",
+   "Das wird wehtun.",
+   "Jetzt wird’s schwieriger.",
+   "Das geht in die falsche Richtung.",
+   "Da ist wirklich etwas schiefgegangen."
+  ],
+  "blunder": [
+   "Ein Patzer!",
+   "Autsch, was für ein Patzer.",
+   "Oh nein, ein Patzer!",
+   "Ein richtig dicker Patzer.",
+   "Was für ein folgenschwerer Patzer!",
+   "Uff, das war ein Patzer.",
+   "Damit ist alles verspielt.",
+   "Ein schmerzhafter Patzer.",
+   "Ein Riesenpatzer!",
+   "Das ändert alles.",
+   "Ein Fehler. Und was für einer!",
+   "Das verändert die ganze Partie. Leider zum Schlechteren."
+  ],
+  "miss": [
+   "Eine verpasste Chance.",
+   "Damit ist die Chance vertan.",
+   "Hier war mehr drin.",
+   "Die Gelegenheit ist vorbei.",
+   "Leider verpasst.",
+   "Jetzt wäre der Moment zum Zuschlagen gewesen."
+  ],
+  "forced": [
+   "Der einzige Zug.",
+   "Der einzige erlaubte Zug.",
+   "Der Zug war erzwungen."
+  ]
+ },
+ "describe": {
+  "castleShort": [
+   "Kurze Rochade. Der König steht sicher.",
+   "Kurz rochiert, der König ist in Sicherheit.",
+   "Rochade am Königsflügel.",
+   "Der König zieht in Sicherheit.",
+   "Rochiert. Zeit, die Türme zu verbinden.",
+   "Der König bringt sich in Sicherheit."
+  ],
+  "castleLong": [
+   "Lange Rochade.",
+   "Lang rochiert, der König steht jetzt am Damenflügel.",
+   "Rochade am Damenflügel. Mutig!",
+   "Lange Rochade, der Turm kommt ins Zentrum.",
+   "Lang rochiert. Jetzt könnte es scharf werden."
+  ],
+  "promote": {
+   "queen": [
+    "Eine neue Dame!",
+    "Der Bauer wird zur Dame!"
+   ],
+   "rook": [
+    "Der Bauer wird zum Turm."
+   ],
+   "bishop": [
+    "Der Bauer wird zum Läufer."
+   ],
+   "knight": [
+    "Der Bauer wird zum Springer. Raffiniert!"
+   ]
+  },
+  "mate": [
+   "Schachmatt!",
+   "Und das ist matt.",
+   "Matt auf dem Brett!",
+   "Schachmatt. Aus und vorbei.",
+   "Damit ist die Partie zu Ende."
+  ],
+  "recapture": [
+   "Zurückgeschlagen.",
+   "Die Antwort ist der Rückschlag.",
+   "Und schon kommt der Gegenschlag.",
+   "Sofort zurückgeschlagen.",
+   "Der Gegenschlag.",
+   "Das Material ist wieder ausgeglichen."
+  ],
+  "trade": {
+   "pawn": [
+    "Die Bauern werden getauscht.",
+    "Zwei Bauern gehen vom Brett.",
+    "Ein Bauerntausch.",
+    "Bauer gegen Bauer."
+   ],
+   "knight": [
+    "Die Springer werden getauscht.",
+    "Die Springer gehen vom Brett.",
+    "Springer gegen Springer.",
+    "Ein Springertausch."
+   ],
+   "bishop": [
+    "Die Läufer werden getauscht.",
+    "Die Läufer gehen vom Brett.",
+    "Läufer gegen Läufer.",
+    "Ein Läufertausch."
+   ],
+   "rook": [
+    "Die Türme werden getauscht.",
+    "Die Türme gehen vom Brett.",
+    "Turm gegen Turm.",
+    "Ein Turmtausch."
+   ],
+   "queen": [
+    "Die Damen sind vom Brett!",
+    "Damentausch.",
+    "Die Damen sind weg. Jetzt wird’s ruhiger.",
+    "Nach dem Damentausch beruhigt sich die Partie."
+   ]
+  },
+  "takes": {
+   "pawn": [
+    "Ein Bauer wird geschlagen.",
+    "Ein Bauer fällt.",
+    "Einen Bauern eingesammelt.",
+    "Und weg ist der Bauer."
+   ],
+   "knight": [
+    "Der Springer wird geschlagen.",
+    "Der Springer fällt.",
+    "Da geht der Springer."
+   ],
+   "bishop": [
+    "Der Läufer wird geschlagen.",
+    "Der Läufer fällt.",
+    "Da geht der Läufer."
+   ],
+   "rook": [
+    "Der Turm wird geschlagen!",
+    "Der Turm fällt!",
+    "Das gewinnt den Turm."
+   ],
+   "queen": [
+    "Die Dame wird geschlagen!",
+    "Die Dame fällt!",
+    "Die Dame ist weg!"
+   ]
+  },
+  "check": {
+   "pawn": [
+    "Schach mit dem Bauern.",
+    "Ein Bauernschach!"
+   ],
+   "knight": [
+    "Springerschach!",
+    "Schach mit dem Springer.",
+    "Der Springer gibt Schach."
+   ],
+   "bishop": [
+    "Läuferschach.",
+    "Der Läufer gibt Schach.",
+    "Schach über die Diagonale."
+   ],
+   "rook": [
+    "Turmschach.",
+    "Schach mit dem Turm.",
+    "Schach entlang der Linie."
+   ],
+   "queen": [
+    "Damenschach.",
+    "Schach mit der Dame.",
+    "Die Dame gibt Schach."
+   ],
+   "king": [
+    "Abzugsschach!",
+    "Schach durch Abzug!"
+   ]
+  },
+  "develop": {
+   "knight": [
+    "Der Springer wird entwickelt.",
+    "Raus mit dem Springer.",
+    "Der Springer spielt jetzt mit.",
+    "Noch eine Figur kommt ins Spiel.",
+    "Der Springer kommt raus.",
+    "Der Springer greift ins Spiel ein."
+   ],
+   "bishop": [
+    "Der Läufer wird entwickelt.",
+    "Raus mit dem Läufer.",
+    "Der Läufer spielt jetzt mit.",
+    "Der Läufer kommt raus.",
+    "Der Läufer greift ins Spiel ein.",
+    "Eine weitere Figur ist entwickelt."
+   ]
+  },
+  "openFile": [
+   "Turm auf die offene Linie.",
+   "Der Turm besetzt die offene Linie.",
+   "Die offene Linie ist besetzt.",
+   "Der Turm zieht auf die offene Linie.",
+   "Der Turm findet eine offene Linie."
+  ],
+  "passedPawn": [
+   "Der Freibauer rückt vor.",
+   "Der Freibauer marschiert weiter.",
+   "Dieser Bauer läuft!",
+   "Der Freibauer zieht weiter.",
+   "Ein Schritt näher an der neuen Dame."
+  ],
+  "center": [
+   "Das Zentrum wird besetzt.",
+   "Ein Bauer im Zentrum.",
+   "Der Kampf ums Zentrum beginnt.",
+   "Raumgewinn im Zentrum.",
+   "Ein Bauernzug im Zentrum."
+  ],
+  "fork": [
+   "Eine Gabel!",
+   "Doppelangriff!",
+   "Das ist eine Gabel.",
+   "Zwei Figuren gleichzeitig angegriffen.",
+   "Zwei Figuren in der Gabel."
+  ],
+  "forkKing": {
+   "queen": [
+    "Gabel auf König und Dame!",
+    "Eine königliche Gabel auf König und Dame!",
+    "Schach, und auch die Dame ist angegriffen."
+   ],
+   "rook": [
+    "Gabel auf König und Turm!",
+    "Schach, und auch der Turm ist angegriffen.",
+    "König und Turm sind gleichzeitig angegriffen."
+   ],
+   "bishop": [
+    "Gabel auf König und Läufer!",
+    "Schach, und auch der Läufer ist angegriffen.",
+    "König und Läufer sind gleichzeitig angegriffen."
+   ],
+   "knight": [
+    "Gabel auf König und Springer!",
+    "Schach, und auch der Springer ist angegriffen.",
+    "König und Springer sind gleichzeitig angegriffen."
+   ]
+  },
+  "attacks": {
+   "knight": [
+    "Angriff auf den Springer.",
+    "Der Springer ist angegriffen.",
+    "Jetzt geht’s dem Springer an den Kragen."
+   ],
+   "bishop": [
+    "Angriff auf den Läufer.",
+    "Der Läufer ist angegriffen.",
+    "Jetzt geht’s dem Läufer an den Kragen."
+   ],
+   "rook": [
+    "Angriff auf den Turm.",
+    "Der Turm ist angegriffen.",
+    "Jetzt geht’s dem Turm an den Kragen.",
+    "Der Turm gerät unter Druck."
+   ],
+   "queen": [
+    "Angriff auf die Dame.",
+    "Die Dame ist angegriffen!",
+    "Jetzt geht’s der Dame an den Kragen.",
+    "Die Dame ist angegriffen und muss weg."
+   ]
+  },
+  "tempo": {
+   "knight": [
+    "Entwicklung mit Tempo.",
+    "Der Springer kommt raus und greift an.",
+    "Eine Figur entwickelt, eine Drohung aufgestellt."
+   ],
+   "bishop": [
+    "Entwicklung mit Tempo.",
+    "Der Läufer kommt raus und greift an.",
+    "Eine Figur entwickelt, eine Drohung aufgestellt."
+   ]
+  },
+  "earlyQueen": [
+   "Die Dame kommt früh ins Spiel.",
+   "Die Dame ist schon draußen. Vorsicht!",
+   "Ein früher Damenzug.",
+   "Die Dame kommt früh raus. So kann sie zum Angriffsziel werden."
+  ],
+  "kingWalk": [
+   "Der König wagt sich vor. Riskant!",
+   "Ein Königsmarsch!",
+   "Der König setzt sich in Bewegung.",
+   "Der König verlässt sein Versteck."
+  ],
+  "kingCenter": [
+   "Der König steht noch im Zentrum.",
+   "Noch keine Rochade. Der König steht in der Mitte.",
+   "Der König hat noch nicht rochiert."
+  ],
+  "sacrifice": {
+   "pawn": [
+    "Ein Bauernopfer!",
+    "Ein Bauer für aktives Spiel.",
+    "Der Bauer wird zum Opfer angeboten."
+   ],
+   "knight": [
+    "Ein Springeropfer!",
+    "Der Springer wird geopfert!",
+    "Der Springer wird zum Opfer angeboten."
+   ],
+   "bishop": [
+    "Ein Läuferopfer!",
+    "Der Läufer wird geopfert!",
+    "Der Läufer wird zum Opfer angeboten."
+   ],
+   "rook": [
+    "Ein Turmopfer!",
+    "Der Turm wird geopfert!",
+    "Der Turm wird zum Opfer angeboten. Mutig!"
+   ],
+   "queen": [
+    "Ein Damenopfer!",
+    "Die Dame wird geopfert!",
+    "Die Dame wird zum Opfer angeboten. Wow!"
+   ]
+  },
+  "pin": {
+   "knight": [
+    "Der Springer wird gefesselt.",
+    "Der Springer ist gefesselt.",
+    "Eine Fesselung gegen den Springer."
+   ],
+   "bishop": [
+    "Der Läufer wird gefesselt.",
+    "Der Läufer ist gefesselt.",
+    "Eine Fesselung gegen den Läufer."
+   ],
+   "rook": [
+    "Der Turm wird gefesselt.",
+    "Der Turm ist gefesselt.",
+    "Eine Fesselung gegen den Turm."
+   ],
+   "queen": [
+    "Die Dame wird gefesselt!",
+    "Die Dame ist gefesselt!",
+    "Eine Fesselung gegen die Dame!"
+   ]
+  },
+  "pinKing": {
+   "knight": [
+    "Der Springer ist an den König gefesselt.",
+    "Eine absolute Fesselung des Springers.",
+    "Der Springer kann nicht ziehen. Er ist an den König gefesselt."
+   ],
+   "bishop": [
+    "Der Läufer ist an den König gefesselt.",
+    "Eine absolute Fesselung des Läufers.",
+    "Der Läufer kann nicht ziehen. Er ist an den König gefesselt."
+   ],
+   "rook": [
+    "Der Turm ist an den König gefesselt.",
+    "Eine absolute Fesselung des Turms.",
+    "Der Turm kann nicht ziehen. Er ist an den König gefesselt."
+   ],
+   "queen": [
+    "Die Dame ist an den König gefesselt!",
+    "Eine absolute Fesselung der Dame!",
+    "Die Dame kann nicht ziehen. Sie ist an den König gefesselt!"
+   ]
+  },
+  "checkAgain": [
+   "Noch ein Schach!",
+   "Ein Schach nach dem anderen.",
+   "Es geht weiter mit Schach.",
+   "Noch ein Schach hält den Druck aufrecht."
+  ],
+  "exchangeSac": [
+   "Ein Qualitätsopfer!",
+   "Die Qualität wird geopfert.",
+   "Turm gegen Leichtfigur. Ein Qualitätsopfer!"
+  ]
+ },
+ "reason": {
+  "hangs": {
+   "knight": [
+    "Damit hängt der Springer.",
+    "Jetzt hängt der Springer.",
+    "Der Springer bleibt ungedeckt."
+   ],
+   "bishop": [
+    "Damit hängt der Läufer.",
+    "Jetzt hängt der Läufer.",
+    "Der Läufer bleibt ungedeckt."
+   ],
+   "rook": [
+    "Damit hängt der Turm.",
+    "Jetzt hängt der Turm.",
+    "Der Turm bleibt ungedeckt."
+   ],
+   "queen": [
+    "Damit hängt die Dame!",
+    "Jetzt hängt die Dame!",
+    "Die Dame bleibt ungedeckt!"
+   ]
+  }
+ },
+ "eval": {
+  "winning": {
+   "white": [
+    "Weiß steht jetzt auf Gewinn.",
+    "Weiß hat jetzt alles im Griff.",
+    "Das sollte Weiß gewinnen.",
+    "Weiß hat jetzt einen großen Vorteil."
+   ],
+   "black": [
+    "Schwarz steht jetzt auf Gewinn.",
+    "Schwarz hat jetzt alles im Griff.",
+    "Das sollte Schwarz gewinnen.",
+    "Schwarz hat jetzt einen großen Vorteil."
+   ]
+  },
+  "better": {
+   "white": [
+    "Weiß steht jetzt etwas besser.",
+    "Ein kleiner Vorteil für Weiß.",
+    "Weiß macht Druck.",
+    "Die Stellung ist günstig für Weiß."
+   ],
+   "black": [
+    "Schwarz steht jetzt etwas besser.",
+    "Ein kleiner Vorteil für Schwarz.",
+    "Schwarz macht Druck.",
+    "Die Stellung ist günstig für Schwarz."
+   ]
+  },
+  "flipped": {
+   "white": [
+    "Das Blatt hat sich gewendet! Jetzt steht Weiß besser.",
+    "Was für eine Wende! Weiß liegt jetzt vorn.",
+    "Die Partie ist gekippt. Weiß steht besser."
+   ],
+   "black": [
+    "Das Blatt hat sich gewendet! Jetzt steht Schwarz besser.",
+    "Was für eine Wende! Schwarz liegt jetzt vorn.",
+    "Die Partie ist gekippt. Schwarz steht besser."
+   ]
+  },
+  "mate": {
+   "white": [
+    "Weiß kann jetzt Matt erzwingen.",
+    "Weiß hat ein erzwungenes Matt.",
+    "Weiß hat hier eine Mattfolge."
+   ],
+   "black": [
+    "Schwarz kann jetzt Matt erzwingen.",
+    "Schwarz hat ein erzwungenes Matt.",
+    "Schwarz hat hier eine Mattfolge."
+   ]
+  },
+  "equal": [
+   "Wieder ausgeglichen.",
+   "Jetzt steht es wieder gleich.",
+   "Das Gleichgewicht ist wiederhergestellt.",
+   "Beide Seiten stehen jetzt gleich gut."
+  ],
+  "slipAway": [
+   "Damit ist der Gewinn weg.",
+   "Der entscheidende Vorteil ist dahin.",
+   "Der Vorteil löst sich in Luft auf."
+  ]
+ },
+ "momentum": {
+  "blunderBack": [
+   "Und schon geht der Vorteil wieder zurück!",
+   "Da revanchiert sich jemand!",
+   "Auf einen Patzer folgt der nächste!",
+   "Jetzt machen beide Seiten Fehler.",
+   "Die Antwort ist gleich der nächste Fehler."
+  ],
+  "firstCapture": [
+   "Der erste Schlagzug der Partie.",
+   "Die erste Figur fällt!",
+   "Jetzt wird zum ersten Mal geschlagen.",
+   "Die erste Figur geht vom Brett."
+  ],
+  "repeat": [
+   "Wieder dieselbe Stellung.",
+   "Die Züge wiederholen sich.",
+   "Da waren wir schon mal."
+  ],
+  "threefold": [
+   "Dreifache Stellungswiederholung. Das ist remis.",
+   "Remis durch Stellungswiederholung.",
+   "Die Stellung steht zum dritten Mal auf dem Brett."
+  ]
+ },
+ "end": {
+  "white": [
+   "Die Partie ist vorbei. Weiß gewinnt.",
+   "Weiß gewinnt die Partie.",
+   "Aus und vorbei. Sieg für Weiß."
+  ],
+  "black": [
+   "Die Partie ist vorbei. Schwarz gewinnt.",
+   "Schwarz gewinnt die Partie.",
+   "Aus und vorbei. Sieg für Schwarz."
+  ],
+  "draw": [
+   "Die Partie endet remis.",
+   "Die Partie ist unentschieden.",
+   "Remis. Beide bekommen einen halben Punkt."
+  ]
+ },
+ "free": {
+  "pawn": [
+   "Ein Bauer geschenkt!",
+   "Ein Bauer für lau.",
+   "Der Bauer hing einfach.",
+   "Einen Bauern umsonst bekommen."
+  ],
+  "knight": [
+   "Ein Springer geschenkt! Danke dafür.",
+   "Ein Springer für lau!",
+   "Der Springer hing einfach.",
+   "Einen Springer umsonst bekommen."
+  ],
+  "bishop": [
+   "Ein Läufer geschenkt! Danke dafür.",
+   "Ein Läufer für lau!",
+   "Der Läufer hing einfach.",
+   "Einen Läufer umsonst bekommen."
+  ],
+  "rook": [
+   "Ein ganzer Turm, einfach so!",
+   "Ein Turm geschenkt!",
+   "Der Turm hing einfach.",
+   "Einen Turm umsonst bekommen."
+  ],
+  "queen": [
+   "Die Dame, einfach so! Wow.",
+   "Eine Dame geschenkt!",
+   "Die Dame hing einfach!",
+   "Eine Dame umsonst bekommen!"
+  ]
+ },
+ "poisoned": {
+  "pawn": [
+   "Vorsicht, der Bauer war vergiftet.",
+   "Der Bauer war ein Köder.",
+   "Wer den Bauern schlägt, tappt in die Falle."
+  ],
+  "knight": [
+   "Der Springer sah aus wie ein Geschenk. Das war eine Falle.",
+   "Der Springer war ein Köder.",
+   "Wer den Springer schlägt, tappt in die Falle."
+  ],
+  "bishop": [
+   "Der Läufer sah aus wie ein Geschenk. Das war eine Falle.",
+   "Der Läufer war ein Köder.",
+   "Wer den Läufer schlägt, tappt in die Falle."
+  ],
+  "rook": [
+   "Der Turm sah aus wie ein Geschenk. Das war eine Falle.",
+   "Der Turm war ein Köder.",
+   "Wer den Turm schlägt, tappt in die Falle."
+  ],
+  "queen": [
+   "Die Dame sah aus wie ein Geschenk. Das war eine Falle.",
+   "Die Dame war ein Köder.",
+   "Wer die Dame schlägt, tappt in die Falle."
+  ]
+ },
+ "live": {
+  "took": {
+   "pawn": [
+    "Ein Bauer für zwischendurch.",
+    "Ein Bauer weniger auf der Gegenseite.",
+    "Bauer eingesammelt."
+   ],
+   "knight": [
+    "Den Springer haben wir.",
+    "Springer eingesammelt.",
+    "Der Springer gehört uns."
+   ],
+   "bishop": [
+    "Läufer eingesammelt.",
+    "Den Läufer haben wir.",
+    "Der Läufer gehört uns."
+   ],
+   "rook": [
+    "Der Turm ist in der Kiste.",
+    "Den Turm haben wir!",
+    "Der Turm gehört uns!"
+   ],
+   "queen": [
+    "Die Dame fällt! Ab in die Kiste.",
+    "Die Dame haben wir!",
+    "Die Dame gehört uns!"
+   ]
+  },
+  "lost": {
+   "pawn": [
+    "Dein Gegner hat einen Bauern geschlagen.",
+    "Ein Bauer ist weg.",
+    "Da hat sich dein Gegner einen Bauern geschnappt."
+   ],
+   "knight": [
+    "Da geht dein Springer.",
+    "Dein Gegner hat deinen Springer geschlagen.",
+    "Dein Springer ist weg."
+   ],
+   "bishop": [
+    "Da geht dein Läufer.",
+    "Dein Gegner hat deinen Läufer geschlagen.",
+    "Dein Läufer ist weg."
+   ],
+   "rook": [
+    "Da geht dein Turm.",
+    "Dein Gegner hat deinen Turm geschlagen.",
+    "Dein Turm ist weg."
+   ],
+   "queen": [
+    "Da geht deine Dame.",
+    "Dein Gegner hat deine Dame geschlagen.",
+    "Deine Dame ist weg."
+   ]
+  }
+ },
+ "better": [
+  "Der beste Zug war",
+  "Die Engine wollte",
+  "Richtig war",
+  "Die Engine bevorzugte",
+  "Die Engine empfahl"
+ ],
+ "move": {
+  "to": {
+   "pawn": "Bauer nach {{square}}",
+   "knight": "Springer nach {{square}}",
+   "bishop": "Läufer nach {{square}}",
+   "rook": "Turm nach {{square}}",
+   "queen": "Dame nach {{square}}",
+   "king": "König nach {{square}}"
+  },
+  "takes": {
+   "pawn": "Bauer schlägt auf {{square}}",
+   "knight": "Springer schlägt auf {{square}}",
+   "bishop": "Läufer schlägt auf {{square}}",
+   "rook": "Turm schlägt auf {{square}}",
+   "queen": "Dame schlägt auf {{square}}",
+   "king": "König schlägt auf {{square}}"
+  },
+  "castleShort": "kurze Rochade",
+  "castleLong": "lange Rochade",
+  "promote": {
+   "queen": "Umwandlung in eine Dame",
+   "rook": "Umwandlung in einen Turm",
+   "bishop": "Umwandlung in einen Läufer",
+   "knight": "Umwandlung in einen Springer"
+  },
+  "check": "mit Schach",
+  "mate": "Schachmatt"
+ },
+ "missedMate": {
+  "1": "Hier war Matt in einem Zug möglich.",
+  "other": "Hier war Matt in {{mate}} möglich."
+ },
+ "opening": [
+  "Diese Eröffnung heißt „{{opening}}“.",
+  "Wir spielen gerade „{{opening}}“."
+ ],
+ "outOfBook": [
+  "Ab hier folgt die Partie keinem Buchzug mehr.",
+  "Hier endet die Theorie.",
+  "Jetzt sind wir auf uns allein gestellt.",
+  "Jetzt sind wir aus dem Eröffnungsbuch raus."
+ ],
+ "clock": {
+  "tookYou": [
+   "Das dauerte",
+   "Bedenkzeit für diesen Zug:",
+   "Dieser Zug kostete"
+  ],
+  "seconds": {
+   "1": "eine Sekunde",
+   "other": "{{seconds}} Sekunden"
+  },
+  "minutes": {
+   "1": "eine Minute",
+   "other": "{{minutes}} Minuten"
+  },
+  "worthIt": [
+   "Das hat sich gelohnt.",
+   "Gut genutzte Zeit.",
+   "Und es hat sich ausgezahlt.",
+   "Die Zeit war gut investiert."
+  ],
+  "stillWrong": [
+   "Und trotzdem ging es schief.",
+   "So lange überlegt und doch ein Fehler.",
+   "Das lange Nachdenken hat wenig gebracht.",
+   "Viel Zeit investiert, aber falsch entschieden."
+  ],
+  "fastWrong": [
+   "Zu schnell und daneben. Lass dir bei solchen Zügen mehr Zeit.",
+   "Zu schnell. Hier hättest du länger überlegen sollen.",
+   "Schnell gespielt, und das hat etwas gekostet.",
+   "Ein schneller Zug, der teuer zu stehen kommt."
+  ],
+  "lowMinute": [
+   "Weniger als eine Minute auf der Uhr.",
+   "Keine Minute mehr übrig.",
+   "Die Zeit wird knapp."
+  ],
+  "lowSeconds": [
+   "Nur noch wenige Sekunden!",
+   "Zeitnot!",
+   "Die Zeit ist fast abgelaufen!"
+  ]
+ },
+ "recap": {
+  "won": "Du hast gewonnen!",
+  "lost": "Diese Partie hast du verloren.",
+  "drew": "Die Partie ist remis.",
+  "comeback": "In Zug {{move}} standest du klar auf Verlust und hast die Partie trotzdem noch gedreht.",
+  "collapse": "In Zug {{move}} standest du auf Gewinn. Dann hast du den Vorteil aus der Hand gegeben.",
+  "slippedToDraw": "In Zug {{move}} standest du auf Gewinn. Am Ende wurde es remis.",
+  "saved": "In Zug {{move}} warst du in Schwierigkeiten und hast noch das Remis gerettet.",
+  "control": "Du hattest die Partie von Anfang bis Ende im Griff.",
+  "accuracy": "{{percent}} Prozent Genauigkeit.",
+  "brilliant": {
+   "1": "Ein brillanter Zug.",
+   "other": "{{count}} brillante Züge."
+  },
+  "blunder": {
+   "1": "Ein Patzer.",
+   "other": "{{count}} Patzer."
+  },
+  "mistake": {
+   "1": "Ein Fehler.",
+   "other": "{{count}} Fehler."
+  },
+  "noBlunders": "Und kein einziger Patzer.",
+  "rating": "Du hast auf einem Niveau von {{rating}} gespielt.",
+  "oppRating": "Dein Gegner hat auf einem Niveau von {{rating}} gespielt.",
+  "longestThink": "Am längsten hast du hier überlegt:",
+  "onMove": "bei Zug {{move}}",
+  "paidOff": "und das hat sich gelohnt.",
+  "didNotPayOff": "und trotzdem ging es schief."
+ },
+ "story": {
+  "oneBlunder": {
+   "won": [
+    "Ein einziger grober Fehler hat diese Partie entschieden. Zum Glück war es der deines Gegners.",
+    "Ein Patzer hat die Partie zu deinen Gunsten entschieden."
+   ],
+   "lost": [
+    "Ein grober Fehler hat diese Partie entschieden.",
+    "Ein einziger Patzer gab den Ausschlag."
+   ],
+   "drew": [
+    "Eine große Wende und am Ende doch remis.",
+    "Ein Zug hat die Partie gedreht. Am Ende stand es unentschieden."
+   ],
+   "none": [
+    "Ein grober Fehler hat diese Partie entschieden.",
+    "Ein einziger Patzer gab den Ausschlag."
+   ]
+  },
+  "backAndForth": {
+   "won": [
+    "Es ging hin und her. Am Ende hast du dich durchgesetzt.",
+    "Die Führung wechselte, und am Ende lagst du vorn."
+   ],
+   "lost": [
+    "Es ging hin und her. Am Ende ist dir die Partie entglitten.",
+    "Die Führung wechselte, und am Ende hatte dein Gegner die Nase vorn."
+   ],
+   "drew": [
+    "Es ging hin und her, bis die Partie remis endete.",
+    "Beide Seiten hatten ihre Chancen."
+   ],
+   "none": [
+    "Ein Schlagabtausch mit Chancen auf beiden Seiten.",
+    "Die Führung wechselte mehrmals."
+   ]
+  },
+  "control": {
+   "won": [
+    "Du hattest die Partie die meiste Zeit im Griff.",
+    "Du lagst früh vorn und hast die Führung bis zum Schluss gehalten."
+   ],
+   "lost": [
+    "Dein Gegner hatte die Partie die meiste Zeit im Griff.",
+    "Dein Gegner lag schon früh vorn."
+   ],
+   "drew": [
+    "Eine Seite hatte die Partie die meiste Zeit im Griff.",
+    "Eine Seite lag fast die ganze Partie über vorn."
+   ],
+   "none": [
+    "Eine Seite hatte die Partie die meiste Zeit im Griff.",
+    "Eine Seite lag schon früh vorn."
+   ]
+  },
+  "closeFinish": {
+   "won": [
+    "Ein knappes Finale, in dem du schneller warst.",
+    "Es blieb spannend bis zum Schluss, und du hast gewonnen."
+   ],
+   "lost": [
+    "Ein knappes Finale, das dein Gegner für sich entschieden hat.",
+    "Es blieb bis zum Schluss knapp. Dann ist dir die Partie entglitten."
+   ],
+   "drew": [
+    "Eine enge Partie von Anfang bis Ende.",
+    "Ausgeglichen bis zum Schluss."
+   ],
+   "none": [
+    "Ein knappes Finale.",
+    "Es blieb eng bis zum Schluss."
+   ]
+  },
+  "balanced": {
+   "won": [
+    "Eine ruhige Partie und ein Sieg.",
+    "Ohne große Wendungen zum Sieg."
+   ],
+   "lost": [
+    "Eine ruhige Partie, die an deinen Gegner ging.",
+    "Keine großen Wendungen. Heute war es einfach nicht dein Tag."
+   ],
+   "drew": [
+    "Eine ruhige Partie mit einem gerechten Remis.",
+    "Remis ohne große Wendungen."
+   ],
+   "none": [
+    "Eine ruhige Partie ohne große Wendungen.",
+    "Diesmal gab es keine großen Wendungen."
+   ]
+  }
+ }
+}

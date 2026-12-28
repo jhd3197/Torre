@@ -1,0 +1,48 @@
+{
+ "title": "Die Quadratregel",
+ "summary": "Kann der König einen durchlaufenden Bauern noch einholen? Stell dir ein Quadrat vor und du kennst die Antwort, ohne einen einzigen Zug abzuzählen.",
+ "steps": [
+  {
+   "id": "draw-the-square",
+   "title": "Zeichne das Quadrat",
+   "text": "Stell dir ein Quadrat vor, dessen eine Seite vom Bauern bis zu seinem Umwandlungsfeld reicht. Beim Bauern auf a4 verläuft sie von a4 bis a8. Das Quadrat reicht also bis zur e-Linie. Kommt der verteidigende König ins Quadrat, holt er den Bauern ein. Schafft er es nicht, wird der Bauer zur Dame.",
+   "narration": "Hier ist ein Trick, der dir viel Zählen erspart. Zieh in Gedanken eine Linie vom Bauern bis zu seinem Umwandlungsfeld. Stell dir diese Linie als Seite eines Quadrats vor. Kommt der gegnerische König ins Quadrat, holt er den Bauern ein. Sonst wird der Bauer zur Dame."
+  },
+  {
+   "id": "outside-the-square",
+   "title": "Lauf!",
+   "prompt": "Der schwarze König steht knapp außerhalb des Quadrats. Sorge dafür, dass er nicht hineinkommt.",
+   "hint": "Mit jedem Bauernzug wird das Quadrat kleiner. Schenk dem König kein Tempo.",
+   "success": "Der Bauer läuft und das Quadrat schrumpft schneller, als der König hinterherkommt. Nach jedem Königszug von Weiß hätte Schwarz auf e5 das Quadrat betreten und den Bauern eingeholt.",
+   "narration": "Der schwarze König steht nur einen Schritt außerhalb des Quadrats. Verschwende keinen Zug. Schieb den Bauern vor und lauf einfach weiter. Mit jedem Schritt wird das Quadrat kleiner und der König kommt nie hinein."
+  },
+  {
+   "id": "catch-it",
+   "title": "Hol den Bauern ein",
+   "prompt": "Du spielst mit Schwarz. Geh ins Quadrat des g-Bauern und bleib darin.",
+   "hint": "Das Quadrat des Bauern auf g4 reicht von der c-Linie bis zur g-Linie und beginnt auf der vierten Reihe. Mit welchem Königszug kommst du hinein?",
+   "success": "Bei jedem Bauernzug wird das Quadrat kleiner und jedes Mal ziehst du mit deinem König wieder hinein. Jetzt deckt dein König die Felder vor dem Bauern. Eine sichere Umwandlung ist ausgeschlossen.",
+   "narration": "Jetzt verteidigst du. Dein König hat genau einen Weg ins Quadrat des g-Bauern. Finde ihn und folge dann dem Bauern. Bei jedem Schritt wird das Quadrat kleiner und du ziehst wieder hinein."
+  },
+  {
+   "id": "double-step",
+   "title": "Achte auf den ersten Zug",
+   "question": "Weiß ist am Zug. Welcher Zug gewinnt?",
+   "options": [
+    {
+     "text": "Bauer nach b4, zwei Felder auf einmal",
+     "why": "Von seinem Ausgangsfeld darf ein Bauer zwei Felder vorziehen. Zeichne sein Quadrat deshalb ab b3 statt ab b2. Nach b4 reicht es nur bis zur f-Linie und der schwarze König kommt nicht hinein."
+    },
+    {
+     "text": "Bauer nach b3",
+     "why": "Zu langsam. Das Quadrat eines Bauern auf b3 reicht bis zur g-Linie. Schwarz kommt mit dem König nach g4 ins Quadrat."
+    },
+    {
+     "text": "König nach g2, um den schwarzen König zu beschäftigen",
+     "why": "Von dort aus kann der weiße König nichts verhindern. Der schwarze König läuft zum Bauern und holt ihn ein."
+    }
+   ],
+   "narration": "Zum Schluss noch eine kleine Besonderheit. Von seinem Ausgangsfeld darf der Bauer zwei Felder auf einmal ziehen. Sein Quadrat ist also kleiner, als es aussieht. Weiß ist am Zug. Welcher Zug gewinnt? Wenn du das weißt, überrascht dich kein durchlaufender Bauer mehr."
+  }
+ ]
+}

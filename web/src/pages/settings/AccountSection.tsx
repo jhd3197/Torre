@@ -46,8 +46,6 @@ function useSaved<T extends object>(path: string, wanted = true) {
   return { saved, failed, busy, change, retry };
 }
 
-const CHEVRON = <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>;
-
 /** A row that opens one of the gateway's pages, in the app's language. A plain link: the app's router
  *  does not know them. */
 function Door({ text, to }: { text: string; to: string }) {
@@ -56,7 +54,6 @@ function Door({ text, to }: { text: string; to: string }) {
   return (
     <a id={anchorId(text)} className="settings-row settings-door" href={(lang === 'en' ? '' : `${lang}/`) + to}>
       <span className="settings-row-text"><strong>{t(text)}</strong><small>{t(`${text}Note`)}</small></span>
-      {CHEVRON}
     </a>
   );
 }

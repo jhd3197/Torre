@@ -165,10 +165,6 @@
   text-decoration: none;
   @include focus-ring;
 }
-.settings-door svg {
-  flex: none;
-  color: $lobby-muted;
-}
 .settings-door:hover strong {
   text-decoration: underline;
 }

@@ -8,10 +8,13 @@ the GitHub release's notes.
 
 ### Added
 
-- **Look after your torre.sh account in Settings → Account.** See who is signed in, sign out, change
-  your leaderboard nickname or hide yourself, and find your shared links, privacy choices and account
-  deletion in one place. When torre.sh sends reminder emails, you turn them off there too. Torre on
+- **Look after your torre.sh account in Settings.** Open Account to see who is signed in, sign out,
+  change your leaderboard nickname or hide yourself, and find your shared links, privacy choices and
+  account deletion in one place. When torre.sh sends reminder emails, you turn them off there too. Torre on
   your own computer has no account, so it does not show this page.
+- **Play and learn in German.** Choose Deutsch under Language in Settings. The interface, the 104 lessons,
+  the bots, the openings and the puzzle themes are translated, and moves use German letters, such as
+  Sf3. Lessons are read aloud with your browser's German voice.
 
 ### Changed
 
@@ -23,8 +26,11 @@ the GitHub release's notes.
 - **The torre.sh leaderboard keeps players private.** Everyone appears under a random nickname, such as
   Quiet Bishop 47, until they choose their own. It shows the top 20, the friends you follow and your own
   place, and no longer says how many people play. To leave it, choose Hide me from the leaderboard on
-  that page, or turn off Show me on the leaderboard in Settings → Account. The people who make Torre
-  have a DEV badge.
+  that page, or turn off Show me on the leaderboard under Account in Settings. The people who make
+  Torre have a DEV badge.
+- **Links and buttons are plain words now.** The small arrows beside them are gone from every page
+  and language. Someone who moved abroad reads “Valencia to Berlin”, a key moment reads “win chance
+  from 45% to 62%”, and your profile shows a rating change as +58 or −12.
 
 ## 0.6.5 - 2026-12-27
 

@@ -1,0 +1,55 @@
+{
+ "title": "Offene Linien",
+ "summary": "Türme brauchen freie Bahn. Besetze die offene Linie zuerst und verdopple dann deine Türme, um sie zu beherrschen.",
+ "unit": "Figurenspiel",
+ "steps": [
+  {
+   "id": "what-is-open",
+   "title": "Freie Bahn für die Türme",
+   "text": "Eine Linie ohne Bauern heißt offene Linie. Hier ist nur die d-Linie offen. Alle anderen sind von Bauern blockiert. Auf einer offenen Linie kann ein Turm das ganze Brett überqueren und ins gegnerische Lager eindringen. Stehen auf einer Linie nur gegnerische Bauern, ist sie halboffen. Auch das ist nützlich. Dein Turm kann den gegnerischen Bauern am Ende der Linie unter Druck setzen.",
+   "narration": "Türme brauchen freie Bahn, ganz wie ein Lastwagen. Eine Linie ohne Bauern heißt offene Linie. Hier gibt es nur eine, die d-Linie. Wer sie kontrolliert, kann direkt in die gegnerische Stellung eindringen."
+  },
+  {
+   "id": "take-the-file",
+   "title": "Sei zuerst da",
+   "prompt": "Beide Türme wollen auf die offene Linie. Komm dem anderen zuvor.",
+   "hint": "Wenn du die Linie jetzt nicht besetzt, tut es der schwarze Turm im nächsten Zug.",
+   "success": "Dein Turm beherrscht die d-Linie und droht nach d7 zu ziehen, mitten unter die schwarzen Bauern. Hättest du gewartet, hätte der schwarze Turm die Linie besetzt.",
+   "narration": "Es gibt nur eine offene Linie und beide Türme sind genau einen Zug davon entfernt. Sei zuerst dort. Der Turm, der die offene Linie beherrscht, bestimmt, wie es weitergeht."
+  },
+  {
+   "id": "the-payoff",
+   "title": "Über die offene Linie auf die siebte Reihe",
+   "text": "Geh die Züge durch. Sobald Weiß die d-Linie kontrolliert, dringt der Turm bis auf die siebte Reihe vor. Dort greift er die schwarzen Bauern von der Seite an. Die offene Linie ist der Weg zu den Feldern, auf denen der Turm wirklich etwas anrichten kann.",
+   "narration": "Schau, warum die Linie so wichtig ist. Der Turm besetzt die offene d-Linie. [move] Schwarz spielt am anderen Flügel. [move] Und der Turm fährt auf der freien Linie direkt auf die siebte Reihe. Dort kann er anfangen, Bauern einzusammeln. [move] Die offene Linie ist der Weg, die siebte Reihe das Ziel."
+  },
+  {
+   "id": "doubled-rooks",
+   "title": "Zwei Türme gegen einen",
+   "prompt": "Deine Türme stehen verdoppelt auf der offenen Linie. Nutze das zum Gewinn.",
+   "hint": "Zwei Angreifer gegen einen Verteidiger. Tausch auf d8 und schau, wer übrig bleibt.",
+   "success": "Die verdoppelten Türme sind dem einzelnen Verteidiger überlegen. Nach dem Tausch auf d8 setzt dein zweiter Turm auf der Grundreihe matt.",
+   "narration": "Stehen deine beiden Türme auf derselben Linie, nennt man das eine Verdopplung. Gegen einen einzelnen Turm gewinnen sie so den Kampf um die offene Linie. Tausch auf d8 und der zweite Turm erledigt den Rest."
+  },
+  {
+   "id": "why-double",
+   "title": "Teste dich selbst",
+   "question": "Beide Seiten kämpfen um eine offene Linie. Warum hilft es, dort die Türme zu verdoppeln?",
+   "options": [
+    {
+     "text": "Zwei Türme auf der Linie sind einem einzelnen überlegen. Der Gegner kann dir die Linie kaum streitig machen.",
+     "why": "Bietet der Gegner einen Tausch an, schlägt dein zweiter Turm zurück und behält die Kontrolle über die Linie."
+    },
+    {
+     "text": "Verdoppelte Türme schützen den König vor Schachgeboten",
+     "why": "Das können sie manchmal. Beim Verdoppeln geht es aber vor allem darum, die Kontrolle über die Linie zu gewinnen."
+    },
+    {
+     "text": "Türme sind mehr wert, wenn sie nebeneinander stehen",
+     "why": "Wie stark ein Turm ist, hängt davon ab, welche Linien er kontrolliert. Die Nähe zum anderen Turm allein bringt wenig."
+    }
+   ],
+   "narration": "Letzte Frage. Warum verdoppeln starke Spieler ihre Türme auf einer offenen Linie? Überleg, was passiert, wenn der Gegner ihnen die Linie streitig machen will. Klasse gemacht!"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "title": "En passant",
+ "summary": "Zieht ein gegnerischer Bauer mit einem Doppelschritt an deinem vorbei, darfst du ihn so schlagen, als wäre er nur ein Feld gezogen. Wann genau ist das erlaubt?",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "the-rule",
+   "title": "Im Vorbeigehen schlagen",
+   "text": "Der schwarze Bauer zieht zwei Felder von d7 nach d5 und landet direkt neben dem weißen Bauern auf e5. Weiß darf ihn so schlagen, als wäre er nur ein Feld vorgerückt. Der weiße Bauer zieht schräg nach d6, und der schwarze Bauer auf d5 verschwindet vom Brett. Das heißt „en passant“, französisch für „im Vorbeigehen“.",
+   "narration": "Hier kommt die wohl seltsamste Schachregel. Der schwarze Bauer versucht, sich mit einem Doppelschritt vorbeizuschleichen. [move] Der weiße Bauer kann ihn aber im Vorbeigehen schlagen. Er zieht auf das Feld, das der schwarze Bauer übersprungen hat, und nimmt ihn vom Brett. [move]"
+  },
+  {
+   "id": "right-away-only",
+   "title": "Jetzt oder nie",
+   "text": "Drei Dinge müssen stimmen. Dein Bauer steht aus deiner Sicht auf der fünften Reihe. Der gegnerische Bauer ist gerade zwei Felder vorgerückt und direkt neben ihm gelandet. Du schlägst ihn sofort im nächsten Zug. Wartest du auch nur einen Zug, ist diese Gelegenheit vorbei.",
+   "narration": "Beim Schlagen en passant kommt es auf den Zeitpunkt an. Du darfst es nur sofort im nächsten Zug tun. Wartest du einen Zug, ist die Chance vorbei."
+  },
+  {
+   "id": "en-passant-fork",
+   "title": "Schlag en passant",
+   "prompt": "Schwarz hat den Bauern gerade von d7 nach d5 gezogen. Schlag ihn en passant und gewinne anschließend Material.",
+   "hint": "Dein Bauer zieht nach d6. Dieses Feld hat der schwarze Bauer übersprungen. Von dort greift dein Bauer c7 und e7 an.",
+   "success": "Nach dem Schlagen en passant stand dein Bauer auf d6 und griff Turm und Springer gleichzeitig an. Schwarz rettete den Turm, und dein Bauer schlug den Springer.",
+   "narration": "Der schwarze Bauer ist gerade nach d5 vorgerückt, direkt neben deinen. Schlag ihn en passant. Dein Bauer landet auf d6. Schau mal, was er von dort aus angreift!"
+  },
+  {
+   "id": "black-takes-en-passant",
+   "title": "Jetzt mit Schwarz",
+   "prompt": "Weiß hat gerade den e-Bauern zwei Felder vorgezogen. Schlag ihn en passant und greif zwei Figuren an.",
+   "hint": "Dein d-Bauer schlägt schräg nach e3, auf das Feld, das der weiße Bauer übersprungen hat.",
+   "success": "Dein Bauer schlägt en passant auf e3. Jetzt greift er den Turm auf d2 und den Springer auf f2 an. Weiß kann nur eine der beiden Figuren retten.",
+   "narration": "Jetzt spielst du mit Schwarz. Der weiße Bauer ist gerade von e2 nach e4 gezogen, an deinem Bauern auf d4 vorbei. Schlag ihn im Vorbeigehen. Dann greift dein Bauer gleich zwei weiße Figuren an."
+  },
+  {
+   "id": "en-passant-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "Ein schwarzer Bauer zieht zwei Felder vor und landet neben deinem Bauern. Du spielst zuerst einen anderen Zug. Darfst du ihn beim nächsten Mal noch en passant schlagen?",
+   "options": [
+    {
+     "text": "Nein, das geht nur sofort.",
+     "why": "Du musst gleich im nächsten Zug schlagen. Danach ist die Gelegenheit vorbei."
+    },
+    {
+     "text": "Ja, solange die Bauern nebeneinanderstehen.",
+     "why": "Das geht nur unmittelbar nach dem Doppelschritt. Wartest du einen Zug, verlierst du das Recht dazu."
+    },
+    {
+     "text": "Ja, aber nur wenn du dabei Schach gibst.",
+     "why": "Ob du Schach gibst, spielt keine Rolle. Entscheidend ist der Zeitpunkt."
+    }
+   ],
+   "narration": "Letzte Frage. Du hast die Gelegenheit verpasst, im Vorbeigehen zu schlagen. Darfst du das einen Zug später noch nachholen?"
+  }
+ ]
+}

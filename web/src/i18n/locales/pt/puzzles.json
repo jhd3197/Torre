@@ -1,6 +1,6 @@
 {
  "personalFresh": "{{total}} inéditos · {{missed}} errados",
- "reviewKeys": "Use ← e → para rever a linha",
+ "reviewKeys": "Use as setas para a esquerda e para a direita do teclado para rever a linha",
  "page": {
   "label": "Problemas"
  },

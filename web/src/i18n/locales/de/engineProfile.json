@@ -1,0 +1,17 @@
+{
+ "title": "Konfigurationsprofil",
+ "note": "Diese UCI-Optionen gelten bei jedem Start von {{engine}} für die Analyse, beim Spielen und in der Arena. Bei Bots bestimmt weiterhin die jeweilige Wertung die Spielstärke.",
+ "unreported": "Die Optionen der Engine konnten nicht abgefragt werden. Deshalb werden die Werte ungeprüft gespeichert.",
+ "loading": "Optionen werden geladen…",
+ "valueOf": "Wert für {{name}}",
+ "default": "Standard {{value}}",
+ "engineDefault": "Standard der Engine",
+ "range": "{{min}}–{{max}}",
+ "on": "ein",
+ "off": "aus",
+ "add": "Option hinzufügen…",
+ "save": "Profil speichern",
+ "saving": "Wird gespeichert…",
+ "saved": "Profil gespeichert. Die Einstellungen gelten ab dem nächsten Start der Engine.",
+ "clear": "Profil zurücksetzen"
+}

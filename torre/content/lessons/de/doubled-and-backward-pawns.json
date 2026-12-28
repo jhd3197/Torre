@@ -1,0 +1,55 @@
+{
+ "title": "Doppelbauern und rückständige Bauern",
+ "summary": "Zwei Bauern auf einer Linie und ein Bauer, den seine Nachbarn zurückgelassen haben. Lerne, warum sie anfällig sind und wie du sie angreifst.",
+ "unit": "Bauernstruktur",
+ "steps": [
+  {
+   "id": "doubled",
+   "title": "Doppelbauern",
+   "text": "Der weiße Läufer hat den Springer auf c6 geschlagen und Schwarz hat mit dem b-Bauern zurückgenommen. So stehen jetzt zwei schwarze Bauern auf der c-Linie. Das sind Doppelbauern. Sie können sich nicht gegenseitig decken und der hintere kommt am vorderen nicht vorbei. Zusammen sind sie meist weniger wert als zwei gesunde Bauern. Hier hat Schwarz dafür das Läuferpaar und die halboffene b-Linie bekommen. Im Endspiel zeigt sich die Schwäche aber oft.",
+   "narration": "Siehst du die beiden schwarzen Bauern hintereinander auf der c-Linie? Das sind Doppelbauern. Sie können sich nicht gegenseitig decken und der hintere steckt hinter dem vorderen fest. Schwarz hat dafür das Läuferpaar bekommen, doch im Endspiel können Doppelbauern teuer werden."
+  },
+  {
+   "id": "doubled-ending",
+   "title": "Zwei gesunde Bauern gegen Doppelbauern",
+   "prompt": "Beide Seiten haben gleich viele Bauern, aber Schwarz hat Doppelbauern. Finde den einzigen Gewinnplan.",
+   "hint": "Leg mit deinem h-Bauern beide schwarzen g-Bauern fest, bevor Schwarz sie in Bewegung bringen kann.",
+   "success": "Der Bauer auf h5 legt die schwarzen Doppelbauern fest. Keiner der beiden g-Bauern kommt weiter und der weiße König kann sie in aller Ruhe angreifen. Ein langsamerer Zug ließe Schwarz genug Zeit, sich aufzustellen und remis zu halten.",
+   "narration": "Beide Seiten haben zwei Bauern, aber die schwarzen stehen hintereinander. Schieb deinen h-Bauern vor, um beide festzulegen. Sobald sie festsitzen, sind sie weniger wert als deine beiden gesunden Bauern."
+  },
+  {
+   "id": "backward",
+   "title": "Der rückständige Bauer",
+   "text": "Der schwarze Bauer auf d6 ist rückständig. Sein Nachbar auf e5 ist schon vorgerückt und es gibt keinen c-Bauern mehr. Kein Bauer kann ihn also decken. Auch nach d5 kommt er nicht sicher, weil der weiße Springer und der Bauer auf e4 das Feld kontrollieren. Dazu steht er auf einer halboffenen Linie direkt vor dem weißen Turm. Das Feld d5 vor ihm ist ein Loch, das weiße Figuren nutzen können.",
+   "narration": "Schau dir jetzt den rückständigen Bauern auf d6 an. Seine Nachbarn haben ihn zurückgelassen. Kein Bauer kann ihn decken. Vorziehen kann er auch nicht, weil Weiß d5 kontrolliert. Da steckt er nun fest, auf einer halboffenen Linie, direkt im Visier des Turms."
+  },
+  {
+   "id": "hit-the-backward-pawn",
+   "title": "Erhöhe den Druck",
+   "prompt": "Greif den rückständigen Bauern mit einer weiteren Figur an und gewinne ihn.",
+   "hint": "Der Turm greift d6 schon an. Mit welchem Springersprung greifst du das Feld ein zweites Mal und dazu noch a7 an?",
+   "success": "Der Springer auf b5 griff gleichzeitig d6 und a7 an. Gegen zwei Angreifer hatte der Bauer auf d6 nur einen Verteidiger. Deshalb ging er verloren.",
+   "narration": "Der Turm hat den rückständigen Bauern schon im Visier. Hol den Springer dazu. Jetzt ist der Bauer zweimal angegriffen. Kein anderer Bauer kann ihm helfen und schon fällt er."
+  },
+  {
+   "id": "why-weak",
+   "title": "Teste dich selbst",
+   "question": "Warum ist ein rückständiger Bauer ein gutes Angriffsziel?",
+   "options": [
+    {
+     "text": "Kein Bauer kann ihn decken und das Feld vor ihm ist ein sicherer Platz für gegnerische Figuren",
+     "why": "Wer verteidigt, muss also Figuren an den Bauern binden. Wer angreift, bekommt ein starkes Feld für seine Figuren."
+    },
+    {
+     "text": "Er ist weit von seinem König entfernt",
+     "why": "Die Entfernung zum König spielt keine Rolle. Das Problem ist die Bauernstruktur um ihn herum."
+    },
+    {
+     "text": "Er kann en passant geschlagen werden",
+     "why": "En passant geht nur direkt nach einem Doppelschritt des Bauern. Mit seiner Rückständigkeit hat das nichts zu tun."
+    }
+   ],
+   "narration": "Letzte Frage. Warum greifen starke Spieler so gern rückständige Bauern an? Überleg, wer den Bauern decken und wer das Feld vor ihm nutzen kann. Gut gemacht!"
+  }
+ ]
+}

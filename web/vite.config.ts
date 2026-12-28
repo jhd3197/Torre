@@ -2,7 +2,7 @@
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyPublic } from './scripts/bot-art.mjs';
-import { cpSync } from 'node:fs';
+import { cpSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // The Python server (torre/server/studio.py) serves the built app from ../torre/ui.
@@ -42,7 +42,7 @@ const fastStart: Plugin = {
       const chunks = Object.values(bundle ?? {}).filter(file => file.type === 'chunk');
       const home = chunks.find(chunk => chunk.facadeModuleId?.replaceAll('\\', '/').endsWith('/src/pages/HomePage.tsx'));
       const locale = (lang: string) => chunks.find(chunk => chunk.name === `i18n-${lang}`)?.fileName;
-      const languages = { en: locale('en'), es: locale('es'), pt: locale('pt') };
+      const languages = Object.fromEntries(readdirSync(resolve(__dirname, 'src/i18n/locales')).map(lang => [lang, locale(lang)]));
       if (!home || Object.values(languages).some(file => !file)) throw new Error('Home or a language has no chunk of its own');
       const needed = new Set<string>();
       const follow = (file: string) => {

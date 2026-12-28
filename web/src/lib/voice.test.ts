@@ -1,5 +1,6 @@
 import { coachVoice, recordedLines, resetVoicePacks, spokenForm, voiceKey } from './voice';
 import { isMaleVoice } from '../hooks/useNarration';
+import { language } from '../i18n';
 
 test('voice keys match narrate.py, so the app finds the recorded lines', () => {
   // The same vectors as test_packs.py.
@@ -24,6 +25,15 @@ describe('the coach voice', () => {
     expect(await recordedLines(['Blunder!'])).toEqual([`audio/en-male/${voiceKey('Blunder!')}.mp3`]);
   });
 
+  test('German coaching loads German recordings only', async () => {
+    language.set('de');
+    const line = 'Springer nach f3';
+    pack({ en: [line, 'Schach!'], 'de-male': [line] });
+    expect(await recordedLines([line])).toEqual([`audio/de-male/${voiceKey(line)}.mp3`]);
+    expect(await recordedLines(['Schach!'])).toEqual([undefined]);
+    expect(document.documentElement.lang).toBe('de-DE');
+  });
+
   test('without the chosen pack, the other recorded voice says the whole line, never a mix', async () => {
     coachVoice.set('male');
     pack({ en: ['Blunder!', 'The best move was'], 'en-male': ['Blunder!'] });
@@ -35,6 +45,8 @@ describe('the coach voice', () => {
   });
 
   test('a browser voice is taken as male only when its name says so', () => {
+    expect(isMaleVoice({ name: 'Microsoft Conrad Online (Natural)' })).toBe(true);
+    expect(isMaleVoice({ name: 'Microsoft Katja Online (Natural)' })).toBe(false);
     expect(['Google UK English Male', 'Microsoft Guy Online (Natural)', 'Jorge', 'Microsoft David'].map(name => isMaleVoice({ name }))).toEqual([true, true, true, true]);
     expect(['Google UK English Female', 'Microsoft Aria Online (Natural)', 'Paulina', 'Google español'].map(name => isMaleVoice({ name }))).toEqual([false, false, false, false]);
   });

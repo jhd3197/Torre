@@ -1,0 +1,99 @@
+{
+ "title": "Laskers Läuferpaar",
+ "summary": "Amsterdam 1889. Der junge Emanuel Lasker opfert beide Läufer und reißt den gesamten Bauernschutz des schwarzen Königs auf.",
+ "unit": "Emanuel Lasker",
+ "steps": [
+  {
+   "id": "amsterdam-1889",
+   "title": "Amsterdam 1889",
+   "text": "Emanuel Lasker war siebenundzwanzig Jahre lang Weltmeister, von 1894 bis 1921. So lange wie kein anderer. Schon einige Jahre zuvor, 1889 in Amsterdam, spielte der junge Lasker diese Partie gegen Johann Bauer. Er beginnt mit 1.f4, der Bird-Eröffnung, richtet beide Läufer auf den schwarzen König und opfert sie dann beide.",
+   "narration": "Amsterdam, 1889. Der junge Emanuel Lasker, der spätere Weltmeister, richtet beide Läufer auf den schwarzen König. Dann opfert er beide."
+  },
+  {
+   "id": "the-game",
+   "title": "Lasker – Bauer, Amsterdam 1889",
+   "text": "Lasker baut sich ruhig auf. Ein Läufer steht auf der langen Diagonale, der andere zielt auf h7. Dann leitet ein Springerzug eine ganze Reihe von Opfern ein. Bei Laskers entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "4.Lb2. Der Läufer besetzt die lange Diagonale in Richtung g7."
+    },
+    {
+     "text": "5.Ld3. Der andere Läufer zielt auf h7. Beide haben jetzt den Königsflügel im Blick, wohin der schwarze König rochieren wird."
+    },
+    {
+     "text": "12.Lxe5. Der Läufer ist zurück auf der langen Diagonale und zielt direkt auf g7."
+    },
+    {
+     "text": "16.Dxh5+. Die Dame schlägt mit Schach den Springer zurück. Ein Läufer ist weg und der König steht offen."
+    },
+    {
+     "text": "18.Dg4+. Die Dame gibt weiter Schach, damit der König nicht entkommt. Ein Turm macht sich zum Eingreifen bereit."
+    },
+    {
+     "text": "19.Tf3. Der Turm will auf die h-Linie. Es droht Matt auf h3."
+    },
+    {
+     "text": "19...e5. Bauer öffnet seiner Dame den Weg, damit sie auf h6 dazwischenziehen kann. Das wird ihn die Dame kosten."
+    },
+    {
+     "text": "22.Dd7. Doppelangriff! Die Dame greift beide schwarzen Läufer an und einer davon muss fallen."
+    },
+    {
+     "text": "23.Dxb7. Jetzt hat Weiß mehr Material und der schwarze König steht immer noch schutzlos da."
+    },
+    {
+     "text": "38.Dxd3. Der Freibauer fällt und Bauer gab auf."
+    }
+   ],
+   "narration": "Ein ruhiger Anfang, zwei Läufer mit Blick auf den König und dann ein Feuerwerk. Finde Laskers entscheidende Züge.",
+   "guesses": [
+    {
+     "prompt": "Laskers Läufer zielen auf den schwarzen König. Zuerst bietet er einen Springer zum Opfer an. Wo?",
+     "hint": "Greif den Springer auf f6 an, den wichtigsten Verteidiger des Königs.",
+     "why": "14.Sh5! Der Springer greift f6 an. Bauer nahm das Opfer an und der Bauer auf h7 verlor seinen Verteidiger."
+    },
+    {
+     "prompt": "Bauer hat den Springer geschlagen. Opfere jetzt den ersten Läufer.",
+     "hint": "Dein Läufer auf d3 hat den Bauern vor dem König im Visier.",
+     "why": "15.Lxh7+! Der König muss schlagen und mit 16.Dxh5+ gewinnt Weiß den Springer mit Schach zurück."
+    },
+    {
+     "prompt": "Jetzt ist der zweite Läufer dran.",
+     "hint": "Der Läufer auf e5 zielt auf den anderen Bauern vor dem König.",
+     "why": "17.Lxg7!! Beide Läufer sind weg und der schwarze König hat keine Bauern mehr um sich. Bauer nahm das Opfer an und Dame und Turm gingen auf die Jagd."
+    },
+    {
+     "prompt": "Der Turm steht bereit. Finde das Schach, das die Dame gewinnt.",
+     "hint": "Die h-Linie führt direkt zum schwarzen König.",
+     "why": "20.Th3+ erzwingt 20...Dh6 und 21.Txh6+ gewinnt die Dame. Nach dem doppelten Läuferopfer bekommt Weiß jetzt die Dame für einen Turm und gewinnt gleich noch einen Läufer."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Zwei Läufer für einen schutzlosen König",
+   "text": "Nach beiden Opfern steht der schwarze König auf g7 ohne Bauernschutz. Die weiße Dame und der Turm sind ganz in der Nähe. Genau darauf kommt es bei so einem Opfer an. Sobald der Schutz weg ist, müssen deine Dame und ein Turm den König schnell erreichen können. Seitdem gab es dieses doppelte Läuferopfer in vielen Partien. Es ist bis heute mit Laskers Namen verbunden.",
+   "narration": "Beide Läufer sind weg und der schwarze König steht völlig allein. Das Opfer funktioniert, weil die weiße Dame und der Turm den König sofort erreichen können."
+  },
+  {
+   "id": "quiz",
+   "title": "Wann es funktioniert",
+   "question": "Wann funktioniert ein doppeltes Läuferopfer wie das von Lasker?",
+   "options": [
+    {
+     "text": "Wenn deine Dame und ein Turm schnell an den König herankommen, sobald seine Bauern weg sind",
+     "why": "Richtig. Das Opfer macht nur den Weg frei. Den Rest müssen die Dame und der Turm erledigen."
+    },
+    {
+     "text": "Immer wenn beide Läufer auf den rochierten König zielen",
+     "why": "Das allein reicht nicht. Stehen Dame und Turm nicht zum Nachsetzen bereit, hast du einfach zwei Figuren weniger."
+    },
+    {
+     "text": "Nur wenn der Gegner seine Dame schon verloren hat",
+     "why": "Bauer hatte seine Dame noch. Lasker gewann sie erst später durch den Angriff."
+    }
+   ],
+   "narration": "Letzte Frage. Wann funktioniert so ein Opfer?"
+  }
+ ]
+}

@@ -42,7 +42,7 @@ const resultOf = (score: number | null | undefined): Result | null =>
 const percent = (part: number, whole: number) => (whole ? Math.round(100 * part / whole) : 0);
 /** Score: a win is a point, a draw half. */
 const score = (w: number, d: number, games: number) => percent(w + d / 2, games);
-const change = (delta: number) => `${delta > 0 ? '↑' : delta < 0 ? '↓' : '±'} ${formatNumber(Math.abs(delta))}`;
+const change = (delta: number) => `${delta > 0 ? '+' : delta < 0 ? '−' : '±'}${formatNumber(Math.abs(delta))}`;
 const DAY = 86_400_000;
 const gameTime = (date?: string) => (date ? Date.parse(date.replaceAll('.', '-')) : NaN);
 

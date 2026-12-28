@@ -1,6 +1,6 @@
 {
  "personalFresh": "{{total}} sin intentar · {{missed}} fallidos",
- "reviewKeys": "Usa ← y → para repasar la línea",
+ "reviewKeys": "Usa las flechas izquierda y derecha del teclado para repasar la línea",
  "page": {
   "label": "Problemas"
  },

@@ -345,7 +345,8 @@
       "rail": "Fold or open the sidebar",
       "step": "Step back and forward through moves",
       "flip": "Flip the board",
-      "clear": "Clear arrows and circles drawn on the board"
+      "clear": "Clear arrows and circles drawn on the board",
+      "arrows": "Arrow keys"
     },
     "credits": "Built with",
     "uses": {

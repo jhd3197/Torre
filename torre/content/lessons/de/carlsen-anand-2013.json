@@ -1,0 +1,90 @@
+{
+ "title": "Carlsens Geduld im Endspiel",
+ "summary": "Chennai 2013. Im Weltmeisterschaftskampf spielt Carlsen ein ausgeglichenes Endspiel stundenlang auf Gewinn, bis Anand ein Fehler unterläuft.",
+ "unit": "Magnus Carlsen",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Chennai 2013",
+   "text": "2013 fordert der zweiundzwanzigjährige Magnus Carlsen Weltmeister Viswanathan Anand in Chennai heraus, in Anands Heimatland Indien. Die ersten vier Partien enden remis. In der fünften erreicht Carlsen ein ruhiges, fast ausgeglichenes Endspiel und hält den Druck aufrecht. Er gewinnt die Partie, später den Wettkampf und damit den Weltmeistertitel.",
+   "narration": "Chennai, 2013. Magnus Carlsen fordert Weltmeister Viswanathan Anand heraus. In der fünften Partie entsteht ein ausgeglichenes Endspiel. Carlsen lässt nicht locker."
+  },
+  {
+   "id": "the-game",
+   "title": "Carlsen – Anand, Weltmeisterschaft 2013, 5. Partie",
+   "text": "Die Damen verschwinden früh vom Brett und die Stellung ist fast ausgeglichen. Die meisten würden sich auf remis einigen. Carlsen stellt Anand immer wieder vor kleine Probleme. Spät in der Partie unterläuft Anand schließlich ein Fehler.",
+   "notes": [
+    {
+     "text": "15.Dxd8+. Die Damen werden früh getauscht. Carlsen spielt gern ein Endspiel."
+    },
+    {
+     "text": "29.e4. Die Stellung ist fast ausgeglichen, aber Carlsen verbessert seine Figuren weiter."
+    },
+    {
+     "text": "40.Txg5. Carlsen schnappt sich einen Bauern. Anand schlägt auf b3 zurück."
+    },
+    {
+     "text": "50...Txg2. Anand gewinnt einen Bauern zurück. Es sieht nach einem Remis aus."
+    },
+    {
+     "text": "51...Ke6? Der Zug liegt nahe, doch genau das ist der Fehler. Die bessere Verteidigung war, den Turm sofort nach e2 zu ziehen."
+    },
+    {
+     "text": "52.a4! Carlsen gibt den e-Bauern auf. Jetzt zählt der Freibauer auf der a-Linie."
+    },
+    {
+     "text": "58.h4. Der a-Bauer steht kurz vor der Umwandlung und der schwarze Turm ist gebunden. Anand gab auf."
+    }
+   ],
+   "narration": "Ein ausgeglichenes Endspiel und ein sehr geduldiger Carlsen. Achte auf den Moment, in dem Anand ein Fehler unterläuft. Finde dann den Gewinnplan.",
+   "guesses": [
+    {
+     "prompt": "Finde ein Schach, das zum Läufertausch führt.",
+     "hint": "Dein Läufer kann von g8 aus Schach geben und später b3 angreifen.",
+     "why": "47.Lg8+ treibt den König zurück. Bald darauf werden mit Lxb3 die Läufer getauscht. Gerade in Turmendspielen kann Carlsen besonders gut Druck machen."
+    },
+    {
+     "prompt": "Der schwarze König hat gerade den Bauern auf e5 geschlagen. Worauf kommt es jetzt an?",
+     "hint": "Dein a-Bauer ist ein Freibauer und weit vom schwarzen König entfernt. Lauf los!",
+     "why": "53.a5. Der a-Bauer ist weit vom schwarzen König entfernt und jeder Schritt stellt Schwarz vor ein neues Problem."
+    },
+    {
+     "prompt": "Der Bauer steht auf a5. Der schwarze König möchte zum Damenflügel laufen. Halte ihn auf.",
+     "hint": "Dein Turm kann dem König auf einer Reihe den Weg abschneiden.",
+     "why": "54.Th7 schneidet dem schwarzen König auf der siebten Reihe den Weg ab. So kommt er nicht rechtzeitig zum a-Bauern."
+    },
+    {
+     "prompt": "Der König ist abgeschnitten. Was jetzt?",
+     "hint": "Jedes Tempo zählt. Schieb den Bauern vor!",
+     "why": "55.a6. Der Bauer läuft nach a6 und dann nach a7. Der schwarze Turm wird vor ihm stehen bleiben müssen."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Geduld im Endspiel",
+   "question": "Das Endspiel war lange fast ausgeglichen. Was tat Carlsen?",
+   "options": [
+    {
+     "text": "Er verbesserte seine Stellung mit kleinen, sicheren Schritten, bis Anand einen Fehler machte",
+     "why": "Genau. Carlsen ging kein Risiko ein. Er stellte Anand immer wieder vor neue Aufgaben. Eine einzige falsche Antwort genügte."
+    },
+    {
+     "text": "Er bot remis an",
+     "why": "Er spielte fast sechzig Züge lang weiter. Genau darum geht es in dieser Partie."
+    },
+    {
+     "text": "Er opferte Material für einen Königsangriff",
+     "why": "Es gab keinen Königsangriff. Ein Freibauer im Turmendspiel entschied die Partie."
+    }
+   ],
+   "narration": "Die Stellung war stundenlang ausgeglichen. Was war Carlsens Geheimnis?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Der entfernte Freibauer",
+   "text": "Im Turmendspiel ist ein Freibauer weit weg vom gegnerischen König ein großer Trumpf. Carlsen gab seinen e-Bauern her, um den a-Bauern freizuspielen. Dann schnitt er den schwarzen König mit seinem Turm ab und rückte vor. Ebenso wichtig war seine Geduld. Er spielte eine ausgeglichene Stellung weiter und stellte Anand immer wieder vor neue Probleme.",
+   "narration": "Gib eine ausgeglichene Stellung nicht gleich remis. Halte den Druck aufrecht und sobald sich die Chance bietet, schieb deinen Freibauern vor."
+  }
+ ]
+}

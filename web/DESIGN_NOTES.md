@@ -41,6 +41,10 @@ Rules, enforced by `src/styles/styles.test.ts` (part of `.\dev.ps1 test-web`):
   ships with the app (`styles/_fonts.scss`); no other stylesheet names a font.
 - **The stylesheet must compile** (the test compiles `main.scss`).
 
+**No arrows beside words.** A link or a button says where it goes; it never adds →, ↗ or ‹. The marks
+‹ and › may stand alone in a step button that has an `aria-label`. `src/noArrows.test.ts` checks every
+page in every language.
+
 Format with `.\dev.ps1 format` (Prettier, `web/.prettierrc.json`).
 
 ## 2. What was applied
@@ -132,7 +136,7 @@ A reviewer who saw only screenshots flagged these, now fixed:
 - The streak heading was red on Home and orange elsewhere; it's orange
   everywhere.
 - Home's doors and the lesson and puzzle cards didn't look clickable. They
-  now end in an arrow that steps forward on hover.
+  now react to the pointer, and the cards end in a word: Start or Continue.
 - Smaller fixes: Story's all-caps START is now "Start". Phones lost the
   doubled hairline under the top bar. Story got top spacing on phones. The
   Puzzles sparkline no longer overflows on phones. Arena's waiting board is no

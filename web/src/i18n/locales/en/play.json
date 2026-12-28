@@ -96,7 +96,7 @@
     "correct": "You found {{move}}! Step through the line to see what follows.",
     "alternative": "That works too. The engine accepts your move.",
     "line": "Step through the variation",
-    "evaluation": "White’s evaluation before and after {{san}} · {{before}} → {{after}}",
+    "evaluation": "White’s evaluation before and after {{san}}: {{before}} and {{after}}",
     "again": "Try again",
     "failure": "Couldn’t check this position. Try again or return to the results.",
     "thinking": "Checking your move…"
@@ -494,7 +494,8 @@
       "from": "From {{from}}",
       "neighbourMoved": "{{name}} came from {{from}}, Venezuela, and is making it big in {{to}}.",
       "movedFrom": "From {{from}}",
-      "movedTo": "now in {{to}}"
+      "movedTo": "now in {{to}}",
+      "move": "{{from}} to {{to}}"
     },
     "panel": {
       "plays": "Plays",

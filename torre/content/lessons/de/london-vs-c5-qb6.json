@@ -1,0 +1,71 @@
+{
+ "title": "Wenn Schwarz b2 angreift",
+ "summary": "Gegen das Londoner System spielt Schwarz gern ...c5 und ...Db6 mit Angriff auf b2. Lerne die ruhigen Antworten und eine scharfe Alternative kennen.",
+ "unit": "Londoner System",
+ "steps": [
+  {
+   "id": "the-target",
+   "title": "Die Lücke hinter dem Läufer",
+   "text": "Anfangs deckt der Läufer auf c1 den Bauern auf b2. Sobald er nach f4 zieht, ist der Bauer ungedeckt. Das nutzt Schwarz aus. Der Bauer zieht nach c5 und greift d4 an. Die Dame auf b6 zielt auf b2 und erhöht den Druck auf d4. Spiel nach, wie die Dame ins Spiel kommt.",
+   "narration": "Das Londoner System hat einen kleinen Haken. Bauer nach d4. [move] Schwarz antwortet d5. [move] Der Läufer zieht von c1 nach f4. [move] Springer nach f6. [move] Bauer nach e3. [move] Schwarz zieht den c-Bauern vor. [move] Bauer nach c3. [move] Springer nach c6. [move] Springer nach d2. [move] Jetzt kommt die Dame nach b6. Sie zielt direkt auf das ungedeckte Feld b2. [move]"
+  },
+  {
+   "id": "the-choices",
+   "title": "Drei ruhige Antworten",
+   "text": "Du hast drei gute Antworten. Dame nach b3 bietet einen Tausch an. Nimmt Schwarz, schlägst du mit dem a-Bauern zurück und dein Turm bekommt die halboffene a-Linie. Dame nach c2 oder c1 deckt einfach b2 und hält die Damen auf dem Brett. Spielst du deinen Aufbau gedankenlos weiter, geht der Bauer auf b2 verloren.",
+   "narration": "Du hast drei gute Antworten. Mit Dame nach b3 bietest du den Damentausch an. Dame nach c2 oder c1 deckt einfach den Bauern. Nur ignorieren darfst du den Angriff nicht."
+  },
+  {
+   "id": "guard-b2",
+   "title": "Pass auf b2 auf",
+   "prompt": "Die schwarze Dame greift b2 an. Was tust du?",
+   "hint": "Deine Dame kann b2 decken oder sich der schwarzen Dame direkt gegenüberstellen.",
+   "success": "Gut. Dame nach b3 ist am aktivsten. Dame nach c2 oder c1 deckt b2 genauso gut. Dein Aufbau bleibt erhalten und der Bauer ist sicher.",
+   "narration": "Die schwarze Dame hat b2 im Visier. Wie kannst du mit deiner eigenen Dame darauf reagieren?"
+  },
+  {
+   "id": "after-c4",
+   "title": "Schwarz zieht vorbei",
+   "prompt": "Schwarz hat den c-Bauern vorgezogen und greift deine Dame an. Wohin soll sie?",
+   "hint": "Ein Tausch auf b6 hilft Schwarz. Finde ein Feld, von dem aus die Dame weiter b2 deckt und zum Königsflügel blickt.",
+   "success": "Dame nach c2 deckt b2 und kontrolliert f5. Der schwarze weißfeldrige Läufer kann also nicht gefahrlos nach f5 ziehen. Ein Tausch auf b6 gäbe dem schwarzen Turm die a-Linie. Die schwarzen Doppelbauern könnten mit ...b5 und ...b4 vorrücken.",
+   "narration": "Schwarz jagt deine Dame mit dem c-Bauern. Tausch nicht voreilig. Wo steht deine Dame weiterhin nützlich?"
+  },
+  {
+   "id": "early-qb6",
+   "title": "Noch früher",
+   "prompt": "Die schwarze Dame kommt schon im dritten Zug heraus. Finde die aktive Antwort.",
+   "hint": "Entwickle einen Springer Richtung Zentrum und biete Schwarz den Bauern auf b2 an.",
+   "success": "Springer nach c3 entwickelt eine Figur und greift d5 an. Der Bauer auf b2 ist jetzt ein Köder. Nimmt die Dame ihn, springt dein Springer mit gefährlichen Drohungen vor.",
+   "narration": "Manchmal bringt Schwarz die Dame noch früher heraus. Hier brauchst du gar nicht zu verteidigen. Entwickle eine Figur mit einer Drohung. Dann muss Schwarz aufpassen."
+  },
+  {
+   "id": "punish-the-grab",
+   "title": "Die Dame hat zugegriffen",
+   "prompt": "Schwarz hat auf b2 geschlagen. Bestrafe die gierige Dame.",
+   "hint": "Welchen Bauern kann dein Springer schlagen? Welches Feld greift er dann an?",
+   "success": "Sxd5 gewinnt einen Bauern zurück und droht mit Sc7+, einer Gabel gegen König und Turm auf a8. Die schwarze Dame steht weit weg auf b2. Von b1 aus kann dein Turm sie verjagen.",
+   "narration": "Schwarz hat den Bauern genommen. Jetzt ist die Dame weit weg von zu Hause. Dein Springer kann einen Bauern schlagen und zugleich mit einer Gabel drohen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum ist b2 im Londoner System so oft ein Angriffsziel?",
+   "options": [
+    {
+     "text": "Der Läufer, der den Bauern gedeckt hat, ist nach f4 gezogen.",
+     "why": "Genau. Auf c1 deckte der Läufer b2. Auf f4 tut er das nicht mehr. Behalte diesen Bauern im Auge."
+    },
+    {
+     "text": "Der Bauer auf c3 hindert die Dame daran, ihn zu decken.",
+     "why": "Die Dame kann b2 immer noch von b3, c2 oder c1 aus decken."
+    },
+    {
+     "text": "Das Feld ist kein Ziel. Schwarz greift es nie an.",
+     "why": "...c5 und ...Db6 mit Angriff auf b2 gehören zu den beliebtesten Plänen für Schwarz."
+    }
+   ],
+   "narration": "Noch eine letzte Frage. Warum zielt Schwarz im Londoner System so oft auf b2? Das kriegst du hin. Gute Arbeit heute!"
+  }
+ ]
+}
