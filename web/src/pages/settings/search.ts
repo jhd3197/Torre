@@ -2,17 +2,21 @@
 // whichever section holds it. A plain key stands for `<key>` and `<key>Note`; a pair names both.
 // SettingsPage.test checks each entry exists and its row is on its section's page.
 import { isHosted } from '../../lib/studio';
+import { knownAccount } from '../../hooks/useHostedAccount';
 import type { TFunction } from 'i18next';
 
-export const SETTINGS_SECTIONS = ['general', 'sidebar', 'display', 'sound', 'voice', 'learning', 'analysis', 'ai', 'engines', 'accessibility', 'data', 'about'] as const;
+export const SETTINGS_SECTIONS = ['general', 'account', 'sidebar', 'display', 'sound', 'voice', 'learning', 'analysis', 'ai', 'engines', 'accessibility', 'data', 'about'] as const;
 export type SectionId = typeof SETTINGS_SECTIONS[number];
 
-export const visibleSection = (section: SectionId) => section !== 'engines' || !isHosted();
+/** Engines belong to a studio of your own, and an account to torre.sh. */
+export const visibleSection = (section: SectionId) => (section !== 'engines' || !isHosted()) && (section !== 'account' || isHosted());
 
 type Entry = string | readonly [label: string, note: string | null];
 
 export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
   general: [['language.title', 'language.note'], 'general.startPage', 'general.notes'],
+  account: [['account.signOut', 'account.google'], 'account.reminders', 'account.weekly', 'account.listed', 'account.counts', 'account.shares',
+    'account.policy', 'account.help', 'account.delete'],
   sidebar: [['sidebar.shown', 'sidebar.shownNote'], ['sidebar.hidden', null], 'sidebar.rail', 'sidebar.reset'],
   display: [['pieces.label', null], ['board.title', null], 'board.coordinates', 'board.lastMove', 'board.legalDots', 'board.animation',
     'board.drag', 'board.autoQueen'],
@@ -28,6 +32,9 @@ export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
   about: ['about.support', ['about.version', null], ['about.whatsNew', null], 'about.data', ['about.engines', null], ['about.shortcuts', null], ['about.credits', null]],
 };
 
+/** What people type for a row when its own words are others: "notifications" for the email reminders. */
+const ALSO: Record<string, string> = { 'account.reminders': 'account.emailWords', 'account.weekly': 'account.emailWords' };
+
 export interface SearchHit { section: SectionId; label: string; labelKey: string; note: string | null }
 
 /** Lowercase, without accents, so "musica" finds "Música". */
@@ -41,7 +48,8 @@ export function searchEntries(t: TFunction): SearchHit[] {
       const [labelKey, noteKey] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
       return { section, label: t(labelKey), labelKey, note: noteKey ? t(noteKey, { count: 0, size: 0, date: '' }) : null };
     }),
-  ]).filter(hit => !isHosted() || !['voice.heading', 'ai.prompture'].includes(hit.labelKey));
+  ]).filter(hit => !isHosted() || !['voice.heading', 'ai.prompture'].includes(hit.labelKey))
+    .filter(hit => knownAccount()?.emails || !['account.reminders', 'account.weekly'].includes(hit.labelKey));
 }
 
 /** The entries whose name, description or section match every word of the query. */
@@ -49,7 +57,8 @@ export function searchSettings(t: TFunction, query: string): SearchHit[] {
   const words = folded(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   return searchEntries(t).filter(hit => {
-    const text = folded(`${hit.label} ${hit.note ?? ''} ${t(`${hit.section}.title`)}`);
+    const also = ALSO[hit.labelKey];
+    const text = folded(`${hit.label} ${hit.note ?? ''} ${t(`${hit.section}.title`)} ${also ? t(also) : ''}`);
     return words.every(word => text.includes(word));
   });
 }

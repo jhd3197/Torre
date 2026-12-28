@@ -1,0 +1,55 @@
+{
+ "title": "Die Blackburne-Schilling-Falle",
+ "summary": "Schwarz lässt den Bauern auf e5 absichtlich hängen. Erfahre, warum Weiß ihn stehen lassen sollte und was nach dem Schlagen passiert.",
+ "unit": "Eröffnungsfallen",
+ "steps": [
+  {
+   "id": "a-strange-knight",
+   "title": "Ein seltsamer Springerzug",
+   "text": "Der schwarze Springer springt nach d4. Schwarz zieht dieselbe Figur zweimal, missachtet damit eine Eröffnungsregel und lässt den Bauern auf e5 ungedeckt. Der englische Meister Joseph Blackburne soll mit dieser Falle kleine Wetten um einen Schilling gewonnen haben.",
+   "narration": "Der schwarze Springer zieht nach d4 und lässt den Bauern auf e5 hängen. [move] Sieht aus wie ein Geschenk. Ist es aber nicht!"
+  },
+  {
+   "id": "what-black-hopes",
+   "title": "Worauf Schwarz hofft",
+   "text": "Nimmt Weiß den Bauern, greift die schwarze Dame von g5 aus den Springer und den Bauern auf g2 an. Greift Weiß auch noch auf f7 zu, schlägt die Dame auf g2 und dann mit Schach auf e4. Der Springer von d4 setzt auf f3 matt. Spiel die Züge nach.",
+   "narration": "Davon träumt Schwarz. Der weiße Springer nimmt den Bauern. [move] Die schwarze Dame zieht nach g5 und greift den Springer und g2 an. [move] Weiß wird wieder gierig und schlägt auf f7. [move] Die Dame schlägt g2. [move] Der Turm flüchtet nach f1. [move] Dame schlägt e4, Schach! [move] Der Läufer blockt auf e2. [move] Und Springer nach f3 ist matt. [move]"
+  },
+  {
+   "id": "dont-grab",
+   "title": "Lass den Bauern stehen",
+   "prompt": "Der schwarze Springer steht auf d4. Der Bauer auf e5 sieht verlockend aus. Finde den besten Zug.",
+   "hint": "Beseitige den lästigen Springer oder bring einfach deinen König in Sicherheit.",
+   "success": "Springer schlägt d4 beseitigt den Eindringling. Schlägt der Bauer zurück, hast du Entwicklungsvorsprung und Schwarz einen ungedeckten Bauern auf d4. Die Rochade ist genauso gut.",
+   "narration": "Der Bauer auf e5 lockt dich. Lass ihn stehen! Kümmere dich um den Springer auf d4 oder bring erst deinen König in Sicherheit."
+  },
+  {
+   "id": "damage-control",
+   "title": "Wenn du schon zugegriffen hast",
+   "prompt": "Zu spät! Du hast auf e5 geschlagen. Die schwarze Dame greift deinen Springer und g2 an. Wie bleibst du im Spiel?",
+   "hint": "Dein König und dein Turm sind die eigentlichen Ziele. Bring sie aus der Gefahrenzone.",
+   "success": "Mit der Rochade sicherst du g2 und gibst den Springer her. Auch zuerst Läufer schlägt f7 mit Schach geht. Nur Springer schlägt f7 darfst du nicht spielen. Dann läufst du ins Matt.",
+   "narration": "Gut, du hast den Bauern genommen. Jetzt greift die schwarze Dame zwei Ziele an. Mach es nicht schlimmer. Schütze zuerst deinen König, selbst wenn es den Springer kostet."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Warum ist es nach dem schwarzen Springerzug nach d4 ein Fehler, den Bauern auf e5 zu schlagen?",
+   "options": [
+    {
+     "text": "Die schwarze Dame zieht nach g5 und greift den Springer und g2 an.",
+     "why": "Genau. Der geschenkte Bauer kostet dich den Springer oder sogar mehr."
+    },
+    {
+     "text": "In der Eröffnung ist es immer falsch, Bauern zu schlagen.",
+     "why": "Ungedeckte Bauern zu schlagen lohnt sich oft. Dieser hier hat einen Haken."
+    },
+    {
+     "text": "Der Springer auf d4 deckt den Bauern auf e5.",
+     "why": "Ein Springer auf d4 deckt e5 nicht. Der Bauer ist wirklich ungedeckt. Gefährlich ist das, was danach kommt."
+    }
+   ],
+   "narration": "Letzte Frage. Warum ist der Bauer auf e5 vergiftet? Denk an die schwarze Dame."
+  }
+ ]
+}

@@ -90,7 +90,7 @@
     "allMoves": "All moves",
     "keyMoments": "Worth another look",
     "keyMomentMove": "Move {{move}}: {{san}}",
-    "keyMomentSwing": "win chance {{before}}% → {{after}}%",
+    "keyMomentSwing": "win chance from {{before}}% to {{after}}%",
     "keyMomentsNote": "Each one opens the position before your move, so you can look for a better one.",
     "byPhase": "Accuracy by phase",
     "youVs": "You vs {{name}}",

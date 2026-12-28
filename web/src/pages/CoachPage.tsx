@@ -78,7 +78,7 @@ function CoachHead({ mode, journal, children }: { mode: Mode; journal?: boolean;
       </Segments>
       <h1>{t(!isHosted() || mode === 'plan' ? 'hub.label' : mode === 'learn' ? 'hub.learn' : 'hub.myProgress')}</h1>
       {mode === 'progress' ? <Coverage /> : <p>{t(`hub.${mode}Intro`)}</p>}
-      {journal && <a className="studio-stats-link" href={statsUrl}>{t('hub.seeStats')} ↓</a>}
+      {journal && <a className="studio-stats-link" href={statsUrl}>{t('hub.seeStats')}</a>}
     </div>
     {children && <div className="coach-head-side">{children}</div>}
   </header>;

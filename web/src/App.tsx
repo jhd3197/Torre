@@ -1,5 +1,5 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider, useLocation, type RouteObject } from 'react-router-dom';
+import { isValidElement, lazy, Suspense, type ComponentType, type ReactElement, type ReactNode } from 'react';
+import { createBrowserRouter, matchRoutes, Navigate, RouterProvider, useLocation, type RouteObject } from 'react-router-dom';
 import { appBasename } from './lib/base';
 import { startPage, type StartPage } from './lib/settings';
 import { Layout, type RouteHandle } from './components/Layout';
@@ -13,26 +13,29 @@ import { Captions } from './components/Captions';
 /** A page loaded on first visit: each route is its own chunk. Waits for the content namespace too
  *  when the page's modules asked for it (bots, openings, story), so its copy renders translated. */
 type PropsOf<C> = C extends ComponentType<infer P> ? P : never;
-const pageLoaders: (() => Promise<unknown>)[] = [];
+const pageLoaders = new Map<ReactElement['type'], () => Promise<unknown>>();
 function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
   type Page = ComponentType<PropsOf<M[K]>>;
   let loaded: Page | null = null;
-  const fetchPage = async () => {
-    const module = await load();
+  let pending: Promise<Page> | undefined;
+  // The startup preload and React may ask at the same time. Share the request,
+  // including the wait for its stylesheet and any translated content.
+  const fetchPage = () => pending ??= load().then(async module => {
     await contentSettled();
     loaded = module[name] as unknown as Page;
     return loaded;
-  };
-  pageLoaders.push(fetchPage);
-  // Once fetched (preloadPages), hand React an already-settled thenable so the page renders
+  }).finally(() => { pending = undefined; });
+  // Once fetched, hand React an already-settled thenable so the page renders
   // without suspending.
-  return lazy(() => (loaded
+  const component = lazy(() => (loaded
     ? { then: (resolve: (module: { default: Page }) => void) => resolve({ default: loaded! }) }
     : fetchPage().then(component => ({ default: component }))) as Promise<{ default: Page }>);
+  pageLoaders.set(component, fetchPage);
+  return component;
 }
 
 /** Fetch every page chunk now (tests; or warming the cache when idle). */
-export const preloadPages = () => Promise.all(pageLoaders.map(load => load()));
+export const preloadPages = () => Promise.all(Array.from(pageLoaders.values(), load => load()));
 
 const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
 const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
@@ -70,12 +73,13 @@ const bareLoading = (element: ReactNode) => <Suspense fallback={<PageLoading />}
 /** Where each start page choice opens. */
 const START_PATHS: Record<Exclude<StartPage, 'home'>, string> = { story: '/story', play: '/play', puzzles: '/puzzles', coach: '/coach' };
 let launched = false;
+const initialPage = () => !launched && ((window.history.state as { idx?: number } | null)?.idx ?? 0) === 0
+  ? startPage.get() : 'home';
 /** Home, unless the app was just opened and Settings names another start page: then that page, once. */
 function HomeEntry() {
-  const first = !launched && ((window.history.state as { idx?: number } | null)?.idx ?? 0) === 0;
+  const start = initialPage();
   launched = true;
-  const start = startPage.get();
-  return first && start !== 'home' ? <Navigate to={START_PATHS[start]} replace /> : <HomePage />;
+  return start !== 'home' ? <Navigate to={START_PATHS[start]} replace /> : <HomePage />;
 }
 
 function LegacyLeaderboard() {
@@ -149,6 +153,17 @@ export const routes: RouteObject[] = [{
 }];
 
 const router = createBrowserRouter(routes, { basename: appBasename() });
+
+/** Ask for the opened page's code now, while the language and the styles are still on their way (main.tsx). */
+export function preloadInitialPage() {
+  let element = router.state.matches.at(-1)?.route.element;
+  if (isValidElement(element) && element.type === HomeEntry) {
+    const start = initialPage();
+    element = start === 'home' ? <HomePage /> : matchRoutes(routes, START_PATHS[start])?.at(-1)?.route.element;
+  }
+  if (isValidElement<{ children: ReactNode }>(element) && element.type === Suspense) element = element.props.children;
+  if (isValidElement(element)) void pageLoaders.get(element.type)?.().catch(() => { /* React retries on render. */ });
+}
 
 export function App() {
   return (

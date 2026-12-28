@@ -8,7 +8,7 @@
 
 English is the source. Each source writes an overlay the app reads (see translations.py):
   lessons   lessons/<lang>/<slug>.json
-  ui        web/src/i18n/locales/<lang>/<namespace>.json   (includes content.json: bots, openings, story chapters)
+  ui        web/src/i18n/locales/<lang>/<namespace>.json   (includes content.json: bots, openings)
   themes    content/<lang>/themes.json
   awards    content/<lang>/awards.json
   messages  content/<lang>/messages.json
@@ -244,9 +244,10 @@ def problems(english, translated, lang='es'):
     moves = {translations.moves(move, lang) for move in SAN.findall(english)}
     if not moves <= set(SAN_IN.get(lang, SAN).findall(translated)):
         issues.append('move notation')
-    label, markers = DIALECT[lang]
-    if any(found.group() not in english for found in markers.finditer(translated)):
-        issues.append(label)
+    if lang in DIALECT:
+        label, markers = DIALECT[lang]
+        if any(found.group() not in english for found in markers.finditer(translated)):
+            issues.append(label)
     return issues
 
 

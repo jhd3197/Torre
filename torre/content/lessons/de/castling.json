@@ -1,0 +1,55 @@
+{
+ "title": "Die Rochade",
+ "summary": "Bei der Rochade ziehen König und Turm in einem Zug. So bringst du den König in Sicherheit und den Turm ins Spiel. Erfahre, wie und wann du rochieren darfst.",
+ "unit": "Die Spielregeln",
+ "steps": [
+  {
+   "id": "two-pieces-one-move",
+   "title": "Zwei Figuren, ein Zug",
+   "text": "Nur bei der Rochade bewegst du zwei Figuren auf einmal. Der König zieht zwei Felder auf einen Turm zu. Der Turm springt über den König und landet direkt neben ihm. Hier rochiert Weiß kurz am Königsflügel und Schwarz anschließend lang am Damenflügel.",
+   "narration": "Die Rochade ist ein besonderer Zug. Der König geht zwei Felder auf den Turm zu. Dann hüpft der Turm über ihn hinweg direkt auf die andere Seite. Schau, Weiß rochiert kurz. [move] Jetzt rochiert Schwarz lang. [move] Mit einem Zug ist der König in Sicherheit und der Turm im Spiel."
+  },
+  {
+   "id": "the-rules",
+   "title": "Wann darfst du rochieren?",
+   "text": "König und beteiligter Turm dürfen noch nie gezogen haben. Die Felder dazwischen müssen frei sein. Der König darf weder im Schach stehen noch über ein angegriffenes Feld ziehen oder dort landen. Hier greift der schwarze Läufer f1 an. Weiß darf also nur lang rochieren.",
+   "narration": "Für die Rochade gibt es ein paar Regeln. König und Turm dürfen noch nicht gezogen haben. Der Weg muss frei sein. Der König darf weder im Schach stehen noch durch ein Schach oder ins Schach ziehen. Hier greift der Läufer f1 an und verhindert so die kurze Rochade von Weiß."
+  },
+  {
+   "id": "castle-short-mate",
+   "title": "Matt durch Rochade",
+   "prompt": "Du kannst mit der Rochade sogar mattsetzen. Beende die Partie mit der kurzen Rochade.",
+   "hint": "Zieh den König zwei Felder nach rechts. Der Turm landet auf f1, direkt gegenüber dem schwarzen König.",
+   "success": "Nach der kurzen Rochade gibt der Turm auf f1 Schach. Dein König auf g1 deckt g2 und f2. Dem schwarzen König bleibt kein Ausweg. Schachmatt!",
+   "narration": "Der schwarze König hat sich weit in deine Hälfte vorgewagt. Schau mal, was die Rochade hier bewirkt. Der Turm landet auf f1 und gibt Schach. Dein König deckt die Fluchtfelder. Rochiere kurz!"
+  },
+  {
+   "id": "castle-long-mate",
+   "title": "Jetzt die lange Rochade",
+   "prompt": "Setze mit der langen Rochade matt.",
+   "hint": "Zieh deinen König zwei Felder nach links. Der Turm springt nach d1.",
+   "success": "Durch die lange Rochade gibt der Turm auf d1 Schach, und dein König auf c1 deckt c2. Hättest du den Turm allein nach d1 gezogen, könnte der schwarze König nach c2 entkommen.",
+   "narration": "Dieselbe Idee auf der anderen Seite. Rochiere lang. Dein König zieht nach c1 und der Turm landet auf d1, direkt vor dem schwarzen König."
+  },
+  {
+   "id": "castling-quiz",
+   "title": "Kurze Quizfrage",
+   "question": "In welchem Fall darfst du in dieser Partie nie wieder rochieren?",
+   "options": [
+    {
+     "text": "Dein König hat schon gezogen, auch wenn er jetzt wieder auf seinem Ausgangsfeld steht.",
+     "why": "Sobald der König einmal gezogen hat, ist die Rochade für den Rest der Partie auf beiden Seiten ausgeschlossen."
+    },
+    {
+     "text": "Dein König steht gerade im Schach.",
+     "why": "Das verhindert die Rochade nur für diesen Zug. Hast du das Schach ohne Königszug abgewehrt, darfst du später womöglich noch rochieren."
+    },
+    {
+     "text": "Ein gegnerischer Läufer greift deinen Turm an.",
+     "why": "Der Turm darf angegriffen sein. Nur der Weg des Königs muss sicher sein."
+    }
+   ],
+   "narration": "Letzte Frage. Manche Hindernisse verhindern die Rochade nur für einen Moment. In welchem dieser Fälle ist sie für die ganze Partie ausgeschlossen?"
+  }
+ ]
+}

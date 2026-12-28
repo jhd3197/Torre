@@ -1,0 +1,49 @@
+{
+ "title": "Das arabische Matt",
+ "summary": "Turm und Springer sperren den König gemeinsam in der Ecke ein. Das ist eines der ältesten Mattbilder überhaupt.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "the-pattern",
+   "title": "Turm und Springer in der Ecke",
+   "text": "Der schwarze König steht in der Ecke. Der Springer auf f6 deckt h7 und g8. Gibt der Turm von h7 aus Schach, schützt ihn der Springer. Der König kann ihn also nicht schlagen. Der Turm selbst deckt g7. Damit bleibt kein Feld frei. Dieses Mattbild war schon im Schatrandsch bekannt, einem arabischen Vorläufer des heutigen Schachs.",
+   "narration": "Ein klassisches Gespann. Der Springer auf f6 deckt h7 und g8, direkt neben dem König in der Ecke. Stell den Turm auf h7, dann deckt ihn der Springer. Der König kann den Turm nicht schlagen und hat kein Fluchtfeld mehr."
+  },
+  {
+   "id": "rook-to-h7",
+   "title": "Mach die Ecke zu",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Welches Feld neben dem König deckt der Springer?",
+   "success": "Turm nach h7 ist matt. Der Springer schützt den Turm und deckt g8. Der Turm deckt g7.",
+   "narration": "Du bist dran. Zieh den Turm auf der siebten Reihe zu dem Feld, das der Springer deckt. Das ist das arabische Matt."
+  },
+  {
+   "id": "knight-first",
+   "title": "Hol den Springer mit Schach dazu",
+   "prompt": "Matt in zwei Zügen. Bring zuerst den Springer mit Schach ins Spiel.",
+   "hint": "Von f6 aus gibt der Springer dem König auf g8 Schach und deckt gleichzeitig h7.",
+   "success": "Nach dem Springerschach auf f6 bleibt nur h8. Der eigene Läufer blockiert f8 und dein Turm deckt die siebte Reihe. Dann gibst du mit Turm nach h7 das arabische Matt.",
+   "narration": "Spring zuerst mit Schach nach f6. Auf f8 steht der eigene Läufer im Weg, also muss der schwarze König in die Ecke. Dann zieht der Turm nach h7 und es ist matt."
+  },
+  {
+   "id": "rook-on-seventh",
+   "title": "Warum die siebte Reihe?",
+   "question": "Warum ist ein Turm auf der siebten Reihe bei diesem Matt so nützlich?",
+   "options": [
+    {
+     "text": "Er kann direkt nach h7 ziehen und hält den König bis dahin von der siebten Reihe fern",
+     "why": "Von der siebten Reihe aus kommt der Turm in einem Zug nach h7 und deckt die ganze Zeit g7."
+    },
+    {
+     "text": "Er deckt den Springer",
+     "why": "Bei diesem Matt ist es umgekehrt. Der Springer deckt den Turm."
+    },
+    {
+     "text": "Türme sind auf der siebten Reihe stärker, weil sie weiter ziehen können",
+     "why": "Ein Turm zieht überall gleich. Hier ist die siebte Reihe wichtig, weil der Turm von dort die Felder neben dem König deckt."
+    }
+   ],
+   "narration": "Letzte Frage. Warum steht der Turm bei diesem Matt so gut auf der siebten Reihe? Überleg mal, welche Felder er deckt. Wenn du das weißt, beherrschst du das arabische Matt. Gut gemacht!"
+  }
+ ]
+}

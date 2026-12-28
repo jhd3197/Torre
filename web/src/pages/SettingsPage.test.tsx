@@ -1,6 +1,7 @@
 // /settings/:section: one section per page, picked from the index; Engines has its own tests (components/EngineSettings.test.tsx).
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import i18n, { LANGUAGES } from '../i18n';
+import { forgetAccount } from '../hooks/useHostedAccount';
 import { resetPieceSet } from '../lib/pieces';
 import { boardTheme, settingNotes } from '../lib/settings';
 import { fakeServer, renderAt } from '../test/harness';
@@ -29,6 +30,8 @@ test('each section is its own page, Engines included', async () => {
   expect(screen.getByRole('heading', { level: 2, name: 'Engines' })).toBeInTheDocument();
   expect(screen.queryByRole('heading', { level: 2, name: 'General' })).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+  // Its panel loads when the section opens: it brings the whole bot list along.
+  expect(await screen.findByRole('heading', { name: 'Installed' })).toBeInTheDocument();
 });
 
 test('old links and unknown sections land on a section page', async () => {
@@ -265,7 +268,19 @@ const ABOUT = { name: 'Torre', version: '0.2.0', dataDir: 'C:\\Torre\\data', rel
 test('every setting the search knows has its text in every language and its row on its section page', async () => {
   const server = fakeServer();
   server.on('api/about', () => ABOUT);
+  server.on('auth/email-settings', () => ({ reminders: true, weekly: true }));
+  server.on('auth/leaderboard-profile', () => ({ joined: true, alias: 'Quiet Bishop 47', tag: null }));
+  const slot = document.createElement('meta');
+  slot.name = 'activity-links';
   for (const section of SETTINGS_SECTIONS) {
+    // Account is there only behind the gateway, and Engines only without it.
+    if (section === 'account') {
+      server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com', emails: true }));
+      forgetAccount();
+      document.head.append(slot);
+    } else {
+      slot.remove();
+    }
     const view = renderAt(`/settings/${section}`);
     for (const entry of SEARCH_INDEX[section]) {
       const [label, note] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;

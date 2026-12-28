@@ -1,16 +1,18 @@
 // Chess moves in the reader's piece letters. The app keeps every move in English notation (Nf3), and so
-// do PGN files; only what a Portuguese reader sees changes (Cf3), to match the lessons' text.
+// do PGN files. Display letters follow the lessons (Cf3 in Portuguese, Sf3 in German).
 import i18n from 'i18next';
 
 /** Piece letters as written in a language, where they differ from English: typed moves take these. */
 export const PIECE_LETTERS: Record<string, Record<string, string>> = {
   es: { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' },
   pt: { R: 'K', D: 'Q', T: 'R', B: 'B', C: 'N' },
+  de: { K: 'K', D: 'Q', T: 'R', L: 'B', S: 'N' },
 };
 
 /** Languages whose lesson text quotes moves in their own letters, so boards and lists do too. */
 const SHOWN: Record<string, Record<string, string>> = {
   pt: Object.fromEntries(Object.entries(PIECE_LETTERS.pt).map(([own, english]) => [english, own])),
+  de: Object.fromEntries(Object.entries(PIECE_LETTERS.de).map(([own, english]) => [english, own])),
 };
 
 const PIECE = /\b[KQRBN](?=[a-h]?[1-8]?x?[a-h][1-8])|(?<=[a-h][18]=)[QRBN]/g;

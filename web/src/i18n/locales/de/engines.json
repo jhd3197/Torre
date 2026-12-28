@@ -1,0 +1,71 @@
+{
+ "loading": "Engines werden geladen…",
+ "analysis": {
+  "title": "Analyse-Engine",
+  "note": "Unter „Partien“ liefert diese Engine die Bewertungen und zeigt den besten Zug mit einem Pfeil an."
+ },
+ "sections": {
+  "installed": "Installiert",
+  "available": "Verfügbar",
+  "custom": "Eigene"
+ },
+ "notes": {
+  "installed": "bereit für Analyse und Spiel",
+  "available": "herunterladen und installieren",
+  "custom": "von dir hinzugefügt"
+ },
+ "types": {
+  "nnue": "NNUE",
+  "neural": "Neuronales Netz",
+  "custom": "Eigene Engine"
+ },
+ "card": {
+  "strength": "CCRL-Wertung ca. {{rating}}",
+  "source": "Quellcode",
+  "play": "Spielen",
+  "install": "Installieren",
+  "downloading": "Download läuft… {{percent}} %",
+  "phases": {
+   "download": "Download läuft…",
+   "extract": "Wird entpackt…",
+   "probe": "Engine wird geprüft…",
+   "done": "Installiert"
+  },
+  "uninstall": "Deinstallieren",
+  "confirmUninstall": "Wirklich deinstallieren?",
+  "remove": "Entfernen",
+  "confirmRemove": "Wirklich entfernen?",
+  "cancel": "Abbrechen",
+  "addByPath": "Über Dateipfad hinzufügen",
+  "addByPathTitle": "Für diese Plattform gibt es keinen Download. Füge die ausführbare Datei unten als eigene Engine hinzu."
+ },
+ "form": {
+  "note": "Gib den Pfad zur ausführbaren Datei einer UCI-Engine auf diesem Computer an. Torre prüft die Engine vor dem Hinzufügen.",
+  "name": "Name der Engine",
+  "path": "Pfad zur ausführbaren Datei",
+  "add": "Engine hinzufügen",
+  "adding": "Wird geprüft…"
+ },
+ "detail": {
+  "ccrl": "CCRL-Wertung",
+  "version": "Version",
+  "unknownVersion": "nicht erfasst",
+  "needs": "Benötigt",
+  "downloadSize": "Download",
+  "megabytes": "{{size}} MB",
+  "license": "Lizenz",
+  "capabilities": "Funktionen",
+  "limitStrength": "Elo-Begrenzung",
+  "skillLevel": "Spielstufen",
+  "multipv": "MultiPV",
+  "yes": "Ja",
+  "no": "Nein",
+  "models": "Modelle",
+  "modelInstalled": "installiert",
+  "needsLc0": "Installiere zuerst {{engine}}",
+  "ratingTarget": "Spielstärke ca. {{rating}}"
+ },
+ "empty": {
+  "installed": "Keine Engine installiert. Stockfish ist normalerweise in der App enthalten."
+ }
+}

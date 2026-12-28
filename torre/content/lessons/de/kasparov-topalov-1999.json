@@ -1,0 +1,96 @@
+{
+ "title": "Kasparows Königsjagd",
+ "summary": "Wijk aan Zee 1999. Garri Kasparow opfert einen Turm und jagt Topalows König von a7 quer übers Brett bis nach d1.",
+ "unit": "Karpow und Kasparow",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Wijk aan Zee 1999",
+   "text": "Garri Kasparow nahm Karpow 1985 den Weltmeistertitel ab und behielt ihn bis 2000. Beim Hoogovens-Turnier 1999 in Wijk aan Zee traf er auf den aufstrebenden Bulgaren Wesselin Topalow. Berühmt wurde diese Partie durch ein Turmopfer und die anschließende Königsjagd über das ganze Brett.",
+   "narration": "Wijk aan Zee, 1999. Garri Kasparow gegen Wesselin Topalow. Mach dich bereit für einen der längsten Königsmärsche aller Zeiten."
+  },
+  {
+   "id": "the-game",
+   "title": "Kasparow – Topalow, Wijk aan Zee 1999",
+   "text": "Beide Könige rochieren lang. Topalow rückt den weißen Springern mit ...d4 auf den Leib. Kasparow antwortet mit Figurenopfern, um den schwarzen König ins Freie zu locken.",
+   "notes": [
+    {
+     "text": "9.Dxh6. Die schwarzfeldrigen Läufer werden getauscht. Der schwarze König wird nicht kurz rochieren."
+    },
+    {
+     "text": "13...O-O-O. Beide Könige stehen am Damenflügel."
+    },
+    {
+     "text": "22.Sd5. Der Springer wird zum Tausch angeboten. Nach ...Sxd5 exd5 ist die e-Linie offen."
+    },
+    {
+     "text": "24.Txd4!! Kasparow opfert einen ganzen Turm, um den Bauern auf d4 zu beseitigen und Linien zum schwarzen König zu öffnen."
+    },
+    {
+     "text": "26...Kxa5. Der schwarze König kommt nach vorn und schlägt den Springer auf a5."
+    },
+    {
+     "text": "31...Kxa3. Der schwarze König marschiert immer weiter. Von a7 über b6, a5 und a4 bis nach a3."
+    },
+    {
+     "text": "35...Kd1. Der schwarze König hat die weiße Grundreihe erreicht."
+    },
+    {
+     "text": "37.Td7! Noch ein Turmangebot. Diesmal soll der schwarze Turm von der zweiten Reihe weggelockt werden."
+    },
+    {
+     "text": "44.Da7. Die Dame und die Bauern setzen sich gegen den Turm durch. Topalow gab auf."
+    }
+   ],
+   "narration": "Beide Könige stehen am Damenflügel. Kasparow wird gleich einen Turm opfern. Finde seine Züge.",
+   "guesses": [
+    {
+     "prompt": "Kasparow hat auf d4 einen ganzen Turm geopfert und Schwarz hat ihn genommen. Gib jetzt mit dem anderen Turm Schach.",
+     "hint": "Die e-Linie ist bis zur siebten Reihe frei.",
+     "why": "25.Te7+ vertreibt den König von a7. Schlägt die Dame den Turm, erzwingt 26.Dxd4+ das Matt. Es folgt 26...Kb8 27.Db6+ Lb7 28.Sc6+ Ka8 29.Da7#."
+    },
+    {
+     "prompt": "Der König hat deinen Springer auf a5 geschlagen. Gib weiter Schach!",
+     "hint": "Ein Bauer kann Schach geben.",
+     "why": "27.b4+ treibt den König nach a4, tief ins weiße Lager. Dort hat er keine Verteidiger."
+    },
+    {
+     "prompt": "Die schwarze Dame steht auf c4. Was schlägt Kasparow?",
+     "hint": "Auf f6 steht eine ungedeckte schwarze Figur.",
+     "why": "31.Dxf6 gewinnt den Springer. Der schwarze König sitzt immer noch fest und die schwarzen Drohungen kommen zu spät."
+    },
+    {
+     "prompt": "Der schwarze König steht auf d1. Finde den ruhigen Läuferzug, der gleich mehrere Drohungen schafft.",
+     "hint": "Der Läufer auf h3 kann die Diagonale wechseln und die Dame auf c4 angreifen.",
+     "why": "36.Lf1! Der Läufer greift die Dame an und deckt e2. Jetzt wäre De2 matt. Schwarz muss Material zurückgeben."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Der Königsmarsch",
+   "question": "Warum war der schwarze König nach seinem Marsch übers Brett in so großer Gefahr?",
+   "options": [
+    {
+     "text": "Er war weit von seinen eigenen Figuren entfernt und von weißen Figuren umringt",
+     "why": "Genau. Auf a3 oder d1 hatte der König keine Verteidiger. So brachte jedes weiße Schach neue Drohungen mit sich."
+    },
+    {
+     "text": "Könige dürfen nicht über die Brettmitte hinausziehen",
+     "why": "Sie dürfen auch in die gegnerische Hälfte ziehen. Dort wird es nur leicht gefährlich."
+    },
+    {
+     "text": "Schwarz hatte keine Figuren mehr",
+     "why": "Schwarz hatte noch eine Dame und Türme. Sie konnten ihren König aus dieser Entfernung nur nicht mehr schützen."
+    }
+   ],
+   "narration": "Warum war der wandernde König in Gefahr?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Lock den König ins Freie",
+   "text": "Kasparow opferte einen Turm, um den Schutz des schwarzen Königs aufzureißen. Mit jedem Schach lockte er ihn weiter von zu Hause weg. Ein König, der von gegnerischen Figuren umringt und von den eigenen weit entfernt ist, schwebt auch bei einem Materialvorteil in Gefahr.",
+   "narration": "Lock den König aus seinem Versteck und jedes Schach bringt neue Drohungen mit sich. Kasparow jagte ihn quer übers Brett."
+  }
+ ]
+}

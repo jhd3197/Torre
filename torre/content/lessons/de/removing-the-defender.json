@@ -1,0 +1,48 @@
+{
+ "title": "Den Verteidiger beseitigen",
+ "summary": "Hat eine Figur nur einen Verteidiger, schlag zuerst ihn. Dann fällt auch die Figur, die er gedeckt hat.",
+ "steps": [
+  {
+   "id": "one-guard",
+   "title": "Ein einziger Verteidiger",
+   "text": "Der Turm auf e1 fesselt den schwarzen Läufer auf e5 an den König. Der Läufer kann also nicht ausweichen. Nur der Springer auf g6 deckt ihn. Beseitigst du diesen Verteidiger, steht der Läufer ungedeckt. Wenn du eine Figur nicht direkt gewinnen kannst, schau nach, wer sie deckt.",
+   "narration": "Der Läufer auf e5 kann nicht weg, weil dein Turm ihn an den König fesselt. Nur der Springer auf g6 schützt ihn noch. Der Plan ist also ganz einfach. Beseitige den Springer und der Läufer fällt."
+  },
+  {
+   "id": "take-the-guard",
+   "title": "Schlag den Verteidiger",
+   "prompt": "Beseitige den einzigen Verteidiger des Läufers und gewinne dann den Läufer.",
+   "hint": "Dein Läufer kann den Springer schlagen und dabei sogar Schach geben.",
+   "success": "Mit Lxg6+ hxg6 tauschst du Läufer gegen Springer. Dann gewinnst du mit Txe5+ den gefesselten Läufer, den niemand mehr deckt.",
+   "narration": "Schlag den Springer mit deinem Läufer. Das ist Schach. Schwarz muss also zurückschlagen oder den König ziehen. In beiden Fällen ist der Läufer auf e5 ungedeckt und dein Turm kann ihn mitnehmen."
+  },
+  {
+   "id": "back-rank-guard",
+   "title": "Der Wächter der Grundreihe",
+   "prompt": "Der Springer auf d6 hält deinen Turm von e8 fern. Beseitige ihn.",
+   "hint": "Ein Bauer deckt den Springer. Aber was passiert, wenn der Bauer zurückschlägt?",
+   "success": "Txd6! Nach cxd6 ist Te8 matt. Nur der Springer hat e8 gedeckt. Schlägt Schwarz nicht zurück, hast du einfach einen Springer mehr.",
+   "narration": "Der Springer auf d6 hat eine wichtige Aufgabe. Er deckt das Feld e8. Schlag ihn mit deinem Turm. Wenn Schwarz zurücknimmt, setzt dein anderer Turm auf e8 matt."
+  },
+  {
+   "id": "what-to-target",
+   "title": "Wen greifst du an?",
+   "question": "Ein gegnerischer Turm ist einmal angegriffen und einmal von einem Springer gedeckt. Was bedeutet hier „den Verteidiger beseitigen“?",
+   "options": [
+    {
+     "text": "Den Springer schlagen oder vertreiben, damit der Turm ungedeckt ist",
+     "why": "Sobald sein einziger Verteidiger weg ist, kannst du den Turm ohne Gegenleistung schlagen."
+    },
+    {
+     "text": "Sofort den Turm schlagen",
+     "why": "Bei einem Angreifer und einem Verteidiger kann der Gegner nach dem Schlag auf den Turm zurücknehmen. Kümmere dich zuerst um den Verteidiger."
+    },
+    {
+     "text": "Zuerst die eigenen Figuren decken",
+     "why": "Sicherheit ist wichtig. Hier willst du aber den Turm gewinnen. Nimm dir dafür seinen Verteidiger vor."
+    }
+   ],
+   "narration": "Letzte Frage. Ein Turm wird nur von einem Springer gedeckt. Was bedeutet es in dieser Stellung, den Verteidiger zu beseitigen? Hast du das einmal verstanden, erkennst du die Idee überall. Sehr gut!"
+  }
+ ]
+}

@@ -6,6 +6,39 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Look after your torre.sh account in Settings.** Open Account to see who is signed in, sign out,
+  change your leaderboard nickname or hide yourself, and find your shared links, privacy choices and
+  account deletion in one place. When torre.sh sends reminder emails, you turn them off there too. Torre on
+  your own computer has no account, so it does not show this page.
+- **Play and learn in German.** Choose Deutsch under Language in Settings. The interface, the 104 lessons,
+  the bots, the openings and the puzzle themes are translated, and moves use German letters, such as
+  Sf3. Lessons are read aloud with your browser's German voice.
+
+### Changed
+
+- **Torre opens faster, most of all on phones and slow connections.** Your language and the first page
+  now load side by side instead of one after the other, and a Torre mark shows while they arrive. The
+  bots and their texts load only on the pages that show them, and the long bot list on a phone draws only
+  the cards near the screen. The interface font comes with Torre instead of from Google, so it also looks
+  right without internet.
+- **The torre.sh leaderboard keeps players private.** Everyone appears under a random nickname, such as
+  Quiet Bishop 47, until they choose their own. It shows the top 20, the friends you follow and your own
+  place, and no longer says how many people play. To leave it, choose Hide me from the leaderboard on
+  that page, or turn off Show me on the leaderboard under Account in Settings. The people who make
+  Torre have a DEV badge.
+- **Links and buttons are plain words now.** The small arrows beside them are gone from every page
+  and language. Someone who moved abroad reads “Valencia to Berlin”, a key moment reads “win chance
+  from 45% to 62%”, and your profile shows a rating change as +58 or −12.
+
+### Fixed
+
+- **Pages no longer open blank now and then on Windows.** A page loads many small files at once, and
+  Windows turned some of them away when they all arrived together. Now they wait their turn.
+- **Story fits the screen of a phone in Spanish.** The days of your streak were written in full and made
+  the page wider than the screen. They are short now, as on Home.
+
 ## 0.6.5 - 2026-12-27
 
 ### Added

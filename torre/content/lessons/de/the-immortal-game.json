@@ -1,0 +1,79 @@
+{
+ "title": "Die Unsterbliche Partie",
+ "summary": "London 1851. Adolf Anderssen opfert seine Dame, beide Türme und einen Läufer und setzt trotzdem matt.",
+ "unit": "Die Schachromantik",
+ "steps": [
+  {
+   "id": "london-1851",
+   "title": "London 1851",
+   "text": "Wir schreiben das Jahr 1851. Die besten Spieler der Welt sind zum ersten internationalen Schachturnier in London zusammengekommen. In einer Pause setzt sich der deutsche Meister Adolf Anderssen zu einer freien Partie gegen Lionel Kieseritzky ans Brett. Daraus wird die berühmteste Partie der Schachgeschichte, die Unsterbliche Partie. Drück auf „Abspielen“ und schau zu.",
+   "narration": "London, 1851. Das erste internationale Schachturnier der Geschichte. In einem Nebenraum spielt Adolf Anderssen eine Freundschaftspartie, die zur berühmtesten Partie aller Zeiten werden soll. Drück auf „Abspielen“ und schau zu."
+  },
+  {
+   "id": "the-game",
+   "title": "Anderssen – Kieseritzky, London 1851",
+   "text": "Anderssen spielt das Königsgambit, die Lieblingseröffnung der Schachromantik. Damals zählte der Angriff alles und dafür gab man gern Material her. Die Kommentare führen dich durch die Partie.",
+   "notes": [
+    {
+     "text": "Das Königsgambit. Weiß bietet einen Bauern für einen Entwicklungsvorsprung an. Schwarz nimmt an."
+    },
+    {
+     "text": "5.Lxb5. Kieseritzky wollte den Läufer mit ...b5 vertreiben. Anderssen nimmt den Bauern einfach mit."
+    },
+    {
+     "text": "11.Tg1! Der Turm greift mit an. Damals zählte das Material wenig. Es ging vor allem um den gegnerischen König."
+    },
+    {
+     "text": "17.Sd5! Anderssen liegt materiell zurück, doch alle seine Figuren jagen den schwarzen König."
+    },
+    {
+     "text": "18.Ld6!! Der berühmte Zug. Anderssen bietet beide Türme gleichzeitig an."
+    },
+    {
+     "text": "18...Lxg1. Schwarz schlägt den ersten Turm …"
+    },
+    {
+     "text": "19...Dxa1+ und dann den zweiten. Aber die schwarze Dame ist jetzt weit von ihrem eigenen König entfernt."
+    },
+    {
+     "text": "Nach 21.Sxg7+ Kd8 sitzt der schwarze König mitten auf dem Brett fest."
+    },
+    {
+     "text": "22.Df6+!! Ein Damenopfer, das Matt erzwingt. Schlägt der Springer, landet der Läufer auf e7."
+    },
+    {
+     "text": "23.Le7# Schachmatt! Ohne Dame, beide Türme und einen Läufer setzt Anderssen mit seinen drei Leichtfiguren matt. Das ist die Unsterbliche Partie."
+    }
+   ],
+   "narration": "Anderssen eröffnet mit dem Königsgambit, der kühnsten Waffe der Schachromantik. Schau dir an, was er daraus macht."
+  },
+  {
+   "id": "the-finish",
+   "title": "Spiel wie Anderssen",
+   "prompt": "Der schwarze König steckt in der Klemme und seine Dame steht weit weg in der Ecke. Finde Anderssens unsterbliches Finale.",
+   "hint": "Die Dame kann sich opfern, wenn sie damit dem Läufer auf d6 den Weg nach e7 freimacht.",
+   "success": "Df6+!! Sxf6 Le7#. Das berühmteste Matt des neunzehnten Jahrhunderts. Du hast das unsterbliche Finale gefunden.",
+   "narration": "Jetzt bist du dran. Genau in dieser Stellung hat Anderssen die Schachwelt verblüfft. Findest du den Schluss?"
+  },
+  {
+   "id": "the-era",
+   "title": "Die Schachromantik",
+   "question": "Die Unsterbliche Partie gilt als Sinnbild der Schachromantik. Was stand bei diesem Spielstil über allem?",
+   "options": [
+    {
+     "text": "Kühne Opfer und direkte Angriffe auf den König",
+     "why": "Genau. Spieler wie Anderssen opferten bereitwillig ganze Türme und Damen, wenn sie so an den gegnerischen König herankamen."
+    },
+    {
+     "text": "Langsame Bauernmanöver und sorgfältige Verteidigung",
+     "why": "Dieser Stil kam später mit Steinitz. Die Romantiker wollten ein Feuerwerk auf dem Brett und nahmen dafür Risiken in Kauf."
+    },
+    {
+     "text": "Endspieltechnik und winzige Vorteile",
+     "why": "Die systematische Endspielforschung steckte 1851 noch in den Kinderschuhen. Angriffe entschieden solche Partien lange vor dem Endspiel."
+    }
+   ],
+   "narration": "Eine letzte Frage zu der Epoche, die diese Partie geprägt hat."
+  }
+ ]
+}

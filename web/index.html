@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="Torre">
   <meta name="description" content="Torre: learn chess step by step, play, and get stronger. torre.sh">
   <meta property="og:site_name" content="Torre"><meta property="og:url" content="https://torre.sh">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="preload" href="/src/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Another site's stylesheet never holds up the page: "print" loads it in the background. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="art/logo/app-icon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="pwa/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,6 +18,11 @@
        as an installed app. Inline, so it is on screen before the app's code has downloaded. -->
   <style>
     html, body { background: #f8f6ee; }
+    /* Until the app's code is here, so a slow connection is not an empty page. Quick starts never see it.
+       The picture is small enough for the build to put it inside this page. */
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; }
+    .boot img { width: 64px; height: 64px; animation: boot 1.6s .3s ease-in-out infinite both; }
+    @keyframes boot { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
     #splash { display: none; }
     html[data-splash] body { overflow: hidden; }
     html[data-splash] #splash {
@@ -30,7 +35,9 @@
     }
     #splash .splash-mark { position: relative; display: grid; place-items: center; }
     #splash .splash-tile, #splash .splash-ring { grid-area: 1 / 1; width: 132px; height: 132px; }
+    /* A background, so the browser fetches the picture only when the splash shows. */
     #splash .splash-tile {
+      background: url(art/logo/app-icon-512.png) center / contain no-repeat;
       transform-origin: 50% 100%;
       filter: drop-shadow(0 10px 18px rgba(31, 74, 62, .3));
       animation: splash-drop .55s cubic-bezier(.5, 0, .75, 0) both, splash-punch .6s .95s cubic-bezier(.3, 1.6, .5, 1) both;
@@ -67,6 +74,7 @@
       #splash .splash-tile, #splash .splash-ring, #splash .splash-name { animation: none; }
       #splash .splash-ring { display: none; }
       html[data-splash] #splash, #splash.leaving .splash-tile { transition: none; animation: none; }
+      .boot img { animation: none; }
     }
   </style>
   <script>
@@ -89,12 +97,12 @@
   <div id="splash" aria-hidden="true">
     <div class="splash-mark">
       <i class="splash-ring"></i>
-      <img class="splash-tile" src="art/logo/app-icon-512.png" alt="" width="132" height="132">
+      <i class="splash-tile"></i>
     </div>
     <span class="splash-name">Torre<b>.sh</b></span>
     <p class="splash-status"></p>
   </div>
-  <div id="root"></div>
+  <div id="root"><div class="boot"><img src="/src/assets/boot-mark.webp" alt="Torre"></div></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

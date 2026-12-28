@@ -1,0 +1,57 @@
+{
+ "title": "Das erstickte Matt",
+ "summary": "Ein Springer setzt den König matt, weil die eigenen Figuren ihn einsperren. Oft geht dem Matt ein spektakuläres Damenopfer voraus.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "no-room",
+   "title": "Von den eigenen Figuren eingesperrt",
+   "text": "Der schwarze König steht in der Ecke, umringt vom eigenen Turm und den eigenen Bauern. Er hat kein einziges freies Feld. Ein Springerschach lässt sich nicht blockieren. Gibt der Springer Schach und niemand kann ihn schlagen, ist der König matt. Das nennt man ein ersticktes Matt.",
+   "narration": "Schau dir den schwarzen König in der Ecke an. Sein eigener Turm und seine Bauern umringen ihn so eng, dass er sich gar nicht mehr bewegen kann. Ein Springerschach lässt sich nicht blockieren. Ein einziger Sprung genügt."
+  },
+  {
+   "id": "the-knight-hop",
+   "title": "Ein Sprung genügt",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Von welchem Feld neben den Bauern kann der Springer dem König auf h8 Schach geben?",
+   "success": "Springer nach f7 ist matt. Der eigene Turm und die eigenen Bauern nehmen dem König alle Fluchtfelder. Keine schwarze Figur kann den Springer schlagen.",
+   "narration": "Du bist dran. Finde den Springersprung, der dem König in der Ecke Schach gibt. Niemand kann den Springer blockieren oder schlagen."
+  },
+  {
+   "id": "chase-back",
+   "title": "Treib den König zurück in die Ecke",
+   "prompt": "Gib mit dem Springer Schach und gleich noch einmal Schach, damit der König in die Ecke zurückmuss.",
+   "hint": "Deine Dame auf c4 zielt auf g8. Das zweite Springerschach von h6 aus öffnet gleichzeitig diese Diagonale.",
+   "success": "Springer nach f7 treibt den König mit Schach nach g8. Mit Springer nach h6 geben Springer und Dame Doppelschach. Der König muss zurück nach h8. Nach f8 würde die Dame auf f7 mattsetzen.",
+   "narration": "Treib den König mit einem Springerschach nach g8. Dann spring nach h6. Doppelschach! Dein Springer und deine Dame geben gleichzeitig Schach. Der König kann sich nicht hinter einer Figur verstecken und muss zurück in die Ecke."
+  },
+  {
+   "id": "queen-sacrifice",
+   "title": "Das Damenopfer",
+   "prompt": "Opfere deine Dame, um das letzte freie Feld zu blockieren. Setze dann mit dem Springer matt.",
+   "hint": "Gib auf g8 Schach. Der König kann nicht schlagen, weil der Springer das Feld deckt.",
+   "success": "Die Dame gibt auf g8 Schach. Der Turm muss auf g8 schlagen, denn der Springer deckt g8. Jetzt sperrt der Turm den eigenen König ein und Springer nach f7 ist ein ersticktes Matt.",
+   "narration": "Jetzt kommt der schönste Teil. Zieh deine Dame mit Schach nach g8. Der König kann sie nicht schlagen, weil dein Springer das Feld deckt. Also muss der Turm schlagen. Damit sperrt er den eigenen König ein und dein Springer springt nach f7 zum erstickten Matt."
+  },
+  {
+   "id": "why-it-works",
+   "title": "Warum das Opfer?",
+   "question": "Warum hat Weiß in der letzten Aufgabe die Dame auf g8 geopfert?",
+   "options": [
+    {
+     "text": "Um eine schwarze Figur nach g8 zu zwingen und dem König das letzte freie Feld zu nehmen",
+     "why": "Sobald der Turm auf g8 schlägt, sind alle Felder um den König von seinen eigenen Figuren besetzt. Das Springerschach ist matt."
+    },
+    {
+     "text": "Um die Damen zu tauschen und ins Endspiel zu kommen",
+     "why": "Schwarz hatte dort gar keine Dame zum Tauschen. Es ging darum, das letzte freie Feld des Königs zu besetzen."
+    },
+    {
+     "text": "Um die Dame in Sicherheit zu bringen",
+     "why": "Auf c4 stand die Dame sicher. Weiß hat sie absichtlich geopfert, um das Matt vorzubereiten."
+    }
+   ],
+   "narration": "Letzte Frage. Warum hat Weiß die Dame auf g8 geopfert? Überleg, was das für den schwarzen König bedeutet hat. Wenn du das verstehst, kennst du eines der schönsten Mattbilder im Schach. Klasse!"
+  }
+ ]
+}

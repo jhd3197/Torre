@@ -350,6 +350,21 @@
   white-space: nowrap;
 }
 
+// Beside the name of the people who build Torre, in the menu and wherever their name shows. It is here
+// because the gateway's own pages load this file for the menu.
+.dev-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: $gold-300;
+  color: $forest;
+  font: 900 #{$fs-2xs} / 1.3 $font-sans;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  // The menu is narrow: leave its room to the name.
+  .rail-user & { margin-inline: -3px; }
+}
+
 .rail-caret {
   margin-left: auto;
   flex: none;

@@ -287,6 +287,11 @@ def stop_when_stdin_closes(server):
     server.shutdown()
 
 
+class Server(ThreadingHTTPServer):
+    # A page asks for dozens of files at once. Python keeps only five waiting, and Windows refuses the rest.
+    request_queue_size = 128
+
+
 def main(argv=None):
     global PROXIED, ALLOWED_HOSTS
     parser = argparse.ArgumentParser(description=__doc__)
@@ -310,7 +315,7 @@ def main(argv=None):
     ALLOWED_HOSTS = args.allow_host + hosts.from_env()
     masters.start_fill()  # a fresh install fetches the legends' games in the background
     api_games.auto_analyze()  # games imported but never analyzed (or analyzed by an older scoring) catch up now
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    server = Server((args.host, args.port), Handler)
     log.info('Torre is ready at http://%s:%s (log: %s)', args.host, args.port, log_file)
     if args.open_browser:
         threading.Timer(.5, lambda: webbrowser.open(f'http://127.0.0.1:{args.port}')).start()

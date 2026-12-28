@@ -1,0 +1,90 @@
+{
+ "title": "Tals Springer auf d5",
+ "summary": "Bled 1965. In der letzten Partie eines Kandidatenwettkampfs wirft Tal einen Springer ins Zentrum und stürmt auf Larsens König los.",
+ "unit": "Michail Tal",
+ "steps": [
+  {
+   "id": "the-setting",
+   "title": "Bled 1965",
+   "text": "1961 hat Tal seinen Weltmeistertitel wieder an Botwinnik verloren. Jetzt will er ihn zurück. 1965 trifft er im Halbfinale der Kandidatenwettkämpfe im jugoslawischen Bled auf den dänischen Spitzenspieler Bent Larsen. Hier siehst du die zehnte und letzte Partie. Tal gewinnt sie und damit den ganzen Wettkampf. Drück auf „Abspielen“.",
+   "narration": "Bled, 1965. Die letzte Partie im Kandidatenwettkampf zwischen Michail Tal und Bent Larsen. Tal muss angreifen. Und genau das wird er tun."
+  },
+  {
+   "id": "the-game",
+   "title": "Tal – Larsen, Kandidatenhalbfinale, Bled 1965",
+   "text": "Eine Sizilianische Verteidigung mit Rochaden auf verschiedenen Seiten. Weiß rochiert lang, Schwarz kurz. In solchen Partien schieben beide Seiten ihre Bauern auf den gegnerischen König zu. Jedes Tempo zählt.",
+   "notes": [
+    {
+     "text": "9.O-O-O. Die Könige rochieren auf verschiedene Seiten. Jetzt können die Bauern vorstürmen, ohne den eigenen König zu entblößen."
+    },
+    {
+     "text": "14.g5. Der Bauer vertreibt den Springer, der den schwarzen König schützt."
+    },
+    {
+     "text": "16.Sd5!? Tal stellt den Springer so hin, dass ein Bauer ihn schlagen kann. Das ist riskant, öffnet aber die e-Linie."
+    },
+    {
+     "text": "17.exd5. Der Springer ist weg, dafür führt die e-Linie jetzt direkt zum Läufer auf e7."
+    },
+    {
+     "text": "20.Lxf5. Tal gibt den Läufer für einen Bauern, um die e-Linie freizumachen …"
+    },
+    {
+     "text": "26.Dxf3. Nach einer langen Verfolgungsjagd gewinnt Tal den Turm. Jetzt steht er klar besser."
+    },
+    {
+     "text": "37.Df7. Der Turm auf f8 ist doppelt angegriffen und die Grundreihe bricht zusammen. Larsen gab auf."
+    }
+   ],
+   "narration": "Die Könige haben auf verschiedene Seiten rochiert. Beide Seiten liefern sich ein Wettrennen zum gegnerischen König und Tal ist flink.",
+   "guesses": [
+    {
+     "prompt": "Tal holt noch einen Bauern in den Angriff. Welchen?",
+     "hint": "Der Bauer auf g5 bildet die Angriffsspitze. Er braucht Unterstützung.",
+     "why": "19.h4 stützt den Bauern auf g5. Jetzt kann er weiter nach g6 vorrücken. Der schwarze Königsflügel bleibt wie gelähmt."
+    },
+    {
+     "prompt": "Schwarz hat den Läufer auf f5 geschlagen. Jetzt zahlt sich die offene e-Linie aus.",
+     "hint": "Welche schwarze Figur auf der e-Linie ist ungedeckt?",
+     "why": "21.Txe7 schlägt den Läufer. Tal hat die Figur zurück und der Turm landet auf der siebten Reihe in der Nähe des schwarzen Königs."
+    },
+    {
+     "prompt": "Der Turm auf f1 gibt Schach. Etwas dazwischenstellen oder den König ziehen?",
+     "hint": "Wenn du die Dame dazwischenstellst, verlierst du sie. Der König kann gefahrlos nach vorn gehen.",
+     "why": "32.Kd2! Der König weicht dem Schach in Richtung Brettmitte aus. Schwarz hat keine guten Schachgebote mehr und die weiße Dame und der Turm zielen immer noch auf den schwarzen König."
+    },
+    {
+     "prompt": "Bring den Angriff zu Ende. Fang mit einem Schach an.",
+     "hint": "Die Dame kann von e6 aus Schach geben und dann den Turm auf f8 angreifen.",
+     "why": "36.De6+ Kh8 37.Df7. Dame und Turm greifen den Turm auf f8 an. Nur die schwarze Dame deckt ihn. Die Grundreihe ist nicht mehr zu halten."
+    }
+   ]
+  },
+  {
+   "id": "the-quiz",
+   "title": "Rochaden auf verschiedenen Seiten",
+   "question": "Die Könige haben auf verschiedene Seiten rochiert. Was bedeutet das meistens?",
+   "options": [
+    {
+     "text": "Beide Seiten starten einen Bauernsturm gegen den anderen König und das Tempo entscheidet",
+     "why": "Genau. Wenn dein König am anderen Flügel steht, kannst du deine Bauern auf den gegnerischen König zuschieben, ohne den eigenen König zu schwächen."
+    },
+    {
+     "text": "Die Partie wird langsam und ruhig",
+     "why": "Bei entgegengesetzten Rochaden wird es meistens turbulent. Jedes Tempo zählt."
+    },
+    {
+     "text": "Keine Seite sollte Bauern vorziehen",
+     "why": "Gerade der Bauernsturm ist hier der richtige Plan. Tal spielte g4, g5 und h4."
+    }
+   ],
+   "narration": "Die Könige haben auf verschiedene Seiten rochiert. Was bedeutet das für den Spielplan?"
+  },
+  {
+   "id": "the-lesson",
+   "title": "Öffne Linien zum König",
+   "text": "Tal opferte einen Springer auf d5, um die e-Linie zu öffnen. Später opferte er einen Läufer, um sie bis nach e7 freizumachen. Für jede geopferte Figur bekam er einen freien Weg zu Larsens König. Stehen die Könige auf verschiedenen Seiten, können offene Linien zum gegnerischen König mehr wert sein als eine Figur, die zu Hause untätig bleibt.",
+   "narration": "Für jede Figur, die Tal hergab, bekam er eine offene Linie zum König. Dieser Tausch lohnt sich oft."
+  }
+ ]
+}

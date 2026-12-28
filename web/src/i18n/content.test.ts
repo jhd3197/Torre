@@ -6,10 +6,9 @@ import { join } from 'node:path';
 import { CONTENT_REGISTRY } from './content';
 import '../data/bots';
 import '../data/botMechanics';
-import '../data/story';
 import '../data/openings';
 import i18n, { language } from './index';
-import { STORY_CHAPTERS } from '../data/story';
+import { botById } from '../data/bots';
 
 const FILE = join(__dirname, 'locales', 'en', 'content.json');
 
@@ -30,17 +29,24 @@ test('locales/en/content.json matches the data files', () => {
   expect(readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n')).toBe(expected);
 });
 
+test('English uses the original content without loading a second copy', () => {
+  expect(i18n.getResourceBundle('en', 'content')).toEqual({});
+  expect(botById('charlie-scout')!.kind).toBe('scout');
+});
+
 test('content follows the language, falling back to English', async () => {
   // A bundle with only the title translated, in place of the real Spanish one for this test.
   const real = i18n.getResourceBundle('es', 'content');
   i18n.removeResourceBundle('es', 'content');
-  i18n.addResourceBundle('es', 'content', { story: { 'first-moves': { title: 'Primeros pasos' } } });
+  i18n.addResourceBundle('es', 'content', { bots: { 'charlie-scout': { kind: 'explorador' } } });
+  const bot = botById('charlie-scout')!;
+  const english = { kind: bot.kind, desc: bot.desc };
   try {
     language.set('es');
-    expect(STORY_CHAPTERS[0].title).toBe('Primeros pasos');
-    expect(STORY_CHAPTERS[0].tagline).toBe('Meet the pieces, learn the rules, and see how a game is won.');
+    expect(bot.kind).toBe('explorador');
+    expect(bot.desc).toBe(english.desc);
     language.set('en');
-    expect(STORY_CHAPTERS[0].title).toBe('First Moves');
+    expect(bot.kind).toBe(english.kind);
   } finally {
     i18n.removeResourceBundle('es', 'content');
     if (real) i18n.addResourceBundle('es', 'content', real);

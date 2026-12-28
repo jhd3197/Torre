@@ -1,0 +1,96 @@
+{
+ "title": "Capablancas Königsmarsch",
+ "summary": "New York 1924. Capablanca opfert zwei Bauern, damit sein König nach vorn marschieren und das Turmendspiel gewinnen kann.",
+ "unit": "José Raúl Capablanca",
+ "steps": [
+  {
+   "id": "new-york-1924",
+   "title": "New York 1924",
+   "text": "1924 ist Capablanca Weltmeister. Den Titel hat er Lasker 1921 abgenommen. Beim großen New Yorker Turnier von 1924 trifft er auf Savielly Tartakower, einen einfallsreichen Meister mit viel Witz. Das Mittelspiel verläuft ruhig. Dann entsteht ein Turmendspiel, das Schachspieler bis heute studieren. Capablanca marschiert mit seinem König geradewegs übers Brett.",
+   "narration": "New York, 1924. Weltmeister Capablanca erreicht gegen Savielly Tartakower ein Turmendspiel. Achte auf seinen König. Der macht sich gleich auf den Weg."
+  },
+  {
+   "id": "the-game",
+   "title": "Capablanca – Tartakower, New York 1924",
+   "text": "Zuerst werden die Damen getauscht, dann die Leichtfiguren. Übrig bleibt ein Turmendspiel. Schwarz gewinnt zwei Bauern, aber Capablancas König, Turm und g-Bauer spielen gemeinsam gegen den schwarzen König. Bei Capablancas entscheidenden Zügen hält die Partie an.",
+   "notes": [
+    {
+     "text": "25.Dxe8+. Die Damen gehen vom Brett, kurz darauf auch ein Turmpaar."
+    },
+    {
+     "text": "27.h5. Der h-Bauer rückt vor, um dem weißen Turm eine Linie zu öffnen."
+    },
+    {
+     "text": "30.Th7. Der Turm erreicht die siebte Reihe und hält den schwarzen König auf der Grundreihe fest."
+    },
+    {
+     "text": "34.Lxf5. Die letzten Leichtfiguren werden getauscht. Jetzt haben wir ein reines Turmendspiel."
+    },
+    {
+     "text": "35...Txc3+. Tartakower schlägt mit Schach einen Bauern. Capablanca lässt das kalt."
+    },
+    {
+     "text": "37...Txf4+. Noch ein Bauer fällt und der weiße König marschiert weiter."
+    },
+    {
+     "text": "41.Txc7. Jetzt sammelt der weiße Turm selbst einen Bauern ein."
+    },
+    {
+     "text": "45.g7+. Dem g-Bauern fehlt nur noch ein Schritt bis zur Dame."
+    },
+    {
+     "text": "52.d6. Der letzte Bauer marschiert los. Tartakower gab auf."
+    }
+   ],
+   "narration": "Aus einer ruhigen Partie entsteht ein Turmendspiel. Capablanca gibt Bauern her, um seinen König zu aktivieren. Finde seine entscheidenden Züge.",
+   "guesses": [
+    {
+     "prompt": "Der schwarze Turm kann deinen Bauern auf c3 schlagen. Capablanca deckt ihn nicht. Was spielt er?",
+     "hint": "Im Turmendspiel ist ein aktiver König mehr wert als ein Bauer. Geh auf die schwarzen Bauern am Königsflügel zu.",
+     "why": "35.Kg3! Der König macht sich auf den Weg nach h4 und g5. Der Bauer auf c3 fällt, aber bald steht der weiße König mitten in der schwarzen Stellung."
+    },
+    {
+     "prompt": "Der schwarze Turm greift deinen Bauern auf f4 an. Gib ihn her und rück weiter vor.",
+     "hint": "Dein g-Bauer kann vorrücken. Der Turm auf h7 ist ganz in der Nähe.",
+     "why": "37.g6! Nur noch zwei Schritte bis zur Dame und der schwarze König sitzt auf der Grundreihe fest. Der Bauer auf f4 spielt keine Rolle."
+    },
+    {
+     "prompt": "Dein König hat g5 erreicht. Geh weiter.",
+     "hint": "Der König kann ganz nah an den schwarzen König heranrücken.",
+     "why": "39.Kf6! König, Turm und Bauer arbeiten zusammen. Der schwarze König sitzt auf der Grundreihe fest. Mattdrohungen zwingen Tartakower zum Nachgeben."
+    },
+    {
+     "prompt": "Schwarz gibt deinem König Schach. Auf welchem Feld bleibt er aktiv?",
+     "hint": "Geh auf die Zentrumsbauern zu. Lass dich nicht an den Rand zurückdrängen.",
+     "why": "44.Ke5! Der König läuft in Richtung d5, um noch einen Bauern einzusammeln. Schwarz gehen bald die sinnvollen Schachgebote aus."
+    }
+   ]
+  },
+  {
+   "id": "the-lesson",
+   "title": "Der König kämpft mit",
+   "text": "Im Endspiel wird der König selbst zum Angreifer. Capablanca gab zwei Bauern her, um seinen König nach g5 und f6 zu bringen. Dort unterstützte er seinen eigenen Bauern und half dabei, den schwarzen König einzusperren. Zähl im Turmendspiel neben den Bauern auch die aktiven Figuren.",
+   "narration": "Hier siehst du den Weg des Königs. Capablanca hat zwei Bauern dafür hergegeben und jeder davon war es wert. Im Endspiel kämpft der König mit."
+  },
+  {
+   "id": "quiz",
+   "title": "Zwei Bauern für einen Königsmarsch",
+   "question": "Warum ließ Capablanca Schwarz die Bauern auf c3 und f4 schlagen?",
+   "options": [
+    {
+     "text": "Sein aktiver König, der Turm und der g-Bauer waren zusammen mehr wert als die beiden Bauern",
+     "why": "Genau. Capablanca bezahlte mit zwei Bauern für die Aktivität seiner Figuren und diese Aktivität gewann die Partie."
+    },
+    {
+     "text": "Er hatte sich beim Zählen der Bauern vertan",
+     "why": "Capablanca gab die Bauern ganz bewusst her, um seinen König nach vorn zu bringen."
+    },
+    {
+     "text": "Bauern spielen im Turmendspiel nie eine Rolle",
+     "why": "Meistens sind sie sehr wichtig. Hier war die Aktivität der Figuren noch wichtiger."
+    }
+   ],
+   "narration": "Letzte Frage. Warum gleich zwei Bauern hergeben?"
+  }
+ ]
+}

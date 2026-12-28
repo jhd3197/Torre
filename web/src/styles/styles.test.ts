@@ -5,7 +5,7 @@ import { compile } from 'sass-embedded';
 import { resolve } from 'node:path';
 
 const partials = import.meta.glob<string>('./_*.scss', { query: '?raw', import: 'default', eager: true });
-const pages = Object.entries(partials).filter(([path]) => !/_(tokens|mixins)\.scss$/.test(path));
+const pages = Object.entries(partials).filter(([path]) => !/_(tokens|mixins|fonts)\.scss$/.test(path));
 const routes = import.meta.glob<string>('../pages/*Page.tsx', { query: '?raw', import: 'default', eager: true });
 
 /** Each matching line as `file:line  text`, skipping comments and quoted strings (data URIs). */

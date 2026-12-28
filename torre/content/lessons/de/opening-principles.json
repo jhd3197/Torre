@@ -1,0 +1,90 @@
+{
+ "title": "Grundsätze der Eröffnung",
+ "summary": "Besetze das Zentrum, entwickle deine Figuren, rochiere und lass die Dame zu Hause, bis sie sicher herauskommen kann.",
+ "steps": [
+  {
+   "id": "the-center",
+   "title": "Das Zentrum",
+   "text": "Die vier markierten Felder bilden das Zentrum. Hier haben die Figuren besonders viele Zugmöglichkeiten. Wer das Zentrum im Blick hat, kann schnell von einem Flügel zum anderen wechseln. Gute Eröffnungszüge besetzen das Zentrum oder greifen es an.",
+   "narration": "Siehst du die vier Felder mitten auf dem Brett? Das ist das Zentrum. Diese Felder sind besonders wertvoll, denn von hier aus erreichen deine Figuren die meisten Felder. Deshalb geht es in der Eröffnung fast immer um den Kampf ums Zentrum."
+  },
+  {
+   "id": "claim-the-center",
+   "title": "Dein erster Zug",
+   "prompt": "Zieh einen Bauern ins Zentrum.",
+   "hint": "Zieh den Bauern vor dem König oder vor der Dame zwei Felder vor.",
+   "success": "Dein Bauer besetzt ein Zentrumsfeld und öffnet eine Diagonale für Läufer und Dame.",
+   "narration": "Du bist dran! Stell einen Bauern mitten ins Zentrum. Zieh den Königsbauern oder den Damenbauern zwei Felder vor. Beides ist ein prima erster Zug."
+  },
+  {
+   "id": "develop-toward-the-center",
+   "title": "Figuren entwickeln",
+   "question": "Welcher Zug entwickelt nach 1. e4 e5 am besten eine Figur?",
+   "options": [
+    {
+     "text": "Sf3",
+     "why": "Dein Springer zieht Richtung Zentrum und greift gleich den Bauern auf e5 an."
+    },
+    {
+     "text": "Sa3",
+     "why": "Am Rand erreicht der Springer nur vier Felder. Denk an den Spruch „Springer am Rand bringt Kummer und Schand“."
+    },
+    {
+     "text": "Dh5",
+     "why": "Die Dame kommt früh heraus. Schwarz kann sie jagen und dabei mit Tempo die eigenen Figuren entwickeln."
+    },
+    {
+     "text": "h4",
+     "why": "Dieser Zug mit einem Randbauern hilft weder im Zentrum noch bei der Entwicklung."
+    }
+   ],
+   "narration": "Weiß hat den Bauern nach e4 gezogen, Schwarz den Bauern nach e5. Welcher Entwicklungszug ist jetzt am besten? Bring eine Figur Richtung Mitte, wo sie gleich etwas Nützliches tut."
+  },
+  {
+   "id": "develop-and-castle",
+   "title": "Springer, Läufer, Rochade",
+   "prompt": "Entwickle am Königsflügel erst den Springer, dann den Läufer und rochiere anschließend. Schwarz antwortet auf jeden Zug.",
+   "hint": "Springer nach f3, Läufer nach c4, dann die kurze Rochade. Zieh dazu den König zwei Felder auf den Turm zu.",
+   "success": "In drei Zügen hast du zwei Figuren aktiviert und deinen König hinter den Bauern in Sicherheit gebracht. Das ist die Italienische Partie.",
+   "narration": "Spielen wir zusammen eine richtige Eröffnung. Zieh den Springer nach f3 und den Läufer nach c4. Dann bring deinen König mit der Rochade in Sicherheit. Schwarz antwortet auf jeden deiner Züge."
+  },
+  {
+   "id": "early-queen-threat",
+   "title": "Wenn die Dame zu früh kommt",
+   "text": "Hier spielt Weiß ganz anders. Nach 2. Dh5 und 3. Lc4 zielen Dame und Läufer auf f7. Nur der schwarze König deckt dieses Feld. Übersieht Schwarz die Gefahr, setzt Dxf7 matt. Das ist das Schäfermatt.",
+   "narration": "Aufgepasst! Weiß hat die Dame nach h5 und den Läufer nach c4 gezogen. Beide zielen auf f7. Nur dein König deckt dieses Feld. Wenn Schwarz jetzt nicht aufpasst, kommt Dame schlägt f7 und matt. Den Trick nennt man Schäfermatt."
+  },
+  {
+   "id": "stop-scholars-mate",
+   "title": "Verteidige f7",
+   "prompt": "Du spielst Schwarz. Verhindere das Matt auf f7.",
+   "hint": "Deck f7 mit der Dame oder versperr der weißen Dame den Weg nach f7 mit einem Bauern, der sie zugleich angreift.",
+   "success": "Das Matt ist verhindert. Die weiße Dame ist zu früh herausgekommen. Auf der Flucht vor deinen Figuren verliert Weiß weitere Zeit.",
+   "narration": "Verhindere das Matt! Du hast Schwarz. Deck f7 mit deiner Dame oder zieh den Bauern nach g6 und verjage die weiße Dame. Beides funktioniert."
+  },
+  {
+   "id": "principles-quiz",
+   "title": "Teste dich selbst",
+   "question": "Was ist in der Eröffnung KEINE gute Angewohnheit?",
+   "options": [
+    {
+     "text": "Mehrmals mit derselben Figur ziehen, um einen Bauern zu gewinnen",
+     "why": "Bei jedem zusätzlichen Zug mit einer Figur bleiben die anderen zu Hause. Hol dir Material nur, wenn das sicher ist und deine anderen Figuren schon bereitstehen."
+    },
+    {
+     "text": "Früh rochieren",
+     "why": "Die Rochade bringt den König in Sicherheit und hilft, die Türme zu verbinden."
+    },
+    {
+     "text": "Springer vor den Läufern entwickeln",
+     "why": "Eine gute Faustregel. Springer haben weniger gute Felder. Deshalb ist meist schon früh klar, wohin sie gehören."
+    },
+    {
+     "text": "Mit Bauern ums Zentrum kämpfen",
+     "why": "Das ist der erste Grundsatz der Eröffnung."
+    }
+   ],
+   "narration": "Letzte Frage! Drei dieser Gewohnheiten sind gut für die Eröffnung. Welche solltest du vermeiden? Dann hast du deine erste Eröffnungslektion geschafft!"
+  }
+ ]
+}

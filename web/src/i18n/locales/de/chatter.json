@@ -1,0 +1,162 @@
+{
+ "cocky": {
+  "botCheck": [
+   "Schach! Gewöhn dich schon mal dran.",
+   "Klopf, klopf. Da bin ich wieder.",
+   "Lauf, kleiner König, lauf!"
+  ],
+  "botCapture": [
+   "Jetzt gehört sie mir.",
+   "Danke für den kleinen Happen.",
+   "Viel zu einfach."
+  ],
+  "lostBig": [
+   "Autsch, der hat gesessen.",
+   "Glück gehabt. Riesenglück.",
+   "Die hab ich dir gelassen. Glaub ich."
+  ],
+  "youBlunder": [
+   "Hast du das wirklich gerade gemacht?",
+   "Die nehm ich, danke!",
+   "Das kommt in meine Highlights."
+  ],
+  "youStrong": [
+   "Hm. Für deine Verhältnisse ganz gut.",
+   "Schon gut, du hast ein paar Tricks drauf.",
+   "Den hab ich übersehen. Passiert mir nicht noch mal."
+  ],
+  "draw": [
+   "Remis? Nach Punkten hab ich gewonnen.",
+   "Na gut. Nächstes Mal bist du fällig.",
+   "Ein halber Punkt. Da hattest du Glück."
+  ]
+ },
+ "friendly": {
+  "botCheck": [
+   "Schach! Pass auf deinen König auf.",
+   "Psst, dein König steht im Schach.",
+   "Schach! Sorry, das musste sein."
+  ],
+  "botCapture": [
+   "Wenn du nichts dagegen hast, nehm ich die mal.",
+   "Hoppla, da geht eine Figur.",
+   "Hab eine erwischt!"
+  ],
+  "lostBig": [
+   "Oh nein, meine arme Figur!",
+   "Autsch! Gut gespielt.",
+   "Die hast du dir geschickt geschnappt."
+  ],
+  "youBlunder": [
+   "Oh! Meinst du wirklich?",
+   "Ui, ich darf was schlagen!",
+   "Ich nehm sie, aber ganz vorsichtig."
+  ],
+  "youStrong": [
+   "Oh, schöner Zug!",
+   "Wow, damit hab ich gar nicht gerechnet.",
+   "Der war gut!"
+  ],
+  "draw": [
+   "Remis! Das hat Spaß gemacht.",
+   "Keiner verliert. Das gefällt mir.",
+   "Schöne Partie! Gibst du mir die Hand?"
+  ]
+ },
+ "nervous": {
+  "botCheck": [
+   "Sch… Schach? Stimmt das? Schach!",
+   "Schach … glaub ich.",
+   "Ähm. Schach. Tut mir leid."
+  ],
+  "botCapture": [
+   "Ich hab was geschlagen! Darf ich das?",
+   "Oh! Ich hab eine Figur erwischt!",
+   "Moment, ich hab was geschlagen? Juhu?"
+  ],
+  "lostBig": [
+   "Nein, nein, nein, nein …",
+   "War die Figur wichtig? War sie, oder?",
+   "Oje. Oje, oje, oje."
+  ],
+  "youBlunder": [
+   "Ist … ist das eine Falle?",
+   "Mach ich das richtig? Ich glaub schon.",
+   "Ich trau mich kaum, sie zu nehmen. Ich mach’s trotzdem."
+  ],
+  "youStrong": [
+   "Oh nein. Oh nein, der ist gut.",
+   "Bitte mach das nicht noch mal.",
+   "Ich wusste, dass ich die verliere."
+  ],
+  "draw": [
+   "Remis? Oh, zum Glück!",
+   "Puh. Nehm ich gern!",
+   "Ich hab nicht verloren! Gewonnen auch nicht, aber ich hab nicht verloren!"
+  ]
+ },
+ "grumpy": {
+  "botCheck": [
+   "Schach. Zieh deinen König weg.",
+   "Schach. Was sonst?",
+   "Schach. Kommst du noch mit?"
+  ],
+  "botCapture": [
+   "Geschlagen. Weiter geht’s.",
+   "Die ist weg.",
+   "Hättest du sie mal gedeckt."
+  ],
+  "lostBig": [
+   "Hmpf. Na gut.",
+   "Ach, die hab ich noch gebraucht.",
+   "Gewöhn dich bloß nicht dran."
+  ],
+  "youBlunder": [
+   "Schlampig.",
+   "Da haben wir’s.",
+   "Den Fehler hab ich schon tausendmal gesehen."
+  ],
+  "youStrong": [
+   "Hmpf. Ordentlicher Zug.",
+   "… Na gut. Der war gut.",
+   "Grr. Das gefällt mir gar nicht."
+  ],
+  "draw": [
+   "Remis. Hmpf.",
+   "Keiner gewinnt. Typisch.",
+   "Ein halber Punkt. Könnte schlimmer sein."
+  ]
+ },
+ "wise": {
+  "botCheck": [
+   "Schach. Achte auf die Sicherheit deines Königs.",
+   "Schach. Dein König steht ziemlich allein da.",
+   "Schach. Schau dir an, wie es dazu kam."
+  ],
+  "botCapture": [
+   "Eine ungedeckte Figur ist oft ein Geschenk.",
+   "Am Ende zählt das Material.",
+   "Zähl nächstes Mal die Verteidiger."
+  ],
+  "lostBig": [
+   "Gut gesehen. Das habe ich unterschätzt.",
+   "Für diese Lektion zahle ich gern den Preis.",
+   "Gut. Du hast die Schwäche erkannt."
+  ],
+  "youBlunder": [
+   "Eine überraschende Wahl.",
+   "Überleg vor jedem Zug, was du damit zulässt.",
+   "Das ging etwas zu schnell. Atme tief durch."
+  ],
+  "youStrong": [
+   "Ein feiner Zug. Du lernst dazu.",
+   "So spielt jemand, der etwas vom Schach versteht.",
+   "Ausgezeichnet. Damit hatte ich nicht gerechnet."
+  ],
+  "draw": [
+   "Ein wohlverdientes Remis.",
+   "Alles im Gleichgewicht. Auch darin liegt Weisheit.",
+   "Auch ein Remis ist ein Ergebnis. Gut gespielt."
+  ]
+ }
+}

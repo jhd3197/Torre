@@ -3,6 +3,7 @@ atomic analysis compaction, and the engine pool's option handling and thread bud
 import json
 import os
 import shutil
+import socket
 import tempfile
 import threading
 import unittest
@@ -410,6 +411,15 @@ class EnginePoolTests(unittest.TestCase):
         self.pool.close('stockfish')
         self.assertEqual((analysis.sent[-1], self.engine.sent[-1]), ('quit', 'quit'))
         self.assertEqual(self.pool._engines, {})
+
+
+class ServerTests(unittest.TestCase):
+    def test_a_page_can_ask_for_all_its_files_at_once(self):
+        server = studio.Server(('127.0.0.1', 0), studio.Handler)
+        self.addCleanup(server.server_close)
+        for _ in range(40):  # nobody answers yet, so they all have to fit in the queue
+            waiting = socket.create_connection(server.server_address, timeout=2)
+            self.addCleanup(waiting.close)
 
 
 class AboutTests(unittest.TestCase):

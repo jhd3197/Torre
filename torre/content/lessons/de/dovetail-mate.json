@@ -1,0 +1,49 @@
+{
+ "title": "Das Schwalbenschwanzmatt",
+ "summary": "Eine gedeckte Dame setzt schräg neben dem König matt, wenn die eigenen Figuren dem König die Felder hinter ihm versperren.",
+ "unit": "Mattbilder",
+ "steps": [
+  {
+   "id": "the-shape",
+   "title": "Die Form eines Schwalbenschwanzes",
+   "text": "Auf d6 stünde die Dame schräg neben dem schwarzen König, gedeckt vom Bauern auf e5. Von dort aus kontrolliert sie alle Felder um den König bis auf zwei, e8 und f7. Dort stehen der eigene Turm und ein Bauer. Die Dame und die beiden blockierten Felder bilden zusammen die Form eines Schwalbenschwanzes. Daher kommt der Name dieses Matts.",
+   "narration": "Jetzt kommt ein raffinierter Trick. Steht deine Dame schräg neben dem König und ist gedeckt, kontrolliert sie fast alle Felder um ihn herum. Auf den beiden Feldern, die sie nicht erreicht, e8 und f7, stehen die eigenen schwarzen Figuren im Weg."
+  },
+  {
+   "id": "queen-to-d6",
+   "title": "Bring die Dame in Stellung",
+   "prompt": "Setze in einem Zug matt.",
+   "hint": "Dein Bauer auf e5 deckt ein Feld schräg neben dem König.",
+   "success": "Dame nach d6 ist matt. Der Bauer auf e5 deckt die Dame. Sie kontrolliert d7, d8, e6, f6 und f8. Der schwarze Turm und der Bauer blockieren e8 und f7.",
+   "narration": "Du bist dran. Zieh die Dame auf der d-Linie nach d6. Der Bauer deckt sie und der schwarze Turm und der Bauer erledigen den Rest."
+  },
+  {
+   "id": "drive-it-out",
+   "title": "Treib den König ins Schwalbenschwanzmatt",
+   "prompt": "Matt in zwei Zügen. Gib zuerst mit dem Läufer Schach.",
+   "hint": "Der Läufer kann von h6 aus Schach geben. Weicht der König nach e7 aus, hat die Dame ein Feld direkt neben ihm.",
+   "success": "Das Läuferschach von h6 treibt den König nach e7 und mit Dame nach d6 gibst du das Schwalbenschwanzmatt.",
+   "narration": "Fang mit einem Läuferschach von h6 aus an. Der König kommt nach e7, genau in die Falle. Jetzt setzt deine Dame auf d6 matt."
+  },
+  {
+   "id": "what-blocks",
+   "title": "Warum ist das matt?",
+   "question": "Beim Schwalbenschwanzmatt deckt die Dame zwei Felder nicht. Warum kann der König trotzdem nicht dorthin entkommen?",
+   "options": [
+    {
+     "text": "Auf beiden Feldern stehen eigene Figuren",
+     "why": "Alles andere deckt die Dame. Die eigenen Figuren versperren dem König die letzten beiden Fluchtwege."
+    },
+    {
+     "text": "Die Dame deckt sie aus der Ferne",
+     "why": "Steht die Dame schräg neben dem König, erreicht sie zwei Felder nicht. Diese beiden Felder muss etwas anderes blockieren."
+    },
+    {
+     "text": "Der Bauer, der die Dame schützt, deckt sie",
+     "why": "Der Bauer hat die Aufgabe, die Dame zu decken, damit der König sie nicht schlagen kann."
+    }
+   ],
+   "narration": "Letzte Frage. Zwei Felder erreicht die Dame bei diesem Matt nicht. Was versperrt sie? Wenn du das weißt, hast du alle Mattbilder geschafft. Wunderbar gemacht!"
+  }
+ ]
+}

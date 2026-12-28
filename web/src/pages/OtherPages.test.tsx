@@ -59,6 +59,25 @@ describe('Home', () => {
     expect(banner).toHaveTextContent('you vs. Stockfish, 1 move in');
   });
 
+  test.each([
+    ['Granny Rose', { botId: 'granny-rose', botName: 'Granny Rose' }],
+    ['Charlie Scout', { botId: 'charlie-scout' }], // an older save, or a boss: only the id
+    ['Stockfish', { botId: 'long-gone' }],
+  ])('a game against %s is named in the banner', async (name, bot) => {
+    fakeServer().on('api/lessons', () => ({ lessons: [], problems: [] }));
+    savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }], playerColor: 'white', level: 4, result: null, ...bot });
+    renderAt('/');
+    expect(await screen.findByRole('link', { name: /Game in progress/ })).toHaveTextContent(`you vs. ${name}, 1 move in`);
+  });
+
+  test('when the boss is next, the hero says who and shows the portrait', async () => {
+    fakeServer().on('api/lessons', () => ({ lessons: [lesson('the-rules', 'basics', '2026-09-01')], problems: [] }));
+    localStorage.setItem('story-gauntlet-first-moves', '1');
+    renderAt('/');
+    expect(await screen.findByRole('heading', { name: 'Boss: Charlie Scout' })).toBeInTheDocument();
+    expect(document.querySelector('.home-hero-boss')).toHaveAttribute('src', expect.stringMatching(/\.webp/));
+  });
+
   test('an unreachable catalog still lands on the story map', async () => {
     fakeServer();
     renderAt('/');

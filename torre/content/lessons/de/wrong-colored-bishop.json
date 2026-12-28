@@ -1,0 +1,54 @@
+{
+ "title": "Der falsche Läufer",
+ "summary": "Ein Läufer und ein Bauer mehr und trotzdem nur remis. Kann der Läufer die Ecke nicht kontrollieren, bleibt der verteidigende König einfach dort.",
+ "steps": [
+  {
+   "id": "the-wrong-corner",
+   "title": "Die falsche Ecke",
+   "text": "Weiß hat einen Läufer und einen Bauern mehr. Es ist aber ein Randbauer und sein Umwandlungsfeld a8 ist weiß. Der weiße Läufer zieht nur auf schwarzen Feldern und kann den schwarzen König nie aus der Ecke vertreiben. Geh die Züge durch. Weiß gehen die sinnvollen Züge aus und die Partie endet im Patt.",
+   "narration": "Ein Läufer und ein Bauer mehr und trotzdem remis! Der Bauer will sich auf a8 umwandeln. Das ist ein weißes Feld, aber der Läufer zieht nur auf schwarzen Feldern. Der Bauer rückt vor. [move] Der König wartet auf b8. [move] Der Bauer gibt Schach. [move] Zurück in die Ecke. [move] Jetzt führt jeder Läuferzug zum Patt. [move]"
+  },
+  {
+   "id": "right-and-wrong",
+   "title": "Der richtige und der falsche Läufer",
+   "text": "Schau dir die Farbe des Umwandlungsfeldes an. Zieht der Läufer auf dieser Farbe, ist es der richtige Läufer. Er kann die Ecke kontrollieren und der Bauer wird zur Dame. Andernfalls ist es der falsche Läufer. Dann hält der Gegner remis, wenn sein König die Ecke erreicht. Das gibt es nur bei Randbauern, denn nur sie wandeln sich in der Ecke um.",
+   "narration": "So prüfst du das. Schau dir das Umwandlungsfeld des Bauern an. Kann dein Läufer auf Felder dieser Farbe ziehen, gewinnst du. Sonst bleibt der verteidigende König einfach in der Ecke sitzen. Das passiert nur bei Bauern am Brettrand."
+  },
+  {
+   "id": "race-to-a8",
+   "title": "Wettrennen zur Ecke",
+   "prompt": "Du spielst mit Schwarz. Weiß hat den falschen Läufer. Bring deinen König in die Ecke.",
+   "hint": "Dein König muss in die Ecke am Damenflügel. Der weiße König versucht, ihm den Weg abzuschneiden. Nimm den direktesten Weg.",
+   "success": "König nach e8 und dann nach d7. Als Nächstes erreicht dein König c8. Von dort sind b7 und a8 immer in Reichweite. Der Läufer kann nicht helfen, weil er a8 nie erreicht.",
+   "narration": "Du verteidigst mit einem ganzen Läufer weniger. Aber für den a-Bauern hat dieser Läufer die falsche Farbe! Lauf mit deinem König geradewegs zur Ecke. Nur ein Weg bringt dich rechtzeitig hin."
+  },
+  {
+   "id": "race-to-h8",
+   "title": "Die andere Seite",
+   "prompt": "Jetzt steht der Bauer auf der h-Linie. Hat der Läufer auch hier die falsche Farbe? Lauf zur Ecke.",
+   "hint": "Der h-Bauer wandelt sich auf dem schwarzen Feld h8 um und der weiße Läufer zieht auf weißen Feldern.",
+   "success": "Dein König erreicht die Gegend um h8 und dieser Läufer kann das schwarze Feld h8 nie kontrollieren. Remis mit einer ganzen Figur weniger.",
+   "narration": "Jetzt spiegelverkehrt. Der h-Bauer wandelt sich auf h8 um. Das Feld ist schwarz und dieser Läufer zieht nur auf weißen Feldern. Also ab in die Ecke und das Remis ist dir sicher."
+  },
+  {
+   "id": "which-bishop",
+   "title": "Teste dich selbst",
+   "question": "Weiß hat König, h-Bauer und Läufer gegen den alleinstehenden König. Mit welchem Läufer gewinnt Weiß?",
+   "options": [
+    {
+     "text": "Mit einem schwarzfeldrigen Läufer",
+     "why": "Der h-Bauer wandelt sich auf dem schwarzen Feld h8 um. Ein schwarzfeldriger Läufer kann es kontrollieren und helfen, den König zu vertreiben."
+    },
+    {
+     "text": "Mit einem weißfeldrigen Läufer",
+     "why": "Das ist der falsche Läufer für einen weißen h-Bauern. Er kann h8 nie kontrollieren. Ein König in der Ecke hält also remis."
+    },
+    {
+     "text": "Mit beiden, Läufer ist Läufer",
+     "why": "Bei einem Randbauern kommt es darauf an. Die Farbe des Umwandlungsfeldes entscheidet."
+    }
+   ],
+   "narration": "Letzte Frage. Weiß hat einen h-Bauern und einen Läufer. Welcher Läufer gewinnt? Merk dir das. So rettest du manche Partie, die schon völlig verloren aussieht. Stark gemacht!"
+  }
+ ]
+}

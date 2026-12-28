@@ -100,7 +100,7 @@
   "sort": "Ordenar errores",
   "cost": "Mayor pérdida",
   "recent": "Más recientes",
-  "chance": "Probabilidad de ganar {{before}}% → {{after}}%",
+  "chance": "Probabilidad de ganar: de {{before}}% a {{after}}%",
   "empty": "Aún no hay errores analizados.",
   "intro": "Tus jugadas más costosas. Prueba otra jugada o revisa lo que pasó.",
   "before": "Posición antes de la jugada",

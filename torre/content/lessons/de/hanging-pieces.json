@@ -1,0 +1,74 @@
+{
+ "title": "Ungedeckte Figuren",
+ "summary": "Ungedeckte Figuren gehen leicht verloren. Lerne, sie zu erkennen und vor dem Schlagen Angreifer und Verteidiger zu zählen.",
+ "steps": [
+  {
+   "id": "loose-pieces",
+   "title": "Ungedeckte Figuren sind leichte Beute",
+   "text": "Eine Figur steht ein, wenn du sie ohne Gegenleistung schlagen kannst. Frag dich vor jedem Zug bei jeder gegnerischen Figur, wer sie deckt. Der Bauer auf b7 schützt den Springer auf c6. Den Läufer auf g4 dagegen deckt niemand. Solche ungedeckten Figuren gehen besonders leicht verloren.",
+   "narration": "Mit dieser Gewohnheit gewinnst du mehr Partien als mit jedem raffinierten Trick. Schau dir vor deinem Zug jede gegnerische Figur an. Wer deckt sie? Den Springer auf c6 schützt ein Bauer, den Läufer auf g4 niemand. So ein ungedeckter Läufer wartet nur darauf, dass du ihn mitnimmst."
+  },
+  {
+   "id": "take-the-loose-bishop",
+   "title": "Greif zu",
+   "prompt": "Der schwarze Läufer greift deine Dame an, ist aber selbst ungedeckt. Nutze das aus.",
+   "hint": "Zieh die Dame nicht gleich weg. Schau erst, wer den Läufer deckt.",
+   "success": "Mit Dxg4 gewinnst du einen ganzen Läufer. Wenn der Angreifer ungedeckt ist, lohnt es sich oft, ihn einfach zu schlagen.",
+   "narration": "Der schwarze Läufer greift deine Dame an. Vielleicht willst du sie sofort wegziehen. Schau noch mal genau hin. Niemand deckt den Läufer. Also, warum ausweichen? Schlag zu!"
+  },
+  {
+   "id": "count-them",
+   "title": "Zähle Angreifer und Verteidiger",
+   "text": "Bei gedeckten Figuren hilft Zählen. Zwei Figuren greifen den schwarzen Springer auf d5 an, der Springer auf c3 und die Dame auf d1. Nur der Läufer auf b7 deckt ihn. Hast du mehr Angreifer als der Gegner Verteidiger, kannst du meist Material gewinnen. Die Reihenfolge zählt auch. Schlag zuerst mit deiner am wenigsten wertvollen Figur.",
+   "narration": "Jetzt ist der Springer auf d5 gedeckt. Zählen wir mal. Dein Springer und deine Dame greifen ihn an. Nur der schwarze Läufer deckt ihn. Zwei gegen einen, da müsste der Springer zu gewinnen sein. Denk daran, zuerst mit der weniger wertvollen Figur zu schlagen."
+  },
+  {
+   "id": "cheapest-first",
+   "title": "Zwei gegen einen",
+   "prompt": "Gewinne den Springer auf d5. Beginne den Tausch mit der richtigen Figur.",
+   "hint": "Schlag zuerst mit der Figur, auf die du am ehesten verzichten kannst. Dann nimm mit der anderen zurück.",
+   "success": "Sxd5 Lxd5 Dxd5. Erst tauscht ihr Springer gegen Springer, dann gewinnt deine Dame den Läufer. Zwei Angreifer setzen sich gegen einen Verteidiger durch.",
+   "narration": "Zwei Angreifer, ein Verteidiger. Fang mit dem Springer an. Nimmt Schwarz zurück, hast du erst mal nur Springer gegen Springer getauscht. Dann schlägt deine Dame zurück und du hast eine ganze Figur mehr."
+  },
+  {
+   "id": "wrong-order",
+   "title": "Warum zuerst der Springer?",
+   "question": "Was geht schief, wenn Weiß mit der Dame beginnt und Dxd5 spielt?",
+   "options": [
+    {
+     "text": "Der Läufer schlägt die Dame und der Springer bekommt beim Zurückschlagen nur den Läufer",
+     "why": "Nach Dxd5 Lxd5 Sxd5 gibt Weiß die Dame für Springer und Läufer her. Dieselben Schlagzüge in der falschen Reihenfolge und schon macht Weiß ein dickes Minus."
+    },
+    {
+     "text": "Nichts, das Ergebnis ist gleich",
+     "why": "Die Reihenfolge ändert alles. Deine wertvollste Figur sollte zuletzt schlagen, wenn der Verteidiger schon weg ist."
+    },
+    {
+     "text": "Die Dame wird mattgesetzt",
+     "why": "Hier gibt es kein Matt, nur einen schlechten Tausch. Du verlierst die Dame für zwei Leichtfiguren."
+    }
+   ],
+   "narration": "Was passiert, wenn du den Springer zuerst mit der Dame schlägst? Überleg, wer zurückschlägt und was beide Seiten am Ende verloren haben."
+  },
+  {
+   "id": "habit",
+   "title": "Mach es dir zur Gewohnheit",
+   "question": "Ein schwarzer Läufer greift deine Dame an. Was prüfst du zuerst?",
+   "options": [
+    {
+     "text": "Ob der Läufer gedeckt ist. Wenn nicht, kann ich ihn einfach schlagen.",
+     "why": "Ein ungedeckter Angreifer ist ein Geschenk. Schau immer erst, ob du ihn schlagen kannst, bevor du zurückweichst."
+    },
+    {
+     "text": "Wohin die Dame sicher ausweichen kann",
+     "why": "Manchmal musst du ausweichen. Schau aber zuerst, ob du den Angreifer einfach gewinnen kannst."
+    },
+    {
+     "text": "Ob ich im Gegenzug die schwarze Dame angreifen kann",
+     "why": "Ein Gegenangriff kann funktionieren. Eine Figur ohne Gegenleistung zu gewinnen ist einfacher und stärker."
+    }
+   ],
+   "narration": "Noch eine Frage. Eine Figur greift deine Dame an. Was prüfst du als Erstes? Wenn du dir das angewöhnst, wirst du immer öfter ungedeckte Figuren einsammeln. Gut gemacht!"
+  }
+ ]
+}

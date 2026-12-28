@@ -177,9 +177,8 @@ $gutter: 14px;
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
   min-height: 46px;
-  padding: 0 14px 0 18px;
+  padding: 0 18px;
   border-radius: 14px;
   background: $sunlight;
   color: $pine-deep;
@@ -387,7 +386,7 @@ $gutter: 14px;
 .phone-resume-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   min-height: 46px;
   padding: 0 16px;
   border: 0;
@@ -398,9 +397,6 @@ $gutter: 14px;
   font-weight: 900;
   cursor: pointer;
   @include press(3px, $lobby-button-shade);
-  span {
-    font-size: $fs-2xl;
-  }
 }
 .phone-search {
   display: flex;
@@ -556,6 +552,9 @@ $gutter: 14px;
   gap: 12px;
 }
 .phone-bot {
+  // The list holds hundreds of cards. The browser leaves out the ones far from the screen.
+  content-visibility: auto;
+  contain-intrinsic-size: auto 218px;
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -1126,9 +1125,6 @@ $gutter: 14px;
     font-size: $fs-sm;
     font-weight: 700;
   }
-  > svg {
-    color: $sage-400;
-  }
 }
 .phone-settings-avatar {
   flex: none;
@@ -1193,10 +1189,6 @@ $gutter: 14px;
     color: $lobby-muted;
     font-size: $fs-md;
     font-weight: 700;
-  }
-  a > svg {
-    flex: none;
-    color: $sage-400;
   }
 }
 

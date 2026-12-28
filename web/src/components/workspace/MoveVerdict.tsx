@@ -181,7 +181,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
           <div className="review-lines__head">
             <span>{t(moverWhite ? 'reviewLine.white' : 'reviewLine.black')}</span>
             {onReviewNext && <button type="button" className="text-button" onClick={onReviewNext}>
-              {t('reviewLine.next', { grade: t(`games:game.gradeTable.${grade}`) })} ›
+              {t('reviewLine.next', { grade: t(`games:game.gradeTable.${grade}`) })}
             </button>}
           </div>
           {comparison.map(({ line, label }) => line && (

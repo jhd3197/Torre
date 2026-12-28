@@ -1,9 +1,10 @@
 // The Story campaign: seven chapters, one per lesson category, in a fixed
 // pedagogical order. Each chapter ends with a puzzle gauntlet on its themes and
 // a boss game against a character bot; boss strength rises strictly monotonically.
-import { botById, isPlayable, type Bot } from './bots';
+// Their names and taglines are interface strings (locales/<lang>/story.json), so Home can show them
+// without the texts of every bot and opening (i18n/content.ts).
 import type { LessonCategory } from '../types';
-import { translatable } from '../i18n/content';
+import i18n from '../i18n';
 
 export interface StoryChapter {
   id: string;
@@ -16,55 +17,46 @@ export interface StoryChapter {
   bossBotId: string;
 }
 
-export const STORY_CHAPTERS: StoryChapter[] = ([
+export const STORY_CHAPTERS: StoryChapter[] = [
   {
-    id: 'first-moves', title: 'First Moves', category: 'basics',
-    tagline: 'Meet the pieces, learn the rules, and see how a game is won.',
+    id: 'first-moves', category: 'basics',
     gauntletThemes: ['hanging-piece', 'mate-in-1'],
     bossBotId: 'charlie-scout',
   },
   {
-    id: 'the-mating-net', title: 'The Mating Net', category: 'checkmates',
-    tagline: 'Every king can be cornered. Learn the patterns that end games.',
+    id: 'the-mating-net', category: 'checkmates',
     gauntletThemes: ['mate-in-1', 'back-rank-mate', 'mate-in-2'],
     bossBotId: 'alon-luz',
   },
   {
-    id: 'opening-ideas', title: 'Opening Ideas', category: 'openings',
-    tagline: 'Centre, develop, castle, and dodge the traps waiting for those who don’t.',
+    id: 'opening-ideas', category: 'openings',
     gauntletThemes: ['trapped-piece', 'mate-in-2'],
     bossBotId: 'rosie-reed',
   },
   {
-    id: 'tricks-of-the-trade', title: 'Tricks of the Trade', category: 'tactics',
-    tagline: 'Forks, pins and skewers: the shortcuts to winning material.',
+    id: 'tricks-of-the-trade', category: 'tactics',
     gauntletThemes: ['pin', 'fork', 'skewer'],
     bossBotId: 'hazel-snap',
   },
   {
-    id: 'the-quiet-board', title: 'The Quiet Board', category: 'strategy',
-    tagline: 'Win without fireworks: squares, structures and slow plans.',
+    id: 'the-quiet-board', category: 'strategy',
     gauntletThemes: ['quiet-move', 'defensive-move'],
     bossBotId: 'marcus-moss',
   },
   {
-    id: 'the-last-twenty-moves', title: 'The Last Twenty Moves', category: 'endgames',
-    tagline: 'Simplify, squeeze, convert. Endgames are where games are decided.',
+    id: 'the-last-twenty-moves', category: 'endgames',
     gauntletThemes: ['pawn-endgame', 'rook-endgame'],
     bossBotId: 'paloma-sol',
   },
   {
-    id: 'the-immortals', title: 'The Immortals', category: 'history',
-    tagline: 'Walk the games that made chess what it is, then make your own.',
+    id: 'the-immortals', category: 'history',
     gauntletThemes: ['sacrifice', 'deflection', 'attraction'],
     bossBotId: 'esperanza-gil',
   },
-] as StoryChapter[]).map(chapter => translatable(chapter, `story.${chapter.id}`, ['title', 'tagline']));
+].map(chapter => ({
+  ...chapter,
+  get title() { return i18n.t(`chapters.${chapter.id}.title`, { ns: 'story' }); },
+  get tagline() { return i18n.t(`chapters.${chapter.id}.tagline`, { ns: 'story' }); },
+}) as StoryChapter);
 
 export const chapterById = (id: string | undefined) => STORY_CHAPTERS.find(chapter => chapter.id === id);
-
-/** The boss of a chapter, when the id resolves to a playable character. */
-export const chapterBoss = (chapter: StoryChapter): Bot | undefined => {
-  const bot = botById(chapter.bossBotId);
-  return bot && isPlayable(bot) && bot.avatar ? bot : undefined;
-};

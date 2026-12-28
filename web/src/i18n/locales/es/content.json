@@ -3457,36 +3457,6 @@
    "origin": "Nombrado así por los jugadores vieneses que lo desarrollaron a mediados del siglo XIX."
   }
  },
- "story": {
-  "first-moves": {
-   "tagline": "Conoce las piezas, aprende las reglas y mira cómo se gana una partida.",
-   "title": "Primeros Movimientos"
-  },
-  "opening-ideas": {
-   "tagline": "Controla el centro, desarrolla tus piezas, enroca y esquiva las trampas que esperan a quienes no lo hacen.",
-   "title": "Ideas de Apertura"
-  },
-  "the-immortals": {
-   "tagline": "Camina por las partidas que hicieron del ajedrez lo que es, y luego crea las tuyas propias.",
-   "title": "Los Inmortales"
-  },
-  "the-last-twenty-moves": {
-   "tagline": "Simplifica, aprieta, convierte. Los finales son donde se deciden las partidas.",
-   "title": "Los Últimos Veinte Movimientos"
-  },
-  "the-mating-net": {
-   "tagline": "Todo rey puede quedar acorralado. Aprende los patrones que terminan las partidas.",
-   "title": "La Red de Mate"
-  },
-  "the-quiet-board": {
-   "tagline": "Gana sin fuegos artificiales: casillas, estructuras y planes lentos.",
-   "title": "El Tablero Silencioso"
-  },
-  "tricks-of-the-trade": {
-   "tagline": "Horquillas, clavadas y enfiladas: los atajos para ganar material.",
-   "title": "Trucos del Oficio"
-  }
- },
  "botCollections": {
   "schoolyard": "El patio del colegio",
   "outdoors": "Al aire libre",

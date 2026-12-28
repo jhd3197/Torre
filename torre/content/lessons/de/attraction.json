@@ -1,0 +1,48 @@
+{
+ "title": "Hinlenkung",
+ "summary": "Locke eine gegnerische Figur, meistens den König, auf ein Feld, auf dem eine Gabel oder ein Matt droht.",
+ "steps": [
+  {
+   "id": "pull-it-in",
+   "title": "Auf das richtige Feld locken",
+   "text": "Bei einer Ablenkung ziehst du eine Figur von einem Feld weg. Bei einer Hinlenkung lockst du sie auf ein Feld. Von f7 aus würde ein Springer h8 und d8 angreifen. Der schwarze König steht aber auf g8 statt auf h8. Deshalb klappt die Gabel noch nicht. Mit einem Turmopfer auf h8 kannst du den König genau dorthin locken, wo der Springer ihn angreift.",
+   "narration": "Von f7 aus greift dein Springer gleichzeitig h8 und d8 an. Die Dame steht schon auf d8. Der König ist noch nicht auf h8, aber mit einem Turmopfer kannst du ihn dorthin locken. Das nennt man Hinlenkung. Du lockst eine Figur genau auf das Feld, auf dem du sie haben willst."
+  },
+  {
+   "id": "attract-the-king",
+   "title": "Erst das Opfer, dann die Gabel",
+   "prompt": "Locke den König nach h8 und gable dann König und Dame.",
+   "hint": "Opfere den Turm mit Schach in der Ecke.",
+   "success": "Th8+! Schwarz muss Kxh8 spielen. Jetzt gabelt Sf7+ König und Dame. Sobald der König ausweicht, hast du nach Sxd8 einen Springer mehr.",
+   "narration": "Zieh deinen Turm mit Schach in die Ecke. Der König muss ihn schlagen. Jetzt steht er genau da, wo dein Springer ihn haben will. Spring mit Schach nach f7 und als Nächstes fällt die Dame."
+  },
+  {
+   "id": "smothered",
+   "title": "Den Turm hinlenken",
+   "prompt": "Matt in zwei Zügen. Locke den schwarzen Turm nach g8 und lass den Springer den Rest erledigen.",
+   "hint": "Biete die Dame auf g8 an. Der König kann sie nicht schlagen, weil der Springer g8 deckt.",
+   "success": "Dg8+! Der Turm muss schlagen und nimmt seinem König das letzte Fluchtfeld. Mit Sf7 gibst du ein ersticktes Matt. Der König ist von seinen eigenen Figuren eingesperrt.",
+   "narration": "Der König kann auf g8 nicht schlagen, weil dein Springer das Feld deckt. Gibst du dort mit der Dame Schach, muss der Turm schlagen. Jetzt steht der Turm auf dem letzten Fluchtfeld seines Königs. Spring nach f7 und der König ist matt."
+  },
+  {
+   "id": "attraction-or-deflection",
+   "title": "Kennst du den Unterschied?",
+   "question": "Du opferst auf h8. Der König muss schlagen und steht nun auf h8, wo er in eine Springergabel mit Schach gerät. Welche Taktik ist das?",
+   "options": [
+    {
+     "text": "Hinlenkung. Du hast den König auf ein ungünstiges Feld gelockt.",
+     "why": "Entscheidend war das Feld, auf dem der König landet. Bei einer Hinlenkung lockst du eine Figur auf ein Feld, bei einer Ablenkung von einem Feld weg."
+    },
+    {
+     "text": "Ablenkung",
+     "why": "Bei einer Ablenkung zählt, was die Figur zurücklässt. Hier kommt es darauf an, wohin der König ziehen muss."
+    },
+    {
+     "text": "Ein Spieß",
+     "why": "Bei einem Spieß stehen zwei Figuren in einer Angriffslinie. Hier bereitest du mit dem Opfer eine Springergabel vor."
+    }
+   ],
+   "narration": "Letzte Frage. Durch dein Opfer musste der König nach h8 ziehen, mitten in eine Gabel. War das eine Hinlenkung oder eine Ablenkung? Wenn du den Unterschied kennst, hast du beide Ideen verstanden. Klasse!"
+  }
+ ]
+}

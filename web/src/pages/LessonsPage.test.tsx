@@ -686,6 +686,7 @@ describe('Lessons', () => {
 
   test('spoken coordinates light up in sequence and replay leaves the printed diagram intact', async () => {
     expect(namedSquares('Nf3, Cxd4, Qxe5+, exd6, Dd8, Tfe1, a1. 12e4 abc8 e99')).toEqual(['f3', 'd4', 'e5', 'd6', 'd8', 'e1', 'a1']);
+    expect(namedSquares('Sf3, Lxf7+, Tfe1 und Sbd2.')).toEqual(['f3', 'f7', 'e1', 'd2']);
     const text = 'Watch d7 and f7.';
     const say = vi.fn();
     vi.stubGlobal('SpeechSynthesisUtterance', class {});

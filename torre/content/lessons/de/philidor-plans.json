@@ -1,0 +1,55 @@
+{
+ "title": "Pläne in der Philidor-Verteidigung",
+ "summary": "Du hast zwei Möglichkeiten. Halte e5 mit ...c6 und ...Dc7 oder schlag auf d4 und greife e4 mit ...Te8 an.",
+ "unit": "Philidor-Verteidigung",
+ "steps": [
+  {
+   "id": "hold-e5",
+   "title": "Erster Plan – e5 halten",
+   "text": "Im ersten Plan hältst du den Bauern auf e5 um jeden Preis. Der d-Bauer, der Springer auf d7 und später auch die Dame auf c7 decken ihn. Mit ...c6 machst du der Dame Platz. Schwarz hat etwas wenig Raum, doch die Stellung ist schwer zu knacken. Später kannst du am Damenflügel ...b5 spielen oder im richtigen Moment mit ...exd4 tauschen.",
+   "narration": "Beim ersten Plan soll der Bauer halten. Weiß greift an. Bauer nach d4. [move] Springer nach f6. [move] Springer nach c3. [move] Der andere Springer deckt e5 von d7 aus. [move] Läufer nach c4. [move] Läufer nach e7. [move] Weiß rochiert. [move] Du auch. [move] Turm nach e1. [move] Bauer nach c6 macht Platz. [move] Bauer nach a4. [move] Und die Dame deckt e5 von c7 aus. [move] Das ist eine Festung. Der Aufbau dauert, aber die Stellung ist kaum zu knacken."
+  },
+  {
+   "id": "calm-vs-ng5",
+   "title": "Bleib ruhig",
+   "prompt": "Der weiße Springer springt nach g5 und zielt auf f7. Du hast schon rochiert, also ist f7 sicher. Finde einen ruhigen, nützlichen Zug.",
+   "hint": "Dein Turm und dein König decken f7. Verfolge deinen Plan. Löse die Spannung im Zentrum, vertreibe den Läufer oder bereite ...Dc7 vor.",
+   "success": "Gut. Nach deiner Rochade ist der Springer auf g5 keine echte Gefahr für f7. Du kannst deinen Plan weiterverfolgen. Auf d4 schlagen, den Läufer mit ...Sb6 vertreiben oder den Bauern nach c6 oder c5 ziehen sind alles gute Möglichkeiten.",
+   "narration": "Schon wieder springt der weiße Springer nach g5. Aber diesmal hast du rochiert und dein Turm deckt f7. Kein Grund zur Sorge. Finde einfach einen nützlichen Zug."
+  },
+  {
+   "id": "take-on-d4",
+   "title": "Zweiter Plan – auf d4 schlagen",
+   "text": "Im zweiten Plan gibst du das Zentrum mit ...exd4 auf. Dafür bekommen deine Figuren freie Linien. Der Springer auf f6 und der Turm auf e8 greifen den weißen Bauern auf e4 an. Weiß muss ihn ständig verteidigen. Oft folgt ...Lf8, um die e-Linie für den Turm zu räumen.",
+   "narration": "Beim zweiten Plan tauschst du auf d4 und lässt die Figuren arbeiten. Bauer nach d4. [move] Du schlägst. [move] Weiß schlägt zurück. [move] Springer nach f6 greift e4 an. [move] Springer nach c3. [move] Läufer nach e7. [move] Läufer nach e2. [move] Du rochierst. [move] Weiß rochiert. [move] Und der Turm kommt nach e8. [move] Dein Springer und dein Turm zielen auf den weißen Bauern auf e4. Weiß muss ihn ständig decken."
+  },
+  {
+   "id": "grab-e4",
+   "title": "Der Druck zahlt sich aus",
+   "prompt": "Weiß hat deinen Springer mit dem Läufer gefesselt, aber die e-Linie übersehen. Gewinne einen Bauern.",
+   "hint": "Schlag auf e4. Wenn Weiß auf e7 die Läufer tauscht, nimmst du mit dem Turm zurück.",
+   "success": "Sxe4! Dein Läufer auf e7 war von Turm und Dame gedeckt. Der Tausch auf e7 kostet dich also nichts und der Bauer auf e4 gehört dir. Genau darauf hat der Turm auf e8 gewartet.",
+   "narration": "Der weiße Läufer fesselt deinen Springer an den Läufer auf e7. Aber dein Turm auf e8 deckt den Läufer. Deshalb kann der Springer trotzdem auf e4 schlagen."
+  },
+  {
+   "id": "quiz",
+   "title": "Teste dich selbst",
+   "question": "Was ist nach ...exd4 und ...Te8 das wichtigste Angriffsziel für Schwarz?",
+   "options": [
+    {
+     "text": "Der weiße Bauer auf e4, den der Springer auf f6 und der Turm auf e8 angreifen",
+     "why": "Genau. Wenn du das Zentrum aufgibst, öffnet sich die e-Linie und der Bauer auf e4 wird zum Angriffsziel."
+    },
+    {
+     "text": "Der weiße König auf g1",
+     "why": "Bei diesem Plan zielen die schwarzen Figuren aufs Zentrum. Der König steht abseits des Geschehens."
+    },
+    {
+     "text": "Der weiße Bauer auf b2",
+     "why": "Keine schwarze Figur greift hier b2 an. Der Druck kommt über die e-Linie."
+    }
+   ],
+   "narration": "Letzte Frage. Du hast auf d4 geschlagen und den Turm nach e8 gestellt. Worauf zielst du jetzt? Gut gemacht!"
+  }
+ ]
+}

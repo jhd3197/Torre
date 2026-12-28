@@ -1,0 +1,48 @@
+{
+ "title": "Überlastung",
+ "summary": "Ein Verteidiger, zwei Aufgaben. Zwing ihn, eine davon zu erledigen, und die andere bleibt liegen.",
+ "steps": [
+  {
+   "id": "two-jobs",
+   "title": "Zwei Aufgaben für eine Figur",
+   "text": "Der schwarze Turm auf d8 hat zwei Aufgaben. Er deckt die Dame auf d4 und schützt die Grundreihe vor deinem Turm, der nach e8 will. Sobald er eine Aufgabe erfüllt, muss er die andere aufgeben. Der Turm ist überlastet. Achte auf Verteidiger, die an zwei Stellen gleichzeitig gebraucht werden.",
+   "narration": "Schau dir den schwarzen Turm auf d8 an. Er deckt die Dame und hält gleichzeitig deinen Turm von e8 fern. Zwei Aufgaben für eine Figur. Zwing ihn, eine davon zu erfüllen, und schon kannst du am anderen Ende zuschlagen."
+  },
+  {
+   "id": "overload-the-rook",
+   "title": "Stell den Turm vor die Wahl",
+   "prompt": "Zwing den Turm auf d8, sich für eine seiner beiden Aufgaben zu entscheiden.",
+   "hint": "Biete einen Damentausch an. Was passiert auf e8, wenn der Turm zurückschlägt?",
+   "success": "Dxd4! Nach Txd4 setzt Te8 matt, weil der Turm die Grundreihe verlassen hat. Nimmt Schwarz nicht zurück, hast du einfach die Dame gewonnen.",
+   "narration": "Schlag die schwarze Dame mit deiner. Nimmt der Turm zurück, verlässt er die Grundreihe und dein Turm setzt auf e8 matt. Nimmt er nicht zurück, hast du eine Dame mehr. So oder so verliert Schwarz."
+  },
+  {
+   "id": "overload-again",
+   "title": "Den Springer und die Grundreihe decken",
+   "prompt": "Der schwarze Turm auf e8 deckt sowohl den Springer auf e5 als auch die Grundreihe. Nutze das aus.",
+   "hint": "Schlag den Springer. Nimmt der Turm zurück, zieht dein anderer Turm auf die achte Reihe.",
+   "success": "Txe5! Txe5 Td8+ Te8 Txe8 ist matt. Der Turm kann nicht gleichzeitig den Springer und die Grundreihe halten. Schwarz gibt am besten den Springer auf.",
+   "narration": "Der Turm auf e8 hat zu viel zu tun. Schnapp dir den Springer. Wenn der Turm zurückschlägt, kann er die Grundreihe nicht mehr decken. Dann gibt dein anderer Turm auf d8 Schach und setzt auf e8 matt."
+  },
+  {
+   "id": "overload-quiz",
+   "title": "Erkennst du die Überlastung?",
+   "question": "Welche Figur ist überlastet?",
+   "options": [
+    {
+     "text": "Ein Springer, der allein einen Turm und einen Läufer deckt, die du beide angreifst",
+     "why": "Er kann nur einmal zurückschlagen. Schlag eine der Figuren. Nimmt der Springer zurück, steht die andere Figur ungedeckt."
+    },
+    {
+     "text": "Eine Dame, die von einem Bauern angegriffen wird",
+     "why": "Hier ist nur die Dame bedroht. Bei einer Überlastung muss ein Verteidiger zwei Ziele gleichzeitig schützen."
+    },
+    {
+     "text": "Ein Turm, den beide eigenen Springer decken",
+     "why": "Dieser Turm hat reichlich Unterstützung. Überlastet ist eine Figur, wenn sie zu viele Aufgaben hat."
+    }
+   ],
+   "narration": "Eine letzte Frage. Welche dieser Figuren ist überlastet? Such die Figur, die zwei Aufgaben gleichzeitig erfüllen muss. Prima gemacht!"
+  }
+ ]
+}

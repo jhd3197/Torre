@@ -3,19 +3,19 @@
 // live in ./settings/, and ./settings/search.ts lists every row for the search.
 import '../styles/_engines.scss';
 import '../styles/_settings.scss';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { language, LANGUAGE_NAMES, LANGUAGES } from '../i18n';
 import {
-  ANALYSIS_DEPTHS, analysisDepth, announceMoves, autoAnalysis, browserEngine, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
+  ANALYSIS_DEPTHS, analysisDepth, analysisEngine, announceMoves, autoAnalysis, browserEngine, bestArrow, boardTheme, ENGINE_LINES, engineLines, evalBar, hardMode,
   MOTION_CHOICES, motion, motionReduced, nextArrow, PALETTES, palette, playBlindfold, PUZZLE_HELP, puzzleAutoNext, puzzleBlindfold, puzzleHelp,
   reviewBadges, settingNotes, showRatings, START_PAGES, startPage, typedMoves, UI_SIZES, uiSize,
 } from '../lib/settings';
 import { gradeIcon, type Grade } from '../lib/grades';
-import { AnalysisEngineChoice, EngineSettings } from '../components/EngineSettings';
 import { Flag } from '../components/Flag';
-import { useAnalysis, useToast } from '../state/AppData';
+import { PageLoading } from '../components/PageLoading';
+import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { settingsPath } from '../lib/routes';
 import { anchorId, ChoiceRow, Choices, FlagSwitch, Row, Switch } from './settings/controls';
 import { BoardSection } from './settings/BoardSection';
@@ -24,6 +24,7 @@ import { DataSection } from './settings/DataSection';
 import { SidebarSection } from './settings/SidebarSection';
 import { AboutSection } from './settings/AboutSection';
 import { AiSection } from './settings/AiSection';
+import { AccountSection } from './settings/AccountSection';
 import { searchSettings, visibleSection, SETTINGS_SECTIONS, type SearchHit, type SectionId } from './settings/search';
 import { isPhoneSection, PhoneSettingsHome, PhoneSettingsSection } from './settings/PhoneSettings';
 import { usePhone } from '../hooks/usePhone';
@@ -35,8 +36,12 @@ const sectionFor = (id: string | undefined): SectionId | null => (isSection(id) 
 /** How long a row found by search stays highlighted. */
 const FOUND_MS = 1600;
 
+// This one brings the whole bot list along, so it loads only when its section opens.
+const EngineSettings = lazy(() => import('../components/EngineSettings').then(module => ({ default: module.EngineSettings })));
+
 const PANELS: Record<SectionId, () => ReactNode> = {
   general: () => <GeneralSection />,
+  account: () => <AccountSection />,
   sidebar: () => <SidebarSection />,
   display: () => <BoardSection />,
   sound: () => <SoundSection />,
@@ -44,7 +49,7 @@ const PANELS: Record<SectionId, () => ReactNode> = {
   learning: () => <LearningSection />,
   analysis: () => <AnalysisSection />,
   ai: () => <AiSection />,
-  engines: () => <EngineSettings />,
+  engines: () => <Suspense fallback={<PageLoading />}><EngineSettings /></Suspense>,
   accessibility: () => <AccessibilitySection />,
   data: () => <DataSection />,
   about: () => <AboutSection />,
@@ -69,7 +74,7 @@ export function SettingsPage() {
     const row = document.getElementById(hash.slice(1));
     if (!row) return;
     row.scrollIntoView?.({ block: 'center', behavior: motionReduced() ? 'auto' : 'smooth' });
-    row.querySelector<HTMLElement>('input, select, summary, button:not(.settings-info)')?.focus({ preventScroll: true });
+    (row.matches('a') ? row : row.querySelector<HTMLElement>('input, select, summary, a, button:not(.settings-info)'))?.focus({ preventScroll: true });
     row.classList.add('settings-found');
     const timer = setTimeout(() => row.classList.remove('settings-found'), FOUND_MS);
     return () => { clearTimeout(timer); row.classList.remove('settings-found'); };
@@ -81,7 +86,7 @@ export function SettingsPage() {
   if (param !== undefined && !isSection(param)) return <Navigate to={settingsPath(sectionFor(param) ?? undefined)} replace />;
   const section: SectionId = param ?? SETTINGS_SECTIONS[0];
 
-  if (!visibleSection(section)) return <Navigate to={settingsPath('analysis')} replace />;
+  if (!visibleSection(section)) return <Navigate to={settingsPath(section === 'account' ? undefined : 'analysis')} replace />;
 
   // A phone opens on the list of sections, and each section is a page of its own.
   if (phone) {
@@ -190,6 +195,26 @@ function LearningSection() {
       <FlagSwitch setting={puzzleBlindfold} text="learning.blindfold" />
       <FlagSwitch setting={playBlindfold} text="learning.playBlindfold" />
     </>
+  );
+}
+
+/** Which installed engine analyzes (Settings → Analysis); shown once there is more than one to choose from. */
+function AnalysisEngineChoice() {
+  const { t } = useTranslation('engines');
+  const { engines } = useGameData();
+  const chosen = analysisEngine.use();
+  const installed = engines.filter(engine => engine.installed);
+  if (installed.length < 2) return null;
+  // An uninstalled choice falls back to Stockfish where it is used; show that here too.
+  const analysisId = installed.some(engine => engine.id === chosen) ? chosen : 'stockfish';
+  return (
+    <div className="settings-row">
+      <span className="settings-row-text"><strong>{t('analysis.title')}</strong><small>{t('analysis.note')}</small></span>
+      <select className="settings-select" aria-label={t('analysis.title')} value={analysisId}
+        onChange={e => analysisEngine.set(e.target.value)}>
+        {installed.map(engine => <option key={engine.id} value={engine.id}>{engine.name}</option>)}
+      </select>
+    </div>
   );
 }
 

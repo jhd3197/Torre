@@ -11,6 +11,7 @@ import { initials, useHostedAccount, type HostedAccount } from '../hooks/useHost
 import { usePhone } from '../hooks/usePhone';
 import { cardDue, markStarred, REPO_URL, snooze } from '../lib/githubStar';
 import { Glyph } from './Glyph';
+import { DevBadge } from './DevBadge';
 
 // Anything a click on the rail should leave alone: links, controls, menus.
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"], .rail-star-card';
@@ -96,6 +97,7 @@ function WorkspaceMenu({ folded, name, account, documentLinks }: {
       >
         <span className="rail-avatar" aria-hidden="true">{initials(name)}</span>
         <span className="rail-user-name">{name}</span>
+        {account?.admin && !folded && <span aria-hidden="true"><DevBadge /></span>}
         <svg className="rail-caret" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m7 10 5 5 5-5" /></svg>
       </button>
       {open && (
@@ -106,6 +108,7 @@ function WorkspaceMenu({ folded, name, account, documentLinks }: {
           <Link reloadDocument={documentLinks} to="/import" role="menuitem" className="rail-menu-item" onClick={close}>{t('import.title')}</Link>
           {account && <>
             <div className="rail-menu-rule" role="separator" />
+            <NavLink reloadDocument={documentLinks} to="/settings/account" role="menuitem" className="rail-menu-item" onClick={close}>{t('rail.account')}</NavLink>
             {/* Plain links: the sign-in gateway answers these, not the app's router. */}
             {account.admin && <a href={documentLinks ? '/admin' : 'admin'} role="menuitem" className="rail-menu-item">{t('rail.admin')}</a>}
             <a href={documentLinks ? '/logout' : 'logout'} role="menuitem" className="rail-menu-item">{t('rail.signOut')}</a>

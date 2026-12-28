@@ -109,7 +109,7 @@ function Overview({ data }: { data: InsightsData }) {
         </div>
       </div>
       <div className="insight-section"><h2><SectionArt src={INSIGHT_ART.opponents} />{t('opponents.title')}</h2>
-        <Table headings={[t('opponents.opponent'), t('table.games'), t('opponents.wdl'), t('table.acpl')]} rows={data.opponents.map(o => [<Link className="text-button" to={`/games?q=${encodeURIComponent(o.opp)}`}>{o.opp} ›</Link>, fmt(o.games), `${o.w} / ${o.d} / ${o.l}`, fmt(o.acpl)])} />
+        <Table headings={[t('opponents.opponent'), t('table.games'), t('opponents.wdl'), t('table.acpl')]} rows={data.opponents.map(o => [<Link className="text-button" to={`/games?q=${encodeURIComponent(o.opp)}`}>{o.opp}</Link>, fmt(o.games), `${o.w} / ${o.d} / ${o.l}`, fmt(o.acpl)])} />
       </div>
       <GameStats />
     </>

@@ -5,6 +5,7 @@ import { voiceFor, type Voice } from './botChatter';
 import { BOT_OUTFITS } from './botOutfits';
 import COLLECTIONS from './botCollections.json';
 import { CHARACTER_ROWS, DIASPORA_ROWS, SEASON_ROWS } from './characters';
+import i18n from '../i18n';
 import { translatable, translatableRecord } from '../i18n/content';
 import { HISTORY_NAMES, historyArt } from '../lib/art';
 import { byHistory, legendFigure } from './legends';
@@ -18,6 +19,8 @@ export interface Bot {
   name: string;
   elo: number;
   kind: string;
+  /** Where someone who moved abroad came from and where they live now. */
+  move?: { from: string; to: string };
   desc: string;
   tags: string[];
   /** Aggression, accuracy, endgame, in percent. */
@@ -109,13 +112,28 @@ function outfitsOn(now: number) {
 const outfitPath = (event: string, key: string, variant = 0) => `art/bots/seasonal/${event}/${key}${variant ? '-alt' : ''}.webp`;
 const WORN = outfitsOn(Date.now());
 
+// A row writes a move abroad as "chef · Valencia → Madrid". `move` holds the two cities; `kind` says it in words.
+const ROUTE = /\s*([^·]+?)\s*→\s*([^·]+)$/;
+function withMove(bot: Bot): Bot {
+  const row = Object.getOwnPropertyDescriptor(bot, 'kind')!.get as () => string;
+  if (!ROUTE.test(row())) return bot;
+  return Object.defineProperties(bot, {
+    move: { enumerable: true, configurable: true, get: () => {
+      const [, from, to] = row().match(ROUTE) ?? [];
+      return from ? { from, to } : undefined;
+    } },
+    kind: { enumerable: true, configurable: true, get: () => row().replace(ROUTE, (_, from: string, to: string) =>
+      ` ${i18n.t('bots.collection.move', { ns: 'play', from, to, defaultValue: '{{from}} to {{to}}' })}`) },
+  });
+}
+
 type CharacterRow = (typeof CHARACTER_ROWS)[number];
-const character = ([avatar, name, elo, kind, desc, tags, style, hello, win, lose]: CharacterRow): Bot => translatable({
+const character = ([avatar, name, elo, kind, desc, tags, style, hello, win, lose]: CharacterRow): Bot => withMove(translatable({
   id: slug(name), icon: '', name, elo, kind, desc, tags: [...tags], style, record: '–',
   avatar: WORN.get(avatar)?.avatar ?? (BOT_FIGURES.has(avatar) ? `art/bots/${avatar}.webp` : `art/avatars/${avatar}.webp`), hello, win, lose,
   voice: voiceFor(tags, kind, style, elo),
   ...(WORN.has(avatar) ? { outfit: WORN.get(avatar)!.event } : {}),
-} as Bot, `bots.${slug(name).replace(/\./g, '_')}`, BOT_TEXT);
+} as Bot, `bots.${slug(name).replace(/\./g, '_')}`, BOT_TEXT));
 /** Each character bot's avatar key, by bot id: where its outfits live. */
 const KEY_OF = new Map(CHARACTER_ROWS.map(row => [slug(row[1]), row[0]]));
 // Register everyone's text, but only show neighbours with a finished figure.

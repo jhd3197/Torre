@@ -146,7 +146,7 @@ function PositionReview({ item, grade }: { item: Example; grade: Grade }) {
         ))}
       </div>
       <Link className="button primary" to={gamePath(item.id, reviewPly)} state={{ fromCoach: reviewPly > 0, returnTo: location.pathname + location.search }}>
-        {reviewPly ? t('browse.review', { move: projected ? notation(item) : move }) : t('replay')} <NavIcon to="next" />
+        {reviewPly ? t('browse.review', { move: projected ? notation(item) : move }) : t('replay')}
       </Link>
     </div>
   </div>;
@@ -251,7 +251,7 @@ export function MoveBrowser({ data, days }: { data: InsightsData; days: number |
           <button type="button" aria-haspopup="dialog" aria-label={`${name} ${formatNumber(count)}, ${share}`} onClick={() => choose(key)}>
             <img src={gradeIcon(key)} width="26" height="26" alt="" />
             <span>{name}</span><b>{formatNumber(count)}</b>
-            <small>{share}</small><i aria-hidden="true">›</i>
+            <small>{share}</small>
           </button>
         </li>;
       })}

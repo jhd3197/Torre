@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api, ApiError } from '../lib/api';
 import { CountryFlag, useCountryNames } from './CountryFlag';
+import { DevBadge } from './DevBadge';
 
 interface Identity {
   joined: boolean;
@@ -16,12 +17,14 @@ const endpoint = 'auth/leaderboard-profile';
 
 interface Props {
   hosted: boolean;
+  /** This player builds Torre. */
+  dev?: boolean;
   name: string;
   archive: ReactNode;
   children: ReactNode;
 }
 
-export function PlayerIdentity({ hosted, name, archive, children }: Props) {
+export function PlayerIdentity({ hosted, dev, name, archive, children }: Props) {
   const { t } = useTranslation('profile', { keyPrefix: 'leaderboard' });
   const { t: profileText } = useTranslation('profile');
   const [profile, setProfile] = useState<Identity | null>(null);
@@ -31,7 +34,8 @@ export function PlayerIdentity({ hosted, name, archive, children }: Props) {
   const navigate = useNavigate();
   const editing = params.get('edit') === 'leaderboard';
   const names = useCountryNames();
-  const player = profile?.tag || profile?.alias || name;
+  // Only the player sees this page, so it keeps their own name. The random nickname is what others see.
+  const player = profile?.tag || name || profile?.alias;
 
   useEffect(() => {
     if (!hosted) return;
@@ -64,8 +68,10 @@ export function PlayerIdentity({ hosted, name, archive, children }: Props) {
         <div className="profile-who">
           <h1>{player || profileText('title')}
             {profile?.country && <CountryFlag code={profile.country} label={names.get(profile.country)} width={33} />}
+            {dev && <DevBadge />}
           </h1>
           {archive}
+          {profile?.joined && !profile.tag && <p>{t('listedAs', { alias: profile.alias })}</p>}
           {hosted && !editing && profile &&
             <button type="button" className="button profile-edit" onClick={() => {
               const next = new URLSearchParams(params);

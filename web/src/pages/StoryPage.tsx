@@ -6,7 +6,8 @@ import '../styles/_lesson-screen.scss';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { chapterBoss, chapterById, STORY_CHAPTERS, type StoryChapter } from '../data/story';
+import { chapterById, STORY_CHAPTERS, type StoryChapter } from '../data/story';
+import { chapterBoss } from '../data/storyBoss';
 import {
   bossStars, chapterNodes, chapterUnlocked, enterStoryLesson, leaveStoryLesson, loadPlacement,
   acceptPlacement, declinePlacement, placementTier,

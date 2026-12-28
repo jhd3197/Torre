@@ -81,11 +81,8 @@ function statusOf(group: SeasonGroup, now: number): EventStatus {
 /** Whether an event is still to come (soon or later): its bots wait for it. */
 export const upcoming = (collection: BotCollection) => collection.status === 'soon' || collection.status === 'later';
 
-/** Where a Venezuelan abroad came from and where they live now, from their description ("chef · Valencia → Madrid"). */
-export function moveOf(bot: Bot): { from: string; to: string } | null {
-  const match = bot.kind.match(/([^·]+?)\s*→\s*([^·]+)$/);
-  return match ? { from: match[1].trim(), to: match[2].trim() } : null;
-}
+/** Where a Venezuelan abroad came from and where they live now. */
+export const moveOf = (bot: Bot) => bot.move ?? null;
 
 /**
  * An event's bots play on a ladder around your rating, easiest first, whoever is in costume: an event

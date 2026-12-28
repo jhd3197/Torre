@@ -133,7 +133,7 @@ export function BotsHomePage() {
         <section className="bots-section" aria-labelledby="world-title">
           <div className="bots-section-head">
             <h2 id="world-title">{t('bots.home.world')}</h2>
-            {moreCountriesUrl && <a className="bots-button" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')} ↗</a>}
+            {moreCountriesUrl && <a className="bots-button" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')}</a>}
           </div>
           <div className="country-grid">{countries.slice(0, countryCount).map(country => {
             const won = country.bots.filter(b => beaten(stars, b)).length;
@@ -216,7 +216,6 @@ function CollectionTile({ collection, stars }: { collection: BotCollection; star
       <span className="tile-faces">{faces(collection, 3).map(bot => <img key={bot.id} src={botPicture(bot)} alt="" />)}</span>
       <span className="tile-text"><strong>{collection.title}</strong>
         <small>{collection.bots.length ? t('bots.home.tileCount', { count: collection.bots.length, won }) : t(`bots.home.tileEmpty.${collection.id}`, { defaultValue: '' })}</small></span>
-      <span className="tile-arrow" aria-hidden>›</span>
     </Link>
   );
 }

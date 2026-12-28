@@ -1,0 +1,48 @@
+{
+ "title": "Ablenkung",
+ "summary": "Locke einen Verteidiger von seinem Posten weg. Dann kannst du dir holen, was er gerade noch gedeckt hat.",
+ "steps": [
+  {
+   "id": "the-guard",
+   "title": "Ein Verteidiger mit einer Aufgabe",
+   "text": "Die Damen stehen sich auf der langen Diagonale gegenüber. Nur der König deckt die schwarze Dame. Ein Damentausch bringt dir nichts. Könntest du den König von g7 vertreiben, stünde die schwarze Dame aber ungedeckt. Bei einer Ablenkung zwingst du einen Verteidiger, seinen Posten zu verlassen. Das gelingt oft mit einem Schach oder einem Schlagzug, auf den er reagieren muss.",
+   "narration": "Deine Dame greift die schwarze Dame an, aber der König auf g7 deckt sie. Könntest du den König weglocken, wäre die Dame dein. Genau das ist eine Ablenkung. Du zwingst den Verteidiger, seinen Posten zu verlassen, und holst dir dann, was er gedeckt hat."
+  },
+  {
+   "id": "deflect-the-king",
+   "title": "Locke den König weg",
+   "prompt": "Zwing den schwarzen König, seine Dame im Stich zu lassen, und gewinne sie.",
+   "hint": "Dein Läufer kann direkt neben dem König Schach geben. Wo steht der König, wenn er schlägt?",
+   "success": "Lh6+! Nach Kxh6 hat der König g7 verlassen und du gewinnst die Dame mit Dxf6. Weicht der König stattdessen nach g8 oder h8 aus, fällt die Dame ebenfalls.",
+   "narration": "Gib mit deinem Läufer auf h6 Schach. Damit bietest du den Läufer zum Opfer an. Schlägt der König, entfernt er sich von seiner Dame. Dann schlägt deine Dame die schwarze. Ein Läufer für eine Dame, das lohnt sich!"
+  },
+  {
+   "id": "deflect-the-rook",
+   "title": "Mach dem Bauern den Weg frei",
+   "prompt": "Dein Bauer auf b2 möchte sich in eine Dame umwandeln, aber der weiße Turm deckt b1. Lenke ihn ab.",
+   "hint": "Auf ein Turmschach auf der fünften Reihe hat Weiß nur eine sinnvolle Antwort.",
+   "success": "Tc5+! Der Turm muss schlagen, denn ein Königszug würde noch mehr kosten. Sobald der Turm die b-Linie verlässt, holst du dir mit b1=D eine neue Dame.",
+   "narration": "Nur der weiße Turm auf b5 hält deinen Bauern noch auf. Gib von c5 aus Schach, direkt neben dem Turm. Wenn er schlägt, verlässt er die b-Linie. Jetzt kann dein Bauer durchziehen und sich in eine Dame umwandeln."
+  },
+  {
+   "id": "deflection-quiz",
+   "title": "Erkennst du die Idee?",
+   "question": "Wann funktioniert eine Ablenkung?",
+   "options": [
+    {
+     "text": "Ein Schach, ein Schlagzug oder eine starke Drohung zwingt den Verteidiger, ein Feld oder eine Linie aufzugeben",
+     "why": "Eine Ablenkung klappt nur, wenn der Verteidiger keine Wahl hat. Meist erzwingst du das mit einem Schach oder einem Schlagzug."
+    },
+    {
+     "text": "Du greifst den Verteidiger mit einer wertvolleren Figur an",
+     "why": "Als Köder dient meist eine weniger wertvolle Figur. Du bietest sie so an, dass der Verteidiger schlagen oder ausweichen muss."
+    },
+    {
+     "text": "Der Verteidiger ist gefesselt",
+     "why": "Ein gefesselter Verteidiger ist eine andere Schwäche. Bei der Ablenkung lockst du einen frei beweglichen Verteidiger von seinem Posten weg."
+    }
+   ],
+   "narration": "Letzte Frage. Wann funktioniert eine Ablenkung? Überleg, warum der Verteidiger keine Wahl hat. Das klappt ja schon richtig gut!"
+  }
+ ]
+}

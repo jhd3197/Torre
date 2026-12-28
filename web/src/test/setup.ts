@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
 import { resetSettings } from '../lib/settings';
 import { resetSounds } from '../hooks/useSounds';
+import { forgetAccount } from '../hooks/useHostedAccount';
 import i18n, { i18nReady, language, LANGUAGES, NAMESPACES, OPENING_NAMES_NS } from '../i18n';
 
 // Role queries over a full board (64 buttons plus the layout) are slow in jsdom.
@@ -20,6 +21,7 @@ beforeEach(resetSettings);
 
 afterEach(() => {
   resetSounds();
+  forgetAccount();
   language.set('en');
   resetSettings();
   localStorage.clear();
