@@ -3,6 +3,9 @@ import { forgetAccount } from '../../hooks/useHostedAccount';
 import { boardAfter, fakeServer, playMove, renderAt, START } from '../../test/harness';
 import type { LessonCatalog, Puzzle, PuzzleCatalog, TodaySet } from '../../types';
 
+// Every move waits for the one before it to be shown, so a whole set runs past 5 s on a busy machine.
+vi.setConfig({ testTimeout: 20000 });
+
 // White's e4 sets it up; Black (the solver) answers e5, White replies Nf3, Black finishes with Nc6.
 const puzzle = (id: string): Puzzle => ({
   id, fen: START, setup: { uci: 'e2e4', san: 'e4' },
