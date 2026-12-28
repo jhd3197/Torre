@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.8 - 2026-12-28
+
 ### Added
 
 - **Play eight puzzles picked for you every day.** Today's puzzles has the puzzle of the day, up to two you
