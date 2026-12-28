@@ -443,6 +443,8 @@ def catalog(packs, state, lang='en', now=None):
     timed = [a['seconds'] for a in state['history'] if a.get('result') == 'solved' and a.get('seconds') is not None][-AVG_SOLVE_LAST:]
     due = [pid for pid in _missed(state, now) if pid in packs['by_id']]
     return {'rating': state['rating'], 'rated': state['rated'], 'total': len(packs['by_id']),
+            # Not the sum of the themes: a puzzle can be in several of them.
+            'solved_first': sum(1 for e in results.values() if e.get('first') == 'solved'),
             'missed': len(due),
             'reviews': reviews(packs, state, now),
             'review_id': due[0] if due else None,

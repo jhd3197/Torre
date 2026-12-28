@@ -6,6 +6,13 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Fixed
+
+- **The first-try number on Puzzles is right.** Each puzzle counts once, so it no longer goes over 100%. Before,
+  a puzzle that belongs to several themes was counted again for each of them.
+
+## 0.6.8 - 2026-12-28
+
 ### Added
 
 - **Play eight puzzles picked for you every day.** Today's puzzles has the puzzle of the day, up to two you
