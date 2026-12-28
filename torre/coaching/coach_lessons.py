@@ -587,8 +587,10 @@ def render(data_dir, slug, lang='en', plan=None):
         skill_of[step['id']] = step.get('skill')
     if not any(s['kind'] != 'explain' for s in steps):
         return None
+    # The game's own record, so a lesson saved under a bot's code is titled with its name.
+    opponent = (cache.get(plan.get('game')) or [{}])[0].get('opponent') or plan.get('opponent')
     if plan['kind'] == 'game':
-        title = lines.text('gameTitle', opponent=plan['opponent']) if plan.get('opponent') else lines.text('gameTitlePlain')
+        title = lines.text('gameTitle', opponent=opponent) if opponent else lines.text('gameTitlePlain')
         found = sorted({lines.skill(s, 'title') for s in skill_of.values() if s})
         summary = lines.text('gameSummary') + (f" ({', '.join(found)})" if found else '')
         orientation = plan.get('color') if plan.get('color') in ('white', 'black') else 'white'
@@ -605,7 +607,7 @@ def render(data_dir, slug, lang='en', plan=None):
            'minutes': max(2, len(steps)), 'orientation': orientation, 'steps': steps}
     lesson = lessons.parse(raw, slug)
     lesson['coach'] = {'kind': plan['kind'], 'skill': plan.get('skill'), 'game': plan.get('game'),
-                       'opponent': plan.get('opponent'), 'day': plan.get('day')}
+                       'opponent': opponent, 'day': plan.get('day')}
     if plan['kind'] == 'placement':
         # Which lesson each check stands for, so passing it can mark that lesson known.
         shown = {s['id'] for s in lesson['steps']}

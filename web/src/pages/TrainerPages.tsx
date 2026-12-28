@@ -243,7 +243,7 @@ function Walk({ data }: { data: Walkthrough }) {
             })}
           </div>
           {bestLine?.moves.length ? <p className="train-detail">{t('mistakes.bestLine', { line: lineText(bestLine.moves) })}</p> : null}
-          <ExplainMove fen={stop.fen} move={stop.played} />
+          <ExplainMove fen={stop.fen} move={stop.played_san} />
           <div className="train-actions">
             <button className="button primary" type="button" onClick={next}>{index + 1 < stops.length ? t('mistakes.next') : t('mistakes.finish')}</button>
             {answer.kind !== 'found' && <button className="text-button" type="button" onClick={clearAnswer}>{t('mistakes.retry')}</button>}

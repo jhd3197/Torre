@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { fakeServer, renderAt, START, playMove } from '../test/harness';
+import { resetAiStatus } from '../lib/ai';
 import { SCORING_VERSION } from '../lib/grades';
 import type { GameDetail } from '../types';
 
@@ -34,6 +35,20 @@ test('the walkthrough replays to an error and accepts a better move', async () =
   expect(await screen.findByText('You found 1 of 1.')).toBeInTheDocument();
   await waitFor(() => expect(server.calls.find(c => c.path === 'api/trainer/mistakes/result')?.body).toEqual({ gameId: 1, found: 1, total: 1 }));
   expect(await screen.findByText('Your best: 1 of 1 (1 runs).')).toBeInTheDocument();
+});
+
+test('the coach names the mistake the way the page writes moves', async () => {
+  resetAiStatus();
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], played: 'd1b3', played_san: 'Qb3' }] }));
+  server.on('api/ai/status?feature=explain', () => ({ available: true }));
+  server.on('api/explain', body => (body as { cachedOnly?: boolean }).cachedOnly ? { answer: null } : { answer: { text: 'Qb3 leaves a knight on e4.' } });
+  renderAt('/train/mistakes/1');
+  fireEvent.click(await screen.findByRole('button', { name: 'Show the answer' }, SLOW));
+  fireEvent.click(await screen.findByRole('button', { name: 'Why was Qb3 a mistake?' }, SLOW));
+  expect(await screen.findByText('Qb3 leaves a knight on e4.', {}, SLOW)).toBeInTheDocument();
+  expect(server.calls.filter(c => c.path === 'api/explain').at(-1)?.body).toEqual({ fen: 'x', move: 'Qb3' });
+  resetAiStatus();
 });
 
 test('repeating the game move is a miss; the answer and engine line are revealed', async () => {

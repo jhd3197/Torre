@@ -6,6 +6,12 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Fixed
+
+- **Your Coach page shows who you played.** Games against bots appear with the bot's picture and name, such as
+  Owen Shutter. Before, they showed a code such as 11-2. The button under a mistake also names the move the way
+  you read it on the board: Why was Qb3 a mistake?
+
 ## 0.6.8 - 2026-12-28
 
 ### Added
