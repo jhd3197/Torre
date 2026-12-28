@@ -16,12 +16,6 @@ the GitHub release's notes.
 - **Get a puzzle every morning by email on torre.sh.** The board plays your opponent's last move, you tap
   the piece you would move, and that puzzle opens with it. The next morning brings the answer. It only
   comes if you ask for it, at the end of today's puzzles or under Account in Settings.
-- **Sit across the table from your rival on torre.sh.** During a game, choose Journey or Immersive above
-  the board. Your rival faces you over a wooden board with solid pieces, and the sea or the clouds pass
-  outside the window. Classic brings the flat board back, and you can change your mind at any move.
-  Against a numbered Stockfish level you can also seat Lucía or Luisito there and let Rooky help you.
-  The rooms need pictures that are not in Torre's public download, so Torre on your own computer keeps
-  the flat board.
 
 ### Changed
 
@@ -37,6 +31,17 @@ the GitHub release's notes.
   the only way on was to leave the page.
 - **Typing a move no longer zooms the page on an iPhone.** The box for typed moves has larger letters on phones
   and tablets, and is easier to tap.
+
+## 0.6.7 - 2026-12-28
+
+### Added
+
+- **Sit across the table from your rival on torre.sh.** During a game, choose Journey or Immersive above
+  the board. Your rival faces you over a wooden board with solid pieces, and the sea or the clouds pass
+  outside the window. Classic brings the flat board back, and you can change your mind at any move.
+  Against a numbered Stockfish level you can also seat Lucía or Luisito there and let Rooky help you.
+  The rooms need pictures that are not in Torre's public download, so Torre on your own computer keeps
+  the flat board.
 
 ## 0.6.6 - 2026-12-28
 
