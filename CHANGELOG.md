@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.9 - 2026-12-28
+
 ### Fixed
 
 - **The first-try number on Puzzles is right.** Each puzzle counts once, so it no longer goes over 100%. Before,

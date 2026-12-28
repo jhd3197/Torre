@@ -3,4 +3,4 @@
 Run the studio with `python -m torre.server.studio`, the command line with `python -m torre`.
 """
 
-__version__ = '0.6.8'
+__version__ = '0.6.9'
