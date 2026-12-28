@@ -50,7 +50,7 @@ interface AppData extends GameData, AnalysisData {
   toastMessage: string | null;
 }
 
-const ToastContext = createContext<Toast | null>(null);
+export const ToastContext = createContext<Toast | null>(null);
 const ToastMessageContext = createContext<string | null>(null);
 const AnalysisContext = createContext<AnalysisData | null>(null);
 const GameDataContext = createContext<GameData | null>(null);

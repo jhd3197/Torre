@@ -1,4 +1,28 @@
 {
+  "view": {
+    "label": "Board view",
+    "classic": "Classic",
+    "journey": "Journey",
+    "immersive": "Immersive",
+    "scenery": "Scenery",
+    "train": "Andes Express",
+    "sea": "Pacific cruise",
+    "air": "Above the clouds",
+    "short": {
+      "train": "Train",
+      "sea": "Sea",
+      "air": "Clouds"
+    },
+    "shade": "Toggle shades",
+    "pause": "Pause scenery",
+    "resume": "Resume scenery",
+    "greet": "Say hello to {{name}}",
+    "yourMove": "Your move. Want a hint?",
+    "threat": "Threat?",
+    "predict": "What would you play for {{bot}}?",
+    "assist": "Practice with Rooky · no stars",
+    "companion": "Table companion"
+  },
   "suggest": {
     "start": "A gentle warm-up with no clock.",
     "story": "A warm-up based on your Story challenge.",
@@ -117,6 +141,7 @@
     "whitePieces": "White pieces",
     "blackPieces": "Black pieces",
     "thinking": "{{name}} is thinking…",
+    "thinkingShort": "Thinking…",
     "resigned": "{{result}} · resigned",
     "exportTorre": "Export game data",
     "exportTorreTitle": "Download this game and recorded thinking times as a .torre.json file",
@@ -310,9 +335,11 @@
   "coach": {
     "ready": "Your move. Ask me for a hint, or what I am threatening.",
     "looking": "The coach is looking at your move…",
+    "lookingShort": "Rooky is checking…",
     "hint": "Hint",
     "whichPiece": "Which piece?",
     "showMove": "Show the move",
+    "threatButton_helper": "What is {{bot}} threatening?",
     "threatButton": "What are you threatening?",
     "hideThreat": "Hide the threat",
     "takeBack": "Take back",
@@ -336,17 +363,23 @@
       "fork": "One of your pieces can attack two things at once.",
       "free": "Something is free to take. Look at what is undefended.",
       "promotion": "A pawn is close to becoming a queen.",
+      "general_helper": "Look for checks, captures and threats.",
       "general": "Look at checks, captures and threats, yours and the bot's, before you move."
     },
     "threat": {
+      "none_helper": "No immediate threat from {{bot}}.",
       "none": "I have no direct threat right now. The move is yours.",
+      "mate_helper": "{{bot}} threatens mate with {{san}}!",
       "mate": "I threaten checkmate with {{san}}!",
+      "fork_helper": "{{bot}} threatens a fork with {{san}}.",
       "fork": "I am threatening a fork with {{san}}.",
+      "material_helper": "{{bot}} can win material with {{san}}.",
       "material": "I threaten {{san}}, and that wins material."
     },
     "hello": "Hi, I am Rooky. I will play you and tell you when something matters. Ask me for a hint any time.",
     "myMove": "My move. Let me think…",
     "unasked": {
+      "threat_helper": "Can you spot the threat from {{bot}}?",
       "threat": "Careful: I have a threat. Can you spot it before you move?",
       "mate": "There is a checkmate on the board for you. Look at every check.",
       "chance": "There is something here for you to win. Take a good look."

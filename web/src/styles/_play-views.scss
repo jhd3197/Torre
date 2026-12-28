@@ -1,0 +1,425 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.flat-table {
+  display: contents;
+}
+
+.topbar .play-views {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 12px;
+  background: $sage-100;
+  button {
+    cursor: pointer;
+    color: $sage-800;
+    font: inherit;
+    font-weight: 700;
+    font-size: $fs-md;
+    background: none;
+    border-radius: 9px;
+    border: 0;
+    padding: 7px clamp(7px, 1.05vw, 18px);
+    &:hover {
+      background: $paper;
+    }
+    &[aria-pressed='true'] {
+      background: $forest;
+      color: $white;
+    }
+  }
+}
+.play-view-compact {
+  font: inherit;
+  font-size: $fs-sm;
+  font-weight: 700;
+  padding: 6px 4px;
+  background: var(--table-pressed);
+  color: var(--table-ink);
+  border-radius: 8px;
+  max-width: min(30vw, 116px);
+  min-height: 36px;
+  border: 0;
+  option {
+    color: $pine-deep;
+    background: white;
+  }
+}
+.phone-head:has(.play-view-compact) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.phone-head:has(.play-view-compact) .phone-head-title {
+  flex: 1;
+  min-width: 0;
+}
+.phone-head:has(.play-view-compact) #page-title {
+  font-size: clamp(13px, 4vw, 16px);
+  line-height: 1.12;
+  white-space: normal;
+}
+.play-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: $cabin-blue;
+  color: $paper;
+  .scene-openings,
+  .scene-desk,
+  .scene-window,
+  .scene-frame,
+  .scene-shade,
+  .seat,
+  .scene-window canvas {
+    position: absolute;
+  }
+  .scene-openings {
+    inset: 0 0 auto;
+    height: 100%;
+    overflow: hidden;
+  }
+  .scene-window {
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient($blue-500, $board-maple-edge 51%, $cabin-water 52%, $mist-200);
+    canvas {
+      display: block;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .scene-frame {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .scene-shade {
+    inset: 0;
+    transform: translateY(-102%);
+    background: repeating-linear-gradient($board-maple-edge, $peach-500 6px, $table-rim 7px);
+  }
+  .scene-shade[data-closed='true'] {
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-shade {
+      transition: transform 0.55s ease-in-out;
+    }
+  }
+  .scene-desk {
+    inset: auto 0 0;
+    height: 14%;
+    background-size: cover;
+    background-position: center;
+    border-top: 2px solid $table-inlay;
+    box-shadow: 0 -3px 8px rgba($table-shadow, 0.53);
+  }
+  .scene-desk::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background:
+      linear-gradient(115deg, rgba($table-inlay, 0.25), transparent 48%, rgba($table-shadow, 0.34)),
+      linear-gradient(rgba($table-walnut, 0.44), transparent 12%, transparent 82%, rgba($table-shadow, 0.29));
+  }
+  &[data-room='air'] .scene-desk::before {
+    background: linear-gradient(
+      110deg,
+      rgba($board-maple-edge, 0.85),
+      rgba($board-maple-edge, 0.78),
+      rgba($peach-500, 0.63)
+    );
+  }
+  .seat {
+    display: block;
+    height: 93%;
+    width: 100%;
+    bottom: 5%;
+    left: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    filter: drop-shadow(1px 3px 2px rgba($table-shadow, 0.38));
+    &::before {
+      position: absolute;
+      content: '';
+      inset: 93% -8% -6%;
+      background: radial-gradient(ellipse, rgba($table-shadow, 0.6), transparent 66%);
+    }
+    img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+    }
+    &:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+  }
+  .seat.figure {
+    cursor: default;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    bottom: 10%;
+    img {
+      height: 168%;
+      object-position: center top;
+    }
+    &::before {
+      display: none;
+    }
+  }
+  .window-controls {
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .window-controls > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .window-controls :is(button, select) {
+    position: relative;
+    pointer-events: auto;
+    cursor: pointer;
+    background: rgba($cabin-blue, 0.91);
+    border: 1px solid $table-inlay;
+    color: $table-cream;
+    border-radius: 20px;
+    font: inherit;
+    font-size: $fs-sm;
+    min-height: 34px;
+    font-weight: 700;
+    padding: 3px 9px;
+    box-shadow: 0 2px 5px rgba($table-shadow, 0.22);
+    &:hover {
+      background: $steel-700;
+    }
+  }
+  .window-controls select {
+    width: auto;
+    max-width: 29%;
+    margin: 0;
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+  .window-controls button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    padding: 0;
+  }
+  .window-controls svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+.play-scene.at-side {
+  height: clamp(118px, 22dvh, 255px);
+  container-type: size;
+  .seat {
+    width: 90cqh;
+    left: calc(50% - 45cqh);
+  }
+  .seat.figure {
+    height: 103%;
+    width: 100%;
+    left: 0;
+  }
+  .window-controls select {
+    max-width: 36%;
+    padding-inline: 5px;
+    font-size: $fs-xs;
+    text-overflow: ellipsis;
+  }
+}
+.play-scene .seat.seat-rook {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: default;
+  .cursor-rook {
+    height: 100% !important;
+    width: auto !important;
+    aspect-ratio: 1;
+    > img {
+      position: absolute;
+    }
+  }
+}
+.analysis-panel:has(.moves-empty) .coach-rook:has(img[src$='wink.webp']) {
+  display: none;
+}
+.play-table {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  isolation: isolate;
+  background: $cabin-blue;
+  border-radius: 0;
+  overflow: hidden;
+  .at-table {
+    position: absolute;
+    inset: 0;
+  }
+  .scene-openings {
+    height: 33%;
+  }
+  .scene-window {
+    inset: 8% 5% 19%;
+  }
+  .seat {
+    top: 1.2%;
+    left: calc(50% - 14.5cqh);
+    width: 29cqh;
+    height: 29%;
+  }
+  .seat.figure {
+    left: 0;
+    top: -2%;
+    width: 100%;
+    height: 28.5%;
+  }
+  .seat.figure img {
+    object-fit: contain;
+    height: 165%;
+  }
+  .scene-desk {
+    top: 26.5%;
+    height: auto;
+    border-radius: 6% 6% 0 0;
+    box-shadow:
+      inset 0 0 0 3px $table-rim,
+      inset 0 0 0 4px rgba($table-light, 0.47),
+      0 -3px 9px rgba($table-shadow, 0.69);
+  }
+  .scene-desk :is(.table-drink, .table-map) {
+    position: absolute;
+    width: clamp(46px, 11cqw, 14cqh);
+    filter: drop-shadow(3px 5px 4px rgba($table-shadow, 0.54));
+  }
+  .table-drink {
+    left: 6%;
+    top: 28%;
+    transform: rotate(5deg);
+  }
+  .table-map {
+    right: 5%;
+    top: 46%;
+    transform: rotate(-8deg);
+  }
+}
+.shell main .workspace[data-mode='play'] .play-table {
+  --near-size: min(92cqw, calc(54cqh / var(--table-depth)));
+  .board-wrap {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    isolation: isolate;
+    width: var(--near-size);
+    height: calc(var(--near-size) * var(--table-depth));
+    top: 61%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  #board,
+  #arrows {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    transform-origin: 50% 0;
+    transform: var(--table-plane);
+    box-sizing: border-box;
+  }
+  #arrows {
+    z-index: 4;
+    pointer-events: none;
+    overflow: visible;
+  }
+  #board {
+    display: grid;
+    grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+    border-radius: 1px;
+    background: $board-maple-light;
+    border: 0;
+    box-shadow:
+      0 0 0 0.45cqh $board-maple-shadow,
+      0 0 0 0.64cqh $table-inlay,
+      0 0 0 1.42cqh $table-walnut,
+      0 0 0 1.56cqh $table-inlay,
+      0 0 0 2.12cqh $board-maple-shadow,
+      0 0.78cqh 0 2.2cqh $table-shadow,
+      0 1.55cqh 1.5cqh 2.2cqh rgba($table-shadow, 0.5);
+    --light-square: #{$table-light};
+    --dark-square: #{$table-dark};
+  }
+  .square:not(.last-move, .selected, .check, [data-drop]) {
+    background-color: var(--light-square);
+    color: $table-walnut;
+  }
+  .square.dark:not(.last-move, .selected, .check, [data-drop]) {
+    background-color: var(--dark-square);
+    color: $board-maple-edge;
+  }
+  .square.last-move:not(.selected, .check, [data-drop]) {
+    background-color: $gold-300;
+  }
+  .square.selected {
+    background-color: $table-selected;
+  }
+  .square .coordinate {
+    color: inherit;
+    font-size: clamp(8px, 1.35cqh, 15px);
+  }
+  .square img:not(.grade-mark) {
+    width: 76%;
+    height: 76%;
+    object-fit: contain;
+  }
+  .torre-solids {
+    position: absolute;
+    left: -30%;
+    top: -20%;
+    width: 160%;
+    height: 140%;
+    pointer-events: none;
+    max-width: none;
+    z-index: 3;
+  }
+  .solid .square > img:not(.grade-mark) {
+    opacity: 0 !important;
+  }
+  .square[data-drop] {
+    outline: 3px solid $wheat-100;
+    outline-offset: -3px;
+  }
+}
+@container (aspect-ratio < 1.24) {
+  .play-table .scene-desk :is(.table-drink, .table-map) {
+    display: none;
+  }
+}

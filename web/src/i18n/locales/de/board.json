@@ -317,7 +317,7 @@
   "draw": "Pfeile zeichnen",
   "mode": "Pfeilmodus",
   "legal": "Legale Züge",
-  "freeform": "Freihand · leere Felder",
+  "freeform": "Frei · leere Felder",
   "chooseStart": "Erst Startfeld, dann Zielfeld wählen",
   "rightDrag": "Zum Planen mit der rechten Maustaste ziehen",
   "clearTitle": "Brettmarkierungen löschen (Esc)",

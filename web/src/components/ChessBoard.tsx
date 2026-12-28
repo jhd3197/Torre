@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { arrowPath, castleMove, castlingRook, placedPieces, center, describePiece, isCastleGesture, ownsPiece, plan, squareOrder } from '../lib/boardTools';
-import { usePieceDrag } from '../hooks/usePieceDrag';
+import { boardPoint, usePieceDrag, type BoardProjection } from '../hooks/usePieceDrag';
 import { useSquareFocus } from '../hooks/useSquareFocus';
 import type { Planning } from '../hooks/usePlanning';
 import { useToast } from '../state/AppData';
@@ -46,6 +46,12 @@ export interface ChessBoardProps {
   hidePieces?: boolean;
   /** A square whose piece is already picked up when this position can be played. */
   startSelected?: string | null;
+  /** Optional display adaptations. The position and legal moves always come from board. */
+  project?: BoardProjection;
+  pieceImage?: (symbol: string) => string;
+  offline?: boolean;
+  animate?: boolean;
+  onSelectionChange?: (square: string | null) => void;
 }
 
 /** How far an arrow's line stops short of the target, in board units (a square is 100): its head covers the rest. */
@@ -53,7 +59,8 @@ const ARROW_TRIM = 28;
 type Input = 'tap' | 'keyboard' | { landing: string };
 
 export function ChessBoard({ board, flipped, planning, lastMove, placing, movable, onMove, busy = false, bestMove, nextMove,
-  highlight = [], annotations = [], squareOverlay, evalBar, gradeMark, flash = null, hidePieces = false, startSelected = null }: ChessBoardProps) {
+  highlight = [], annotations = [], squareOverlay, evalBar, gradeMark, flash = null, hidePieces = false, startSelected = null,
+  project, pieceImage, offline = false, animate = true, onSelectionChange }: ChessBoardProps) {
   const toast = useToast();
   const choosePromotion = usePromotion();
   const { t } = useTranslation('board');
@@ -63,6 +70,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   // Picking up another piece must preserve the prior tap for king/rook castling.
   const [held, setHeld] = useState<string | null>(null);
   const marked = held ?? selected;
+  useLayoutEffect(() => { onSelectionChange?.(marked); }, [marked, onSelectionChange]);
   // A piece that tried an illegal move shakes for a moment while the rule it broke is shown.
   const [shake, setShake] = useState<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -93,7 +101,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
     if (!castle960 && (!before[from] || pieces[from] || !pieces[to])) return;
     const method = input.current?.move === shownMove ? input.current.method : null;
     input.current = null;
-    if (animation === 'off' || motionReduced() || method === 'keyboard') return;
+    if (!animate || animation === 'off' || motionReduced() || method === 'keyboard') return;
     const duration = animation === 'fast' ? 95 : method ? 145 : 190;
 
     function travel(start: string, end: string, landing?: string) {
@@ -116,7 +124,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
     travel(from, to, method && typeof method === 'object' ? method.landing : undefined);
     const rook = board?.variant !== 'chess960' && castlingRook(before[from], shownMove);
     if (rook) travel(rook[0], rook[1]);
-  }, [pieces, shownMove, flipped, animation, board?.variant]);
+  }, [pieces, shownMove, flipped, animation, board?.variant, animate]);
 
   const turn = board?.turn ?? 'white';
   const canPick = (square: string) => {
@@ -163,14 +171,14 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   }, (from, to, landing) => {
     setSelected(null);
     void choose(to, from, { landing });
-  });
+  }, project);
 
   /** Say which rule a refused move breaks (a pin, a check, how the piece moves), and shake the piece. */
   async function explainIllegal(from: string, to: string) {
     if (board == null) return;
     setShake(from);
     setTimeout(() => setShake(current => current === from ? null : current), 450);
-    if (board.variant === 'chess960') return;
+    if (offline || board.variant === 'chess960') return;
     try {
       const why = await api<IllegalMove>('api/illegal', { initialFen: board.fen, from, to });
       if (!why.reason) return;
@@ -182,9 +190,9 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
   function squareAt(event: { clientX: number; clientY: number }): string | null {
     const rect = boardRef.current?.getBoundingClientRect();
     if (!rect) return null;
-    const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return null;
-    return squareOrder(flipped)[Math.floor(y / rect.height * 8) * 8 + Math.floor(x / rect.width * 8)];
+    const { x, y } = boardPoint(rect, event, project);
+    if (x < 0 || y < 0 || x >= 1 || y >= 1) return null;
+    return squareOrder(flipped)[Math.floor(y * 8) * 8 + Math.floor(x * 8)];
   }
 
   const report = (reason: string | null) => { if (reason) toast(reason); };
@@ -265,12 +273,12 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
               (targets.includes(square) || castle) && 'legal', castle && 'castle-target', !pending && board.check === square && 'check',
               flash === square && 'capture-flash', shake === square && 'illegal-shake'].filter(Boolean).join(' ');
             return (
-              <button key={square} type="button" className={classes} data-square={square} aria-label={describePiece(piece, square)}
+              <button key={square} type="button" className={classes} data-square={square} data-piece={piece} aria-label={describePiece(piece, square)}
                 {...(movable && squareFocus(square, i))} aria-pressed={marked === square} draggable={false}
                 data-castle={castle ? (board.castles?.find(c => c.uci === castle)?.kingTo[0] ?? castle[2]) === 'c' ? 'O-O-O' : 'O-O' : undefined}
                 data-grabbable={draggable && !!piece && canPick(square) || undefined} title={castle ? t('chessboard.castleHere') : undefined}>
                 {squareOverlay?.(square)}
-                {piece && <img src={pieceSrc(piece, pieceSet)} alt="" draggable={false} />}
+                {piece && <img src={pieceImage?.(piece) ?? pieceSrc(piece, pieceSet)} alt="" draggable={false} />}
                 {gradeMark?.square === square && (
                   <img key={`${gradeMark.grade}-${board.fen}`} className={`grade-mark grade-${gradeMark.grade}`} src={gradeIcon(gradeMark.grade)} alt="" draggable={false}
                     style={gradeMark.onReview ? { pointerEvents: 'auto', cursor: 'pointer' } : undefined}

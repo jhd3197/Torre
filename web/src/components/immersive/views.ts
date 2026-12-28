@@ -1,0 +1,26 @@
+import { createSetting } from '../../lib/settings';
+
+/** Set by vite.config.ts: whether this build has the pictures of the rooms and the companions. */
+declare const TABLE_ART: boolean;
+
+export type PlayView = 'classic' | 'journey' | 'immersive';
+export const playViews: readonly PlayView[] = TABLE_ART ? ['classic', 'journey', 'immersive'] : ['classic'];
+export const playView = createSetting<PlayView>('chess-jd-play-view', 'classic', playViews);
+export type Room = 'sea' | 'air' | 'train';
+export const cabin = createSetting<Room>('chess-jd-play-cabin', 'sea', ['sea', 'air', 'train']);
+/** A scripted journey takes precedence for this match, without overwriting the player's preferred room. */
+export function useRoom(fixed?: Room, trainAvailable = false) {
+  const saved = cabin.use();
+  return fixed ?? (saved === 'train' && !trainAvailable ? 'sea' : saved);
+}
+export const shades = createSetting<'up' | 'down'>('chess-jd-play-shade', 'up', ['up', 'down']);
+export const scenery = createSetting<'play' | 'pause'>('chess-jd-play-scenery', 'play', ['play', 'pause']);
+export const layer = (file: string) => 'art/story/ride-south/' + file + '.webp';
+
+// Optional names for level-based Stockfish games. Never give a named bot another bot's face.
+const cast = [
+  { id: 'lucia', name: 'Lucía', home: 'Caracas', prefix: 'lucia-' },
+  { id: 'luisito', name: 'Luisito', home: 'Guanare', prefix: '' },
+] as const;
+export type Traveller = (typeof cast)[number];
+export const people: readonly Traveller[] = TABLE_ART ? cast : [];

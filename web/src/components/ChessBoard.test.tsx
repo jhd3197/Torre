@@ -56,6 +56,41 @@ const finger = { pointerId: 3, pointerType: 'touch', button: 0, isPrimary: true 
 const king = { ...finger, clientX: 450, clientY: 750 };
 const d2 = { ...finger, clientX: 350, clientY: 650 };
 
+test.each(['a8', 'h8'])('a projected board accepts a castle by tapping the rook on %s first or dropping the king there', rook => {
+  fakeServer();
+  dragPieces.set(true);
+  const onMove = vi.fn();
+  const position: BoardState = {
+    ...BOARD, fen: 'r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1', turn: 'black',
+    pieces: { a8: 'r', e8: 'k', h8: 'r', e1: 'K' }, legal: ['e8c8', 'e8g8'],
+  };
+  const project = (x: number, y: number) => {
+    const scale = .78 + .22 * y;
+    return { x: .5 + (x - .5) / scale, y: y / scale };
+  };
+  function Scene() {
+    const planning = usePlanning(position);
+    return <ChessBoard board={position} project={project} flipped={false} planning={planning} movable="turn" onMove={onMove} />;
+  }
+  const { container } = render(<AppDataProvider><Scene /></AppDataProvider>);
+  const square = (name: string) => container.querySelector<HTMLElement>(`[data-square="${name}"]`)!;
+  const move = rook === 'a8' ? 'e8c8' : 'e8g8';
+  fireEvent.click(square(rook));
+  expect(square('e8')).toHaveClass('castle-target');
+  fireEvent.click(square('e8'));
+  expect(onMove).toHaveBeenCalledExactlyOnceWith(move);
+  onMove.mockClear();
+  const origin = square('e8');
+  vi.spyOn(origin.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 500));
+  // These screen coordinates would hit b8 / g8 on a flat board.
+  const target = { ...finger, clientX: rook === 'a8' ? 124 : 676, clientY: 25 };
+  fireEvent.pointerDown(origin, { ...finger, clientX: 439, clientY: 25 });
+  fireEvent.pointerMove(origin, target);
+  expect(square(rook)).toHaveAttribute('data-drop');
+  fireEvent.pointerUp(origin, target);
+  expect(onMove).toHaveBeenCalledExactlyOnceWith(move);
+});
+
 function dragKing() {
   dragPieces.set(true);
   const view = renderBoard();

@@ -917,6 +917,21 @@ body[data-page="bots"] .profile > .online-dot {
   font-size: $fs-xs;
   color: $sage-500;
 }
+.travel-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+  font-size: $fs-md;
+  select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+}
 .bot-phase-sliders {
   display: grid;
   gap: 6px;
