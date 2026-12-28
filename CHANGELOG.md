@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.7 - 2026-12-28
+
 ### Added
 
 - **Sit across the table from your rival on torre.sh.** During a game, choose Journey or Immersive above
