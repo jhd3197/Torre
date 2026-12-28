@@ -17,7 +17,7 @@ const attempt = (extra: Partial<PuzzleAttempt> = {}): PuzzleAttempt => ({
 });
 
 const catalog = (extra: Partial<PuzzleCatalog> = {}): PuzzleCatalog => ({
-  rating: 1489, rated: 12, total: 4500, missed: 3, trend: [1500, 1520, 1489], groups: ['checkmates', 'tactics'],
+  rating: 1489, rated: 12, solved_first: 7, total: 4500, missed: 3, trend: [1500, 1520, 1489], groups: ['checkmates', 'tactics'],
   themes: [theme({ attempted: 8, solved_first: 3, missed: 2 }), theme({ slug: 'mate-in-1', title: 'Mate in 1', group: 'checkmates', attempted: 4, solved_first: 4 })],
   recent: [attempt()], problems: [], weak: ['fork'], week: 24, avg_seconds: 31, runs: { streak: { best: 7, played: 3 }, storm: { best: 0, played: 0 } }, ...extra,
 });
@@ -85,6 +85,24 @@ describe('Puzzles', () => {
     expect(recent).toHaveTextContent('0 solved · 1 missed');
     expect(screen.getByText('tried Qd2')).toBeInTheDocument();
     expect(screen.getByText('−11')).toBeInTheDocument();
+  });
+
+  test('a puzzle in several themes counts once in the first-try rate', async () => {
+    const server = serve();
+    const themes = ['fork', 'pin'].map(slug => theme({ slug, attempted: 4, solved_first: 3 }));
+    server.on('api/puzzles', () => catalog({ rated: 4, solved_first: 3, themes }));
+    renderAt('/puzzles');
+    const card = (await screen.findByText('1489', { selector: '#puzzle-rating' })).closest('.puzzle-rating-card') as HTMLElement;
+    expect(within(card).getByText('first try').nextSibling).toHaveTextContent('75%');
+  });
+
+  test('the first-try rate waits for a server that sends it', async () => {
+    const server = serve();
+    server.on('api/puzzles', () => catalog({ solved_first: undefined }));
+    renderAt('/puzzles');
+    const card = (await screen.findByText('1489', { selector: '#puzzle-rating' })).closest('.puzzle-rating-card') as HTMLElement;
+    expect(within(card).queryByText('first try')).toBeNull();
+    expect(within(card).getByText('31s')).toBeInTheDocument();
   });
 
   test('themes filter by started and by a search word', async () => {
