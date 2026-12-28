@@ -210,7 +210,6 @@ function TodayCard({ today }: { today: NonNullable<PuzzleCatalog['today']> }) {
 
 function RatingCard({ catalog }: { catalog: PuzzleCatalog }) {
   const { t } = useTranslation('puzzles');
-  const firstTries = catalog.themes.reduce((sum, th) => sum + th.solved_first, 0);
   const week = catalog.week ?? 0;
   return (
     <div className="puzzle-rating-card">
@@ -225,7 +224,7 @@ function RatingCard({ catalog }: { catalog: PuzzleCatalog }) {
       <Trend points={catalog.trend} />
       {catalog.rated > 0 && (
         <dl className="puzzle-rating-stats">
-          <div><dt>{t('overview.firstTry')}</dt><dd>{percent(firstTries, catalog.rated)}%</dd></div>
+          {catalog.solved_first != null && <div><dt>{t('overview.firstTry')}</dt><dd>{percent(catalog.solved_first, catalog.rated)}%</dd></div>}
           {catalog.avg_seconds != null && <div><dt>{t('overview.avgSolve')}</dt><dd>{t('attempt.seconds', { seconds: catalog.avg_seconds })}</dd></div>}
         </dl>
       )}

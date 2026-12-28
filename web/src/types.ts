@@ -488,6 +488,8 @@ export interface TodaySet {
 export interface PuzzleCatalog {
   review_id?: string | null;
   rating: number; rated: number; total: number; missed: number;
+  /** Rated puzzles solved on the first try, each counted once. A server from before this field leaves it out. */
+  solved_first?: number;
   /** Rating after each of the last rated attempts. */
   trend: number[];
   themes: PuzzleTheme[]; groups: PuzzleGroup[]; recent: PuzzleAttempt[]; problems: string[];

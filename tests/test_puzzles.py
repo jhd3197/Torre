@@ -190,6 +190,17 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(info["recent"][0]["id"], "hard")
         self.assertEqual(info["recent"][0]["themes"], ["Mate in 1", "Back-rank mate"])
 
+    def test_a_puzzle_in_two_themes_is_one_first_try(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for theme in ("mate-in-1", "back-rank-mate"):
+                write(tmp, theme, pack(BACK_RANK, fake("br002", 950)))
+            packs = puzzles.load_packs(tmp)
+        puzzles.record(packs, self.state, "br001", [], False, False, 4, NOW)
+        puzzles.record(packs, self.state, "br002", ["Kh1", "Qd2"], False, False, 9, NOW)
+        info = puzzles.catalog(packs, self.state)
+        self.assertEqual([theme["solved_first"] for theme in info["themes"]], [1, 1])
+        self.assertEqual((info["solved_first"], info["rated"]), (1, 2))
+
     def test_catalog_week_change_and_average_solve(self):
         old = puzzles.record(self.packs, self.state, "easy", [], False, False, 10, NOW - timedelta(days=9))
         new = puzzles.record(self.packs, self.state, "hard", [], False, False, 20, NOW)
