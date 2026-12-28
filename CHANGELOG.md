@@ -13,9 +13,6 @@ the GitHub release's notes.
   harder. A bar fills up for each, and the end shows how many you solved on the first try and what you
   earned. If eight are not enough, play eight more, as often as you like. Start them from Home or Puzzles.
   On torre.sh the puzzle of the day is the one from the website, and solving it here keeps that streak too.
-- **Get a puzzle every morning by email on torre.sh.** The board plays your opponent's last move, you tap
-  the piece you would move, and that puzzle opens with it. The next morning brings the answer. It only
-  comes if you ask for it, at the end of today's puzzles or under Account in Settings.
 
 ### Changed
 
