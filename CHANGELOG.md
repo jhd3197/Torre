@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.6 - 2026-12-28
+
 ### Added
 
 - **Look after your torre.sh account in Settings.** Open Account to see who is signed in, sign out,
