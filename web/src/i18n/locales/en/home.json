@@ -99,7 +99,8 @@
     "ready": {
       "lesson": "Ready for today’s lesson?",
       "gauntlet": "Ready for the gauntlet?",
-      "boss": "Ready for the boss?"
+      "boss": "Ready for the boss?",
+      "puzzles": "Ready for today’s puzzles?"
     },
     "continue": "Continue game",
     "versus": "vs {{name}} · move {{move}}",

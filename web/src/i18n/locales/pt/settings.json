@@ -31,6 +31,8 @@
   "signOut": "Sair",
   "emails": "E-mails",
   "emailWords": "e-mail email notificações avisos cancelar inscrição",
+  "daily": "Problema do dia",
+  "dailyNote": "Um problema novo toda manhã, com a solução do anterior e o seu treino até agora.",
   "reminders": "Lembretes de treino",
   "remindersNote": "Quando sua sequência está para acabar ou você fica uns dias sem jogar.",
   "weekly": "Resumo semanal",

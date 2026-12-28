@@ -17,7 +17,7 @@
   "again": "Volver a intentarlo",
   "pass": "Practicar más tarde",
   "level": "Nivel de Historia · {{level}} · {{score}}/{{total}}",
-  "private": "Tu nivel es privado. Puedes repetir la prueba o volver a las lecciones que te saltaste.",
+  "private": "Tu nivel es privado. Puedes repetir la prueba con posiciones nuevas o volver a las lecciones que te saltaste.",
   "starter": "Conociendo las piezas",
   "learning": "Descubriendo tácticas",
   "ready": "Bases sólidas",
@@ -28,7 +28,37 @@
   "next": "Siguiente lección recomendada · {{title}}",
   "skip_one": "Saltar 1 lección",
   "skip_other": "Saltar {{count}} lecciones",
-  "known": "Saltada · Disponible"
+  "known": "Saltada · Disponible",
+  "tasks": {
+   "rook": "Tu torre puede hacer dos capturas. Solo una es segura. ¿Cuál?",
+   "bishop": "Tu alfil puede hacer dos capturas. Solo una es segura. ¿Cuál?",
+   "queen": "Tu dama puede hacer dos capturas. Solo una es segura. ¿Cuál?",
+   "knight": "Tu caballo puede hacer dos capturas. Solo una es segura. ¿Cuál?",
+   "guarded": {
+    "hint": "Antes de capturar, busca una pieza negra que pueda recapturar.",
+    "success": "Nada defendía {{take}}, así que ganaste esa pieza gratis. La casilla {{leave}} estaba defendida: las negras habrían recapturado."
+   },
+   "king": {
+    "prompt": "Tu rey está junto a dos piezas negras. Solo puede capturar una de ellas. ¿Cuál?",
+    "hint": "Un rey nunca puede entrar en una casilla atacada.",
+    "success": "Nada defendía {{take}}. La casilla {{leave}} estaba defendida, y un rey nunca puede entrar en una casilla atacada."
+   },
+   "pawn": {
+    "prompt": "Tu peón puede hacer dos capturas. Toma la pieza que vale más.",
+    "hint": "Peón 1, caballo 3, alfil 3, torre 5, dama 9.",
+    "success": "La pieza de {{take}} valía más que la de {{leave}}."
+   },
+   "mate": {
+    "prompt": "Da jaque mate en una jugada.",
+    "hint": "Busca un jaque que deje al rey sin ninguna casilla adonde ir.",
+    "success": "Jaque mate. El rey está en jaque y no tiene salida."
+   },
+   "stalemate": {
+    "prompt": "Da jaque mate en una jugada. Cuidado: algunas jugadas de dama terminan en tablas.",
+    "hint": "Si las negras no tienen jugadas y no están en jaque, es ahogado: tablas. Da jaque.",
+    "success": "Jaque mate. Sin jugadas y sin jaque, las negras habrían quedado ahogadas y la partida habría terminado en tablas."
+   }
+  }
  },
  "chapter": {
   "lockedLabel": "Capítulo {{number}}, bloqueado",

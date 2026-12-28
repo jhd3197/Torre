@@ -279,7 +279,7 @@ def weak_themes(packs, state):
     return [slug for *_rest, slug in sorted(rates)[:WEAK_THEMES]]
 
 
-def _near(pool, target, rng):
+def near(pool, target, rng):
     """A puzzle id close to `target`, widening the window until something fits; None for an empty pool."""
     for window in (100, 200, 350, 600):
         near = [p for p in pool if abs(p['rating'] - target) <= window]
@@ -302,7 +302,7 @@ def pick_next(packs, state, theme, exclude=None, rng=random, now=None):
         return queue[0] if queue else None
     if theme == WEAK:
         pool = [p for slug in weak_themes(packs, state) for p in packs['themes'][slug]]
-        found = _near([p for p in pool if p['id'] not in state['puzzles'] and p['id'] not in skip], state['rating'], rng)
+        found = near([p for p in pool if p['id'] not in state['puzzles'] and p['id'] not in skip], state['rating'], rng)
         return found or pick_next(packs, state, MIXED, skip, rng)
     if theme == MIXED:
         pool = list(packs['by_id'].values())
@@ -310,7 +310,7 @@ def pick_next(packs, state, theme, exclude=None, rng=random, now=None):
         pool = packs['themes'][theme]
     else:
         raise ValueError('There are no puzzles for that theme.')
-    return _near([p for p in pool if p['id'] not in state['puzzles'] and p['id'] not in skip], state['rating'], rng)
+    return near([p for p in pool if p['id'] not in state['puzzles'] and p['id'] not in skip], state['rating'], rng)
 
 
 def run_target(mode, rating, index):
@@ -326,7 +326,7 @@ def pick_run(packs, state, mode, index, exclude=(), rng=random):
     skip = set(exclude)
     pool = [p for p in packs['by_id'].values() if p['id'] not in skip]
     target = run_target(mode, state['rating'], max(0, index))
-    return _near([p for p in pool if p['id'] not in state['puzzles']], target, rng) or _near(pool, target, rng)
+    return near([p for p in pool if p['id'] not in state['puzzles']], target, rng) or near(pool, target, rng)
 
 
 def record_run(state, mode, score, now):

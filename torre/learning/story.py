@@ -17,6 +17,7 @@ is_scored = lessons.is_scored
 XP_PER_STEP = 10
 XP_PER_PUZZLE = 5   # a puzzle solved cleanly on the first attempt
 XP_PER_REVIEW = 5   # a drill card graded Good
+XP_PER_SET = 10     # a finished set of today's puzzles (daily_set.py), on top of what its puzzles pay
 # A day counts toward the streak once this much XP is earned (any source).
 DAILY_GOAL = 30
 # Streak freezes: one is earned every FREEZE_EVERY days of streak, MAX_FREEZES at most, and each
@@ -24,7 +25,7 @@ DAILY_GOAL = 30
 FREEZE_EVERY = 7
 MAX_FREEZES = 2
 
-# A private estimate from the same eight First Moves positions on every attempt.
+# A private estimate from eight First Moves positions, new ones on every attempt (story_check.py).
 # Keep it separate from XP, puzzle ratings and the ledger of paid lesson steps.
 PLACEMENT_SIZE = 8
 

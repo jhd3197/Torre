@@ -176,6 +176,9 @@
   opacity: 0.94;
   text-wrap: pretty;
 }
+.home-hero .today-bars {
+  margin: -8px 0 28px;
+}
 .home-start-btn {
   display: inline-flex;
   align-items: center;
@@ -209,6 +212,10 @@
   width: min(300px, 70%);
   filter: drop-shadow(0 18px 18px rgba($black, 0.18));
   pointer-events: none;
+}
+// The next step sits right under the hero: the scene stops short of it instead of going behind it.
+.home-hero:has(+ .home-recall) .home-hero-scene {
+  bottom: -12px;
 }
 .home-hero-boss {
   position: absolute;

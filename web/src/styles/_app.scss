@@ -343,6 +343,11 @@ a.button {
   font: 500 #{$fs-md} $font-mono;
   color: $lobby-ink;
   @include focus-ring;
+  // On a phone or a tablet, Safari zooms into a box with letters smaller than this.
+  @media (max-width: $bp-md), (pointer: coarse) {
+    min-height: 44px;
+    font-size: $fs-lg;
+  }
 }
 .move-entry input[aria-invalid="true"] {
   border-color: $red-500;

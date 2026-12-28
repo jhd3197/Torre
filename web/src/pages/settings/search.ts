@@ -15,7 +15,7 @@ type Entry = string | readonly [label: string, note: string | null];
 
 export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
   general: [['language.title', 'language.note'], 'general.startPage', 'general.notes'],
-  account: [['account.signOut', 'account.google'], 'account.reminders', 'account.weekly', 'account.listed', 'account.counts', 'account.shares',
+  account: [['account.signOut', 'account.google'], 'account.daily', 'account.reminders', 'account.weekly', 'account.listed', 'account.counts', 'account.shares',
     'account.policy', 'account.help', 'account.delete'],
   sidebar: [['sidebar.shown', 'sidebar.shownNote'], ['sidebar.hidden', null], 'sidebar.rail', 'sidebar.reset'],
   display: [['pieces.label', null], ['board.title', null], 'board.coordinates', 'board.lastMove', 'board.legalDots', 'board.animation',
@@ -33,7 +33,8 @@ export const SEARCH_INDEX: Record<SectionId, readonly Entry[]> = {
 };
 
 /** What people type for a row when its own words are others: "notifications" for the email reminders. */
-const ALSO: Record<string, string> = { 'account.reminders': 'account.emailWords', 'account.weekly': 'account.emailWords' };
+const MAILS = ['account.daily', 'account.reminders', 'account.weekly'];
+const ALSO: Record<string, string> = Object.fromEntries(MAILS.map(key => [key, 'account.emailWords']));
 
 export interface SearchHit { section: SectionId; label: string; labelKey: string; note: string | null }
 
@@ -49,7 +50,7 @@ export function searchEntries(t: TFunction): SearchHit[] {
       return { section, label: t(labelKey), labelKey, note: noteKey ? t(noteKey, { count: 0, size: 0, date: '' }) : null };
     }),
   ]).filter(hit => !isHosted() || !['voice.heading', 'ai.prompture'].includes(hit.labelKey))
-    .filter(hit => knownAccount()?.emails || !['account.reminders', 'account.weekly'].includes(hit.labelKey));
+    .filter(hit => knownAccount()?.emails || !MAILS.includes(hit.labelKey));
 }
 
 /** The entries whose name, description or section match every word of the query. */

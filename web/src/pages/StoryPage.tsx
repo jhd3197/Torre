@@ -89,6 +89,7 @@ export function StoryPage() {
     if (catalog && location.state?.jumpToNext) jumpToNext(page.current);
   }, [catalog, location]);
   const [offer, setOffer] = useState<{ rating: number; through: number } | null>(null);
+  const [rated, setRated] = useState(0);
   useReveal(page, [catalog, lessonStars]);
   // Arriving at the map always clears a stale lesson-focus flag.
   useEffect(() => {
@@ -96,14 +97,15 @@ export function StoryPage() {
     leaveStoryLesson();
     return () => { document.body.dataset.page = 'board'; };
   }, []);
-  // The one-time placement offer: only worth fetching the rating while chapter 2
-  // is still locked and the offer has never been answered.
+  // The one-time placement offer: only made while chapter 2 is still locked and the
+  // offer has never been answered.
   useEffect(() => {
-    if (loadPlacement() !== null || chapterUnlocked(1, STORY_CHAPTERS, loadStars())) return;
     let live = true;
     api<{ rating: number; rated?: number }>('api/puzzles')
       .then(summary => {
         if (!live) return;
+        setRated(summary.rated ?? 0);
+        if (loadPlacement() !== null || chapterUnlocked(1, STORY_CHAPTERS, loadStars())) return;
         // A fresh install starts at the default rating without having solved anything: only a
         // rating earned on enough rated puzzles says the early chapters would be a warm-up.
         if ((summary.rated ?? 0) < PLACEMENT_MIN_RATED) return;
@@ -118,6 +120,8 @@ export function StoryPage() {
   const botStars = loadStars();
   const storyLessons = catalog.lessons.filter(l => STORY_CHAPTERS.some(c => c.category === l.category));
   const canSkipBasics = storyLessons.filter(l => l.category === 'basics').slice(0, 8).some(l => !l.completed);
+  // Whoever has a puzzle rating of their own and no basic lesson left to skip has nothing to check.
+  const offersCheck = canSkipBasics || !!profile?.placement || rated < PLACEMENT_MIN_RATED;
   const hasNext = STORY_CHAPTERS.some((chapter, i) => chapterUnlocked(i, STORY_CHAPTERS, botStars)
     && chapterNodes(chapter, storyLessons.filter(l => l.category === chapter.category), botStars).some(node => !node.done));
   const totals: StoryTotals = {
@@ -151,16 +155,18 @@ export function StoryPage() {
             <img className="hero-rook" src={STORY_ART.hero} alt="" />
           </div>
         </header>
-        <div className="story-check-offer">
-          <img src="art/mascot/magnify.webp" width="64" height="64" alt="" />
-          <div>
-            <strong>{profile?.placement
-              ? t('check.level', { level: t(`check.${profile.placement.band}`), ...profile.placement })
-              : t(canSkipBasics ? 'check.title' : 'check.review')}</strong>
-            <p>{t(profile?.placement ? 'check.private' : canSkipBasics ? 'check.intro' : 'check.reviewIntro')}</p>
+        {offersCheck && (
+          <div className="story-check-offer">
+            <img src="art/mascot/magnify.webp" width="64" height="64" alt="" />
+            <div>
+              <strong>{profile?.placement
+                ? t('check.level', { level: t(`check.${profile.placement.band}`), ...profile.placement })
+                : t(canSkipBasics ? 'check.title' : 'check.review')}</strong>
+              <p>{t(profile?.placement ? 'check.private' : canSkipBasics ? 'check.intro' : 'check.reviewIntro')}</p>
+            </div>
+            <Link className="button squishy" to="/story/placement">{t(profile?.placement ? 'check.again' : 'check.start')}</Link>
           </div>
-          <Link className="button squishy" to="/story/placement">{t(profile?.placement ? 'check.again' : 'check.start')}</Link>
-        </div>
+        )}
         {STORY_CHAPTERS.map((chapter, index) => (
           <ChapterPath key={chapter.id} chapter={chapter} index={index}
             lessons={catalog.lessons.filter(l => l.category === chapter.category)}

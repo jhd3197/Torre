@@ -14,7 +14,7 @@ afterEach(() => {
 function hosted({ admin = false, emails = true } = {}) {
   document.head.append(slot);
   const server = fakeServer();
-  let choices = { reminders: false, weekly: true };
+  let choices = { daily: false, reminders: false, weekly: true };
   let listing = { joined: true, alias: 'Quiet Bishop 47' as string | null, tag: null, country: null, shareProgress: false };
   server.on('auth/me', () => ({ name: 'Ana Pérez', email: 'ana@example.com', admin, emails }));
   server.on('auth/email-settings', body => { if (body) choices = { ...choices, ...body }; return choices; });
@@ -43,6 +43,19 @@ test('shows who is signed in, and saves each email choice on its own', async () 
   expect(screen.queryByTitle('Builds Torre')).toBeNull();
 });
 
+test('the puzzle of the day is turned on with the time zone it should arrive in', async () => {
+  const server = hosted();
+  renderAt('/settings/account');
+  await waitFor(() => expect(toggle(/Puzzle of the day/)).toBeEnabled());
+  expect(toggle(/Puzzle of the day/)).not.toBeChecked();
+  fireEvent.click(toggle(/Puzzle of the day/));
+  await waitFor(() => expect(toggle(/Puzzle of the day/)).toBeChecked());
+  await waitFor(() => expect(toggle(/Puzzle of the day/)).toBeEnabled());
+  fireEvent.click(toggle(/Puzzle of the day/));
+  await waitFor(() => expect(sent(server, 'auth/email-settings')).toEqual([
+    { daily: true, zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, { daily: false }]));
+});
+
 test('a choice that could not be saved goes back and says so', async () => {
   const server = hosted();
   server.on('auth/email-settings', body => { if (body) throw new Error('offline'); return { reminders: true, weekly: true }; });
@@ -51,6 +64,7 @@ test('a choice that could not be saved goes back and says so', async () => {
   fireEvent.click(toggle(/Practice reminders/));
   expect(await screen.findByText('That wasn’t saved. Try again.')).toBeInTheDocument();
   expect(toggle(/Practice reminders/)).toBeChecked();
+  expect(screen.queryByRole('switch', { name: /Puzzle of the day/ })).toBeNull(); // this gateway does not send it
 });
 
 test('without player emails there are no email choices, on the page or in the search', async () => {

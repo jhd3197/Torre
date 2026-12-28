@@ -99,7 +99,8 @@
   "ready": {
    "lesson": "¿Listo para la lección de hoy?",
    "gauntlet": "¿Listo para el desafío?",
-   "boss": "¿Listo para el jefe?"
+   "boss": "¿Listo para el jefe?",
+   "puzzles": "¿Listo para los problemas de hoy?"
   },
   "continue": "Seguir partida",
   "versus": "vs {{name}} · jugada {{move}}",
