@@ -25,6 +25,8 @@
     "title": "Aprende de tus errores",
     "none": "No hay errores ni errores graves en esta partida. Bien jugado.",
     "replaying": "Repitiendo la partida…",
+    "checking": "Analizando tu jugada…",
+    "why": "¿Por qué?",
     "prompt": "Jugaste <strong>{{played}}</strong>.",
     "same": "<strong>{{move}}</strong> es la jugada que hiciste en la partida.",
     "foundBest": "<strong>{{move}}</strong> es la mejor jugada.",

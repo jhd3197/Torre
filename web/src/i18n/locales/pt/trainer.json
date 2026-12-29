@@ -25,6 +25,8 @@
   "title": "Aprenda com seus erros",
   "none": "Nenhum erro ou erro grave nesta partida. Muito bem jogado.",
   "replaying": "Repassando a partida…",
+  "checking": "Conferindo seu lance…",
+  "why": "Por quê?",
   "prompt": "Você jogou <strong>{{played}}</strong>.",
   "same": "<strong>{{move}}</strong> é o lance que você jogou na partida.",
   "foundBest": "<strong>{{move}}</strong> é o melhor lance.",

@@ -19,7 +19,7 @@ import { gamePath, guessPath } from '../lib/routes';
 import { sanText } from '../lib/notation';
 import { saysWhy, whyItFails } from '../lib/whyItFails';
 import { useGameData, useToast } from '../state/AppData';
-import { ExplainMove } from '../components/CoachExplain';
+import { ExplainMove, useCoachReady } from '../components/CoachExplain';
 import { PuzzleFrame } from '../components/puzzles/PuzzleStage';
 import { KeyMove } from '../components/ReviewSummary';
 import { Mascot, type MascotPose } from '../components/Reward';
@@ -120,6 +120,7 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
   const coach = useNarration();
   const sounds = useSounds();
   const { engineAvailable } = useGameData();
+  const explains = useCoachReady();
   const [index, setIndex] = useState(0);
   const [cursor, setCursor] = useState(() => leadIn(stops[0]));
   const [outcomes, setOutcomes] = useState<(boolean | null)[]>(() => stops.map(() => null));
@@ -130,6 +131,8 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(data.progress);
   const posted = useRef(false);
+  /** The try on the board. An engine answer that comes after it was taken back is dropped. */
+  const turn = useRef(0);
 
   const stop = stops[index] ?? null;
   const done = index >= stops.length;
@@ -156,7 +159,7 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
       .then(setSaved).catch(e => toast((e as Error).message));
   }, [done, data.id, found, saves, stops.length, toast]);
 
-  const clear = () => { setAnswer(null); setPreview([]); setDetails(false); };
+  const clear = () => { turn.current++; setBusy(false); setAnswer(null); setPreview([]); setDetails(false); };
   const go = (to: number) => { coach.stop(); clear(); setHinted(false); setIndex(to); setCursor(leadIn(stops[to])); };
   function settle(result: boolean, next: Answer) {
     // The first try is the one that counts.
@@ -173,16 +176,32 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
       setPreview([move]);
       return settle(false, { kind: 'same', move });
     }
+    const mine = ++turn.current;
+    if (uci === stop.best) {
+      // The review knows this one already. The engine is only asked what the opponent answers.
+      const move = { uci, san: stop.best_san };
+      sounds.correct();
+      setPreview([move]);
+      settle(true, { kind: 'found', move });
+      judgeMove(data.initialFen, lead, uci, uci)
+        .then(judge => { if (mine === turn.current) setAnswer(found => found && { ...found, judge }); }, () => { /* only the reply */ });
+      return;
+    }
     setBusy(true);
+    setPreview([{ uci, san: uci }]);
     try {
       const judged = await judgeMove(data.initialFen, lead, uci, stop.best);
+      if (mine !== turn.current) return;
       const move = { uci, san: judged.line[0] ?? uci }, good = judged.verdict === 'good';
       if (good) sounds.correct(); else sounds.wrong();
       // A move that fails shows what answers it.
       setPreview(!good && judged.uci[1] ? [move, { uci: judged.uci[1], san: judged.line[1] }] : [move]);
       settle(good, { kind: good ? 'found' : 'missed', move, judge: judged });
-    } catch (e) { toast((e as Error).message); }
-    finally { setBusy(false); }
+    } catch (e) {
+      if (mine !== turn.current) return;
+      setPreview([]);
+      toast((e as Error).message);
+    } finally { if (mine === turn.current) setBusy(false); }
   }
 
   function help() {
@@ -269,6 +288,7 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
     if (answer?.kind === 'same') return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'), text: said('same', { move: san }) };
     if (answer) return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'),
       text: <>{said('missed', { move: san })} {answer.judge && saysWhy(answer.judge) && whyItFails(tLesson, answer.judge, tLesson(side === 'white' ? 'side.black' : 'side.white'))}</> };
+    if (busy) return { pose: 'ready', tag, text: t('mistakes.checking') };
     if (replaying) return { pose: 'ready', tag, text: t('mistakes.replaying') };
     if (!engineAvailable) return { pose: 'point-board', tag, text: <>{said('prompt', { played: sanText(stop.played_san) })} {reason?.line} {t('noEngine')}</> };
     if (hinted) return { pose: 'idea', tone: 'hint', tag, text: <Trans t={tPuzzle} i18nKey="solver.hint" components={strong} /> };
@@ -289,15 +309,20 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
         </TeacherRow>
         {over ? (
           <div className="puzzle-details" id="puzzle-details">
-            <div className="practice-tools">
+            <ExplainMove fen={stop.fen} move={stop.played_san} open={details}>
+              {text => <TeacherRow pose="point-board" tag={tag} speaking={coach.speaking}
+                onListen={said => coach.speak({ narration: said })}>{text}</TeacherRow>}
+            </ExplainMove>
+            <div className="practice-tools mistake-views">
               {views.map(([label, moves]) => {
                 const key = moves.map(move => move.uci).join(' ');
                 return <button key={key} type="button" aria-pressed={key === preview.map(move => move.uci).join(' ')}
-                  onClick={() => setPreview(moves)}>{label} {sanText(moves.at(-1)?.san ?? '')}</button>;
+                  onClick={() => setPreview(moves)}><span>{label}</span> {sanText(moves.at(-1)?.san ?? '')}</button>;
               })}
             </div>
-            <ExplainMove fen={stop.fen} move={stop.played_san} />
-            <div className="lesson-actions"><button className="text-button" type="button" onClick={clear}>{t('mistakes.retry')}</button></div>
+            {(answer?.kind === 'shown' || answer?.move?.uci !== stop.best) && (
+              <div className="lesson-actions"><button className="text-button" type="button" onClick={clear}>{t('mistakes.retry')}</button></div>
+            )}
           </div>
         ) : stops.length > 1 && (
           <section className="lesson-in-this">
@@ -314,7 +339,7 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
     <LessonFooter tone={answer?.kind === 'found' ? 'correct' : answer && !over ? 'wrong' : 'neutral'}
       primary={over ? { label: index + 1 < stops.length ? t('mistakes.next') : t('mistakes.finish'), onClick: () => go(index + 1) }
         : answer ? { label: t('mistakes.retry'), onClick: clear } : { label: tLesson('play.makeMove'), disabled: true }}
-      secondary={over ? [{ label: tPuzzle(details ? 'solver.less' : 'solver.more'), onClick: () => setDetails(v => !v), expanded: details, controls: 'puzzle-details' }] : []}
+      secondary={over ? [{ label: details ? tPuzzle('solver.less') : explains ? t('mistakes.why') : tPuzzle('solver.more'), onClick: () => setDetails(v => !v), expanded: details, controls: 'puzzle-details' }] : []}
       hint={over ? undefined : {
         label: hinted ? tPuzzle('solver.showSolution') : tPuzzle('solver.hintButton'), word: hinted ? tPuzzle('solver.solutionWord') : tPuzzle('solver.hintButton'),
         used: Number(hinted), total: 2, onClick: help, disabled: replaying || busy,

@@ -25,6 +25,8 @@
   "title": "Aus deinen Fehlern lernen",
   "none": "In dieser Partie gab es keine Fehler oder Patzer. Gut gespielt!",
   "replaying": "Partie wird nachgespielt…",
+  "checking": "Dein Zug wird geprüft …",
+  "why": "Warum?",
   "prompt": "Du hast <strong>{{played}}</strong> gespielt.",
   "same": "<strong>{{move}}</strong> hast du schon in der Partie gespielt.",
   "foundBest": "<strong>{{move}}</strong> ist der beste Zug.",

@@ -758,6 +758,9 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  .coach-explain {
+    margin: 0 0 4px;
+  }
   .text-button {
     display: inline-flex;
     align-items: center;
@@ -854,11 +857,33 @@
       display: none;
     }
     .lesson-stage:has(.show-details) {
-      .coach-row {
+      .lesson-aside > .coach-row {
         display: none;
       }
       .puzzle-details {
         display: flex;
+      }
+      .lesson-board {
+        min-height: 150px;
+      }
+    }
+    // The moves to look back at stay in one row: what each one is stands over the move.
+    .mistake-views {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 4px;
+        line-height: 1.25;
+      }
+      span {
+        font-size: $fs-xs;
+        font-weight: 600;
       }
     }
     // Blindfold is switched on in Settings here. Once it is on, the way out of it stays.

@@ -25,6 +25,8 @@
     "title": "Learn from your mistakes",
     "none": "No mistakes or blunders in this game. Nicely played.",
     "replaying": "Replaying the game…",
+    "checking": "Checking your move…",
+    "why": "Why?",
     "prompt": "You played <strong>{{played}}</strong>.",
     "same": "<strong>{{move}}</strong> is the move you played in the game.",
     "foundBest": "<strong>{{move}}</strong> is the best move.",

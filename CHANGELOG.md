@@ -16,7 +16,9 @@ the GitHub release's notes.
   the tables to read how you played.
 - **Learn from your mistakes fits on one screen.** It works like the puzzles: the board, what Rooky says and the
   next button stay in view. Each mistake shows its grade, why the move went wrong and the rule to take from it,
-  and a wrong try shows what answers it. When you are done you can go through the inaccuracies too.
+  and a wrong try shows what answers it. Your piece moves at once and the best move is accepted without a wait.
+  With an AI model set up, Why? opens Rooky's explanation of the move you played. When you are done you can go
+  through the inaccuracies too.
 - **Home on a phone shows what matters, all at once.** Your next step, the game you left, four places to go and a
   short list for today fit on about one screen. Home opens on what it knew from your last visit, so nothing drops
   in late while Torre is starting.

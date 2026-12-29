@@ -64,6 +64,39 @@ test('a move that fails shows what answers it, and can be tried again', async ()
   expect(await screen.findByRole('button', { name: 'White knight on g1' })).toBeInTheDocument();
 });
 
+test('the best move is accepted before the engine has answered', async () => {
+  const server = fakeServer();
+  let answer = (_: object) => {};
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/judge', () => new Promise(resolve => { answer = resolve; }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText(/is the best move/)).toHaveTextContent('Nf3');
+  expect(screen.getByRole('button', { name: /See how it went/ })).toBeEnabled();
+  // What the opponent answers joins the moves to look back at when it is known.
+  expect(screen.queryByRole('button', { name: /^Reply/ })).toBeNull();
+  answer({ verdict: 'good', loss: 0, line: ['Nf3', 'Nc6'], uci: ['g1f3', 'b8c6'] });
+  expect(await screen.findByRole('button', { name: 'Reply Nc6' })).toBeInTheDocument();
+});
+
+test('another move is on the board while it is checked, and goes back when that fails', async () => {
+  const server = fakeServer();
+  let fail = (_: Error) => {};
+  server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], best: 'b1c3', best_san: 'Nc3' }] }));
+  server.on('api/judge', () => new Promise((_, reject) => { fail = reject; }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText('Checking your move…')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on f3' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Hint' })).toBeDisabled();
+  fail(new Error('The engine stopped.'));
+  expect(await screen.findByText('The engine stopped.')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on g1' })).toBeInTheDocument();
+  expect(await screen.findByText(/Find a better move/)).toBeInTheDocument();
+});
+
 test('the inaccuracies are a second round, offered at the end', async () => {
   const server = fakeServer();
   const small = { ...WALK.mistakes[0], ply: 1, move_number: 1, class: 'inaccuracy', played: 'e2e4', played_san: 'e4' };
@@ -92,6 +125,26 @@ test('the coach names the mistake the way the page writes moves', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Why was Qb3 a mistake?' }, SLOW));
   expect(await screen.findByText('Qb3 leaves a knight on e4.', {}, SLOW)).toBeInTheDocument();
   expect(server.calls.filter(c => c.path === 'api/explain').at(-1)?.body).toEqual({ fen: 'x', move: 'Qb3' });
+  resetAiStatus();
+});
+
+test('Why? opens the explanation without a second tap, in Rooky’s bubble', async () => {
+  resetAiStatus();
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/ai/status?feature=explain', () => ({ available: true }));
+  server.on('api/explain', body => (body as { cachedOnly?: boolean }).cachedOnly ? { answer: null } : { answer: { text: 'Your pawn on d4 can be taken.' } });
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await reveal();
+  expect(screen.queryByText('Your pawn on d4 can be taken.')).toBeNull();
+  fireEvent.click(await screen.findByRole('button', { name: 'Why?' }, SLOW));
+  const said = await screen.findByText('Your pawn on d4 can be taken.', {}, SLOW);
+  expect(said.closest('.coach-bubble')).toHaveTextContent('MistakeMove 2');
+  // Asked once, and hiding it keeps the answer.
+  expect(server.calls.filter(c => c.path === 'api/explain' && !c.body?.cachedOnly)).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Hide' }));
+  expect(screen.getByRole('button', { name: 'Why?' })).toBeInTheDocument();
   resetAiStatus();
 });
 

@@ -1,7 +1,7 @@
 // The coach in plain words (explain.py): why a move was a mistake, and a review of a whole game. Both
 // are grounded in engine facts on the server, cached there, and only offered when Settings > AI has a
 // model for explanations.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api';
 import { useAiStatus } from '../lib/ai';
@@ -38,15 +38,24 @@ function useAsk<T>(path: string, body: object, enabled: boolean) {
 }
 
 /** "Why was this a mistake?" for `move` (SAN or UCI) in `fen`. */
-export function ExplainMove({ fen, move }: { fen: string; move: string }) {
+export function ExplainMove({ fen, move, open = false, children }: {
+  fen: string; move: string;
+  /** Ask without another tap: what opened this already said "Why?". */
+  open?: boolean;
+  /** How the answer is shown. A line of text without it. */
+  children?: (text: string) => ReactNode;
+}) {
   const { t } = useTranslation('coach');
   const enabled = useCoachReady();
   const { answer, busy, error, ask } = useAsk<{ text: string }>('api/explain', { fen, move }, enabled);
+  const text = answer?.text;
+  const due = open && enabled && !text && !busy && !error;
+  useEffect(() => { if (due) ask(); }, [due]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!enabled) return null;
   return (
     <div className="coach-explain" aria-live="polite">
-      {answer ? <p><strong>{t('explain.title')}</strong> {answer.text}</p>
-        : busy ? <p role="status">{t('explain.thinking')}</p>
+      {text ? children?.(text) ?? <p><strong>{t('explain.title')}</strong> {text}</p>
+        : busy || due ? <p role="status">{t('explain.thinking')}</p>
           : <button type="button" className="text-button" onClick={ask}>{t('explain.ask', { move })}</button>}
       {error && <p role="alert">{t('error', { error })}</p>}
     </div>
