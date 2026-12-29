@@ -96,14 +96,6 @@
    "afternoon": "Buenas tardes",
    "evening": "Buenas noches"
   },
-  "ready": {
-   "lesson": "¿Listo para la lección de hoy?",
-   "gauntlet": "¿Listo para el desafío?",
-   "boss": "¿Listo para el jefe?",
-   "puzzles": "¿Listo para los problemas de hoy?"
-  },
-  "continue": "Seguir partida",
-  "versus": "vs {{name}} · jugada {{move}}",
   "yourTurn": "Te toca",
   "theirTurn": "Le toca a {{name}}",
   "recent": "Partidas recientes",
@@ -122,13 +114,12 @@
   "days_other": "{{count}} días",
   "settings": "Ajustes",
   "doors": {
-   "bot": "Un rival cerca de tu nivel",
-   "puzzles": "Táctica a tu nivel",
-   "arenaTitle": "Arena",
-   "arena": "Sube la escalera de bots",
-   "reviewTitle": "Revisar",
-   "review": "Mira dónde cambió tu última partida",
-   "noGames": "Tus partidas, jugada a jugada"
-  }
+    "bots": "Bots",
+    "arena": "Arena",
+    "review": "Revisar"
+  },
+  "chapter": "Capítulo {{number}} · {{kind}}",
+  "picked": "{{count}} elegidos para ti",
+  "move": "Jugada {{move}}"
  }
 }

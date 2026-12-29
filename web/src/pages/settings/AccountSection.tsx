@@ -8,6 +8,7 @@ import { initials, useHostedAccount } from '../../hooks/useHostedAccount';
 import { language } from '../../i18n';
 import { api } from '../../lib/api';
 import { mailChoice } from '../../lib/dailyMail';
+import { forgetAnswers } from '../../lib/lastAnswer';
 import { countsBlocked, shareCounts, sharesCounts } from '../../lib/playCounts';
 import { useToast } from '../../state/AppData';
 import { anchorId, Row, Subheading, Switch } from './controls';
@@ -89,7 +90,7 @@ export function AccountSection() {
           <small>{t('account.google')}</small>
         </span>
         {/* The sign-in gateway answers this, not the app's router. */}
-        <a className="button" href="logout">{t('account.signOut')}</a>
+        <a className="button" href="logout" onClick={forgetAnswers}>{t('account.signOut')}</a>
       </div>
 
       {account.emails && <>

@@ -96,14 +96,6 @@
       "afternoon": "Good afternoon",
       "evening": "Good evening"
     },
-    "ready": {
-      "lesson": "Ready for today’s lesson?",
-      "gauntlet": "Ready for the gauntlet?",
-      "boss": "Ready for the boss?",
-      "puzzles": "Ready for today’s puzzles?"
-    },
-    "continue": "Continue game",
-    "versus": "vs {{name}} · move {{move}}",
     "yourTurn": "Your turn",
     "theirTurn": "{{name}} to move",
     "recent": "Recent games",
@@ -122,13 +114,12 @@
     "days_other": "{{count}} days",
     "settings": "Settings",
     "doors": {
-      "bot": "Pick a rival near your level",
-      "puzzles": "Tactics at your rating",
-      "arenaTitle": "Arena",
-      "arena": "Climb the bot ladder",
-      "reviewTitle": "Review",
-      "review": "See where your last game turned",
-      "noGames": "Your games, move by move"
-    }
+      "bots": "Bots",
+      "arena": "Arena",
+      "review": "Review"
+    },
+    "chapter": "Chapter {{number}} · {{kind}}",
+    "picked": "{{count}} picked for you",
+    "move": "Move {{move}}"
   }
 }

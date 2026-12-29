@@ -1,4 +1,5 @@
 // The same navigation can surround app routes or stand alone beside a server-rendered page.
+import { forgetAnswers } from '../lib/lastAnswer';
 import { studioHost } from '../lib/studio';
 import { createElement, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
@@ -111,7 +112,7 @@ function WorkspaceMenu({ folded, name, account, documentLinks }: {
             <NavLink reloadDocument={documentLinks} to="/settings/account" role="menuitem" className="rail-menu-item" onClick={close}>{t('rail.account')}</NavLink>
             {/* Plain links: the sign-in gateway answers these, not the app's router. */}
             {account.admin && <a href={documentLinks ? '/admin' : 'admin'} role="menuitem" className="rail-menu-item">{t('rail.admin')}</a>}
-            <a href={documentLinks ? '/logout' : 'logout'} role="menuitem" className="rail-menu-item">{t('rail.signOut')}</a>
+            <a href={documentLinks ? '/logout' : 'logout'} role="menuitem" className="rail-menu-item" onClick={forgetAnswers}>{t('rail.signOut')}</a>
           </>}
         </div>
       )}

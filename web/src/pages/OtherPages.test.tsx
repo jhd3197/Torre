@@ -5,7 +5,7 @@ import { savePlay } from '../lib/storage';
 import { appBasename } from '../lib/base';
 import { resetAiStatus } from '../lib/ai';
 import { fakeServer, renderAt, START } from '../test/harness';
-import { continueNode } from './HomePage';
+import { continueNode } from '../lib/nextStep';
 import { STORY_CHAPTERS } from '../data/story';
 import type { DrillDeck, InsightsData, LessonCard, LessonCategory } from '../types';
 

@@ -17,6 +17,9 @@ the GitHub release's notes.
 - **Learn from your mistakes fits on one screen.** It works like the puzzles: the board, what Rooky says and the
   next button stay in view. Each mistake shows its grade, why the move went wrong and the rule to take from it,
   and a wrong try shows what answers it. When you are done you can go through the inaccuracies too.
+- **Home on a phone shows what matters, all at once.** Your next step, the game you left, four places to go and a
+  short list for today fit on about one screen. Home opens on what it knew from your last visit, so nothing drops
+  in late while Torre is starting.
 - **Picking a bot on a phone is quicker.** Everyone shows as a face with a first name and a rating, by how hard they
   are for you, so you see twelve at once instead of four. Tap one and its whole card fits the screen: who it is,
   your color and Start. Countries, events and legends open in the same list.
@@ -25,6 +28,8 @@ the GitHub release's notes.
 
 ### Fixed
 
+- **Players who know the game meet today's puzzles first.** Home counted only your six newest games, so someone
+  with hundreds of games could still see a beginner's lesson on top.
 - **Your Coach page shows who you played.** Games against bots appear with the bot's picture and name, such as
   Owen Shutter. Before, they showed a code such as 11-2. The button under a mistake also names the move the way
   you read it on the board: Why was Qb3 a mistake?

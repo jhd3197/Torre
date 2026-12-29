@@ -123,57 +123,39 @@ $gutter: 14px;
   }
 }
 
+// The box keeps its size while the next step is on its way.
 .phone-hero {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  min-height: 220px;
-  padding: 20px 18px 18px;
-  border-radius: 26px;
+  min-height: 190px;
+  padding: 18px 126px 18px 18px;
+  border-radius: 24px;
   background: linear-gradient(120deg, $pine, $pine-leaf);
   color: $ivory;
-  h1 {
-    position: relative;
-    z-index: 1;
-    max-width: 230px;
+  p {
     margin: 0;
-    font-size: $fs-4xl;
-    line-height: 1.05;
+    font-size: $fs-md;
+    font-weight: 700;
+    line-height: 1.35;
+    color: $sage-50;
+  }
+  h1 {
+    margin: 4px 0 6px;
+    font-size: $fs-3xl;
+    line-height: 1.1;
     font-weight: 900;
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 }
-.phone-hero-hello {
-  font-size: $fs-base;
-  font-weight: 800;
-  color: $sage-50;
-}
-.phone-hero-say {
-  position: relative;
-  z-index: 1;
-  max-width: calc(100% - 120px);
-  margin: 0;
-  padding: 10px 13px;
-  border-radius: 16px 16px 16px 5px;
-  background: $ivory;
-  color: $lobby-ink;
-  font-size: $fs-sm;
-  line-height: 1.4;
-  font-weight: 700;
-  span {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+.phone-hero .phone-hero-detail {
+  margin-bottom: 14px;
 }
 .phone-hero-go {
-  position: relative;
-  z-index: 1;
   margin-top: auto;
   display: flex;
   align-items: center;
@@ -192,27 +174,39 @@ $gutter: 14px;
   position: absolute;
   right: 14px;
   bottom: 14px;
-  width: 112px;
-  height: 124px;
+  width: 100px;
+  height: 116px;
   display: grid;
   place-items: end center;
-  border-radius: 24px;
+  border-radius: 22px;
   background: $sage-light;
-  box-shadow: 0 6px 0 rgba($black, 0.08);
   overflow: hidden;
 }
 
 .phone-resume {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border-radius: 22px;
-  background: $forest;
-  color: $white;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 20px;
+  background: $white;
+  border: 1.5px solid $lobby-line;
+  color: $lobby-ink;
   text-decoration: none;
-  @include press(4px, $lobby-button-shade);
   @include focus-ring;
+  &:active {
+    background: $lobby-tile;
+  }
+  // The one yellow button while a game waits is the way back to it.
+  > b {
+    flex: none;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: $sunlight;
+    color: $pine-deep;
+    font-size: $fs-sm;
+    font-weight: 900;
+  }
 }
 .phone-resume-board {
   flex: none;
@@ -234,52 +228,107 @@ $gutter: 14px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  small {
-    font-size: $fs-xs;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $moss-300;
-  }
   strong {
-    font-size: $fs-xl;
+    font-size: $fs-base;
+    line-height: 1.25;
     font-weight: 900;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   span {
     font-size: $fs-sm;
     font-weight: 700;
-    color: $moss-200;
+    color: $lobby-muted;
   }
 }
 
+// A picture and a word, like the faces in the bot list.
 .phone-doors {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  > :not(.phone-door) {
+    display: contents;
+  }
 }
 .phone-door {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
-  padding: 14px;
-  border-radius: 22px;
-  background: $ivory;
-  border: 1.5px solid $lobby-line;
+  min-width: 0;
   color: $lobby-ink;
+  font-size: $fs-sm;
+  font-weight: 800;
+  text-align: center;
   text-decoration: none;
-  @include press(3px, $lobby-line);
+  border-radius: 20px;
   @include focus-ring;
   img {
-    width: 52px;
-    height: 52px;
+    width: 100%;
+    height: auto;
+    max-height: 104px;
+    aspect-ratio: 1;
+    padding: 12px;
     object-fit: contain;
-    margin-bottom: 2px;
+    border-radius: 20px;
+    background: $lobby-pill;
+  }
+  &:active img {
+    background: $lobby-selected-line;
+  }
+}
+
+.phone-today,
+.phone-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+// Slim rows of one height in one box: today's list and your games.
+.phone-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 20px;
+  background: $white;
+  border: 1.5px solid $lobby-line;
+  overflow: hidden;
+  > * + *,
+  > :not(.phone-row, li) > * {
+    border-top: 1.5px solid $lobby-track;
+  }
+  > :first-child > * {
+    border-top: 0;
+  }
+}
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 14px;
+  color: $lobby-ink;
+  text-decoration: none;
+  @include focus-ring;
+  &:active {
+    background: $lobby-tile;
+  }
+  > img,
+  > i {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+  > span:not(.phone-result, .phone-recent-score) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
   strong {
-    font-size: $fs-lg;
+    font-size: $fs-base;
+    line-height: 1.25;
     font-weight: 900;
   }
   small {
@@ -288,36 +337,43 @@ $gutter: 14px;
     font-weight: 700;
     color: $lobby-muted;
   }
+  > b {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: $lobby-pill;
+    color: $forest;
+    font-size: $fs-sm;
+    font-weight: 900;
+  }
+  &.done > b {
+    padding: 0 4px;
+    background: none;
+    font-size: $fs-xl;
+    line-height: 0;
+  }
+  &.done > img {
+    opacity: 0.6;
+  }
+  // The first visit, before the answers come.
+  &.waiting :is(i, strong, small) {
+    border-radius: 12px;
+    background: $lobby-track;
+  }
+  &.waiting strong {
+    width: 55%;
+    height: 14px;
+    margin-bottom: 6px;
+  }
+  &.waiting small {
+    width: 80%;
+    height: 12px;
+  }
 }
-
-.phone-recent {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-radius: 20px;
-    background: $white;
-    border: 1.5px solid $lobby-line;
-    overflow: hidden;
-  }
-  li + li {
-    border-top: 1.5px solid $lobby-track;
-  }
-  a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 60px;
-    padding: 8px 14px;
-    color: $lobby-ink;
-    text-decoration: none;
-    &:active {
-      background: $lobby-tile;
-    }
-  }
+.phone-recent .phone-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .phone-result {
   flex: none;
@@ -339,27 +395,10 @@ $gutter: 14px;
     color: $red-700;
   }
 }
-.phone-recent-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  strong {
-    font-size: $fs-base;
-    font-weight: 900;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  small {
-    font-size: $fs-xs;
-    font-weight: 700;
-    color: $lobby-muted;
-  }
-}
 .phone-recent-score {
-  font-family: $font-mono;
   font-size: $fs-sm;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: $lobby-muted;
 }
 

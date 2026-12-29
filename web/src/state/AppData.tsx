@@ -9,6 +9,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import i18n from 'i18next';
 import { api } from '../lib/api';
 import { firstPage, overviewOf, type GamePage } from '../lib/gameLibrary';
+import { keepAnswer } from '../lib/lastAnswer';
 import { splashDone, splashStep } from '../lib/splash';
 import { usePoll } from '../hooks/usePoll';
 import type { AnalysisStatus, EngineInfo, GameSummary, InsightsData } from '../types';
@@ -139,6 +140,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       if (request.signal.aborted) return;
       if (!Array.isArray(data?.games)) throw new Error(i18n.t('games:library.loadError'));
       setPage(data);
+      keepAnswer('api/games', data);
       setGamesError(null);
     } catch (error) {
       if (!request.signal.aborted) setGamesError((error as Error).message);

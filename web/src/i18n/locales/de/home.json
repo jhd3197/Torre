@@ -96,14 +96,6 @@
    "afternoon": "Guten Tag",
    "evening": "Guten Abend"
   },
-  "ready": {
-   "lesson": "Bereit für die heutige Lektion?",
-   "gauntlet": "Bereit für die Aufgabenserie?",
-   "boss": "Bereit für den Endgegner?",
-   "puzzles": "Bereit für die heutigen Aufgaben?"
-  },
-  "continue": "Partie fortsetzen",
-  "versus": "Gegen {{name}} · Zug {{move}}",
   "yourTurn": "Du bist am Zug",
   "theirTurn": "{{name}} ist am Zug",
   "recent": "Letzte Partien",
@@ -122,13 +114,12 @@
   "days_other": "{{count}} Tage",
   "settings": "Einstellungen",
   "doors": {
-   "bot": "Wähle einen Gegner auf deinem Niveau",
-   "puzzles": "Taktikaufgaben passend zu deiner Wertung",
-   "arenaTitle": "Arena",
-   "arena": "Steig in der Bot-Rangliste auf",
-   "reviewTitle": "Analyse",
-   "review": "Finde den Wendepunkt deiner letzten Partie",
-   "noGames": "Deine Partien, Zug für Zug"
-  }
+    "bots": "Bots",
+    "arena": "Arena",
+    "review": "Analyse"
+  },
+  "chapter": "Kapitel {{number}} · {{kind}}",
+  "picked": "{{count}} für dich ausgesucht",
+  "move": "Zug {{move}}"
  }
 }

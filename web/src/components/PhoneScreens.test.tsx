@@ -1,7 +1,8 @@
 // The app on a phone: a tab bar instead of the drawer, and Home, the bot lobby, Play and the review laid out for it.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, renderAt, START } from '../test/harness';
-import type { GameDetail } from '../types';
+import { keepAnswer } from '../lib/lastAnswer';
+import type { GameDetail, LessonCatalog } from '../types';
 
 /** A phone: every width query matches, motion preferences don't. */
 function phone() {
@@ -48,6 +49,64 @@ test('Home on a phone has settings at the top and your last games, each opening 
   expect(document.querySelector('.phone-door[href="/arena"] img')).toHaveAttribute('src', 'art/topics/middlegame.webp');
   expect(within(recent).getByRole('link', { name: /vs Duke-BOT/ })).toHaveAttribute('href', '/games/301');
   expect(within(recent).getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/games');
+});
+
+const LESSONS: LessonCatalog = { problems: [], lessons: [{
+  slug: 'the-rook', title: 'The rook', summary: 'Rooks move in straight lines.', category: 'basics', level: 'beginner', minutes: 3,
+  requires: [], unit: null, practice: null, steps: 4, step: 0, completed: null,
+}] };
+const PUZZLES = { rating: 1500, rated: 0, total: 100, missed: 0, trend: [], themes: [], groups: [], recent: [], problems: [], today: { done: 0, total: 8, set: 1 } };
+
+test('Home on a phone puts the lesson first for a newcomer and lists the puzzles for today', async () => {
+  phone();
+  const server = fakeServer();
+  server.on('api/lessons', () => LESSONS);
+  server.on('api/puzzles', () => PUZZLES);
+  renderAt('/');
+  expect(await screen.findByRole('heading', { name: 'The rook', level: 1 })).toBeInTheDocument();
+  const today = screen.getByRole('region', { name: 'Today' });
+  expect(within(today).getByRole('link', { name: /Today’s puzzles\s*8 picked for you\s*Start/ })).toHaveAttribute('href', '/puzzles/today');
+});
+
+test('a player with a long history meets today’s puzzles first, though Home loads six games', async () => {
+  phone();
+  const server = fakeServer();
+  server.on('api/lessons', () => LESSONS);
+  server.on('api/puzzles', () => PUZZLES);
+  server.on('api/games', () => ({ games: [GAME], engine: true, total: 40 }));
+  renderAt('/');
+  expect(await screen.findByRole('heading', { name: 'Today’s puzzles', level: 1 })).toBeInTheDocument();
+  expect(within(screen.getByRole('region', { name: 'Today' })).getByRole('link', { name: /The rook\s*Chapter 1 · Lesson\s*Start/ })).toBeInTheDocument();
+});
+
+test('Home opens on what it knew last time while the server is still starting', async () => {
+  phone();
+  keepAnswer('api/lessons', LESSONS);
+  keepAnswer('api/puzzles', PUZZLES);
+  keepAnswer('api/games', { games: [GAME], engine: true });
+  const server = fakeServer();
+  for (const path of ['api/lessons', 'api/puzzles', 'api/games']) server.on(path, () => new Promise(() => {}));
+  renderAt('/');
+  await act(async () => {});
+  expect(screen.getByRole('heading', { name: 'The rook', level: 1 })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Today’s puzzles/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /vs Duke-BOT/ })).toHaveAttribute('href', '/games/301');
+});
+
+test('on torre.sh the friends door takes the place of the arena, and today has room for the chest', async () => {
+  phone();
+  const marker = document.createElement('meta');
+  marker.name = 'activity-links';
+  document.head.append(marker);
+  try {
+    fakeServer();
+    renderAt('/');
+    await act(async () => {});
+    expect(document.querySelector('.phone-doors torre-play-actions')).toBeInTheDocument();
+    expect(document.querySelector('.phone-door[href="/arena"]')).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'Today' })).queryByRole('link')).toBeNull();
+    expect(document.querySelector('.phone-today torre-today')).toBeInTheDocument();
+  } finally { marker.remove(); }
 });
 
 test('the phone lobby opens a bot in a sheet, and Start begins the game without the tab bar', async () => {

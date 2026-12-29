@@ -19,6 +19,7 @@ import { PAGE_ART } from '../lib/art';
 import { badgeImage, progress, TIER_NAMES, type Award } from '../lib/awards';
 import { loadEvents } from '../lib/events';
 import { displayDate, formatNumber } from '../lib/format';
+import { forgetAnswers } from '../lib/lastAnswer';
 import { gamePath } from '../lib/routes';
 import { useGameData, useInsights } from '../state/AppData';
 import type { GameSummary, InsightsData, Profile, PuzzleCatalog } from '../types';
@@ -145,7 +146,7 @@ export function ProfilePage() {
           <p>{t('account.signedIn', { email: account.email })}</p>
           <div className="profile-account-actions">
             {account.admin && <a className="button" href="admin">{tn('rail.admin')}</a>}
-            <a className="button danger" href="logout">{tn('rail.signOut')}</a>
+            <a className="button danger" href="logout" onClick={forgetAnswers}>{tn('rail.signOut')}</a>
           </div>
         </section>
       )}
