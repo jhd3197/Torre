@@ -104,10 +104,20 @@ $gutter: 14px;
   font-size: $fs-xl;
   font-weight: 900;
   letter-spacing: 0.02em;
-  // The narrowest phones have no room for the name beside three buttons.
-  @media (max-width: 350px) {
-    .phone-home-head:has(torre-inbox > *) & {
+  // The narrowest phones have no room for the name beside three buttons. With larger text more of them count as narrow.
+  .phone-home-head:has(torre-inbox > *) & {
+    @media (max-width: 350px) {
       display: none;
+    }
+    @media (max-width: 394px) {
+      :root[data-ui-size="large"] & {
+        display: none;
+      }
+    }
+    @media (max-width: 438px) {
+      :root[data-ui-size="larger"] & {
+        display: none;
+      }
     }
   }
 }
@@ -832,6 +842,10 @@ $gutter: 14px;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  // On a computer the title is a flex row, and a long name in one is cut without its dots.
+  #page-title {
+    display: block;
+  }
   h1 {
     max-width: 100%;
     margin: 0;

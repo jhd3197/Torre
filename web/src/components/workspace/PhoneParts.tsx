@@ -63,9 +63,10 @@ const ACTION_ICONS = {
   target: <><circle cx="12" cy="12" r="6.5" /><path d="M12 2.5v5m0 9v5M2.5 12h5m9 0h5" /></>,
 };
 
-/** One of a game's bottom buttons: an icon over a short word. A `to` makes it a link. */
-export function PhoneAction({ icon, label, onClick, to, state, tone, id, disabled, pressed }: {
-  icon: keyof typeof ACTION_ICONS; label: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger' | 'ask'; id?: string; disabled?: boolean;
+/** One of a game's bottom buttons: an icon over a short word, with the whole thing it does in `name` when the word
+ *  leaves something out. A `to` makes it a link. */
+export function PhoneAction({ icon, label, name, onClick, to, state, tone, id, disabled, pressed }: {
+  icon: keyof typeof ACTION_ICONS; label: string; name?: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger' | 'ask'; id?: string; disabled?: boolean;
   /** For a button that stays on until it is pressed again. */
   pressed?: boolean;
 }) {
@@ -75,8 +76,8 @@ export function PhoneAction({ icon, label, onClick, to, state, tone, id, disable
   </>;
   const className = `phone-action${tone ? ` ${tone}` : ''}`;
   return to
-    ? <Link className={className} id={id} to={to} state={state}>{body}</Link>
-    : <button type="button" className={className} id={id} onClick={onClick} disabled={disabled} aria-pressed={pressed}>{body}</button>;
+    ? <Link className={className} id={id} aria-label={name} to={to} state={state}>{body}</Link>
+    : <button type="button" className={className} id={id} aria-label={name} onClick={onClick} disabled={disabled} aria-pressed={pressed}>{body}</button>;
 }
 
 export const darkTable = createFlag('chess-jd-dark-table', true);

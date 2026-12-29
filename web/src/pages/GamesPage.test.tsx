@@ -465,7 +465,7 @@ test('Rooky says the recap on its own once the review is in, then offers the les
   expect(lesson).toHaveAttribute('href', '/lessons/game-193');
   expect(lesson).toBeVisible();
   expect(screen.getByText('I made you a lesson from this game. Want to see it?', { exact: false })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Your Coach plan' })).toHaveAttribute('href', '/coach');
+  expect(screen.getByRole('link', { name: 'Your training plan' })).toHaveAttribute('href', '/coach');
   expect(JSON.parse(localStorage.getItem('chess-jd-rooky-heard') ?? '[]')).toContain('recap:193');
 });
 

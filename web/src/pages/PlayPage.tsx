@@ -439,7 +439,7 @@ export function PlayPage() {
       <PhoneAction icon="target" label={t('view.threat')} pressed={coach.threat} disabled={!coach.canThreat} onClick={coach.toggleThreat} />
     </>}
     {yourMoveCount(game) === 0
-      ? <PhoneAction icon="exit" label={t('game.leave')} onClick={leave} />
+      ? <PhoneAction icon="exit" label={t('phone.leave')} name={t('game.leave')} onClick={leave} />
       : <PhoneAction icon="flag" label={t('game.resign')} onClick={() => setConfirmResign(true)} />}
     {!game.coached && <PhoneAction icon="plus" label={t('phone.new')} tone="primary" onClick={() => navigate('/play/bots')} />}
   </>;
