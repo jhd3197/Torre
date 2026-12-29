@@ -57,6 +57,8 @@ the GitHub release's notes.
 - **The Journey and Immersive views fill short phones.** The table stood to the left there, with a dark strip beside
   it. On a tablet, whose turn it is no longer slides under the view buttons.
 - **Today's session on the Coach page says what is in it.** Before your first game it promised a slip of your own.
+- **A review opened right after a game is complete.** If you pressed Review before Torre had finished checking the
+  game, your accuracy, the key moments and Rooky's words stayed away until you opened the game again.
 
 ## 0.6.9 - 2026-12-28
 

@@ -95,6 +95,7 @@ function useReview(id: string, game: GameDetail | null, fetchGame: (signal: Abor
   const [done, setDone] = useState(0); // positions reviewed so far, for the loading bar
   const live = useRef({ toast, t, stop: () => {} });
   live.current = { ...live.current, toast, t };
+  const askedAgain = useRef<string | null>(null); // the game whose report was looked for a second time
 
   useEffect(() => {
     if (!game || !engineAvailable || (!autoAnalysis && !requested)) return;
@@ -118,10 +119,14 @@ function useReview(id: string, game: GameDetail | null, fetchGame: (signal: Abor
         }
         if (!controller.signal.aborted) setDone(to);
       }
-      if (persisted && !controller.signal.aborted) {
+      // Opened right after the last move, the result screen may save the report first. This review then
+      // had nothing to save, but the report is there, and the summary and the coach start from it.
+      const elsewhere = !persisted && !game.analysis && engineId === 'stockfish' && askedAgain.current !== id;
+      if (elsewhere) askedAgain.current = id;
+      if ((persisted || elsewhere) && !controller.signal.aborted) {
         gameCache.delete(id);
         // The archive queue and Insights only cover imported games.
-        if (!isBotGame(game)) {
+        if (persisted && !isBotGame(game)) {
           void refreshAnalysis();
           loadInsights(true);
         }

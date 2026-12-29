@@ -187,6 +187,37 @@ test('the first bot review shows the newly saved accuracy and jumps to the actua
   expect(document.querySelector('.move-verdict')).toHaveTextContent('Stockfish preferred Bc4');
 });
 
+test('a report the result screen saved first still reaches the review', async () => {
+  const detail = game(206, { initialFen: START.replace(' 0 1', ' 21 1'), record: { id: 206, type: 'studio', user_color: 'white', opponent: 'granny-rose' } });
+  const server = serve(206);
+  let looked = 0;
+  server.on('api/games/206', () => looked++ ? detail : { ...detail, analysis: null });
+  // Someone else saved it in the meantime: every position comes back, and nothing new was kept.
+  server.on('api/review', body => ({ saved: false, plies: Array.from({ length: MOVES.length + 1 }, (_, ply) => ({
+    ply, state: boardAfter((body?.moves as string[]).slice(0, ply)), best: 'f1c4',
+    lines: [{ cp: 30, mate: null, moves: ['Bc4'], uci: ['f1c4'] }],
+  })) }));
+  renderAt('/games/206');
+  await waitFor(() => expect(document.querySelector('.versus-side.yours b')).toHaveTextContent('91%'));
+  expect(looked).toBe(2);
+});
+
+test('a game without a report is looked up once more, not again and again', async () => {
+  const detail = game(207, { initialFen: START.replace(' 0 1', ' 23 1'), analysis: null, record: { id: 207, type: 'studio', user_color: 'white', opponent: 'granny-rose' } });
+  const server = serve(207);
+  let looked = 0;
+  server.on('api/games/207', () => { looked++; return { ...detail }; });
+  server.on('api/review', body => ({ saved: false, plies: Array.from({ length: MOVES.length + 1 }, (_, ply) => ({
+    ply, state: boardAfter((body?.moves as string[]).slice(0, ply)), best: 'f1c4',
+    lines: [{ cp: 30, mate: null, moves: ['Bc4'], uci: ['f1c4'] }],
+  })) }));
+  renderAt('/games/207');
+  await waitFor(() => expect(looked).toBe(2));
+  await reviewed();
+  await new Promise(resolve => setTimeout(resolve, 300));
+  expect(looked).toBe(2);
+});
+
 test('the review opens on how strongly each side played, or why it cannot say', async () => {
   serve(147, game(147, { rating: { user: 1650, opp: null, speed: 'blitz' } }));
   renderAt('/games/147/0');
