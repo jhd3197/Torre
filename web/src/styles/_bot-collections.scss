@@ -964,11 +964,14 @@ $themes: (
     top: 24px;
   }
 }
+// As tall as leaves Start in view on a laptop.
 #bot-lobby .bot-panel .bot-stage {
-  height: auto;
-  aspect-ratio: 1;
+  height: clamp(150px, 23svh, 260px);
   border-radius: 16px;
   background: $lobby-tile;
+}
+#bot-lobby .bot-panel .bot-game-options {
+  padding: 0;
 }
 #bot-lobby .bot-stage.locked img {
   filter: grayscale(1) opacity(0.55);
@@ -985,37 +988,47 @@ $themes: (
 .bot-panel-title .bots-button {
   margin-left: auto;
 }
-#bot-lobby .bot-hello {
-  margin: 0;
-  font-size: $fs-base;
-  font-style: italic;
-  color: $sage-700;
-}
-.bot-panel-row {
+// Who it is, in one block. Beside the figure on a phone, under it on a computer.
+.bot-panel-who {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: $fs-md;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  p {
+    margin: 0;
+  }
 }
-.bot-panel-row > span {
+.bot-panel-title {
+  align-self: stretch;
+}
+.bot-panel-kind {
+  font-size: $fs-md;
   font-weight: 700;
   color: $lobby-muted;
 }
-.bot-panel-row > b {
-  font-weight: 800;
+#bot-lobby .bot-hello {
+  font-size: $fs-base;
+  line-height: 1.4;
+  font-style: italic;
+  color: $sage-700;
 }
-.bot-panel-row.bot-best {
-  padding-bottom: 12px;
-  border-bottom: 1.5px solid $neutral-100;
-}
-.bot-best > b {
-  margin-left: auto;
-}
-.bot-best > b.above {
-  color: $lobby-warm;
-}
-.bot-best > b.below {
-  color: $lobby-green;
+.bot-best {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: $fs-md;
+  b {
+    font-weight: 800;
+    &.above {
+      color: $lobby-warm;
+    }
+    &.below {
+      color: $green-600;
+    }
+  }
 }
 .bot-outfit {
   align-self: flex-start;
@@ -1125,19 +1138,40 @@ $themes: (
     max-width: none;
     gap: 8px;
     scroll-margin-block-start: 12px;
-    .bot-game-options {
-      padding: 4px 0 0;
-    }
     .bots-segments button {
       min-height: 44px;
     }
     .bot-stage {
       height: clamp(92px, 19svh, 184px);
-      aspect-ratio: auto;
     }
   }
-  #bot-lobby .phone-sheet-body .bot-panel .bot-stage {
-    height: clamp(80px, 16svh, 150px);
+}
+// On a phone the panel is the bot's card: the figure on the left, who it is beside it, then the game.
+@include down(md) {
+  #bot-lobby .bot-panel,
+  #bot-lobby[data-setup] .bot-panel {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    > * {
+      grid-column: 1 / -1;
+    }
+    .bot-stage {
+      grid-column: 1;
+      height: 156px;
+      padding: 8px 4px 0;
+      background: $lobby-pill;
+    }
+    .bot-stage + .bot-panel-who {
+      grid-column: 2;
+    }
+    .bot-panel-title strong {
+      font-size: $fs-2xl;
+    }
+    .bot-hello {
+      font-size: $fs-md;
+    }
   }
 }
 @include down(sm) {

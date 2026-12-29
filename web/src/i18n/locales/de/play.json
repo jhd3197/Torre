@@ -212,7 +212,6 @@
     "finished": "Letztes Ergebnis",
     "playing": "Partie fortsetzen",
     "replace": "Eine neue Partie ersetzt die angefangene Partie auf diesem Gerät.",
-    "untimed": "Ohne Uhr",
     "label": "Wähle einen Schachbot",
     "title": "Bots",
     "rosterCount": "{{total}} Bots · {{shown}} angezeigt · {{stars}} Sterne verdient",
@@ -244,47 +243,24 @@
     "trainingNote": "Eigene Bots zu trainieren ist hier vorgesehen. Die Trainingsengine ist noch nicht angeschlossen.",
     "trainingNotConnected": "Training noch nicht verfügbar",
     "playStockfishInstead": "Lieber gegen Stockfish spielen",
-    "yourBest": "Dein Rekord",
-    "stockfishInstalled": "Stockfish 18 · lokal installiert",
-    "stockfishUnavailable": "Stockfish nicht verfügbar",
     "styles": {
       "aggression": "Aggressivität",
       "accuracy": "Genauigkeit",
       "endgame": "Endspiel"
     },
-    "notes": {
-      "engine": "Einstellbare Spielstärke · ohne Wertung",
-      "character": "Stockfish spielt mit {{elo}}",
-      "characterSlips": "Stufe {{elo}}. Anfängerbots suchen einfache Züge und übersehen manchmal Drohungen.",
-      "preview": "Spielstil und Wertung als Beispiel · noch nicht trainiert"
-    },
     "gameSetup": "Partie einrichten",
     "engineStrength": "Spielstärke der Engine",
     "level": "Stufe {{level}}",
-    "timeControl": "Bedenkzeit",
-    "timedNotConnected": "Partien mit Uhr sind noch nicht verfügbar",
-    "opening": "Eröffnung",
-    "openings": {
-      "none": "Ohne Buch",
-      "repertoire": "Repertoire",
-      "drill": "Variante üben"
-    },
-    "openingNotConnected": "Eröffnungen lassen sich noch nicht einstellen",
     "playAs": "Deine Farbe",
     "sides": {
       "White": "Weiß",
       "Black": "Schwarz",
       "Random": "Zufällig"
     },
-    "coachCommentary": "Trainerkommentar",
-    "notConnected": "Nicht verfügbar",
-    "ladder": "Zählt für die Rangliste",
-    "unrated": "Ungewertet",
     "installStockfish": "Installiere Stockfish, um eine Partie zu starten.",
     "designPreview": "Dieser Bot ist ein Entwurf. Wähle zum Spielen eine Figur oder Stockfish 18.",
     "start": "Partie starten",
     "previewOnly": "Nur Vorschau",
-    "startSummary": "∞ · ohne Buch · {{side}}",
     "chooseStockfish": "Stockfish 18 auswählen",
     "coachOnNote": "Rooky gibt Tipps, warnt dich vor Fehlern und lässt dich Züge zurücknehmen. Für Trainingspartien gibt es keine Sterne.",
     "strengthByPhase": "Spielstärke",
@@ -536,7 +512,6 @@
       "move": "von {{from}} nach {{to}}"
     },
     "panel": {
-      "plays": "Spielt",
       "yourLevel": "Dein Niveau",
       "vsYou": "{{diff}} im Vergleich zu dir",
       "wearing": "Verkleidet für „{{title}}“",
@@ -560,11 +535,9 @@
     "takeBack": "Zurücknehmen",
     "home": "Startseite",
     "pickBot": "Bot wählen",
-    "you": "Du · {{rating}}",
     "search": "Bots suchen",
     "collections": "Sammlungen",
     "all": "Alle",
-    "event": "Aktion",
     "left": "Noch {{days}} T. {{hours}} Std.",
     "eventGoal_one": "Besiege {{count}} davon, um das Wappen zu verdienen.",
     "eventGoal_other": "Besiege {{count}} davon, um das Wappen zu verdienen.",
@@ -575,11 +548,20 @@
       "easy": "Leichteste"
     },
     "beaten": "Besiegt",
-    "diff": {
-      "easy": "Leicht",
-      "fair": "Ausgeglichen",
-      "hard": "Schwer",
+    "hints": "Üben mit Tipps",
+    "group": {
+      "fair": "Dein Niveau",
+      "hard": "Schwerer",
+      "easy": "Leichter",
       "boss": "Endgegner"
+    },
+    "next": {
+      "start": "Zum Aufwärmen",
+      "story": "Passend zu deiner Geschichte",
+      "rating": "Nahe deiner Wertung",
+      "win": "Ein kleiner Schritt nach oben",
+      "draw": "Eine ausgeglichene Partie",
+      "loss": "Ein neuer Anfang"
     }
   },
   "chess960": "Schach960"

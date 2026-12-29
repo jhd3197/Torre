@@ -141,13 +141,6 @@ body[data-page="bots"] .profile > .online-dot {
 .bots-button.solid:hover:not(:disabled) {
   background: $moss-700;
 }
-.bots-filters {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
 .bots-segments {
   display: flex;
   gap: 4px;
@@ -194,34 +187,6 @@ body[data-page="bots"] .profile > .online-dot {
 #bot-search::placeholder {
   color: $sage-400;
 }
-.bots-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 356px;
-  gap: 24px;
-  align-items: start;
-  margin-top: 18px;
-}
-#bot-roster {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.bot-group-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.bot-group-heading h2 {
-  font: 600 #{$fs-xl}/ 1.5 $font-sans;
-  letter-spacing: -0.17px;
-  margin: 0;
-}
-.bot-group-heading > span {
-  font-size: $fs-md;
-  color: $sage-500;
-}
 .bot-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
@@ -251,41 +216,6 @@ body[data-page="bots"] .profile > .online-dot {
   box-shadow: 0 0 0 1px $moss-600;
   color: $neutral-950;
 }
-.bot-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-.bot-icon {
-  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", serif;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: $fs-xl;
-  background: $sage-100;
-  color: $moss-800;
-}
-.bot-identity {
-  min-width: 0;
-  flex: 1;
-}
-.bot-identity strong {
-  display: block;
-  font-size: $fs-md;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bot-identity small {
-  display: block;
-  font: #{$fs-xs}/ 1.5 $font-sans;
-  color: $sage-600;
-}
 .bot-rating {
   font: #{$fs-sm}/ 1.5 $font-mono;
   padding: 3px 8px;
@@ -293,7 +223,6 @@ body[data-page="bots"] .profile > .online-dot {
   background: $sage-100;
   color: $moss-800;
 }
-.bot-card.selected .bot-icon,
 .bot-card.selected .bot-rating {
   background: $moss-200;
   color: $moss-800;
@@ -318,21 +247,6 @@ body[data-page="bots"] .profile > .online-dot {
   position: sticky;
   top: 24px;
   min-width: 0;
-}
-.bot-setup-card {
-  border-radius: 12px;
-  border: 1px solid $neutral-100;
-  background: $neutral-50;
-  overflow: hidden;
-}
-.bot-detail-header {
-  padding: 18px;
-  border-bottom: 1px solid $neutral-100;
-  color: $sage-800;
-}
-.bot-detail-header .bot-card-top {
-  gap: 12px;
-  margin-top: 14px;
 }
 /* The selected bot, large: the same picture tile as its roster card (selected), so every bot's
    profile reads alike, characters, legends and engines. */
@@ -369,13 +283,6 @@ body[data-page="bots"] .profile > .online-dot {
   opacity: 0.5;
   animation: none;
 }
-.bot-stage .bot-icon {
-  place-self: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 18px;
-  font-size: $fs-5xl;
-}
 @keyframes bot-stage-rise {
   from {
     transform: translateY(12px);
@@ -391,36 +298,11 @@ body[data-page="bots"] .profile > .online-dot {
     animation: none;
   }
 }
-.bot-detail-header .bot-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
-  background: $moss-200;
-  color: $moss-800;
-  font-size: $fs-3xl;
-}
-.bot-detail-header strong {
-  font-size: $fs-xl;
-  color: $neutral-950;
-}
-.bot-detail-header small {
-  font-size: $fs-sm;
-  color: $sage-600;
-}
 .bot-detail-rating {
   margin-left: auto;
-  font: #{$fs-2xl} $font-mono;
+  font: 800 #{$fs-2xl} $font-sans;
+  font-variant-numeric: tabular-nums;
   color: $moss-700;
-}
-.bot-detail-header p {
-  font-size: $fs-md;
-  line-height: 1.5;
-  margin: 13px 0 0;
-  color: $sage-800;
-}
-.bot-styles {
-  padding: 16px 18px;
-  border-bottom: 1px solid $neutral-100;
 }
 .bot-style {
   display: flex;
@@ -456,19 +338,6 @@ body[data-page="bots"] .profile > .online-dot {
   font: #{$fs-xs}/ 1.6 $font-sans;
   color: $sage-500;
   margin-top: 10px;
-}
-.bot-engine-available {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: $fs-md;
-  color: $moss-700;
-}
-.bot-engine-available i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $green-600;
 }
 .bot-game-options {
   padding: 16px 18px;
@@ -506,30 +375,11 @@ body[data-page="bots"] .profile > .online-dot {
   background: $moss-800;
   color: $sage-50;
 }
-.bot-option-unavailable {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 0;
-  border-top: 1px solid $neutral-100;
-  font-size: $fs-md;
-}
-.bot-option-unavailable > span:last-child {
-  margin-left: auto;
-  font-size: $fs-xs;
-  color: $sage-500;
-}
 .bot-start {
   width: 100%;
   margin-top: 14px;
   padding: 13px 16px;
   font-size: $fs-base;
-}
-.bot-start-summary {
-  font: #{$fs-xs}/ 1.5 $font-sans;
-  color: $sage-500;
-  margin: 9px 0 0;
-  text-align: center;
 }
 .bot-preview-note {
   margin: 10px 0 0;
@@ -550,13 +400,6 @@ body[data-page="bots"] .profile > .online-dot {
   border: 1px solid $neutral-100;
   background: $neutral-50;
   padding: 18px;
-}
-.bot-training .bot-group-heading button {
-  margin-left: auto;
-  border: 0;
-  background: none;
-  color: $sage-600;
-  font-size: $fs-md;
 }
 .bot-training p {
   font-size: $fs-md;
@@ -587,70 +430,17 @@ body[data-page="bots"] .profile > .online-dot {
   width: 19px;
   height: 19px;
 }
-.bot-setup-options > summary {
-  display: none;
-  cursor: pointer;
-  padding: 14px 18px;
-  font-size: $fs-md;
-  list-style: none;
-}
-.bot-setup-options > summary::-webkit-details-marker {
-  display: none;
-}
-.bot-setup-options > summary span {
-  float: right;
-  color: $sage-600;
-  font-size: $fs-sm;
-}
-.bot-setup-options > summary b {
-  margin-left: 12px;
-  font-weight: 400;
-}
-@include down(xl) {
-  .bot-setup-options > summary {
-    display: block;
-  }
-  .bot-setup-options[open] > summary {
-    border-bottom: 1px solid $neutral-100;
-  }
-  .bot-setup-options[open] > summary b {
-    display: inline-block;
-    transform: rotate(180deg);
-  }
-}
 @include down(xl) {
   body[data-page="bots"] main {
     padding-inline: 26px;
-  }
-  .bots-columns {
-    grid-template-columns: minmax(0, 1fr) 320px;
   }
   .bot-grid {
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   }
 }
 @include down(xl) {
-  .bots-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
   #bot-setup {
     position: static;
-    grid-row: 1;
-  }
-  .bot-setup-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .bot-detail-header {
-    grid-column: 1;
-  }
-  .bot-styles {
-    grid-column: 1;
-    border-bottom: 0;
-  }
-  .bot-game-options {
-    grid-column: 2;
-    grid-row: 1 / span 2;
   }
   .bots-header-actions {
     margin-left: 0;
@@ -702,9 +492,6 @@ body[data-page="bots"] .profile > .online-dot {
   .bots-header-actions {
     margin-left: auto;
   }
-  .bots-columns {
-    gap: 20px;
-  }
 }
 @include down(sm) {
   body[data-page="bots"] .rail {
@@ -731,18 +518,6 @@ body[data-page="bots"] .profile > .online-dot {
     padding: 9px 12px;
     font-size: $fs-md;
   }
-  .bots-filters {
-    gap: 8px;
-  }
-  .bots-filters .bots-segments {
-    width: 100%;
-    gap: 1px;
-  }
-  .bots-filters .bots-segments button {
-    flex: 1;
-    padding: 7px 6px;
-    font-size: $fs-sm;
-  }
   .bots-segments button span {
     font-size: $fs-2xs;
     margin-left: 1px;
@@ -751,48 +526,14 @@ body[data-page="bots"] .profile > .online-dot {
     width: 100%;
     margin: 0;
   }
-  .bot-setup-card {
-    display: block;
-  }
-  .bot-styles {
-    border-bottom: 1px solid $neutral-100;
-  }
   .bot-grid {
     grid-template-columns: 1fr;
-  }
-  .bot-group-heading {
-    gap: 8px;
-  }
-  .bot-group-heading > span {
-    font-size: $fs-sm;
   }
   .bot-card {
     min-height: 140px;
   }
-  .bot-detail-header strong {
-    white-space: normal;
-  }
-  .bots-columns {
-    display: flex;
-    flex-direction: column;
-  }
   #bot-setup {
     width: 100%;
-    order: -1;
-  }
-  #bot-roster {
-    width: 100%;
-  }
-}
-@include down(xl) {
-  .bot-setup-card {
-    display: block;
-  }
-  .bot-styles {
-    display: none;
-  }
-  .bot-game-options {
-    display: block;
   }
 }
 /* Roster cards are picture-first: the character, their name and rating; the rest lives in the detail panel. */
@@ -823,12 +564,6 @@ body[data-page="bots"] .profile > .online-dot {
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
-}
-.bot-picture .bot-icon {
-  place-self: center;
-  width: 56px;
-  height: 56px;
-  font-size: $fs-4xl;
 }
 .bot-card.selected .bot-picture {
   background: $moss-200;

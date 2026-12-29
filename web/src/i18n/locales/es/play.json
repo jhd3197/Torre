@@ -212,7 +212,6 @@
     "finished": "Último resultado",
     "playing": "Continuar partida",
     "replace": "Iniciar una partida sustituirá la partida sin terminar de este dispositivo.",
-    "untimed": "Sin reloj",
     "label": "Elige un bot de ajedrez",
     "title": "Bots",
     "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} estrellas obtenidos",
@@ -244,47 +243,24 @@
     "trainingNote": "El entrenamiento personal es parte del diseño. Aún no se ha conectado un motor de entrenamiento.",
     "trainingNotConnected": "Entrenamiento no conectado.",
     "playStockfishInstead": "Juega contra Stockfish en su lugar.",
-    "yourBest": "Tu mejor partida.",
-    "stockfishInstalled": "Stockfish 18 · instalado localmente",
-    "stockfishUnavailable": "Stockfish no disponible",
     "styles": {
       "aggression": "Agresividad",
       "accuracy": "Precisión",
       "endgame": "Final"
     },
-    "notes": {
-      "engine": "Fuerza ajustable · sin historial de puntuación",
-      "character": "Stockfish jugando a {{elo}}",
-      "characterSlips": "Nivel {{elo}}. Los bots principiantes buscan jugadas sencillas y pueden pasar por alto amenazas.",
-      "preview": "Estilo e intensidad ilustrativos · aún no entrenado"
-    },
     "gameSetup": "Configuración de partida",
     "engineStrength": "Fuerza del motor",
     "level": "Nivel {{level}}",
-    "timeControl": "Control de tiempo",
-    "timedNotConnected": "Los juegos con tiempo aún no están conectados",
-    "opening": "Apertura",
-    "openings": {
-      "none": "Sin libro",
-      "repertoire": "Repertorio",
-      "drill": "Practica una línea"
-    },
-    "openingNotConnected": "La configuración de la apertura aún no está conectada",
     "playAs": "Juega como",
     "sides": {
       "White": "Blancas",
       "Black": "Negras",
       "Random": "Aleatorio"
     },
-    "coachCommentary": "Comentario del entrenador",
-    "notConnected": "No conectado",
-    "ladder": "Cuenta en la escalera",
-    "unrated": "Sin clasificación",
     "installStockfish": "Instala Stockfish para comenzar una partida.",
     "designPreview": "Este bot es una vista previa de diseño. Elige un personaje o Stockfish 18 para jugar.",
     "start": "Comenzar partida",
     "previewOnly": "Vista previa solamente",
-    "startSummary": "∞ · sin libro · {{side}}",
     "chooseStockfish": "Elegir Stockfish 18",
     "coachOnNote": "Rooky te da pistas, te avisa antes de un error y te deja deshacer jugadas. Las partidas de práctica no dan estrellas.",
     "strengthByPhase": "Fuerza",
@@ -536,7 +512,6 @@
       "move": "de {{from}} a {{to}}"
     },
     "panel": {
-      "plays": "Juega",
       "yourLevel": "Tu nivel",
       "vsYou": "{{diff}} frente a ti",
       "wearing": "Disfrazado para {{title}}",
@@ -560,11 +535,9 @@
     "takeBack": "Deshacer",
     "home": "Inicio",
     "pickBot": "Elige un bot",
-    "you": "Tú · {{rating}}",
     "search": "Buscar bots",
     "collections": "Colecciones",
     "all": "Todos",
-    "event": "Evento",
     "left": "Quedan {{days}} d {{hours}} h",
     "eventGoal_one": "Gánale a {{count}} para ganar el escudo.",
     "eventGoal_other": "Gánales a {{count}} para ganar el escudo.",
@@ -575,11 +548,20 @@
       "easy": "Más fáciles"
     },
     "beaten": "Vencido",
-    "diff": {
-      "easy": "Fácil",
-      "fair": "Parejo",
-      "hard": "Difícil",
-      "boss": "Jefe"
+    "hints": "Practica con pistas",
+    "group": {
+      "fair": "Tu nivel",
+      "hard": "Más difíciles",
+      "easy": "Más fáciles",
+      "boss": "Jefes"
+    },
+    "next": {
+      "start": "Un calentamiento suave",
+      "story": "Según tu reto de Historia",
+      "rating": "Cerca de tu puntuación",
+      "win": "Un pasito más arriba",
+      "draw": "Una partida pareja",
+      "loss": "Un nuevo comienzo"
     }
   },
   "chess960": "Ajedrez960"

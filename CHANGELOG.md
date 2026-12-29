@@ -17,6 +17,11 @@ the GitHub release's notes.
 - **Learn from your mistakes fits on one screen.** It works like the puzzles: the board, what Rooky says and the
   next button stay in view. Each mistake shows its grade, why the move went wrong and the rule to take from it,
   and a wrong try shows what answers it. When you are done you can go through the inaccuracies too.
+- **Picking a bot on a phone is quicker.** Everyone shows as a face with a first name and a rating, by how hard they
+  are for you, so you see twelve at once instead of four. Tap one and its whole card fits the screen: who it is,
+  your color and Start. Countries, events and legends open in the same list.
+- **A bot's card is shorter.** Start stays in view on a computer too, and what you rarely change sits under More
+  options. The choices for a clock, an opening book and the ladder are gone, because they did nothing.
 
 ### Fixed
 

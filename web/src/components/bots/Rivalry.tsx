@@ -22,12 +22,11 @@ export function Rivalry({ id, brief = false }: { id: string; brief?: boolean }) 
   </div>;
 }
 
-export function RivalOptions({ id, mode, stars, onChange }: {
-  id: string; mode: RivalMode; stars: number; onChange: (mode: RivalMode) => void;
+export function RivalOptions({ mode, stars, onChange }: {
+  mode: RivalMode; stars: number; onChange: (mode: RivalMode) => void;
 }) {
   const { t } = useTranslation('play');
   return <div className="rival-options">
-    <Rivalry id={id} />
     <label>
       <span>{t('rivalry.mode')}</span>
       <select value={mode} onChange={event => onChange(event.target.value as RivalMode)}>

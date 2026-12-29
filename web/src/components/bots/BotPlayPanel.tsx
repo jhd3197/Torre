@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { botPicture, coachRating, isPlayable, type Bot } from '../../data/bots';
 import { legendVenue } from '../../data/legends';
-import type { BotCollection } from '../../data/collections';
+import { VENEZUELA_FLAG, moveOf, type BotCollection } from '../../data/collections';
 import { api } from '../../lib/api';
 import { START_FEN } from '../../lib/format';
 import { botGamesPath } from '../../lib/routes';
@@ -18,13 +18,13 @@ import type { MasterInfo } from '../../types';
 import { people } from '../immersive/views';
 import { Stars } from '../Reward';
 import { Segments } from '../Segments';
-import { RivalOptions } from './Rivalry';
+import { Rivalry, RivalOptions } from './Rivalry';
 import { adaptiveRating, meetings, requiredStars, type RivalMode } from '../../lib/rivalry';
 import { daysUntil } from './EventClock';
+import { Flag } from './Flag';
 import { sanText } from '../../lib/notation';
 
 type Side = 'White' | 'Black' | 'Random';
-const BOOK_OPTIONS = ['none', 'repertoire', 'drill'] as const;
 const STYLE_NAMES = ['aggression', 'accuracy', 'endgame'] as const;
 
 function Pill({ active, onClick, children, disabled, title }: { active: boolean; onClick?: () => void; children: ReactNode; disabled?: boolean; title?: string }) {
@@ -45,11 +45,9 @@ interface PanelProps {
   target: number;
   level: number;
   onLevel: (level: number) => void;
-  /** A Venezuelan abroad: where they came from and where they live now. */
-  move?: ReactNode;
 }
 
-export function BotPlayPanel({ bot, suggested, collection, lock, target, level, onLevel, move }: PanelProps) {
+export function BotPlayPanel({ bot, suggested, collection, lock, target, level, onLevel }: PanelProps) {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
   const { archive, engineAvailable } = useGameData();
@@ -79,6 +77,8 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
     : bot.avatar || playableBot ? bot.kind : t('lobby.kindDesignPreview', { kind: bot.kind.split(' · ')[0] });
   const diff = rating && bot.elo > 0 && bot.id !== 'sf18' ? elo - rating : null;
   const season = collection?.kind === 'season' ? collection : undefined;
+  // A Venezuelan who moved to this country.
+  const move = collection?.movedHere?.includes(bot.id) ? moveOf(bot) : null;
   const month = (time: number) => new Date(time).toLocaleDateString(i18n.language, { month: 'long', year: 'numeric' });
 
   function start() {
@@ -108,21 +108,26 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
         {venue && <img className="bot-stage-venue" src={venue} alt="" />}
         <img src={botPicture(bot)} alt={bot.name} />
       </span>
-      <div className="bot-panel-title">
-        <strong>{bot.name}</strong>
-        <span className="bot-detail-rating">{bot.id === 'sf18' ? `L${level}` : elo}</span>
-      </div>
-      {bot.outfit && season && <span className="bot-outfit">{bot.regular ? t('bots.panel.playedBy', { name: bot.regular }) : t('bots.panel.wearing', { title: season.title })}</span>}
-      {move && <p className="bot-move">{move}</p>}
-      {bot.hello && <p className="bot-hello">“{bot.hello}”</p>}
-      {/* With the move above, "chef · Valencia to Madrid" only needs "chef". */}
-      <div className="bot-panel-row"><span>{t('bots.panel.plays')}</span><b>{move ? kind.split(' · ')[0] : kind}</b></div>
-      {playableBot && !bot.coach && (
-        <div className="bot-panel-row bot-best">
-          <span>{t('lobby.yourBest')}</span><Stars count={stars} size={18} label={t('lobby.bestStars', { count: stars })} />
-          {diff !== null && <b className={diff > 150 ? 'above' : diff < -150 ? 'below' : ''}>{diff === 0 ? t('bots.panel.yourLevel') : t('bots.panel.vsYou', { diff: `${diff > 0 ? '+' : '−'}${Math.abs(diff)}` })}</b>}
+      <div className="bot-panel-who">
+        <div className="bot-panel-title">
+          <strong>{bot.name}</strong>
+          <span className="bot-detail-rating">{bot.id === 'sf18' ? `L${level}` : elo}</span>
         </div>
-      )}
+        {/* With a move below, "chef · Valencia to Madrid" only needs "chef". */}
+        <p className="bot-panel-kind">{move ? kind.split(' · ')[0] : kind}</p>
+        {bot.outfit && season && <span className="bot-outfit">{bot.regular ? t('bots.panel.playedBy', { name: bot.regular }) : t('bots.panel.wearing', { title: season.title })}</span>}
+        {move && <p className="bot-move">
+          <span><Flag code={VENEZUELA_FLAG} />{t('bots.collection.movedFrom', { from: move.from })}</span>
+          <span>{collection!.flag && <Flag code={collection!.flag} />}{t('bots.collection.movedTo', { to: move.to })}</span>
+        </p>}
+        {bot.hello && <p className="bot-hello">“{bot.hello}”</p>}
+        {playableBot && !bot.coach && (
+          <div className="bot-best">
+            <Stars count={stars} size={18} label={t('lobby.bestStars', { count: stars })} />
+            {diff !== null && <b className={diff > 150 ? 'above' : diff < -150 ? 'below' : ''}>{diff === 0 ? t('bots.panel.yourLevel') : t('bots.panel.vsYou', { diff: `${diff > 0 ? '+' : '−'}${Math.abs(diff)}` })}</b>}
+          </div>
+        )}
+      </div>
       {lock ? (
         <div className="bot-locked">
           <strong>{lock === 'soon'
@@ -148,10 +153,9 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
               </label>
             ) : <p className="bot-option-note">{t('suggest.stockfish')} <Link className="text-button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }}>{t('suggest.coach')}</Link></p>}
           </>}
-          <div className="bot-panel-row"><span>{t('lobby.timeControl')}</span><b>{t('lobby.untimed')}</b></div>
           <label className="bot-field-label">{t('lobby.playAs')}</label>
           <Segments>{(['White', 'Black', 'Random'] as Side[]).map(side => <Pill key={side} active={color === side} onClick={() => setColor(side)}>{t(`lobby.sides.${side}`)}</Pill>)}</Segments>
-          {rival && <RivalOptions id={bot.id} mode={mode} stars={stars} onChange={value => setChoice({ id: bot.id, mode: value })} />}
+          {rival && <Rivalry id={bot.id} />}
           {bot.coach && <p className="bot-option-note">{t('lobby.coachOnNote')}</p>}
           {!playable && <p className="bot-preview-note">{isHosted() ? t('game.engineUnavailable') : playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
           {unfinished && unfinished.moves.length > 0 && <div className="bot-option-note">
@@ -159,22 +163,17 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
           </div>}
           <button type="button" className="bots-button solid bot-start" disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</button>
           {!playableBot && <button type="button" className="bot-stockfish-link" onClick={() => navigate('/play/bots/engines?bot=sf18')}>{t('lobby.chooseStockfish')}</button>}
-          {playableBot && <Link className="bot-games-link" to={botGamesPath(bot.id)}>{t('lobby.history', { name: bot.name })}</Link>}
           <details className="bot-more">
             <summary>{t('bots.panel.more')}</summary>
             <p className="bot-desc">{bot.desc}</p>
-            {bot.id === 'sf18'
-              ? <div className="bot-engine-available"><i />{engineAvailable ? (isHosted() ? bot.name : t('lobby.stockfishInstalled')) : t('lobby.stockfishUnavailable')}</div>
+            {bot.id === 'sf18' ? null
               : bot.master ? <LegendRecord master={bot.master} />
               : bot.style.map((value, index) => (
                 <div className="bot-style" key={index}><span>{t(`lobby.styles.${STYLE_NAMES[index]}`)}</span>
                   <i><b className={`style-${index}`} style={{ width: `${value}%` }} /></i><small>{value}%</small></div>
               ))}
-            <p className="bot-data-note">{bot.id === 'sf18' ? t('lobby.notes.engine') : bot.master ? t('legend.note', { name: bot.name, elo: bot.elo }) : bot.avatar ? t(elo < 1150 ? 'lobby.notes.characterSlips' : 'lobby.notes.character', { elo }) : playableBot ? t('lobby.notes.engine') : t('lobby.notes.preview')}</p>
-            <label className="bot-field-label">{t('lobby.opening')}</label>
-            <Segments>{BOOK_OPTIONS.map((option, index) => (
-              <Pill key={option} active={index === 0} disabled={index > 0} title={index ? t('lobby.openingNotConnected') : undefined}>{t(`lobby.openings.${option}`)}</Pill>
-            ))}</Segments>
+            {bot.master && <p className="bot-data-note">{t('legend.note', { name: bot.name, elo: bot.elo })}</p>}
+            {rival && <RivalOptions mode={mode} stars={stars} onChange={value => setChoice({ id: bot.id, mode: value })} />}
             {phaseable && mode !== 'adaptive' && <>
               <label className="bot-field-label">{t('lobby.strengthByPhase')}</label>
               <Segments>
@@ -193,7 +192,7 @@ export function BotPlayPanel({ bot, suggested, collection, lock, target, level, 
                 <p className="bot-option-note">{t('lobby.perPhaseNote')}</p>
               </div>}
             </>}
-            <div className="bot-option-unavailable"><span>{t('lobby.ladder')}</span><span>{t('lobby.unrated')}</span></div>
+            {playableBot && <Link className="bot-games-link" to={botGamesPath(bot.id)}>{t('lobby.history', { name: bot.name })}</Link>}
           </details>
         </div>
       )}

@@ -212,7 +212,6 @@
   "finished": "Último resultado",
   "playing": "Retomar partida",
   "replace": "Uma nova partida substitui a que ficou inacabada neste aparelho.",
-  "untimed": "Sem relógio",
   "label": "Escolha um bot de xadrez",
   "title": "Bots",
   "rosterCount": "{{total}} bots · {{shown}} na lista · {{stars}} estrelas ganhas",
@@ -244,47 +243,24 @@
   "trainingNote": "O treino de bots pessoais faz parte deste design. Ainda não há um motor de treino conectado.",
   "trainingNotConnected": "Treino indisponível",
   "playStockfishInstead": "Jogar contra o Stockfish",
-  "yourBest": "Seu recorde",
-  "stockfishInstalled": "Stockfish 18 · instalado neste computador",
-  "stockfishUnavailable": "Stockfish indisponível",
   "styles": {
    "aggression": "Agressividade",
    "accuracy": "Precisão",
    "endgame": "Final"
   },
-  "notes": {
-   "engine": "Força ajustável · sem rating próprio",
-   "character": "Stockfish jogando com rating {{elo}}",
-   "characterSlips": "Nível {{elo}}. Bots iniciantes procuram lances simples e podem deixar passar ameaças.",
-   "preview": "Estilo e rating ilustrativos · ainda sem treino"
-  },
   "gameSetup": "Opções da partida",
   "engineStrength": "Força do motor",
   "level": "Nível {{level}}",
-  "timeControl": "Ritmo de jogo",
-  "timedNotConnected": "Partidas com relógio ainda não estão disponíveis",
-  "opening": "Abertura",
-  "openings": {
-   "none": "Sem livro",
-   "repertoire": "Repertório",
-   "drill": "Treinar uma linha"
-  },
-  "openingNotConnected": "A escolha da abertura ainda não está disponível",
   "playAs": "Jogar de",
   "sides": {
    "White": "Brancas",
    "Black": "Pretas",
    "Random": "Sorteio"
   },
-  "coachCommentary": "Comentários do treinador",
-  "notConnected": "Indisponível",
-  "ladder": "Conta para a classificação",
-  "unrated": "Sem rating",
   "installStockfish": "Instale o Stockfish para começar uma partida.",
   "designPreview": "Este bot é só uma prévia. Escolha um personagem ou o Stockfish 18 para jogar.",
   "start": "Começar partida",
   "previewOnly": "Só prévia",
-  "startSummary": "∞ · sem livro · {{side}}",
   "chooseStockfish": "Escolher o Stockfish 18",
   "coachOnNote": "O Rooky dá dicas, avisa antes de um erro e deixa você voltar lances. Partidas de treino não dão estrelas.",
   "strengthByPhase": "Força",
@@ -536,7 +512,6 @@
    "move": "de {{from}} para {{to}}"
   },
   "panel": {
-   "plays": "Perfil",
    "yourLevel": "Seu nível",
    "vsYou": "{{diff}} vs. você",
    "wearing": "Com fantasia do evento {{title}}",
@@ -560,11 +535,9 @@
   "takeBack": "Desfazer",
   "home": "Início",
   "pickBot": "Escolha um bot",
-  "you": "Você · {{rating}}",
   "search": "Buscar bots",
   "collections": "Coleções",
   "all": "Todos",
-  "event": "Evento",
   "left": "Restam {{days}}d {{hours}}h",
   "eventGoal_one": "Vença {{count}} deles para ganhar o brasão.",
   "eventGoal_other": "Vença {{count}} deles para ganhar o brasão.",
@@ -575,11 +548,20 @@
    "easy": "Mais fáceis"
   },
   "beaten": "Vencido",
-  "diff": {
-   "easy": "Fácil",
-   "fair": "Parelho",
-   "hard": "Difícil",
-   "boss": "Chefe"
+  "hints": "Pratique com dicas",
+  "group": {
+   "fair": "Seu nível",
+   "hard": "Mais difíceis",
+   "easy": "Mais fáceis",
+   "boss": "Chefes"
+  },
+  "next": {
+   "start": "Um aquecimento leve",
+   "story": "Pelo seu nível na História",
+   "rating": "Perto do seu rating",
+   "win": "Um passinho acima",
+   "draw": "Um jogo parelho",
+   "loss": "Um novo começo"
   }
  },
  "chess960": "Xadrez960"

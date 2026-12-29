@@ -212,7 +212,6 @@
     "finished": "Last result",
     "playing": "Resume game",
     "replace": "Starting a new game replaces the unfinished game on this device.",
-    "untimed": "No clock",
     "label": "Choose a chess bot",
     "title": "Bots",
     "rosterCount": "{{total}} bots · {{shown}} shown · {{stars}} stars earned",
@@ -244,47 +243,24 @@
     "trainingNote": "Personal bot training is part of this design. A training engine has not been connected yet.",
     "trainingNotConnected": "Training not connected",
     "playStockfishInstead": "Play Stockfish instead",
-    "yourBest": "Your best",
-    "stockfishInstalled": "Stockfish 18 · installed locally",
-    "stockfishUnavailable": "Stockfish unavailable",
     "styles": {
       "aggression": "Aggression",
       "accuracy": "Accuracy",
       "endgame": "Endgame"
     },
-    "notes": {
-      "engine": "Adjustable strength · no rated record",
-      "character": "Stockfish playing at {{elo}}",
-      "characterSlips": "Level {{elo}}. Beginner bots look for simple moves and can miss threats.",
-      "preview": "Illustrative style and rating · not trained yet"
-    },
     "gameSetup": "Game setup",
     "engineStrength": "Engine strength",
     "level": "Level {{level}}",
-    "timeControl": "Time control",
-    "timedNotConnected": "Timed games are not connected yet",
-    "opening": "Opening",
-    "openings": {
-      "none": "No book",
-      "repertoire": "Repertoire",
-      "drill": "Drill a line"
-    },
-    "openingNotConnected": "Opening setup is not connected yet",
     "playAs": "Play as",
     "sides": {
       "White": "White",
       "Black": "Black",
       "Random": "Random"
     },
-    "coachCommentary": "Coach commentary",
-    "notConnected": "Not connected",
-    "ladder": "Counts on the ladder",
-    "unrated": "Unrated",
     "installStockfish": "Install Stockfish to start a game.",
     "designPreview": "This bot is a design preview. Choose a character or Stockfish 18 to play.",
     "start": "Start game",
     "previewOnly": "Preview only",
-    "startSummary": "∞ · no book · {{side}}",
     "chooseStockfish": "Choose Stockfish 18",
     "coachOnNote": "Rooky offers hints, warns you before mistakes and lets you take moves back. Practice games earn no stars.",
     "strengthByPhase": "Strength",
@@ -536,7 +512,6 @@
       "move": "{{from}} to {{to}}"
     },
     "panel": {
-      "plays": "Plays",
       "yourLevel": "Your level",
       "vsYou": "{{diff}} vs you",
       "wearing": "In costume for {{title}}",
@@ -560,11 +535,9 @@
     "takeBack": "Undo",
     "home": "Home",
     "pickBot": "Pick a bot",
-    "you": "You · {{rating}}",
     "search": "Search bots",
     "collections": "Collections",
     "all": "All",
-    "event": "Event",
     "left": "{{days}}d {{hours}}h left",
     "eventGoal_one": "Beat {{count}} of them to earn the crest.",
     "eventGoal_other": "Beat {{count}} of them to earn the crest.",
@@ -575,11 +548,20 @@
       "easy": "Easiest"
     },
     "beaten": "Beaten",
-    "diff": {
-      "easy": "Easy",
-      "fair": "Fair",
-      "hard": "Hard",
-      "boss": "Boss"
+    "hints": "Practice with hints",
+    "group": {
+      "fair": "Your level",
+      "hard": "Harder",
+      "easy": "Easier",
+      "boss": "Bosses"
+    },
+    "next": {
+      "start": "A gentle warm-up",
+      "story": "From your Story level",
+      "rating": "Near your rating",
+      "win": "A small step up",
+      "draw": "An even match",
+      "loss": "A fresh start"
     }
   },
   "chess960": "Chess960"

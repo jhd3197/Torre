@@ -77,8 +77,8 @@ test('on phones a Stockfish loss leads to a gentle match or coached practice in 
     rated: [], form: [], counts: { win: 0, draw: 0, loss: 1 }, bot_form: [{ result: 'loss', elo: null }],
   } }));
   renderAt('/play/bots');
-  expect(await screen.findByText(/Try a fresh start/)).toBeVisible();
-  fireEvent.click(screen.getByText('Practice with Rooky'));
+  expect(await screen.findByText('A fresh start')).toBeVisible();
+  fireEvent.click(screen.getByText('Practice with hints'));
   expect(await screen.findByText(/Rooky offers hints/)).toBeVisible();
   fireEvent.click(screen.getByText('Start game', { selector: 'button' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 350 }));

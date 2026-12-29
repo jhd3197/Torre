@@ -1,5 +1,6 @@
 // /play/bots/:collection — one collection: its hero (an event's countdown and crest, a country's flag),
 // its bots to sort and pick from, and the play panel. ?bot= picks a bot; ?train=1 opens training.
+// A phone has the lobby itself, opened on the collection.
 import { isHosted } from '../lib/studio';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -8,10 +9,12 @@ import { botPicture, coachRating, type Bot } from '../data/bots';
 import { VENEZUELA_FLAG, keptCount, lockOf, moveOf, type BotCollection, type CollectionKind } from '../data/collections';
 import { BotPlayPanel, BotTraining, starsKey } from '../components/bots/BotPlayPanel';
 import { BotTile, Flag } from '../components/bots/BotTile';
+import { PhoneLobby } from '../components/bots/PhoneLobby';
 import { EventClock, daysUntil } from '../components/bots/EventClock';
 import { LegendHall } from '../components/LegendHall';
 import { Segments } from '../components/Segments';
 import { useBotCollections } from '../hooks/useBotCollections';
+import { usePhone } from '../hooks/usePhone';
 import { isKept, loadEvents } from '../lib/events';
 import { loadStars } from '../lib/stars';
 import { collectionPath } from './BotsHomePage';
@@ -26,7 +29,9 @@ export function BotCollectionPage() {
   const navigate = useNavigate();
   const { state, key } = useLocation();
   const [params, setParams] = useSearchParams();
-  const { collections, suggestion: { target }, masters } = useBotCollections();
+  const lobby = useBotCollections();
+  const { collections, suggestion: { target }, masters } = lobby;
+  const phone = usePhone();
   const [sort, setSort] = useState<Sort>('easy');
   const [hideBeaten, setHideBeaten] = useState(false);
   const [level, setLevel] = useState(1);
@@ -61,6 +66,7 @@ export function BotCollectionPage() {
   const shown = hideBeaten ? list.filter(bot => !isBeaten(bot)) : list;
   const training = collection.id === 'yours' && !isHosted() && params.get('train') === '1';
   const wanted = params.get('bot');
+  if (phone && !training) return <PhoneLobby key={key} {...lobby} open={{ collection: collection.id, bot: wanted }} />;
   const selected = list.find(bot => bot.id === wanted)
     ?? list.filter(bot => !lockFor(bot) && !bot.coach).sort((a, b) => Math.abs(ratingOf(a) - target) - Math.abs(ratingOf(b) - target))[0] ?? list[0];
   const choose = (bot: Bot) => {
@@ -89,13 +95,6 @@ export function BotCollectionPage() {
     const move = moveOf(bot);
     return <><Flag code={VENEZUELA_FLAG} />{move ? t('bots.collection.from', { from: move.from }) : t('bots.collection.venezuelan')}</>;
   }
-  const moveLine = (bot: Bot) => {
-    const move = movedHere(bot) && moveOf(bot);
-    return move ? <>
-      <span><Flag code={VENEZUELA_FLAG} />{t('bots.collection.movedFrom', { from: move.from })}</span>
-      <span>{collection.flag && <Flag code={collection.flag} />}{t('bots.collection.movedTo', { to: move.to })}</span>
-    </> : undefined;
-  };
 
   function card(bot: Bot) {
     const lock = lockFor(bot);
@@ -169,7 +168,7 @@ export function BotCollectionPage() {
         </div>
         {training ? <BotTraining onClose={() => setParams({}, { replace: true })} />
           : selected && <BotPlayPanel key={`${collection.id}-${selected.id}`} bot={selected} collection={collection} lock={lockFor(selected)}
-            suggested={state?.suggestedBot === selected.id} target={target} level={level} onLevel={setLevel} move={moveLine(selected)} />}
+            suggested={state?.suggestedBot === selected.id} target={target} level={level} onLevel={setLevel} />}
       </div>
     </section>
   );

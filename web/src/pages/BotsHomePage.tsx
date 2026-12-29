@@ -30,7 +30,8 @@ export function BotsHomePage() {
   const { t, i18n } = useTranslation('play');
   const navigate = useNavigate();
   const location = useLocation();
-  const { collections, rating, suggestion } = useBotCollections();
+  const lobby = useBotCollections();
+  const { collections, rating, suggestion } = lobby;
   const [query, setQuery] = useState('');
   // Countries and collections show a couple of rows at first; Show more adds the next ones.
   const [countryCount, setCountryCount] = useState(COUNTRY_PAGE);
@@ -72,7 +73,7 @@ export function BotsHomePage() {
     .filter(({ bot }) => `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 36) : [];
   const date = (time: number) => new Date(time - 1).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' });
 
-  if (phone) return <PhoneLobby collections={collections} rating={rating} savedLabel={savedLabel} suggestion={suggestion} pick={ranked[0]} coach={coach} />;
+  if (phone) return <PhoneLobby {...lobby} />;
 
   function surprise() {
     const pool = people.filter(p => Math.abs(p.bot.elo - target) <= 200);
