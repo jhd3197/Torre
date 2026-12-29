@@ -32,7 +32,7 @@ export interface FocusRow extends SkillRow {
 }
 
 export interface SessionCardData {
-  slug: string; title: string; skill: string | null; steps: number; minutes: number; step: number;
+  slug: string; title: string; summary: string; skill: string | null; steps: number; minutes: number; step: number;
   completed: string | null; kinds: string[];
 }
 
@@ -205,7 +205,7 @@ function SessionCard({ session }: { session: SessionCardData | null }) {
     <section className={`rooky-session${session.completed ? ' is-done' : ''}`} aria-labelledby="rooky-session-title">
       <header><h2 id="rooky-session-title">{t('session.title')}</h2><small>{t('session.meta', { steps: session.steps, minutes: session.minutes })}</small></header>
       <strong className="rooky-session-skill">{session.title}</strong>
-      <p>{t('session.mix')}</p>
+      <p>{session.summary}</p>
       <ol className="rooky-pips" aria-label={t('session.progress', { step: done, steps: session.steps })}>
         {Array.from({ length: session.steps }, (_, i) => <li key={i} className={i < done ? 'is-on' : ''} />)}
       </ol>

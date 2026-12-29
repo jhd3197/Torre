@@ -56,6 +56,7 @@ the GitHub release's notes.
   stopped a move and explained why. Now they fit beside the whole board, in every view and with the phone sideways.
 - **The Journey and Immersive views fill short phones.** The table stood to the left there, with a dark strip beside
   it. On a tablet, whose turn it is no longer slides under the view buttons.
+- **Today's session on the Coach page says what is in it.** Before your first game it promised a slip of your own.
 
 ## 0.6.9 - 2026-12-28
 

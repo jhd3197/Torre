@@ -14,7 +14,7 @@ const HOME: CoachHomeData = {
   day: '2026-10-10',
   briefing: ["Hi, it's Rooky!", "Right now, we're working on forks.", "Your session is ready. Let's go!"],
   focus: [fork],
-  session: { slug: 'session-2026-10-10-fork', title: 'Forks', skill: 'fork', steps: 8, minutes: 8, step: 0, completed: null,
+  session: { slug: 'session-2026-10-10-fork', title: 'Forks', summary: 'Your own slip, a quick lesson and puzzles picked for you.', skill: 'fork', steps: 8, minutes: 8, step: 0, completed: null,
     kinds: ['explain', 'explain', 'play', 'play', 'play', 'play', 'play', 'explain'] },
   changes: [], graduated: [],
   skills: [{ ...fork }],

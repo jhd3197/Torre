@@ -24,7 +24,6 @@
     "resume": "Resume ({{step}}/{{steps}})",
     "again": "Play it again",
     "done": "Done for today",
-    "mix": "Your own slip, a quick lesson, and puzzles picked for you.",
     "none": "Play or import a few games and Rooky will build your first session.",
     "progress": "Step {{step}} of {{steps}}"
   },

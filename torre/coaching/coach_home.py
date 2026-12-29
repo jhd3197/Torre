@@ -75,7 +75,8 @@ def _session_card(data_dir, slug, lang):
     if not lesson:
         return None
     progress = _lesson_progress(data_dir, slug)
-    return {'slug': slug, 'title': lesson['title'], 'skill': lesson['coach'].get('skill'), 'steps': len(lesson['steps']),
+    return {'slug': slug, 'title': lesson['title'], 'summary': lesson['summary'],
+            'skill': lesson['coach'].get('skill'), 'steps': len(lesson['steps']),
             'minutes': lesson['minutes'], 'step': min(progress.get('step', 0), len(lesson['steps'])),
             'completed': progress.get('completed'), 'kinds': [s['kind'] for s in lesson['steps']]}
 

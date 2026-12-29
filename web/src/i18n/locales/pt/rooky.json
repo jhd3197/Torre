@@ -24,7 +24,6 @@
   "resume": "Retomar ({{step}}/{{steps}})",
   "again": "Fazer de novo",
   "done": "Por hoje é só",
-  "mix": "Um deslize seu, uma lição rápida e problemas escolhidos para você.",
   "none": "Jogue ou importe algumas partidas, e o Rooky monta seu primeiro treino.",
   "progress": "Etapa {{step}} de {{steps}}"
  },

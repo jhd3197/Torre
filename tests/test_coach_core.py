@@ -289,6 +289,7 @@ class HomeTests(unittest.TestCase):
             self.assertEqual(home['focus'][0]['skill'], 'mate-in-one')
             self.assertIn(lines.t('briefing.focus', skill=lines.skill('mate-in-one')), home['briefing'])
             self.assertEqual(home['session']['skill'], 'mate-in-one')
+            self.assertEqual(home['session']['summary'], lines.text('sessionSummary'))
             self.assertEqual(home['games'][0]['slug'], 'game-1')
             coach_home.act(data, {'action': 'skip', 'skill': 'mate-in-one'}, NOW)
             self.assertNotIn('mate-in-one', [f['skill'] for f in coach_home.home(data, 'en', NOW)['focus']])
@@ -296,8 +297,11 @@ class HomeTests(unittest.TestCase):
     def test_without_games_rooky_asks_for_some(self):
         with tempfile.TemporaryDirectory() as folder:
             home = coach_home.home(Path(folder), 'en', NOW)
+            lines = coach_lessons.Lines('en')
             self.assertFalse(home['hasGames'])
-            self.assertEqual(home['briefing'][-1], coach_lessons.Lines('en').t('briefing.noGames'))
+            self.assertEqual(home['briefing'][-1], lines.t('briefing.noGames'))
+            # The session cannot open with a slip of yours yet, and does not promise one.
+            self.assertEqual(home['session']['summary'], lines.text('sessionSummaryNew'))
 
 
 class ServerTests(unittest.TestCase):

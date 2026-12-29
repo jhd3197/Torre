@@ -7,6 +7,7 @@
     "findTitle": "Find the better move",
     "whyTitle": "What went wrong?",
     "sessionSummary": "Your own slip, a quick lesson and puzzles picked for you.",
+    "sessionSummaryNew": "A quick lesson and puzzles picked for you.",
     "placementTitle": "What do you already know? {{category}}",
     "placementIntro": "Here is one position from each of {{count}} {{category}} lessons you have not taken. Solve one on the first try, without a hint, and you can mark that lesson as known and skip it.",
     "placementSummary": "A quick check that lets you skip the lessons you already know."

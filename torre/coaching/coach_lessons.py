@@ -601,7 +601,7 @@ def render(data_dir, slug, lang='en', plan=None):
             cache['_intro_fen'] = board.fen()
             break
     cache['_last_fen'] = cache['_intro_fen']
-    steps, skill_of = [], {}
+    steps, skill_of, slips = [], {}, 0
     for step in plan['steps']:
         try:
             rendered = _render_step(step, plan, lines, cache)
@@ -613,6 +613,7 @@ def render(data_dir, slug, lang='en', plan=None):
         rendered['id'] = step['id']
         steps.append(rendered)
         skill_of[step['id']] = step.get('skill')
+        slips += step['type'].startswith('moment-')
     if not any(s['kind'] != 'explain' for s in steps):
         return None
     # The game's own record, so a lesson saved under a bot's code is titled with its name.
@@ -629,7 +630,8 @@ def render(data_dir, slug, lang='en', plan=None):
         orientation = 'white'
     else:
         title = lines.skill(plan['skill'], 'title')
-        summary = lines.text('sessionSummary')
+        # Without a game of yours yet, there is no slip to show.
+        summary = lines.text('sessionSummary' if slips else 'sessionSummaryNew')
         orientation = 'white'
     raw = {'version': 1, 'title': title, 'summary': summary, 'category': 'tactics', 'level': 'beginner',
            'minutes': max(2, len(steps)), 'orientation': orientation, 'steps': steps}

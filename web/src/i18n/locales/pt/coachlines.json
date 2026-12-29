@@ -7,6 +7,7 @@
   "findTitle": "Encontre um lance melhor",
   "whyTitle": "O que deu errado?",
   "sessionSummary": "Um deslize seu, uma lição rápida e problemas escolhidos para você.",
+  "sessionSummaryNew": "Uma lição rápida e problemas escolhidos para você.",
   "placementTitle": "O que você já sabe? {{category}}",
   "placementIntro": "Aqui está uma posição de cada uma das {{count}} lições que você ainda não fez ({{category}}). Resolva de primeira, sem dica, e você pode marcar aquela lição como conhecida e pular.",
   "placementSummary": "Um teste rápido para você pular as lições que já sabe."

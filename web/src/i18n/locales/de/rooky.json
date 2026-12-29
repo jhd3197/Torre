@@ -24,7 +24,6 @@
   "resume": "Fortsetzen ({{step}}/{{steps}})",
   "again": "Noch mal spielen",
   "done": "Für heute geschafft",
-  "mix": "Ein Fehler aus deiner Partie, eine kurze Lektion und Aufgaben, die zu dir passen.",
   "none": "Spiele oder importiere ein paar Partien. Dann erstellt Rooky dein erstes Training.",
   "progress": "Schritt {{step}} von {{steps}}"
  },

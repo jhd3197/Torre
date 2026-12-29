@@ -24,7 +24,6 @@
     "resume": "Continuar ({{step}}/{{steps}})",
     "again": "Repetirla",
     "done": "Hecho por hoy",
-    "mix": "Un error tuyo, una lección rápida y problemas elegidos para ti.",
     "none": "Juega o importa algunas partidas y Rooky preparará tu primera sesión.",
     "progress": "Paso {{step}} de {{steps}}"
   },

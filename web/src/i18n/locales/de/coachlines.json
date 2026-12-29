@@ -7,6 +7,7 @@
   "findTitle": "Finde den besseren Zug",
   "whyTitle": "Was lief schief?",
   "sessionSummary": "Ein Fehler aus deiner Partie, eine kurze Lektion und passende Aufgaben für dich.",
+  "sessionSummaryNew": "Eine kurze Lektion und passende Aufgaben für dich.",
   "placementTitle": "Was kannst du schon? {{category}}",
   "placementIntro": "Du siehst je eine Stellung aus {{count}} noch offenen Lektionen zum Thema „{{category}}“. Löst du eine Aufgabe auf Anhieb und ohne Tipp, kannst du die Lektion als bekannt markieren und überspringen.",
   "placementSummary": "Mit diesem kurzen Test kannst du Lektionen überspringen, die du schon beherrschst."
