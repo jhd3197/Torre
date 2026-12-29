@@ -194,6 +194,13 @@
     "anotherOpponent": "Anderer Gegner",
     "eventKept": "{{name}} aus „{{title}}“ gehört jetzt dir. Für das Wappen hast du {{count}} von {{need}} gesammelt.",
     "eventCrest": "Du hast das Wappen „{{title}}“ verdient!",
+    "moveGrade": "Zug {{move}} · {{grade}}",
+    "star": {
+      "last": "{{moves}} Züge",
+      "quick": "Schnelles Ende",
+      "avoid": "Nicht verlieren",
+      "win": "Gewinnen"
+    },
     "goals": {
       "last": "Halte {{moves}} Züge durch oder vermeide eine Niederlage",
       "avoid": "Vermeide eine Niederlage",
@@ -391,8 +398,6 @@
     "phase": "Phase",
     "you": "Du",
     "setTo": "Bot eingestellt auf",
-    "rating": "Deine Spielstärke lag bei etwa {{you}}, die von {{name}} bei etwa {{bot}}.",
-    "ratingNote": "Schätzung allein aus dieser Partie, auf 50 gerundet.",
     "accuracyTip": "{{percent}} % Genauigkeit",
     "tooFew": "Zu wenige Züge für eine Bewertung",
     "slipCount": {

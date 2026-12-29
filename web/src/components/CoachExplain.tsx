@@ -66,7 +66,7 @@ export function GameReview({ id }: { id: string | number }) {
         <p>{answer.summary}</p>
         {answer.lesson && <p><strong>{t('review.lesson')}</strong> {answer.lesson}</p>}
       </> : busy ? <p role="status">{t('review.thinking')}</p>
-        : <button type="button" className="text-button" onClick={ask}>{t('review.ask')}</button>}
+        : <button type="button" className="button" onClick={ask}>{t('review.ask')}</button>}
       {error && <p role="alert">{t('error', { error })}</p>}
     </div>
   );

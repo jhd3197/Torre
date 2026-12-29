@@ -196,23 +196,49 @@ test('a draw gets two upright kings and one relieved coach', async () => {
   renderAt('/play');
   await screen.findByRole('heading', { name: 'A draw. Well held.' });
   expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/badges/endgame-color.webp');
-  expect(document.querySelectorAll('.result-card img[src="art/mascot/relieved.webp"]')).toHaveLength(1);
+  await waitFor(() => expect(document.querySelectorAll('.result-card img[src="art/mascot/relieved.webp"]')).toHaveLength(1));
   expect(screen.getByText(/Stalemate: the side/)).toBeInTheDocument();
 });
 
-test.each(['white', 'black'] as const)('mate shows the final position and checked king from the %s side', async playerColor => {
+const MATED = ['f2f3', 'e7e5', 'g2g4', 'd8h4'].map((uci, i) => ({ uci, san: ['f3', 'e5', 'g4', 'Qh4#'][i] }));
+const serveMate = () => {
   const server = serveMoves();
-  const moves = ['f2f3', 'e7e5', 'g2g4', 'd8h4'].map((uci, i) => ({ uci, san: ['f3', 'e5', 'g4', 'Qh4#'][i] }));
-  server.on('api/position', () => ({ ...boardAfter(moves.map(m => m.uci), []),
+  server.on('api/position', () => ({ ...boardAfter(MATED.map(m => m.uci), []),
     fen: 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3', result: '0-1', termination: 'checkmate', check: 'e1' }));
-  savePlay({ initialFen: START, moves, playerColor, level: 4, result: '0-1' });
+  return server;
+};
+
+test.each(['white', 'black'] as const)('mate names the last move without drawing the board again, from the %s side', async playerColor => {
+  serveMate();
+  savePlay({ initialFen: START, moves: MATED, playerColor, level: 4, result: '0-1' });
   renderAt('/play');
   await screen.findByText('Checkmate · Qh4#');
-  const squares = document.querySelectorAll('.result-mate .insight-board > span');
-  expect(squares).toHaveLength(64);
-  expect(squares[playerColor === 'white' ? 60 : 3]).toHaveAttribute('data-highlight');
-  expect(squares[playerColor === 'white' ? 39 : 24].querySelector('img')).toHaveAttribute('src', 'art/pieces/staunton/bQ.webp');
-  expect(document.querySelector('.result-card img[src*="resigned"]')).toBeNull();
+  const card = screen.getByRole('dialog');
+  expect(card.querySelector('.insight-board')).toBeNull();
+  expect(card.querySelector('.result-figure')).toHaveAttribute('src', `art/pieces/${playerColor}-${playerColor === 'white' ? 'king' : 'winner'}.webp`);
+});
+
+test('beside the board the result takes the panel, and the page under it stays usable', async () => {
+  serveMate();
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 921px)', addEventListener() {}, removeEventListener() {} }));
+  // jsdom has neither way of opening a dialog.
+  const opened = (how: string) => vi.fn(function (this: HTMLDialogElement) { this.setAttribute('open', how); });
+  const ways = { show: opened('here'), showModal: opened('over the page') };
+  Object.assign(HTMLDialogElement.prototype, ways);
+  try {
+    savePlay({ initialFen: START, moves: MATED, playerColor: 'black', level: 4, result: '0-1' });
+    renderAt('/play');
+    await screen.findByText('Checkmate · Qh4#');
+    expect(screen.getByRole('dialog').parentElement).toHaveClass('analysis-panel');
+    expect(ways.show).toHaveBeenCalledOnce();
+    expect(ways.showModal).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByRole('button', { name: 'See result' })).toBeInTheDocument();
+  } finally {
+    for (const way of Object.keys(ways)) Reflect.deleteProperty(HTMLDialogElement.prototype, way);
+    vi.unstubAllGlobals();
+  }
 });
 
 test('a won game awards three stars once and keeps the best per bot', async () => {
@@ -347,14 +373,19 @@ test('the result shows how the game was played, phase by phase, and the bot keep
   server.on('api/played/report', () => ({
     phases: { opening: { you: row(91, 'best'), bot: row(64, 'inaccuracy') }, middlegame: { you: null, bot: null }, endgame: { you: null, bot: null } },
     overall: { you: row(91, 'best'), bot: row(64, 'inaccuracy') }, slips: [{ ply: 4, san: 'Nc6', phase: 'opening', class: null }], luckySlips: 1,
-    ratings: { opening: [1180] }, rating: { you: 1700, bot: 1150 },
+    ratings: { opening: [1180] }, rating: { you: 1700, bot: 1150 }, grades: { you: { best: 3, blunder: 1, good: 6 }, bot: { best: 1 } },
+    evals: [...Array(12).fill([20, null]), ...Array(12).fill([600, null])],
   }));
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'white', level: 4,
     result: '1-0', resigned: true, botId: 'marcus-moss', elo: 1180, botNotes: [{ ply: 2, slip: true, elo: 1180, phase: 'opening' }] });
   renderAt('/play');
   expect(await screen.findByRole('heading', { name: 'How the game was played' })).toBeInTheDocument();
   expect(screen.getByTitle('91% accuracy')).toHaveTextContent('Best');
-  expect(screen.getByText('You played like ~1700, Marcus Moss like ~1150.')).toBeInTheDocument();
+  expect([...document.querySelectorAll('.versus-side')].map(side => side.textContent)).toEqual([
+    'YouPlayed like1700Elo91% accuracy', 'Marcus MossPlayed like1150Elo64% accuracy']);
+  // The story of the game in a line, and only the moves that tell it.
+  expect(document.querySelector('.result-coach')).toHaveTextContent(/blunder settled it|big mistake decided/);
+  expect([...document.querySelectorAll('.move-tally li')].map(li => li.textContent)).toEqual(['3Best', '1Blunder']);
   expect(screen.getByText(/played every move at 1180/)).toBeInTheDocument();
   expect(screen.getByText(/happened to be a good move: luck, not a stronger bot/)).toBeInTheDocument();
   expect(server.calls.find(c => c.path === 'api/played/report')?.body).toMatchObject({

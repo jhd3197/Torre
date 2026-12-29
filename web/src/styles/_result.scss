@@ -1,0 +1,474 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// How a game went: the card after a game, and the pieces it shares with the top of its review
+// (ReviewSummary.tsx).
+
+// Won, drawn or lost, said by the same colour everywhere.
+.result-band,
+.result-banner {
+  background: $sage-700;
+  color: $white;
+  &.result-won { background: $pine-leaf; }
+  &.result-drew { background: $wheat-700; }
+  &.result-lost { background: $sage-800; }
+}
+
+// Both players' strength, side by side.
+.versus {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1.5px solid $lobby-line;
+  border-radius: 16px;
+  background: $white;
+}
+.versus-side {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 14px;
+  color: $lobby-muted;
+  font: 700 #{$fs-sm}/1.3 $font-sans;
+  & + & { border-left: 1.5px solid $lobby-line; }
+  &.yours { background: $lobby-selected; color: $sage-700; }
+  b {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    color: $lobby-ink;
+    font: 900 #{$fs-6xl}/1.05 $font-sans;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.5px;
+  }
+  small {
+    color: $lobby-muted;
+    font: 800 #{$fs-md} $font-sans;
+    letter-spacing: 0;
+  }
+}
+.versus-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: $lobby-ink;
+  font: 800 #{$fs-base}/1.2 $font-sans;
+  img {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+// The numbers' places while the engine is still at it.
+.versus-wait {
+  display: inline-block;
+  width: 84px;
+  height: 0.9em;
+  border-radius: 8px;
+  background: $lobby-track;
+  .versus-accuracy & { width: 64px; height: 12px; }
+  @include motion-ok { animation: versus-wait 1.1s ease-in-out infinite alternate; }
+}
+@keyframes versus-wait {
+  to { opacity: 0.45; }
+}
+
+// Your moves by grade, one coin each.
+.move-tally {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 14px;
+  background: $white;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $lobby-ink;
+    font: 800 #{$fs-base} $font-sans;
+    font-variant-numeric: tabular-nums;
+  }
+  img { display: block; }
+}
+
+// One move worth another look.
+.key-moment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 14px;
+  background: $white;
+  color: $lobby-ink;
+  font-family: $font-sans;
+  text-align: left;
+  cursor: pointer;
+  &:is(:hover, [aria-current="step"]) {
+    border-color: $lobby-hover-line;
+    background: $neutral-50;
+  }
+  img { flex: none; }
+  span { display: grid; gap: 1px; min-width: 0; }
+  strong { font: 900 #{$fs-base}/1.25 $font-sans; }
+  small { color: $sage-600; font-size: $fs-sm; }
+}
+
+// ---- the card after a game ----
+#result-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: var(--cream);
+  &[open] { display: flex; }
+
+  // On a phone it stands on the bottom edge, as wide as the screen.
+  @include down(md) {
+    width: 100%;
+    height: min(95dvh, 800px); // steady while the numbers come in
+    max-height: none;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    @include motion-ok { animation: result-rise 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  }
+}
+@keyframes result-rise {
+  from { transform: translateY(45%); opacity: 0.4; }
+}
+// Beside the board it takes the panel's place, and the finished position stays in view.
+.analysis-panel:has(> #result-dialog[open]) {
+  contain: size;
+  overflow: hidden;
+  > :not(#result-dialog) { display: none; }
+  > #result-dialog {
+    position: static;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: inherit;
+    box-shadow: none;
+  }
+}
+.result-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  outline: none; // it takes the focus when it opens, so the first key press closes nothing
+  &[data-story-boss] {
+    background: $lesson-field;
+    .result-story {
+      border-color: $rail-ring;
+      background: $sunlight;
+      color: $pine-deep;
+      @include press(3px, $rail-ring);
+      &:hover { background: $lesson-quiz-bg; }
+    }
+  }
+}
+.result-band {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 18px;
+  > div { flex: 1; min-width: 0; }
+  h2 {
+    margin: 0;
+    font: 900 #{$fs-3xl}/1.15 $font-sans;
+    letter-spacing: -0.4px;
+    text-wrap: balance;
+  }
+  p {
+    margin: 2px 0 0;
+    color: $sage-50;
+    font: 700 #{$fs-md}/1.3 $font-sans;
+  }
+}
+.result-figure {
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba($black, 0.28));
+  animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.result-close {
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: $white;
+  font-size: $fs-3xl;
+  &:hover { background: rgba($white, 0.16); }
+}
+.result-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  > * { flex: none; }
+}
+// Each star above its own goal.
+.result-stars {
+  .stars, .result-goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 8px;
+    justify-items: center;
+  }
+  .result-goals {
+    margin: 4px 0 0;
+    padding: 0;
+    color: $lobby-muted;
+    font: 700 #{$fs-sm}/1.25 $font-sans;
+    list-style: none;
+    text-align: center;
+  }
+  .earned { color: $lobby-ink; font-weight: 800; }
+}
+.result-news {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  &:empty { display: none; }
+}
+.result-note {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: $lesson-hint-bg;
+  color: $lesson-hint-ink;
+  font: 800 #{$fs-sm}/1.3 $font-sans;
+  text-align: center;
+}
+.result-coach {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: $lobby-ink;
+  font: 700 #{$fs-base}/1.35 $font-sans;
+  text-wrap: pretty;
+  .mascot { flex: none; }
+}
+// Why the game was drawn, and practice games played with the coach.
+.result-rule,
+.result-practice {
+  margin: 0;
+  color: $sage-700;
+  font-size: $fs-md;
+  text-align: center;
+  text-wrap: pretty;
+}
+.result-awards {
+  display: grid;
+  gap: 8px;
+}
+.result-awards-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: $lobby-ink;
+  font: 800 #{$fs-md} $font-sans;
+}
+.result-award {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 14px;
+  background: $white;
+  animation: star-pop 0.5s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  strong { display: block; font-size: $fs-md; }
+  small { color: $sage-600; font-size: $fs-sm; }
+  &.tier-gold { border-color: $gold-300; background: $sage-50; }
+}
+.result-award-unlocked {
+  position: absolute;
+  top: 4px;
+  left: 40px;
+}
+.result-quote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: $lobby-ink;
+  font-size: $fs-md;
+  img {
+    flex: none;
+    border-radius: 50%;
+    background: $sand-100;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+  small {
+    display: block;
+    margin-top: 2px;
+    color: $sage-600;
+    font-size: $fs-sm;
+  }
+}
+.bot-difficulty {
+  color: $forest;
+  font: 800 #{$fs-md}/1.25 $font-sans;
+  text-align: center;
+  [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+  button {
+    min-height: 44px;
+    padding: 5px 3px;
+    border: 1.5px solid $lobby-line;
+    border-radius: 12px;
+    background: $white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    &:hover, &:focus-visible { border-color: $forest; background: $lobby-pill; }
+  }
+}
+.result-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+  .text-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $lobby-button;
+    font: 800 #{$fs-md} $font-sans;
+  }
+}
+// The ways on stay in reach while the rest scrolls.
+.result-actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid $lobby-line;
+  background: $white;
+  .button {
+    min-width: 0;
+    min-height: 46px;
+    padding-inline: 8px;
+    border-radius: 13px;
+    font-size: $fs-base;
+    white-space: normal;
+    text-align: center;
+    &.primary, &:nth-child(4) { grid-column: 1 / -1; }
+  }
+}
+
+// A narrow panel beside the board, or a short phone: everything a size smaller.
+@mixin result-compact {
+  .result-band {
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
+    h2 { font-size: $fs-2xl; }
+    p { font-size: $fs-sm; }
+  }
+  .result-figure { width: 48px; height: 48px; }
+  .result-body { gap: 9px; padding: 10px 14px; }
+  .result-body .versus-side {
+    gap: 1px;
+    padding: 8px 11px;
+    b { font-size: $fs-4xl; }
+    small { font-size: $fs-sm; }
+  }
+  .result-body .versus-name img { width: 24px; height: 24px; }
+  .result-body .versus-accuracy { font-size: $fs-xs; white-space: nowrap; }
+  .move-tally {
+    gap: 4px 8px;
+    padding: 8px 10px;
+    li { gap: 4px; font-size: $fs-md; }
+    img { width: 19px; height: 19px; }
+  }
+  .result-stars img { width: 40px; height: 40px; }
+  .result-coach { gap: 10px; font-size: $fs-md; }
+  .result-coach .mascot { width: 42px; height: 42px; }
+  .result-actions { gap: 8px; padding-top: 10px; padding-inline: 14px; }
+  .result-actions .button { min-height: 44px; font-size: $fs-md; }
+}
+@container (max-width: 340px) { @include result-compact; }
+@media (max-height: 720px) { @include result-compact; }
+
+// The details, folded: how each phase went, and what the bot was set to.
+.bot-report {
+  padding: 0 14px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 14px;
+  background: $white;
+  overflow-x: auto;
+  &[open] { padding-bottom: 14px; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin: -4px 3px 0 0;
+      border: solid $sage-600;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+  &[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+  h3 { margin: 0; font: 800 #{$fs-base} $font-sans; }
+  p {
+    margin: 10px 0 0;
+    color: $sage-600;
+    font-size: $fs-sm;
+  }
+  .button { width: 100%; margin-top: 12px; white-space: normal; }
+}
+
+@include motion-ok {
+  .result-note { animation: rival-pop 380ms 180ms both; }
+}

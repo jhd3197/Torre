@@ -1,5 +1,6 @@
-// The top of a game review's Summary tab: how the game ended, both sides' accuracy, your moves by
-// grade, and the moves worth another look, each jumping the board there.
+// How a game went, at a glance: how it ended, both players' strength side by side, your moves by
+// grade, and the moves worth another look. The result after a game and the review's Summary tab
+// show the same pieces, so the second opens where the first left off.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BadgeHelp } from './BadgeHelp';
@@ -26,32 +27,56 @@ export function ResultBanner({ outcome, result, winner, ending }: {
   );
 }
 
-/** `rating`: the game's estimated rating for that side; null when the game is too short to say,
- *  undefined when there is no estimate at all (not analysed). */
-export interface AccuracyCard { name: string; accuracy: number | null; you: boolean; rating?: number | null }
+/** One player's game. `rating`: the strength they played at, null when the game is too short to
+ *  say, undefined when there is no estimate at all (not analysed). */
+export interface Side { name: string; accuracy: number | null; you: boolean; rating?: number | null; picture?: string }
 
-export function AccuracyCards({ cards }: { cards: AccuracyCard[] }) {
+/** Both players side by side: how strongly each played this game, then how accurately. `waiting`
+ *  keeps their places while the engine is still at it. */
+export function Versus({ sides, waiting = false }: { sides: Side[]; waiting?: boolean }) {
   const { t } = useTranslation('games');
-  if (!cards.some(card => card.accuracy != null)) return null;
+  const rated = waiting || sides.some(side => side.rating != null);
+  if (!rated && !sides.some(side => side.accuracy != null)) return null;
+  const percent = (value: number | null) => (value == null ? '–' : <>{Math.round(value)}<small>%</small></>);
   return (
-    <div className="accuracy-cards">
-      {cards.map(card => (
-        <div key={card.name} className={`accuracy-card${card.you ? ' yours' : ''}`}>
-          <span>{card.name}</span>
-          <b>{card.accuracy ?? '–'}{card.accuracy != null && <small>%</small>}</b>
-          <span>{t('summary.accuracy')}</span>
-          {card.rating !== undefined && (
-            <span className="game-rating" title={card.rating == null ? t('summary.ratingShort') : t('summary.ratingNote')}>
-              {card.rating == null ? t('summary.playedLikeNone') : t('summary.playedLike', { rating: card.rating })}
-            </span>
-          )}
+    <div className="versus" aria-busy={waiting || undefined}>
+      {sides.map(side => (
+        <div key={side.name} className={`versus-side${side.you ? ' yours' : ''}`}>
+          <span className="versus-name">{side.picture && <img src={side.picture} alt="" width="30" height="30" />}<span>{side.name}</span></span>
+          <span className="versus-what">{t(rated ? 'summary.strength' : 'summary.accuracy')}</span>
+          <b title={rated ? t(side.rating == null ? 'summary.ratingShort' : 'summary.ratingNote') : undefined}>
+            {waiting ? <i className="versus-wait" /> : rated ? <>{side.rating ?? '–'}{side.rating != null && <small>Elo</small>}</> : percent(side.accuracy)}
+          </b>
+          {rated && <span className="versus-accuracy">{waiting ? <i className="versus-wait" />
+            : side.accuracy != null && t('play:report.accuracyTip', { percent: Math.round(side.accuracy) })}</span>}
         </div>
       ))}
     </div>
   );
 }
 
-/** Your moves by grade, as chips; only the grades that came up. */
+/** The moves that tell the game: the strong ones and the slips. The quiet ones stay in the review. */
+const TOLD: Grade[] = ['brilliant', 'great', 'best', 'inaccuracy', 'miss', 'mistake', 'blunder'];
+
+/** Your moves in one row, each grade's coin with how many there were. */
+export function MoveTally({ counts }: { counts: Partial<Record<Grade, number>> }) {
+  const { t } = useTranslation('games');
+  const shown = TOLD.filter(grade => counts[grade]);
+  if (!shown.length) return null;
+  return (
+    <ul className="move-tally" aria-label={t('summary.yourMoves')}>
+      {shown.map(grade => (
+        <li key={grade} className={`move-${grade}`} title={t(`game.gradeTable.${grade}`)}>
+          <img src={gradeIcon(grade)} alt="" width="22" height="22" />
+          <b>{counts[grade]}</b>
+          <span className="sr-only">{t(`game.gradeTable.${grade}`)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Your moves by grade in one card; only the grades that came up. */
 export function GradeChips({ counts, title, onGrade }: { counts: Record<Grade, number>; title: string; onGrade?: (grade: Grade) => void }) {
   const { t } = useTranslation('games');
   const shown = GRADES.filter(grade => counts[grade] > 0);
@@ -63,13 +88,25 @@ export function GradeChips({ counts, title, onGrade }: { counts: Record<Grade, n
         {shown.map(grade => (
           <li key={grade} className={`move-${grade}`}>
             <BadgeHelp grade={grade} onReview={onGrade}>
-              <img src={gradeIcon(grade)} alt="" width="20" height="20" />
+              <img src={gradeIcon(grade)} alt="" width="24" height="24" />
               {t('summary.chip', { count: counts[grade], grade: t(`game.gradeTable.${grade}`) })}
             </BadgeHelp>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** One move worth another look: its grade's coin, what it is, and where it opens. */
+export function KeyMove({ grade, title, detail, current, onOpen }: {
+  grade: Grade; title: string; detail: string; current?: boolean; onOpen: () => void;
+}) {
+  return (
+    <button type="button" className={`key-moment move-${grade}`} aria-current={current ? 'step' : undefined} onClick={onOpen}>
+      <img src={gradeIcon(grade)} alt="" width="28" height="28" />
+      <span><strong>{title}</strong><small>{detail}</small></span>
+    </button>
   );
 }
 
@@ -89,11 +126,7 @@ export function WorthALook({ moments, cursor, onGo, note, allMoves }: {
       <ol>
         {(expanded && allMoves ? allMoves : moments).map(moment => (
           <li key={moment.ply}>
-            <button type="button" className={`key-moment move-${moment.grade}`} aria-current={cursor === moment.target ? 'step' : undefined}
-              onClick={() => onGo(moment.target)}>
-              <img src={gradeIcon(moment.grade)} alt="" width="28" height="28" />
-              <span><strong>{moment.title}</strong><small>{moment.detail}</small></span>
-            </button>
+            <KeyMove grade={moment.grade} title={moment.title} detail={moment.detail} current={cursor === moment.target} onOpen={() => onGo(moment.target)} />
           </li>
         ))}
       </ol>

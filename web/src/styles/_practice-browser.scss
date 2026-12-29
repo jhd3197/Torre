@@ -57,7 +57,7 @@
     @include down(sm) { flex-basis: 100%; }
   }
 }
-#endgames, #openings, #train, #trainer-mistakes {
+#endgames, #openings, #train {
   .train-actions { gap: 4px 16px; }
   .train-actions .text-button { display: inline-flex; align-items: center; min-height: 44px; font-size: $fs-sm; }
   .train-panel { min-width: 0; }
@@ -66,4 +66,34 @@
   #lessons .lesson-stage .lesson-step-head h3 { font-size: $fs-xl; }
   #lessons .lesson-stage .lesson-board { width: min(100%, max(280px, 49dvh)); margin-inline: auto; flex-shrink: 0; }
   #lessons .lesson-screen { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+
+// Learn from your mistakes, on the puzzles' screen: the grade heads what Rooky says, as it does in the review.
+.grade-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 900 #{$fs-md} $font-sans;
+  letter-spacing: 0;
+  text-transform: none;
+  color: $lesson-ink;
+  small {
+    font-size: $fs-sm;
+    font-weight: 700;
+    color: $lesson-faint;
+  }
+}
+#trainer-mistakes {
+  .bubble-text strong { font-weight: 900; }
+  .practice-tools { margin: 0; }
+}
+.mistakes-list {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  list-style: none;
 }

@@ -221,7 +221,7 @@
   "promotion": "Isso entrega uma promoção de peão para {{opponent}}.",
   "material_one": "Alguns lances depois, você fica com um peão a menos.",
   "material_other": "Alguns lances depois, você fica com {{count}} pontos de material a menos.",
-  "missedMate": "O lance da lição ganha à força; este deixa a vitória escapar.",
+  "missedMate": "O lance certo ganha à força; este deixa a vitória escapar.",
   "worse": "Para o Stockfish, este lance é {{pawns}} peões pior que o da lição."
  },
  "placement": {

@@ -221,7 +221,7 @@
     "promotion": "That lets {{opponent}} promote a pawn.",
     "material_one": "A few moves later you are a pawn down.",
     "material_other": "A few moves later you are {{count}} points of material down.",
-    "missedMate": "The lesson's move wins by force; this one lets the win slip away.",
+    "missedMate": "The right move wins by force; this one lets the win slip away.",
     "worse": "Stockfish rates it {{pawns}} pawns worse than the lesson's move."
   },
   "placement": {

@@ -221,7 +221,7 @@
   "promotion": "Damit kann {{opponent}} einen Bauern umwandeln.",
   "material_one": "Ein paar Züge später hast du einen Bauern weniger.",
   "material_other": "Ein paar Züge später liegst du beim Material {{count}} Punkte zurück.",
-  "missedMate": "Der Zug aus der Lektion erzwingt den Sieg. Mit diesem Zug vergibst du die Gewinnchance.",
+  "missedMate": "Der richtige Zug erzwingt den Sieg. Mit diesem Zug vergibst du die Gewinnchance.",
   "worse": "Laut Stockfish ist dieser Zug um {{pawns}} Bauerneinheiten schlechter als der Zug aus der Lektion."
  },
  "placement": {

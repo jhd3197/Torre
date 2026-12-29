@@ -26,6 +26,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(card['ratings'], {'opening': [800]})
         self.assertGreater(card['overall']['you']['accuracy'], card['overall']['bot']['accuracy'])
         self.assertIsNone(card['retry'])  # you made no mistake to retry
+        self.assertEqual(sum(card['grades']['bot'].values()), 0)  # no grades without the review's flags
+
+    def test_the_moves_are_counted_by_grade_and_the_evaluations_come_along(self):
+        flags = [{'best': True, 'class': None} for _ in MOVES]
+        flags[5] = {'class': 'blunder'}
+        evals = list(EVALS)
+        evals[5] = {'cp': 5, 'mate': None, 'uci': ['g7g6'], 'moves': ['g6']}
+        card = bot_report.report(chess.STARTING_FEN, MOVES, 'white', evals, grades=flags)
+        self.assertEqual(sum(card['grades']['you'].values()), 4)
+        self.assertEqual(card['grades']['bot']['blunder'], 1)
+        self.assertEqual(sum(card['grades']['bot'].values()), 3)
+        self.assertEqual(card['evals'], EVALS)
 
     def test_your_costliest_mistake_is_offered_to_retry(self):
         card = bot_report.report(chess.STARTING_FEN, MOVES, 'black', EVALS)

@@ -194,6 +194,13 @@
     "anotherOpponent": "Otro oponente",
     "eventKept": "{{name}} se queda contigo después de {{title}}: {{count}} de {{need}} para el emblema.",
     "eventCrest": "¡Ganaste el emblema de {{title}}!",
+    "moveGrade": "Jugada {{move}} · {{grade}}",
+    "star": {
+      "last": "{{moves}} jugadas",
+      "quick": "Final rápido",
+      "avoid": "No perder",
+      "win": "Ganar"
+    },
     "goals": {
       "last": "Aguanta {{moves}} jugadas o no pierdas",
       "avoid": "No pierdas",
@@ -391,8 +398,6 @@
     "phase": "Fase",
     "you": "Tú",
     "setTo": "Rating del bot",
-    "rating": "Jugaste como ~{{you}} y {{name}} como ~{{bot}}.",
-    "ratingNote": "Una estimación con solo esta partida, redondeada a 50.",
     "accuracyTip": "{{percent}}% de precisión",
     "tooFew": "Muy pocas jugadas para calificar",
     "slipCount": {

@@ -162,7 +162,7 @@ test('analysis judgments are marked in the move list', async () => {
   renderAt('/games/105/0');
   const blunder = await screen.findByRole('button', { name: /Go to move 2, Nf3, blunder/ });
   expect(within(blunder).getByAltText('??')).toBeInTheDocument();
-  expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%');
+  expect(document.querySelector('.versus-side.yours b')).toHaveTextContent('91%');
 });
 
 test('the first bot review shows the newly saved accuracy and jumps to the actual mistake', async () => {
@@ -179,7 +179,7 @@ test('the first bot review shows the newly saved accuracy and jumps to the actua
     })) };
   });
   const { location } = renderAt('/games/205');
-  await waitFor(() => expect(document.querySelector('.accuracy-card.yours b')).toHaveTextContent('91.4%'));
+  await waitFor(() => expect(document.querySelector('.versus-side.yours b')).toHaveTextContent('91%'));
   const row = screen.getByRole('button', { name: /Move 2: Nf3/ });
   expect(row).toHaveTextContent('Blunder · Try Bc4 instead');
   fireEvent.click(row);
@@ -187,11 +187,14 @@ test('the first bot review shows the newly saved accuracy and jumps to the actua
   expect(document.querySelector('.move-verdict')).toHaveTextContent('Stockfish preferred Bc4');
 });
 
-test('the accuracy cards say how each side played in rating points, or why not', async () => {
+test('the review opens on how strongly each side played, or why it cannot say', async () => {
   serve(147, game(147, { rating: { user: 1650, opp: null, speed: 'blitz' } }));
   renderAt('/games/147/0');
-  expect(await screen.findByText('Played like ~1650')).toHaveAttribute('title', 'An estimate from this game alone, rounded to 50.');
-  expect(screen.getByText('Rating: –')).toHaveAttribute('title', 'Too short to estimate a rating.');
+  await waitFor(() => expect(document.querySelector('.versus-side.yours')).toHaveTextContent('Played like1650Elo91% accuracy'));
+  const [yours, theirs] = document.querySelectorAll('.versus-side b');
+  expect(yours).toHaveAttribute('title', 'An estimate from this game alone, rounded to 50.');
+  expect(theirs).toHaveTextContent('–');
+  expect(theirs).toHaveAttribute('title', 'Too short to estimate a rating.');
 });
 
 test('the pieces of a replay stay put', async () => {
@@ -439,7 +442,7 @@ test('the summary shows how it ended, both accuracies, your moves by grade, and 
   renderAt('/games/134');
   await reviewed();
   expect(await screen.findByText('You won')).toBeVisible();
-  expect([...document.querySelectorAll('.accuracy-card b')].map(b => b.textContent)).toEqual(['91.4%', '63.2%']);
+  expect([...document.querySelectorAll('.versus-side b')].map(b => b.textContent)).toEqual(['91%', '63%']);
   expect([...document.querySelectorAll('.grade-chips li')].map(li => li.textContent)).toEqual(['1 Best', '1 Blunder']);
   fireEvent.click(screen.getByText('Compare grades with Duke-BOT'));
   const table = await screen.findByRole('table', { name: 'Analysis summary' });

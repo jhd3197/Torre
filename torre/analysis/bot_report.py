@@ -15,9 +15,13 @@ on that, from the engine's review of the finished game:
     ratings  the rating the bot was set to in each phase it played
     rating   how strongly you and the bot played the whole game, in rating points (game_rating)
     retry    your costliest mistake, with the position before it, to play again from there
+    grades   how many moves of each grade you and the bot played, as the review counts them
+    evals    the evaluations behind it all, for the one-line story of the game
 
 All evals are White-POV [cp, mate] pairs, one per position (the start and after every move).
 """
+from collections import Counter
+
 import chess
 
 from torre.analysis import game_rating
@@ -118,4 +122,6 @@ def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
         'ratings': {phase: sorted(values) for phase, values in ratings.items()},
         'rating': {'you': played['white' if you == chess.WHITE else 'black'], 'bot': played[bot]},
         'retry': {k: v for k, v in worst.items() if k != 'drop'} if worst else None,
+        'grades': {side: Counter(m['grade'] for phase in game_stats.PHASES for m in rows[phase][side] if m['grade']) for side in SIDES},
+        'evals': [list(ev) for ev in evals],
     }

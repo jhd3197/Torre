@@ -194,6 +194,13 @@
     "anotherOpponent": "Another opponent",
     "eventKept": "{{name}} is yours to keep from {{title}}: {{count}} of {{need}} for the crest.",
     "eventCrest": "You earned the {{title}} crest!",
+    "moveGrade": "Move {{move}} · {{grade}}",
+    "star": {
+      "last": "{{moves}} moves",
+      "quick": "Quick finish",
+      "avoid": "Don't lose",
+      "win": "Win"
+    },
     "goals": {
       "last": "Last {{moves}} moves, or don't lose",
       "avoid": "Avoid defeat",
@@ -391,8 +398,6 @@
     "phase": "Phase",
     "you": "You",
     "setTo": "Bot set to",
-    "rating": "You played like ~{{you}}, {{name}} like ~{{bot}}.",
-    "ratingNote": "An estimate from this game alone, rounded to 50.",
     "accuracyTip": "{{percent}}% accuracy",
     "tooFew": "Too few moves to grade",
     "slipCount": {

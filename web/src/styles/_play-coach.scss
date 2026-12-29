@@ -60,18 +60,6 @@
   gap: 8px;
 }
 
-// The after-game card (BotReport.tsx): accuracy by phase, the rating, and the slips.
-.bot-report {
-  margin: 16px 0 4px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  text-align: left;
-}
-.bot-report h3 {
-  margin: 0 0 8px;
-  font-size: $fs-base;
-}
 .phase-table {
   width: 100%;
   border-collapse: collapse;
@@ -100,28 +88,24 @@
 }
 .phase-table .phase-grade small {
   margin-left: 4px;
-  color: $sage-500;
+  color: $lobby-muted;
 }
-.bot-report p {
-  margin: 8px 0 0 !important;
-  font-size: $fs-sm !important;
-  color: $sage-600;
+// On a small phone the strength goes under the grade, so long words fit.
+@include down(sm) {
+  .phase-table .phase-grade {
+    white-space: normal;
+    small {
+      display: block;
+      margin: 0;
+    }
+  }
+  .phase-table thead th {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
-.bot-report-loading {
-  margin: 14px 0 0 !important;
-  font-size: $fs-sm !important;
-  color: $sage-500;
-}
-
-// Why the game was drawn, and practice games played with the coach.
-.result-rule,
-.result-practice {
-  margin: 12px auto 0 !important;
-  max-width: 44ch;
-  font-size: $fs-md !important;
-  color: $sage-600;
-}
-
 // Game review: your key moments (KeyMoments.tsx) and accuracy by phase.
 .key-moments,
 .game-phases {

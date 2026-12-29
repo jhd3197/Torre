@@ -6,6 +6,18 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Changed
+
+- **The screen after a game shows how you both played.** Your rating and your opponent's stand at the top, with
+  your accuracy, then your stars, the moves you played by grade and the one mistake worth another try. The board
+  stays in view on a computer, and on a phone almost everything fits without scrolling. The stars now have
+  Torre's own colors.
+- **A review opens on the same two ratings.** Rooky's words come right under them, so you no longer scroll past
+  the tables to read how you played.
+- **Learn from your mistakes fits on one screen.** It works like the puzzles: the board, what Rooky says and the
+  next button stay in view. Each mistake shows its grade, why the move went wrong and the rule to take from it,
+  and a wrong try shows what answers it. When you are done you can go through the inaccuracies too.
+
 ### Fixed
 
 - **Your Coach page shows who you played.** Games against bots appear with the bot's picture and name, such as

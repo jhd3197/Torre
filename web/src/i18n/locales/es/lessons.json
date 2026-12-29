@@ -221,7 +221,7 @@
   "promotion": "Eso le permite a {{opponent}} coronar un peón.",
   "material_one": "Unas jugadas después tienes un peón menos.",
   "material_other": "Unas jugadas después tienes {{count}} puntos de material menos.",
-  "missedMate": "La jugada de la lección gana por la fuerza; esta deja escapar la victoria.",
+  "missedMate": "La jugada correcta gana por la fuerza; esta deja escapar la victoria.",
   "worse": "Stockfish la valora {{pawns}} peones peor que la jugada de la lección."
  },
  "placement": {

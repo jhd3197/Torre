@@ -14,7 +14,7 @@ import { GameReview } from '../components/CoachExplain';
 import { GameRecap, recapKey, recapWillPlay } from '../components/GameRecap';
 import { GradeTable } from '../components/GradeTable';
 import { EvalGraph, type EvalMark, type EvalPoint } from '../components/EvalGraph';
-import { AccuracyCards, GradeChips, ResultBanner, WorthALook, type Moment } from '../components/ReviewSummary';
+import { GradeChips, ResultBanner, Versus, WorthALook, type Moment } from '../components/ReviewSummary';
 import { ClockGraph, ClockNumbers } from '../components/ClockGraph';
 import { GameLinkForm } from '../components/GameLinkForm';
 import { Mascot } from '../components/Reward';
@@ -26,7 +26,8 @@ import { emptyGrades, GRADE_INFO, gradeLine, gradeOf, SCORING_VERSION, type Grad
 import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
 import { api } from '../lib/api';
 import { loadPlay } from '../lib/storage';
-import { botById } from '../data/bots';
+import { botById, botPicture } from '../data/bots';
+import { figureSrc } from '../lib/pieces';
 import { gamePath, mistakesPath } from '../lib/routes';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { lastVisited } from '../state/lastVisited';
@@ -238,7 +239,9 @@ export function GamePage() {
   const botGame = isBotGame(game);
   const userColor: Color = record?.user_color === 'black' ? 'black' : 'white';
   const isFlipped = flipped ?? userColor === 'black';
-  const botName = botGame && (location.state?.botName || botById(record?.opponent ?? '')?.name || record?.opponent);
+  const oppBot = botGame ? botById(record?.opponent ?? '') : undefined;
+  const botName = botGame && (location.state?.botName || oppBot?.name || record?.opponent);
+  const oppPicture = oppBot ? botPicture(oppBot) : figureSrc(userColor === 'white' ? 'black' : 'white', 'king');
   const whiteName = botName ? (userColor === 'white' ? t('summary.you') : botName) : game.headers.White || t('game.white');
   const blackName = botName ? (userColor === 'black' ? t('summary.you') : botName) : game.headers.Black || t('game.black');
   const meta = [game.headers.Date, timeControl(game.headers.TimeControl), game.opening && openingName(game.opening.name), game.opening?.eco ?? game.headers.ECO]
@@ -267,7 +270,8 @@ export function GamePage() {
   const userName = userColor === 'white' ? whiteName : blackName;
   const oppName = userColor === 'white' ? blackName : whiteName;
 
-  // The spoken recap: the result, the story of the evaluation, accuracy, the slips, your longest think.
+  // The spoken recap: the result, the story of the evaluation, the slips, your longest think. The
+  // ratings and accuracy stand right above it, so it does not read them out.
   const result = record?.user_result ?? (game.headers.Result === '1/2-1/2' ? 0.5
     : game.headers.Result === '1-0' ? (userColor === 'white' ? 1 : 0) : game.headers.Result === '0-1' ? (userColor === 'black' ? 1 : 0) : null);
   const outcome: Outcome | null = result === 1 ? 'won' : result === 0 ? 'lost' : result === 0.5 ? 'drew' : null;
@@ -286,8 +290,6 @@ export function GamePage() {
     outcome, counts: { ...counts, mistake: errors.filter(m => m.class === 'mistake' && !m.miss).length },
     longestThink, longThink: longThink(game.headers.TimeControl), story: storyText,
     swing: outcome && record?.user_color ? swingOf(analysis?.evals ?? evals, userColor, outcome, game.initialFen) : null,
-    accuracy: analysis?.accuracy ?? record?.user_accuracy ?? null,
-    rating: game.rating ? { you: game.rating.user, opp: game.rating.opp } : null,
   });
 
   // The evaluation graph: the saved analysis's scores, or the in-page review's as it fills in.
@@ -443,22 +445,21 @@ export function GamePage() {
         </>}
         summary={<>
           {game.headers.Result && <ResultBanner outcome={record?.user_color ? outcome : null} result={game.headers.Result} winner={winner} ending={ending} />}
-          {!reviewing && storyText && <p className="game-story">{storyText}</p>}
-          {!reviewing && (
-            <AccuracyCards cards={record?.user_color ? [
-              { name: t('summary.you'), accuracy: analysis?.accuracy ?? record.user_accuracy ?? null, you: true, rating: showRating ? game.rating?.user : undefined },
-              { name: oppName, accuracy: analysis?.opp_accuracy ?? null, you: false, rating: showRating ? game.rating?.opp : undefined },
-            ] : []} />
+          {!reviewing && record?.user_color && (
+            <Versus sides={[
+              { name: t('summary.you'), accuracy: analysis?.accuracy ?? record.user_accuracy ?? null, you: true, picture: figureSrc(userColor, 'king'), rating: showRating ? game.rating?.user : undefined },
+              { name: oppName, accuracy: analysis?.opp_accuracy ?? null, you: false, picture: oppPicture, rating: showRating ? game.rating?.opp : undefined },
+            ]} />
           )}
+          <GameRecap gameId={record?.id ?? null} recap={recap} analyzed={!!(record && analysis)} autoplay={opened.current.whole}
+            pose={outcome === 'won' ? 'trophy' : outcome === 'lost' ? 'hug' : outcome === 'drew' ? 'nod' : 'notes'} />
+          {record && analysis && <GameReview id={record.id} />}
           {botGame && !reviewing && <WorthALook moments={featured} allMoves={personal} cursor={cursor} onGo={ply => jumpTo(ply, [ply])} />}
           {counts && !reviewing && <GradeChips onGrade={grade => reviewGrade(grade, 0)} counts={counts}
             title={botGame ? t('summary.grades') : record?.user_color ? t('summary.yourMoves') : t('summary.allMoves')} />}
           {!botGame && !reviewing && <WorthALook moments={moments} cursor={cursor} onGo={go} note={t('game.keyMomentsNote')} />}
           {!reviewing && thinkTimes && <ClockNumbers moves={game.moves} thinkTimes={thinkTimes} startClock={startClock} initialFen={game.initialFen}
             names={{ white: whiteName, black: blackName }} />}
-          <GameRecap gameId={record?.id ?? null} recap={recap} analyzed={!!(record && analysis)} autoplay={opened.current.whole}
-            pose={outcome === 'won' ? 'trophy' : outcome === 'lost' ? 'hug' : outcome === 'drew' ? 'nod' : 'notes'} />
-          {record && analysis && <GameReview id={record.id} />}
           {game.opening && (
             <div className="game-opening summary-block">
               <h3>{t('game.openingPlayed')}</h3>

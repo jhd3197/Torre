@@ -194,6 +194,13 @@
   "anotherOpponent": "Outro adversário",
   "eventKept": "{{name}} fica com você depois do evento {{title}}: {{count}} de {{need}} para o brasão.",
   "eventCrest": "Você ganhou o brasão do evento {{title}}!",
+  "moveGrade": "Lance {{move}} · {{grade}}",
+  "star": {
+   "last": "{{moves}} lances",
+   "quick": "Final rápido",
+   "avoid": "Não perder",
+   "win": "Vencer"
+  },
   "goals": {
    "last": "Aguente {{moves}} lances ou não perca",
    "avoid": "Não perca",
@@ -391,8 +398,6 @@
   "phase": "Fase",
   "you": "Você",
   "setTo": "Rating do bot",
-  "rating": "Você jogou como ~{{you}}, e {{name}} como ~{{bot}}.",
-  "ratingNote": "Uma estimativa só desta partida, arredondada de 50 em 50.",
   "accuracyTip": "{{percent}}% de precisão",
   "tooFew": "Poucos lances para avaliar",
   "slipCount": {

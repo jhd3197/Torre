@@ -671,9 +671,9 @@ $board-chrome: 290px;
   padding: 12px 16px;
   border-top: 1px solid $neutral-100;
 }
-#{$analysis} .coach-game-review > .text-button {
-  font: 600 #{$fs-sm} $font-sans;
-  color: $moss-700;
+.coach-game-review > .button {
+  width: 100%;
+  min-height: 48px;
 }
 
 /* Play/pause: a light button, so the green icon does not sit on green. */
@@ -953,14 +953,6 @@ $replay: 'body[data-mode="replay"]';
   gap: 2px;
   padding: 16px;
   border-radius: 18px;
-  background: $sage-700;
-  color: $white;
-}
-.result-banner.result-won {
-  background: $lobby-green;
-}
-.result-banner.result-lost {
-  background: $sage-800;
 }
 .result-banner strong {
   font: 900 #{$fs-3xl}/ 1.1 $font-sans;
@@ -968,55 +960,6 @@ $replay: 'body[data-mode="replay"]';
 .result-banner > span {
   font: 700 #{$fs-md} $font-sans;
   color: $sage-50;
-}
-.game-story {
-  margin: 0;
-  font: 700 #{$fs-md}/ 1.4 $font-sans;
-  color: $sage-700;
-}
-.accuracy-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.accuracy-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 14px;
-  border: 1.5px solid $lobby-line;
-  border-radius: 16px;
-  background: $white;
-}
-.accuracy-card.yours {
-  border-color: $lobby-selected-line;
-  background: $lobby-selected;
-}
-.accuracy-card > span {
-  overflow: hidden;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-muted;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.accuracy-card > span:last-child {
-  font-size: $fs-xs;
-  font-weight: 700;
-}
-.accuracy-card b {
-  font: 900 #{$fs-5xl}/ 1 $font-sans;
-  font-variant-numeric: tabular-nums;
-  color: $lobby-ink;
-}
-.accuracy-card small {
-  font-size: $fs-lg;
-  color: $lobby-muted;
-}
-.accuracy-card > .game-rating {
-  margin-top: 2px;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
 }
 #{$replay} .summary-block {
   display: flex;
@@ -1117,30 +1060,33 @@ $replay: 'body[data-mode="replay"]';
   }
 }
 
+// Every grade that came up, in one card: a coin, how many, which.
 .grade-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
   margin: 0;
-  padding: 0;
+  padding: 6px 14px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 16px;
+  background: $white;
   list-style: none;
-}
-.grade-chips li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 5px;
-  border-radius: 999px;
-  background: $neutral-100;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 40px;
+    color: $lobby-ink;
+    font: 800 #{$fs-md}/1.25 $font-sans;
+  }
+  .badge-help { flex: 1; min-width: 0; min-height: 36px; gap: 9px; text-align: left; }
 }
 #{$replay} .key-moments ol {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-#{$replay} .key-moment {
+ .key-moment {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1154,14 +1100,14 @@ $replay: 'body[data-mode="replay"]';
   text-align: left;
   cursor: pointer;
 }
-#{$replay} .key-moment:is(:hover, [aria-current="step"]) {
+ .key-moment:is(:hover, [aria-current="step"]) {
   border-color: $lobby-hover-line;
   background: $neutral-50;
 }
-#{$replay} .key-moment strong {
+ .key-moment strong {
   font: 900 #{$fs-base} $font-sans;
 }
-#{$replay} .key-moment small {
+ .key-moment small {
   font-size: $fs-sm;
   color: $sage-600;
 }
@@ -1187,10 +1133,9 @@ $replay: 'body[data-mode="replay"]';
       padding: 10px 12px;
       strong { font-size: $fs-xl; }
     }
-    .accuracy-card {
-      gap: 2px;
-      padding: 8px 12px;
-      b { font-size: $fs-3xl; }
+    .versus-side {
+      padding-block: 8px;
+      b { font-size: $fs-4xl; }
     }
     .key-moment { padding-block: 7px; }
   }

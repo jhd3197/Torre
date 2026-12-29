@@ -21,13 +21,13 @@ export interface Moment {
 // Separate from the full engine report so a long game or an unavailable engine never blocks practice.
 const cache = new WeakMap<PlaySave, { moment: Moment | null }>();
 
-export function MomentButton({ game, onOpen }: { game: PlaySave; onOpen: (moment: Moment) => void }) {
-  const { t } = useTranslation('play');
+/** The turn where mate was on the board, if the finished game had one. Asked for while `on`. */
+export function useMoment(game: PlaySave, on: boolean): Moment | null {
   const [moment, setMoment] = useState<Moment | null>(null);
   useEffect(() => {
     const saved = cache.get(game);
     setMoment(saved?.moment ?? null);
-    if (saved || !game.moves.length) return;
+    if (!on || saved || !game.moves.length) return;
     const request = new AbortController();
     api<{ moment: Moment | null }>('api/played/moment', {
       initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor,
@@ -37,10 +37,8 @@ export function MomentButton({ game, onOpen }: { game: PlaySave; onOpen: (moment
       setMoment(result.moment);
     }).catch(() => { /* Optional on older servers. */ });
     return () => request.abort();
-  }, [game]);
-  return moment && <button type="button" className="button primary turning-open" onClick={() => onOpen(moment)}>
-    {t(`turning.${moment.goal}`)}
-  </button>;
+  }, [game, on]);
+  return moment;
 }
 
 // A sandbox for one decision. No game writes, hints or solution views affect the original score.
