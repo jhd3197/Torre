@@ -55,7 +55,7 @@ export function ExplainMove({ fen, move, open = false, children }: {
   return (
     <div className="coach-explain" aria-live="polite">
       {text ? children?.(text) ?? <p><strong>{t('explain.title')}</strong> {text}</p>
-        : busy || due ? <p role="status">{t('explain.thinking')}</p>
+        : busy || due ? children?.(t('explain.thinking')) ?? <p role="status">{t('explain.thinking')}</p>
           : <button type="button" className="text-button" onClick={ask}>{t('explain.ask', { move })}</button>}
       {error && <p role="alert">{t('error', { error })}</p>}
     </div>

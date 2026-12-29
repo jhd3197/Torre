@@ -67,8 +67,9 @@ function useLoad<T>(path: string | null) {
 /** Why each slip went wrong and the rule to take from it, in Rooky's words, by ply (coach_lessons.slips).
  *  Nice to have: without them the page still has the moves and their grades. */
 function useReasons(id: string) {
-  const { data } = useLoad<{ slips?: { ply: number; line: string; idea: string }[] }>(`api/games/${encodeURIComponent(id)}/coach`);
-  return useMemo(() => new Map((data?.slips ?? []).map(slip => [slip.ply, slip])), [data]);
+  const { data } = useLoad<{ slips?: { ply: number; line: string; idea: string; seek?: { rule: string } | null }[] }>(`api/games/${encodeURIComponent(id)}/coach`);
+  // The idea guards your own pieces. A free one you walked past has a rule of its own.
+  return useMemo(() => new Map((data?.slips ?? []).map(slip => [slip.ply, { line: slip.line, rule: slip.seek?.rule ?? slip.idea }])), [data]);
 }
 type Reasons = ReturnType<typeof useReasons>;
 
@@ -283,8 +284,8 @@ function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
   function say(): { pose: MascotPose; tone?: BubbleTone; tag: ReactNode; text: ReactNode } {
     const san = answer?.move && sanText(answer.move.san);
     if (answer?.kind === 'found') return { pose: 'clap', tone: 'good', tag: t('mistakes.right'),
-      text: <>{answer.move?.uci === stop.best ? said('foundBest', { move: san }) : said('foundAlso', { move: san, best: sanText(stop.best_san) })} {reason?.idea}</> };
-    if (answer?.kind === 'shown') return { pose: 'nod', tag: t('mistakes.shown'), text: <>{said('foundBest', { move: san })} {reason?.idea}</> };
+      text: <>{answer.move?.uci === stop.best ? said('foundBest', { move: san }) : said('foundAlso', { move: san, best: sanText(stop.best_san) })} {reason?.rule}</> };
+    if (answer?.kind === 'shown') return { pose: 'nod', tag: t('mistakes.shown'), text: <>{said('foundBest', { move: san })} {reason?.rule}</> };
     if (answer?.kind === 'same') return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'), text: said('same', { move: san }) };
     if (answer) return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'),
       text: <>{said('missed', { move: san })} {answer.judge && saysWhy(answer.judge) && whyItFails(tLesson, answer.judge, tLesson(side === 'white' ? 'side.black' : 'side.white'))}</> };

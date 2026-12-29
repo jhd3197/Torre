@@ -50,6 +50,18 @@ test('the walkthrough replays to an error and accepts a better move', async () =
   for (const way of screen.getAllByRole('link', { name: 'Back to the game' })) expect(way).toHaveAttribute('href', '/games/1');
 });
 
+test('a free piece you walked past has its own rule, not the one that guards your pieces', async () => {
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/games/1/coach', () => ({ slips: [{ ply: 3, line: 'There was a free piece to take here.',
+    idea: 'Before every move, check what your opponent can take for free.', seek: { rule: 'Look for checks, captures and threats.', clue: 'Something is free to take.' } }] }));
+  server.on('api/judge', () => ({ verdict: 'good', loss: 0, line: ['Nf3', 'Nc6'], uci: ['g1f3', 'b8c6'] }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText(/is the best move/, undefined, SLOW)).toHaveTextContent('Nf3 is the best move. Look for checks, captures and threats.');
+});
+
 test('a move that fails shows what answers it, and can be tried again', async () => {
   const server = fakeServer();
   server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], best: 'b1c3', best_san: 'Nc3' }] }));
