@@ -207,6 +207,24 @@ def moments(game, analysis, scan_rows=()):
     return sorted(found[:MOMENTS], key=lambda m: m['ply'])
 
 
+def slips(game, analysis, scan_rows, lines):
+    """Why each of your slips went wrong, by ply: the tactic it let go or allowed, in Rooky's recorded
+    words. Slips without a known tactic are left out (the page still has their moves and grade)."""
+    color = game.get('user_color')
+    if color not in ('white', 'black'):
+        return []
+    slipped = {m['ply'] for m in analysis.get('moves') or [] if m.get('class') in ('mistake', 'blunder') or m.get('miss')}
+    found = {}
+    for row in scan_rows:
+        ply, skill = row.get('ply'), skills.skill_for_tag(row.get('tag'))
+        # What the move allowed comes first: it is on the board, while a missed chance is not.
+        if skill and ply in slipped and (ply not in found or found[ply]['kind'] == 'missed' and row.get('kind') == 'allowed'):
+            found[ply] = {'ply': ply, 'skill': skill, 'kind': row.get('kind'), 'name': lines.skill(skill),
+                          'title': lines.skill(skill, 'title'), 'line': lines.skill(skill, row.get('kind')),
+                          'idea': lines.skill(skill, 'idea'), 'lesson': next(iter(skills.teaching_lessons(skill)), None)}
+    return [found[ply] for ply in sorted(found)]
+
+
 # ── Plans ─────────────────────────────────────────────────────────────────────────────────────
 
 def plan_game(data_dir, game_id, scan_rows=()):

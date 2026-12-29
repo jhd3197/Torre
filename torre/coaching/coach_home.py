@@ -166,8 +166,10 @@ def game(data_dir, game_id, lang='en', now=None):
     focus_skill = next((s for s in touched if s in active), None)
     lines = coach_lessons.Lines(lang)
     progress = _lesson_progress(data_dir, slug) if slug else {}
+    record, analysis = coach_lessons.find_game(data_dir, game_id)
     return {'lesson': slug, 'focusSkill': focus_skill, 'lines': coach_lessons.recap_lines(lines, focus_skill, slug),
             'completed': progress.get('completed'),
+            'slips': coach_lessons.slips(record, analysis, rows, lines) if record and analysis else [],
             'skills': sorted({s for s in touched if s})}
 
 
