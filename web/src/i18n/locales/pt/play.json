@@ -322,7 +322,7 @@
   "hint": "Dica",
   "whichPiece": "Qual peça?",
   "showMove": "Mostrar o lance",
-  "threatButton_helper": "O que {{bot}} ameaça?",
+  "threatButton_helper": "Alguma ameaça?",
   "threatButton": "O que você está ameaçando?",
   "hideThreat": "Esconder a ameaça",
   "takeBack": "Voltar lance",

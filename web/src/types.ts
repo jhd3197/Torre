@@ -307,7 +307,11 @@ export interface InsightsData {
 export type LessonCategory = 'basics' | 'openings' | 'tactics' | 'checkmates' | 'endgames' | 'strategy' | 'history';
 export type LessonLevel = 'beginner' | 'intermediate' | 'advanced';
 /** A circle when `from` equals `to`, otherwise an arrow. */
-export interface LessonMark { from: string; to: string }
+export interface LessonMark {
+  from: string; to: string;
+  /** The opponent's move, drawn in red. */
+  threat?: boolean;
+}
 
 interface StepBase {
   id: string; title: string | null; orientation: Color; marks: LessonMark[];

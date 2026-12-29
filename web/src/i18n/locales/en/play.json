@@ -322,7 +322,7 @@
     "hint": "Hint",
     "whichPiece": "Which piece?",
     "showMove": "Show the move",
-    "threatButton_helper": "What is {{bot}} threatening?",
+    "threatButton_helper": "Any threats?",
     "threatButton": "What are you threatening?",
     "hideThreat": "Hide the threat",
     "takeBack": "Take back",

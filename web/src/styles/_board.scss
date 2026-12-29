@@ -265,6 +265,35 @@
         line-height: 1.35;
         padding: 10px 14px;
       }
+      // Rooky's help and the move he stops: his face, and his words in a bubble.
+      .play-coach-head, .coach-hold {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        .mascot {
+          flex: none;
+          width: 58px;
+          height: 58px;
+        }
+        > p, > div {
+          flex: 1;
+          min-width: 0;
+          line-height: 1.35;
+        }
+      }
+      .coach-hold {
+        padding: 0;
+        border: 0;
+        background: none;
+        > div {
+          padding: 9px 13px;
+          border-radius: 14px;
+          background: $white;
+        }
+        p {
+          margin: 2px 0 0;
+        }
+      }
       @media (orientation: portrait) and (min-aspect-ratio: 3/5), (orientation: portrait) and (max-height: 620px) {
         order: 1;
         height: auto;
@@ -338,6 +367,17 @@
         color: $white;
         background: $red-600;
       }
+      &.ask {
+        background: $lesson-hint-bg;
+        color: $lesson-hint-ink;
+      }
+      &[aria-pressed="true"] {
+        background: var(--table-active);
+        color: var(--table-on-active);
+      }
+      &:disabled {
+        opacity: 0.4;
+      }
     }
     .move-strip button {
       font-weight: 700;
@@ -388,6 +428,37 @@
       .phone-talk .coach-rook img {
         height: 38px;
         width: 38px;
+      }
+      // Rooky's help needs room for two lines, so the list of moves gives up its row.
+      &:has(.play-coach, .coach-hold) {
+        .phone-moves {
+          display: none;
+        }
+        .phone-talk {
+          .play-coach-head .mascot, .coach-hold .mascot {
+            width: 44px;
+            height: 44px;
+          }
+          @media (orientation: portrait) and (min-height: 621px) and (max-aspect-ratio: 3/5) {
+            height: clamp(66px, var(--app-vh) - 100vw - 196px - env(safe-area-inset-bottom), 108px);
+          }
+          // On the shortest phones his words stay over the board too, which gives up a little for them.
+          @media (orientation: portrait) and (max-height: 620px) {
+            order: 0;
+            height: 66px;
+            padding-block: 0;
+            .play-coach-head p, .coach-hold > div {
+              padding-block: 6px;
+              font-size: $fs-sm;
+              line-height: 1.25;
+            }
+          }
+        }
+        .phone-board {
+          @media (orientation: portrait) and (max-height: 620px) {
+            max-width: max(280px, var(--app-vh) - 252px - env(safe-area-inset-bottom));
+          }
+        }
       }
     }
   }

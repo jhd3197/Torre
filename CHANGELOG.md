@@ -27,6 +27,10 @@ the GitHub release's notes.
   your color and Start. Countries, events and legends open in the same list.
 - **A bot's card is shorter.** Start stays in view on a computer too, and what you rarely change sits under More
   options. The choices for a clock, an opening book and the ladder are gone, because they did nothing.
+- **Rooky's help in a game is easier to use.** On a phone, Hint and Threat sit in the bar under your thumb and
+  Rooky's words stay above the board, on the smallest screens too. Moves are said in words, such as knight takes on
+  e4, and a threat is a red arrow. When Rooky stops a move, you see what your opponent would answer. Against another
+  bot Rooky now talks as your helper, not as your opponent.
 
 ### Fixed
 

@@ -351,7 +351,7 @@ test('with the coach, a mistake is held before it is played, and can be played a
   const pawn = await screen.findByRole('button', { name: 'White pawn on e2' });
   await act(async () => { fireEvent.click(pawn); });
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Empty e4' })); });
-  expect(await screen.findByText('Hold on, e4 is a mistake.')).toBeInTheDocument();
+  expect(await screen.findByText('Hold on, pawn to e4 is a mistake.')).toBeInTheDocument();
   expect(screen.getByText(/fork two of your pieces/)).toBeInTheDocument();
   expect(server.calls.some(c => c.path === 'api/move')).toBe(false);
   fireEvent.click(screen.getByRole('button', { name: 'Play it anyway' }));
@@ -404,7 +404,7 @@ test('Rooky reads your turn once, greets you, and gives a hint a rung at a time 
   fireEvent.click(screen.getByRole('button', { name: 'Which piece?' }));
   expect(await screen.findByText('Move your knight.')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'What are you threatening?' }));
-  expect(await screen.findByText('I threaten checkmate with Qh4!')).toBeInTheDocument();
+  expect(await screen.findByText('I threaten checkmate with queen to h4!')).toBeInTheDocument();
   // One read of the position serves every rung.
   expect(server.calls.filter(c => c.path === 'api/coach/hint')).toHaveLength(1);
 });
@@ -417,6 +417,19 @@ test('mid-game, Rooky speaks up unasked when it has a big threat', async () => {
     result: null, coached: true, botId: 'coach-rooky', elo: 900 });
   renderAt('/play');
   expect(await screen.findByText('Careful: I have a threat. Can you spot it before you move?')).toBeInTheDocument();
+});
+
+test('against another bot Rooky is on your side, and draws its threat in red', async () => {
+  const server = serveMoves();
+  server.on('api/coach/hint', () => ({ best: { uci: 'g1f3', san: 'Nf3', piece: 'knight', motifs: [] },
+    threat: { uci: 'd8h4', san: 'Qh4', piece: 'queen', motifs: ['mateIn1'], gain: 0 } }));
+  savePlay({ initialFen: START, moves: [], playerColor: 'white', level: 4, result: null, coached: true, botId: 'marcus-moss', elo: 1180 });
+  renderAt('/play');
+  const threats = await screen.findByRole('button', { name: 'Any threats?' });
+  await waitFor(() => expect(threats).toBeEnabled());
+  fireEvent.click(threats);
+  expect(await screen.findByText('Marcus Moss threatens mate with queen to h4!')).toBeInTheDocument();
+  expect(document.querySelector('.lesson-arrow.threat')).toBeInTheDocument();
 });
 
 test('Rooky is the one coach: its card starts a coached game at the suggested strength', async () => {

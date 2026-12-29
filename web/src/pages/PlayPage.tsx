@@ -28,7 +28,7 @@ import { measureBot, startPlay } from '../lib/botMeasures';
 import { useEngines, useGameData, useToast } from '../state/AppData';
 import type { BoardState, BookHit, Color } from '../types';
 import { CoachRook } from '../components/CoachRook';
-import { PlayCoach, useCoachTurn } from '../components/PlayCoach';
+import { moveSaid, PlayCoach, useCoachTurn } from '../components/PlayCoach';
 import { BotReport, DrawRule, reviewPoint, useBotReport } from '../components/BotReport';
 import { KeyMove, MoveTally, Versus } from '../components/ReviewSummary';
 import { storyLine, storyOf } from '../lib/commentary';
@@ -156,10 +156,13 @@ export function PlayPage() {
   const boardOver = !!(live && live.fen && atLive && live.result);
   const result = game?.resigned ? game.result : boardOver ? live!.result : null;
   const traveller = visit.traveller ?? (!game || game.botId || game.masterId || game.engineId ? undefined : people.find(person => person.name === game.botName));
+  // Rooky helps you against anyone, and speaks as the opponent only when he is.
+  const assisting = !!game?.coached && !bot?.coach;
   const coach = useCoachTurn({
     initialFen: game?.initialFen ?? START_FEN, moves: game?.moves ?? NO_MOVES, botName: opponentName,
     yourTurn: !!game?.coached && !held && !result && atLive && turn === game.playerColor && !busy,
-    assisting: !!traveller, speak: line => { if (!quiet) voice.speak({ narration: line }); },
+    assisting, speak: line => { if (!quiet) voice.speak(Array.isArray(line) ? { parts: line } : { narration: line }); },
+    onHint: () => { if (game) measureBot('hint', game); },
   });
   const readTiming = useMoveTiming(location.key, total,
     !!game && !!live && !result && !busy && atLive && turn === game.playerColor
@@ -292,7 +295,7 @@ export function PlayPage() {
         const mating = (judged?.motifs ?? []).some(m => m.startsWith('mateIn') || m === 'backRankMate');
         if (judged && judged.verdict === 'worse' && (judged.loss >= COACH_STEP_IN || mating)) {
           setHeld({ uci, judged });
-          if (!quiet) voice.speak({ narration: `${t('coach.holdOn', { san: judged.line[0] ?? uci })} ${whyItFails(tl, judged, botName)}` });
+          if (!quiet) voice.speak({ narration: `${t('coach.holdOn', { san: moveSaid(judged.line[0] ?? uci) })} ${whyItFails(tl, judged, botName)}` });
           return;
         }
       }
@@ -387,6 +390,23 @@ export function PlayPage() {
   const botLine = mechanics.line || (!total && chatterOn && !game.coached ? welcome : null);
   const rook = !result && !held && !game.coached && <CoachRook initialFen={game.initialFen} moves={game.moves} you={game.playerColor} botName={botName} board={live}
     thinking={busy && turn !== game.playerColor} reviewing={!atLive} />;
+  const thinkAgain = () => setHeld(null);
+  const playAnyway = () => { if (!held) return; setHeld(null); void move(held.uci, true); };
+  // On a phone what you can answer Rooky is in the action bar, and his words sit over the board.
+  const inBar = phone && !atTable;
+  const helper = game.coached && !result && (held ? (
+    <div className="coach-hold" data-helper={assisting || undefined} data-table={atTable || undefined} role="alert">
+      <Mascot pose="alarm" size={56} />
+      <div>
+        <strong>{t('coach.holdOn', { san: moveSaid(held.judged.line[0] ?? held.uci) })}</strong>
+        <p>{whyItFails(tl, held.judged, botName)}</p>
+        {!inBar && <div className="coach-hold-actions">
+          <button type="button" className="button primary" onClick={thinkAgain}>{t('coach.thinkAgain')}</button>
+          <button type="button" className="button" onClick={playAnyway}>{t('coach.playAnyway')}</button>
+        </div>}
+      </div>
+    </div>
+  ) : <PlayCoach atTable={atTable} inBar={inBar} coach={coach} />);
   const say = <>
     {!phone && !game.coached && (atTable ? botLine : mechanics.line) && <p key={botLine} className="bot-speech" role="status">“{botLine}”</p>}
     {game.masterId && bookNote !== undefined && !result && (
@@ -395,20 +415,7 @@ export function PlayPage() {
         : t('legend.outOfBook', { name: botName, elo: game.elo })}</p>
     )}
     {!phone && (!phoneJourney || !botLine) && rook}
-    {held && (
-      <div className="coach-hold" data-helper={traveller ? true : undefined} role="alert">
-        <Mascot pose="alarm" size={56} />
-        <div>
-          <strong>{t('coach.holdOn', { san: held.judged.line[0] ?? held.uci })}</strong>
-          <p>{whyItFails(tl, held.judged, botName)}</p>
-          <div className="coach-hold-actions">
-            <button type="button" className="button primary" onClick={() => setHeld(null)}>{t('coach.thinkAgain')}</button>
-            <button type="button" className="button" onClick={() => { const uci = held.uci; setHeld(null); void move(uci, true); }}>{t('coach.playAnyway')}</button>
-          </div>
-        </div>
-      </div>
-    )}
-    {game.coached && !held && !result && <PlayCoach atTable={atTable} coach={coach} onHint={() => measureBot('hint', game)} />}
+    {!inBar && helper}
   </>;
   const leave = () => { clearPlay(); navigate(visit.returnTo ?? '/play/bots'); };
   const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
@@ -421,13 +428,20 @@ export function PlayPage() {
   </> : confirmResign ? <>
     <PhoneAction icon="back" label={t('game.keepPlaying')} onClick={() => setConfirmResign(false)} />
     <PhoneAction icon="flag" label={t('game.confirmResign')} tone="danger" onClick={resign} />
+  </> : held ? <>
+    <PhoneAction icon="undo" label={t('coach.thinkAgain')} tone="primary" onClick={thinkAgain} />
+    <PhoneAction icon="play" label={t('coach.playAnyway')} onClick={playAnyway} />
   </> : <>
     <PhoneTableOptions />
-    {game.coached && <PhoneAction icon="undo" label={t('phone.takeBack')} disabled={busy || total < 1} onClick={takeBack} />}
+    {game.coached && <>
+      <PhoneAction icon="undo" label={t('phone.takeBack')} disabled={busy || total < 1} onClick={takeBack} />
+      <PhoneAction icon="hint" label={t('coach.hint')} tone="ask" disabled={!coach.canHint} onClick={coach.climb} />
+      <PhoneAction icon="target" label={t('view.threat')} pressed={coach.threat} disabled={!coach.canThreat} onClick={coach.toggleThreat} />
+    </>}
     {yourMoveCount(game) === 0
       ? <PhoneAction icon="exit" label={t('game.leave')} onClick={leave} />
       : <PhoneAction icon="flag" label={t('game.resign')} onClick={() => setConfirmResign(true)} />}
-    <PhoneAction icon="plus" label={t('phone.new')} tone="primary" onClick={() => navigate('/play/bots')} />
+    {!game.coached && <PhoneAction icon="plus" label={t('phone.new')} tone="primary" onClick={() => navigate('/play/bots')} />}
   </>;
 
   const actions = (
@@ -501,7 +515,7 @@ export function PlayPage() {
         onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
         players={{ white: info('white'), black: info('black') }} you={game.playerColor} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
         busyText={busy && game.coached && turn === game.playerColor ? t(brief ? 'coach.lookingShort' : 'coach.looking') : t(brief ? 'game.thinkingShort' : 'game.thinking', { name: botName })} onBoard={onBoard}
-        coachMarks={held ? { annotations: [{ from: held.uci.slice(0, 2), to: held.uci.slice(2, 4) }] } : game.coached ? coach.marks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
+        coachMarks={held ? { annotations: [held.uci, held.judged.uci[1]].flatMap((uci, i) => (uci ? [{ from: uci.slice(0, 2), to: uci.slice(2, 4), threat: i > 0 }] : [])) } : game.coached ? coach.marks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
         tableMenu={atTable ? { name: botName,
           strength: game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? undefined : t('game.botLevel', { level: game.level }),
           onClose: () => setConfirmResign(false), settings: <>
@@ -513,7 +527,7 @@ export function PlayPage() {
         showEmptyRook={!phoneJourney && ((!bot?.coach && !(traveller && game.coached)) || view === 'classic')}
         tableScene={atTable ? scene : null} journeyTable={phoneJourney}
         phoneHead={{ title: botName, back: '/play/bots', tools: livePlay && <ViewPicker compact /> }}
-        phoneTalk={game.coached ? undefined : botLine && atLive && !result ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
+        phoneTalk={game.coached ? helper && inBar ? helper : undefined : botLine && atLive && !result ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
           <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
             <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>

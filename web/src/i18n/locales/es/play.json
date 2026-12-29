@@ -322,7 +322,7 @@
     "hint": "Pista",
     "whichPiece": "¿Qué pieza?",
     "showMove": "Mostrar la jugada",
-    "threatButton_helper": "¿Qué amenaza {{bot}}?",
+    "threatButton_helper": "¿Hay amenazas?",
     "threatButton": "¿Qué amenazas?",
     "hideThreat": "Ocultar la amenaza",
     "takeBack": "Deshacer",

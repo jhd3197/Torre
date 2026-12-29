@@ -36,13 +36,20 @@ test('phone coach counts requested help and undo once, excluding automatic reads
     motifs: ['fork'], material: -3, best: { uci: 'd2d4', san: 'd4' } }));
   server.on('api/engine', () => ({ best: 'e7e5' }));
   renderAt('/play/bots');
-  fireEvent.click(await screen.findByText('Practice with Rooky'));
+  fireEvent.click(await screen.findByText('Practice with hints'));
   fireEvent.click(await screen.findByText('Start game', { selector: 'button' }));
   await screen.findByText(/Hi, I am Rooky/);
   expect(count.mock.calls).toEqual([['started', 'bot-coach', 0], ['suggested', 'bot-coach', 0]]);
-  fireEvent.click(screen.getByText('Hint', { selector: 'button' }));
-  fireEvent.click(await screen.findByText('Which piece?'));
-  fireEvent.click(screen.getByText('What are you threatening?'));
+  // On a phone the hint and the threat are in the action bar, beside Undo.
+  const hint = screen.getByText('Hint', { selector: '.phone-actions button' });
+  fireEvent.click(hint);
+  expect(await screen.findByText('One of your pieces can attack two things at once.')).toBeInTheDocument();
+  fireEvent.click(hint);
+  expect(await screen.findByText('Move your knight.')).toBeInTheDocument();
+  fireEvent.click(hint);
+  expect(await screen.findByText('The move is knight to f3.')).toBeInTheDocument();
+  expect(hint).toBeDisabled();
+  fireEvent.click(screen.getByText('Threat?', { selector: '.phone-actions button' }));
   await playMove('White pawn on e2', 'Empty e4');
   const anyway = await screen.findByText('Play it anyway');
   expect(events()).toEqual(['started', 'suggested', 'hint']);

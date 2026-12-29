@@ -58,11 +58,16 @@ const ACTION_ICONS = {
   trophy: <><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M17 5h3v2a3 3 0 0 1-3 3" /><path d="M7 5H4v2a3 3 0 0 0 3 3" /></>,
   exit: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></>,
   back: <path d="m15 18-6-6 6-6" />,
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  hint: <><path d="M9.5 18h5M10.5 21h3" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z" /></>,
+  target: <><circle cx="12" cy="12" r="6.5" /><path d="M12 2.5v5m0 9v5M2.5 12h5m9 0h5" /></>,
 };
 
 /** One of a game's bottom buttons: an icon over a short word. A `to` makes it a link. */
-export function PhoneAction({ icon, label, onClick, to, state, tone, id, disabled }: {
-  icon: keyof typeof ACTION_ICONS; label: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger'; id?: string; disabled?: boolean;
+export function PhoneAction({ icon, label, onClick, to, state, tone, id, disabled, pressed }: {
+  icon: keyof typeof ACTION_ICONS; label: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger' | 'ask'; id?: string; disabled?: boolean;
+  /** For a button that stays on until it is pressed again. */
+  pressed?: boolean;
 }) {
   const body = <>
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ACTION_ICONS[icon]}</svg>
@@ -71,7 +76,7 @@ export function PhoneAction({ icon, label, onClick, to, state, tone, id, disable
   const className = `phone-action${tone ? ` ${tone}` : ''}`;
   return to
     ? <Link className={className} id={id} to={to} state={state}>{body}</Link>
-    : <button type="button" className={className} id={id} onClick={onClick} disabled={disabled}>{body}</button>;
+    : <button type="button" className={className} id={id} onClick={onClick} disabled={disabled} aria-pressed={pressed}>{body}</button>;
 }
 
 export const darkTable = createFlag('chess-jd-dark-table', true);

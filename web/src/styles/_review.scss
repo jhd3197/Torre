@@ -10,7 +10,8 @@ $analysis: 'body[data-mode="replay"]';
 // Everything above and below the board: top bar, page padding, heading, both player strips, arrow key.
 $board-chrome: 290px;
 
-/* Board arrows: green for the engine's best move, blue for the move played. Flat ends, and a line that
+/* Board arrows: green for the engine's best move, blue for the move played, red for what the opponent
+   threatens. A light edge keeps them clear of the green squares. Flat ends, and a line that
    stops where its head begins (ChessBoard ARROW_TRIM), so no round cap shows at either end. */
 #hint-arrow,
 #next-arrow,
@@ -20,8 +21,15 @@ $board-chrome: 290px;
   stroke-linecap: butt;
   stroke-linejoin: round;
 }
+.workspace #arrows {
+  filter: drop-shadow(0 0 1px $ivory) drop-shadow(0 0 1px $ivory);
+}
 #hint-arrow {
   stroke: $green-500;
+  opacity: 0.9;
+}
+.lesson-arrow.threat {
+  stroke: $red-600;
   opacity: 0.9;
 }
 #next-arrow {
@@ -38,6 +46,9 @@ $board-chrome: 290px;
   &.lesson-arrowhead {
     fill: $green-600;
   }
+  &.threat-arrowhead {
+    fill: $red-600;
+  }
   &.plan-arrowhead {
     fill: $orange-500;
   }
@@ -51,6 +62,12 @@ $board-chrome: 290px;
   }
   #next-arrow {
     stroke: $sage-500;
+  }
+  .lesson-arrow.threat {
+    stroke: $orange-500;
+  }
+  #arrows marker path.threat-arrowhead {
+    fill: $orange-500;
   }
   #arrows marker path.arrowhead {
     fill: $blue-600;
