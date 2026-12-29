@@ -4,7 +4,7 @@
 // the move, and what it threatens. The word before a mistake comes from the play page, which
 // checks each move before it is played. Everything said is shown too; the quiet coach only shows.
 // Moves are given in words ("knight takes on e4"), which need no letters to know and are recorded.
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Mascot } from './Reward';
@@ -113,6 +113,12 @@ export function useCoachTurn({ initialFen, moves, yourTurn, botName, assisting, 
     canHint: yourTurn && !!best && rung < 3, canThreat: yourTurn && !!hint, climb, toggleThreat };
 }
 
+const LONG = 56; // characters: about two lines on a phone
+/** His words. A phone sets a long sentence smaller, so that all of it can be read. */
+function Words({ text, atTable, children }: { text: string; atTable?: boolean; children?: ReactNode }) {
+  return <p className={atTable ? undefined : 'coach-bubble'} data-long={text.length > LONG || undefined}>{text}{children}</p>;
+}
+
 /** What Rooky says about the position, and what you can ask him. `inBar` leaves the asking to the
  *  phone's action bar, where a thumb reaches it. */
 export function PlayCoach({ coach, atTable, inBar }: {
@@ -120,10 +126,9 @@ export function PlayCoach({ coach, atTable, inBar }: {
 }) {
   const { t } = useTranslation('play');
   const { lines, yourTurn, assisting, botName, count, unasked, rung, threat, threatened } = coach;
-  const bubble = atTable ? undefined : 'coach-bubble';
   if (!yourTurn) return (
     <div className="play-coach waiting" data-helper={assisting || undefined} data-table={atTable || undefined} aria-live="polite">
-      <div className="play-coach-head"><Mascot pose="thinking" size={44} /><p className={bubble}>{assisting ? t('view.predict', { bot: botName }) : t('coach.myMove', { bot: botName })}</p></div>
+      <div className="play-coach-head"><Mascot pose="thinking" size={44} /><Words atTable={atTable} text={assisting ? t('view.predict', { bot: botName }) : t('coach.myMove', { bot: botName })} /></div>
     </div>
   );
   const threatLabel = threat ? t('coach.hideThreat') : t('coach.threatButton', { context: assisting ? 'helper' : undefined, bot: botName });
@@ -131,8 +136,8 @@ export function PlayCoach({ coach, atTable, inBar }: {
     <div className="play-coach" data-helper={assisting || undefined} data-table={atTable || undefined} aria-live="polite">
       <div className="play-coach-head">
         <Mascot pose={threat && threatened ? 'alarm' : unasked && !rung ? 'point' : rung ? 'pointer' : 'thinking'} size={44} />
-        <p className={bubble}>{atTable && !rung && !threat && (!count || !unasked)
-          ? t('view.yourMove') : lines.length ? lines.at(-1) : t(assisting ? 'view.yourMove' : 'coach.ready')}</p>
+        <Words atTable={atTable} text={atTable && !rung && !threat && (!count || !unasked)
+          ? t('view.yourMove') : lines.at(-1) ?? t(assisting ? 'view.yourMove' : 'coach.ready')} />
       </div>
       {!inBar && lines.length > 1 && <ul className="play-coach-lines">{lines.slice(0, -1).map(line => <li key={line}>{line}</li>)}</ul>}
       {!inBar && <div className="play-coach-actions">

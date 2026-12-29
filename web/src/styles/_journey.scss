@@ -179,15 +179,6 @@
         font-size: $fs-base;
       }
     }
-    .coach-hold[data-helper] {
-      --rook-size: min(18vw, 80px);
-      line-height: 1.18;
-      padding: 6px 8px;
-      p {
-        margin-bottom: 5px;
-        max-height: calc(var(--help-height) - 65px);
-      }
-    }
     .play-coach:not([data-helper]) {
       padding: 10px 14px;
       .play-coach-actions button {
@@ -276,11 +267,32 @@
         }
       }
     }
-    .coach-hold[data-helper] {
-      p {
-        max-height: 2.5em;
-        overflow-y: auto;
+    .play-coach[data-helper] {
+      display: flex;
+      flex-direction: column;
+      max-height: clamp(108px, 34dvh - 12px, 146px);
+      overflow: hidden;
+      .play-coach-head {
+        min-height: 0;
+        p {
+          max-height: 100%;
+          overflow-y: auto;
+          &[data-long] {
+            font-size: $fs-sm;
+            line-height: 1.22;
+          }
+        }
       }
+      .play-coach-actions {
+        flex: none;
+      }
+    }
+    // The game waits while he explains a move he stopped: his card may cover the scene.
+    .coach-hold[data-helper] {
+      top: auto;
+      max-height: calc(100% - var(--bar-bottom) - var(--bar-height) - 20px);
+      font-size: $fs-sm;
+      line-height: 1.22;
       > img {
         width: 40px;
         height: 40px;

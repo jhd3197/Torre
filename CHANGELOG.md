@@ -52,6 +52,10 @@ the GitHub release's notes.
   page, which is free. Your Coach plan sounded like something you pay for.
 - **Switches no longer flash blue on Android.** Tapping a row with a switch, or a line such as More options, lit up
   the whole row in light blue for a moment.
+- **You can read everything Rooky says during a game.** Long sentences were cut off on many phones, above all when he
+  stopped a move and explained why. Now they fit beside the whole board, in every view and with the phone sideways.
+- **The Journey and Immersive views fill short phones.** The table stood to the left there, with a dark strip beside
+  it. On a tablet, whose turn it is no longer slides under the view buttons.
 
 ## 0.6.9 - 2026-12-28
 
