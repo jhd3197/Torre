@@ -51,7 +51,7 @@ export function useBotReport(game: PlaySave, on: boolean): BotReportData | null 
     if (cached) return;
     let live = true;
     api<BotReportData>('api/played/report', {
-      initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, notes: game.botNotes ?? [],
+      initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, notes: game.botNotes ?? [], elo: game.elo,
     }).then(data => { if (live) { reports.set(game, data); setReport(data); } }, () => { if (live) setReport(null); });
     return () => { live = false; };
     // The key is the game itself; the save object changes identity on every render.

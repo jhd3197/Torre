@@ -5,6 +5,7 @@ import chess
 
 from torre.server import api_board
 from torre.analysis import bot_report
+from torre.analysis import game_rating
 from torre.analysis import game_stats
 from torre.server.routes import BadRequest
 
@@ -38,6 +39,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(card['grades']['bot']['blunder'], 1)
         self.assertEqual(sum(card['grades']['bot'].values()), 3)
         self.assertEqual(card['evals'], EVALS)
+
+    def test_the_bots_estimate_starts_at_the_rating_it_was_set_to_as_in_the_review(self):
+        ucis = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5', 'c2c3', 'g8f6', 'd2d3', 'd7d6',
+                'e1g1', 'e8g8', 'b1d2', 'a7a6', 'c4b3', 'c5a7', 'h2h3', 'h7h6', 'f1e1', 'f8e8',
+                'd2f1', 'c8e6', 'f1g3', 'd6d5', 'e4d5', 'e6d5', 'b3c2', 'd8d7', 'g3e4', 'f6e4']
+        evals = [[20 + 15 * (i % 3), None] for i in range(len(ucis) + 1)]
+        card = lambda rating: bot_report.report(chess.STARTING_FEN, ucis, 'white', evals, bot_rating=rating)['rating']
+        game = {'user_color': 'white', 'opp_rating': 700, 'type': 'studio', 'initialFen': chess.STARTING_FEN, 'moves': ucis}
+        review = game_rating.for_game(game, {'evals': evals})
+        self.assertEqual(card(700), {'you': review['user'], 'bot': review['opp']})
+        self.assertLess(card(700)['bot'], card(None)['bot'])
+        self.assertEqual(card(700)['you'], card(None)['you'])
 
     def test_your_costliest_mistake_is_offered_to_retry(self):
         card = bot_report.report(chess.STARTING_FEN, MOVES, 'black', EVALS)

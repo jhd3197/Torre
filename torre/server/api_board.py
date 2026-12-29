@@ -477,7 +477,7 @@ def played_report(req):
         else:
             evals.append([0, None])
     return bot_report.report(payload.get('initialFen') or chess.STARTING_FEN, moves, payload['playerColor'], evals, notes,
-                             grades=[ply['grade'] for ply in plies[1:]])
+                             grades=[ply['grade'] for ply in plies[1:]], bot_rating=payload.get('elo'))
 
 
 @ROUTES.post('/api/played')
