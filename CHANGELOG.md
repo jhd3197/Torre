@@ -31,6 +31,8 @@ the GitHub release's notes.
   Rooky's words stay above the board, on the smallest screens too. Moves are said in words, such as knight takes on
   e4, and a threat is a red arrow. When Rooky stops a move, you see what your opponent would answer. Against another
   bot Rooky now talks as your helper, not as your opponent.
+- **Today's session is on the first screen of the Coach page on a phone.** The big green header is now one line with
+  your level, and Rooky stands beside what he says, so you no longer scroll to find Start.
 
 ### Fixed
 

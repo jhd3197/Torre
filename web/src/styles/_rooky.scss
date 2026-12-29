@@ -706,24 +706,40 @@
 }
 
 @include down(md) {
-  .rooky-hero {
-    padding: 18px;
-    border-radius: 22px;
+  .rooky-home {
+    gap: 22px;
   }
-  .rooky-briefing.rook-speaker {
-    flex-direction: column;
-    align-items: center;
+  .rooky-top {
     gap: 14px;
   }
+  .rooky-hero {
+    padding: 12px;
+    border-radius: 22px;
+  }
+  // Rooky stands beside what he says, so today's session is on the same screen.
+  .rooky-briefing.rook-speaker {
+    align-items: flex-end;
+    gap: 10px;
+  }
   .rooky-briefing .rook-speaker-bubble {
-    align-self: stretch;
+    min-height: 0;
+    padding: 12px 14px 8px;
     p {
       font-size: $fs-base;
+      line-height: 1.4;
     }
   }
+  .rooky-briefing .rook-speaker-name {
+    display: none;
+  }
   .rooky-figure {
-    width: 132px;
-    height: 140px;
+    width: 84px;
+    height: 96px;
+    grid-template-columns: 100%;
+    border-radius: 20px;
+    .cursor-rook {
+      zoom: 0.66;
+    }
   }
   .rooky-asks button {
     padding: 7px 12px;

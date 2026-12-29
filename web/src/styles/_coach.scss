@@ -398,12 +398,37 @@
   .coach-hub {
     padding-top: 16px;
   }
+  // The page's name with your level beside it, then the tabs: what to do next is on the first screen.
   .coach-head {
-    align-items: stretch;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .coach-head-main {
+    display: contents;
+    > h1 {
+      order: -2;
+    }
+    > .coach-tabs,
+    > p {
+      grid-column: 1 / -1;
+    }
+  }
+  .coach-hub:not([data-view="progress"]) .coach-head-main > p {
+    display: none;
   }
   .coach-head-side {
+    order: -1;
     margin-left: 0;
+    // The model's name needs a line of its own.
+    &:has(.coach-model-menu) {
+      grid-column: 1 / -1;
+    }
+  }
+  .coach-level-text > span {
+    display: none;
   }
   .bots-segments.coach-tabs {
     width: 100%;
