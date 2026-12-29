@@ -43,8 +43,9 @@ the GitHub release's notes.
   you read it on the board: Why was Qb3 a mistake?
 - **The welcome closes on the first tap.** It used to stay on screen until the server had answered, which could take a
   few seconds for a new player.
-- **A free piece you did not take gets the right clue.** In a lesson from your own game, Rooky now says that
-  something is free to take. Before, he told you to guard your own pieces.
+- **Rooky's words fit the position.** In a lesson from your own game, he now says that something is free to take.
+  Before, he told you to guard your own pieces. A king that steps out of check is no longer said to leave its
+  shelter.
 - **The link under Rooky's words about a game has a clearer name.** It says Your training plan and opens the Coach
   page, which is free. Your Coach plan sounded like something you pay for.
 

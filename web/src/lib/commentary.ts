@@ -260,7 +260,7 @@ export function themeOf(san: string, uci: string, before: BoardState, after: Boa
   if (HOMES[moving]?.includes(from)) return { kind: targets.length ? 'tempo' : 'develop', piece: PIECES[type] };
   if (targets.length && targets[0] !== 'king') return { kind: 'attacks', piece: targets[0] };
   if (type === 'q' && ply != null && ply <= EARLY_QUEEN) return { kind: 'earlyQueen' };
-  if (type === 'k' && Object.values(after.pieces).includes('Q') && Object.values(after.pieces).includes('q')) return { kind: 'kingWalk' };
+  if (type === 'k' && !before.check && Object.values(after.pieces).includes('Q') && Object.values(after.pieces).includes('q')) return { kind: 'kingWalk' };
   if (type === 'r' && from[0] !== to[0] && !Object.entries(after.pieces).some(([at, piece]) => at[0] === to[0] && piece.toLowerCase() === 'p')) {
     return { kind: 'openFile' };
   }
