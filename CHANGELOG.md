@@ -50,6 +50,8 @@ the GitHub release's notes.
   shelter.
 - **The link under Rooky's words about a game has a clearer name.** It says Your training plan and opens the Coach
   page, which is free. Your Coach plan sounded like something you pay for.
+- **Switches no longer flash blue on Android.** Tapping a row with a switch, or a line such as More options, lit up
+  the whole row in light blue for a moment.
 
 ## 0.6.9 - 2026-12-28
 
