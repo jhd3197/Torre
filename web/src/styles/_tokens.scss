@@ -204,8 +204,9 @@ $table-selected: #69bc9c;
 $cabin-blue: #142c42;
 $cabin-water: #35b4b5;
 
-$board-forest-light: #ececdb;
-$board-forest-dark: #79917b;
+// The board everywhere: torre.sh draws its diagrams, emails and shared pictures in the same two colors (gateway/board.py).
+$board-forest-light: #f5ecd7;
+$board-forest-dark: #5f9270;
 $board-maple-light: #eac599;
 $board-maple-dark: #2c4331;
 $board-maple-rim: #26392b;

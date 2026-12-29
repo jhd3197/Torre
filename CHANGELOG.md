@@ -20,6 +20,8 @@ the GitHub release's notes.
 - **Home on a phone shows what matters, all at once.** Your next step, the game you left, four places to go and a
   short list for today fit on about one screen. Home opens on what it knew from your last visit, so nothing drops
   in late while Torre is starting.
+- **The board is a fuller green.** The standard board has deep green and warm cream squares, so the pieces stand out
+  more, and so does the last move. The other board themes in Settings stay as they were.
 - **Picking a bot on a phone is quicker.** Everyone shows as a face with a first name and a rating, by how hard they
   are for you, so you see twelve at once instead of four. Tap one and its whole card fits the screen: who it is,
   your color and Start. Countries, events and legends open in the same list.
