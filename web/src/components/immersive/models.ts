@@ -368,8 +368,8 @@ void main(){
 }`;
 const fragment = `
 precision highp float;
-uniform float white,shadow,foot;
-uniform vec3 eye;
+uniform float white,shadow,foot,polish;
+uniform vec3 eye,tint,ring;
 varying vec3 N,P,local;
 varying float inset;
 float band(float z, float height, float halfWidth){
@@ -395,16 +395,20 @@ void main(){
   float gloss=pow(max(dot(normalize(key+v),n),0.),52.);
   float cool=pow(max(dot(normalize(vec3(.78,.35,.48)),n),0.),24.);
   float z=local.z;
-  // Warm satin ivory and polished dark walnut, with a recessed brass foot.
+  // The set's colour, with a recessed ring around the foot.
   float grain=sin(141.*z+7.*sin(6.*local.x+4.*local.y)+2.*sin(17.*z));
-  vec3 body=mix(vec3(.156,.145,.145),vec3(.927,.832,.67),white);
-  body*=1.+grain*mix(.034,.009,white);
+  vec3 body=tint*(1.+grain*mix(.034,.009,max(white,polish)));
   float metal=band(z,.09*foot,.009*foot);
-  body=mix(body,vec3(.68,.405,.15),metal);
+  body=mix(body,ring,metal);
   float lower=mix(.76,1.,smoothstep(-.52,.12,n.z));
   vec3 illumination=vec3(.456,.418,.396)+vec3(.512,.47,.413)*light+
        vec3(.31,.331,.373)*bounce+vec3(.14,.112,.082)*max(dot(window,n),0.);
   vec3 color=body*illumination*lower;
+  // A polished set shows the room in its own colour: dark wood below, a bright band at the horizon, light above.
+  float up=reflectDir.z;
+  float room=.12+.66*smoothstep(-.58,-.02,up)-.50*smoothstep(.0,.26,up)+.62*smoothstep(.34,.92,up);
+  room+=.5*pow(max(dot(reflectDir,window),0.),5.)+.3*pow(max(dot(reflectDir,fill),0.),14.);
+  color=mix(color,body*mix(body,vec3(1.),clamp(room*.85,0.,1.))*(.30+1.05*room)*lower,polish*(1.-metal));
   float rim=pow(max(dot(normalize(vec3(.83,-.48,.25)),n),0.),10.);
   color+=(1.22-.54*white)*(vec3(.48,.422,.366)*gloss+vec3(.205,.185,.16)*strip+
     vec3(.155,.178,.206)*cool+vec3(.23,.169,.086)*rim);
@@ -478,14 +482,15 @@ function makeRenderer(gl: WebGLRenderingContext) {
     throw error;
   }
 
-  const names = ['base', 'perspective', 'white', 'side', 'shadow', 'foot', 'rise', 'vertical', 'footprint', 'depthAxis', 'eye'];
+  const names = ['base', 'perspective', 'white', 'side', 'shadow', 'foot', 'rise', 'vertical', 'footprint', 'depthAxis', 'eye',
+    'tint', 'ring', 'polish'];
   const uniform = Object.fromEntries(names.map(key => [key, gl.getUniformLocation(program, key)]));
   const attributes = ['vertex', 'normal', 'detail'].map(key => gl.getAttribLocation(program, key));
   for (const id of attributes) gl.enableVertexAttribArray(id);
   gl.clearColor(0, 0, 0, 0);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  function paint(lens: Lens, figures: Figure[], flipped: boolean) {
+  function paint(lens: Lens, figures: Figure[], flipped: boolean, colours: Colours) {
     const { ratio, c, s, distance, rise, vertical } = lens;
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.uniform1f(uniform.perspective, 1 / ratio - 1);
@@ -517,6 +522,10 @@ function makeRenderer(gl: WebGLRenderingContext) {
         if (shadows) gl.uniform3f(uniform.base, x + 0.25 * z, y + 0.19 * z, 0);
         else gl.uniform3f(uniform.base, x, y, z);
         gl.uniform1f(uniform.white, white ? 1 : 0);
+        const [body, ring, polish] = colours[white ? 0 : 1];
+        gl.uniform3fv(uniform.tint, body);
+        gl.uniform3fv(uniform.ring, ring);
+        gl.uniform1f(uniform.polish, polish);
         gl.uniform1f(uniform.side, white !== flipped ? 1 : -1);
         gl.uniform1f(uniform.shadow, shadows ? 1 - z * 1.8 : 0);
         gl.uniform1f(uniform.foot, type === 'p' ? 0.82 : 1);
@@ -525,6 +534,21 @@ function makeRenderer(gl: WebGLRenderingContext) {
     }
   }
   return { paint, release };
+}
+
+// Body, foot ring and polish (0 satin, 1 metal) for each side. Turned ivory and walnut with a brass ring,
+// unless the piece set brings its own: seven numbers from 0 to 1 in --solid-white and --solid-black.
+type Look = readonly [body: number[], ring: number[], polish: number];
+type Colours = readonly [white: Look, black: Look];
+const BRASS = [0.68, 0.405, 0.15];
+const TURNED: Colours = [[[0.927, 0.832, 0.67], BRASS, 0], [[0.156, 0.145, 0.145], BRASS, 0]];
+export function coloursOf(board: HTMLElement): Colours {
+  const style = getComputedStyle(board);
+  const [white, black] = ['--solid-white', '--solid-black'].map((name, side): Look => {
+    const v = style.getPropertyValue(name).trim().split(/\s+/).map(Number);
+    return v.length === 7 && v.every(n => n >= 0 && n <= 1) ? [v.slice(0, 3), v.slice(3, 6), v[6]] : TURNED[side];
+  });
+  return [white, black];
 }
 
 // The display order already includes flip, blindfold and any pending move.
@@ -584,7 +608,7 @@ export function mountModels(surface: HTMLElement, lens: Lens) {
       canvas.height = height;
     }
     const flipped = board.querySelector<HTMLElement>('.square')?.dataset.square === 'h1';
-    renderer.paint(lens, placedFigures(board, schedule), flipped);
+    renderer.paint(lens, placedFigures(board, schedule), flipped, coloursOf(board));
   }
 
   function lost(event: Event) {
