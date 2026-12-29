@@ -104,9 +104,16 @@ $gutter: 14px;
   font-size: $fs-xl;
   font-weight: 900;
   letter-spacing: 0.02em;
+  // The narrowest phones have no room for the name beside three buttons.
+  @media (max-width: 350px) {
+    .phone-home-head:has(torre-inbox > *) & {
+      display: none;
+    }
+  }
 }
 .phone-streak {
   margin-left: auto;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -284,24 +291,25 @@ $gutter: 14px;
   flex-direction: column;
   gap: 8px;
 }
-// Slim rows of one height in one box: today's list and your games.
+// Slim rows of one height in one box: today's list and your games. The gaps between them are the lines.
 .phone-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
   border-radius: 20px;
-  background: $white;
+  background: $lobby-track;
   border: 1.5px solid $lobby-line;
   overflow: hidden;
-  > * + *,
-  > :not(.phone-row, li) > * {
-    border-top: 1.5px solid $lobby-track;
-  }
-  > :first-child > * {
-    border-top: 0;
+  // Rows that torre.sh adds stand in the list like the others.
+  > :not(.phone-row, li) {
+    display: contents;
   }
 }
 .phone-row {
+  background: $white;
   display: flex;
   align-items: center;
   gap: 12px;

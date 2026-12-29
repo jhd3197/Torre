@@ -10,6 +10,11 @@
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
   background: var(--rail-bg);
   border-top: 1.5px solid var(--rail-edge);
+  // Long words touch on the narrowest phones.
+  @media (max-width: 350px) {
+    padding-inline: 2px;
+    letter-spacing: -0.05em;
+  }
 }
 
 .tab-item {

@@ -89,7 +89,7 @@ function Row({ to, art, title, detail, action, done }: { to: string; art: string
   );
 }
 
-/** What else there is to do today. torre.sh adds the daily chest. */
+/** What else there is to do today. torre.sh adds the daily chest, and a new message above everything. */
 function PhoneToday(props: HomeProps) {
   const { t } = useTranslation('home');
   const { t: tPuzzles } = useTranslation('puzzles');
@@ -103,6 +103,7 @@ function PhoneToday(props: HomeProps) {
     <section className="phone-today" aria-labelledby="phone-today-title">
       <div className="phone-section-head"><h2 id="phone-today-title">{t('today.label')}</h2></div>
       <div className="phone-rows">
+        <StudioSlot name="news" />
         {waiting && <span className="phone-row waiting" aria-hidden="true"><i /><span><strong /><small /></span></span>}
         {other && <Row to={other.to} art={other.art} title={other.title} detail={other.short ?? other.detail} action={tPuzzles(other.begun ? 'today.resume' : 'today.start')} />}
         {done && <Row to={puzzlePath(PUZZLE_TODAY)} art={PAGE_ART.Puzzles} title={tPuzzles('today.title')} detail={tPuzzles('today.cardDone')} done />}
@@ -162,6 +163,7 @@ export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { sa
         <Link className={`phone-streak${streak ? '' : ' cold'}`} to="/profile" aria-label={t('today.streak', { count: streak })}>
           <FlameIcon lit={streak > 0} size={15} />{t('phone.days', { count: streak })}
         </Link>
+        <StudioSlot name="inbox" />
         <Link className="phone-icon-button" to="/settings" aria-label={t('phone.settings')}>{GEAR}</Link>
       </header>
       <PhoneHero {...props} name={name} />
