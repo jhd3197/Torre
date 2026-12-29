@@ -231,6 +231,16 @@ class GeneratedLessonTests(unittest.TestCase):
         self.assertEqual(slip['line'], 'This move allowed checkmate in one.')
         self.assertIn(slip['lesson'], skills.teaching_lessons('mate-in-one'))
 
+    def test_a_free_piece_you_walked_past_is_not_explained_as_one_you_left_behind(self):
+        for lang in translations.LANGS:
+            with self.subTest(lang=lang):
+                lines = coach_lessons.Lines(lang)
+                self.assertIsNone(lines.seek('hanging-piece', 'allowed'))
+                self.assertIsNone(lines.seek('fork', 'missed'))
+                seek = lines.seek('hanging-piece', 'missed')
+                self.assertTrue(seek['rule'] and seek['clue'])
+                self.assertNotIn(lines.skill('hanging-piece', 'idea'), seek.values())
+
     def test_a_clean_game_has_no_lesson(self):
         clean = {**record(), 'worst_moves': [w for w in record()['worst_moves'] if w['class'] != 'blunder']}
         (self.data / 'analysis.jsonl').write_text(json.dumps(clean) + '\n', encoding='utf-8')

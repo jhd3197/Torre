@@ -106,6 +106,14 @@ class Lines:
     def skill(self, skill, field='name'):
         return self.t(f'skills.{skill}.{field}')
 
+    def seek(self, skill, kind):
+        """A rule and a clue for a free piece you walked past, or None. The skill's own idea guards your
+        pieces. These are Rooky's words from a game, which the downloaded voices do not have."""
+        if (skill, kind) != ('hanging-piece', 'missed'):
+            return None
+        nudges = _locale(self.lang, 'play')['coach']['nudge']
+        return {'rule': nudges['general_helper'], 'clue': nudges['free']}
+
     def move_words(self, board, move):
         """A move in recorded words ('knight takes on f5', 'with check'), as commentary.ts moveWords()."""
         words = []
@@ -221,7 +229,8 @@ def slips(game, analysis, scan_rows, lines):
         if skill and ply in slipped and (ply not in found or found[ply]['kind'] == 'missed' and row.get('kind') == 'allowed'):
             found[ply] = {'ply': ply, 'skill': skill, 'kind': row.get('kind'), 'name': lines.skill(skill),
                           'title': lines.skill(skill, 'title'), 'line': lines.skill(skill, row.get('kind')),
-                          'idea': lines.skill(skill, 'idea'), 'lesson': next(iter(skills.teaching_lessons(skill)), None)}
+                          'idea': lines.skill(skill, 'idea'), 'seek': lines.seek(skill, row.get('kind')),
+                          'lesson': next(iter(skills.teaching_lessons(skill)), None)}
     return [found[ply] for ply in sorted(found)]
 
 
@@ -540,14 +549,15 @@ def _render_step(step, plan, lines, cache):
                 'title': lines.text('moveTitle', move=number), 'narration': narration.strip(), 'demo': demo,
                 'marks': [[chess.square_name(played.from_square), chess.square_name(played.to_square)]], 'pose': 'magnify'}
     if kind == 'moment-play':
-        prompt = lines.t('lesson.find', seed)
+        prompt, seek = lines.t('lesson.find', seed), lines.seek(skill, step.get('kind'))
         return {'kind': 'play', 'fen': board.fen(), 'orientation': _side(board), 'prompt': prompt, 'narration': prompt,
-                'title': lines.text('findTitle'), 'hint': lines.skill(skill, 'idea') if skill else None,
+                'title': lines.text('findTitle'), 'hint': seek['clue'] if seek else lines.skill(skill, 'idea') if skill else None,
                 'success': lines.t('lesson.solved', seed), 'line': [better.uci()], 'pose': 'thinking'}
     if kind == 'moment-choose':
         others = [s for s in skills.SKILLS if s != skill and skills.SKILLS[s]['motif_tags']]
         rng = random.Random(seed)
-        options = [{'text': lines.skill(skill, 'option'), 'correct': True, 'why': lines.skill(skill, 'idea')}]
+        why = 'missed' if lines.seek(skill, step.get('kind')) else 'idea'
+        options = [{'text': lines.skill(skill, 'option'), 'correct': True, 'why': lines.skill(skill, why)}]
         options += [{'text': lines.skill(s, 'option'), 'why': lines.skill(s, 'idea')} for s in rng.sample(others, 2)]
         rng.shuffle(options)
         question = lines.t('lesson.whatWentWrong')
