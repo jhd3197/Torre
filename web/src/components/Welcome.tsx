@@ -30,7 +30,11 @@ export function FirstRun() {
 }
 
 function Welcome({ onDone }: { onDone: () => void }) {
-  const finish = () => { void api('api/setup', { onboarded: true }).finally(onDone); };
+  // Saved on the side: a new player's first tap opens Home at once, however busy the server still is.
+  const finish = () => {
+    onDone();
+    api('api/setup', { onboarded: true }).catch(() => { /* the welcome comes back next time */ });
+  };
   return (
     <div className="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className="welcome-card">

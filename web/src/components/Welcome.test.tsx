@@ -27,6 +27,16 @@ test('a fresh install welcomes the reader: language, the voice pack with its siz
   expect(server.calls.some(c => c.path === 'api/setup' && (c.body as { onboarded?: boolean })?.onboarded)).toBe(true);
 });
 
+test('the welcome closes at once, before the server has answered', async () => {
+  const server = fakeServer();
+  server.on('api/setup', body => (body ? new Promise(() => { /* still busy */ }) : { onboarded: false }));
+  server.on('api/packs', () => ({ packs: [pack], job: idle }));
+  render(<FirstRun />);
+  fireEvent.click(await screen.findByRole('button', { name: /browser/i }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(server.calls.some(c => c.path === 'api/setup' && c.body)).toBe(true);
+});
+
 test('German setup works without an installed German voice pack', async () => {
   const server = fakeServer();
   server.on('api/setup', () => ({ onboarded: false }));
