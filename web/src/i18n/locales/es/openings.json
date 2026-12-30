@@ -1,76 +1,107 @@
 {
-  "browse": "Buscar una apertura",
-  "find": "Nombre o primeras jugadas",
-  "noMatch": "No se encontraron líneas.",
-  "returnDeck": "Volver al repertorio",
-  "practice": "Practicar con {{color}}",
-  "show": "Mostrar jugada",
-  "wrong": "{{move}} sigue otra línea. Inténtalo de nuevo.",
-  "complete": "Línea completada",
-  "again": "Repetir",
-  "switch": "Cambiar de lado",
-  "choose": "Elige una línea para practicar sin cambiar tu repertorio.",
   "page": {
-    "label": "Entrenador de repertorio de aperturas",
-    "modes": "Modos de entrenamiento",
-    "drills": "Ejercicios de errores",
-    "endgames": "Práctica de finales"
+    "label": "Aperturas"
   },
-  "counts": {
-    "due": "Pendientes",
-    "newToday": "Nuevas hoy",
-    "learned": "Aprendidas",
-    "ofTotal": "de {{total}}"
-  },
+  "loading": "Cargando tus aperturas…",
   "tryAgain": "Intentar de nuevo",
-  "loading": "Cargando tu repertorio…",
-  "done": {
-    "title": "Repertorio repasado",
-    "nextReview": "Tu próximo repaso es {{when}}.",
-    "comeBack": "Vuelve mañana para ver posiciones nuevas.",
-    "newWaiting_one": " Hay {{count}} posición nueva esperando; recibes {{perDay}} al día.",
-    "newWaiting_other": " Hay {{count}} posiciones nuevas esperando; recibes {{perDay}} al día."
-  },
-  "empty": {
-    "title": "Todavía no hay repertorio",
-    "body": "Las posiciones a las que llegas una y otra vez en las aperturas de tus partidas se convierten aquí en tarjetas. Importa más partidas o añade abajo una línea propia."
-  },
-  "source": {
-    "start": "Posición inicial",
-    "after": "Después de {{line}}"
-  },
-  "prompt": {
-    "white": "<strong>Juegan las blancas.</strong> Haz la jugada de tu repertorio.",
-    "black": "<strong>Juegan las negras.</strong> Haz la jugada de tu repertorio.",
-    "seen_one": " Llegaste a esta posición en {{count}} partida.",
-    "seen_other": " Llegaste a esta posición en {{count}} partidas.",
-    "custom": " Esta posición es de una línea que añadiste."
-  },
-  "verdict": {
-    "correct": "<strong>{{move}}</strong> Esa es la jugada de tu repertorio.",
-    "missed": "<strong>{{move}}</strong> no es la jugada de tu repertorio. Aquí juegas <best>{{best}}</best>."
-  },
-  "detail": {
-    "corrected": "Nunca jugaste aquí una jugada sólida, así que esta tarjeta pide la elección del motor.",
-    "played": "En tus partidas: {{moves}}.",
-    "returns": "Esta posición vuelve {{when}}."
-  },
-  "actions": {
-    "next": "Siguiente posición"
-  },
   "color": {
     "white": "Blancas",
     "black": "Negras"
   },
-  "lines": {
+  "places": {
+    "label": "Cuándo necesitas una apertura",
+    "white": "Blancas",
+    "whiteTip": "Llevas blancas y haces la primera jugada.",
+    "e4": "Contra e4",
+    "e4Tip": "Llevas negras y las blancas empiezan con el peón que está delante del rey.",
+    "d4": "Contra d4",
+    "d4Tip": "Llevas negras y las blancas empiezan con el peón que está delante de la dama.",
+    "known": "Ya te sabes una apertura para esto."
+  },
+  "room": {
+    "play": "Ver otra vez las jugadas",
+    "learn": "Aprenderla",
+    "goOn": "Seguir aprendiendo",
+    "again": "Jugarla otra vez",
+    "known": "Te sabes {{known}} de {{total}} jugadas",
+    "due_one": "{{count}} por repasar",
+    "due_other": "{{count}} por repasar",
+    "back": "Próximo repaso {{when}}"
+  },
+  "due": {
+    "title_one": "{{count}} jugada por repasar",
+    "title_other": "{{count}} jugadas por repasar",
+    "white": "Aquí llevas blancas. ¿Qué juegas?",
+    "black": "Aquí llevas negras. ¿Qué juegas?",
+    "start": "Repasar ahora"
+  },
+  "own": {
     "title": "Tus propias líneas",
-    "body": "Añade una línea para practicarla. Sus jugadas mandan sobre las de tus partidas.",
-    "color": "Juega la línea con",
-    "moves": "Jugadas",
-    "placeholder": "1. e4 e5 2. Nf3 Nc6",
-    "add": "Añadir línea",
-    "added": "Línea añadida a tu repertorio.",
+    "add": "Añadir tu propia línea",
+    "fresh_one": "{{count}} jugada nueva de tus partidas y líneas",
+    "fresh_other": "{{count}} jugadas nuevas de tus partidas y líneas",
     "remove": "Quitar",
-    "removeLabel": "Quitar {{line}}"
+    "removeLabel": "Quitar {{line}}",
+    "new": "Tu propia línea",
+    "how": "Haz las jugadas en el tablero, las de los dos bandos.",
+    "side": "Llevas",
+    "paste": "Mejor pegar las jugadas",
+    "broken": "El tablero se detiene en la primera jugada que no es posible.",
+    "save": "Guardar",
+    "undo": "Deshacer",
+    "saved": "Tu línea está guardada."
+  },
+  "learn": {
+    "exit": "Volver a las aperturas",
+    "part": "Parte {{number}} de {{total}}",
+    "xp": "{{count}} XP",
+    "follow": "Sigue la flecha.",
+    "memory": "Ahora sin la flecha.",
+    "otherWhite": "Las blancas también pueden jugar otra cosa.",
+    "otherBlack": "Las negras también pueden jugar otra cosa.",
+    "watch": "Mira la próxima jugada.",
+    "good": "Bien.",
+    "play": "Juega <strong>{{move}}</strong>.",
+    "ask": "La respuesta fue <strong>{{move}}</strong>. ¿Qué juegas?",
+    "askFirst": "Empiezas tú. ¿Qué juegas?",
+    "notThis": "Esa no.",
+    "hint": "Pista",
+    "show": "Mostrar",
+    "moves": "Jugadas hasta ahora",
+    "shown": "Esa es la línea completa. ¿Puedes jugarla sin la flecha?",
+    "toMemory": "Jugarla de memoria",
+    "right": "¡De memoria!",
+    "clean": "Todas las jugadas fueron buenas.",
+    "almost": "Casi.",
+    "slips_one": "Te faltó una jugada. Vuelve hoy mismo.",
+    "slips_other": "Te faltaron {{count}} jugadas. Vuelven hoy mismo.",
+    "next": "Seguir",
+    "finish": "Terminar",
+    "again": "Otra vez",
+    "unsaved": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "done": {
+    "known_one": "Ya te sabes esta jugada.",
+    "known_other": "Ya te sabes las {{count}} jugadas.",
+    "back": "Mañana vuelven para un repaso corto.",
+    "play": "Jugarla contra Rooky",
+    "soon_one": "La que fallaste vuelve hoy, las otras mañana.",
+    "soon_other": "Las {{count}} que fallaste vuelven hoy, las otras mañana.",
+    "next": "Otra apertura"
+  },
+  "repeat": {
+    "title": "Repaso",
+    "again": "Otra vez.",
+    "best": "Aquí juegas <strong>{{move}}</strong>.",
+    "corrected": "En tus partidas no había una buena jugada aquí, así que esta es del motor.",
+    "games": "En tus partidas: {{moves}}.",
+    "returns": "Vuelve {{when}}.",
+    "move": "Haz tu jugada",
+    "done": "Todo repasado",
+    "nothing": "Nada por repasar",
+    "score_one": "{{right}} de {{count}} bien a la primera",
+    "score_other": "{{right}} de {{count}} bien a la primera",
+    "leave": "Todas las aperturas",
+    "progress": "{{done}} de {{total}} repasadas"
   }
 }

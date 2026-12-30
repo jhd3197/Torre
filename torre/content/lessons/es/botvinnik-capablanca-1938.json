@@ -1,6 +1,6 @@
 {
- "title": "La ofrenda de alfil de Botvínnik",
- "summary": "Ámsterdam, 1938: Botvínnik impulsa un peón central a e7 y sacrifica un alfil para hacerlo la dama, contra Capablanca.",
+ "title": "Botvínnik ofrece un alfil",
+ "summary": "Ámsterdam, 1938: contra Capablanca, Botvínnik lleva un peón central hasta e7 y sacrifica un alfil para coronarlo.",
  "unit": "Mikhail Botvínnik",
  "steps": [
   {
@@ -15,13 +15,13 @@
    "text": "Las blancas aceptan peones doblados en c para obtener un centro fuerte. Capablanca ocupa espacio en el flanco de la dama e incluso gana un peón allí. Botvínnik lo ignora y empuja en el medio.",
    "notes": [
     {
-     "text": "6. bxc3: Las blancas tienen peones doblados, pero también un centro de peones grande y dos alfiles."
+     "text": "6.bxc3: las blancas tienen peones doblados, pero también un gran centro de peones y dos alfiles."
     },
     {
-     "text": "14...c4: Capablanca bloquea el flanco de la dama. Sus piezas atacarán allí."
+     "text": "14...c4: Capablanca cierra el flanco de dama. Allí atacarán sus piezas."
     },
     {
-     "text": "18...Nb3: El caballo se adentra en el campamento de las blancas, lejos de su propio rey."
+     "text": "18...Nb3: el caballo se adentra en el campo de las blancas, lejos de su propio rey."
     },
     {
      "text": "19...Qxa4: Capablanca gana un peón. Botvínnik tiene un objetivo diferente: los peones centrales avanzan."
@@ -33,10 +33,10 @@
      "text": "27.fxe6: Un peón pasado en e6, a dos pasos de coronar."
     },
     {
-     "text": "30...Qxa3: La dama ha tomado el alfil y dejado e7. El peón está libre para moverse."
+     "text": "30...Qxa3: la dama tomó el alfil y dejó e7. El peón tiene el camino libre."
     },
     {
-     "text": "41.Kh5: El rey avanza por el tablero, y los jaques se terminan. Capablanca renunció."
+     "text": "41.Kh5: el rey sube por el tablero, y los jaques se acaban. Capablanca abandonó."
     }
    ],
    "narration": "Capablanca juega en el flanco de dama. Botvinnik empuja sus peones centrales hacia el rey. Encuentra sus movimientos.",

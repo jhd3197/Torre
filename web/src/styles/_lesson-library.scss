@@ -1,0 +1,236 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+/* /lessons (pages/LessonsPage/LessonList.tsx): the seven topics as islands in one sky, and under them the land of
+   the picked one with its lessons on stones, in the colours of the same places on the Story map (_places.scss). */
+
+$display: var(--studio-display, #{$font-sans});
+
+.lesson-library {
+  display: grid;
+  gap: 16px;
+  padding: 10px 0 40px;
+}
+.lesson-search {
+  flex: 0 1 340px;
+  min-width: 0;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px 16px;
+  border: 1.5px solid $sage-300;
+  border-radius: 14px;
+  background: $white;
+  color: $pine-deep;
+  font: 600 #{$fs-lg} $font-sans;
+  @include focus-ring;
+  &::placeholder {
+    color: $sage-600;
+    opacity: 1;
+  }
+}
+.lesson-land {
+  --s: 1;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--sky);
+}
+.lesson-topics {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 18px 20px 0;
+  a {
+    display: grid;
+    grid-template-columns: 100%;
+    justify-items: center;
+    align-content: start;
+    min-width: 0;
+    border-radius: 20px;
+    color: $pine-deep;
+    font: 700 #{$fs-xl}/1.2 $display;
+    text-align: center;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  img {
+    width: min(100%, 144px);
+    height: auto;
+    transform: scale(0.86);
+    transform-origin: 50% 100%;
+    transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  strong {
+    margin-top: 2px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  a:hover img {
+    transform: scale(0.94);
+  }
+  [aria-current="true"] {
+    img {
+      transform: none;
+    }
+    strong {
+      background: $sunlight;
+    }
+  }
+  @include motion-ok {
+    a:active img {
+      transform: scale(0.9, 0.86);
+    }
+  }
+}
+.topic-bar {
+  width: 64px;
+  height: 8px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba($white, 0.75);
+  i {
+    display: block;
+    width: calc(var(--done) * 100%);
+    height: 100%;
+    border-radius: 4px;
+    background: $pine-leaf;
+  }
+}
+.lesson-ridge {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: -6px 0 -1px;
+  path {
+    fill: var(--ground);
+  }
+}
+.lesson-ground {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  min-height: 420px;
+  align-content: start;
+  padding: 4px 22px 28px;
+  background: var(--ground);
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(130px * var(--s)), 1fr));
+    gap: 22px 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include motion-ok {
+      animation: lessons-in 0.32s ease-out both;
+    }
+  }
+  .text-button {
+    min-height: 44px;
+    color: $pine-deep;
+    font-size: $fs-lg;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@keyframes lessons-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.lesson-stone {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+  border-radius: 24px;
+  color: $pine-deep;
+  text-align: center;
+  text-decoration: none;
+  @include focus-ring;
+  strong {
+    margin-top: 13px;
+    font-size: $fs-lg;
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  small {
+    margin-top: 3px;
+    color: $pine-deep;
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+  &:hover .step-stone {
+    transform: translateY(-5px);
+  }
+  &:active .step-stone {
+    transform: translateY(2px);
+  }
+}
+.lesson-nothing {
+  margin: 40px 0;
+  color: $pine-deep;
+  font-size: $fs-xl;
+}
+
+@include down(lg) {
+  .lesson-topics {
+    padding-inline: 12px;
+    a {
+      font-size: $fs-base;
+    }
+    strong {
+      padding: 3px 7px;
+    }
+  }
+}
+@include down(md) {
+  .lesson-library {
+    padding: 0 0 24px;
+  }
+  .lesson-land {
+    --s: 0.84;
+    margin-inline: calc(var(--page-gutter) * -1);
+    border-radius: 0;
+  }
+  .lesson-topics {
+    gap: 6px 2px;
+    padding: 10px 8px 0;
+    img {
+      width: min(100%, 84px);
+    }
+  }
+  .topic-bar {
+    width: 48px;
+    height: 6px;
+    margin-top: 3px;
+  }
+  .lesson-ridge {
+    height: 34px;
+  }
+  .lesson-ground {
+    padding-inline: 10px;
+    ul {
+      gap: 18px 4px;
+    }
+  }
+  .lesson-stone strong {
+    font-size: $fs-md;
+  }
+}
+@include down(sm) {
+  // Four and three, the second row standing between the first.
+  .lesson-topics {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    a {
+      grid-column: span 2;
+      &:nth-child(5):nth-last-child(3) {
+        grid-column: 2 / span 2;
+      }
+    }
+  }
+}

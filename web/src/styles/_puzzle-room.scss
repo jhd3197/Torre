@@ -1,0 +1,546 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+/* /puzzles (components/puzzles/Room.tsx): the scene of today's set, the shelf with the other ways to solve, and
+   the board of ideas. */
+
+$display: var(--studio-display, #{$font-sans});
+$meadow: map.get($places, "basics");
+
+.puzzle-room {
+  display: grid;
+  // The board is never taller than the window lets it be.
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 100dvh - 190px, 528px);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  padding-bottom: 48px;
+  h2 {
+    margin: 0;
+    color: $pine-deep;
+    font: 700 #{$fs-3xl}/1.15 $display;
+  }
+}
+.room-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+/* ── Today's set ─────────────────────────────────────────────────────────── */
+
+.today-scene {
+  container: today / inline-size;
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(400px, 52dvh, 500px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: map.get($meadow, sky);
+  > p {
+    margin: auto;
+    color: $sage-700;
+    font-weight: 700;
+  }
+}
+.today-hills {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 46%;
+  .far {
+    fill: map.get($meadow, near);
+  }
+  .near {
+    fill: map.get($meadow, ground);
+  }
+}
+.today-cloud {
+  position: absolute;
+  height: auto;
+  &.a {
+    top: -18px;
+    left: 5%;
+    width: 170px;
+  }
+  &.b {
+    top: 12px;
+    right: 34%;
+    width: 96px;
+  }
+  @include motion-ok {
+    animation: cloud-in 1.6s ease-out both;
+  }
+}
+.today-island {
+  position: absolute;
+  right: 3%;
+  bottom: 22px;
+  width: min(44%, 400px);
+  height: auto;
+  @include motion-ok {
+    animation: island-in 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  }
+}
+.finished .today-island {
+  bottom: 44px;
+  width: min(42%, 330px);
+}
+.today-words {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  width: min(54%, 440px);
+  padding: clamp(22px, 4.8cqw, 34px);
+  h2 {
+    font-size: clamp(#{$fs-5xl}, 3vw, #{$fs-8xl});
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .button {
+    min-height: 56px;
+    padding-inline: 26px;
+    font-size: $fs-xl;
+  }
+  .start-button {
+    --u: 0.84px;
+  }
+}
+.today-strip {
+  width: 100%;
+  overflow: visible;
+  .piece {
+    fill: rgba($white, 0.72);
+    stroke: rgba($pine-deep, 0.2);
+    stroke-width: 1.5;
+  }
+  .piece-edge {
+    fill: rgba($pine-deep, 0.16);
+  }
+  .in {
+    .piece {
+      fill: $sunlight;
+      stroke: $gold-400;
+    }
+    .piece-edge {
+      fill: $gold-400;
+    }
+    @include motion-ok {
+      animation: piece-in 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+  }
+  .next .piece {
+    fill: $white;
+    stroke: $gold-400;
+    stroke-width: 2.5;
+  }
+}
+// A narrow scene (a phone, or the middle of a small laptop): the island above, the words under it.
+@container today (max-width: 480px) {
+  .today-hills {
+    height: 58%;
+  }
+  .today-island,
+  .finished .today-island {
+    top: 2px;
+    right: auto;
+    bottom: auto;
+    left: 25%;
+    width: 50%;
+  }
+  .today-words {
+    justify-items: center;
+    gap: 14px;
+    width: auto;
+    padding: calc(50cqw + 4px) 18px 20px;
+    h2 {
+      font-size: $fs-5xl;
+      text-align: center;
+    }
+    .button,
+    .start-button {
+      width: 100%;
+    }
+    .start-button {
+      --u: 1px;
+    }
+  }
+}
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes cloud-in {
+  from {
+    opacity: 0;
+    transform: translateX(-46px);
+  }
+}
+@keyframes island-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* ── The shelf ───────────────────────────────────────────────────────────── */
+
+.puzzle-shelf {
+  container: shelf / inline-size;
+  ul {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 0 14px;
+    list-style: none;
+    // The board everything stands on.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 84px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      border-radius: 6px;
+      background: map.get($meadow, board);
+      box-shadow: 0 5px 0 map.get($meadow, rim);
+    }
+  }
+  li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    border-radius: 16px;
+    color: $pine-deep;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  img {
+    width: auto;
+    height: 82px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 3px 2px rgba($pine-deep, 0.18));
+    transform-origin: 50% 100%;
+    transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  strong {
+    font: 700 #{$fs-lg}/1.25 $display;
+  }
+  span {
+    color: $sage-600;
+    font-size: $fs-md;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  @include motion-ok {
+    a:hover img {
+      transform: translateY(-7px) rotate(-3deg);
+    }
+    a:active img {
+      transform: scale(0.94, 0.9);
+    }
+  }
+}
+
+@container shelf (max-width: 480px) {
+  .puzzle-shelf ul {
+    padding: 0;
+    &::before {
+      top: 60px;
+      height: 9px;
+      box-shadow: 0 4px 0 map.get($meadow, rim);
+    }
+  }
+  .puzzle-shelf img {
+    height: 60px;
+    margin-bottom: 18px;
+  }
+  .puzzle-shelf strong {
+    font-size: $fs-md;
+  }
+  .puzzle-shelf span {
+    font-size: $fs-sm;
+  }
+}
+
+/* ── The board of ideas ──────────────────────────────────────────────────── */
+
+.ideas {
+  display: grid;
+  gap: 14px;
+}
+.idea-note {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 104px;
+  img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+  }
+  h3 {
+    margin: 0;
+    color: $pine-deep;
+    font: 700 #{$fs-2xl}/1.15 $display;
+  }
+  p {
+    margin: 4px 0 0;
+    color: $sage-700;
+    font-size: $fs-lg;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  small {
+    display: block;
+    margin-top: 4px;
+    color: $sage-600;
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+  .button {
+    white-space: nowrap;
+  }
+  .hop {
+    @include motion-ok {
+      animation: idea-hop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+  }
+}
+@keyframes idea-hop {
+  from {
+    transform: translateY(22px) scale(0.6);
+  }
+}
+.idea-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 18px;
+  box-shadow: 0 0 0 7px map.get($meadow, board), 0 8px 0 7px map.get($meadow, rim);
+  margin: 7px 7px 15px;
+  > * {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .light {
+    background: $board-forest-light;
+  }
+  .dark {
+    background: $board-forest-dark;
+  }
+  > :first-child {
+    border-top-left-radius: 14px;
+  }
+  > :nth-child(6) {
+    border-top-right-radius: 14px;
+  }
+  > :nth-last-child(6) {
+    border-bottom-left-radius: 14px;
+  }
+  > :last-child {
+    border-bottom-right-radius: 14px;
+  }
+  button {
+    position: relative;
+    box-shadow: none;
+    cursor: pointer;
+    img {
+      width: 76%;
+      height: 76%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 2px rgba($pine-deep, 0.22));
+      transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    &[aria-checked="true"] {
+      background: $sunlight;
+      img {
+        transform: translateY(-3px) scale(1.12);
+      }
+    }
+    &:focus-visible {
+      z-index: 2;
+      outline: 3px solid $pine-deep;
+      outline-offset: -3px;
+    }
+    @include motion-ok {
+      &:hover img {
+        transform: translateY(-3px) scale(1.12);
+      }
+      &:active img {
+        transform: scale(0.92);
+      }
+    }
+  }
+}
+
+/* ── The last puzzles ────────────────────────────────────────────────────── */
+
+.last-puzzles {
+  h2 {
+    font-size: $fs-xl;
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0 -4px;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    text-decoration: none;
+    @include focus-ring;
+    svg {
+      box-sizing: content-box;
+      width: 14px;
+      height: 14px;
+      padding: 9px;
+      border-radius: 10px;
+      background: $pine-leaf;
+      color: $white;
+      transition: transform 0.15s ease;
+    }
+    &.missed svg {
+      background: $peach-200;
+      color: $orange-700;
+    }
+    &:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ── Waiting ─────────────────────────────────────────────────────────────── */
+
+.puzzle-room.waiting {
+  .puzzle-shelf {
+    height: 150px;
+  }
+  .idea-board {
+    aspect-ratio: 1;
+    background: $board-forest-light;
+  }
+}
+
+/* ── Smaller screens ─────────────────────────────────────────────────────── */
+
+@include down(xl) {
+  .puzzle-room {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 100dvh - 190px, 440px);
+  }
+  .idea-note {
+    grid-template-columns: 72px minmax(0, 1fr);
+    img {
+      width: 72px;
+      height: 72px;
+    }
+    .button {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@include down(lg) {
+  .puzzle-room {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ideas {
+    justify-self: center;
+    width: min(100%, 560px);
+  }
+  .idea-note {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    .button {
+      grid-column: auto;
+    }
+  }
+}
+@include down(md) {
+  .puzzle-room {
+    gap: 26px;
+    padding-bottom: 24px;
+  }
+  // One column: today, the shelf, the ideas, and the last puzzles at the end.
+  .room-main {
+    display: contents;
+  }
+  .ideas {
+    order: 1;
+    justify-self: stretch;
+    width: auto;
+  }
+  .last-puzzles,
+  .puzzle-room .lesson-problems {
+    order: 2;
+  }
+  .last-puzzles li:nth-child(n + 8) {
+    display: none;
+  }
+  // The idea and its button stay in view while the board moves under them.
+  .idea-note {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px 14px;
+    min-height: 0;
+    padding-block: 8px;
+    background: $paper;
+    img {
+      width: 64px;
+      height: 64px;
+    }
+    p {
+      font-size: $fs-base;
+    }
+    .button {
+      grid-column: 1 / -1;
+      min-height: 46px;
+      font-size: $fs-lg;
+    }
+  }
+  // The scene reaches to the sides of the screen.
+  .today-scene {
+    min-height: 0;
+    margin: calc(var(--page-top) * -1) calc(var(--page-gutter) * -1) 0;
+    border-radius: 0 0 28px 28px;
+  }
+}
+
+/* A phone held sideways: the words beside the island again, the button on the first screen. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .today-scene {
+    min-height: calc(100dvh - 96px);
+  }
+  .today-island,
+  .finished .today-island {
+    bottom: 10px;
+    width: min(40%, 260px);
+  }
+  .today-words {
+    gap: 14px;
+    padding: 18px;
+    h2 {
+      font-size: $fs-5xl;
+    }
+  }
+}

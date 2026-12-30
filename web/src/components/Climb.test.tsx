@@ -1,0 +1,61 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import { savePlay } from '../lib/storage';
+import { boardAfter, fakeServer, playMove, renderAt, START } from '../test/harness';
+
+const row = (alias: string, points: number, place: number, me = false) =>
+  ({ alias, points, me, wins: 0, country: null, following: false, places: { world: { points: place } } });
+const before = [row('Calm Owl', 62, 1), row('Quick Fox', 47, 2), row('Late Crab', 44, 3), row('Me', 40, 4, true)];
+const after = [row('Calm Owl', 62, 1), row('Me', 50, 2, true), row('Quick Fox', 47, 3), row('Late Crab', 44, 4)];
+
+/** A game that one move wins, on a site that keeps a list. */
+async function win({ joined = true, coached = false, signedIn = true } = {}) {
+  const server = fakeServer();
+  let won = false;
+  if (signedIn) server.on('auth/me', () => ({ email: 'player@example.org' }));
+  server.on('auth/bot-leaderboard', () => ({ joined, top: 20, need: {}, rows: won ? after : before }));
+  server.on('api/played', () => { won = true; return { improved: [], recorded: true }; });
+  server.on('api/position', body => {
+    const moves = body?.moves as string[];
+    return { ...boardAfter(moves), ...(moves.length ? { result: '1-0', termination: 'checkmate' } : {}) };
+  });
+  server.on('api/move', body => ({ san: 'e4#', uci: body?.move, result: '1-0' }));
+  savePlay({ initialFen: START, moves: [], playerColor: 'white', level: 4, result: null, botId: 'marcus-moss', elo: 1180, ...(coached ? { coached: true } : {}) });
+  renderAt('/play');
+  const asked = () => server.calls.filter(call => call.path === 'auth/bot-leaderboard').length;
+  await screen.findByRole('button', { name: /on e2$/ });
+  if (coached) return asked;
+  if (signedIn) await waitFor(() => expect(asked()).toBe(1));
+  await playMove(/on e2$/, /e4$/);
+  // The ways on are there from the start.
+  await screen.findByRole('heading', { name: 'You won!' });
+  expect(within(document.querySelector<HTMLElement>('.result-actions')!).getByRole('button', { name: 'Rematch' })).toBeEnabled();
+  return asked;
+}
+
+test('a win shows your row climbing past the names it passed, once the site has counted it', async () => {
+  const asked = await win();
+  const climb = await screen.findByRole('link', { name: /^Up from 4 to 2 this week\. 12 points to place\s1$/ });
+  expect(climb).toHaveAttribute('href', '/leaderboard');
+  await waitFor(() => expect(climb.querySelector('.week-head')).toHaveTextContent('Up from 4 to 2 this week'));
+  const parts = (line: Element) => [...line.children].map(part => part.textContent);
+  expect(parts(climb.querySelector('.mine')!)).toEqual(['2', 'M', 'You', '+10', '50']);
+  expect([...climb.querySelectorAll('.week-row:not(.mine)')].map(parts)).toEqual([['1', 'CO', 'Calm Owl', '62'], ['3', 'QF', 'Quick Fox', '47'], ['4', 'LC', 'Late Crab', '44']]);
+  expect(asked()).toBe(2);
+});
+
+test('it stays quiet where nothing can climb', async () => {
+  await win({ joined: false });
+  expect(document.querySelector('.climb')).toBeNull();
+});
+
+test('a game with Rooky’s help is practice and asks for no list', async () => {
+  const asked = await win({ coached: true });
+  expect(document.querySelector('.climb')).toBeNull();
+  expect(asked()).toBe(0);
+});
+
+test('the game on your own computer has no list', async () => {
+  const asked = await win({ signedIn: false });
+  expect(document.querySelector('.climb')).toBeNull();
+  expect(asked()).toBe(0);
+});

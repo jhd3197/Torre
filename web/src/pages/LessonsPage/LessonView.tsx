@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNarration, setLessonSoundOn, useLessonSoundOn } from '../../hooks/useNarration';
 import { refreshProfile } from '../../hooks/useProfile';
 import { api } from '../../lib/api';
 import { lessonPath } from '../../lib/routes';
 import { useToast } from '../../state/AppData';
+import { Glyph } from '../../components/Glyph';
 import { LessonIntro } from '../../components/LessonIntro';
+import { Stuck } from '../../components/Stuck';
 import type { Lesson, LessonStep, StepReport, StepScore } from '../../types';
 import type { Cinema } from './cinema';
 import { Finished } from './Finished';
@@ -73,7 +75,7 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
       .catch(e => toast((e as Error).message));
   }, [slug, toast]);
 
-  if (error) return <LessonScreen><p className="lessons-empty" role="alert">{error} <Link className="text-button" to={lessonPath()}>{t('view.allLessons')}</Link></p></LessonScreen>;
+  if (error) return <LessonScreen><Stuck action={{ label: t('view.allLessons'), to: lessonPath() }}>{error}</Stuck></LessonScreen>;
   if (!lesson) return <LessonScreen><p className="lessons-empty" role="status">{t('view.loading')}</p></LessonScreen>;
 
   const count = lesson.steps.length;
@@ -124,12 +126,12 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
       <button type="button" className="transport-button" aria-label={autoplay ? t('view.pauseLesson') : t('view.playLesson')} aria-pressed={autoplay}
         title={autoplay ? t('view.pauseAutoplay') : t('view.autoplay')}
         onClick={() => { if (autoplay) stop(); setAutoplay(on => !on); }}>
-        <img src={`art/ui3d/${autoplay ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" />
+        <Glyph name={autoplay ? 'pause' : 'play'} size={20} />
       </button>
       <button type="button" className={`transport-button${speaking ? ' speaking' : ''}`} aria-pressed={soundOn}
         aria-label={soundOn ? t('view.mute') : t('view.unmute')} title={soundOn ? t('view.mute') : t('view.unmute')}
         onClick={() => { if (soundOn) stop(); setLessonSoundOn(!soundOn); }}>
-        <img src={`art/ui3d/${soundOn ? 'sound' : 'mute'}.webp`} alt="" width="20" height="20" />
+        <Glyph name={soundOn ? 'sound' : 'mute'} size={20} />
       </button>
     </div>
   );

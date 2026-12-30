@@ -1,6 +1,6 @@
 {
  "title": "El paseo del rey de Capablanca",
- "summary": "Nueva York, 1924: Capablanca sacrifica dos peones para que su rey avance por el tablero y gane un final de la torre.",
+ "summary": "Nueva York, 1924: Capablanca sacrifica dos peones para que su rey avance por el tablero y gane un final de torres.",
  "unit": "José Raúl Capablanca",
  "steps": [
   {
@@ -15,31 +15,31 @@
    "text": "Las damas se retiran, luego las piezas menores, y queda un final de torre. Las negras ganan dos peones, pero el rey, la torre y el peón de g de Capablanca trabajan juntos contra el rey de las negras. El juego se detiene en las jugadas clave de Capablanca.",
    "notes": [
     {
-     "text": "25.Qxe8+: Las damas se retiran, y le sigue un par de torres."
+     "text": "25.Qxe8+: se cambian las damas, y después un par de torres."
     },
     {
-     "text": "27.h5: El peón de h avanza para abrir una columna para la torre de las blancas."
+     "text": "27.h5: el peón h avanza para abrirle una columna a la torre blanca."
     },
     {
      "text": "30.Rh7: la torre alcanza la séptima fila y mantiene al rey negro en la última fila."
     },
     {
-     "text": "34.Bxf5: las últimas piezas menores se intercambian. Ahora es un final de torre puro."
+     "text": "34.Bxf5: se cambian las últimas piezas menores. Ahora es un final de torres puro."
     },
     {
      "text": "35...Rxc3+: Tartakower toma un peón con jaque. A Capablanca no le importa."
     },
     {
-     "text": "37...Rxf4+: ¡Otro peón cae, y el rey blanco se mueve!."
+     "text": "37...Rxf4+: cae otro peón, y el rey blanco sigue caminando."
     },
     {
-     "text": "41.Rxc7: ¡La torre se lleva un peón propio!."
+     "text": "41.Rxc7: ahora es la torre blanca la que se lleva un peón."
     },
     {
-     "text": "45.g7+: ¡El peón de g está a un paso de convertirse en dama!."
+     "text": "45.g7+: el peón g está a un paso de convertirse en dama."
     },
     {
-     "text": "52.d6: el último avance de peón. Tartakower renunció."
+     "text": "52.d6: avanza el último peón. Tartakower abandonó."
     }
    ],
    "narration": "Un juego tranquilo se convierte en un final con las torres. Capablanca sacrifica peones para activar a su rey. Encuentra sus movimientos clave.",

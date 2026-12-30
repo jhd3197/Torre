@@ -80,6 +80,13 @@ class PlayTests(unittest.TestCase):
         # Without a promotion or a bare king, a big score is not enough: you must mate.
         self.assertEqual(endgames.play(QUEEN_MATE, ["b1b7"], scripted("h8g8", -5000))["status"], "playing")
 
+    def test_a_new_queen_against_a_bare_king_is_enough(self):
+        # Stockfish scores it near +500, less than what a full board needs.
+        self.assertEqual(endgames.play(PROMOTE, ["e7e8q"], scripted("a2b3", -520))["reason"], "converted")
+        with_rook = position("8/4P3/8/8/8/7r/k7/4K3 w - - 0 1", "win")
+        self.assertEqual(endgames.play(with_rook, ["e7e8q"], scripted("a2b3", -520))["status"], "playing")
+        self.assertEqual(endgames.play(PROMOTE, ["e7e8q"], scripted("a2b3", 0))["status"], "playing")  # a queen that is lost at once
+
     def test_running_out_of_moves_fails_a_win(self):
         short = {**QUEEN_MATE, "moves": 1}
         result = endgames.play(short, ["b1b7"], scripted("h8g8", -5000))

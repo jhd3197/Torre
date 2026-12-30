@@ -55,86 +55,138 @@ const shows = (name: string) => screen.findByRole('button', { name }, { timeout:
 const move = (from: string, to: string) => playMove(new RegExp(`on ${from}$`), new RegExp(`${to}$`));
 
 describe('Puzzles', () => {
-  test('hosted players can open the puzzle leaderboard from the overview', async () => {
+  const idea = (name: string) => screen.findByRole('radio', { name });
+
+  test('the page leads with today and has one button for it', async () => {
     const server = serve();
-    server.on('auth/me', () => ({ email: 'player@example.org' }));
+    server.on('api/puzzles', () => catalog({ today: { done: 0, total: 8, set: 0 } }));
     renderAt('/puzzles');
-    expect(await within(screen.getByRole('main')).findByRole('link', { name: 'Leaderboard' }))
-      .toHaveAttribute('href', '/leaderboard?metric=puzzles');
+    expect(await screen.findByRole('link', { name: 'Puzzle 1' })).toHaveAttribute('href', '/puzzles/today');
+    // The page's name is there for a screen reader, the day's set is named once.
+    expect(screen.getByRole('heading', { level: 1, name: 'Puzzles' })).toHaveClass('sr-only');
+    expect(screen.getAllByText('Today’s puzzles')).toHaveLength(1);
+    expect(document.querySelectorAll('.puzzle-room :is(.start-button, .button.primary)')).toHaveLength(1);
   });
 
-  test('the overview shows the rating, ways to practise, themes by group and recent attempts', async () => {
+  test('today goes on where it stopped, and says when it is done', async () => {
+    const server = serve();
+    server.on('api/puzzles', () => catalog({ today: { done: 3, total: 8, set: 1 } }));
+    const { unmount } = renderAt('/puzzles');
+    expect(await screen.findByRole('link', { name: 'Puzzle 4' })).toHaveAttribute('href', '/puzzles/today');
+    expect(document.querySelectorAll('.today-strip .in')).toHaveLength(3);
+    unmount();
+    server.on('api/puzzles', () => catalog({ today: { done: 8, total: 8, set: 1 } }));
+    renderAt('/puzzles');
+    expect(await screen.findByRole('heading', { name: 'Today’s puzzles are done' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.today-strip .in')).toHaveLength(8);
+  });
+
+  test('the shelf holds the other ways to solve, with their numbers', async () => {
     serve();
     renderAt('/puzzles');
-    expect(await screen.findByText('Puzzles', { selector: '.puzzles-title' })).toBeInTheDocument();
-    expect(await screen.findByText('1489', { selector: '#puzzle-rating' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
-    expect(screen.getByText('12 rated', { exact: false })).toBeInTheDocument();
-    expect(screen.getByText('+24 this week')).toHaveClass('up');
-    expect(screen.getByText('58%')).toBeInTheDocument();
-    expect(screen.getByText('31s')).toBeInTheDocument();
-    for (const mode of ['mixed', 'missed', 'weak', 'streak', 'storm', 'mate-in-1']) {
-      expect(document.querySelector(`a[href="/puzzles/${mode}"] img`)).toHaveAttribute('src', PUZZLE_ART[mode]);
+    const shelf = await screen.findByRole('navigation', { name: 'Ways to practise' });
+    const thing = (name: RegExp) => within(shelf).getByRole('link', { name });
+    expect(thing(/^Rated\s*1489$/)).toHaveAttribute('href', '/puzzles/mixed');
+    expect(thing(/^Rated/)).toHaveAttribute('data-tip', expect.stringContaining('+24 this week'));
+    expect(thing(/^Rated/)).toHaveAttribute('data-tip', expect.stringContaining('58% at the first try'));
+    expect(thing(/^Streak\s*Best 7$/)).toHaveAttribute('href', '/puzzles/streak');
+    // No record yet: no number.
+    expect(thing(/^Storm$/)).toHaveAttribute('href', '/puzzles/storm');
+    expect(thing(/^Retry\s*3 waiting$/)).toHaveAttribute('href', '/puzzles/missed');
+    expect(thing(/^Weak spots$/)).toHaveAttribute('data-tip', 'Forks');
+    for (const mode of ['mixed', 'missed', 'weak', 'streak', 'storm']) {
+      expect(shelf.querySelector(`a[href="/puzzles/${mode}"] img`)).toHaveAttribute('src', PUZZLE_ART[mode]);
     }
-    expect(screen.getByRole('link', { name: /Solve rated puzzles.*Picked near 1489/ })).toHaveAttribute('href', '/puzzles/mixed');
-    expect(screen.getByRole('link', { name: /^Retry\s*3 due$/ })).toHaveAttribute('href', '/puzzles/missed');
-    expect(screen.getByRole('heading', { name: 'Checkmates' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Forks.*One piece attacks/ })).toHaveAttribute('href', '/puzzles/fork');
-    expect(screen.getByText('8 tried · 38% first try · 2 missed')).toBeInTheDocument();
-    const recent = screen.getByRole('region', { name: 'Recent attempts' });
-    expect(recent).toHaveTextContent('0 solved · 1 missed');
-    expect(screen.getByText('tried Qd2')).toBeInTheDocument();
-    expect(screen.getByText('−11')).toBeInTheDocument();
   });
 
-  test('a puzzle in several themes counts once in the first-try rate', async () => {
+  test('a new player sees no empty things on the shelf', async () => {
     const server = serve();
-    const themes = ['fork', 'pin'].map(slug => theme({ slug, attempted: 4, solved_first: 3 }));
-    server.on('api/puzzles', () => catalog({ rated: 4, solved_first: 3, themes }));
+    server.on('api/puzzles', () => catalog({ rated: 0, solved_first: 0, week: 0, missed: 0, weak: [], recent: [], runs: undefined }));
     renderAt('/puzzles');
-    const card = (await screen.findByText('1489', { selector: '#puzzle-rating' })).closest('.puzzle-rating-card') as HTMLElement;
-    expect(within(card).getByText('first try').nextSibling).toHaveTextContent('75%');
+    const shelf = await screen.findByRole('navigation', { name: 'Ways to practise' });
+    expect(within(shelf).getAllByRole('link')).toHaveLength(3);
+    expect(within(shelf).getByRole('link', { name: /^Rated/ }).getAttribute('data-tip')).not.toMatch(/week|first try\./);
+    expect(screen.queryByRole('heading', { name: 'Your last puzzles' })).toBeNull();
+  });
+
+  test('puzzles saved long ago, with less written down, still show', async () => {
+    const server = serve();
+    const old = { id: 'old01', at: new Date().toISOString(), result: 'solved', rated: true } as PuzzleAttempt;
+    server.on('api/puzzles', () => catalog({ recent: [old, attempt()], runs: {} as PuzzleCatalog['runs'] }));
+    renderAt('/puzzles');
+    const last = await screen.findByRole('region', { name: 'Your last puzzles' });
+    expect(within(last).getAllByRole('link')).toHaveLength(2);
+    expect(within(last).getByRole('link', { name: /^Solved · Puzzle/ })).toHaveAttribute('href', '/puzzles/mixed/old01');
   });
 
   test('the first-try rate waits for a server that sends it', async () => {
     const server = serve();
     server.on('api/puzzles', () => catalog({ solved_first: undefined }));
     renderAt('/puzzles');
-    const card = (await screen.findByText('1489', { selector: '#puzzle-rating' })).closest('.puzzle-rating-card') as HTMLElement;
-    expect(within(card).queryByText('first try')).toBeNull();
-    expect(within(card).getByText('31s')).toBeInTheDocument();
+    expect((await screen.findByRole('link', { name: /^Rated/ })).getAttribute('data-tip')).not.toContain('%');
   });
 
-  test('themes filter by started and by a search word', async () => {
+  test('an idea on the board says what it is and has the button to practise it', async () => {
     const server = serve();
     server.on('api/puzzles', () => catalog({ themes: [...catalog().themes, theme({ slug: 'pin', title: 'Pins', summary: 'A piece that cannot move.' })] }));
-    renderAt('/puzzles');
-    expect(await screen.findByText('3 themes')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Pins.*Not started.*Start/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Started' }));
-    expect(screen.getByText('2 of 3 themes')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Pins/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Forks.*Continue/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Not started' }));
-    expect(screen.getByRole('link', { name: /Pins/ })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Checkmates' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'All themes' }));
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Find a theme' }), { target: { value: 'mate' } });
-    expect(screen.getByText('1 of 3 themes')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Mate in 1/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Forks.*One piece/ })).not.toBeInTheDocument();
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Find a theme' }), { target: { value: 'zzz' } });
-    expect(screen.getByText(/No themes match/)).toBeInTheDocument();
+    const { location } = renderAt('/puzzles');
+    // The weakest one is on the table first.
+    expect(await idea('Forks')).toBeChecked();
+    expect(screen.getByText('8 of 240 tried, 38% at the first try')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Practise this' })).toHaveAttribute('href', '/puzzles/fork');
+    fireEvent.click(await idea('Pins'));
+    expect(await idea('Pins')).toBeChecked();
+    expect(screen.getByRole('heading', { name: 'Pins' })).toBeInTheDocument();
+    expect(screen.getByText('A piece that cannot move.')).toBeInTheDocument();
+    expect(screen.queryByText(/tried,/)).toBeNull();
+    expect(screen.getByRole('link', { name: 'Practise this' })).toHaveAttribute('href', '/puzzles/pin');
+    // The way back from a puzzle finds the same idea.
+    expect(location().search).toBe('?idea=pin');
   });
 
-  test('how scoring works opens on demand', async () => {
+  test('the board of ideas is one stop for the keyboard, and the arrow keys walk over it', async () => {
+    const server = serve();
+    const names = ['Forks', 'Pins', 'Skewers', 'Hooks', 'Traps', 'Magnets', 'Cages', 'Decoys'];
+    server.on('api/puzzles', () => catalog({ weak: [], themes: names.map(name => theme({ slug: name.toLowerCase(), title: name })) }));
+    renderAt('/puzzles');
+    const first = await idea('Forks');
+    expect(screen.getAllByRole('radio').filter(radio => radio.tabIndex === 0)).toEqual([first]);
+    first.focus();
+    fireEvent.keyDown(first, { key: 'ArrowRight' });
+    expect(await idea('Pins')).toHaveFocus();
+    // One row down: six squares further.
+    fireEvent.keyDown(await idea('Pins'), { key: 'ArrowDown' });
+    expect(await idea('Decoys')).toHaveFocus();
+    expect(await idea('Decoys')).toBeChecked();
+    fireEvent.keyDown(await idea('Decoys'), { key: 'ArrowDown' });
+    expect(await idea('Decoys')).toBeChecked();
+  });
+
+  test('puzzles from your own games stand on the shelf, not on the board', async () => {
+    const server = serve();
+    server.on('api/puzzles', () => catalog({ themes: [...catalog().themes, theme({ slug: 'from-your-games', title: 'From your games', group: 'yours', count: 5, attempted: 2 })] }));
+    renderAt('/puzzles');
+    expect(await screen.findByRole('link', { name: /^Your games\s*3 left$/ })).toHaveAttribute('href', '/puzzles/from-your-games');
+    expect(screen.queryByRole('radio', { name: 'From your games' })).toBeNull();
+  });
+
+  test('the last puzzles are marks that open the puzzle again', async () => {
     serve();
     renderAt('/puzzles');
-    const toggle = await screen.findByRole('button', { name: /How scoring works/ });
-    expect(screen.queryByText('Misses come back')).not.toBeInTheDocument();
-    fireEvent.click(toggle);
-    expect(screen.getByText('Misses come back')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Hide scoring/ })).toHaveAttribute('aria-expanded', 'true');
+    const last = await screen.findByRole('region', { name: 'Your last puzzles' });
+    const mark = within(last).getByRole('link', { name: /Missed · Forks · tried Qd2 · −11/ });
+    expect(mark).toHaveAttribute('href', '/puzzles/mixed/abc12');
+  });
+
+  test('without a connection the page says so and tries again', async () => {
+    const server = serve();
+    server.on('api/puzzles', () => { throw new Error('The server is not reachable.'); });
+    renderAt('/puzzles');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('The server is not reachable.');
+    server.on('api/puzzles', () => catalog());
+    fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
+    expect(await idea('Forks')).toBeInTheDocument();
   });
 
   test('a theme without a puzzle in the URL opens the next one', async () => {
@@ -164,14 +216,14 @@ describe('Puzzles', () => {
     renderAt('/story/gauntlet/first-moves');
     await shows('White pawn on e4');
     await move('d7', 'd5');
-    expect((await screen.findByText('Try again.')).closest('.verdict-bar')).toHaveClass('verdict-wrong');
-    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }));
+    // The piece goes back and the same puzzle waits: nothing to press first.
+    expect(await screen.findByText(/is not it/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Hint/ }));
     await move('e7', 'e5');
     await shows('White knight on f3');
     await move('b8', 'c6');
-    expect((await screen.findByText('Solved, with help.')).closest('.verdict-bar')).toHaveClass('verdict-assisted');
-    expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
+    expect(await screen.findByText('Solved with help')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Next puzzle/ })).toBeEnabled();
   });
 
   test('the opponent moves first; a wrong move is tracked and the solve gets partial credit', async () => {
@@ -303,25 +355,6 @@ describe('Puzzles', () => {
     }
   });
 
-  test('the overview offers the weak themes, Streak and Storm', async () => {
-    serve();
-    renderAt('/puzzles');
-    expect(await screen.findByRole('link', { name: /^Weak spots\s*Forks$/ })).toHaveAttribute('href', '/puzzles/weak');
-    expect(screen.getByRole('link', { name: /^Puzzle Streak\s*Best: 7$/ })).toHaveAttribute('href', '/puzzles/streak');
-    expect(screen.getByRole('link', { name: /^Puzzle Storm\s*3 minutes, as many as you can$/ })).toHaveAttribute('href', '/puzzles/storm');
-  });
-
-  test('without weak themes, misses or history the tiles say so', async () => {
-    const server = serve();
-    server.on('api/puzzles', () => catalog({ weak: [], missed: 0, week: 0, recent: [] }));
-    renderAt('/puzzles');
-    await screen.findByText('1489', { selector: '#puzzle-rating' });
-    expect(screen.queryByRole('link', { name: /Weak spots/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^Retry\s*Nothing due$/ })).toBeInTheDocument();
-    expect(screen.queryByText(/this week/)).not.toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Recent attempts' })).not.toBeInTheDocument();
-  });
-
   test('the weak batch asks the server for weak-theme puzzles', async () => {
     const server = serve();
     const { location } = renderAt('/puzzles/weak');
@@ -410,18 +443,6 @@ describe('Puzzles', () => {
     expect(cleanMoment(solve)).toBe('great');
     expect(cleanMoment({ ...solve, clean: false })).toBeNull();
   });
-});
-
-test('personal puzzle practice links to untried positions and theme filters persist in the URL', async () => {
-  const server = serve();
-  server.on('api/puzzles', () => catalog({ themes: [...catalog().themes,
-    theme({ slug: 'from-your-games', title: 'From your games', count: 9, attempted: 4, missed: 1 }),
-  ] }));
-  const { location } = renderAt('/puzzles');
-  expect(await screen.findByRole('link', { name: /From your games.*5 untried/ })).toHaveAttribute('href', '/puzzles/from-your-games');
-  fireEvent.click(screen.getByRole('button', { name: 'Started' }));
-  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'fork' } });
-  expect(location().search).toBe('?status=started&search=fork');
 });
 
 test('a delayed grade never flashes a miss and cannot overwrite a restarted board', async () => {

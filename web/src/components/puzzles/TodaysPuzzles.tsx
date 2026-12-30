@@ -2,18 +2,25 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Climb } from '../Climb';
 import { Confetti } from '../Confetti';
 import { Glyph } from '../Glyph';
 import { Stars } from '../Reward';
+import { Stuck } from '../Stuck';
+import { Tally, XpMark } from '../XpMark';
+import { Place } from '../story/Place';
 import { FlameIcon } from '../story/Streak';
 import { refreshProfile, useProfile } from '../../hooks/useProfile';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSounds } from '../../hooks/useSounds';
 import { languageTag } from '../../i18n';
 import { api } from '../../lib/api';
+import { PAGE_ART } from '../../lib/art';
 import { puzzlePath } from '../../lib/routes';
+import { useWeekBefore } from '../../lib/week';
 import { showRatings } from '../../lib/settings';
 import type { Puzzle, PuzzleAttempt, TodaySet } from '../../types';
+import type { Standings } from '../ranking/standings';
 import { LessonFooter } from '../../pages/LessonsPage/LessonChrome';
 import { DailyMail } from './DailyMail';
 import { PuzzleFrame, PuzzleStage } from './PuzzleStage';
@@ -44,6 +51,7 @@ export function TodaysPuzzles() {
   const [turn, setTurn] = useState(0);
   const [finishedNow, setFinishedNow] = useState(false);
   const fetched = useRef(new Map<string, Promise<Puzzle>>());
+  const week = useWeekBefore(!!set && at !== null);
   usePageTitle({ title: t('today.title') });
 
   const fetchPuzzle = useCallback((id: string) => {
@@ -105,7 +113,7 @@ export function TodaysPuzzles() {
     });
     // The site keeps the daily streak: tell its script how the puzzle of the day went.
     if (step.kind === 'day' && set.number) {
-      window.dispatchEvent(new CustomEvent('torre-daily', { detail: { number: set.number, solved: attempt.result === 'solved', misses: attempt.misses.length } }));
+      window.dispatchEvent(new CustomEvent('torre-daily', { detail: { number: set.number, solved: attempt.result === 'solved', misses: (attempt.misses ?? []).length } }));
     }
     const next = nextStep();
     if (next >= 0) void fetchPuzzle(set.steps[next].id).catch(() => { /* asked for again when it is its turn */ });
@@ -121,10 +129,10 @@ export function TodaysPuzzles() {
   }
 
   let body;
-  if (error) body = <p className="puzzles-empty" role="alert">{error} <button type="button" className="text-button" onClick={() => void open(false, fromEmail)}>{t('overview.tryAgain')}</button></p>;
+  if (error) body = <Stuck action={{ label: t('overview.tryAgain'), onClick: () => void open(false, fromEmail) }}>{error}</Stuck>;
   else if (!set) body = <p className="puzzles-empty" role="status">{t('today.loading')}</p>;
   else if (!set.steps.length) body = <p className="puzzles-empty">{t('today.empty')} <Link className="text-button" to={puzzlePath()}>{t('stream.allPuzzles')}</Link></p>;
-  else if (at === null) body = <Finish set={set} now={finishedNow} onMore={() => void open(true)} />;
+  else if (at === null) body = <Finish set={set} now={finishedNow} week={week} onMore={() => void open(true)} />;
   else if (!puzzle) body = <p className="puzzles-empty" role="status">{t('stream.loading')}</p>;
   else {
     const shown = set.steps.findIndex(s => s.id === puzzle.id);
@@ -140,7 +148,7 @@ export function TodaysPuzzles() {
   }
 
   return (
-    <PuzzleFrame kicker={t('page.label')} title={t('today.title')} exit={{ label: t('stream.allPuzzles'), to: puzzlePath() }}
+    <PuzzleFrame title={t('today.title')} exit={{ label: t('stream.allPuzzles'), to: puzzlePath() }}
       middle={set && set.steps.length > 0 && (
         <div className="lesson-bars" role="img" aria-label={t('today.progress', { done: set.done, total: set.steps.length })}>
           {set.steps.map((s, i) => <span key={s.id} className={s.result ? `done ${s.result}` : i === at ? 'current' : ''} />)}
@@ -157,8 +165,7 @@ function Steps({ set, at }: { set: TodaySet; at: number }) {
   const { t } = useTranslation('puzzles');
   return (
     <section className="lesson-in-this">
-      <h4>{t('today.title')}</h4>
-      <ol className="lesson-outline outline-aside">
+      <ol className="lesson-outline outline-aside" aria-label={t('today.title')}>
         {set.steps.map((step, i) => (
           <li key={step.id} className={step.result ? `done ${step.result}` : i === at ? 'current' : 'ahead'} aria-current={i === at ? 'step' : undefined}>
             <span className="outline-dot" aria-hidden="true">{step.result && <Glyph name={step.result === 'missed' ? 'cross' : 'check'} />}</span>
@@ -172,7 +179,7 @@ function Steps({ set, at }: { set: TodaySet; at: number }) {
 }
 
 /** The set is done: how it went, the streak it keeps, and another one for whoever wants more. */
-function Finish({ set, now, onMore }: { set: TodaySet; now: boolean; onMore: () => void }) {
+function Finish({ set, now, week, onMore }: { set: TodaySet; now: boolean; week: Standings | null; onMore: () => void }) {
   const { t, i18n } = useTranslation('puzzles');
   const streak = useProfile()?.streak;
   const ratings = showRatings.use();
@@ -183,19 +190,20 @@ function Finish({ set, now, onMore }: { set: TodaySet; now: boolean; onMore: () 
   const time = midnight.toLocaleTimeString(languageTag(i18n.language), { hour: 'numeric', minute: '2-digit' });
   return (
     <>
-      <div className="lesson-done puzzle-done">
+      <Place category="tactics" className="lesson-done puzzle-done">
         {now && <Confetti />}
         <div className="done-stars"><Stars count={set.clean >= total - 1 ? 3 : set.clean >= total / 2 + 1 ? 2 : 1} size={76} animate={now} /></div>
         <h2>{set.set === 1 ? t('today.done') : t('today.doneMore', { number: set.set })}</h2>
         <p className="done-sub">{t(set.clean === total ? 'today.allClean' : set.clean ? 'today.firstTry' : 'today.noneClean', { clean: set.clean, total })}</p>
-        <div className="done-stats">
-          <div className="done-stat xp"><span>{t('today.xp')}</span><b>+{set.xp}</b></div>
-          {ratings && <div className="done-stat"><span>{t('today.rating')}</span><b>{set.gain ? signed(set.gain) : '0'}</b></div>}
-          {streak && <div className="done-stat"><span>{t('today.streak')}</span><b className="puzzle-streak"><FlameIcon lit={streak.doneToday} size={22} />{streak.count}</b></div>}
-        </div>
+        {now && set.xp > 0 && <Climb before={week} saved />}
+        <p className="done-run">
+          {set.xp > 0 && <Tally icon={<XpMark size={34} />} label={`+${set.xp} ${t('today.xp')}`}>+{set.xp}</Tally>}
+          {ratings && !!set.gain && <Tally icon={<img src={PAGE_ART.Puzzles} alt="" width="36" height="36" />} label={`${t('today.rating')}: ${signed(set.gain)}`}>{signed(set.gain)}</Tally>}
+          {streak && <Tally icon={<FlameIcon lit={streak.doneToday} size={30} />} label={`${t('today.streak')}: ${streak.count}`}>{streak.count}</Tally>}
+        </p>
         <p className="done-review">{t('today.tomorrow', { time })}</p>
         <DailyMail />
-      </div>
+      </Place>
       <LessonFooter tone="correct" primary={{ label: t('today.more', { count: total }), onClick: onMore }}
         secondary={[{ label: t('stream.allPuzzles'), to: puzzlePath() }]} />
     </>

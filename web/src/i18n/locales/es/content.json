@@ -3328,55 +3328,283 @@
  },
  "openings": {
   "bird": {
+   "aim": "Controlas e5 con el peón f y juegas por ese lado.",
+   "answers": {
+    "0": {
+     "why": [
+      "Tómalo. Las negras dan un peón por un ataque.",
+      "Toma otra vez, pero ahora vigila h4.",
+      "Esto evita el mate: la dama quería dar jaque en h4."
+     ]
+    }
+   },
    "idea": "Las blancas toman e5 con el peón de f, como una Defensa Holandesa con un movimiento extra. El rey está un poco más expuesto, así que cuida la diagonal e1–h4.",
    "name": "Apertura de Bird",
-   "origin": "Recibe su nombre de Henry Bird, un maestro inglés que seguía usándola en el siglo XIX cuando casi nadie más lo hacía."
+   "origin": "Recibe su nombre de Henry Bird, un maestro inglés que seguía usándola en el siglo XIX cuando casi nadie más lo hacía.",
+   "short": "Bird",
+   "suits": "Para ti si quieres una partida que tu rival casi no conoce.",
+   "why": [
+    "Controla e5 desde el lado.",
+    "Vigila e5 y evita el jaque en h4.",
+    "Abre paso al alfil.",
+    "Despeja el camino para enrocar.",
+    "Enroca pronto: sin el peón f, tu rey lo necesita.",
+    "Prepara e4, tu avance en el centro."
+   ]
   },
   "caro-kann": {
+   "aim": "Desafías e4, y tu alfil todavía puede salir.",
+   "answers": {
+    "0": {
+     "why": [
+      "Primero el alfil, luego el peón a e6.",
+      "Cierra el muro detrás del alfil.",
+      "Ataca d4, la base de la cadena de peones blanca."
+     ]
+    },
+    "1": {
+     "why": [
+      "Recupera hacia el centro.",
+      "El caballo sale y ataca d4.",
+      "El otro caballo lo sigue."
+     ]
+    }
+   },
    "game": {
     "label": "Tal – Smyslov, 1959"
    },
    "idea": "Como la Francesa, las negras preparan …d5, pero con el peón de c, para que el alfil de casillas claras pueda salir. Sólida y difícil de penetrar.",
    "name": "Defensa Caro-Kann",
-   "origin": "Recibe su nombre de Horatio Caro y Marcus Kann, quienes la analizaron juntos en la década de 1880."
+   "origin": "Recibe su nombre de Horatio Caro y Marcus Kann, quienes la analizaron juntos en la década de 1880.",
+   "short": "Caro-Kann",
+   "suits": "Para ti si quieres una partida sólida sin trampas tempranas.",
+   "why": [
+    "Prepara d5. El alfil de c8 conserva su salida.",
+    "Desafía e4.",
+    "Toma, y así tu alfil podrá salir atacando.",
+    "El alfil sale y ataca al caballo.",
+    "Retrocede, pero sigue en la misma diagonal.",
+    "Haz un hueco para el alfil, o h5 lo encierra.",
+    "No dejes que el caballo blanco llegue a e5."
+   ]
   },
   "colle": {
+   "aim": "Te colocas con calma y luego avanzas e4.",
+   "answers": {
+    "0": {
+     "why": [
+      "El alfil dejó el flanco de dama. Ataca ahí.",
+      "Ataca b7, el peón que el alfil dejó solo."
+     ]
+    }
+   },
    "idea": "Una disposición tranquila con el alfil en d3 y el caballo en d2, apuntando a la ruptura e3–e4 que abre líneas hacia el rey negro.",
    "name": "Sistema Colle",
-   "origin": "Nombrado en honor a Edgar Colle, un maestro belga de la década de 1920 que construyó su repertorio en torno a ella."
+   "origin": "Nombrado en honor a Edgar Colle, un maestro belga de la década de 1920 que construyó su repertorio en torno a ella.",
+   "short": "Colle",
+   "suits": "Para ti si te gusta un comienzo tranquilo y un golpe fuerte.",
+   "why": [
+    "Toma el centro. La dama protege este peón desde el principio.",
+    "El caballo sale y vigila e5.",
+    "Protege d4 y abre paso al alfil.",
+    "El alfil mira a h7, donde vivirá el rey negro.",
+    "Sostén d4 para que las negras no rompan el centro.",
+    "Este caballo prepara e4, el avance que lo explica todo.",
+    "Rey a salvo. Tu próximo paso es e4."
+   ]
   },
   "dutch": {
+   "aim": "Construyes un muro de cuatro peones y frenas e4.",
+   "answers": {
+    "0": {
+     "why": [
+      "Otra mirada a e4.",
+      "Abre paso al alfil.",
+      "Clava el caballo que lucha por e4."
+     ]
+    },
+    "1": {
+     "why": [
+      "Tómalo. Las blancas dan un peón por un ataque.",
+      "Protege e4 con el caballo.",
+      "No te aferres a e4. Contraataca en d4."
+     ]
+    }
+   },
    "idea": "Las negras luchan por e4 con el peón de f y a menudo atacan en el flanco de rey, a costa de un rey ligeramente más expuesto.",
    "name": "Defensa Holandesa",
-   "origin": "Nombrado en honor al jugador holandés Elias Stein, quien lo recomendó en un libro a finales del siglo XVIII."
+   "origin": "Nombrado en honor al jugador holandés Elias Stein, quien lo recomendó en un libro a finales del siglo XVIII.",
+   "short": "Holandesa",
+   "suits": "Para ti si quieres un plan claro: primero el muro, luego el ataque.",
+   "why": [
+    "Controla e4 desde la primera jugada.",
+    "Otra mirada a e4.",
+    "La primera piedra del muro.",
+    "Ahora las blancas ya no pueden avanzar e4.",
+    "El alfil mira hacia el rey blanco.",
+    "El muro está listo: c6, d5, e6, f5."
+   ]
   },
   "english": {
+   "aim": "Controlas el centro desde el lado.",
+   "answers": {
+    "0": {
+     "why": [
+      "Los mismos primeros pasos, jueguen lo que jueguen las negras.",
+      "Haz sitio para el alfil.",
+      "El alfil mira a través del centro por la diagonal larga."
+     ]
+    },
+    "1": {
+     "why": [
+      "Otra mirada a d5.",
+      "Las negras dejaron libre el centro. Tómalo."
+     ]
+    }
+   },
    "idea": "Las blancas controlan d5 desde un lado y mantienen flexibilidad: la partida puede convertirse en una siciliana invertida o transponerse a una apertura 1.d4.",
    "name": "Apertura Inglesa",
-   "origin": "Nombrado en honor al campeón inglés Howard Staunton, quien lo jugó en su famoso encuentro de 1843 contra Saint-Amant."
+   "origin": "Nombrado en honor al campeón inglés Howard Staunton, quien lo jugó en su famoso encuentro de 1843 contra Saint-Amant.",
+   "short": "Inglesa",
+   "suits": "Para ti si prefieres los planes tranquilos a las peleas tempranas.",
+   "why": [
+    "Lucha por d5 desde el lado.",
+    "Otra mirada a d5.",
+    "Haz sitio para el alfil.",
+    "Cambia un peón lateral por uno central.",
+    "El alfil mira por la diagonal larga al caballo de d5.",
+    "Ataca e5 y prepárate para enrocar.",
+    "Rey a salvo. Tu plan: avanzar en el flanco de dama."
+   ]
   },
   "french": {
+   "aim": "Dejas avanzar a las blancas y luego atacas d4 una y otra vez.",
+   "answers": {
+    "0": {
+     "why": [
+      "Ataca e4 otra vez.",
+      "Sal de la clavada.",
+      "Retrocede. Luego atacas d4 con c5."
+     ]
+    },
+    "1": {
+     "why": [
+      "Recupera. Ahora tu alfil de c8 está libre.",
+      "Sale el caballo y te preparas para enrocar.",
+      "El alfil mira hacia el rey blanco."
+     ]
+    }
+   },
    "idea": "Las negras preparan …d5 para desafiar e4. La posición es sólida pero el alfil de casillas claras a menudo queda atascado detrás del peón e6.",
    "name": "Defensa Francesa",
-   "origin": "Nombrado en honor a un encuentro de correspondencia entre Londres y París en la década de 1830, donde el equipo de París lo usó."
+   "origin": "Nombrado en honor a un encuentro de correspondencia entre Londres y París en la década de 1830, donde el equipo de París lo usó.",
+   "short": "Francesa",
+   "suits": "Para ti si te gusta aguantar primero y contraatacar después.",
+   "why": [
+    "Prepara d5. Tu alfil de c8 tiene que esperar un poco.",
+    "Desafía e4.",
+    "Ataca d4, la base de la cadena de peones blanca.",
+    "Un segundo ataque a d4.",
+    "Un tercero, y la dama también mira a b2.",
+    "Cambia, y ya ningún peón protege d4.",
+    "Camino a f5, donde ataca d4 otra vez."
+   ]
   },
   "italian": {
+   "aim": "Tu alfil apunta a f7, justo al lado del rey negro.",
+   "answers": {
+    "0": {
+     "why": [
+      "Las negras atacan e4. Protégelo y sigue con tu plan.",
+      "La misma formación de antes. d4 llega después."
+     ]
+    },
+    "1": {
+     "why": [
+      "Las negras perdieron tiempo en el borde. Abre el centro ya.",
+      "Recupera. Tienes más piezas fuera que las negras."
+     ]
+    }
+   },
    "idea": "El alfil apunta a f7, la casilla más débil junto al rey negro. Desarrolla rápidamente, enroca y prepara d4.",
    "name": "Apertura Italiana",
-   "origin": "Nombrado en honor a los maestros italianos de los siglos XVI y XVII, como Gioachino Greco, quien lo analizó. Su línea principal tranquila se llama Giuoco Piano, \"el juego tranquilo\"."
+   "origin": "Nombrado en honor a los maestros italianos de los siglos XVI y XVII, como Gioachino Greco, quien lo analizó. Su línea principal tranquila se llama Giuoco Piano, \"el juego tranquilo\".",
+   "short": "Italiana",
+   "suits": "Para ti si te gusta sacar las piezas rápido.",
+   "why": [
+    "Toma el centro y abre paso al alfil y a la dama.",
+    "El caballo sale y ataca el peón de e5.",
+    "El alfil mira a f7, la casilla más débil junto al rey negro.",
+    "Prepara d4: dos peones juntos en el centro.",
+    "Primero protege e4. No hay prisa con d4.",
+    "Tu rey queda a salvo y la torre entra en juego."
+   ]
   },
   "kings-gambit": {
+   "aim": "Das un peón para abrir la columna f contra el rey.",
+   "answers": {
+    "0": {
+     "why": [
+      "Ataca de inmediato la cadena de peones.",
+      "Salta adelante. Ahora f7 y g4 son tus blancos."
+     ]
+    },
+    "1": {
+     "why": [
+      "No tomes e5: la dama daría jaque en h4.",
+      "Sale el otro caballo. Si las negras toman f4 ahora, juegas d4."
+     ]
+    }
+   },
    "game": {
     "label": "El Juego del Immortal, Londres 1851"
    },
    "idea": "Blanco ofrece el peón de f para abrir el archivo f y el centro, asumiendo riesgos para el rey a cambio de un ataque rápido.",
    "name": "Gambito de Rey",
-   "origin": "El favorito de la era romántica del siglo XIX, cuando los sacrificios y el ataque dominaban el tablero."
+   "origin": "El favorito de la era romántica del siglo XIX, cuando los sacrificios y el ataque dominaban el tablero.",
+   "short": "Gambito de Rey",
+   "suits": "Para ti si te encanta atacar y no te asusta el riesgo.",
+   "why": [
+    "Toma el centro y abre paso al alfil y a la dama.",
+    "Ofrece un peón. Si las negras toman, el centro es tuyo.",
+    "Primero evita el jaque de la dama en h4.",
+    "Toma. Cuantas más líneas abiertas, mejor para ti.",
+    "El alfil protege d5 y mira a f7.",
+    "Tu rey está a salvo y la torre queda en la columna f."
+   ]
   },
   "kings-indian": {
+   "aim": "Las blancas tienen el centro; tú, el ataque al rey.",
+   "answers": {
+    "0": {
+     "why": [
+      "Recupera.",
+      "Recupera. Tu torre queda en la columna abierta.",
+      "¡El truco! Tu alfil ataca ahora el caballo de e5."
+     ]
+    },
+    "1": {
+     "why": [
+      "La misma formación también sirve aquí.",
+      "El alfil mira a d4 desde lejos.",
+      "Rey a salvo. Luego d6 y más tarde e5."
+     ]
+    }
+   },
    "idea": "Negro permite que Blanco construya un gran centro, para luego atacarlo, a menudo con …e5 y una tormenta de peones en el flanco de rey.",
    "name": "Defensa India del Rey",
-   "origin": "Las defensas \"indias\" toman su nombre del jugador indio del siglo XIX, Moheschunder Bannerjee, quien jugó configuraciones de fianchetto como esta. Se convirtió en un arma de primer nivel a mediados del siglo XX."
+   "origin": "Las defensas \"indias\" toman su nombre del jugador indio del siglo XIX, Moheschunder Bannerjee, quien jugó configuraciones de fianchetto como esta. Se convirtió en un arma de primer nivel a mediados del siglo XX.",
+   "short": "India de Rey",
+   "suits": "Para ti si te gustan las partidas agudas y atacar al rey.",
+   "why": [
+    "Evita e4 por ahora.",
+    "Haz sitio para el alfil.",
+    "El alfil mira a d4 desde lejos.",
+    "Evita e5 y prepárate para jugarlo tú.",
+    "Rey a salvo antes de que empiece la pelea.",
+    "Ahora ataca el centro. Esto es lo que esperabas.",
+    "Ataca d4; así las blancas tienen que decidir."
+   ]
   },
   "kings-knight": {
    "idea": "Blanco desarrolla y ataca el peón e5 en un solo movimiento. La Italiana, la Apertura Española, la Escocesa y el Filidor, todas comienzan desde esta posición.",
@@ -3389,27 +3617,135 @@
    "origin": "Llamado así por el peón frente al rey, es la jugada de apertura más popular en la historia del ajedrez."
   },
   "london": {
+   "aim": "Construyes la misma pequeña pirámide en cada partida.",
+   "answers": {
+    "0": {
+     "why": [
+      "Protege d4, como siempre.",
+      "Sostén d4 por segunda vez.",
+      "Las negras atacan b2. Responde con tu propia dama."
+     ]
+    },
+    "1": {
+     "why": [
+      "La misma jugada contra cualquier defensa.",
+      "Protege d4, como siempre.",
+      "El caballo sale y vigila e5.",
+      "Deja libre h2; así ningún caballo cambia tu alfil."
+     ]
+    }
+   },
    "idea": "Es más un sistema que una línea: d4, Bf4, e3, Nf3, c3 y Bd3 contra casi cualquier cosa. El alfil sale antes de que e3 lo bloquee.",
-   "name": "Defensa Londres",
-   "origin": "Nombrado así por el torneo de Londres de 1922, donde varios maestros usaron esta disposición."
+   "name": "Sistema Londres",
+   "origin": "Nombrado así por el torneo de Londres de 1922, donde varios maestros usaron esta disposición.",
+   "short": "Londres",
+   "suits": "Para ti si quieres un solo plan para casi todas las partidas.",
+   "why": [
+    "Toma el centro. La dama protege este peón desde el principio.",
+    "Primero sale el alfil, antes de que el peón de e3 lo encierre.",
+    "Protege d4. Empieza la pirámide.",
+    "La pirámide está lista: c3, d4, e3.",
+    "Este caballo ayudará a avanzar e4 más tarde.",
+    "El otro caballo mira a e5, tu mejor casilla.",
+    "Deja que las negras tomen. Así se abre la columna h para tu torre."
+   ]
   },
   "philidor": {
+   "aim": "Construyes un muro alrededor de e5 difícil de romper.",
+   "answers": {
+    "0": {
+     "why": [
+      "Toma e4. Si tomas e5, se cambian las damas y pierdes un peón.",
+      "La dama ataca al caballo. Aquí está a salvo."
+     ]
+    },
+    "1": {
+     "why": [
+      "Primero cuida g5, luego saca el caballo.",
+      "Ahora sale el caballo y ataca e4."
+     ]
+    }
+   },
    "game": {
-    "label": "El Juego de la Ópera de Morphy, París 1858"
+    "label": "La partida de la Ópera de Morphy, París 1858"
    },
    "idea": "Las negras mantienen e5 con un peón en lugar de una pieza: sólido, un poco concurrido, con el alfil en e7 y el peón de c listo para apoyar d5 más adelante.",
    "name": "Defensa Philidor",
-   "origin": "Nombrado así por François-André Danican Philidor, el jugador más fuerte del siglo XVIII y también un celebrado compositor de ópera."
+   "origin": "Nombrado así por François-André Danican Philidor, el jugador más fuerte del siglo XVIII y también un celebrado compositor de ópera.",
+   "short": "Philidor",
+   "suits": "Para ti si no te importa tener poco espacio mientras todo aguante.",
+   "why": [
+    "Toma tu parte del centro.",
+    "Protege e5 con un peón. Eso aguanta mucho tiempo.",
+    "Ataca e4 y deja e5 donde está.",
+    "Protege e5 otra vez.",
+    "Prepárate para enrocar.",
+    "Tu rey queda a salvo y la torre entra en juego.",
+    "El muro está listo. Ahora la dama también tiene sitio."
+   ]
   },
   "pirc": {
+   "aim": "Las blancas hacen un gran centro y tú lo atacas de lejos.",
+   "answers": {
+    "0": {
+     "why": [
+      "Sigue. Tantos peones también necesitan protección.",
+      "Golpea d4 antes de que avancen los peones.",
+      "Clava el caballo. Recuperarás el peón."
+     ]
+    },
+    "1": {
+     "why": [
+      "Espera para enrocar: las blancas apuntan ahí.",
+      "Empieza por el otro lado del tablero."
+     ]
+    }
+   },
    "idea": "Las negras ceden el centro a las blancas, fianchetta el alfil en g7 y ataca el centro más adelante.",
    "name": "Defensa Pirc",
-   "origin": "Nombrado así por Vasja Pirc, un gran maestro esloveno del siglo XX. Su primo cercano, 1…g6, se llama Defensa Moderna."
+   "origin": "Nombrado así por Vasja Pirc, un gran maestro esloveno del siglo XX. Su primo cercano, 1…g6, se llama Defensa Moderna.",
+   "short": "Pirc",
+   "suits": "Para ti si te gusta esperar y luego golpear.",
+   "why": [
+    "Evita e5 y no muestres tu plan todavía.",
+    "Ataca e4; así las blancas tienen que protegerlo.",
+    "Haz sitio para el alfil.",
+    "El alfil mira a d4 desde lejos.",
+    "Rey a salvo antes de que empiece la pelea.",
+    "Presiona al caballo que protege d4."
+   ]
   },
   "queens-gambit": {
+   "aim": "Ofreces el peón c para sacar del centro al peón negro.",
+   "answers": {
+    "0": {
+     "why": [
+      "Sin prisa por recuperar. Primero evita que las negras avancen e5.",
+      "Ahora el alfil mira a c4.",
+      "Ahí está tu peón, y el alfil queda bien."
+     ]
+    },
+    "1": {
+     "why": [
+      "El caballo sale y vigila e5.",
+      "Ataca d5 por segunda vez.",
+      "Evita b5, o las negras se quedan el peón."
+     ]
+    }
+   },
    "idea": "Las blancas ofrecen el peón de c para alejar el peón de d de las negras del centro. No es un gambito real: las blancas casi siempre pueden recuperar el peón.",
    "name": "Gambito de Dama",
-   "origin": "Una de las aperturas más antiguas registradas, analizada desde los primeros días del ajedrez moderno."
+   "origin": "Una de las aperturas más antiguas registradas, analizada desde los primeros días del ajedrez moderno.",
+   "short": "Gambito de Dama",
+   "suits": "Para ti si te gustan las partidas tranquilas con presión constante.",
+   "why": [
+    "Toma el centro. La dama protege este peón desde el principio.",
+    "Ataca d5 desde el lado.",
+    "Ataca d5 por segunda vez.",
+    "Clava el caballo que protege d5.",
+    "Protege d4 y abre paso al otro alfil.",
+    "Sale el último caballo. Luego el alfil, y después enrocas."
+   ]
   },
   "queens-pawn": {
    "idea": "El peón d4 está protegido por la dama desde el inicio, así que las blancas reclaman el centro sin ofrecer un blanco. Las partidas tienden a ser más lentas y estratégicas que después de 1.e4.",
@@ -3417,34 +3753,199 @@
    "origin": "Nombrado por el peón frente a la dama. Toda apertura que comience 1.d4 crece a partir de él."
   },
   "ruy-lopez": {
+   "aim": "Tu alfil presiona al caballo que protege e5.",
+   "answers": {
+    "0": {
+     "why": [
+      "Enroca. El peón de e4 es un cebo.",
+      "La torre ataca al caballo por la columna abierta.",
+      "Ahí está tu peón de vuelta."
+     ]
+    },
+    "1": {
+     "why": [
+      "El caballo de c6 está clavado. Abre el centro ahora.",
+      "Saca la siguiente pieza. Tienes más espacio."
+     ]
+    }
+   },
    "idea": "El alfil ataca al caballo que defiende e5. La presión dura muchos movimientos, razón por la cual ha sido la favorita de los campeones del mundo durante más de un siglo.",
    "name": "Apertura Española",
-   "origin": "Nombrada en honor a Ruy López de Segura, un sacerdote español que escribió sobre ella en un libro de ajedrez en 1561. También llamada el Juego Español."
+   "origin": "Nombrada en honor a Ruy López de Segura, un sacerdote español que escribió sobre ella en un libro de ajedrez en 1561. También llamada el Juego Español.",
+   "short": "Española",
+   "suits": "Para ti si te gusta una presión lenta que dura.",
+   "why": [
+    "Toma el centro y abre paso al alfil y a la dama.",
+    "El caballo sale y ataca el peón de e5.",
+    "Ataca al caballo que protege e5.",
+    "Retrocede, pero sigue mirando a ese caballo.",
+    "Enroca ya. Si las negras toman e4, recuperas el peón.",
+    "La torre protege e4. Ahora las negras tienen que cuidar e5.",
+    "Un sitio seguro, y desde aquí el alfil mira a f7."
+   ]
   },
   "scandinavian": {
+   "aim": "Atacas e4 en tu primera jugada.",
+   "answers": {
+    "0": {
+     "why": [
+      "Primero el alfil, luego el peón a e6.",
+      "Cierra el muro detrás del alfil.",
+      "Ataca d4, la base de la cadena de peones blanca."
+     ]
+    },
+    "1": {
+     "why": [
+      "Clava el caballo.",
+      "Sale el caballo y mira a d4.",
+      "Enroca largo. La torre queda detrás de tu dama."
+     ]
+    }
+   },
    "idea": "Las negras desafían e4 de inmediato. Después de 2.exd5 Qxd5 la dama sale temprano, así que las negras deben estar listas para moverla de nuevo.",
    "name": "Defensa Escandinava",
-   "origin": "Nombrada en honor a jugadores escandinavos que la analizaron en el siglo XIX. Se cita a menudo como la apertura del juego de ajedrez más antiguo registrado, de Valencia en 1475."
+   "origin": "Nombrada en honor a jugadores escandinavos que la analizaron en el siglo XIX. Se cita a menudo como la apertura del juego de ajedrez más antiguo registrado, de Valencia en 1475.",
+   "short": "Escandinava",
+   "suits": "Para ti si quieres tu apertura, planeen lo que planeen las blancas.",
+   "why": [
+    "Ataca e4 de inmediato.",
+    "Recupera. La dama tendrá que moverse otra vez.",
+    "Hazte a un lado. Desde aquí la dama mira a c3.",
+    "Sale el caballo y vigila e4.",
+    "Dale a la dama un camino a casa.",
+    "El alfil sale antes de que el peón vaya a e6.",
+    "Cierra el muro detrás del alfil."
+   ]
   },
   "scotch": {
+   "aim": "Abres el centro en la tercera jugada.",
+   "answers": {
+    "0": {
+     "why": [
+      "Las negras atacan tu caballo. El alfil lo protege.",
+      "La dama también lo ataca: suma un peón.",
+      "Saca el alfil. Después toca enrocar."
+     ]
+    },
+    "1": {
+     "why": [
+      "Recupera con la dama. No hay un caballo cerca que la eche.",
+      "Sale el otro caballo. Tienes más espacio."
+     ]
+    }
+   },
    "idea": "Las blancas abren el centro de inmediato en lugar de construir lentamente. Las piezas tienen libertad de movimiento, y las negras deben reaccionar con precisión.",
    "name": "Juego Escocés",
-   "origin": "Tomado del nombre de un encuentro de correspondencia entre Edimburgo y Londres en 1824, donde el equipo de Edimburgo lo jugó."
+   "origin": "Tomado del nombre de un encuentro de correspondencia entre Edimburgo y Londres en 1824, donde el equipo de Edimburgo lo jugó.",
+   "short": "Escocesa",
+   "suits": "Para ti si quieres líneas abiertas desde ya.",
+   "why": [
+    "Toma el centro y abre paso al alfil y a la dama.",
+    "El caballo sale y ataca el peón de e5.",
+    "Abre el centro de inmediato.",
+    "Recupera. Tu caballo queda fuerte en el centro.",
+    "Las negras atacan e4. Este caballo lo protege.",
+    "Tu caballo de c3 está clavado. Cambia primero el otro y luego el alfil protege e4.",
+    "Ahora el alfil protege e4 y puedes enrocar."
+   ]
   },
   "sicilian": {
+   "aim": "Cambias un peón lateral por uno central y juegas a ganar.",
+   "answers": {
+    "0": {
+     "why": [
+      "Cierra la diagonal del alfil. Luego juegas d5.",
+      "Echa al alfil y toma el centro.",
+      "Recupera. El alfil tiene que moverse otra vez."
+     ]
+    },
+    "1": {
+     "why": [
+      "Ataca e4. El caballo blanco ya no puede protegerlo desde c3.",
+      "Una casilla fuerte en el centro.",
+      "Toma, y luego ataca e5 con d6."
+     ]
+    }
+   },
    "idea": "Las negras luchan por d4 desde un lado, creando un juego desequilibrado. Es la respuesta más popular a 1.e4 a nivel de maestro y la más agresiva.",
    "name": "Defensa Siciliana",
-   "origin": "Descrita por autores italianos ya a finales del siglo XVI, y nombrada en honor a jugadores de Sicilia."
+   "origin": "Descrita por autores italianos ya a finales del siglo XVI, y nombrada en honor a jugadores de Sicilia.",
+   "short": "Siciliana",
+   "suits": "Para ti si con negras quieres ganar, no solo aguantar.",
+   "why": [
+    "Lucha por d4 desde el lado.",
+    "Evita e5 y abre paso al alfil de c8.",
+    "Cambia un peón lateral por uno central.",
+    "Ataca e4; así las blancas tienen que protegerlo.",
+    "Haz sitio para el alfil. Esta forma se llama Dragón.",
+    "El alfil mira a través de todo el centro.",
+    "Rey a salvo. Luego tu torre va a la columna c."
+   ]
   },
   "slav": {
+   "aim": "Sostienes d5, y tu alfil todavía puede salir.",
+   "answers": {
+    "0": {
+     "why": [
+      "Recupera hacia el centro.",
+      "Protege d5 otra vez.",
+      "Los dos caballos están fuera y d5 queda firme."
+     ]
+    },
+    "1": {
+     "why": [
+      "Las blancas juegan el Londres. Ataca d4 de inmediato.",
+      "Un segundo ataque a d4.",
+      "El otro caballo lo sigue."
+     ]
+    }
+   },
    "idea": "Las negras defienden d5 con el peón de c en lugar del peón de e, para que el alfil de casillas claras aún pueda salir a f5 o g4.",
    "name": "Defensa Eslava",
-   "origin": "Tomado del nombre de los muchos maestros eslavos que la desarrollaron a principios del siglo XX."
+   "origin": "Tomado del nombre de los muchos maestros eslavos que la desarrollaron a principios del siglo XX.",
+   "short": "Eslava",
+   "suits": "Para ti si quieres una partida sólida con piezas activas.",
+   "why": [
+    "Ocupa tu lugar en el centro.",
+    "Protege d5 y deja libre la salida del alfil.",
+    "Protege d5 otra vez.",
+    "Toma ahora. Con b5 podrías quedarte el peón.",
+    "Sale tu alfil, el orgullo de esta apertura.",
+    "Cierra el muro detrás del alfil.",
+    "Clava el caballo y luego enroca."
+   ]
   },
   "trompowsky": {
+   "aim": "Tu alfil toma el caballo y deja peones doblados a las negras.",
+   "answers": {
+    "0": {
+     "why": [
+      "Retrocede. El caballo de e4 tendrá que moverse otra vez.",
+      "Protege d4 y abre paso al alfil.",
+      "Ataca el caballo de e4."
+     ]
+    },
+    "1": {
+     "why": [
+      "El caballo está clavado: toma todo el centro.",
+      "Cambia. Retroceder te costaría e4.",
+      "Sale el caballo. La dama negra salió pronto; vas por delante."
+     ]
+    }
+   },
    "idea": "El alfil va directamente a g5 para clavar o intercambiar al caballo de f6 antes de que las negras adopten una configuración familiar.",
    "name": "Ataque Trompowsky",
-   "origin": "Tomado del nombre del maestro brasileño Octavio Trompowsky, que la jugó a mediados del siglo XX."
+   "origin": "Tomado del nombre del maestro brasileño Octavio Trompowsky, que la jugó a mediados del siglo XX.",
+   "short": "Trompowsky",
+   "suits": "Para ti si quieres sorprender en la segunda jugada.",
+   "why": [
+    "Toma el centro. La dama protege este peón desde el principio.",
+    "Ve directo al caballo.",
+    "Cambia, y las negras quedan con peones doblados en la columna f.",
+    "Abre paso al otro alfil.",
+    "Ataca d5. Las negras ya no tienen peón para e6.",
+    "Recupera. Tus peones están sanos; los negros, no."
+   ]
   },
   "uncommon": {
    "idea": "Evitan la teoría, pero por lo general le dan al oponente el centro gratis. Responde con un desarrollo sencillo: toma el centro, saca las piezas, enroca.",
@@ -3452,9 +3953,36 @@
    "origin": "Un contenedor para los primeros movimientos fuera de las aperturas principales. Algunos tienen nombres llamativos propios, pero ninguno es común a nivel de maestro."
   },
   "vienna": {
+   "aim": "Primero proteges e4 y luego avanzas el peón f.",
+   "answers": {
+    "0": {
+     "why": [
+      "Avanza. El caballo no tiene buena casilla y vuelve a casa.",
+      "El caballo sale y evita el jaque en h4.",
+      "Sostén e5 y abre paso al otro alfil."
+     ]
+    },
+    "1": {
+     "why": [
+      "El alfil mira a f7, la casilla más débil junto al rey negro.",
+      "Protege e4 otra vez y abre paso al otro alfil."
+     ]
+    }
+   },
    "idea": "El blanco desarrolla primero al caballo de dama, manteniendo la opción de f4 más tarde, como un Gambito de Rey con mejor preparación.",
    "name": "Juego de Viena",
-   "origin": "Nombrado así por los jugadores vieneses que lo desarrollaron a mediados del siglo XIX."
+   "origin": "Nombrado así por los jugadores vieneses que lo desarrollaron a mediados del siglo XIX.",
+   "short": "Vienesa",
+   "suits": "Para ti si quieres atacar con una base sólida.",
+   "why": [
+    "Toma el centro y abre paso al alfil y a la dama.",
+    "Primero protege e4. Así f4 será más fuerte.",
+    "Ataca e5. Si las negras toman, tu peón avanza a e5.",
+    "Toma, y la columna f se abre para tu torre.",
+    "El caballo sale y evita el jaque en h4.",
+    "Toma el centro y protege e5.",
+    "Ataca el caballo de e4 y luego enroca."
+   ]
   }
  },
  "botCollections": {

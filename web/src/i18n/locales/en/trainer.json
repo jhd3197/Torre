@@ -6,16 +6,7 @@
   "response": "Reply",
   "entry": {
     "button": "Learn from mistakes",
-    "buttonTitle": "Replay this game and find a better move at each of your errors",
-    "fromGame": "Learn from this game"
-  },
-  "hub": {
-    "title": "More ways to train",
-    "mistakes": "Learn from your mistakes",
-    "mistakesBody": "Open an analyzed game and press “Learn from mistakes” to replay it, finding a better move at each error.",
-    "openGames": "Open your games",
-    "guess": "Guess the move",
-    "guessBody": "Replay a legend’s game and guess each of their moves. Close guesses score points too."
+    "buttonTitle": "Replay this game and find a better move at each of your errors"
   },
   "noEngine": "Install Stockfish to check your answers.",
   "loading": "Loading…",

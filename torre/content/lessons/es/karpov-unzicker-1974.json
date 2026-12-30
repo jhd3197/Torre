@@ -1,6 +1,6 @@
 {
- "title": "La estrangulación de Karpov",
- "summary": "Bien, 1974: Anatoli Karpov le quita a su oponente cada movimiento útil hasta que se rinde con material igual.",
+ "title": "El cerco de Karpov",
+ "summary": "Niza, 1974: Anatoli Karpov le quita a su rival una jugada útil tras otra, hasta que se rinde con el material igualado.",
  "unit": "Karpov y Kasparov",
  "steps": [
   {
@@ -18,16 +18,16 @@
      "text": "13.d5: Karpov cierra el centro. Ahora la lucha se desplaza a las alas."
     },
     {
-     "text": "15.axb5: el alfil 'a' se abre. Karpov lo quiere para sus torres."
+     "text": "15.axb5: se abre la columna a. Karpov la quiere para sus torres."
     },
     {
-     "text": "22...c4: Unzicker cierra el flanco de dama también. Sus piezas se están quedando sin espacio."
+     "text": "22...c4: Unzicker cierra también el flanco de dama. Sus piezas se están quedando sin espacio."
     },
     {
-     "text": "24.Ba7!: Un casillero sorprendente. El alfil se sienta en el campo de las negras donde ningún peón puede perseguirlo, y la torre de las negras en a8 no tiene una columna."
+     "text": "24.Ba7!: una casilla sorprendente. El alfil se instala en el campo negro, donde ningún peón puede echarlo, y la torre negra de a8 se queda sin columna."
     },
     {
-     "text": "26.Rea1: ambas torres blancas están en la columna 'a'."
+     "text": "26.Rea1: las dos torres blancas, en la columna a."
     },
     {
      "text": "30.f4: con el flanco de dama bloqueado, Karpov abre un segundo frente en el flanco de rey."
@@ -36,10 +36,10 @@
      "text": "31.f5: el flanco de rey también está bloqueado. Las blancas tienen más espacio por todas partes."
     },
     {
-     "text": "41.Bxf7+: los alfiles de casillas claras se retiran. Ahora g6 es un punto débil."
+     "text": "41.Bxf7+: se cambian los alfiles de casillas claras. Ahora g6 es un punto débil."
     },
     {
-     "text": "44.Nh5: el material es exactamente igual, pero Unzicker renunció. Sus piezas están atrapadas, y la dama y los caballos blancos se acercan al rey."
+     "text": "44.Nh5: el material está exactamente igual, pero Unzicker abandonó. Sus piezas están atascadas, y la dama y los caballos blancos se acercan a su rey."
     }
    ],
    "narration": "No hay fuegos artificiales aquí. Karpov toma casillas, columnas y espacio, un movimiento tranquilo a la vez.",

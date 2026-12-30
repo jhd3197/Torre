@@ -1,0 +1,154 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+$display: var(--studio-display, #{$font-sans});
+
+/* A few rows of this week's list: beside the Story map (WeekPlace.tsx), and after a win, when your row
+   climbs past the names it passes (Climb.tsx). */
+
+.week-place,
+.climb {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  background: $white;
+  box-shadow: 0 0 0 1.5px $line;
+  color: $pine-deep;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+  @include focus-ring;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+.week-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: $fs-lg;
+}
+.week-rows {
+  display: grid;
+  gap: 2px;
+}
+.week-row {
+  display: grid;
+  grid-template-columns: 26px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px 0 8px;
+  border-radius: 12px;
+  font-size: $fs-base;
+  .player-face {
+    --face: 32px;
+    font-size: $fs-xs;
+  }
+  bdi {
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+  &.mine {
+    background: $sage-light;
+    bdi {
+      font-weight: 900;
+    }
+  }
+}
+.week-number {
+  color: $moss-600;
+  font-weight: 900;
+  text-align: center;
+}
+.week-row.mine .week-number {
+  color: $pine-deep;
+}
+.week-note {
+  color: $moss-700;
+  font-size: $fs-md;
+  font-weight: 700;
+  &:empty {
+    display: none;
+  }
+}
+
+.climb {
+  // The climb is what a win is about: where the result is low it comes before the numbers of the game (_result.scss).
+  @media (max-width: $bp-md), (max-height: 900px) {
+    order: -1;
+  }
+  @include down(md) {
+    gap: 6px;
+    padding: 10px 12px;
+    .week-head img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  .week-head strong {
+    font-family: $display;
+    font-size: $fs-xl;
+  }
+  .week-note {
+    display: block;
+    min-height: 1.35em;
+    color: $pine-leaf;
+    font-weight: 800;
+    text-align: center;
+  }
+}
+// Four rows are in view. Every row knows its number in the list, so one step moves two of them.
+.climb-view {
+  --row: 40px;
+  position: relative;
+  display: block;
+  height: calc(var(--rows) * var(--row));
+  overflow: hidden;
+  .week-row {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--row);
+    transform: translateY(calc((var(--at) - var(--top)) * var(--row)));
+    &[data-out] {
+      visibility: hidden;
+    }
+    @include motion-ok {
+      transition: transform var(--step) cubic-bezier(0.3, 0, 0.3, 1), visibility var(--step);
+    }
+  }
+  .mine {
+    z-index: 1;
+    grid-template-columns: 26px auto minmax(0, 1fr) auto auto;
+    @include motion-ok {
+      transition: transform var(--step) cubic-bezier(0.3, 0, 0.3, 1), background-color 0.4s ease, box-shadow 0.3s ease;
+      &.climbing {
+        background: $sunlight;
+        box-shadow: 0 5px 12px rgba($pine-deep, 0.18);
+      }
+    }
+  }
+  em {
+    padding: 1px 8px;
+    border-radius: 9px;
+    background: $pine-leaf;
+    color: $white;
+    font-size: $fs-md;
+    font-style: normal;
+    font-weight: 900;
+    @include motion-ok {
+      animation: climb-gain 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+  }
+}
+@keyframes climb-gain {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

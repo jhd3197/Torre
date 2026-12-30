@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, renderAt, playMove } from '../test/harness';
 import type { BoardState } from '../types';
 import type { Endgame, EndgameCatalog, EndgameMove } from './EndgamesPage';
@@ -38,20 +38,42 @@ function serve(reply: Partial<EndgameMove>) {
 }
 
 describe('Endgames', () => {
-  test('the list groups positions and shows progress', async () => {
+  test('the next ending stands in front, and every one is a board that opens it', async () => {
     serve({});
     renderAt('/endgames');
-    expect(await screen.findByText('Classic endgames to play out against Stockfish. 1 of 2 completed.')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Basic checkmates' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Queen checkmate.*White to play and win · within 20 moves.*Not tried yet/ })).toHaveAttribute('href', '/endgames/kqk');
-    expect(screen.getByRole('link', { name: /Philidor position.*Black to play and draw · hold for 25 moves.*Completed in 25 moves/ })).toBeInTheDocument();
+    const front = within(await screen.findByRole('region', { name: 'Queen checkmate' }));
+    expect(front.getByText('You have White. Win within 20 moves.')).toBeInTheDocument();
+    expect(front.getByRole('link', { name: 'Play it out' })).toHaveAttribute('href', '/endgames/kqk');
+    expect(front.getByRole('img', { name: '1 of 2 endgames done' }).querySelectorAll('.in')).toHaveLength(1);
+    const rooks = within(screen.getByRole('region', { name: 'Rook endings' }));
+    expect(rooks.getByRole('link', { name: /Philidor position.*Draw.*Completed in 25 moves/ })).toHaveAttribute('href', '/endgames/philidor');
+    expect(within(screen.getByRole('region', { name: 'Basic checkmates' })).getByRole('link', { name: /Queen checkmate\s*Win$/ })).toBeInTheDocument();
+  });
+
+  test('an ending that was tried comes first; when all are done the first is offered again', async () => {
+    const server = serve({});
+    server.on('api/endgames', () => ({ ...catalog(), positions: [endgame(), endgame({ id: 'krk', title: 'Rook checkmate', attempts: 2 })] }));
+    const { unmount } = renderAt('/endgames');
+    expect(await screen.findByRole('region', { name: 'Rook checkmate' })).toBeInTheDocument();
+    unmount();
+    server.on('api/endgames', () => ({ positions: [endgame({ completed: 'now', best: 9 })], completed: 1, total: 1 }));
+    renderAt('/endgames');
+    expect(await screen.findByRole('region', { name: 'All endgames done' })).toBeInTheDocument();
+  });
+
+  test('an unknown name leads back to all of them', async () => {
+    serve({});
+    const { location } = renderAt('/endgames/nonsense');
+    expect(await screen.findByRole('region', { name: 'Queen checkmate' })).toBeInTheDocument();
+    expect(location().pathname).toBe('/endgames');
   });
 
   test('a move is sent to the server, the engine answers, and the result is shown', async () => {
     const server = serve({});
     renderAt('/endgames/kqk');
-    expect(await screen.findByRole('heading', { name: 'Queen checkmate' })).toBeInTheDocument();
-    expect(screen.getByText('20 moves left to win.')).toBeInTheDocument();
+    expect(await screen.findByText('20 moves left to win.')).toBeInTheDocument();
+    expect(screen.getByText('Box the king in with the queen.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All endgames' })).toHaveAttribute('href', '/endgames');
     await move('h1', 'h5');
     await waitFor(() => expect(server.calls.find(c => c.path === 'api/endgames/move')?.body).toEqual({ id: 'kqk', moves: ['h1h5'] }));
     expect(await screen.findByText('19 moves left to win.')).toBeInTheDocument();
@@ -61,33 +83,22 @@ describe('Endgames', () => {
     await move('h5', 'h4');
     expect(await screen.findByText('Checkmate! Done in 2 moves.')).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/endgames/move').at(-1)?.body).toEqual({ id: 'kqk', moves: ['h1h5', 'e5e6', 'h5h4'] });
-    expect(screen.getByRole('link', { name: 'Next endgame' })).toHaveAttribute('href', '/endgames/philidor');
+    // Philidor is done already and nothing else is open, so the way on is back to the list.
+    expect(screen.getAllByRole('link', { name: 'All endgames' })).toHaveLength(2);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
     expect(screen.getByText('20 moves left to win.')).toBeInTheDocument();
   });
-});
 
-test('unfinished endgames narrow by skill and the next link retains the selection', async () => {
-  serve({});
-  renderAt('/endgames');
-  fireEvent.click(await screen.findByRole('button', { name: /Unfinished/ }));
-  expect(screen.queryByText('Philidor position')).not.toBeInTheDocument();
-  fireEvent.change(screen.getByRole('combobox', { name: 'Endgame skill' }), { target: { value: 'rooks' } });
-  expect(screen.getByText(/No unfinished positions/)).toBeInTheDocument();
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'mates' } });
-  expect(screen.getByRole('link', { name: /Practice next/ })).toHaveAttribute('href', '/endgames/kqk?unfinished=1&skill=mates');
-});
-
-test('retrying a failed endgame returns to the last decision without resetting the move count', async () => {
-  const server = serve({});
-  renderAt('/endgames/kqk');
-  await screen.findByRole('heading', { name: 'Queen checkmate' });
-  await move('h1', 'h5');
-  await screen.findByText('19 moves left to win.');
-  server.on('api/endgames/move', () => ({ status: 'failed', reason: 'slipped', reply: null, used: 2 }));
-  await move('h5', 'h4');
-  fireEvent.click(await screen.findByRole('button', { name: 'Retry last move' }));
-  expect(await screen.findByText('19 moves left to win.')).toBeInTheDocument();
-  expect(await screen.findByRole('button', { name: /queen on h5$/ })).toBeInTheDocument();
-  expect(server.calls.filter(c => c.path === 'api/endgames/move')).toHaveLength(2);
+  test('after a mistake the last move can be taken back', async () => {
+    const server = serve({});
+    renderAt('/endgames/kqk');
+    await move('h1', 'h5');
+    await screen.findByRole('button', { name: /king on e6$/ });
+    server.on('api/endgames/move', () => ({ status: 'failed', reason: 'slipped', reply: null, reply_san: null, used: 2, progress: { attempts: 1 } }));
+    await move('h5', 'h4');
+    expect(await screen.findByText('The tablebases say the win is gone.')).toBeInTheDocument();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Retry last move/ })); });
+    expect(await screen.findByText('19 moves left to win.')).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Moves so far' })).getAllByRole('listitem').map(li => li.textContent)).toEqual(['1. Qh5+', 'Ke6']);
+  });
 });

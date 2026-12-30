@@ -1,6 +1,6 @@
 {
- "title": "El enfrentamiento Morphy contra Paulsen",
- "summary": "Nueva York, 1857: el Morphy de veinte años sacrifica su dama por un alfil y persigue al rey blanco con una torre y un alfil.",
+ "title": "Morphy contra Paulsen",
+ "summary": "Nueva York, 1857: con veinte años, Morphy entrega su dama por un alfil y persigue al rey blanco con una torre y un alfil.",
  "unit": "Paul Morphy",
  "steps": [
   {
@@ -24,7 +24,7 @@
      "text": "12...Qd3!: La dama se asienta en d3. Bloquea el peón d blanco, por lo que el alfil en c1 y la torre en a1 no pueden salir fácilmente."
     },
     {
-     "text": "17.Qa6: La dama de Paulsen ataca a la dama de Morphy en d3. La mayoría de los jugadores intercambiarían damas o retrocederían."
+     "text": "17.Qa6: la dama de Paulsen ataca a la de Morphy en d3. La mayoría cambiaría las damas o retrocedería."
     },
     {
      "text": "18.gxf3: Paulsen tiene que tomar, y su rey pierde el peón en g2 que lo resguardaba."

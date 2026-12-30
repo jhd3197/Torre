@@ -6,16 +6,7 @@
   "response": "Respuesta",
   "entry": {
     "button": "Aprende de tus errores",
-    "buttonTitle": "Repite esta partida y busca una jugada mejor en cada uno de tus errores",
-    "fromGame": "Aprende de esta partida"
-  },
-  "hub": {
-    "title": "Más formas de entrenar",
-    "mistakes": "Aprende de tus errores",
-    "mistakesBody": "Abre una partida analizada y pulsa «Aprende de tus errores» para repetirla buscando una jugada mejor en cada error.",
-    "openGames": "Abrir tus partidas",
-    "guess": "Adivina la jugada",
-    "guessBody": "Repite una partida de una leyenda y adivina cada una de sus jugadas. Las jugadas cercanas también suman puntos."
+    "buttonTitle": "Repite esta partida y busca una jugada mejor en cada uno de tus errores"
   },
   "noEngine": "Instala Stockfish para comprobar tus respuestas.",
   "loading": "Cargando…",

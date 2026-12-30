@@ -1,5 +1,8 @@
+@use "sass:map";
 @use "tokens" as *;
 @use "mixins" as *;
+
+$display: var(--studio-display, #{$font-sans});
 
 // The lesson screen (Torre Lesson / Torre Mobile Lesson designs): a full-window page of its own
 // with a header of step bars, the board beside the coach, and a sticky footer holding the hint
@@ -31,13 +34,29 @@ body[data-focus] #toast {
   &:focus-visible {
     outline: none;
   }
-  &:has(.lesson-intro, .lesson-done) {
-    background: $lesson-sky;
+  // The end of something, where no land of its own is drawn (Place): a sky and one round hill.
+  &:has(.lesson-done) {
+    background:
+      radial-gradient(140% 100% at 50% 100%, map.get($places, "basics", "ground") 99.6%, transparent) bottom / 100% 47% no-repeat,
+      map.get($places, "basics", "sky");
   }
   font-family: $font-sans;
   > .lessons-empty {
+    display: grid;
+    justify-items: center;
     margin: auto;
     padding: 24px;
+    .stuck {
+      padding-bottom: 14px;
+    }
+    .text-button {
+      display: grid;
+      align-items: center;
+      min-height: 44px;
+      color: $pine-deep;
+      font-size: $fs-md;
+      text-decoration: underline;
+    }
   }
 }
 
@@ -84,10 +103,8 @@ body[data-focus] #toast {
   min-width: 0;
   max-width: 260px;
   span {
-    font-size: $fs-xs;
+    font-size: $fs-sm;
     font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: $sage-light;
     white-space: nowrap;
     overflow: hidden;
@@ -145,10 +162,8 @@ body[data-focus] #toast {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  font-size: $fs-xs;
+  font-size: $fs-sm;
   font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .section-learn {
@@ -195,10 +210,8 @@ body[data-focus] #toast {
   }
 }
 .bubble-tag {
-  font-size: $fs-xs;
+  font-size: $fs-sm;
   font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: $lesson-faint;
 }
 .lesson-screen .coach-bubble::before {
@@ -276,16 +289,21 @@ body[data-focus] #toast {
 }
 .outline-intro {
   border-radius: 20px;
+  // What each step is, in a column as wide as its longest word.
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 14px;
   li {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
     padding: 11px 16px;
   }
   .lesson-chip {
-    flex: none;
-    justify-content: center;
-    width: 84px;
-    padding: 3px 9px;
-    font-size: $fs-2xs;
-    letter-spacing: 0.04em;
+    padding: 0;
+    background: none;
+    font-size: $fs-md;
+    font-weight: 700;
   }
   .outline-title {
     font-size: $fs-base;
@@ -300,7 +318,6 @@ body[data-focus] #toast {
   }
   li.current {
     background: $lesson-row-current;
-    box-shadow: inset 4px 0 $rail-ring;
   }
 }
 .outline-aside {
@@ -324,10 +341,8 @@ body[data-focus] #toast {
   }
   .outline-section {
     flex: none;
-    font-size: $fs-2xs;
+    font-size: $fs-xs;
     font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--section-ink);
   }
   li.done .outline-dot {
@@ -336,7 +351,6 @@ body[data-focus] #toast {
   }
   li.current {
     background: $lesson-row-current;
-    box-shadow: inset 4px 0 $rail-ring;
     .outline-dot {
       border-color: $lesson-ink;
       background: $sunlight;
@@ -511,10 +525,8 @@ body[data-focus] #toast {
   h4 {
     margin: 0;
     padding: 0 4px;
-    font-size: $fs-xs;
+    font-size: $fs-sm;
     font-weight: 900;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
     color: $lesson-faint;
   }
 }
@@ -717,6 +729,11 @@ body[data-focus] #toast {
     color: $lobby-ink;
   }
 }
+// The start stands higher than the rest of the bar, and its pawn looks over the edge.
+.lesson-footer .start-button {
+  --u: 0.86px;
+  margin-block: -6px;
+}
 .lesson-go {
   @extend %lesson-chunky;
   gap: 12px;
@@ -751,66 +768,64 @@ body[data-focus] #toast {
   }
 }
 
-/* ── The get-ready screen ── */
+/* ── The first screen: the lesson's figure in its land (components/story/Place.tsx) ── */
 .lesson-intro {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  --horizon: 32%;
+  --s: 1.9;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 460px);
+  gap: 14px clamp(28px, 5vw, 82px);
+  align-content: center;
   justify-content: center;
-  gap: clamp(32px, 5vw, 72px);
-  padding: 40px clamp(20px, 4vw, 64px);
+  justify-items: center;
+  padding: 24px clamp(20px, 4vw, 64px);
 }
 .lesson-intro-art {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 280px;
-  height: 280px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: $lesson-banner;
-  border: 8px solid $sunlight;
-  box-shadow: 0 6px 0 $rail-ring, 0 14px 32px rgba($pine-deep, 0.13);
-  img {
-    width: 66%;
-    height: auto;
+  margin-bottom: 18px;
+  // The two lessons with a diagram show it as a small framed board.
+  svg.step-figure {
+    bottom: 22%;
+    width: 94%;
+    border: 7px solid map.get($places, "basics", "board");
+    border-radius: 10px;
+    background: map.get($places, "basics", "board");
+    box-shadow: 0 4px 0 map.get($places, "basics", "rim");
   }
-  svg {
-    width: 76%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 3px 0 $sage-200;
+  @include motion-ok {
+    .step-figure {
+      animation: intro-hop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+  }
+}
+@keyframes intro-hop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
   }
 }
 .lesson-intro-body {
-  flex: 1 1 420px;
-  min-width: 0;
-  max-width: 540px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  // The words stand under the figure and the steps ahead beside both.
+  display: contents;
   h2 {
     margin: 0;
-    font-size: $fs-display;
-    font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    font: 700 clamp(#{$fs-6xl}, 4vw, #{$fs-display}) / 1.02 $display;
+    text-align: center;
+    text-wrap: balance;
   }
   .coach-bubble {
     min-height: 0;
   }
+  .lesson-outline {
+    grid-area: 1 / 2 / 6 / 3;
+    align-self: center;
+    width: 100%;
+  }
 }
-.lesson-pill {
-  width: fit-content;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: $lesson-quiz-bg;
-  color: $lesson-ink;
-  font-size: $fs-xs;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.lesson-length {
+  margin: 0;
+  font-size: $fs-lg;
+  font-weight: 700;
 }
 .lesson-intro-sound {
   display: flex;
@@ -840,8 +855,7 @@ body[data-focus] #toast {
 }
 .lesson-intro-meta {
   margin: 0;
-  font-size: $fs-sm;
-  color: $lesson-faint;
+  font-size: $fs-md;
 }
 // The listen button sits in the sound row on the intro, not in the bubble's corner.
 .lesson-intro .coach-bubble {
@@ -850,7 +864,8 @@ body[data-focus] #toast {
 
 /* ── The finish screen ── */
 .lesson-done {
-  flex: 1;
+  --horizon: 56%;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -888,95 +903,102 @@ body[data-focus] #toast {
   font-size: $fs-xl;
   line-height: 1.5;
   font-weight: 700;
-  color: $pine;
   .teacher-listen {
-    position: static;
+    position: relative;
+    inset: auto;
     flex: none;
     border: 1.5px solid $lobby-line;
   }
 }
-.done-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 480px;
-}
-.done-stat {
+// What it was worth, in one line: the numbers with their pictures, then the words.
+.done-run {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 10px;
-  border-radius: 18px;
-  background: $white;
-  border: 1.5px solid $lobby-line;
-  span {
-    font-size: $fs-xs;
-    font-weight: 900;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: $lesson-faint;
-  }
-  b {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 26px;
+  margin: 0;
+  font-size: $fs-lg;
+  font-weight: 700;
+  .tally b {
     font-size: $fs-4xl;
     font-weight: 900;
   }
-  b.mono {
-    font: 500 #{$fs-3xl} $font-mono;
-    line-height: 1.2;
-  }
-  &.xp {
-    background: $lesson-hint-bg;
-    border-color: $lesson-hint-line;
-    color: $lesson-hint-ink;
-  }
 }
-.done-next {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+// The finished lesson, the road, and the next lesson; the hero hops over to it.
+.done-road {
+  --s: 1.12;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  justify-content: center;
+  gap: 0 118px;
   width: 100%;
-  max-width: 480px;
-  box-sizing: border-box;
-  padding: 14px 18px;
-  border-radius: 20px;
-  background: $lesson-good-bg;
-  border: 1.5px solid $lesson-good-line;
-  text-align: left;
-  img,
-  svg {
-    flex: none;
-    width: 54px;
-    height: 54px;
-    box-sizing: border-box;
-    padding: 6px;
-    border-radius: 50%;
-    border: 4px solid $sunlight;
-    background: $pine;
-    object-fit: contain;
-  }
-  > span {
-    display: flex;
-    flex-direction: column;
-  }
-  strong {
-    font-size: $fs-xl;
-    font-weight: 900;
+  max-width: 560px;
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(94px * var(--s));
+    left: 22%;
+    right: 22%;
+    height: calc(17px * var(--s));
+    border-radius: 9px;
+    background: var(--road);
+    box-shadow: 0 4px 0 var(--edge);
   }
 }
-.done-next-kicker {
-  font-size: $fs-xs;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: $moss-600;
+.road-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  color: $pine-deep;
+  text-decoration: none;
+  strong {
+    font: 700 #{$fs-xl}/1.15 $display;
+    text-wrap: balance;
+  }
+}
+a.road-step:hover .step-stone {
+  transform: translateY(-3px);
+}
+.road-hero {
+  position: absolute;
+  z-index: 1;
+  top: calc(26px * var(--s));
+  left: calc(50% - 46px * var(--s));
+  width: calc(92px * var(--s));
+  height: auto;
+  &.player-figure {
+    top: calc(-26px * var(--s));
+    left: calc(50% - 52px * var(--s));
+    width: calc(104px * var(--s));
+  }
+  @include motion-ok {
+    animation: road-hop 0.9s 0.5s both;
+  }
+}
+@keyframes road-hop {
+  0% {
+    transform: translate(-64%, 0);
+  }
+  25% {
+    transform: translate(-42%, -26%);
+  }
+  50% {
+    transform: translate(-22%, 0);
+  }
+  75% {
+    transform: translate(-8%, -20%);
+  }
 }
 .done-review {
   max-width: 480px;
   margin: 0;
-  font-size: $fs-sm;
+  text-wrap: balance;
+  font-size: $fs-md;
   line-height: 1.5;
-  color: $pine;
 }
 .done-links {
   display: flex;
@@ -1013,10 +1035,24 @@ body[data-focus] #toast {
     > * {
       height: 10px;
     }
+    > a {
+      position: relative;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -17px -2px;
+      }
+    }
+  }
+  .lesson-top .lesson-transport {
+    gap: 8px;
   }
   .lesson-top .transport-button {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
+    &::after {
+      inset: -4px;
+    }
   }
 
   .lesson-stage {
@@ -1069,9 +1105,6 @@ body[data-focus] #toast {
     height: 52px;
     border-radius: 14px;
   }
-  .bubble-tag {
-    font-size: $fs-2xs;
-  }
 
   .lesson-footer-inner {
     gap: 8px;
@@ -1097,6 +1130,10 @@ body[data-focus] #toast {
     padding: 0 14px;
     font-size: $fs-sm;
   }
+  .lesson-footer .start-button {
+    flex: 1 1 100%;
+    margin-block: 4px -4px;
+  }
   .lesson-go {
     flex: 1 1 100%;
     min-width: 0;
@@ -1107,36 +1144,6 @@ body[data-focus] #toast {
   // Beside the hint button the primary takes what is left of the row.
   .lesson-hint-button + .lesson-footer-gap + .lesson-go {
     flex-basis: 0;
-  }
-
-  .lesson-intro {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 18px;
-    padding: 20px 22px;
-    text-align: center;
-  }
-  .lesson-intro-art {
-    width: 190px;
-    height: 190px;
-    border-width: 6px;
-    box-shadow: none;
-  }
-  .lesson-intro-body {
-    flex: none;
-    width: 100%;
-    align-items: center;
-    h2 {
-      font-size: $fs-6xl;
-      line-height: 1;
-    }
-    .coach-row {
-      text-align: left;
-    }
-    .lesson-outline {
-      width: 100%;
-      text-align: left;
-    }
   }
 
   .lesson-done {
@@ -1150,24 +1157,20 @@ body[data-focus] #toast {
   .done-sub {
     font-size: $fs-base;
   }
-  .done-stats {
-    gap: 8px;
-    max-width: 360px;
+  .done-run .tally b {
+    font-size: $fs-3xl;
   }
-  .done-stat {
-    padding: 12px 8px;
-    border-radius: 16px;
-    b {
-      font-size: $fs-3xl;
-    }
-    b.mono {
-      font-size: $fs-2xl;
+  .done-stars {
+    min-height: 74px;
+    .stars img {
+      width: 62px;
+      height: auto;
     }
   }
-  .done-next {
-    max-width: 360px;
-    padding: 12px 14px;
-    border-radius: 18px;
+  .done-road {
+    --s: 0.98;
+    grid-template-columns: repeat(2, minmax(0, 130px));
+    gap: 0 72px;
   }
 }
 
@@ -1217,7 +1220,7 @@ body[data-focus] #toast {
     background: $drill-wrong;
   }
   &:focus-visible {
-    outline: 3px solid $gold-400;
+    outline: 3px solid $focus-gold;
     outline-offset: -3px;
     z-index: 2;
   }
@@ -1264,43 +1267,20 @@ body[data-focus] #toast {
   inset: 8%;
   z-index: 1;
   animation: drill-bob 2.6s ease-in-out infinite;
-  svg {
+  img {
     display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
   }
-}
-.drill-star-glow {
-  fill: rgba($drill-star-glow, 0.55);
-}
-.drill-star-shade {
-  fill: $drill-star-edge;
-}
-.drill-star-face {
-  fill: $drill-star-mid;
-  stroke: $drill-star-edge;
-  stroke-width: 1.1;
-  stroke-linejoin: round;
-}
-.drill-star-shine {
-  fill: none;
-  stroke: $drill-star-shine;
-  stroke-width: 1.4;
-  stroke-linecap: round;
 }
 .drill-flag {
   position: absolute;
-  inset: 16%;
+  inset: 8%;
   z-index: 1;
-  svg {
+  img {
+    display: block;
     width: 100%;
     height: 100%;
-    fill: $sunlight;
-    stroke: $lobby-ink;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 }
 .drill-burst {
@@ -1436,21 +1416,6 @@ body[data-focus] #toast {
   > span {
     width: 28px;
     height: 28px;
-  }
-  svg {
-    width: 100%;
-    height: 100%;
-  }
-  > span:not(.got) {
-    .drill-star-glow,
-    .drill-star-shine,
-    .drill-star-shade {
-      display: none;
-    }
-    .drill-star-face {
-      fill: $lobby-track;
-      stroke: $lesson-board-shade;
-    }
   }
   > span.got {
     animation: drill-pop 0.45s both;
@@ -1686,10 +1651,8 @@ body[data-focus] #toast {
   border: 1.5px solid $lesson-hint-line;
 }
 .recap-second-kicker {
-  font-size: $fs-xs;
+  font-size: $fs-sm;
   font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: $lesson-hint-ink;
 }
 .recap-second-rule {
@@ -1715,10 +1678,8 @@ body[data-focus] #toast {
     background: $lesson-hint-bg;
     font-size: $fs-sm;
     strong {
-      font-size: $fs-xs;
+      font-size: $fs-sm;
       font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: $lesson-hint-ink;
     }
     span {
@@ -1796,5 +1757,112 @@ body[data-focus] #toast {
   opacity: 1;
   &:not(.correct, .wrong) {
     opacity: 0.55;
+  }
+}
+
+// A big screen: the road is the picture.
+@media (min-width: $bp-xl) and (min-height: 860px) {
+  .done-road {
+    --s: 1.42;
+    grid-template-columns: repeat(2, minmax(0, 230px));
+    gap: 0 158px;
+    max-width: 700px;
+  }
+}
+// A low window: everything still fits above the button.
+@media (max-height: 800px) {
+  .lesson-done {
+    gap: 12px;
+    padding-block: 18px;
+  }
+  .done-road {
+    --s: 1;
+  }
+  .lesson-intro {
+    --s: 1.45;
+    row-gap: 10px;
+    padding-block: 12px;
+  }
+}
+
+// One column: the figure, the words, then the steps ahead.
+@include down(lg) {
+  .lesson-intro {
+    --horizon: 96px;
+    --s: 1.06;
+    grid-template-columns: minmax(0, 480px);
+    gap: 12px;
+    align-content: start;
+    padding: 14px 16px 24px;
+  }
+  .lesson-intro-art {
+    margin-bottom: 8px;
+  }
+  .lesson-intro-body {
+    .lesson-outline {
+      grid-area: auto;
+    }
+    .coach-row {
+      width: 100%;
+    }
+  }
+}
+
+// A phone on its side: one row of buttons, and the figure beside the words.
+@media (max-height: 520px) and (orientation: landscape) {
+  .lesson-top {
+    padding-block: 6px;
+  }
+  .lesson-footer-inner {
+    flex-wrap: nowrap;
+    padding-block: 7px calc(7px + env(safe-area-inset-bottom));
+  }
+  .lesson-footer .start-button {
+    --u: 0.72px;
+    flex: none;
+    margin-block: 0;
+  }
+  .lesson-go {
+    flex: 1 1 0;
+  }
+  .lesson-intro {
+    --horizon: 34%;
+    --s: 1.3;
+    grid-template-columns: 170px minmax(0, 440px);
+    gap: 4px 24px;
+    align-content: center;
+    justify-items: start;
+    padding-block: 8px;
+  }
+  .lesson-intro-art {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: center;
+    margin: 0;
+  }
+  .lesson-intro-body {
+    h2 {
+      font-size: $fs-5xl;
+      text-align: left;
+    }
+    .lesson-outline {
+      grid-area: auto / 2;
+      margin-top: 8px;
+    }
+  }
+  .lesson-done:has(.done-road) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 6px 14px;
+    align-content: center;
+    justify-items: center;
+    padding: 8px 16px;
+    > :not(.place-ridge, .place-cloud, .done-road) {
+      grid-column: 1;
+    }
+    .done-road {
+      --s: 0.94;
+      grid-area: 1 / 2 / 7 / 3;
+      align-self: center;
+    }
   }
 }

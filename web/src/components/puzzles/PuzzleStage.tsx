@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'rea
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../ChessBoard';
+import { Glyph } from '../Glyph';
 import { Toast } from '../Toast';
 import type { MascotPose } from '../Reward';
 import { usePuzzleSolver, type PuzzleSolve } from '../../hooks/usePuzzleSolver';
@@ -26,8 +27,7 @@ const AUTO_NEXT_MS = 1800; // a clean solve's pause before the next puzzle, when
 let cleanStreak = 0;
 
 /** The page around a puzzle: the way out, what this is, and where you are in it. */
-export function PuzzleFrame({ kicker, title, exit, middle, end, children }: {
-  kicker?: string;
+export function PuzzleFrame({ title, exit, middle, end, children }: {
   title: string;
   /** A link out, or an action when leaving has to do something first (a run is saved). */
   exit: { label: string; to?: string; onClick?: () => void };
@@ -42,18 +42,14 @@ export function PuzzleFrame({ kicker, title, exit, middle, end, children }: {
     if (!body.dataset.focus) body.dataset.focus = 'puzzle';
     return () => { if (body.dataset.focus === 'puzzle') delete body.dataset.focus; };
   }, []);
-  const cross = (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-      <path d="M6 6l12 12M18 6 6 18" />
-    </svg>
-  );
+  const cross = <Glyph name="cross" size={22} />;
   return (
     <div className={`lesson-screen puzzle-screen${typing ? ' typing' : ''}`}>
       <header className="lesson-top">
         {exit.to
           ? <Link className="lesson-exit" to={exit.to} aria-label={exit.label} title={exit.label}>{cross}</Link>
           : <button type="button" className="lesson-exit" aria-label={exit.label} title={exit.label} onClick={exit.onClick}>{cross}</button>}
-        <div className="lesson-top-name">{kicker && <span>{kicker}</span>}<strong>{title}</strong></div>
+        <div className="lesson-top-name"><strong>{title}</strong></div>
         {middle ?? <span className="lesson-footer-gap" />}
         {end}
       </header>

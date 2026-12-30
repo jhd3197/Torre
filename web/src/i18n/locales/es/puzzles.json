@@ -1,14 +1,10 @@
 {
- "personalFresh": "{{total}} sin intentar · {{missed}} fallidos",
  "reviewKeys": "Usa las flechas izquierda y derecha del teclado para repasar la línea",
  "page": {
   "label": "Problemas"
  },
  "groups": {
-  "yours": "Tus partidas",
-  "checkmates": "Jaque mates",
-  "tactics": "Tácticas",
-  "endgames": "Finales"
+  "yours": "Tus partidas"
  },
  "titles": {
   "mixed": "Problemas con calificación",
@@ -58,71 +54,20 @@
   "tryAgain": "Intenta de nuevo",
   "loading": "Cargando puzzles…",
   "notInstalled": "No hay puzzles instalados. Ejecuta <code>python import_puzzles.py</code> para construirlos desde la base de datos de Lichess.",
-  "ratingLabel": "Clasificación en puzzles",
-  "provisional": "Provisional · resuelve algunos para encontrar tu nivel",
-  "solveRated": "Resuelve puzzles con clasificación",
-  "recentTitle": "Intentos recientes",
   "problems_one": "No se pudo cargar el {{count}} problema",
   "problems_other": "No se pudieron cargar {{count}} problemas",
-  "ratedCount_one": "{{count}} calificado",
-  "ratedCount_other": "{{count}} calificados",
   "week": "{{delta}} esta semana",
-  "firstTry": "a la primera",
-  "avgSolve": "tiempo medio",
   "modesLabel": "Formas de practicar",
-  "solveRatedSub": "Elegidos cerca de {{rating}} entre todos los temas",
   "retry": "Reintentar",
-  "retryDue_one": "{{count}} pendiente",
-  "retryDue_other": "{{count}} pendientes",
-  "retryNone": "Nada pendiente",
-  "streakSub": "Mejor: {{best}}",
   "streakNew": "Un error y se acaba",
-  "stormSub": "3 min · mejor {{best}}",
-  "stormNew": "3 minutos, todos los que puedas",
-  "showRules": "Cómo se puntúa",
-  "hideRules": "Ocultar puntuación",
-  "rules": {
-   "firstTitle": "Cuenta tu primer intento",
-   "firstText": "Solo tu primer intento en un problema mueve tu calificación, en cualquier tema. Los problemas difíciles dan más puntos y resolver rápido y sin errores da un extra.",
-   "helpTitle": "La ayuda cuesta puntos",
-   "helpText": "Un movimiento incorrecto o una pista aún dan crédito parcial. Dos errores o mostrar la solución cuentan como fallo.",
-   "missTitle": "Los fallos vuelven",
-   "missText": "Un problema fallado vuelve a Reintentar minutos después, luego a los días y luego a las semanas, hasta que lo resuelvas sin errores.",
-   "runsTitle": "Racha y Tormenta no califican",
-   "runsText": "No tocan tu calificación. Solo se guarda tu mejor marca."
-  },
-  "filterLabel": "Mostrar temas",
-  "filterAll": "Todos los temas",
-  "filterStarted": "Empezados",
-  "filterNew": "Sin empezar",
-  "search": "Busca un tema…",
-  "searchLabel": "Busca un tema",
-  "themeCount_one": "{{count}} tema",
-  "themeCount_other": "{{count}} temas",
-  "themesShown": "{{shown}} de {{total}} temas",
-  "noMatch": "Ningún tema coincide. Prueba otra palabra o muéstralos todos.",
-  "recentSummary": "{{solved}} resueltos · {{missed}} fallidos"
- },
- "trend": {
-  "label": "Calificación en los últimos {{count}} problemas calificados: de {{from}} a {{to}}"
- },
- "themeCard": {
-  "status": "{{tried}} intentos · {{percent}}% a la primera",
-  "statusWithMissed": "{{tried}} intentos · {{percent}}% a la primera · {{missed}} fallidos",
-  "start": "Empezar",
-  "meta": "{{count}} problemas · {{low}}–{{high}}",
-  "notStarted": "Sin empezar",
-  "continue": "Continuar"
+  "stormNew": "3 minutos, todos los que puedas"
  },
  "attempt": {
-  "hint": "pista",
-  "solutionShown": "solución mostrada",
   "solved": "Resuelto",
   "missed": "Fallido",
   "puzzle": "Problema",
   "tried": "intentaste {{moves}}",
-  "seconds": "{{seconds}}s",
-  "unrated": "sin calificación"
+  "seconds": "{{seconds}}s"
  },
  "stream": {
   "allPuzzles": "Todos los problemas",
@@ -225,5 +170,20 @@
   "black": "Negras: {{pieces}}",
   "whitePlayed": "Luego las blancas jugaron {{move}}.",
   "blackPlayed": "Luego las negras jugaron {{move}}."
+ },
+ "room": {
+  "ideas": "Elige una idea para practicar",
+  "practise": "Practicar esta",
+  "tried": "{{tried}} de {{count}} probados, {{percent}} % al primer intento",
+  "last": "Tus últimos problemas",
+  "rated": "Con puntuación",
+  "streak": "Racha",
+  "storm": "Tormenta",
+  "waiting": "{{count}} pendientes",
+  "left": "Quedan {{count}}",
+  "ratedTip": "Problemas de tu nivel, de todo tipo. Solo el primer intento cambia tu puntuación.",
+  "missedTip": "Lo que fallaste vuelve hasta que lo resuelvas al primer intento.",
+  "firstTry": "{{percent}} % al primer intento.",
+  "start": "Problema {{number}}"
  }
 }

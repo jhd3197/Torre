@@ -1,9 +1,6 @@
 {
   "findLesson": "Search lessons",
-  "unfinishedOnly": "Unfinished",
-  "resumeOnly": "In progress",
   "noLesson": "No matching lessons.",
-  "clearFilters": "Clear filters",
   "categories": {
     "basics": "Basics",
     "openings": "Openings",
@@ -14,7 +11,6 @@
     "history": "History"
   },
   "meta": {
-    "minutes": "{{count}} min",
     "steps_one": "{{count}} step",
     "steps_other": "{{count}} steps",
     "stepsAbout_one": "{{count}} step · about {{minutes}} min",
@@ -37,8 +33,6 @@
   "list": {
     "tryAgain": "Try again",
     "loading": "Loading lessons…",
-    "completed": "{{done}} of {{total}} completed.",
-    "followStory": "Follow the Story instead",
     "empty": "No lessons are installed.",
     "groupDone": "{{done}} of {{total}} done",
     "problems_one": "One lesson file could not be loaded",
@@ -47,16 +41,13 @@
     "reviewDue_one": "One exercise from a lesson you finished is due for review.",
     "reviewDue_other": "{{count}} exercises from lessons you finished are due for review.",
     "reviewNow": "Review now",
-    "videos": "Videos",
-    "videosNote": "Watch the game, then play through it in the lesson."
+    "topics": "Topics"
   },
   "tile": {
     "completed": "Completed",
-    "continue": "Continue · step {{step}} of {{total}}",
-    "start": "Start",
     "bestAfter": "Best after: {{lessons}}",
     "known": "Known",
-    "video": "Video"
+    "step": "Step {{step}} of {{total}}"
   },
   "view": {
     "allLessons": "All lessons",
@@ -78,9 +69,7 @@
     "step": "Step {{number}}",
     "stepTitled": "Step {{number}}: {{title}}",
     "stepNotReached": "Step {{number}} (not reached yet)",
-    "complete": "Complete",
     "stepOf": "Step {{number}} of {{count}}",
-    "intro": "Intro",
     "leave": "Leave the lesson",
     "inThisLesson": "In this lesson"
   },
@@ -152,13 +141,8 @@
   },
   "finished": {
     "closing": "Nicely done! You finished {{title}}.",
-    "kicker": "Lesson complete",
     "title": "Nicely done!",
     "youFinished": "You finished <strong>{{title}}</strong>.",
-    "xpEarned": "XP earned",
-    "firstTry": "First try",
-    "dayStreak": "Day streak",
-    "upNext": "Up next",
     "next": "Next: {{title}}",
     "backToMap": "Back to the map",
     "backToPath": "Back to the path",
@@ -166,11 +150,13 @@
     "backToGame": "Back to the game",
     "practise": "Practise it on puzzles",
     "again": "Go through it again",
-    "reviewLater": "Its exercises come back for review in Train after a day or two, then less and less often as you keep solving them.",
+    "reviewLater": "You get its exercises again in a day or two, so they stick.",
     "perfect": "Perfect lesson!",
     "xp": "XP",
-    "hints": "Hints",
-    "time": "Time"
+    "noHints": "No hints",
+    "hintsUsed_one": "{{count}} hint",
+    "hintsUsed_other": "{{count}} hints",
+    "took": "{{help}}, done in {{time}}"
   },
   "intro": {
     "kinds": {

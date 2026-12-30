@@ -1,12 +1,11 @@
-// The story map: chapter banners, hard locks, node links; and the boss focus screen.
+// The story map: its lands, hard locks, steps, the bosses' lines and the week's list; and the boss focus screen.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, playMove, renderAt, START, type FakeServer } from '../test/harness';
 import { savePlay } from '../lib/storage';
 import { recordStars } from '../lib/stars';
 import { STORY_CHAPTERS } from '../data/story';
-import xpToken from '../assets/xp-token.webp';
-import goldStar from '../assets/star-gold.webp';
-import chapterBook from '../assets/chapter-book.webp';
+import { chapterBoss } from '../data/storyBoss';
+import { bossMood } from '../components/story/Boss';
 import type { LessonCard } from '../types';
 
 const card = (slug: string, category: LessonCard['category'], completed: string | null = null): LessonCard => ({
@@ -21,21 +20,58 @@ function lessonsServer(lessons: LessonCard[]): FakeServer {
 }
 
 describe('StoryPage', () => {
-  test('hosted players can open the Story stars leaderboard from the map', async () => {
+  test('hosted players see their place this week between their neighbours, and open the list from it', async () => {
     const server = lessonsServer([]);
     server.on('auth/me', () => ({ email: 'player@example.org' }));
+    const row = (alias: string, points: number, place: number, me = false) => ({ alias, me, points, wins: 0, places: { world: { points: place } } });
+    server.on('auth/bot-leaderboard', () => ({
+      joined: true, top: 20, need: {}, rows: [row('Quick Fox', 90, 1), row('Calm Owl', 60, 2), row('Me', 40, 3, true), row('Late Crab', 10, 4)],
+    }));
     renderAt('/story');
-    expect(await within(screen.getByRole('main')).findByRole('link', { name: 'Leaderboard' }))
-      .toHaveAttribute('href', '/leaderboard?metric=stars');
+    const place = await screen.findByRole('link', { name: 'Open this week’s list' });
+    expect(place).toHaveAttribute('href', '/leaderboard');
+    // Beside the names stand their faces, here the letters of the names, for the eye only.
+    const said = (line: Element) => [...line.querySelectorAll(':scope > :not([aria-hidden])')].map(part => part.textContent).join('');
+    expect([...place.querySelectorAll('.week-row')].map(said)).toEqual(['2Calm Owl60', '3You40', '4Late Crab10']);
   });
 
-  test('renders every chapter banner in campaign order', async () => {
-    lessonsServer([card('the-rook', 'basics'), card('back-rank', 'checkmates')]);
+  test('names every land in campaign order, with one hidden page title', async () => {
+    const server = lessonsServer([card('the-rook', 'basics'), card('back-rank', 'checkmates')]);
     renderAt('/story');
     await act(async () => {});
-    const banners = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
-    expect(banners).toEqual(STORY_CHAPTERS.map(chapter => chapter.title));
-    expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
+    const names = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
+    expect(names).toEqual(STORY_CHAPTERS.map(chapter => chapter.title));
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    // The game on your own computer keeps no list, and does not ask for one.
+    expect(screen.queryByRole('link', { name: 'Open this week’s list' })).toBeNull();
+    expect(server.calls.some(call => call.path.includes('leaderboard'))).toBe(false);
+  });
+
+  test('the hero stands at the next step, and only there', async () => {
+    lessonsServer([card('the-rook', 'basics', 'today'), card('the-bishop', 'basics'), card('back-rank', 'checkmates')]);
+    renderAt('/story');
+    await act(async () => {});
+    expect(document.querySelectorAll('.hero')).toHaveLength(1);
+    expect(document.querySelector('.land-basics .hero')).toBeInTheDocument();
+  });
+
+  test('a boss says what counts now, and answers a tap', async () => {
+    lessonsServer([card('the-rook', 'basics'), card('the-bishop', 'basics'), card('the-queen', 'basics'), card('back-rank', 'checkmates')]);
+    renderAt('/story');
+    await act(async () => {});
+    const [first, second] = STORY_CHAPTERS.map(chapter => chapterBoss(chapter)!);
+    const waiting = screen.getAllByRole('button', { name: new RegExp(`^${first.name}: `) })[0];
+    expect(waiting).toHaveAccessibleName(`${first.name}: I’m waiting for you at the end of the trail.`);
+    expect(screen.getByRole('button', { name: new RegExp(`^${second.name}: `) }))
+      .toHaveAccessibleName(`${second.name}: First you have to beat ${first.name}. Then it’s my turn.`);
+    fireEvent.click(waiting);
+    expect(waiting).toHaveAccessibleName(`${first.name}: ${first.hello}`);
+  });
+
+  test('bosses count the last three steps, and notice when they are beaten', () => {
+    const mood = (left: number, beaten = false, unlocked = true) => bossMood({ unlocked, beaten, left });
+    expect([mood(9), mood(4), mood(3), mood(1), mood(0)]).toEqual(['wait', 'wait', 'near', 'near', 'ready']);
+    expect([mood(9, false, false), mood(0, true), mood(0, true, false)]).toEqual(['locked', 'beaten', 'beaten']);
   });
 
   test('chapter 1 is open with a current node; chapter 2 stays locked until the boss falls', async () => {
@@ -50,12 +86,22 @@ describe('StoryPage', () => {
     expect(within(locked).queryByRole('link')).toBeNull();
   });
 
-  test('jump focuses the current node and a saved lesson opens at the next unfinished step', async () => {
-    lessonsServer([{ ...card('the-rook', 'basics'), step: 1 }]);
-    renderAt('/story');
-    fireEvent.click(await screen.findByRole('button', { name: /Jump to the next activity/ }));
-    expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-rook/2');
-    expect(document.activeElement).toHaveTextContent('Step 2 of 3');
+  test('with the next step out of sight a button leads back to it; a saved lesson opens at its next step', async () => {
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(private say: (entries: object[]) => void) {}
+      observe(target: Element) { this.say([{ target, isIntersecting: false, boundingClientRect: target.getBoundingClientRect() }]); }
+      unobserve() {}
+      disconnect() {}
+    });
+    try {
+      lessonsServer([{ ...card('the-rook', 'basics'), step: 1 }]);
+      renderAt('/story');
+      fireEvent.click(await screen.findByRole('button', { name: 'Your next step' }));
+      expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-rook/2');
+      expect(document.activeElement).toHaveTextContent('Step 2 of 3');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   test('the gauntlet can retry loading without leaving the chapter', async () => {
@@ -93,24 +139,19 @@ describe('StoryPage', () => {
     lessonsServer([]);
     renderAt('/story');
     await act(async () => {});
-    expect(screen.getByRole('link', { name: /lesson library/i })).toHaveAttribute('href', '/lessons');
+    expect(screen.getByRole('link', { name: 'All lessons' })).toHaveAttribute('href', '/lessons');
   });
 
-  test('the progress card pairs each total with its own icon', async () => {
+  test('the lessons count stands in the bar, and the totals say what they are', async () => {
     const server = lessonsServer([card('the-rook', 'basics')]);
     server.on('api/profile', () => ({ xp: 835, level: 4 }));
     recordStars(STORY_CHAPTERS[0].bossBotId, 2);
     renderAt('/story');
     const progress = within(await screen.findByRole('complementary', { name: 'Your progress' }));
     await progress.findByText('835');
-    for (const [label, value, icon] of [
-      ['XP earned', '835', xpToken],
-      ['Stars', '2', goldStar],
-      ['Chapters', `0/${STORY_CHAPTERS.length}`, chapterBook],
-    ]) {
-      const tile = progress.getByText(label);
-      expect(within(tile).getByText(value)).toBeInTheDocument();
-      expect(tile.querySelector('img')).toHaveAttribute('src', icon);
+    expect(progress.getByRole('img', { name: '0 of 1 lessons' })).toHaveTextContent('0 / 1');
+    for (const [says, value] of [['835 XP', '835'], ['2 stars', '2'], [`0 of ${STORY_CHAPTERS.length} chapters`, `0/${STORY_CHAPTERS.length}`]]) {
+      expect(document.querySelector(`.log-tallies [data-tip="${says}"]`)).toHaveTextContent(value);
     }
   });
 
@@ -125,7 +166,7 @@ describe('StoryPage', () => {
     expect(screen.getByRole('img', { name: 'Today’s goal: 18 of 30 XP' })).toBeInTheDocument();
     const goal = screen.getByText('Today’s goal 18/30 XP').closest('.daily-goal');
     expect(goal).not.toHaveClass('done');
-    expect(document.querySelector('.side-streak-head img')).not.toHaveClass('lit');
+    expect(document.querySelector('.log-streak-head img')).not.toHaveClass('lit');
   });
 
   test('the goal ring celebrates a done day', async () => {
@@ -137,7 +178,7 @@ describe('StoryPage', () => {
     renderAt('/story');
     await act(async () => {});
     expect(screen.getByText('Today’s goal 30/30 XP').closest('.daily-goal')).toHaveClass('done');
-    expect(document.querySelector('.side-streak-head img')).toHaveClass('lit');
+    expect(document.querySelector('.log-streak-head img')).toHaveClass('lit');
   });
 });
 
@@ -167,7 +208,7 @@ describe('Story level check', () => {
     await screen.findByText(/at your own pace/);
     fireEvent.click(screen.getByRole('link', { name: 'Play a bot' }));
     expect(await screen.findByText(/based on your Story challenge/)).toBeVisible();
-    expect(document.querySelector('.suggested-game strong')).toHaveTextContent(/· 350$/);
+    expect(document.querySelector('.bot-facts b')).toHaveTextContent('350 Elo');
   });
 
   test('scores the current attempt, leaves hints and passes for practice and asks before skipping', async () => {
@@ -201,8 +242,8 @@ describe('Story level check', () => {
     const skipped = await screen.findByRole('link', { name: /Skipped/ });
     expect(skipped).toHaveAttribute('href', '/story/lesson/the-rook');
     expect(within(skipped).queryByRole('img', { name: /stars/ })).toBeNull();
-    expect(screen.getByText('0 / 8 lessons')).toBeInTheDocument();
-    expect(screen.getByText(/Story level .*Learning the pieces .*1\/8/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '0 of 8 lessons' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Check my level' }).dataset.tip).toMatch(/Story level .*Learning the pieces .*1\/8/);
     await waitFor(() => expect(document.activeElement).toHaveAttribute('href', '/story/lesson/the-bishop'));
     expect(server.calls.find(c => c.path === 'api/lessons/skip')?.body).toEqual({ slugs: ['the-rook'] });
   });
@@ -267,7 +308,7 @@ describe('Story level check', () => {
     expect(await screen.findByRole('link', { name: 'Start the lesson' })).toHaveAttribute('href', '/story/lesson/castling');
     await act(() => view.router.navigate('/story'));
     expect((await screen.findByText('Start')).closest('a')).toHaveAttribute('href', '/story/lesson/castling');
-    expect(screen.getByLabelText('0 of 30 stars')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /0 of 30 stars/ })).toBeInTheDocument();
     expect(screen.getAllByText('Skipped · Play anytime')).toHaveLength(8);
     expect(screen.getByLabelText('Chapter 2, locked')).toBeInTheDocument();
   });
@@ -285,8 +326,8 @@ describe('the placement offer', () => {
     renderAt('/story');
     await act(async () => {});
     const dialog = await screen.findByRole('dialog');
-    expect(dialog).toHaveTextContent('You already solve tactics like a 1500 player');
-    expect(within(dialog).getByRole('button', { name: 'Unlock up to Chapter 4' })).toBeInTheDocument();
+    expect(dialog).toHaveTextContent('Your puzzle rating is 1500');
+    expect(within(dialog).getByRole('button', { name: 'Open the first 4 chapters' })).toBeInTheDocument();
     expect(within(dialog).getByRole('button', { name: 'Start from the beginning' })).toBeInTheDocument();
   });
 
@@ -295,7 +336,7 @@ describe('the placement offer', () => {
       ratedServer(1250);
       renderAt('/story');
       await act(async () => {});
-      fireEvent.click(await screen.findByRole('button', { name: 'Unlock up to Chapter 2' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Open the first 2 chapters' }));
       await act(async () => {});
       expect(screen.queryByRole('dialog')).toBeNull();
       expect(JSON.parse(localStorage.getItem('story-placement')!)).toEqual({ unlockedThrough: 2 });
@@ -388,7 +429,9 @@ describe('Story focus mode', () => {
     fakeServer();
     savePlay({ initialFen: '', moves: [], playerColor: 'white', level: 4, result: null, botId: STORY_CHAPTERS[0].bossBotId });
     renderAt('/story/boss/' + STORY_CHAPTERS[0].id);
-    expect(await screen.findByRole('button', { name: /Resume against/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Keep playing' })).toHaveAttribute('href', '/play');
+    // A new game is still there, but it does not lead the screen.
+    expect(screen.getByRole('button', { name: 'Start over' })).toHaveClass('text-button');
   });
 
   test('a beaten boss shows the earned stars and offers to fight again', async () => {
@@ -399,7 +442,8 @@ describe('Story focus mode', () => {
       await act(async () => {});
       expect(screen.getByRole('button', { name: 'Fight again' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Start the fight' })).toBeNull();
-      expect(screen.getByText(/already fallen/)).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: /2 of 3 stars/ })).toBeInTheDocument();
+      expect(screen.getByText('The way is open. Win, and all three stars are yours.')).toBeInTheDocument();
     } finally {
       localStorage.clear();
     }

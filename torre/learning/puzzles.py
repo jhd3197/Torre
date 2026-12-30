@@ -437,7 +437,7 @@ def catalog(packs, state, lang='en', now=None):
     for attempt in reversed(state['history'][-30:]):
         raw = packs['by_id'].get(attempt['id'])
         tags = raw.get('themes', []) if raw else []
-        recent.append({**attempt, 'themes': [theme_title(TAG_TO_SLUG[t], lang) for t in tags if t in TAG_TO_SLUG][:3]})
+        recent.append({'misses': [], 'rated': False, 'delta': 0, **attempt, 'themes': [theme_title(TAG_TO_SLUG[t], lang) for t in tags if t in TAG_TO_SLUG][:3]})
     rated = [a for a in state['history'] if a.get('rated')]
     week_ago = now - timedelta(days=7)
     timed = [a['seconds'] for a in state['history'] if a.get('result') == 'solved' and a.get('seconds') is not None][-AVG_SOLVE_LAST:]
@@ -448,7 +448,7 @@ def catalog(packs, state, lang='en', now=None):
             'missed': len(due),
             'reviews': reviews(packs, state, now),
             'review_id': due[0] if due else None,
-            'trend': [a['rating'] for a in rated[-40:]], 'themes': themes,
+            'trend': [a['rating'] for a in rated[-40:] if 'rating' in a], 'themes': themes,
             # The rating change from rated attempts in the last seven days, and the mean time of recent solves.
             'week': sum(a.get('delta', 0) for a in rated if a.get('at') and _aware(a['at']) >= week_ago),
             'avg_seconds': round(sum(timed) / len(timed)) if timed else None,

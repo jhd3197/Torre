@@ -6,7 +6,8 @@ becomes a card per color, answered with the move you play there most often.
 When analysis judges that move a mistake or blunder (scoring.judge), the next
 most frequent sound move is expected instead; if you never played a sound
 one, the engine's choice is, and the card says it was corrected. Lines you
-add yourself (state["lines"]) take precedence over the games.
+learn on the Openings page or add yourself (state["lines"]) take precedence
+over the games; where two of them part, both moves are right.
 
 A card is answered by playing the expected move: right is reviewed as Good,
 anything else as Again (drills.review), so a missed position resurfaces soon
@@ -20,6 +21,7 @@ import json
 import re
 import threading
 from collections import Counter
+from datetime import timedelta
 
 import chess
 import chess.pgn
@@ -34,6 +36,7 @@ MIN_SEEN = 2
 MAX_CARDS = 80  # per color, most played first
 NEW_PER_DAY = 10
 MAX_LINE_PLIES = 40
+FIRST_REPEAT = timedelta(hours=18)  # a line learned today is asked for tomorrow
 LOCK = threading.Lock()
 COLORS = ("white", "black")
 
@@ -210,6 +213,24 @@ def add_line(state, color, text, now, lang="en"):
     return line
 
 
+def learn_line(state, line, missed, now):
+    """The line was just played from memory: its moves start their repeats. A right move comes back
+    tomorrow, one at a ply in `missed` today; a move already on the schedule keeps its place.
+    Returns how many moves were new and right."""
+    right = 0
+    for key, card in line_cards(line).items():
+        if key in state["cards"]:
+            continue
+        correct = len(card["line"]) not in missed
+        drills.review(state, key, correct, now)
+        if correct:
+            right += 1
+            # The second Good ends the first day's learning steps, which would ask again in ten minutes.
+            fsrs_card, _ = drills.review(state, key, True, now)
+            state["cards"][key]["fsrs"]["due"] = min(fsrs_card.due, now + FIRST_REPEAT).isoformat()
+    return right
+
+
 def delete_line(state, line_id):
     before = len(state["lines"])
     state["lines"] = [line for line in state["lines"] if line["id"] != line_id]
@@ -236,16 +257,23 @@ def full_deck(deck, state):
     full = {}
     for line in state["lines"]:
         for key, card in line_cards(line).items():
-            full.setdefault(key, card)
+            first = full.setdefault(key, card)
+            if card["best"] != first["best"]:
+                first.setdefault("also", []).append(card["best"])
     for key, card in deck.items():
         full.setdefault(key, card)
     return full
 
 
-def line_view(line):
+def line_view(line, state, now):
+    """A line for the shelf: its moves as text, and where each of the player's own stands in the schedule."""
     sans = _sans(line["moves"])
     text = " ".join((f"{i // 2 + 1}. " if i % 2 == 0 else "") + san for i, san in enumerate(sans))
-    return {"id": line["id"], "color": line["color"], "text": text, "added": line.get("added")}
+    cards = {}
+    for key in line_cards(line):
+        entry = state["cards"].get(key)
+        cards[key] = "new" if entry is None else "due" if drills._due(entry) <= now or not entry.get("ok", True) else "known"
+    return {"id": line["id"], "color": line["color"], "text": text, "added": line.get("added"), "cards": cards}
 
 
 def card_view(card):
@@ -258,7 +286,7 @@ def next_card(deck, state, now):
     queue = info.pop("_queue")
     colors = {c: sum(1 for card in deck.values() if card["color"] == c) for c in COLORS}
     return {**info, "colors": colors, "card": card_view(deck[queue[0]]) if queue else None,
-            "lines": [line_view(line) for line in state["lines"]]}
+            "lines": [line_view(line, state, now) for line in state["lines"]]}
 
 
 def answer(deck, state, card_id, uci, now):
@@ -273,9 +301,9 @@ def answer(deck, state, card_id, uci, now):
         move = None
     if move not in board.legal_moves:
         raise ValueError("That move is not legal in this position.")
-    best = chess.Move.from_uci(card["best"])
+    best = move if uci in card.get("also", ()) else chess.Move.from_uci(card["best"])
     correct = move == best
     fsrs_card, reviewed = drills.review(state, card_id, correct, now)
-    return {"correct": correct, "san": board.san(move), "best": card["best"], "best_san": board.san(best),
+    return {"correct": correct, "san": board.san(move), "best": best.uci(), "best_san": board.san(best),
             "source": card["source"], "seen": card.get("seen"), "played": card.get("played", []),
             "corrected": bool(card.get("corrected")), "reviewed": reviewed, "next_review": fsrs_card.due.isoformat()}

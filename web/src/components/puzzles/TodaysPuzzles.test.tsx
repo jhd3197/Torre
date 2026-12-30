@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { forgetAccount } from '../../hooks/useHostedAccount';
 import { boardAfter, fakeServer, playMove, renderAt, START } from '../../test/harness';
 import type { LessonCatalog, Puzzle, PuzzleCatalog, TodaySet } from '../../types';
@@ -182,9 +182,9 @@ describe('on torre.sh', () => {
 test('the puzzles page starts with today’s set', async () => {
   serve().on('api/puzzles', () => catalog({ today: { done: 3, total: 8, set: 1 } }));
   renderAt('/puzzles');
-  const card = await screen.findByRole('link', { name: /Today’s puzzles\s*3 of 8 done\s*Continue/ });
-  expect(card).toHaveAttribute('href', '/puzzles/today');
-  expect(card.querySelectorAll('.today-bars .done')).toHaveLength(3);
+  const scene = within(await screen.findByRole('region', { name: 'Today’s puzzles' }));
+  expect(scene.getByRole('link', { name: 'Puzzle 4' })).toHaveAttribute('href', '/puzzles/today');
+  expect(scene.getByRole('img', { name: '3 of 8 done' }).querySelectorAll('.in')).toHaveLength(3);
 });
 
 describe('Home', () => {

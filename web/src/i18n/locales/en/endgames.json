@@ -1,24 +1,11 @@
 {
-  "skill": "Endgame skill",
-  "allSkills": "All skills",
-  "unfinished": "Unfinished",
-  "continueDrill": "Practice next",
   "lastMove": "Retry last move",
-  "reply": "Stockfish played {{move}}",
-  "played": "Your move",
-  "empty": "No unfinished positions here.",
-  "showAll": "Show all",
   "page": {
-    "label": "Endgame practice",
-    "modes": "Training modes",
-    "drills": "Mistake drills",
-    "openings": "Opening repertoire"
+    "label": "Endgame practice"
   },
   "tryAgain": "Try again",
   "loading": "Loading the endgames…",
-  "notFound": "This endgame does not exist.",
   "noEngine": "Install Stockfish to play these positions out.",
-  "intro": "Classic endgames to play out against Stockfish. {{completed}} of {{total}} completed.",
   "groups": {
     "mates": "Basic checkmates",
     "pawns": "King and pawn endings",
@@ -35,14 +22,8 @@
       "black": "Black to play and draw"
     }
   },
-  "meta": {
-    "win_one": "within {{count}} move",
-    "win_other": "within {{count}} moves",
-    "draw_one": "hold for {{count}} move",
-    "draw_other": "hold for {{count}} moves"
-  },
+  "meta": {},
   "status": {
-    "new": "Not tried yet",
     "tried_one": "{{count}} attempt",
     "tried_other": "{{count}} attempts",
     "done_one": "Completed in {{count}} move",
@@ -57,7 +38,7 @@
   "result": {
     "success": {
       "mate": "Checkmate! Done in {{count}} moves.",
-      "converted": "Won: the position is converted into a clear win.",
+      "converted": "You won! Your lead is big enough now.",
       "held": "Draw held for {{count}} moves.",
       "drawn": "Drawn. Well defended."
     },
@@ -73,5 +54,28 @@
     "retry": "Try again",
     "next": "Next endgame",
     "all": "All endgames"
+  },
+  "short": {
+    "win": "Win",
+    "draw": "Draw"
+  },
+  "play": "Play it out",
+  "progress": "{{done}} of {{total}} endgames done",
+  "allDone": "All endgames done",
+  "again": "Play one again, maybe in fewer moves.",
+  "moves": "Moves so far",
+  "task": {
+    "win": {
+      "white_one": "You have White. Win within {{count}} move.",
+      "white_other": "You have White. Win within {{count}} moves.",
+      "black_one": "You have Black. Win within {{count}} move.",
+      "black_other": "You have Black. Win within {{count}} moves."
+    },
+    "draw": {
+      "white_one": "You have White. Hold the draw for {{count}} move.",
+      "white_other": "You have White. Hold the draw for {{count}} moves.",
+      "black_one": "You have Black. Hold the draw for {{count}} move.",
+      "black_other": "You have Black. Hold the draw for {{count}} moves."
+    }
   }
 }

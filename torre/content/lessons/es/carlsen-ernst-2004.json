@@ -15,7 +15,7 @@
    "text": "Una Defensa Caro-Kann. Carlsen empuja su peón de h hasta h5 y enroca largo. Después comienzan los sacrificios: un caballo, un alfil y una torre, uno tras otro.",
    "notes": [
     {
-     "text": "8.h5: El peón de h toma espacio en el flanco de rey y restringe a las negras."
+     "text": "8.h5: el peón h gana espacio en el flanco de rey y aprieta a las negras."
     },
     {
      "text": "12.O-O-O: Las blancas enrocan largo. Las negras enrocarán corto."
@@ -27,10 +27,10 @@
      "text": "19.Qxe6+: La dama recupera con jaque. El rey negro corre a h8."
     },
     {
-     "text": "23.Qxe7, después del sacrificio de la torre, la dama captura al alfil. El rey negro está expuesto."
+     "text": "23.Qxe7: después del sacrificio de torre, la dama se lleva el alfil. El rey negro está al descubierto."
     },
     {
-     "text": "24.gxf7: el peón en f7 protege el ataque de las blancas y amenaza con coronar."
+     "text": "24.gxf7: el peón de f7 protege el ataque de las blancas y amenaza con coronar."
     }
    ],
    "narration": "Carlsen gana espacio con su peón de h y enroca largo. Luego empieza a regalar piezas. Encuentra sus movimientos.",

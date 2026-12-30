@@ -6,16 +6,7 @@
  "response": "Antwort",
  "entry": {
   "button": "Aus Fehlern lernen",
-  "buttonTitle": "Spiele diese Partie nach und finde für jeden Fehler einen besseren Zug.",
-  "fromGame": "Aus dieser Partie lernen"
- },
- "hub": {
-  "title": "Weitere Trainingsmöglichkeiten",
-  "mistakes": "Lerne aus deinen Fehlern",
-  "mistakesBody": "Öffne eine analysierte Partie und klicke auf „Aus Fehlern lernen“. Spiele sie nach und finde bei jedem Fehler einen besseren Zug.",
-  "openGames": "Deine Partien öffnen",
-  "guess": "Zug erraten",
-  "guessBody": "Spiele eine Partie einer Schachlegende nach und errate ihre Züge. Auch für gute Alternativen bekommst du Punkte."
+  "buttonTitle": "Spiele diese Partie nach und finde für jeden Fehler einen besseren Zug."
  },
  "noEngine": "Installiere Stockfish, um deine Antworten zu prüfen.",
  "loading": "Wird geladen…",

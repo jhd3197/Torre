@@ -1,6 +1,6 @@
 {
- "title": "Fischer – Spassky, partida seis",
- "summary": "Reikiavik, 1972: en el encuentro del siglo, Fischer sorprende a Spassky con 1.c4 y juega un juego posicional perfecto.",
+ "title": "Fischer – Spassky, sexta partida",
+ "summary": "Reikiavik, 1972: en el match del siglo, Fischer sorprende a Spassky con 1.c4 y juega una partida posicional perfecta.",
  "unit": "Bobby Fischer",
  "steps": [
   {
@@ -21,25 +21,25 @@
      "text": "15...bxc5: las negras tienen peones colgantes en c5 y d5. Controlan casillas, pero pueden convertirse en objetivos."
     },
     {
-     "text": "19.Nxe6: Fischer cambia su caballo por el buen alfil de las negras. Después de ...fxe6, los peones negros están rígidos."
+     "text": "19.Nxe6: Fischer cambia su caballo por el alfil bueno de las negras. Después de ...fxe6, los peones negros están rígidos."
     },
     {
-     "text": "20...d4, después de 20.e4, Spassky avanza. El centro ahora está cerrado."
+     "text": "20...d4: después de 20.e4, Spassky pasa de largo. El centro queda cerrado."
     },
     {
-     "text": "22.e5: el peón fija el peón e6 y abre la diagonal para el alfil de blancas."
+     "text": "22.e5: el peón fija el peón de e6 y abre la diagonal para el alfil blanco."
     },
     {
-     "text": "24.Qh3: La dama se desplaza para atacar e6 por segunda vez y vigilar al rey negro."
+     "text": "24.Qh3: la dama cruza el tablero para atacar e6 por segunda vez y vigilar al rey negro."
     },
     {
      "text": "26.f5: La ruptura de peones que abre la columna f hacia el rey negro."
     },
     {
-     "text": "36...Qe8: Spassky solo puede mover su dama de un lado a otro. El blanco construye su ataque con tranquilidad."
+     "text": "36...Qe8: Spassky solo puede mover su dama de un lado a otro. Las blancas preparan el ataque con calma."
     },
     {
-     "text": "41.Qf4: El rey negro ya no tiene dónde refugiarse. Spassky renunció."
+     "text": "41.Qf4: el rey negro ya no tiene dónde refugiarse. Spassky abandonó."
     }
    ],
    "narration": "El negro tiene dos peones colgando en el centro. Observa cómo Fischer los mueve y luego ataca en el otro lado.",

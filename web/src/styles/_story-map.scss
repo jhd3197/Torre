@@ -1,0 +1,1036 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+/* The Story map: seven lands one under the other, each a piece of ground with a road, its own sky and hills,
+   a wooden sign with its name, and the boss who comes out to meet you. Beside it, what you have done so far. */
+
+$display: var(--studio-display, #{$font-sans});
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(272px, 18vw, 330px);
+  gap: clamp(24px, 2.4vw, 46px);
+  align-items: start;
+  max-width: none;
+  padding-bottom: 56px;
+}
+
+/* ── The lands ───────────────────────────────────────────────────────────── */
+
+.world {
+  min-width: 0;
+  overflow-x: clip;
+  padding-bottom: 34px;
+}
+@each $name, $c in $places {
+  .land-#{$name} {
+    --sky: #{map.get($c, sky)};
+    --far: #{map.get($c, far)};
+    --near: #{map.get($c, near)};
+    --ground: #{map.get($c, ground)};
+    --road: #{map.get($c, road)};
+    --edge: #{map.get($c, edge)};
+    --earth: #{map.get($c, earth)};
+    --deep: #{map.get($c, deep)};
+    --board: #{map.get($c, board)};
+    --rim: #{map.get($c, rim)};
+  }
+}
+.land {
+  // High enough for the boss and three lines of what they say, on wide maps too.
+  --view: calc(256px + 80px * var(--s));
+  position: relative;
+  border-radius: 0 0 34px 34px;
+  background: var(--ground);
+  // The island's side: a strip of earth, and a darker one under it.
+  box-shadow:
+    0 13px 0 var(--earth),
+    0 24px 0 var(--deep);
+  color: $pine-deep;
+}
+.land:first-child {
+  border-radius: 30px 30px 34px 34px;
+  .land-view {
+    border-radius: 30px 30px 0 0;
+  }
+}
+// The next land's sky begins under this one's edge.
+.land + .land {
+  margin-top: -36px;
+  .land-view {
+    height: calc(var(--view) + 60px);
+  }
+}
+.land-view {
+  position: relative;
+  height: var(--view);
+  overflow: hidden;
+  background: linear-gradient(var(--sky), color-mix(in srgb, var(--sky) 55%, #{$white}) 78%);
+}
+.land.locked .land-view {
+  border-radius: 0 0 34px 34px;
+}
+.land-cloud {
+  position: absolute;
+  height: auto;
+  opacity: 0.92;
+  &.a {
+    left: 41%;
+    bottom: 208px;
+    width: 116px;
+  }
+  &.b {
+    right: 33%;
+    bottom: 268px;
+    width: 72px;
+  }
+}
+.mirrored .land-cloud {
+  &.a {
+    left: auto;
+    right: 40%;
+  }
+  &.b {
+    right: auto;
+    left: 33%;
+  }
+}
+.land-birds {
+  position: absolute;
+  left: 58%;
+  bottom: 236px;
+  width: 74px;
+  height: auto;
+}
+.land-ridge {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 168px;
+  .far {
+    fill: var(--far);
+  }
+  .near {
+    fill: var(--near);
+  }
+}
+.mirrored .land-ridge {
+  transform: scaleX(-1);
+}
+// Where the hills end the ground begins.
+.land-view::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% -34px;
+  height: 74px;
+  border-radius: 50% 50% 0 0;
+  background: var(--ground);
+}
+.land-tree {
+  position: absolute;
+  height: auto;
+  bottom: 44px;
+  &.t1 {
+    left: 38%;
+    width: 78px;
+  }
+  &.t2 {
+    left: 67%;
+    bottom: 62px;
+    width: 58px;
+  }
+  &.t3 {
+    left: 92%;
+    bottom: 52px;
+    width: 92px;
+  }
+}
+.mirrored .land-tree {
+  &.t1 {
+    left: auto;
+    right: 38%;
+  }
+  &.t2 {
+    left: auto;
+    right: 67%;
+  }
+  &.t3 {
+    left: -2%;
+  }
+}
+.land-scene {
+  position: absolute;
+  left: -14px;
+  bottom: -2px;
+  z-index: 1;
+  width: min(46%, 440px);
+  height: auto;
+}
+.mirrored .land-scene {
+  left: auto;
+  right: -14px;
+  transform: scaleX(-1);
+}
+// Finished: the island with the crown stands there instead.
+.land-scene[data-complete] {
+  left: 3%;
+  bottom: 8px;
+  width: 290px;
+}
+.mirrored .land-scene[data-complete] {
+  left: auto;
+  right: 3%;
+  transform: none;
+}
+
+/* The sign: a board on two posts, standing in the ground beside the road. */
+.land-sign {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 26px;
+  display: grid;
+  justify-items: center;
+  max-width: 34%;
+  transform: translateX(-34%);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    width: 13px;
+    height: 74px;
+    border-radius: 4px 4px 6px 6px;
+    background: var(--rim);
+  }
+  &::before {
+    left: 17%;
+  }
+  &::after {
+    right: 17%;
+  }
+}
+.mirrored .land-sign {
+  left: auto;
+  right: 50%;
+  transform: translateX(34%);
+}
+.sign-board {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 48px;
+  padding: 16px 24px 15px;
+  border-radius: 12px;
+  background:
+    linear-gradient(transparent calc(50% - 1px), var(--rim) 0 calc(50% + 1px), transparent 0),
+    var(--board);
+  box-shadow:
+    inset 0 0 0 4px var(--rim),
+    0 6px 0 var(--rim),
+    0 14px 14px rgba($moss-900, 0.18);
+  color: $ivory;
+  text-align: center;
+  h2 {
+    position: relative;
+    margin: 0;
+    padding: 0 6px;
+    background: var(--board);
+    font: 600 #{$fs-4xl}/1.12 $display;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+}
+.land-history .sign-board {
+  color: $pine-deep;
+}
+.sign-progress {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  padding: 0 6px;
+  background: var(--board);
+  font-size: $fs-md;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.sign-lock {
+  position: relative;
+  display: block;
+  height: auto;
+  margin: 6px auto 0;
+}
+.sign-bar {
+  width: 92px;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--rim);
+  i {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: $sunlight;
+  }
+}
+.sign-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── The boss ────────────────────────────────────────────────────────────── */
+
+.land-boss {
+  position: absolute;
+  z-index: 3;
+  right: 9%;
+  bottom: 12px;
+}
+.mirrored .land-boss {
+  right: auto;
+  left: 9%;
+  .boss-says {
+    --tail: 38%;
+  }
+}
+.boss-stand {
+  position: relative;
+  display: block;
+  width: calc(136px * var(--s, 1));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  @include focus-ring;
+  &:focus-visible {
+    border-radius: 18px;
+  }
+}
+.boss-body {
+  position: relative;
+  display: block;
+  // The shadow lies on the ground; the figure moves above it.
+  &::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -4px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba($moss-900, 0.24);
+  }
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 96%;
+  }
+}
+.boss-says {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: calc(220px * var(--s, 1));
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: $ivory;
+  box-shadow: 0 3px 0 rgba($moss-900, 0.16);
+  color: $pine-deep;
+  font-size: $fs-base;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  // Where its tail is, from the left.
+  --tail: 62%;
+  transform: translateX(calc(var(--tail) * -1));
+  transform-origin: var(--tail) 110%;
+  &::after {
+    content: "";
+    position: absolute;
+    left: var(--tail);
+    bottom: -8px;
+    width: 18px;
+    height: 12px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: translateX(-50%);
+  }
+}
+.locked .boss-body img {
+  filter: saturate(0.55);
+}
+
+/* ── The road and its steps ──────────────────────────────────────────────── */
+
+.land-path {
+  position: relative;
+}
+.road {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .road-meadow {
+    fill: color-mix(in srgb, var(--ground) 62%, var(--near));
+  }
+  .road-square {
+    fill: var(--road);
+    stroke: var(--edge);
+    stroke-width: calc(4px * var(--s));
+  }
+  .road-edge {
+    stroke: var(--edge);
+    stroke-width: calc(50px * var(--s));
+    transform: translateY(5px);
+  }
+  .road-face {
+    stroke: var(--road);
+    stroke-width: calc(42px * var(--s));
+  }
+  // What you have walked: a line of footmarks.
+  .road-steps {
+    stroke: var(--edge);
+    stroke-width: calc(7px * var(--s));
+    stroke-dasharray: calc(1px * var(--s)) calc(19px * var(--s));
+  }
+}
+.scenery {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  translate: -50% -100%;
+  filter: drop-shadow(0 5px 3px rgba($moss-900, 0.2));
+}
+.scenery.flip {
+  scale: -1 1;
+}
+.scenery-tuft {
+  width: calc(58px * var(--s));
+}
+.scenery-tree {
+  width: calc(112px * var(--s));
+}
+.scenery-landmark {
+  width: calc(168px * var(--s));
+}
+.scenery-edge {
+  bottom: 0;
+  width: min(44%, 400px);
+  translate: none;
+  &.scenery-left {
+    left: -10px;
+  }
+  &.scenery-right {
+    right: -10px;
+  }
+}
+.step {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $pine-deep;
+  text-align: center;
+  text-decoration: none;
+  // The middle of the stone lies on the road.
+  transform: translate(-50%, calc(-101px * var(--s)));
+}
+.step-lock {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: 26px;
+  height: auto;
+}
+.step-words {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  max-width: 100%;
+  margin-top: 13px;
+  strong {
+    font-size: $fs-lg;
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+}
+.step-detail {
+  font-size: $fs-md;
+  font-weight: 700;
+}
+.step-go {
+  &.button {
+    margin-top: 7px;
+    min-width: 132px;
+    min-height: 46px;
+    font-size: $fs-lg;
+  }
+  // Room for the pawn between the words and its key.
+  &.start-button {
+    --u: 0.74px;
+    margin-top: 11px;
+  }
+}
+.step.current {
+  z-index: 3;
+}
+.step.locked {
+  .step-stone {
+    --top: #{$sage-50};
+  }
+  .step-figure {
+    filter: grayscale(0.75);
+    opacity: 0.62;
+  }
+}
+a.step {
+  // The page opens with the next step in the middle of what the tab bar leaves free.
+  scroll-margin-bottom: 84px;
+  border-radius: 24px;
+  @include focus-ring;
+  &:hover .step-stone {
+    transform: translateY(-5px);
+  }
+  &:active .step-stone {
+    transform: translateY(2px);
+  }
+}
+// The boss's gate, with the boss in front of it.
+.step.boss {
+  transform: translate(-50%, calc(-150px * var(--s)));
+  .step-stone {
+    width: calc(196px * var(--s));
+    height: calc(178px * var(--s));
+    &::before {
+      height: 32%;
+    }
+  }
+  .step-figure {
+    bottom: 12%;
+    width: 86%;
+  }
+  .step-words strong {
+    font: 600 #{$fs-2xl}/1.15 $display;
+  }
+}
+// The boss stands on the right, so the mark and the lock go to the left.
+.step.boss :is(.step-mark, .step-lock) {
+  right: auto;
+  left: 2%;
+}
+.step.gauntlet .step-stone {
+  width: calc(134px * var(--s));
+}
+.step-boss {
+  position: absolute;
+  z-index: 4;
+  transform: translate(calc(58px * var(--s)), calc(-128px * var(--s)));
+  .boss-stand {
+    width: calc(118px * var(--s));
+  }
+  .boss-says {
+    max-width: 260px;
+  }
+}
+
+/* The hero with the flag, one step before the stone that is next. */
+.hero {
+  --feet: 92%;
+  position: absolute;
+  z-index: 4;
+  width: calc(100px * var(--s));
+  pointer-events: none;
+  translate: -50% calc(var(--feet) * -1);
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  &:has(> .player-figure) {
+    --feet: 96%;
+    width: calc(112px * var(--s));
+  }
+  &.walking {
+    translate: none;
+  }
+}
+
+/* ── Beside the map ──────────────────────────────────────────────────────── */
+
+.story-side {
+  position: sticky;
+  top: 18px;
+  display: grid;
+  gap: 24px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 2px 4px 8px;
+}
+.log-progress {
+  display: grid;
+  gap: 14px;
+}
+.log-bar {
+  position: relative;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: $sage-100;
+  box-shadow: inset 0 2px 0 rgba($moss-900, 0.08);
+  i {
+    display: block;
+    height: 100%;
+    min-width: 14px;
+    border-radius: 14px;
+    background: $sage-light;
+    box-shadow: inset 0 -4px 0 $sage-shade;
+  }
+  span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: $pine-deep;
+    font-size: $fs-lg;
+    font-weight: 900;
+  }
+}
+.log-tallies {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.log-streak {
+  display: grid;
+  gap: 12px;
+  .daily-goal {
+    margin: 0;
+    color: $sage-700;
+    font-size: $fs-md;
+  }
+}
+.log-streak-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: $fs-lg;
+  img {
+    filter: grayscale(1);
+    opacity: 0.55;
+    &.lit {
+      filter: none;
+      opacity: 1;
+    }
+  }
+}
+.log-week {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    color: $sage-600;
+    font-size: $fs-xs;
+    font-weight: 800;
+    span {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: $sage-100;
+      color: $white;
+      svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+    &.on span {
+      background: $pine-leaf;
+    }
+  }
+}
+.log-check,
+.log-library {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  color: $pine-leaf;
+  font-size: $fs-base;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 10px;
+  @include focus-ring;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  img {
+    flex: none;
+  }
+}
+.log-check + .log-library {
+  margin-top: -18px;
+}
+// It takes no room of its own: it floats at the lower edge of the screen while the map is there.
+.story-find {
+  position: sticky;
+  z-index: 20;
+  bottom: 22px;
+  display: flex;
+  width: max-content;
+  height: 48px;
+  margin: -48px auto 0;
+  gap: 8px;
+  box-shadow: 0 4px 0 $lobby-line, 0 12px 22px rgba($moss-900, 0.18);
+  > img {
+    margin: -10px 0 -4px -4px;
+  }
+  > .player-face {
+    margin-left: -6px;
+  }
+}
+
+/* The check of what you already know (StoryCheck.tsx). */
+.story-check-lessons {
+  width: min(100%, 500px);
+  padding: 18px;
+  border-radius: 18px;
+  background: $lesson-good-bg;
+  color: $lesson-good-ink;
+  text-align: left;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 6px 16px;
+    padding: 0;
+    margin: 12px 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  p {
+    margin: 0;
+    font-size: $fs-md;
+  }
+}
+
+/* ── What moves ──────────────────────────────────────────────────────────── */
+
+@include motion-ok {
+  .scenery.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    &.in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .boss-stand:not(.out) .boss-body {
+    visibility: hidden;
+  }
+  // Steps out from behind the hill, leans to one side and the other like somebody waving, and stands still.
+  .boss-stand.out .boss-body img {
+    animation: boss-out 1.5s cubic-bezier(0.25, 0.8, 0.35, 1) both;
+  }
+  .boss-stand.out .boss-body::before {
+    animation: boss-shadow 0.7s ease both;
+  }
+  .boss-stand.again .boss-body img {
+    animation: boss-hop 0.62s ease both;
+  }
+  .boss-stand.again .boss-body::before {
+    animation: none;
+  }
+  .boss-says {
+    animation: boss-says 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.62s both;
+  }
+  .again .boss-says {
+    animation-delay: 0.18s;
+  }
+  .hero {
+    animation: hero-stand 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  }
+  .hero.walking {
+    animation: none;
+    offset-distance: 0%;
+    &.seen {
+      animation: hero-walk var(--walk, 1s) cubic-bezier(0.45, 0.05, 0.4, 1) 0.5s both;
+    }
+  }
+  @media (hover: hover) {
+    .boss-stand:hover .boss-body img {
+      transform: translateY(-5px) rotate(-2deg);
+    }
+  }
+  .boss-body img {
+    transition: transform 0.2s ease;
+  }
+}
+@keyframes boss-out {
+  0% {
+    opacity: 0;
+    transform: translateY(34%) scale(0.72);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-9%) scale(1.03);
+  }
+  42% {
+    transform: none;
+  }
+  54% {
+    transform: rotate(-7deg);
+  }
+  68% {
+    transform: rotate(6deg);
+  }
+  82% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes boss-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes boss-hop {
+  35% {
+    transform: translateY(-11%) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+}
+@keyframes boss-says {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--tail) * -1)) scale(0.6);
+  }
+}
+@keyframes hero-stand {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86);
+  }
+}
+@keyframes hero-walk {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* ── Smaller screens ─────────────────────────────────────────────────────── */
+
+@include down(xl) {
+  // The map takes the whole width: how far you are goes over it, the rest under it.
+  .story {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .story-side {
+    display: contents;
+  }
+  .log-progress {
+    order: -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 14px;
+  }
+  .log-tallies {
+    gap: 18px;
+  }
+  .story-log {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    padding: 34px 0 0;
+  }
+  .log-check + .log-library {
+    margin-top: 0;
+  }
+}
+@include up(xl) {
+  .story-log {
+    display: grid;
+    gap: 24px;
+  }
+}
+@include down(md) {
+  .world {
+    margin-inline: calc(var(--page-gutter, 14px) * -1);
+  }
+  .land,
+  .land:first-child {
+    --view: 284px;
+    border-radius: 0 0 26px 26px;
+    .land-view {
+      border-radius: 0;
+    }
+  }
+  .land.locked .land-view {
+    border-radius: 0 0 26px 26px;
+  }
+  .land-ridge {
+    height: 128px;
+  }
+  .land-scene {
+    left: -22px;
+    width: 218px;
+  }
+  .mirrored .land-scene {
+    right: -22px;
+  }
+  .land-scene[data-complete] {
+    left: 2px;
+    width: 168px;
+  }
+  .mirrored .land-scene[data-complete] {
+    right: 2px;
+  }
+  .land-tree.t2,
+  .land-tree.t3 {
+    display: none;
+  }
+  .land-tree.t1 {
+    width: 58px;
+  }
+  .land-cloud.a {
+    bottom: 196px;
+    width: 78px;
+  }
+  .land-cloud.b,
+  .land-birds {
+    display: none;
+  }
+  .land-sign {
+    left: 14px;
+    bottom: auto;
+    top: calc(100% - var(--view) + 14px);
+    max-width: 170px;
+    transform: none;
+    justify-items: start;
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+  .mirrored .land-sign {
+    left: auto;
+    right: 14px;
+    transform: none;
+    justify-items: end;
+  }
+  .sign-board {
+    margin: 0;
+    padding: 10px 11px;
+    h2 {
+      font-size: $fs-2xl;
+    }
+  }
+  .sign-progress {
+    gap: 7px;
+  }
+  .sign-bar {
+    width: 42px;
+  }
+  .land-boss {
+    right: 16px;
+    .boss-stand {
+      width: 104px;
+    }
+    .boss-says {
+      --tail: 66%;
+      max-width: min(172px, 100vw - 206px); // beside the signpost, never over it
+      font-size: $fs-md;
+    }
+  }
+  .mirrored .land-boss {
+    left: 16px;
+    .boss-says {
+      --tail: 34%;
+    }
+  }
+  .step-words strong {
+    font-size: $fs-base;
+  }
+  .step-boss .boss-says {
+    --tail: 76%;
+    max-width: 176px;
+    font-size: $fs-md;
+  }
+  .story-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log-progress {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .log-tallies {
+    gap: 12px;
+  }
+  .log-bar {
+    height: 30px;
+    span {
+      font-size: $fs-base;
+    }
+  }
+  .story-find {
+    bottom: calc(80px + env(safe-area-inset-bottom)); // over the tab bar
+  }
+  // On a low phone the first step and its button are in view without a scroll.
+  @media (max-height: 700px) {
+    .log-progress {
+      margin-top: -6px;
+      padding-bottom: 8px;
+    }
+    .land:first-child {
+      --view: 278px;
+    }
+    a.step {
+      scroll-margin-bottom: 76px;
+    }
+  }
+  @media (max-height: 650px) {
+    .land:first-child {
+      --view: 256px;
+    }
+  }
+}

@@ -1,76 +1,107 @@
 {
- "browse": "Eröffnung suchen",
- "find": "Name oder erste Züge",
- "noMatch": "Keine passenden Varianten.",
- "returnDeck": "Zurück zum Repertoire",
- "practice": "Mit {{color}} üben",
- "show": "Nächsten Zug zeigen",
- "wrong": "{{move}} führt in eine andere Variante. Versuch es noch mal.",
- "complete": "Variante abgeschlossen",
- "again": "Wiederholen",
- "switch": "Seiten wechseln",
- "choose": "Wähle eine Variante zum Üben aus. Dein Repertoire bleibt unverändert.",
  "page": {
-  "label": "Training für dein Eröffnungsrepertoire",
-  "modes": "Trainingsarten",
-  "drills": "Aus Fehlern lernen",
-  "endgames": "Endspieltraining"
+  "label": "Eröffnungen"
  },
- "counts": {
-  "due": "Fällig",
-  "newToday": "Heute neu",
-  "learned": "Gelernt",
-  "ofTotal": "von {{total}}"
- },
- "tryAgain": "Erneut versuchen",
- "loading": "Dein Repertoire wird geladen…",
- "done": {
-  "title": "Repertoire wiederholt",
-  "nextReview": "Deine nächste Wiederholung ist {{when}} fällig.",
-  "comeBack": "Morgen warten neue Stellungen auf dich.",
-  "newWaiting_one": " {{count}} neue Stellung wartet auf dich. Du bekommst {{perDay}} pro Tag.",
-  "newWaiting_other": " {{count}} neue Stellungen warten auf dich. Du bekommst {{perDay}} pro Tag."
- },
- "empty": {
-  "title": "Noch kein Repertoire",
-  "body": "Aus häufigen Eröffnungsstellungen in deinen Partien werden hier Lernkarten. Importiere weitere Partien oder füge unten eine eigene Variante hinzu."
- },
- "source": {
-  "start": "Ausgangsstellung",
-  "after": "Nach {{line}}"
- },
- "prompt": {
-  "white": "<strong>Weiß am Zug.</strong> Spiele den Zug aus deinem Repertoire.",
-  "black": "<strong>Schwarz am Zug.</strong> Spiele den Zug aus deinem Repertoire.",
-  "seen_one": " Diese Stellung hattest du in {{count}} Partie.",
-  "seen_other": " Diese Stellung hattest du in {{count}} Partien.",
-  "custom": " Diese Stellung stammt aus einer Variante, die du hinzugefügt hast."
- },
- "verdict": {
-  "correct": "<strong>{{move}}</strong> ist der Zug aus deinem Repertoire.",
-  "missed": "<strong>{{move}}</strong> gehört nicht zu deinem Repertoire. Hier spielst du <best>{{best}}</best>."
- },
- "detail": {
-  "corrected": "In deinen Partien hast du hier noch keinen soliden Zug gespielt. Deshalb fragt diese Karte nach dem Zug der Engine.",
-  "played": "In deinen Partien: {{moves}}.",
-  "returns": "Diese Stellung kommt {{when}} wieder."
- },
- "actions": {
-  "next": "Nächste Stellung"
- },
+ "loading": "Deine Eröffnungen werden geladen …",
+ "tryAgain": "Noch mal versuchen",
  "color": {
   "white": "Weiß",
   "black": "Schwarz"
  },
- "lines": {
+ "places": {
+  "label": "Wann du eine Eröffnung brauchst",
+  "white": "Weiß",
+  "whiteTip": "Du hast Weiß und machst den ersten Zug.",
+  "e4": "Gegen e4",
+  "e4Tip": "Du hast Schwarz, und Weiß beginnt mit dem Bauern vor dem König.",
+  "d4": "Gegen d4",
+  "d4Tip": "Du hast Schwarz, und Weiß beginnt mit dem Bauern vor der Dame.",
+  "known": "Dafür kannst du schon eine Eröffnung."
+ },
+ "room": {
+  "play": "Züge noch mal zeigen",
+  "learn": "Lernen",
+  "goOn": "Weiterlernen",
+  "again": "Noch mal durchspielen",
+  "known": "Du kannst {{known}} von {{total}} Zügen",
+  "due_one": "{{count}} zu wiederholen",
+  "due_other": "{{count}} zu wiederholen",
+  "back": "Nächste Wiederholung {{when}}"
+ },
+ "due": {
+  "title_one": "{{count}} Zug zu wiederholen",
+  "title_other": "{{count}} Züge zu wiederholen",
+  "white": "Du hast hier Weiß. Was spielst du?",
+  "black": "Du hast hier Schwarz. Was spielst du?",
+  "start": "Jetzt wiederholen"
+ },
+ "own": {
   "title": "Deine eigenen Varianten",
-  "body": "Füge eine Variante zum Üben hinzu. Ihre Züge haben Vorrang vor den Zügen aus deinen Partien.",
-  "color": "Variante spielen mit",
-  "moves": "Züge",
-  "placeholder": "1. e4 e5 2. Sf3 Sc6",
-  "add": "Variante hinzufügen",
-  "added": "Variante zum Repertoire hinzugefügt.",
+  "add": "Eigene Variante hinzufügen",
+  "fresh_one": "{{count}} neuer Zug aus deinen Partien und Varianten",
+  "fresh_other": "{{count}} neue Züge aus deinen Partien und Varianten",
   "remove": "Entfernen",
-  "removeLabel": "{{line}} entfernen"
+  "removeLabel": "{{line}} entfernen",
+  "new": "Deine eigene Variante",
+  "how": "Spiel die Züge auf dem Brett, für beide Seiten.",
+  "side": "Du hast",
+  "paste": "Züge lieber einfügen",
+  "broken": "Das Brett hält beim ersten Zug an, der nicht möglich ist.",
+  "save": "Speichern",
+  "undo": "Zurücknehmen",
+  "saved": "Deine Variante ist gespeichert."
+ },
+ "learn": {
+  "exit": "Zurück zu den Eröffnungen",
+  "part": "Teil {{number}} von {{total}}",
+  "xp": "{{count}} XP",
+  "follow": "Folge dem Pfeil.",
+  "memory": "Jetzt ohne den Pfeil.",
+  "otherWhite": "Weiß kann auch etwas anderes spielen.",
+  "otherBlack": "Schwarz kann auch etwas anderes spielen.",
+  "watch": "Schau dir den nächsten Zug an.",
+  "good": "Richtig.",
+  "play": "Spiel <strong>{{move}}</strong>.",
+  "ask": "Die Antwort war <strong>{{move}}</strong>. Was spielst du?",
+  "askFirst": "Du beginnst. Was spielst du?",
+  "notThis": "Der ist es nicht.",
+  "hint": "Tipp",
+  "show": "Zeigen",
+  "moves": "Züge bis jetzt",
+  "shown": "Das ist die ganze Variante. Schaffst du sie ohne den Pfeil?",
+  "toMemory": "Aus dem Kopf spielen",
+  "right": "Aus dem Kopf!",
+  "clean": "Jeder Zug war richtig.",
+  "almost": "Fast.",
+  "slips_one": "Ein Zug hat gefehlt. Er kommt heute noch mal.",
+  "slips_other": "{{count}} Züge haben gefehlt. Sie kommen heute noch mal.",
+  "next": "Weiter",
+  "finish": "Fertig",
+  "again": "Noch einmal",
+  "unsaved": "Das konnte nicht gespeichert werden. Prüf deine Verbindung und versuch es noch mal."
+ },
+ "done": {
+  "known_one": "Diesen Zug kannst du jetzt.",
+  "known_other": "Du kannst jetzt alle {{count}} Züge.",
+  "back": "Morgen kommen sie für eine kurze Wiederholung zurück.",
+  "play": "Gegen Rooky spielen",
+  "soon_one": "Der verpasste Zug kommt heute noch mal, die anderen morgen.",
+  "soon_other": "Die {{count}} verpassten Züge kommen heute noch mal, die anderen morgen.",
+  "next": "Nächste Eröffnung"
+ },
+ "repeat": {
+  "title": "Wiederholen",
+  "again": "Noch einmal.",
+  "best": "Hier spielst du <strong>{{move}}</strong>.",
+  "corrected": "In deinen Partien gab es hier keinen guten Zug, deshalb kommt dieser von der Engine.",
+  "games": "In deinen Partien: {{moves}}.",
+  "returns": "Kommt {{when}} wieder.",
+  "move": "Mach deinen Zug",
+  "done": "Alles wiederholt",
+  "nothing": "Nichts zu wiederholen",
+  "score_one": "{{right}} von {{count}} beim ersten Versuch richtig",
+  "score_other": "{{right}} von {{count}} beim ersten Versuch richtig",
+  "leave": "Alle Eröffnungen",
+  "progress": "{{done}} von {{total}} wiederholt"
  }
 }

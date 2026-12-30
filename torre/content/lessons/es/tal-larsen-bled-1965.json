@@ -1,6 +1,6 @@
 {
  "title": "El caballo de Tal en d5",
- "summary": "Bled, 1965: en la última partida de un encuentro de aspirantes, Tal lanza un caballo al centro y ataca el rey de Larsen.",
+ "summary": "Bled, 1965: en la última partida de un match de candidatos, Tal lanza un caballo al centro y ataca al rey de Larsen.",
  "unit": "Mikhail Tal",
  "steps": [
   {
@@ -15,25 +15,25 @@
    "text": "Una siciliana con los reyes en lados opuestos: las blancas hacen enroque largo, las negras corto. En estas partidas, ambos jugadores empujan peones hacia el rey contrario, y la velocidad es lo más importante.",
    "notes": [
     {
-     "text": "9.O-O-O: los reyes hacen enroque en lados opuestos. Ahora los peones pueden atacar sin exponer su propio rey."
+     "text": "9.O-O-O: los reyes enrocan en lados opuestos. Ahora los peones pueden atacar sin exponer a su propio rey."
     },
     {
      "text": "14.g5: el peón ahuyenta al caballo que defiende el rey de las negras."
     },
     {
-     "text": "16.Nd5!?: Tal coloca el caballo donde un peón puede tomarlo. No es el movimiento más seguro, pero abre la columna 'e'."
+     "text": "16.Nd5!?: Tal pone el caballo donde un peón puede tomarlo. No es la jugada más segura, pero abre la columna e."
     },
     {
-     "text": "17.exd5: el caballo se ha ido, pero ahora la columna 'e' apunta directamente al alfil en e7."
+     "text": "17.exd5: el caballo se ha ido, pero ahora la columna e apunta directamente al alfil de e7."
     },
     {
-     "text": "20.Bxf5: Tal da el alfil por un peón para despejar la columna 'e'..."
+     "text": "20.Bxf5: Tal da el alfil por un peón para despejar la columna e..."
     },
     {
-     "text": "26.Qxf3, después de una larga persecución de la torre, Tal gana la torre. Ahora tiene una clara ventaja."
+     "text": "26.Qxf3: después de una larga persecución, Tal gana la torre. Ahora tiene una clara ventaja."
     },
     {
-     "text": "37.Qf7: la torre en f8 está atacada dos veces y la última fila está a punto de romperse. Larsen renunció."
+     "text": "37.Qf7: la torre de f8 está atacada dos veces y la última fila se derrumba. Larsen abandonó."
     }
    ],
    "narration": "Enroque opuesto. Ambos bandos corren hacia el rey contrario, y Tal es muy rápido.",

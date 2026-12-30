@@ -1,13 +1,13 @@
-// Focus mode: entering a story node (lesson, gauntlet, boss) makes the app
-// shell disappear. The in-node header is the exit X, a progress bar, and the
-// streak/XP chips — and the X never exits directly: it opens the exit modal.
+// Focus mode: a step of the Story (a lesson, the gauntlet, a boss) fills the screen. Its exit never leaves
+// directly: it opens the exit modal.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Dialog } from '../Dialog';
 import { Mascot } from '../Reward';
-import { Toast } from '../Toast';
+import { Tally, XpMark } from '../XpMark';
 import { useProfile } from '../../hooks/useProfile';
+import { formatNumber } from '../../lib/format';
 import { StreakChip } from './Streak';
 
 /** "Wait, don't go!" — leaving mid-node always goes through this dialog. */
@@ -25,7 +25,7 @@ export function ExitModal({ open, onStay, onLeave, streakAtRisk }: {
         <Mascot pose="sad" size={96} />
         <h2>{t('exit.title')}</h2>
         <p>{t('exit.body')}</p>
-        {streakAtRisk ? <p className="exit-streak">{t('exit.streak', { days: streakAtRisk })}</p> : null}
+        {streakAtRisk ? <p className="exit-streak">{t('exit.streak', { count: streakAtRisk })}</p> : null}
         <div className="exit-actions">
           <button type="button" className="button primary squishy" onClick={onStay}>{t('exit.stay')}</button>
           <button type="button" className="text-button" onClick={onLeave}>{t('exit.leave')}</button>
@@ -39,68 +39,45 @@ export function ExitModal({ open, onStay, onLeave, streakAtRisk }: {
 const FocusExit = createContext<(() => void) | null>(null);
 export const useFocusExit = () => useContext(FocusExit);
 
-/**
- * The shell-less node screen: a fixed header (exit X · progress · streak/XP chips)
- * and the node content below it. `progress` is 0..1; omit it for nodes without
- * a meaningful fill (the boss intro).
- */
-export function FocusMode({ label, progress, onExit, bare = false, children }: {
-  label: string;
-  progress?: number;
-  /** The node draws its own header (a lesson): no bar here, and its exit button asks `useFocusExit`. */
-  bare?: boolean;
+/** A step of the Story open on the whole screen, without the rail: the step draws its own bar, whose exit asks
+ *  `useFocusExit` first. */
+export function FocusMode({ onExit, children }: {
   /** Extra cleanup when leaving; the exit itself always returns to /story. */
   onExit?: () => void;
   children: ReactNode;
 }) {
   const navigate = useNavigate();
-  const { t } = useTranslation('story');
   const profile = useProfile();
   const [exitOpen, setExitOpen] = useState(false);
 
-  // While a node is open, the rail and top bar hide (story.css), even on the
-  // shared /lessons routes that story lessons reuse.
+  // While a node is open, the rail and top bar hide (_story.scss), even on the shared /lessons routes that story
+  // lessons reuse.
   useEffect(() => {
     document.body.dataset.focus = 'story';
     return () => { delete document.body.dataset.focus; };
   }, []);
 
-  const leave = () => { onExit?.(); navigate('/story'); };
-
   const streak = profile?.streak;
   const streakAtRisk = streak && !streak.doneToday && streak.count > 0 ? streak.count : undefined;
-
-  const exitModal = <ExitModal open={exitOpen} onStay={() => setExitOpen(false)} onLeave={leave} streakAtRisk={streakAtRisk} />;
-  if (bare) {
-    return (
-      <FocusExit.Provider value={() => setExitOpen(true)}>
-        {children}
-        {exitModal}
-        <Toast />
-      </FocusExit.Provider>
-    );
-  }
   return (
-    <div className="story-focus">
-      <header className="story-focus-bar">
-        <button type="button" className="icon-button story-focus-exit" aria-label={t('focus.leave', { label })} onClick={() => setExitOpen(true)}>×</button>
-        <strong className="story-focus-label">{label}</strong>
-        {progress != null && (
-          <div className="story-focus-progress" role="progressbar" aria-label={t('focus.progress', { label })}
-            aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-            <i style={{ width: `${Math.round(progress * 100)}%` }} />
-          </div>
-        )}
-        {streak && <StreakChip streak={streak} />}
-        {profile && (
-          <span className="xp-chip" title={t('focus.xpTitle', { level: profile.level, into: profile.xpIntoLevel, total: profile.xpForLevel })}>
-            <span className="xp-level">{profile.level}</span>{t('focus.xp', { xp: profile.xp })}
-          </span>
-        )}
-      </header>
-      <div className="story-focus-body">{children}</div>
-      {exitModal}
-      <Toast />
+    <FocusExit.Provider value={() => setExitOpen(true)}>
+      {children}
+      <ExitModal open={exitOpen} onStay={() => setExitOpen(false)} onLeave={() => { onExit?.(); navigate('/story'); }} streakAtRisk={streakAtRisk} />
+    </FocusExit.Provider>
+  );
+}
+
+/** What a day of learning is worth, at the end of a step's bar: the streak and the XP. */
+export function FocusTally() {
+  const { t } = useTranslation('story');
+  const profile = useProfile();
+  if (!profile) return null;
+  return (
+    <div className="focus-tally">
+      {profile.streak && <StreakChip streak={profile.streak} />}
+      <Tally icon={<XpMark size={24} />} label={t('focus.xpTitle', { xp: formatNumber(profile.xp), level: profile.level, into: profile.xpIntoLevel, total: profile.xpForLevel })}>
+        {formatNumber(profile.xp)}
+      </Tally>
     </div>
   );
 }

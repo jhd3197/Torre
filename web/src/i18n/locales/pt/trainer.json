@@ -6,16 +6,7 @@
  "response": "Resposta",
  "entry": {
   "button": "Aprender com os erros",
-  "buttonTitle": "Rever esta partida e encontrar um lance melhor em cada erro seu",
-  "fromGame": "Aprender com esta partida"
- },
- "hub": {
-  "title": "Mais formas de treinar",
-  "mistakes": "Aprenda com seus erros",
-  "mistakesBody": "Abra uma partida analisada e toque em “Aprender com os erros” para revê-la e encontrar um lance melhor em cada erro.",
-  "openGames": "Abrir suas partidas",
-  "guess": "Adivinhe o lance",
-  "guessBody": "Reviva a partida de uma lenda e adivinhe cada lance dela. Chegar perto também vale pontos."
+  "buttonTitle": "Rever esta partida e encontrar um lance melhor em cada erro seu"
  },
  "noEngine": "Instale o Stockfish para conferir suas respostas.",
  "loading": "Carregando…",
