@@ -1,17 +1,16 @@
 {
  "title": "Boas-vindas ao Torre",
- "lead": "Aprenda, jogue e fique mais forte, um lance de cada vez. Duas escolhas rápidas e pronto.",
+ "lead": "Aprenda, jogue e fique mais forte, um lance de cada vez.",
  "language": "Idioma",
  "voice": "Voz do treinador",
  "voiceNote": "Baixe a voz gravada para ter uma narração natural que também funciona offline. Você pode mudar isso depois em Configurações.",
- "start": "Começar",
- "waiting": "Baixando…",
- "skip": "Pular por enquanto e usar a voz do navegador",
+ "question": "Você já jogou xadrez?",
+ "teach": "Me ensina",
+ "play": "Já sei jogar",
  "hosted": {
   "hello": "Olá, {{name}}!",
   "title": "Boas-vindas ao torre.sh",
-  "lead": "Eu sou o Rooky e vou ser seu treinador. Escolha o que preferir e vamos começar.",
-  "voiceNote": "Toque em uma voz para ouvir. Você pode mudar isso depois em Configurações.",
-  "start": "Vamos lá!"
+  "lead": "Eu sou o Rooky e vou ser seu treinador.",
+  "voiceNote": "Toque em uma voz para ouvir. Você pode mudar isso depois em Configurações."
  }
 }

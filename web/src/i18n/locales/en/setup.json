@@ -1,17 +1,16 @@
 {
   "title": "Welcome to Torre",
-  "lead": "Learn, play and get stronger, one move at a time. Two quick choices and you are in.",
+  "lead": "Learn, play and get stronger, one move at a time.",
   "language": "Language",
   "voice": "Coach voice",
   "voiceNote": "Download the recorded voice for natural narration that also works offline. You can change this later in Settings.",
-  "start": "Start",
-  "waiting": "Downloading…",
-  "skip": "Skip for now, use the browser's voice",
+  "question": "Have you played chess before?",
+  "teach": "Teach me",
+  "play": "I know how to play",
   "hosted": {
     "hello": "Hi, {{name}}!",
     "title": "Welcome to torre.sh",
-    "lead": "I'm Rooky, and I'll be your coach. Pick what suits you, and we'll get started.",
-    "voiceNote": "Tap a voice to hear it. You can change it later in Settings.",
-    "start": "Let's go"
+    "lead": "I'm Rooky, and I'll be your coach.",
+    "voiceNote": "Tap a voice to hear it. You can change it later in Settings."
   }
 }
