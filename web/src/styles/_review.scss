@@ -1239,16 +1239,16 @@ $replay: 'body[data-mode="replay"]';
 .eval-strip:hover {
   box-shadow: 0 0 0 2px $green-500;
 }
-:is(.eval-strip, .eval-big) svg {
+:is(.eval-strip, .eval-big) > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-:is(.eval-strip, .eval-big) path {
+:is(.eval-strip, .eval-big) > svg path {
   fill: $neutral-50;
 }
-:is(.eval-strip, .eval-big) line {
+:is(.eval-strip, .eval-big) > svg line {
   stroke: $sage-400;
   stroke-width: 1px;
   stroke-dasharray: 2 2;
@@ -1256,6 +1256,9 @@ $replay: 'body[data-mode="replay"]';
 }
 .eval-strip-label {
   position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   top: 6px;
   right: 8px;
   z-index: 2;

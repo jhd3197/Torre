@@ -53,13 +53,13 @@ export function GameLibrary() {
     setParams(next, { replace: true, preventScrollReset: true });
   };
 
-  // A page turns once its games are here.
+  // A page turns once its games are here. When they did not come, the games before them stay.
   const [open, setOpen] = useState(page), [turning, setTurning] = useState<'on' | 'back' | null>(null);
   useEffect(() => {
-    if (loading || diary.stale || page === open) return;
+    if (loading || failed || diary.stale || page === open) return;
     if (!single && !motionReduced()) setTurning(page > open ? 'on' : 'back');
     setOpen(page);
-  }, [loading, diary.stale, page, open, single]);
+  }, [loading, failed, diary.stale, page, open, single]);
   const from = single || !open ? 0 : until(open - 1), shown = rows.slice(from, until(open));
   const left = single ? shown : shown.slice(0, open ? NEXT / 2 : LEFT), right = single ? [] : shown.slice(left.length);
   const older = matched !== undefined && matched > until(page);

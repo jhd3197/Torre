@@ -133,6 +133,7 @@ the GitHub release's notes.
   ring, also for people who only tap. Now it shows from the first key you press, and it is easier to see.
 - **The tab on a phone stays lit on the pages under it**, such as openings and endgames under Puzzles.
 - **Choosing a language on a phone no longer pushes the page to the side**, in the game and on torre.sh.
+- **The faces of the bots no longer stay empty.** In the lists on Play, most of the round pictures were never loaded.
 
 ## 0.6.9 - 2026-12-28
 
