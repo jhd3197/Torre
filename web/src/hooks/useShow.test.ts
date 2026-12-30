@@ -2,6 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { useShow } from './useShow';
 import { arenaSound, type Show } from '../lib/arenaShows';
+import { resetVariety } from '../lib/commentary';
 import { motion } from '../lib/settings';
 
 const voice = vi.hoisted(() => ({ speak: vi.fn(), stop: vi.fn(), playEffect: vi.fn() }));
@@ -17,7 +18,7 @@ const SHOW: Show = {
 };
 
 beforeEach(() => { vi.useFakeTimers(); vi.clearAllMocks(); });
-afterEach(() => { vi.useRealTimers(); motion.set('system'); arenaSound.set(false); });
+afterEach(() => { resetVariety(); vi.useRealTimers(); motion.set('system'); arenaSound.set(false); });
 
 const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
 const watch = (inView = true) => renderHook(({ seen }) => useShow(SHOW, seen), { initialProps: { seen: inView } });
@@ -95,6 +96,8 @@ test('the button shows a big moment coming, then the moment, then the next one',
 
 test('twice as fast takes half the time', () => {
   const time = (fast: boolean) => {
+    // The same comment both times: a longer one stays longer.
+    resetVariety(() => 0);
     const { result, unmount } = watch();
     act(() => { result.current.setFast(fast); result.current.seek(3); });
     let ms = 0;
