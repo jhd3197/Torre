@@ -166,13 +166,14 @@
       cursor: default;
     }
   }
+  // They sit behind the desk: their picture ends where it begins.
   .seat.figure {
     cursor: default;
     width: 100%;
-    height: 100%;
+    height: 90%;
     overflow: hidden;
-    bottom: 10%;
-    img {
+    bottom: 14%;
+    > img {
       height: 168%;
       object-position: center top;
     }
@@ -240,7 +241,6 @@
     left: calc(50% - 45cqh);
   }
   .seat.figure {
-    height: 103%;
     width: 100%;
     left: 0;
   }
@@ -299,7 +299,7 @@
     width: 100%;
     height: 28.5%;
   }
-  .seat.figure img {
+  .seat.figure > img {
     object-fit: contain;
     height: 165%;
   }

@@ -17,10 +17,18 @@ export const shades = createSetting<'up' | 'down'>('chess-jd-play-shade', 'up', 
 export const scenery = createSetting<'play' | 'pause'>('chess-jd-play-scenery', 'play', ['play', 'pause']);
 export const layer = (file: string) => 'art/story/ride-south/' + file + '.webp';
 
+export interface Traveller {
+  id: string;
+  name: string;
+  home: string;
+  /** How the names of their pictures at the table begin. */
+  prefix: string;
+  /** One picture of the whole person, in place of those. */
+  figure?: string;
+}
 // Optional names for level-based Stockfish games. Never give a named bot another bot's face.
-const cast = [
+const cast: readonly Traveller[] = [
   { id: 'lucia', name: 'Lucía', home: 'Caracas', prefix: 'lucia-' },
   { id: 'luisito', name: 'Luisito', home: 'Guanare', prefix: '' },
-] as const;
-export type Traveller = (typeof cast)[number];
+];
 export const people: readonly Traveller[] = TABLE_ART ? cast : [];

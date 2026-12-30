@@ -72,7 +72,8 @@
       height: calc(97% - var(--caption) - env(safe-area-inset-top));
       bottom: calc(var(--caption) - 2px);
       &.figure {
-        bottom: var(--caption);
+        height: calc(91% - var(--caption) - env(safe-area-inset-top));
+        bottom: calc(var(--caption) + 6cqh);
       }
     }
   }

@@ -382,7 +382,7 @@ export function PlayPage() {
   const you = insights?.user || account?.name || t('common:player');
   const botName = opponentName;
   const pose = atLive ? reaction(busy && turn !== game.playerColor, game.moves.at(-1)?.san, turn !== game.playerColor, result) : 'sit';
-  const portrait = traveller ? layer(traveller.prefix + 'sit')
+  const portrait = traveller ? traveller.figure ?? layer(traveller.prefix + 'sit')
     : bot ? botPicture(bot) : engineFigure(game.engineId ?? 'stockfish', game.modelId);
   const scene = view === 'classic' ? null : <PlayScene room={visit.room} trainAvailable={visit.trainAvailable} rooky={bot?.coach} name={botName} avatar={portrait} traveller={traveller} pose={pose}
     immersive={atTable} resting={!atLive || !!result} />;

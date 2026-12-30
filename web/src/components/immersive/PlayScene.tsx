@@ -3,6 +3,7 @@ import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, motionReduced } from '../../lib/settings';
 import { cabin, layer, playView, playViews, scenery, shades, useRoom, type PlayView, type Room, type Traveller } from './views';
+import { Guest } from './Guest';
 import { CursorRook } from '../CursorRook';
 import { Glyph } from '../Glyph';
 import type { mountVista } from './vista';
@@ -121,7 +122,8 @@ function WindowView({ room, stopped, onLook }: { room: Room; stopped: boolean; o
 
 const frames = { sea: 'liner', air: 'jet', train: 'salon' };
 
-export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immersive, room: fixed, trainAvailable }: SceneProps) {
+export function PlayScene({ name, traveller: companion, rooky, avatar, pose, resting, immersive, room: fixed, trainAvailable }: SceneProps) {
+  const traveller = companion?.figure ? undefined : companion;
   const room = useRoom(fixed, trainAvailable);
   const { t } = useTranslation('play');
   const paused = scenery.use() === 'pause';
@@ -178,7 +180,7 @@ export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immer
         </button>
       ) : (
         <div className="seat figure">
-          <img alt={name} src={portrait} draggable={false} />
+          <Guest picture={portrait} name={name} mood={pose} />
         </div>
       )}
       {!immersive && <WindowControls room={fixed} trainAvailable={trainAvailable} />}
