@@ -22,7 +22,9 @@
     "Arena": "Arena",
     "Openings": "Aperturas",
     "Endgames": "Finales",
-    "Coach": "Entrenador"
+    "Coach": "Entrenador",
+    "Minigames": "Minijuegos",
+    "Progress": "Mi progreso"
   },
   "rail": {
     "home": "Inicio",

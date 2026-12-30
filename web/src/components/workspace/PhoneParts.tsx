@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Dialog } from '../Dialog';
+import { Glyph, type Mark } from '../Glyph';
 import { useSounds } from '../../hooks/useSounds';
 import { MOVE_SOUNDS, moveSoundStyle } from '../../lib/audio';
 import { BOARD_THEMES, boardTheme, createFlag, dragPieces } from '../../lib/settings';
@@ -21,16 +22,9 @@ export interface PhoneHeadProps {
   tools?: ReactNode;
 }
 
-const chevron = (d: string) => (
-  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
-);
-export const BACK_ICON = chevron('m15 18-6-6 6-6');
-export const NEXT_ICON = chevron('m9 18 6-6-6-6');
-export const FLIP_ICON = (
-  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M8 3v15" /><path d="M4.5 14.5 8 18l3.5-3.5" /><path d="M16 21V6" /><path d="M12.5 9.5 16 6l3.5 3.5" />
-  </svg>
-);
+export const BACK_ICON = <Glyph name="left" size={24} />;
+export const NEXT_ICON = <Glyph name="right" size={24} />;
+export const FLIP_ICON = <Glyph name="flip" size={22} />;
 
 /** Back on the left, the game's name in the middle, Flip on the right. */
 export function PhoneHead({ title, sub, back, backState, tools, onFlip }: PhoneHeadProps & { onFlip: () => void }) {
@@ -48,30 +42,20 @@ export function PhoneHead({ title, sub, back, backState, tools, onFlip }: PhoneH
   );
 }
 
-const ACTION_ICONS = {
-  options: <><path d="M3 7h3m5 0h10M3 17h10m5 0h3" /><circle cx="8.5" cy="7" r="2.5" /><circle cx="15.5" cy="17" r="2.5" /></>,
-  undo: <><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></>,
-  flag: <><path d="M4 22V4" /><path d="M4 4h12l-2 4 2 4H4" /></>,
-  plus: <><path d="M12 5v14" /><path d="M5 12h14" /></>,
-  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
-  repeat: <><path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></>,
-  trophy: <><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M17 5h3v2a3 3 0 0 1-3 3" /><path d="M7 5H4v2a3 3 0 0 0 3 3" /></>,
-  exit: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></>,
-  back: <path d="m15 18-6-6 6-6" />,
-  play: <path d="M7 4.5v15l12-7.5z" />,
-  hint: <><path d="M9.5 18h5M10.5 21h3" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z" /></>,
-  target: <><circle cx="12" cy="12" r="6.5" /><path d="M12 2.5v5m0 9v5M2.5 12h5m9 0h5" /></>,
-};
+const ACTION_MARKS = {
+  options: 'sliders', undo: 'undo', flag: 'flag', plus: 'plus', search: 'search', repeat: 'repeat', trophy: 'trophy', exit: 'exit',
+  back: 'left', play: 'play', hint: 'hint', target: 'target',
+} satisfies Record<string, Mark>;
 
 /** One of a game's bottom buttons: an icon over a short word, with the whole thing it does in `name` when the word
  *  leaves something out. A `to` makes it a link. */
 export function PhoneAction({ icon, label, name, onClick, to, state, tone, id, disabled, pressed }: {
-  icon: keyof typeof ACTION_ICONS; label: string; name?: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger' | 'ask'; id?: string; disabled?: boolean;
+  icon: keyof typeof ACTION_MARKS; label: string; name?: string; onClick?: () => void; to?: string; state?: unknown; tone?: 'primary' | 'danger' | 'ask'; id?: string; disabled?: boolean;
   /** For a button that stays on until it is pressed again. */
   pressed?: boolean;
 }) {
   const body = <>
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ACTION_ICONS[icon]}</svg>
+    <Glyph name={ACTION_MARKS[icon]} size={22} />
     {label}
   </>;
   const className = `phone-action${tone ? ` ${tone}` : ''}`;

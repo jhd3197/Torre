@@ -8,7 +8,7 @@ import { studioHost } from './studio';
 export interface NavItem {
   key: string;
   to: string;
-  /** A mask image, tinted with the text's colour. */
+  /** A small clay picture. */
   icon: string;
   /** Addresses that belong to this entry, itself included. Its own address when left out. */
   match?: string[];
@@ -25,22 +25,22 @@ export interface NavItem {
 export interface NavSection extends NavItem { pages: NavItem[] }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { to: '/', key: 'home', icon: 'art/nav/home.png' },
-  { to: '/story', key: 'story', icon: 'art/nav/explore.png', match: ['/story', '/lessons'] },
-  { to: '/play/bots', key: 'play', icon: 'art/nav/play.png', match: ['/play'] },
-  { to: '/puzzles', key: 'puzzles', icon: 'art/nav/puzzles.png' },
-  { to: '/coach', key: 'coach', icon: 'icons/nav/coach.svg' },
-  { to: '/minigames', key: 'minigames', icon: 'icons/nav/minigames.svg', match: ['/minigames', '/arcade', '/challenges'] },
-  { to: '/arena', key: 'arena', icon: 'icons/nav/arena.svg' },
-  { to: '/train', key: 'train', icon: 'art/nav/train.png' },
-  { to: '/openings', key: 'openings', icon: 'art/nav/lessons.png' },
-  { to: '/endgames', key: 'endgames', icon: 'icons/nav/endgames.svg' },
-  { to: '/games', key: 'games', icon: 'art/nav/games.png' },
-  { to: '/insights', key: 'insights', icon: 'icons/nav/insights.svg' },
-  { to: '/profile', key: 'profile', icon: 'icons/nav/profile.svg' },
-  { to: '/awards', key: 'awards', icon: 'art/nav/awards.png' },
-  { to: '/import', key: 'import', icon: 'icons/nav/import.svg' },
-  { to: '/settings', key: 'settings', icon: 'art/ui3d/settings.webp' },
+  { to: '/', key: 'home', icon: 'art/nav/home.webp' },
+  { to: '/story', key: 'story', icon: 'art/nav/story.webp', match: ['/story', '/lessons'] },
+  { to: '/play/bots', key: 'play', icon: 'art/nav/play.webp', match: ['/play'] },
+  { to: '/puzzles', key: 'puzzles', icon: 'art/nav/puzzles.webp' },
+  { to: '/coach', key: 'coach', icon: 'art/nav/coach.webp' },
+  { to: '/minigames', key: 'minigames', icon: 'art/nav/minigames.webp', match: ['/minigames', '/arcade', '/challenges'] },
+  { to: '/arena', key: 'arena', icon: 'art/nav/arena.webp' },
+  { to: '/train', key: 'train', icon: 'art/nav/train.webp' },
+  { to: '/openings', key: 'openings', icon: 'art/nav/openings.webp' },
+  { to: '/endgames', key: 'endgames', icon: 'art/nav/endgames.webp' },
+  { to: '/games', key: 'games', icon: 'art/nav/games.webp' },
+  { to: '/insights', key: 'insights', icon: 'art/nav/insights.webp' },
+  { to: '/profile', key: 'profile', icon: 'art/nav/profile.webp' },
+  { to: '/awards', key: 'awards', icon: 'art/nav/awards.webp' },
+  { to: '/import', key: 'import', icon: 'art/nav/import.webp' },
+  { to: '/settings', key: 'settings', icon: 'art/nav/settings.webp' },
 ];
 
 /** The pages under each section, shown while you are in it. */

@@ -4,19 +4,23 @@ import { useTranslation } from 'react-i18next';
 import type { Planning } from '../../hooks/usePlanning';
 import type { Color } from '../../types';
 import { pieceSrc, usePieceSet } from '../../lib/pieces';
+import { Glyph } from '../Glyph';
 import { NavIcon } from '../NavIcon';
+import { PlayerFace } from '../PlayerFace';
 
-export interface PlayerInfo { name: ReactNode; detail: string; avatar?: string }
+/** `you`: this side is the player's own, and shows who they are. */
+export interface PlayerInfo { name: ReactNode; detail: string; avatar?: string; you?: boolean }
 
 /** `lead` (a review's material count, "+3") takes the colour tag's place when given. */
 export function PlayerStrip({ position, color, info, lead }: { position: 'top' | 'bottom'; color: Color; info: PlayerInfo; lead?: string | null }) {
   const { t } = useTranslation('board');
   const pieceSet = usePieceSet();
+  const picture = info.avatar
+    ? <span className="player-avatar portrait"><img src={info.avatar} alt="" /></span>
+    : <span className={`player-avatar ${color === 'white' ? 'light' : 'dark'}-piece`}><img src={pieceSrc(color === 'white' ? 'N' : 'n', pieceSet)} alt="" /></span>;
   return (
     <div className={`player ${position}-player`}>
-      {info.avatar
-        ? <span className="player-avatar portrait"><img src={info.avatar} alt="" /></span>
-        : <span className={`player-avatar ${color === 'white' ? 'light' : 'dark'}-piece`}><img src={pieceSrc(color === 'white' ? 'N' : 'n', pieceSet)} alt="" /></span>}
+      {info.you ? <PlayerFace className="player-avatar portrait">{picture}</PlayerFace> : picture}
       <div><strong id={`${position}-name`}>{info.name}</strong><small id={`${position}-detail`}>{info.detail}</small></div>
       {lead === undefined
         ? <span className="player-tag" id={`${position}-tag`}>{t(`players.${color}`)}</span>
@@ -38,12 +42,12 @@ export function Playback({ progress, cursor, total, onGo, autoplay, onAutoplay, 
         <button id="previous" type="button" aria-label={t('playback.previous')} title={t('playback.previousTitle')} disabled={disabled || cursor === 0} onClick={() => onGo(cursor - 1)}><NavIcon to="previous" /></button>
         {onAutoplay && (
           <button id="autoplay" type="button" className="autoplay" aria-label={autoplay ? t('playback.pause') : t('playback.autoplay')} title={t('playback.autoplay')}
-            disabled={!total} onClick={onAutoplay}><img src={`art/ui3d/${autoplay ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" /></button>
+            disabled={!total} onClick={onAutoplay}><Glyph name={autoplay ? 'pause' : 'play'} size={20} /></button>
         )}
         <button id="next" type="button" aria-label={t('playback.next')} title={t('playback.nextTitle')} disabled={disabled || cursor === total} onClick={() => onGo(cursor + 1)}><NavIcon to="next" /></button>
         <button id="last" type="button" aria-label={t('playback.last')} title={t('playback.last')} disabled={disabled || cursor === total} onClick={() => onGo(total)}><NavIcon to="last" /></button>
       </div>
-      {fen !== undefined && <button id="copy-fen" type="button" title={t('playback.copyFen')} onClick={onCopy}>FEN <span>⧉</span></button>}
+      {fen !== undefined && <button id="copy-fen" type="button" title={t('playback.copyFen')} onClick={onCopy}>FEN <Glyph name="copy" size={16} /></button>}
     </div>
   );
 }

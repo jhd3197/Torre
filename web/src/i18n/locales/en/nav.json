@@ -22,7 +22,9 @@
     "Arena": "Arena",
     "Openings": "Openings",
     "Endgames": "Endgames",
-    "Coach": "Coach"
+    "Coach": "Coach",
+    "Minigames": "Mini-games",
+    "Progress": "My progress"
   },
   "rail": {
     "home": "Home",
