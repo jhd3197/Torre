@@ -6,12 +6,12 @@ const PICTURE_WIDTH = 360;
 
 export function BotFace({ bot }: { bot: Bot }) {
   const picture = botPicture(bot);
-  // Robots, engines and older portraits have no face to look for: the whole picture is shown.
-  const place = (FACES as Record<string, number[]>)[picture.match(/^art\/bots\/(.+)\.webp$/)?.[1] ?? ''];
+  // Robots and engines have no face to look for: the whole picture is shown.
+  const place = (FACES as Record<string, number[]>)[picture.match(/^art\/(?:bots\/)?(.+)\.webp$/)?.[1] ?? ''];
   const [left, top, side] = place ?? [];
   return (
     <span className="bot-face">
-      <img src={picture} alt="" loading="lazy" decoding="async" style={place && {
+      <img src={picture.replace('art/mascot/', 'art/mascot/small/')} alt="" loading="lazy" decoding="async" style={place && {
         width: `${PICTURE_WIDTH / side * 100}%`, height: 'auto', left: `${-left / side * 100}%`, top: `${-top / side * 100}%`,
       }} />
     </span>

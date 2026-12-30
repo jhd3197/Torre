@@ -1,9 +1,6 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { loadPlay, savePlay } from '../lib/storage';
-import { boardAfter, engineEntry, fakeServer, renderAt, START, STOCKFISH } from '../test/harness';
-
-// A collection lists its bots as cards; role queries across all of them are slow in jsdom.
-const botCard = (name: HTMLElement) => name.closest('button')!;
+import { boardAfter, botCell, engineEntry, fakeServer, renderAt, START, STOCKFISH } from '../test/harness';
 
 function serveMoves() {
   const server = fakeServer();
@@ -21,14 +18,14 @@ test('/play without a saved game opens the bot lobby', async () => {
   expect(await screen.findByRole('region', { name: 'Choose a chess bot' })).toBeInTheDocument();
 });
 
-test('starting a Stockfish game defaults to level one, with a practice alternative', async () => {
+test('starting a Stockfish game defaults to level one, on your own', async () => {
   fakeServer();
   const { location } = renderAt('/play/bots/engines');
-  fireEvent.click(botCard(await screen.findByText('Stockfish 18', { selector: '.bot-card strong' })));
-  expect(screen.getByText(/Even level 1/)).toBeInTheDocument();
-  expect(screen.getByText('Practice with Rooky')).toHaveAttribute('href', '/play/bots/always?bot=coach-rooky');
+  fireEvent.click(await botCell('Stockfish 18'));
+  expect(screen.getByText('Level 1', { selector: '.bot-facts b' })).toBeInTheDocument();
+  expect(screen.getByLabelText(/On my own/)).toBeChecked();
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ moves: [], playerColor: 'black', level: 1, result: null });
   expect(loadPlay()?.botId).toBeUndefined();
@@ -41,10 +38,11 @@ test('a new player sees an untimed beginner choice without a fictional rating', 
   expect(await screen.findByText(/A gentle warm-up/)).toBeVisible();
   expect(screen.getByText('Check my level')).toHaveAttribute('href', '/story/placement');
   expect(screen.queryByText('Your exact level')).toBeNull();
-  fireEvent.click(screen.getByText('Try Toby Bright'));
-  await waitFor(() => expect(location().pathname).toBe('/play/bots/schoolyard'));
+  // Somebody of about their level stands there already.
+  expect(screen.getByRole('heading', { name: 'Toby Bright' })).toBeVisible();
+  expect(location().pathname).toBe('/play/bots');
   expect(loadPlay()).toBeNull();
-  fireEvent.click(await screen.findByText('Start game', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ botId: 'toby-bright', elo: 450 }));
 });
 
@@ -54,7 +52,7 @@ test('the lobby reads Story placement without displaying a personal bot rating',
   renderAt('/play/bots');
   expect(await screen.findByText(/based on your Story challenge/)).toBeVisible();
   expect(screen.queryByText('Check my level')).toBeNull();
-  expect(document.querySelector('.suggested-game strong')).toHaveTextContent(/· 350$/);
+  expect(document.querySelector('.bot-facts b')).toHaveTextContent('350 Elo');
   expect(screen.queryByText('Your exact level')).toBeNull();
 });
 
@@ -80,7 +78,7 @@ test('on phones a Stockfish loss leads to a gentle match or coached practice in 
   expect(await screen.findByText('A fresh start')).toBeVisible();
   fireEvent.click(screen.getByText('Practice with hints'));
   expect(await screen.findByText(/Rooky offers hints/)).toBeVisible();
-  fireEvent.click(screen.getByText('Start game', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 350 }));
 });
 
@@ -99,7 +97,8 @@ test('before your first move you can leave the game, and it does not count', asy
 test('a bot links to your games against it in the library', async () => {
   fakeServer();
   renderAt('/play/bots/always?bot=granny-rose');
-  expect(await screen.findByRole('link', { name: 'Your games with Granny Rose' })).toHaveAttribute('href', '/games?bot=granny-rose');
+  fireEvent.click(await screen.findByRole('button', { name: 'More options' }));
+  expect(screen.getByRole('link', { name: 'Your games with Granny Rose' })).toHaveAttribute('href', '/games?bot=granny-rose');
 });
 
 test('phone review opens your graded moves even before the game save succeeds', async () => {
@@ -128,9 +127,9 @@ test('a character bot is playable and plays at its rating', async () => {
   const server = serveMoves();
   server.on('api/engine', () => ({ best: 'e2e4', lines: [] }));
   const { location } = renderAt('/play/bots/always');
-  fireEvent.click(botCard(await screen.findByText('Granny Rose', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Granny Rose'));
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ botId: 'granny-rose', elo: 2600, playerColor: 'black' });
   expect(await screen.findByText('“Cookie before we start, dear?”')).toBeInTheDocument();
@@ -140,7 +139,7 @@ test('a character bot is playable and plays at its rating', async () => {
 test('preview bots cannot start a game', async () => {
   fakeServer();
   renderAt('/play/bots/yours');
-  fireEvent.click(botCard(await screen.findByText('Present You', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Present You'));
   expect(screen.getByRole('button', { name: 'Preview only' })).toBeDisabled();
 });
 
@@ -149,7 +148,7 @@ test('an engine bot becomes playable when its engine is installed and plays with
   server.on('api/engines', () => ({ engines: [STOCKFISH, engineEntry('lc0', 'Leela Chess Zero', { installed: true, type: 'neural' })] }));
   server.on('api/engine', () => ({ best: 'e2e4', lines: [] }));
   const { location } = renderAt('/play/bots/engines');
-  fireEvent.click(botCard(await screen.findByText('Leela Zero', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Leela Zero'));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Start game' })).toBeEnabled());
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
   fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
@@ -164,7 +163,7 @@ test('a Maia model bot plays as itself on Lc0', async () => {
   server.on('api/engines', () => ({ engines: [STOCKFISH, engineEntry('lc0', 'Leela Chess Zero', { installed: true, type: 'neural', models: [maia] })] }));
   server.on('api/engine', () => ({ best: 'e2e4', lines: [] }));
   const { location } = renderAt('/play/bots/engines');
-  fireEvent.click(botCard(await screen.findByText('Maia 1500', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Maia 1500'));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Start game' })).toBeEnabled());
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
   fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
@@ -196,7 +195,7 @@ test('a draw gets two upright kings and one relieved coach', async () => {
   renderAt('/play');
   await screen.findByRole('heading', { name: 'A draw. Well held.' });
   expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/badges/endgame-color.webp');
-  await waitFor(() => expect(document.querySelectorAll('.result-card img[src="art/mascot/relieved.webp"]')).toHaveLength(1));
+  await waitFor(() => expect(document.querySelectorAll('.result-card img[src="art/mascot/small/relieved.webp"]')).toHaveLength(1));
   expect(screen.getByText(/Stalemate: the side/)).toBeInTheDocument();
 });
 
@@ -327,12 +326,13 @@ test('a rated bot can play each phase at its own strength, sent with every move'
   const server = serveMoves();
   server.on('api/engine', () => ({ best: 'e2e4', lines: [], phase: 'opening', elo: 1000, slip: false }));
   const { location } = renderAt('/play/bots/always');
-  fireEvent.click(botCard(await screen.findByText('Granny Rose', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Granny Rose'));
+  fireEvent.click(screen.getByRole('button', { name: 'More options' }));
   fireEvent.click(screen.getByText('Set each phase', { selector: 'button' }));
   const [opening] = screen.getAllByRole('slider');
   fireEvent.change(opening, { target: { value: '1000' } });
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()?.phaseElo).toEqual({ opening: 1000, middlegame: 2600, endgame: 2600 });
   await waitFor(() => expect(server.calls.find(c => c.path === 'api/engine')?.body)
@@ -435,10 +435,10 @@ test('against another bot Rooky is on your side, and draws its threat in red', a
 test('Rooky is the one coach: its card starts a coached game at the suggested strength', async () => {
   fakeServer();
   const { location } = renderAt('/play/bots/always');
-  fireEvent.click(botCard(await screen.findByText('Granny Rose', { selector: '.bot-card strong' })));
+  fireEvent.click(await botCell('Granny Rose'));
   expect(screen.queryByText('Play with the coach', { selector: 'button' })).not.toBeInTheDocument();
-  fireEvent.click(botCard(screen.getByText('Rooky', { selector: '.bot-card strong' })));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(await botCell('Rooky'));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ botId: 'coach-rooky', coached: true, elo: 450 });
 });

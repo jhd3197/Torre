@@ -20,7 +20,6 @@
     "yourMove": "Your move. Want a hint?",
     "threat": "Threat?",
     "predict": "What would you play for {{bot}}?",
-    "assist": "Practice with Rooky · no stars",
     "companion": "Table companion"
   },
   "suggest": {
@@ -30,9 +29,7 @@
     "win": "Ready for a small step up after your win?",
     "draw": "Try another game at a similar strength after your draw.",
     "loss": "Try a fresh start, or practice with Rooky for hints and takebacks.",
-    "try": "Try {{name}}",
-    "coach": "Practice with Rooky",
-    "stockfish": "Even level 1 can be tough. Want hints and takebacks?"
+    "coach": "Practice with Rooky"
   },
   "rivalry": {
     "mode": "Match style",
@@ -213,27 +210,13 @@
     "playing": "Resume game",
     "replace": "Starting a new game replaces the unfinished game on this device.",
     "label": "Choose a chess bot",
-    "title": "Bots",
-    "rosterCount": "{{total}} bots · {{shown}} shown · {{stars}} stars earned",
     "surprise": "Surprise me",
     "trainBot": "Train a bot",
-    "categoriesLabel": "Bot categories",
-    "allCategories": "All",
-    "strengthLabel": "Bot strength",
-    "bands": {
-      "any": "Any rating",
-      "below": "Below me",
-      "near": "Around me",
-      "above": "Above me"
-    },
-    "search": "Search bots",
     "engineLevel": "engine · level {{level}}",
-    "kindPreview": "{{kind}} · preview",
     "kindDesignPreview": "{{kind}} · design preview",
     "bestStars": "Best: {{count}} of 3 stars",
     "trainNewBot": "Train a new bot",
     "trainNewBotDetail": "From a slice of your own games",
-    "noMatch": "No bots match. Clear the search or widen the rating band.",
     "setupLabel": "Bot and game settings",
     "close": "Close",
     "trainingIntro": "From a slice of your own games.",
@@ -243,11 +226,10 @@
     "trainingNotConnected": "Training not connected",
     "playStockfishInstead": "Play Stockfish instead",
     "styles": {
-      "aggression": "Aggression",
+      "aggression": "Attack",
       "accuracy": "Accuracy",
       "endgame": "Endgame"
     },
-    "gameSetup": "Game setup",
     "engineStrength": "Engine strength",
     "level": "Level {{level}}",
     "playAs": "Play as",
@@ -270,16 +252,27 @@
       "middlegame": "Middlegame",
       "endgame": "Endgame"
     },
-    "perPhaseNote": "The bot plays each phase at the rating you set, and never changes it on its own."
+    "perPhaseNote": "The bot plays each phase at the rating you set, and never changes it on its own.",
+    "strengths": "Strengths",
+    "everyone": "Everyone",
+    "showAll": "Show all",
+    "showFewer": "Show fewer",
+    "help": {
+      "label": "Rooky’s help",
+      "alone": "On my own",
+      "aloneNote": "A win earns 3 stars",
+      "rooky": "With Rooky",
+      "rookyNote": "Hints and take-backs",
+      "noStars": "A win with Rooky’s help earns no stars."
+    }
   },
   "legend": {
     "kind_one": "legend · {{games}} game",
     "kind_other": "legend · {{games}} games",
-    "desc": "Opens with the moves {{name}} actually played, picked from their own games in proportion to how often. When the game leaves the positions they reached, Stockfish carries on at their {{elo}} peak.",
-    "descUnrated": "Opens with the moves {{name}} actually played, picked from their own games in proportion to how often. When the game leaves the positions they reached, Stockfish carries on at {{elo}}, since their era had no ratings.",
+    "desc": "Opens like {{name}} did, with moves from their own games. Then Stockfish plays on at {{elo}}, their peak.",
+    "descUnrated": "Opens like {{name}} did, with moves from their own games. Then Stockfish plays on at {{elo}}. There were no ratings back then.",
     "peak": "peak {{elo}}",
     "preRating": "before ratings",
-    "note": "The first 20 moves of each of their games make the book. After it, Stockfish plays at {{elo}}.",
     "wins": "Won",
     "draws": "Drew",
     "losses": "Lost",
@@ -415,27 +408,12 @@
       "spoken": "{{d}} days, {{h}} hours, {{m}} minutes"
     },
     "groups": {
-      "season": "Seasonal events",
       "country": "Countries",
-      "theme": "Collections",
-      "core": "Always here"
+      "theme": "Collections"
     },
     "home": {
       "search": "Search all bots",
-      "results_one": "{{count}} match for “{{query}}”",
-      "results_other": "{{count}} matches for “{{query}}”",
-      "clear": "Clear search",
       "noResults": "Nobody by that name yet.",
-      "matches": "Good matches for you",
-      "exact": "Your exact level",
-      "above": "{{count}} above you",
-      "below": "{{count}} below you",
-      "world": "Around the world",
-      "neighbour": "{{name}} came here from Venezuela",
-      "homeCrowd": "The home crowd",
-      "themes": "Collections",
-      "core": "Always here",
-      "tileCount": "{{count}} bots · {{won}} beaten",
       "tileEmpty": {
         "legends": "Play the greats from their own games",
         "engines": "From the Random Mover to Stockfish",
@@ -443,77 +421,34 @@
       },
       "more_one": "Show {{count}} more",
       "more_other": "Show {{count}} more",
-      "moreCountries": "Sign in at torre.sh for more countries"
+      "moreCountries": "Sign in at torre.sh for more countries",
+      "atLevel_one": "{{count}} at your level",
+      "atLevel_other": "{{count}} at your level"
     },
     "events": {
-      "live": "Live",
-      "ended": "Ended",
-      "inDays_one": "In {{count}} day",
-      "inDays_other": "In {{count}} days",
-      "characters_one": "{{count}} character",
-      "characters_other": "{{count}} characters",
-      "keptOf": "You kept {{count}} of {{total}}",
-      "liveKicker": "Seasonal event · live now",
-      "soonKicker": "Seasonal event · coming soon",
-      "endedKicker": "Seasonal event · ended",
-      "blurbLive": "{{count}} characters in costume, out until {{date}}. Beat {{need}} of them to earn the crest.",
       "blurbSoon": "{{count}} characters in costume, arriving {{date}}.",
       "blurbEnded": "{{count}} characters in costume. The ones you beat stay with you all year.",
       "leavesIn": "Leaves in",
       "arrivesIn": "Arrives in",
-      "progress": "{{count}} of {{need}} beaten for the crest · {{total}} to play",
-      "lockedUntil": "{{count}} characters · locked until it starts",
-      "youKept": "You kept {{count}} of {{total}}",
       "returnsNote_one": "Back in {{when}}. The {{count}} you beat stays playable all year.",
       "returnsNote_other": "Back in {{when}}. The {{count}} you beat stay playable all year.",
-      "play": "Play the event",
-      "preview": "Have a look",
-      "seeAll": "See all {{count}}",
-      "liveMeta": "Live · {{count}}/{{total}}",
-      "endedMeta": "Ended · kept {{count}}",
-      "arrivesMonth": "Arrives in {{when}}"
+      "arrivesMonth": "Arrives in {{when}}",
+      "forCrest": "for the crest"
     },
     "collection": {
-      "navLabel": "Collections",
       "allBots": "All bots",
-      "pickerLabel": "Choose a collection",
-      "pickerSearch": "Find a collection or country",
-      "sortLabel": "Order",
-      "sort": {
-        "easy": "Easiest first",
-        "near": "Suggested",
-        "hard": "Hardest first"
-      },
-      "hideBeaten": "Hide beaten",
-      "count": "{{shown}} of {{total}} shown",
-      "allBeaten": "You have beaten everyone here. Turn off “Hide beaten” to play them again.",
-      "beatenMeta": "{{count}} / {{total}} beaten",
       "beatenOf": "{{count}} of {{total}} beaten",
-      "venezuelan": "Venezuelan",
-      "kicker": {
-        "country": "Country collection",
-        "theme": "Collection",
-        "core": "Always available"
-      },
       "blurb": {
-        "country": "{{count}} characters from {{title}}.",
-        "theme": "{{count}} characters who share a line of work.",
         "always": "The regulars, from your first game to the hardest. They never rotate out.",
         "legends": "The greats, playing the openings they played in their own games.",
         "engines": "Pure calculation, from the Random Mover to Stockfish.",
         "yours": "Bots trained from your own games."
       },
-      "neighbourNote": "{{name}} grew up in Venezuela and lives in {{title}} now.",
-      "from": "From {{from}}",
-      "neighbourMoved": "{{name}} came from {{from}}, Venezuela, and is making it big in {{to}}.",
       "movedFrom": "From {{from}}",
       "movedTo": "now in {{to}}",
       "move": "{{from}} to {{to}}"
     },
     "panel": {
-      "yourLevel": "Your level",
-      "vsYou": "{{diff}} vs you",
-      "wearing": "In costume for {{title}}",
       "more": "More options",
       "playedBy": "{{name}} in costume"
     },
@@ -562,7 +497,8 @@
       "win": "A small step up",
       "draw": "An even match",
       "loss": "A fresh start"
-    }
+    },
+    "basics": "Already know the basics?"
   },
   "chess960": "Chess960"
 }

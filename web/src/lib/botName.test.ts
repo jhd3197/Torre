@@ -21,7 +21,7 @@ test('a legend goes by surname, an engine by its whole name', () => {
 
 test('every figure has a place for its face, and every place a figure', () => {
   const figures = Object.keys(art).flatMap(path => path.match(/^art\/bots\/(.+)\.webp$/)?.[1] ?? []);
-  expect(Object.keys(FACES).sort()).toEqual(figures.sort());
+  expect(Object.keys(FACES).filter(key => !key.startsWith('legends/')).sort()).toEqual(figures.sort());
   for (const [key, [left, top, side]] of Object.entries(FACES)) {
     expect(side, key).toBeGreaterThan(100);
     expect(Math.min(left, top), key).toBeGreaterThanOrEqual(0);

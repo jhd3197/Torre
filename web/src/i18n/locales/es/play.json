@@ -20,7 +20,6 @@
     "yourMove": "Te toca. ¿Quieres una pista?",
     "threat": "¿Amenaza?",
     "predict": "¿Qué jugarías en lugar de {{bot}}?",
-    "assist": "Practica con Rooky · sin estrellas",
     "companion": "Compañero de mesa"
   },
   "suggest": {
@@ -30,9 +29,7 @@
     "win": "Después de tu victoria, ¿te animas a subir un poco la dificultad?",
     "draw": "Tras las tablas, prueba otra partida de dificultad similar.",
     "loss": "Prueba con otro rival o practica con Rooky para recibir pistas y deshacer jugadas.",
-    "try": "Jugar con {{name}}",
-    "coach": "Practicar con Rooky",
-    "stockfish": "Hasta el nivel 1 puede ser difícil. ¿Quieres pistas y la opción de deshacer jugadas?"
+    "coach": "Practicar con Rooky"
   },
   "rivalry": {
     "mode": "Estilo de juego",
@@ -213,27 +210,13 @@
     "playing": "Continuar partida",
     "replace": "Iniciar una partida sustituirá la partida sin terminar de este dispositivo.",
     "label": "Elige un bot de ajedrez",
-    "title": "Bots",
-    "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} estrellas obtenidos",
     "surprise": "Sorpréndeme",
     "trainBot": "Entrena un bot",
-    "categoriesLabel": "Categorías de bots",
-    "allCategories": "Todo",
-    "strengthLabel": "Dificultad del bot",
-    "bands": {
-      "any": "Cualquier nivel",
-      "below": "Por debajo de mí",
-      "near": "Alrededor de mí",
-      "above": "Por encima de mí"
-    },
-    "search": "Buscar bots",
     "engineLevel": "motor · nivel {{level}}",
-    "kindPreview": "{{kind}} · vista previa",
     "kindDesignPreview": "{{kind}} · vista previa de diseño",
     "bestStars": "Mejor: {{count}} de 3 estrellas",
     "trainNewBot": "Entrena un nuevo bot.",
     "trainNewBotDetail": "De una partida tuya.",
-    "noMatch": "Ningún bot coincide. Limpia la búsqueda o amplía el rango de valoración.",
     "setupLabel": "Ajustes del bot y la partida.",
     "close": "Cerrar.",
     "trainingIntro": "De una partida tuya.",
@@ -243,11 +226,10 @@
     "trainingNotConnected": "Entrenamiento no conectado.",
     "playStockfishInstead": "Juega contra Stockfish en su lugar.",
     "styles": {
-      "aggression": "Agresividad",
+      "aggression": "Ataque",
       "accuracy": "Precisión",
       "endgame": "Final"
     },
-    "gameSetup": "Configuración de partida",
     "engineStrength": "Fuerza del motor",
     "level": "Nivel {{level}}",
     "playAs": "Juega como",
@@ -270,16 +252,27 @@
       "middlegame": "Medio juego",
       "endgame": "Final"
     },
-    "perPhaseNote": "El bot juega cada fase con el rating que elijas y nunca lo cambia por su cuenta."
+    "perPhaseNote": "El bot juega cada fase con el rating que elijas y nunca lo cambia por su cuenta.",
+    "strengths": "Puntos fuertes",
+    "everyone": "Todos",
+    "showAll": "Ver todos",
+    "showFewer": "Ver menos",
+    "help": {
+      "label": "La ayuda de Rooky",
+      "alone": "Por mi cuenta",
+      "aloneNote": "Ganar da 3 estrellas",
+      "rooky": "Con Rooky",
+      "rookyNote": "Pistas y deshacer",
+      "noStars": "Ganar con la ayuda de Rooky no da estrellas."
+    }
   },
   "legend": {
     "kind_one": "leyenda · {{games}} partida",
     "kind_other": "leyenda · {{games}} partidas",
-    "desc": "Abre con las jugadas que {{name}} jugó de verdad, elegidas de sus propias partidas según cuántas veces las jugó. Cuando la partida sale de las posiciones que alcanzó, Stockfish sigue a su máximo de {{elo}}.",
-    "descUnrated": "Abre con las jugadas que {{name}} jugó de verdad, elegidas de sus propias partidas según cuántas veces las jugó. Cuando la partida sale de las posiciones que alcanzó, Stockfish sigue a {{elo}}, porque en su época no había ratings.",
+    "desc": "Abre como {{name}}, con jugadas de sus propias partidas. Después sigue Stockfish a {{elo}}, su máximo.",
+    "descUnrated": "Abre como {{name}}, con jugadas de sus propias partidas. Después sigue Stockfish a {{elo}}. En esa época no había ratings.",
     "peak": "máximo {{elo}}",
     "preRating": "antes de los ratings",
-    "note": "Las primeras 20 jugadas de cada partida forman el libro. Después, Stockfish juega a {{elo}}.",
     "wins": "Ganó",
     "draws": "Empató",
     "losses": "Perdió",
@@ -415,27 +408,12 @@
       "spoken": "{{d}} días, {{h}} horas, {{m}} minutos"
     },
     "groups": {
-      "season": "Eventos de temporada",
       "country": "Países",
-      "theme": "Colecciones",
-      "core": "Siempre aquí"
+      "theme": "Colecciones"
     },
     "home": {
       "search": "Buscar bots",
-      "results_one": "{{count}} resultado para «{{query}}»",
-      "results_other": "{{count}} resultados para «{{query}}»",
-      "clear": "Borrar búsqueda",
       "noResults": "Todavía no hay nadie con ese nombre.",
-      "matches": "Buenos rivales para ti",
-      "exact": "Justo tu nivel",
-      "above": "{{count}} por encima de ti",
-      "below": "{{count}} por debajo de ti",
-      "world": "Por el mundo",
-      "neighbour": "{{name}} llegó aquí desde Venezuela",
-      "homeCrowd": "Los de casa",
-      "themes": "Colecciones",
-      "core": "Siempre aquí",
-      "tileCount": "{{count}} bots · {{won}} vencidos",
       "tileEmpty": {
         "legends": "Juega contra los grandes con sus propias partidas",
         "engines": "Del movedor aleatorio a Stockfish",
@@ -443,77 +421,34 @@
       },
       "more_one": "Ver {{count}} más",
       "more_other": "Ver {{count}} más",
-      "moreCountries": "Inicia sesión en torre.sh para jugar en más países"
+      "moreCountries": "Inicia sesión en torre.sh para jugar en más países",
+      "atLevel_one": "{{count}} de tu nivel",
+      "atLevel_other": "{{count}} de tu nivel"
     },
     "events": {
-      "live": "En curso",
-      "ended": "Terminó",
-      "inDays_one": "En {{count}} día",
-      "inDays_other": "En {{count}} días",
-      "characters_one": "{{count}} personaje",
-      "characters_other": "{{count}} personajes",
-      "keptOf": "Te quedaste con {{count}} de {{total}}",
-      "liveKicker": "Evento de temporada · en curso",
-      "soonKicker": "Evento de temporada · muy pronto",
-      "endedKicker": "Evento de temporada · terminado",
-      "blurbLive": "{{count}} personajes disfrazados, hasta el {{date}}. Vence a {{need}} para ganar el emblema.",
       "blurbSoon": "{{count}} personajes disfrazados, llegan el {{date}}.",
       "blurbEnded": "{{count}} personajes disfrazados. Los que venciste se quedan contigo todo el año.",
       "leavesIn": "Se van en",
       "arrivesIn": "Llegan en",
-      "progress": "{{count}} de {{need}} vencidos para el emblema · {{total}} para jugar",
-      "lockedUntil": "{{count}} personajes · bloqueados hasta que empiece",
-      "youKept": "Te quedaste con {{count}} de {{total}}",
       "returnsNote_one": "Vuelve en {{when}}. El que venciste sigue disponible todo el año.",
       "returnsNote_other": "Vuelve en {{when}}. Los {{count}} que venciste siguen disponibles todo el año.",
-      "play": "Jugar el evento",
-      "preview": "Echar un vistazo",
-      "seeAll": "Ver los {{count}}",
-      "liveMeta": "En curso · {{count}}/{{total}}",
-      "endedMeta": "Terminó · te quedaste con {{count}}",
-      "arrivesMonth": "Llega en {{when}}"
+      "arrivesMonth": "Llega en {{when}}",
+      "forCrest": "para el emblema"
     },
     "collection": {
-      "navLabel": "Colecciones",
       "allBots": "Todos los bots",
-      "pickerLabel": "Elige una colección",
-      "pickerSearch": "Busca una colección o un país",
-      "sortLabel": "Orden",
-      "sort": {
-        "easy": "Más fáciles primero",
-        "near": "Sugeridos",
-        "hard": "Más difíciles primero"
-      },
-      "hideBeaten": "Ocultar vencidos",
-      "count": "{{shown}} de {{total}} visibles",
-      "allBeaten": "Ya venciste a todos aquí. Desactiva «Ocultar vencidos» para volver a jugarles.",
-      "beatenMeta": "{{count}} / {{total}} vencidos",
       "beatenOf": "{{count}} de {{total}} vencidos",
-      "venezuelan": "Venezolano",
-      "kicker": {
-        "country": "Colección del país",
-        "theme": "Colección",
-        "core": "Siempre disponible"
-      },
       "blurb": {
-        "country": "{{count}} personajes de {{title}}.",
-        "theme": "{{count}} personajes con el mismo oficio.",
         "always": "Los de siempre, desde tu primera partida hasta la más difícil. Nunca rotan.",
         "legends": "Los grandes, con las aperturas que jugaron en sus propias partidas.",
         "engines": "Cálculo puro, del movedor aleatorio a Stockfish.",
         "yours": "Bots entrenados con tus propias partidas."
       },
-      "neighbourNote": "{{name}} creció en Venezuela y ahora vive en {{title}}.",
-      "from": "De {{from}}",
-      "neighbourMoved": "{{name}} salió de {{from}}, Venezuela, y está triunfando en {{to}}.",
       "movedFrom": "De {{from}}",
       "movedTo": "ahora en {{to}}",
       "move": "de {{from}} a {{to}}"
     },
     "panel": {
-      "yourLevel": "Tu nivel",
-      "vsYou": "{{diff}} frente a ti",
-      "wearing": "Disfrazado para {{title}}",
       "more": "Más opciones",
       "playedBy": "{{name}} disfrazado"
     },
@@ -562,7 +497,8 @@
       "win": "Un pasito más arriba",
       "draw": "Una partida pareja",
       "loss": "Un nuevo comienzo"
-    }
+    },
+    "basics": "¿Ya conoces las reglas básicas?"
   },
   "chess960": "Ajedrez960"
 }

@@ -10,7 +10,8 @@ import { PageTools, MoreMenu } from '../components/PageTools';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { BotDifficultyVote } from '../components/bots/BotDifficultyVote';
 import { Dialog } from '../components/Dialog';
-import { brandIcon, Mascot, Stars } from '../components/Reward';
+import { Glyph } from '../components/Glyph';
+import { Mascot, Stars } from '../components/Reward';
 import { botById, botPicture, engineFigure, inCostume, legendBots, mergeEngineBots, type Bot } from '../data/bots';
 import { useMasters } from '../hooks/useMasters';
 import { figureSrc } from '../lib/pieces';
@@ -30,6 +31,10 @@ import type { BoardState, BookHit, Color } from '../types';
 import { CoachRook } from '../components/CoachRook';
 import { moveSaid, PlayCoach, useCoachTurn } from '../components/PlayCoach';
 import { BotReport, DrawRule, reviewPoint, useBotReport } from '../components/BotReport';
+import { Climb } from '../components/Climb';
+import { PlayerFigure } from '../components/PlayerFace';
+import { useHostedAccount } from '../hooks/useHostedAccount';
+import { useWeekBefore } from '../lib/week';
 import { KeyMove, MoveTally, Versus } from '../components/ReviewSummary';
 import { storyLine, storyOf } from '../lib/commentary';
 import { whyItFails } from '../lib/whyItFails';
@@ -48,6 +53,7 @@ import { playPgn } from '../lib/playPgn';
 import { FLIP_ICON, PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
 import { useShare } from '../hooks/useShare';
 import { ShareButton } from '../components/ShareButton';
+import { ClockButton } from '../components/StartButton';
 import { PlayScene, ViewPicker, reaction } from '../components/immersive/PlayScene';
 import { TableContext, useTableVisit } from '../components/immersive/tableVisit';
 import { layer, people, playView, playViews, type PlayView } from '../components/immersive/views';
@@ -85,6 +91,7 @@ export function PlayPage() {
   const widePhone = useWidePhone();
   const preferredView = playView.use();
   const visit = useTableVisit(game);
+  const account = useHostedAccount();
   const [camera, setCamera] = useState<PlayView | null>(null);
   // A bot selected far down the lobby should still open on the entire board.
   useLayoutEffect(() => { document.scrollingElement?.scrollTo?.(0, 0); }, [location.key]);
@@ -155,6 +162,7 @@ export function PlayPage() {
   }, [atLive, moves]);
   const boardOver = !!(live && live.fen && atLive && live.result);
   const result = game?.resigned ? game.result : boardOver ? live!.result : null;
+  const week = useWeekBefore(!!game && !game.coached && !result);
   const traveller = visit.traveller ?? (!game || game.botId || game.masterId || game.engineId ? undefined : people.find(person => person.name === game.botName));
   // Rooky helps you against anyone, and speaks as the opponent only when he is.
   const assisting = !!game?.coached && !bot?.coach;
@@ -371,7 +379,7 @@ export function PlayPage() {
   const atTable = view === 'immersive' || phoneJourney;
   // On a phone the view menu takes the room of the name, which stands right below.
   const brief = atTable || (phone && playViews.length > 1);
-  const you = insights?.user || t('common:player');
+  const you = insights?.user || account?.name || t('common:player');
   const botName = opponentName;
   const pose = atLive ? reaction(busy && turn !== game.playerColor, game.moves.at(-1)?.san, turn !== game.playerColor, result) : 'sit';
   const portrait = traveller ? layer(traveller.prefix + 'sit')
@@ -381,7 +389,7 @@ export function PlayPage() {
   if (point && result && 'goal' in point) return <SecondChance moment={point} onBack={() => setPoint(null)} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
   const info = (color: Color) => color === game.playerColor
-    ? { name: phoneJourney ? (insights?.user || t('board:verdict.you')) : <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack') }
+    ? { name: phoneJourney ? (insights?.user || t('board:verdict.you')) : <>{you} <span className="you-badge">{t('game.youBadge')}</span></>, detail: color === 'white' ? t('game.youWhite') : t('game.youBlack'), you: true }
     : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })} · ${color === 'white' ? t('game.whitePieces') : t('game.blackPieces')}`, avatar: portrait };
 
   // In a phone game give the bot the floor when it has something to say.
@@ -464,7 +472,7 @@ export function PlayPage() {
         </button>
       ) : (
         <button type="button" className="button" id="resign" onClick={() => setConfirmResign(true)}>
-          <img src={brandIcon('resign')} alt="" width="14" height="14" /> {t('game.resign')}
+          <Glyph name="flag" size={18} /> {t('game.resign')}
         </button>
       )}
     </div>
@@ -499,6 +507,7 @@ export function PlayPage() {
       improved={improved} kept={kept} gains={gains} onRematch={rematch} onRetry={retryFrom} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')}
       share={savedId ? <ShareButton className="text-button" sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
         text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton> : undefined}
+      climb={game.coached || outcomeFor(result, game.playerColor) !== 'win' ? null : <Climb before={week} saved={!!savedId} />}
       review={review} />
   );
   return (
@@ -553,7 +562,7 @@ export function PlayPage() {
           <div className="coach-note"><div>
             <strong id="note-title">{t('game.engineUnavailable')}</strong>
             <p id="note-body">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
-              <button type="button" className="text-button icon-text" onClick={() => setEngineError(false)}><img src="art/ui3d/retry.webp" alt="" width="18" height="18" />{t('game.retry')}</button></p>
+              <button type="button" className="text-button icon-text" onClick={() => setEngineError(false)}><Glyph name="again" size={18} />{t('game.retry')}</button></p>
           </div></div>
         ) : undefined} />
       {!beside && card}
@@ -579,7 +588,9 @@ const ENDED = { win: 'won', draw: 'drew', loss: 'lost' } as const;
 
 /** How the game went: both players' strength first, then the stars, the story and the moves worth
  *  another look. The details stay folded, and the ways on are always in reach at the bottom. */
-function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot, botName, picture, finalBoard, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, onReview, rival, unlocked }: {
+function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot, botName, picture, finalBoard, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, climb, onReview, rival, unlocked }: {
+  /** Their row climbing this week's list, after a win. */
+  climb: ReactNode;
   onReview: (point: ReviewPoint | Moment) => void; rival: string | null; unlocked: RivalMode | null;
   /** In the panel beside the board, which stays in view, instead of over the page. */
   beside: boolean;
@@ -615,13 +626,15 @@ function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot,
     <Dialog id="result-dialog" open={open} onClose={onClose} modal={!beside}>
       <div className="result-card" tabIndex={-1} data-outcome={outcome} data-story-boss={isBoss || undefined}>
         <header className={`result-band result-${ENDED[outcome]}`}>
-          <img className="result-figure" alt="" width="64" height="64" src={outcome === 'draw' ? 'art/badges/endgame-color.webp'
-            : figureSrc(game.playerColor, outcome === 'win' ? 'winner' : game.resigned ? 'resigned' : 'king')} />
+          <PlayerFigure className="result-figure" mood={outcome === 'win' ? 'yes' : outcome === 'loss' ? 'oh' : undefined}>
+            <img className="result-figure" alt="" width="64" height="64" src={outcome === 'draw' ? 'art/badges/endgame-color.webp'
+              : figureSrc(game.playerColor, outcome === 'win' ? 'winner' : game.resigned ? 'resigned' : 'king')} />
+          </PlayerFigure>
           <div>
             <h2>{title}</h2>
             {termination && <p>{t(`arena:endings.${termination.replace(/ /g, '_')}`)}{termination === 'checkmate' && lastMove && ` · ${sanText(lastMove.san)}`}</p>}
           </div>
-          <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}>×</button>
+          <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}><Glyph name="cross" size={22} /></button>
         </header>
         <div className="result-body">
           {report !== null && <Versus waiting={checking} sides={[
@@ -637,6 +650,7 @@ function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot,
               ))}
             </ul>
           </div>}
+          {climb}
           {outcome === 'draw' && termination && <DrawRule termination={termination} onNavigate={onClose} />}
           <div className="result-news">
             {rival && <Rivalry id={rival} brief />}
@@ -655,9 +669,9 @@ function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot,
             detail={t('result.moveGrade', { move: point.fen.split(' ')[5], grade: t(`games:game.gradeTable.${point.class}`) })} />}
           {gains.length > 0 && (
             <div className="result-awards" aria-label={t('result.awardsLabel')}>
-              <p className="result-awards-title"><img src="art/ui3d/reward.webp" alt="" width="26" height="26" />{t('result.newAwards')}</p>
+              <p className="result-awards-title"><img src="art/nav/awards.webp" alt="" width="26" height="26" />{t('result.newAwards')}</p>
               {gains.map(gain => (
-                <Link key={gain.id} to="/awards" className={`result-award tier-${gain.tier}`} onClick={onClose}>
+                <Link key={gain.id} to={`/awards/${gain.id}`} className={`result-award tier-${gain.tier}`} onClick={onClose}>
                   <img src={badgeImage(gain.id, gain.tier)} alt="" width="44" height="44" />
                   {gain.tier === 'unlocked' && <img className="result-award-unlocked" src="art/ui3d/unlocked.webp" alt="" width="20" height="20" />}
                   <span><strong>{gain.title}</strong><small>{gain.tier === 'unlocked' ? t('result.awardUnlocked') : t('result.tierReached', { tier: TIER_NAMES[gain.tier] })}</small></span>
@@ -680,7 +694,7 @@ function ResultDialog({ open, beside, askDifficulty, onClose, game, result, bot,
         <footer className="result-actions">
           {isBoss && <Link className="button primary result-story" to="/story" onClick={onClose}>{story('page.return')}</Link>}
           {review && <Link className={isBoss ? 'button' : 'button primary'} {...review} onClick={onClose}>{t('result.review')}</Link>}
-          <button type="button" className={isBoss || review ? 'button' : 'button primary'} onClick={onRematch}>{t('result.rematch')}</button>
+          <ClockButton cream={isBoss} onClick={onRematch}>{t('result.rematch')}</ClockButton>
           <button type="button" className="button" onClick={onLobby}>{t('result.anotherOpponent')}</button>
         </footer>
       </div>

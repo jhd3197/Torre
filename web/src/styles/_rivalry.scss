@@ -175,3 +175,17 @@
   40% { opacity: 1; }
   to { opacity: 0; transform: scale(1.45) rotate(12deg); }
 }
+
+// Under the choice of the match's style: what it does, and why the others are still closed.
+.bot-option-note {
+  margin: 0;
+  color: $lobby-muted;
+  font-size: $fs-md;
+  font-weight: 650;
+  line-height: 1.4;
+  a.text-button {
+    color: $forest;
+    font-size: inherit;
+    font-weight: 850;
+  }
+}

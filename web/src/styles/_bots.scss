@@ -1,0 +1,67 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+/* What the bots' pages share with the rest of Torre: the switch between a few choices, a country's flag,
+   a progress bar and a small button. The lobby itself is in _play-lobby.scss. */
+
+.bots-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: $lobby-track;
+  button {
+    flex: 1;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 9px;
+    color: $sage-700;
+    font: 800 #{$fs-md}/1.35 $font-sans;
+    white-space: nowrap;
+    cursor: pointer;
+    @include focus-ring;
+  }
+}
+.bots-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1.5px solid $lobby-line-strong;
+  border-radius: 12px;
+  background: $white;
+  color: $lobby-ink;
+  font: 800 #{$fs-base}/1.35 $font-sans;
+  cursor: pointer;
+}
+.bots-button:hover {
+  background: $sage-50;
+}
+.flag {
+  flex: none;
+  width: 15px;
+  height: 10px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba($black, 0.12);
+}
+.meter {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: $lobby-track;
+  overflow: hidden;
+  i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $lobby-green;
+  }
+}
+.bots-empty {
+  color: $lobby-muted;
+  font-size: $fs-lg;
+}

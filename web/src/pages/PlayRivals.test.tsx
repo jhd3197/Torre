@@ -8,13 +8,14 @@ test('existing stars unlock character challenges without blocking Classic or Ada
   const server = fakeServer();
   recordStars('granny-rose', 1);
   renderAt('/play/bots/always?bot=granny-rose');
-  const select = await screen.findByLabelText('Match style');
+  fireEvent.click(await screen.findByRole('button', { name: 'More options' }));
+  const select = screen.getByLabelText('Match style');
   expect(select).toHaveValue('classic');
   expect(within(select).getByText('Adaptive')).toBeEnabled();
   expect(within(select).getByText(/All-out attack/)).toBeDisabled();
   fireEvent.change(select, { target: { value: 'fortress' } });
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(server.calls.find(call => call.path === 'api/engine')?.body).toMatchObject({
     play: true, style: { quirk: 'fortress', chance: 0.85 }, elo: 2600,
   }));

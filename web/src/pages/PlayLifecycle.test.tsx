@@ -15,10 +15,10 @@ test('desktop suggestion counts at Start, then the first human move and response
   const { count, server, events } = hostedGame();
   server.on('api/engine', body => ({ best: (body?.moves as string[]).length ? 'g1f3' : 'e2e4' }));
   const { router } = renderAt('/play/bots');
-  fireEvent.click(await screen.findByText('Try Toby Bright'));
+  await screen.findByRole('heading', { name: 'Toby Bright' });
   fireEvent.click(await screen.findByText('Black', { selector: 'button' }));
   expect(events()).toEqual([]);
-  fireEvent.click(screen.getByText('Start game', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
   await waitFor(() => expect(loadPlay()?.moves).toHaveLength(1));
   expect(count.mock.calls).toEqual([['started', 'bot-under500', 0], ['suggested', 'bot-under500', 0]]);
   await playMove('Black pawn on e7', 'Empty e5');
@@ -37,7 +37,7 @@ test('phone coach counts requested help and undo once, excluding automatic reads
   server.on('api/engine', () => ({ best: 'e7e5' }));
   renderAt('/play/bots');
   fireEvent.click(await screen.findByText('Practice with hints'));
-  fireEvent.click(await screen.findByText('Start game', { selector: 'button' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Start game' }));
   await screen.findByText(/Hi, I am Rooky/);
   expect(count.mock.calls).toEqual([['started', 'bot-coach', 0], ['suggested', 'bot-coach', 0]]);
   // On a phone the hint and the threat are in the action bar, beside Undo.
@@ -100,7 +100,7 @@ test('a reopened, rewarded result emits no new lifecycle counts', async () => {
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }], playerColor: 'white', level: 4,
     result: '0-1', resigned: true, rewarded: true, gameId: 'already-saved' });
   renderAt('/play');
-  await screen.findByText('Rematch', { selector: 'button' });
+  await screen.findByRole('button', { name: 'Rematch' });
   expect(events()).toEqual([]);
 });
 

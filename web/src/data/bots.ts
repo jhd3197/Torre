@@ -352,8 +352,22 @@ export function engineFigure(engineId: string, modelId?: string | null): string 
     ?? robotFor(`engine-${engineId}`);
 }
 
-/** The same provider robot from the picker through the match and replay. */
-export const aiFigure = (model: string) => engineFigure(`ai-${model.split('/')[0]}`);
+/** The families of language models: their robot, and who made them. Whoever serves a model, its family stays the same. */
+const MODEL_FAMILIES: [RegExp, number, string][] = [
+  [/gpt/, 3, 'OpenAI'], [/claude/, 5, 'Anthropic'], [/deepseek/, 4, 'DeepSeek'], [/llama/, 8, 'Meta'], [/mistral|mixtral/, 2, 'Mistral AI'],
+  [/gemma|gemini/, 6, 'Google'], [/qwen/, 7, 'Alibaba'], [/magistral/, 1, 'Mistral AI'], [/grok/, 1, 'xAI'],
+];
+const familyOf = (model: string) => MODEL_FAMILIES.find(([family]) => family.test(model.slice(model.indexOf('/') + 1).toLowerCase()));
+
+/** The same robot for a model from the picker through the match and replay. */
+export function aiFigure(model: string): string {
+  const family = familyOf(model);
+  return family ? `art/robots/robot-${family[1]}.webp` : engineFigure(`ai-${model.split('/')[0]}`);
+}
+/** Who made a language model: "OpenAI" for "openai/gpt-6-astra". */
+export const modelMaker = (model: string): string | null => familyOf(model)?.[2] ?? null;
+/** The figure of a player in a recorded match. */
+export const showFigure = (player: { model?: string; engine?: string }) => (player.model ? aiFigure(player.model) : engineFigure(player.engine ?? 'stockfish'));
 
 /** A master uses an engine after the opening. Never substitute that engine's face for the master. */
 export function arenaFigure(player: ArenaPlayer): string | undefined {

@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { playView } from '../components/immersive/views';
 import { PHONE_QUERY } from '../hooks/usePhone';
 import { loadPlay, savePlay } from '../lib/storage';
-import { fakeServer, renderAt, START } from '../test/harness';
+import { botCell, fakeServer, renderAt, START } from '../test/harness';
 
 beforeEach(() => {
   playView.set('classic');
@@ -15,12 +15,13 @@ test('a travel companion only starts a coached practice game when requested', as
   const server = fakeServer();
   server.on('api/coach/hint', () => ({ best: null, threat: null }));
   const { location } = renderAt('/play/bots/engines');
-  fireEvent.click((await screen.findByText('Stockfish 18', { selector: '.bot-card strong' })).closest('button')!);
+  fireEvent.click(await botCell('Stockfish 18'));
+  fireEvent.click(screen.getByRole('button', { name: 'More options' }));
   fireEvent.change(screen.getByLabelText('Table companion'), { target: { value: 'Luisito' } });
-  const coach = screen.getByLabelText('Practice with Rooky · no stars');
+  const coach = screen.getByLabelText(/With Rooky/);
   expect(coach).not.toBeChecked();
   fireEvent.click(coach);
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ botName: 'Luisito', level: 1, coached: true, practice: true });
   expect(loadPlay()?.botId).toBeUndefined();
