@@ -715,6 +715,31 @@ $themes: (
     bottom: 118px;
   }
 }
+// Half of an upright tablet: the clock needs the whole row, and words would lie over the face.
+@container lobby-side (max-width: 460px) {
+  .bot-go:has(.start-clock) {
+    grid-template-columns: minmax(0, 1fr);
+    .start-button {
+      --u: 0.8px;
+    }
+  }
+  .bot-panel > .bot-match {
+    position: relative;
+  }
+  .bot-go .bot-tune {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 48px;
+    min-height: 48px;
+    background: $paper;
+  }
+  .bot-panel > .bot-reason,
+  .bot-panel > .bot-hello,
+  .bot-who .bot-reason {
+    display: none;
+  }
+}
 @container lobby-side (max-height: 640px) {
   .bot-panel > .bot-reason,
   .bot-panel > .bot-hello,
