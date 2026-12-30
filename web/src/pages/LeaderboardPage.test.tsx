@@ -203,20 +203,24 @@ test('the standalone lobby has no leaderboard shortcut', async () => {
   expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
 });
 
-test('the hosted sidebar opens a separate ranking page, with no extra button in Play', async () => {
-  leaderboard();
-  const { location } = renderAt('/play/bots');
-  await screen.findByRole('heading', { level: 1 });
-  const link = await screen.findByRole('link', { name: 'Leaderboard' });
-  expect(link.closest('.rail-nav')).toBeInTheDocument();
-  expect(link.previousElementSibling).toHaveAttribute('href', '/play/bots');
-  expect(link.nextElementSibling).toHaveAttribute('href', '/puzzles');
-  fireEvent.click(link);
-  await screen.findByRole('heading', { name: 'Leaderboard' });
-  expect(location().pathname).toBe('/leaderboard');
-  expect(link).toHaveClass('active');
-  expect(link.previousElementSibling).not.toHaveClass('active');
-  expect(screen.queryByRole('link', { name: /Play a bot/ })).toBeNull();
+test('the menu of the site opens the ranking as a page of its own', async () => {
+  const host = document.createElement('meta');
+  host.name = 'activity-links';
+  host.dataset.menu = JSON.stringify({
+    items: [{ key: 'leaderboard', to: '/leaderboard', icon: '/icons/nav-leaderboard.svg', labels: { en: 'Leaderboard' } }],
+    order: [['home'], ['play'], ['leaderboard']],
+  });
+  document.head.append(host);
+  try {
+    leaderboard();
+    const { location } = renderAt('/play/bots');
+    const link = await screen.findByRole('link', { name: 'Leaderboard' });
+    fireEvent.click(link);
+    await waitFor(() => expect(location().pathname).toBe('/leaderboard'));
+    expect(link).toHaveClass('active');
+    expect(screen.getByRole('link', { name: 'Play' })).not.toHaveClass('active');
+    expect(screen.queryByRole('link', { name: /Play a bot/ })).toBeNull();
+  } finally { host.remove(); }
 });
 
 test('old bookmarks preserve the selected ranking at the new address', async () => {

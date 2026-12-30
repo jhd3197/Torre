@@ -87,49 +87,51 @@ function LegacyLeaderboard() {
   return <Navigate to={{ pathname: '/leaderboard', search, hash }} replace />;
 }
 
-const handle = (title: string, actions: RouteHandle['actions'] = []): RouteHandle => ({ title, actions });
-// Pages whose own hero or header already names them: no shared top bar.
-const bare = (title: string): RouteHandle => ({ title, topbar: false });
+const handle = (title: string): RouteHandle => ({ title });
+// Pages that show their name themselves.
+const named = (title: string): RouteHandle => ({ title, heading: true });
 // Board screens with a phone header of their own. A game or a review also gives the tab bar's room to its controls.
-const phoneBoard = (base: RouteHandle, tabbar = true): RouteHandle => ({ ...base, phone: { topbar: false, tabbar } });
+const phoneBoard = (base: RouteHandle, tabbar = true): RouteHandle => ({ ...base, phone: { heading: true, back: false, tabbar } });
+// Pages whose phone version brings its own header.
+const phoneHead = (base: RouteHandle): RouteHandle => ({ ...base, phone: { heading: true, back: false } });
 // A lesson in progress keeps the whole phone screen: no tab bar to tap away by accident.
 const noTabbar = (base: RouteHandle): RouteHandle => ({ ...base, phone: { tabbar: false } });
 
 export const routes: RouteObject[] = [{
   element: <Layout />,
   children: [
-    { index: true, element: <HomeEntry />, handle: bare('Home') },
-    { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
-    { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
-    { path: 'leaderboard', element: <LeaderboardPage />, handle: bare('Leaderboard') },
+    { index: true, element: <HomeEntry />, handle: named('Home') },
+    { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play'), false) },
+    { path: 'play/bots', element: <BotsHomePage />, handle: phoneHead(named('Bots')) },
+    { path: 'leaderboard', element: <LeaderboardPage />, handle: named('Leaderboard') },
     { path: 'play/leaderboard', element: <LegacyLeaderboard /> },
-    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
-    { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
-    { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },
-    { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(handle('Games', ['import']), false) },
+    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(named('Chess960'), false) },
+    { path: 'play/bots/:id', element: <BotCollectionPage />, handle: phoneHead(named('Bots')) },
+    { path: 'games', element: <GamesIndex />, handle: handle('Games') },
+    { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(named('Games'), false) },
     { path: 'import', element: <ImportPage />, handle: handle('Import') },
     { path: 'train', element: <TrainPage />, handle: handle('Train') },
     { path: 'openings', element: <OpeningsPage />, handle: handle('Openings') },
     { path: 'endgames/:id?', element: <EndgamesPage />, handle: handle('Endgames') },
     { path: 'train/mistakes/:id', element: <MistakesPage />, handle: handle('Train') },
     { path: 'train/guess/:master?/:game?', element: <GuessMovePage />, handle: handle('Train') },
-    { path: 'puzzles', element: <PuzzlesPage />, handle: bare('Puzzles') },
+    { path: 'puzzles', element: <PuzzlesPage />, handle: named('Puzzles') },
     { path: 'puzzles/:theme/:id?', element: <PuzzlesPage />, handle: handle('Puzzles') },
-    { path: 'arena', element: <ArenaPage />, handle: bare('Arena') },
-    { path: 'arena/:match/:game', element: <ArenaReplayPage />, handle: phoneBoard(bare('Arena'), false) },
+    { path: 'arena', element: <ArenaPage />, handle: named('Arena') },
+    { path: 'arena/:match/:game', element: <ArenaReplayPage />, handle: phoneBoard(handle('Arena'), false) },
     // The Engine Lab became the Engines section of Settings; the Arena moved to /arena.
     { path: 'engines', element: <Navigate to="/settings/engines" replace /> },
     { path: 'engines/arena', element: <Navigate to="/arena" replace /> },
-    { path: 'story', element: <StoryPage />, handle: bare('Story') },
-    { path: 'profile', element: <ProfilePage />, handle: bare('Profile') },
+    { path: 'story', element: <StoryPage />, handle: named('Story') },
+    { path: 'profile', element: <ProfilePage />, handle: named('Profile') },
     // The gate keeps story lessons at their /lessons URLs but swaps in focus mode.
     { path: 'lessons', element: <LessonFocusGate />, handle: handle('Lessons') },
     { path: 'lessons/:slug/:step?', element: <LessonFocusGate />, handle: noTabbar(handle('Lessons')) },
     { path: 'awards', element: <AwardsPage />, handle: handle('Awards') },
-    { path: 'settings/:section?', element: <SettingsPage />, handle: bare('Settings') },
-    { path: 'coach', element: <CoachPage />, handle: bare('Coach') },
-    { path: 'coach/progress/:section?', element: <CoachPage mode="progress" />, handle: bare('Coach') },
-    { path: 'coach/learn', element: <CoachPage mode="learn" />, handle: bare('Coach') },
+    { path: 'settings/:section?', element: <SettingsPage />, handle: phoneHead(named('Settings')) },
+    { path: 'coach', element: <CoachPage />, handle: named('Coach') },
+    { path: 'coach/progress/:section?', element: <CoachPage mode="progress" />, handle: named('Coach') },
+    { path: 'coach/learn', element: <CoachPage mode="learn" />, handle: named('Coach') },
     { path: 'insights/:section?', element: <InsightsPage />, handle: handle('Insights') },
     { path: '*', element: <Navigate to="/" replace /> },
   ],

@@ -27,12 +27,6 @@ $gutter: 14px;
   &[data-tabbar="true"] #toast {
     bottom: calc(#{$tabbar-h} + 18px + env(safe-area-inset-bottom));
   }
-  .topbar {
-    height: auto;
-    min-height: 60px;
-    padding: 8px 0;
-    border-bottom: 0;
-  }
 }
 
 // --- shared bits ---

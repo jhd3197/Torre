@@ -326,7 +326,7 @@ describe('Puzzles', () => {
     const server = serve();
     const { location } = renderAt('/puzzles/weak');
     await waitFor(() => expect(location().pathname).toBe('/puzzles/weak/zzz99'));
-    expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.weak);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Puzzles: Weak spots');
     expect(server.calls.some(c => c.path === 'api/puzzles/next?theme=weak')).toBe(true);
   });
 
@@ -336,7 +336,7 @@ describe('Puzzles', () => {
     server.on('api/puzzles/run', body => ({ mode: 'streak', score: body?.score, best: 7, new_best: false, played: 4 }));
     renderAt('/puzzles/streak');
     expect(await screen.findByText(/one wrong move ends the run/)).toBeInTheDocument();
-    expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.streak);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Puzzles: Puzzle Streak');
     expect(screen.queryByRole('button', { name: 'Hint' })).not.toBeInTheDocument();
     await shows('White pawn on e4');
     await move('e7', 'e5');
@@ -359,7 +359,7 @@ describe('Puzzles', () => {
     server.on(/^api\/puzzles\/next/, (_, path) => ({ id: path.includes('index=0') ? 'abc12' : 'zzz99' }));
     server.on('api/puzzles/run', body => ({ mode: 'storm', score: body?.score, best: 0, new_best: false, played: 1 }));
     renderAt('/puzzles/storm');
-    await waitFor(() => expect(document.querySelector('#page-title img')).toHaveAttribute('src', PUZZLE_ART.storm));
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Puzzles: Puzzle Storm'));
     expect(await screen.findByText(/^[23]:\d\d$/, { selector: '#puzzle-run-clock' })).toBeInTheDocument();
     await shows('White pawn on e4');
     await move('d7', 'd5');
@@ -477,10 +477,17 @@ test('the optional spaced retry links to the saved position and leaves Next avai
   expect(screen.getByRole('button', { name: 'Next puzzle' })).toBeEnabled();
 });
 
-test('home opens a due position directly once today’s puzzles are done', async () => {
+test('home says how many new puzzles wait today, how far you are, and nothing once they are done', async () => {
   const server = serve();
-  server.on('api/puzzles', () => catalog({ review_id: 'abc12', today: { done: 8, total: 8, set: 1 } }));
-  renderAt('/');
-  expect(await screen.findByRole('link', { name: /One position from your practice/ })).toHaveAttribute('href', '/puzzles/missed/abc12');
-  expect(screen.queryByRole('link', { name: /Today’s puzzles/ })).toBeNull();
+  const door = (today: { done: number; total: number; set: number }) => { server.on('api/puzzles', () => catalog({ rated: 2, rating: 1489, today })); return renderAt('/'); };
+  const fresh = door({ done: 0, total: 8, set: 1 });
+  expect(await screen.findByRole('link', { name: /^Puzzles\s*8 new puzzles today$/ })).toHaveAttribute('href', '/puzzles');
+  fresh.unmount();
+  localStorage.clear();
+  const begun = door({ done: 3, total: 8, set: 1 });
+  expect(await screen.findByRole('link', { name: /^Puzzles\s*3 of 8 done$/ })).toBeInTheDocument();
+  begun.unmount();
+  localStorage.clear();
+  door({ done: 8, total: 8, set: 1 });
+  expect(await screen.findByRole('link', { name: /^Puzzles\s*.*1489/ })).toBeInTheDocument();
 });

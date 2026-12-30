@@ -42,6 +42,18 @@ $board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .aren
 .shell main > :is(#{$content-pages}):has(#{$board-layouts}) {
   max-width: none;
 }
+// The way back starts where the page's content starts.
+.shell main > .page-bar {
+  width: 100%;
+  max-width: var(--page-content);
+  margin-inline: auto;
+}
+.shell main:has(#{$board-layouts}) > .page-bar {
+  max-width: none;
+}
+.shell main:has(> .page-bar > .page-back) {
+  --page-top: 14px;
+}
 .shell
   main
   > :is(
@@ -49,6 +61,7 @@ $board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .aren
     .train,
     .lessons,
     .insights,
+    .library-section,
     .profile-page,
     .coach-hub,
     .awards,
@@ -114,7 +127,7 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
     height: var(--app-vh);
     padding-block: 0 10px;
 
-    > .topbar, > .workspace {
+    > .page-bar, > .workspace {
       width: var(--review-width);
       margin-inline: auto;
       flex: none;

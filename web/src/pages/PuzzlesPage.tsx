@@ -342,7 +342,7 @@ function PuzzleStream({ theme, id }: { theme: string; id?: string }) {
   }, [id, loads]);
 
   const title = themeTitle(t, catalog, theme);
-  usePageTitle({ title, art: PUZZLE_ART[theme] });
+  usePageTitle({ title });
   let body;
   if (error) body = <p className="puzzles-empty" role="alert">{error.said} <button type="button" className="text-button" onClick={error.again}>{t('overview.tryAgain')}</button></p>;
   else if (empty) {
@@ -386,7 +386,7 @@ function PuzzleRun({ mode }: { mode: PuzzleRunMode }) {
   const points = useRef(0);
   const ended = useRef(false);
   const deadline = useRef(0);
-  usePageTitle({ title: t(`titles.${mode}`), art: PUZZLE_ART[mode] });
+  usePageTitle({ title: t(`titles.${mode}`) });
 
   const finish = useCallback(async (tried?: string, answer?: string) => {
     if (ended.current) return;

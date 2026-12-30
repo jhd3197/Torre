@@ -36,7 +36,9 @@
   "puzzles": {
    "title": "Aufgaben",
    "rating": "Wertung {{rating}}",
-   "text": "Taktikaufgaben auf deinem Niveau gegen die Uhr."
+   "text": "Taktikaufgaben auf deinem Niveau gegen die Uhr.",
+   "new_one": "{{count}} neue Aufgabe heute",
+   "new_other": "{{count}} neue Aufgaben heute"
   },
   "review": {
    "title": "Lerne aus deinen Fehlern",

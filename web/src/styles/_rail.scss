@@ -1,10 +1,9 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-/* App-shell rail: collapsible left navigation (212px open, 60px folded, a
-   slide-over drawer below 920px). The aside is `.rail-shell`, so the old
-   `.rail` rules in the minified studio.css no longer match — this file owns
-   the rail, the main-column offset, the workspace menu and the tooltip. */
+/* The menu: a rail on the left (212px open, 60px folded, a drawer below 920px), the way back at the top
+   of a page, Help, and the small label beside a folded icon. The site's own pages load this file and
+   _tabs.scss alone, so everything the menu needs is here. */
 
 :root {
   --rail-bg: #{$rail-bg};
@@ -212,6 +211,81 @@
   color: var(--rail-ink);
 }
 
+/* A section and its pages. The pages show while you are in the section, on one darker ground with it. */
+.rail-group {
+  flex: none;
+  display: grid;
+  border-radius: 13px;
+}
+.rail-group:has(> .rail-pages) {
+  background: rgba($black, 0.17);
+}
+.rail-item.within {
+  color: var(--rail-ink);
+  font-weight: 850;
+}
+.rail-pages {
+  display: grid;
+  gap: 1px;
+  padding: 1px 4px 5px;
+}
+.rail-page {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 9px 5px 36px;
+  border-radius: 9px;
+  color: var(--rail-muted);
+  font-size: $fs-sm;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  scroll-margin-block: 6px;
+}
+.rail-page:hover {
+  background: var(--rail-hover);
+  color: var(--rail-ink);
+}
+.rail-page.active,
+.rail-page.active:hover {
+  background: var(--rail-active);
+  color: var(--rail-edge);
+  font-weight: 850;
+}
+
+/* Folded, the same pages wait in a panel beside the icon. Its top comes from Navigation. */
+.rail-fly {
+  position: fixed;
+  left: calc(var(--rail-w-folded) + 4px);
+  z-index: 60;
+  display: grid;
+  gap: 1px;
+  min-width: 176px;
+  padding: 8px;
+  border: 1px solid var(--rail-hover);
+  border-radius: 14px;
+  background: var(--rail-bg);
+  box-shadow: 0 14px 34px rgba($sage-900, 0.3);
+  cursor: auto;
+
+  // The pointer crosses the gap between the icon and the panel without closing it.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 -18px;
+  }
+  .rail-page {
+    min-height: 38px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+}
+.rail-fly-title {
+  color: var(--rail-ink);
+  font-size: $fs-md;
+  font-weight: 850;
+}
+
 /* The nav glyphs are transparent PNG masks, so they tint with currentColor. */
 .rail-icon {
   width: 20px;
@@ -238,6 +312,13 @@
 .rail-item:active {
   transform: translateY(1px);
 }
+.rail-help {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+}
 
 @include motion-ok {
   .rail-item {
@@ -249,6 +330,7 @@
 }
 
 .rail-item:focus-visible,
+.rail-page:focus-visible,
 .rail-brand:focus-visible,
 .rail-head-btn:focus-visible,
 .rail-logo-toggle:focus-visible,
@@ -259,6 +341,7 @@
 }
 
 .rail-item.active:focus-visible,
+.rail-page.active:focus-visible,
 .rail-menu-item:focus-visible {
   outline-color: var(--rail-edge);
   outline-offset: -4px;
@@ -306,6 +389,7 @@
 .rail-foot {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .rail-pop {
@@ -511,12 +595,156 @@
   }
 }
 
-// On phones the menu bar already draws the line under the top of the page,
-// so the page's own top bar doesn't add a second one.
-@include down(md) {
-  .rail-menubar + .topbar {
-    border-bottom: 0;
+/* --- the line at the top of a page: the way back, and the page's own tools --- */
+.page-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+
+  &:not(:has(> .page-back)):has(> .page-tools:empty) {
+    display: none;
   }
+}
+.page-tools {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.page-back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid $sage-200;
+  border-radius: 50%;
+  background: $white;
+  color: $lobby-ink;
+  @include press(2px, $sage-200);
+  @include focus-ring;
+
+  &:hover {
+    background: $sage-50;
+  }
+}
+// A phone keeps the way back in reach while the page scrolls under it.
+.shell[data-rail="tabs"] .page-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  padding-top: 8px;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+  > .page-tools:empty {
+    display: none;
+  }
+}
+
+/* --- Help --- */
+#help-dialog {
+  width: min(560px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: clamp(18px, 4vw, 30px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: $font-sans;
+
+  &::backdrop {
+    background: rgba($sage-900, 0.56);
+  }
+  .dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  h2 {
+    margin: 0;
+    font: 850 #{$fs-3xl}/1.2 $font-sans;
+    letter-spacing: -0.02em;
+  }
+  .icon-button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: $sage-100;
+    box-shadow: none;
+    color: inherit;
+    font-size: $fs-3xl;
+    line-height: 1;
+    cursor: pointer;
+    @include focus-ring;
+  }
+  .controls-list {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 13px 20px;
+    margin: 20px 0 0;
+    font-size: $fs-md;
+    line-height: 1.45;
+  }
+  dt {
+    font-weight: 800;
+  }
+  dd {
+    margin: 0;
+    color: $sage-700;
+  }
+  .help-write {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    font-size: $fs-base;
+    font-weight: 700;
+  }
+  .help-write a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 13px;
+    background: $lobby-button;
+    color: $white;
+    font-weight: 850;
+    text-decoration: none;
+    @include press(3px, $forest);
+    @include focus-ring;
+  }
+  @include down(sm) {
+    .controls-list {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    dd {
+      margin-bottom: 12px;
+    }
+  }
+}
+
+@include down(md) {
   .story {
     padding-top: 14px;
   }

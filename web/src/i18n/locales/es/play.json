@@ -215,7 +215,6 @@
     "label": "Elige un bot de ajedrez",
     "title": "Bots",
     "rosterCount": "{{total}} bots · {{shown}} mostrados · {{stars}} estrellas obtenidos",
-    "backToGame": "Volver al juego",
     "surprise": "Sorpréndeme",
     "trainBot": "Entrena un bot",
     "categoriesLabel": "Categorías de bots",

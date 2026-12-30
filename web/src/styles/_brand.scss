@@ -434,30 +434,11 @@
 }
 
 /* Topic art */
-#page-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 .page-art {
   width: 40px;
   height: 40px;
   object-fit: contain;
   filter: drop-shadow(0 3px 5px rgba($black, 0.13));
-}
-/* A page about one item reads "Section / Item"; the section is the link back. */
-.page-crumb {
-  color: $sage-500;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.page-crumb:hover {
-  color: var(--green);
-}
-.page-crumb-sep {
-  color: $sage-300;
-  font-weight: 400;
 }
 .dialog-heading h2 {
   display: flex;
@@ -785,10 +766,6 @@
 .with-mascot .mascot {
   flex: none;
 }
-#show-help img {
-  display: block;
-  object-fit: contain;
-}
 
 /* Opening illustrations */
 .opening-art {
@@ -823,9 +800,6 @@
   .move-verdict .verdict-coach {
     animation: none;
   }
-}
-#page-title > span {
-  color: inherit;
 }
 
 /* Voice packs: one row per language pack (Settings and the welcome screen). */

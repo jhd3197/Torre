@@ -36,7 +36,9 @@
     "puzzles": {
       "title": "Puzzles",
       "rating": "Rating {{rating}}",
-      "text": "Tactics against the clock of your own rating."
+      "text": "Tactics against the clock of your own rating.",
+      "new_one": "{{count}} new puzzle today",
+      "new_other": "{{count}} new puzzles today"
     },
     "review": {
       "title": "Fix your mistakes",

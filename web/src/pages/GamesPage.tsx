@@ -6,7 +6,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { FLIP_ICON } from '../components/workspace/PhoneParts';
-import { MoreMenu, TopbarSlot } from '../components/TopbarSlot';
+import { MoreMenu, PageTools } from '../components/PageTools';
 import { GameLibrary } from '../components/GameLibrary';
 import { LibraryTools } from '../components/LibraryTools';
 import { AnalysisBanner } from '../components/AnalysisBanner';
@@ -182,7 +182,6 @@ export function GamePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const returnTo = location.state?.returnTo || '/games';
-  const returningToStats = returnTo.startsWith('/coach') || returnTo.startsWith('/insights');
   const toast = useToast();
   const { game, error, fetchGame } = useGame(id);
   const [flipped, setFlipped] = useState<boolean | null>(null);
@@ -389,23 +388,19 @@ export function GamePage() {
 
   return (
     <>
-      {/* The top bar carries this page's controls: back to the games, flip, copy, and the rest under More. */}
-      <TopbarSlot slot="lead">
-        <Link className="board-back" id="all-games" to={returnTo} state={location.state?.library}>{t(returnTo === '/play' ? 'play:lobby.backToGame'
-          : returnTo.startsWith('/play/bots') ? 'play:lobby.title' : returningToStats ? 'game.backStats' : 'game.allGames')}</Link>
-        {!phone && <div className="review-head">
+      {/* The line at the top names the game and carries its controls: flip, copy, and the rest under More. */}
+      {!phone && <PageTools>
+        <div className="review-head">
           <h1 title={title}>{title}</h1>
           {meta.length > 0 && <p id="session-subtitle" title={meta.join(' · ')}>{meta.join(' · ')}</p>}
-        </div>}
-      </TopbarSlot>
-      <TopbarSlot slot="tools">
+        </div>
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
           onClick={() => setFlipped(!isFlipped)}>{FLIP_ICON}</button>
         {stored && (sharer.hosted
           ? <ShareButton sharer={sharer} id="share-game" request={shareGameRequest} title={t('common:share.gameTitle')}>{t('common:share.game')}</ShareButton>
           : <button className="button" id="copy-pgn" type="button" onClick={() => void copyPgn()}>{t('game.copyPgn')}</button>)}
         {more}
-      </TopbarSlot>
+      </PageTools>}
       <BoardWorkspace mode="replay" initialFen={game.initialFen} moves={game.moves} cursor={cursor} onGo={go}
         phoneHead={{ title, sub: meta.join(' · ') || undefined, back: returnTo, backState: location.state?.library, tools: more }}
         loading={reviewing ? (

@@ -281,16 +281,7 @@ $board-chrome: 290px;
   opacity: 0.95;
 }
 
-/* Heading: back to the games, the game's actions as buttons, drawing tools and flip on the right. */
-.board-back {
-  font: 600 #{$fs-sm} $font-sans;
-  color: $moss-700;
-  text-decoration: none;
-  margin-right: 6px;
-}
-.board-back:hover {
-  color: $moss-900;
-}
+/* The game's actions as buttons, drawing tools and flip on the right. */
 .board-actions,
 .board-tools {
   display: flex;
@@ -744,26 +735,6 @@ $board-chrome: 290px;
   }
 }
 
-/* The top bar's page slots (TopbarSlot): a back link in the title's place, tools beside Help. */
-.topbar-lead:empty,
-.topbar-tools:empty {
-  display: none;
-}
-.topbar:has(.topbar-lead:not(:empty)) #page-title {
-  display: none;
-}
-.topbar-lead {
-  margin-right: auto;
-}
-.topbar-lead .board-back {
-  font: 650 #{$fs-md} $font-sans;
-}
-.topbar-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 /* More: a menu of the page's less frequent actions. */
 .more-menu {
   position: relative;
@@ -814,8 +785,7 @@ $replay: 'body[data-mode="replay"]';
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  border-left: 1px solid var(--line);
-  padding-left: 16px;
+  margin-right: auto;
 }
 .review-head :is(h1, p) {
   white-space: nowrap;
@@ -834,16 +804,8 @@ $replay: 'body[data-mode="replay"]';
 }
 
 #{$replay} {
-  .topbar-lead {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    gap: 16px;
-    .board-back { flex: none; }
-    h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
-  }
-  .topbar { height: 60px; margin: 0 0 8px; gap: 14px; }
-  .header-actions { flex: none; }
+  .page-bar { height: 60px; margin: 0 0 8px; }
+  .review-head h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
   .review-head p { font-size: $fs-xs; }
   .workspace {
     grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 40px + 26px)) minmax(340px, 460px);

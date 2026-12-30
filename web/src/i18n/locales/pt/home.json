@@ -36,7 +36,9 @@
   "puzzles": {
    "title": "Problemas",
    "rating": "Rating {{rating}}",
-   "text": "Táticas na medida do seu rating."
+   "text": "Táticas na medida do seu rating.",
+   "new_one": "{{count}} problema novo hoje",
+   "new_other": "{{count}} problemas novos hoje"
   },
   "review": {
    "title": "Corrija seus erros",

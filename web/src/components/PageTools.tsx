@@ -1,15 +1,12 @@
-// A page's own pieces in the shared top bar: `lead` takes the title's place (a back link), `tools` sits
-// beside Help (flip, a More menu). Layout owns the bar and provides the two spots; a page renders
-// <TopbarSlot> anywhere and its children are portalled there while the page is shown.
+// A page's own tools (a game's name, flip, a More menu) in the line at its top, beside the way back. Layout owns
+// the line; a page renders <PageTools> anywhere and its children are portalled there while the page is shown.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-export interface TopbarSlots { lead: HTMLElement | null; tools: HTMLElement | null }
+export const PageToolsContext = createContext<HTMLElement | null>(null);
 
-export const TopbarSlotsContext = createContext<TopbarSlots>({ lead: null, tools: null });
-
-export function TopbarSlot({ slot, children }: { slot: keyof TopbarSlots; children: ReactNode }) {
-  const target = useContext(TopbarSlotsContext)[slot];
+export function PageTools({ children }: { children: ReactNode }) {
+  const target = useContext(PageToolsContext);
   return target ? createPortal(children, target) : null;
 }
 

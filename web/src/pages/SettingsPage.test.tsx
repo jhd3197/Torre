@@ -348,30 +348,30 @@ test('Sidebar: reorder, hide and add pages, and the rail follows at once', async
   renderAt('/settings/sidebar');
   const rail = () => within(screen.getByRole('navigation', { name: 'Studio sections' })).getAllByRole('link').map(link => link.textContent);
   await screen.findByRole('button', { name: 'Move Story up' });
-  expect(rail()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Arena', 'Coach', 'Profile']);
+  expect(rail()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Mini-games', 'Coach']);
   expect(screen.getByRole('button', { name: 'Reset sidebar' })).toBeDisabled();
 
   fireEvent.click(screen.getByRole('button', { name: 'Move Puzzles up' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Hide Arena' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Hide Mini-games' }));
   fireEvent.click(screen.getByRole('button', { name: 'Add Openings' }));
-  expect(rail()).toEqual(['Home', 'Story', 'Puzzles', 'Play', 'Coach', 'Profile', 'Openings']);
-  expect(localStorage.getItem('chess-jd-nav')).toBe('home,story,puzzles,play,coach,profile,openings');
-  expect(screen.getByRole('button', { name: 'Add Arena' })).toBeInTheDocument();
+  expect(rail()).toEqual(['Home', 'Story', 'Puzzles', 'Play', 'Coach', 'Openings']);
+  expect(localStorage.getItem('chess-jd-nav')).toBe('home,story,puzzles,play,coach,openings');
+  expect(screen.getByRole('button', { name: 'Add Mini-games' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Move Home up' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Move Openings down' })).toBeDisabled();
 
   fireEvent.click(choice('Sidebar', 'Folded'));
   expect(localStorage.getItem('chess-jd-rail-folded')).toBe('1');
   fireEvent.click(screen.getByRole('button', { name: 'Reset sidebar' }));
-  expect(rail()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Arena', 'Coach', 'Profile']);
+  expect(rail()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Mini-games', 'Coach']);
 });
 
 test('Sidebar: the last link cannot be hidden, and a stored list it cannot read falls back', async () => {
   fakeServer();
   localStorage.setItem('chess-jd-nav', 'home,home,nope');
   renderAt('/settings/sidebar');
-  expect(await screen.findByRole('button', { name: 'Hide Profile' })).toBeEnabled();
-  for (const name of ['Story', 'Play', 'Puzzles', 'Arena', 'Coach', 'Profile']) fireEvent.click(screen.getByRole('button', { name: `Hide ${name}` }));
+  expect(await screen.findByRole('button', { name: 'Hide Coach' })).toBeEnabled();
+  for (const name of ['Story', 'Play', 'Puzzles', 'Mini-games', 'Coach']) fireEvent.click(screen.getByRole('button', { name: `Hide ${name}` }));
   expect(screen.getByRole('button', { name: 'Hide Home' })).toBeDisabled();
 });
 

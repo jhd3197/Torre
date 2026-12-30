@@ -8,6 +8,13 @@ the GitHub release's notes.
 
 ### Changed
 
+- **The menu has six sections, and each one opens its own pages.** Arena is under Play, your mistakes, openings and
+  endgames are under Puzzles, and your games and insights are under Coach. On a phone, More holds everything that is
+  not a tab. A sidebar that you arranged yourself stays as you left it.
+- **Pages start with what they are for.** The bar with the page's name is gone from every page. A page inside a
+  section has a round button at the top left that takes you back to where you were, also on a phone. Help is at the
+  foot of the menu.
+- **Home says how many new puzzles wait today** under the Puzzles island, and how far you are once you have begun.
 - **The screen after a game shows how you both played.** Your rating and your opponent's stand at the top, with
   your accuracy, then your stars, the moves you played by grade and the one mistake worth another try. The board
   stays in view on a computer, and on a phone almost everything fits without scrolling. The stars now have

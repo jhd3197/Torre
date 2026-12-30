@@ -11,8 +11,7 @@ import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSounds } from '../../hooks/useSounds';
 import { languageTag } from '../../i18n';
 import { api } from '../../lib/api';
-import { PUZZLE_ART } from '../../lib/art';
-import { puzzlePath, PUZZLE_MIXED } from '../../lib/routes';
+import { puzzlePath } from '../../lib/routes';
 import { showRatings } from '../../lib/settings';
 import type { Puzzle, PuzzleAttempt, TodaySet } from '../../types';
 import { LessonFooter } from '../../pages/LessonsPage/LessonChrome';
@@ -45,7 +44,7 @@ export function TodaysPuzzles() {
   const [turn, setTurn] = useState(0);
   const [finishedNow, setFinishedNow] = useState(false);
   const fetched = useRef(new Map<string, Promise<Puzzle>>());
-  usePageTitle({ title: t('today.title'), art: PUZZLE_ART[PUZZLE_MIXED] });
+  usePageTitle({ title: t('today.title') });
 
   const fetchPuzzle = useCallback((id: string) => {
     const known = fetched.current.get(id);

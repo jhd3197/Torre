@@ -6,8 +6,8 @@
   inset: auto 0 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
   background: var(--rail-bg);
   border-top: 1.5px solid var(--rail-edge);
   // Long words touch on the narrowest phones.
@@ -18,14 +18,19 @@
 }
 
 .tab-item {
+  min-width: 0;
   min-height: 52px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
+  padding: 0;
+  border: 0;
   border-radius: 14px;
+  background: transparent;
   color: var(--rail-muted);
+  font-family: inherit;
   font-size: $fs-2xs;
   font-weight: 800;
   text-decoration: none;
@@ -54,4 +59,190 @@
   background: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
+}
+
+// More: what is not a tab. It comes up from the bottom, where the thumb is, over the tab bar.
+#more-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  font-family: $font-sans;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  &::backdrop {
+    background: rgba($sage-900, 0.6);
+    backdrop-filter: none;
+  }
+  :is(a, button) {
+    color: inherit;
+    font-family: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    @include focus-ring;
+  }
+}
+// The free space above the sheet closes it.
+.more-out {
+  flex: 1;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.more-sheet {
+  width: min(560px, 100%);
+  max-height: 88dvh;
+  padding: 10px 14px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px 24px 0 0;
+  background: var(--rail-bg);
+  color: var(--rail-ink);
+  line-height: 1.25;
+}
+.more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    font-size: $fs-4xl;
+    line-height: 1;
+  }
+}
+.more-player {
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 14px;
+
+  .rail-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: $fs-md;
+  }
+  > span:last-child {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+  b {
+    overflow: hidden;
+    font-size: $fs-lg;
+    font-weight: 850;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  small {
+    font-size: $fs-sm;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+}
+.more-doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 0 12px;
+}
+.more-door {
+  min-width: 0;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 2px;
+  border-radius: 16px;
+  background: var(--rail-edge);
+  font-size: $fs-xs;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  .tab-icon {
+    width: 28px;
+    height: 28px;
+  }
+  &:active {
+    background: var(--rail-hover);
+  }
+  &.active {
+    background: var(--rail-active);
+    color: var(--rail-edge);
+  }
+}
+.more-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  padding: 4px 0 8px;
+
+  h3 {
+    margin: 8px 0 2px;
+    font: 850 #{$fs-lg}/1.25 $font-sans;
+    letter-spacing: 0;
+  }
+}
+.more-line {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-size: $fs-base;
+  font-weight: 700;
+  text-align: left;
+
+  &.active {
+    padding-inline: 10px;
+    background: var(--rail-active);
+    color: var(--rail-edge);
+  }
+}
+.more-foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+  padding-top: 6px;
+  border-top: 1px solid rgba($white, 0.18);
+}
+@include motion-ok {
+  #more-sheet[open] .more-sheet {
+    animation: more-up 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+@keyframes more-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
 }

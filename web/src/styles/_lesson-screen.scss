@@ -3,9 +3,9 @@
 
 // The lesson screen (Torre Lesson / Torre Mobile Lesson designs): a full-window page of its own
 // with a header of step bars, the board beside the coach, and a sticky footer holding the hint
-// and the one primary action. While it is open the app's rail, top bar and tab bar step aside.
+// and the one primary action. While it is open the app's menu, tab bar and way back step aside.
 
-body:has(.lesson-screen) :is(.rail-shell, .rail-backdrop, .rail-menubar, .topbar, .tabbar) {
+body:has(.lesson-screen) :is(.rail-shell, .rail-backdrop, .rail-menubar, .page-bar, .tabbar) {
   display: none;
 }
 // The page behind the lesson keeps still: only the lesson scrolls.

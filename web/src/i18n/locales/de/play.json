@@ -215,7 +215,6 @@
     "label": "Wähle einen Schachbot",
     "title": "Bots",
     "rosterCount": "{{total}} Bots · {{shown}} angezeigt · {{stars}} Sterne verdient",
-    "backToGame": "Zurück zur Partie",
     "surprise": "Überrasch mich",
     "trainBot": "Bot trainieren",
     "categoriesLabel": "Bot-Kategorien",

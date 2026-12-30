@@ -9,8 +9,8 @@
   "Play": "Jogar",
   "Leaderboard": "Ranking",
   "Bots": "Bots",
-  "Games": "Partidas",
-  "Train": "Treinar",
+  "Games": "Minhas partidas",
+  "Train": "Meus erros",
   "Puzzles": "Problemas",
   "Story": "História",
   "Profile": "Perfil",
@@ -42,15 +42,22 @@
   "closeNavigation": "Fechar navegação",
   "openMenu": "Abrir menu",
   "coach": "Treinador",
-  "games": "Partidas",
-  "train": "Treinar",
+  "games": "Minhas partidas",
+  "train": "Meus erros",
   "openings": "Aberturas",
   "endgames": "Finais",
   "insights": "Insights",
   "awards": "Conquistas",
   "import": "Importar",
   "signOut": "Sair",
-  "admin": "Administração"
+  "admin": "Administração",
+  "help": "Ajuda",
+  "more": "Mais",
+  "minigames": "Minijogos"
+ },
+ "back": {
+  "where": "Voltar para onde você estava",
+  "to": "Voltar para {{page}}"
  },
  "workspace": {
   "label": "Área de trabalho",
@@ -60,15 +67,14 @@
   "title": "Nível {{level}} · {{xp}} de {{goal}} XP para o próximo nível",
   "total": "{{xp}} XP"
  },
- "actions": {
-  "newGame": "Nova partida"
- },
  "import": {
   "title": "Importar partidas"
  },
  "help": {
-  "title": "Comandos do tabuleiro",
+  "title": "Ajuda",
   "close": "Fechar ajuda",
+  "write": "Algo deu errado ou tem uma ideia?",
+  "send": "Escreva para nós",
   "items": {
    "move": {
     "term": "Mover",

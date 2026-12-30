@@ -9,8 +9,8 @@
     "Play": "Play",
     "Leaderboard": "Leaderboard",
     "Bots": "Bots",
-    "Games": "Games",
-    "Train": "Train",
+    "Games": "My games",
+    "Train": "My mistakes",
     "Puzzles": "Puzzles",
     "Story": "Story",
     "Profile": "Profile",
@@ -42,15 +42,22 @@
     "closeNavigation": "Close navigation",
     "openMenu": "Open menu",
     "coach": "Coach",
-    "games": "Games",
-    "train": "Train",
+    "games": "My games",
+    "train": "My mistakes",
     "openings": "Openings",
     "endgames": "Endgames",
     "insights": "Insights",
     "awards": "Awards",
     "import": "Import",
     "signOut": "Sign out",
-    "admin": "Admin"
+    "admin": "Admin",
+    "help": "Help",
+    "more": "More",
+    "minigames": "Mini-games"
+  },
+  "back": {
+    "where": "Back to where you were",
+    "to": "Back to {{page}}"
   },
   "workspace": {
     "label": "Workspace",
@@ -60,15 +67,14 @@
     "title": "Level {{level}} · {{xp}} of {{goal}} XP to the next level",
     "total": "{{xp}} XP"
   },
-  "actions": {
-    "newGame": "New game"
-  },
   "import": {
     "title": "Import games"
   },
   "help": {
-    "title": "Board controls",
+    "title": "Help",
     "close": "Close help",
+    "write": "Something wrong, or an idea?",
+    "send": "Write to us",
     "items": {
       "move": {
         "term": "Move",

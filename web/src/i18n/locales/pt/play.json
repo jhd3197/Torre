@@ -215,7 +215,6 @@
   "label": "Escolha um bot de xadrez",
   "title": "Bots",
   "rosterCount": "{{total}} bots · {{shown}} na lista · {{stars}} estrelas ganhas",
-  "backToGame": "Voltar à partida",
   "surprise": "Me surpreenda",
   "trainBot": "Treinar um bot",
   "categoriesLabel": "Categorias de bots",

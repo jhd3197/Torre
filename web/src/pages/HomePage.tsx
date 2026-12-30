@@ -15,12 +15,11 @@ import { api, apiKept } from '../lib/api';
 import { HOME_ART, STORY_ART, storyChapterArt } from '../lib/art';
 import type { GamePage } from '../lib/gameLibrary';
 import { lastAnswer, type Kept } from '../lib/lastAnswer';
-import { actionLabel, continueNode, nodeKind, nodeLine, nodePath, nodeTitle, otherStep, todayText, type CatalogState, type HomeProps, type TodaySummary } from '../lib/nextStep';
+import { actionLabel, continueNode, nodeKind, nodeLine, nodePath, nodeTitle, todayText, type CatalogState, type TodaySummary } from '../lib/nextStep';
 import { resumablePlay, type PlaySave } from '../lib/storage';
 import type { LessonCatalog, PuzzleCatalog, TodayPlan } from '../types';
 import { FlameIcon } from '../components/story/Streak';
 import { streakWeek } from '../components/story/Sidebar';
-import { Mascot } from '../components/Reward';
 import { TodayBars } from '../components/puzzles/TodayBars';
 import { usePhone } from '../hooks/usePhone';
 import { puzzlePath, PUZZLE_TODAY } from '../lib/routes';
@@ -152,9 +151,14 @@ function PuzzlesHero({ today }: { today: TodaySummary }) {
   );
 }
 
-/** Three quick doors for the drill user, as islands along a trail: puzzles, review, a bot game. */
-function PracticeRow({ rating }: { rating?: number }) {
+/** Three quick doors for the drill user, as islands along a trail: puzzles, review, a bot game.
+ *  Today's puzzles are named under theirs, unless they are the hero already (`leading`). */
+function PracticeRow({ puzzles, leading }: { puzzles: PuzzleCatalog | null; leading: boolean }) {
   const { t } = useTranslation('home');
+  const { t: tPuzzles } = useTranslation('puzzles');
+  const set = leading ? undefined : puzzles?.today;
+  const today = !set || set.done >= set.total ? null
+    : set.done ? tPuzzles('today.progress', { done: set.done, total: set.total }) : t('practice.puzzles.new', { count: set.total });
   const [due, setDue] = useState<number | null>(null);
   useEffect(() => {
     let live = true;
@@ -162,7 +166,8 @@ function PracticeRow({ rating }: { rating?: number }) {
     return () => { live = false; };
   }, []);
   const doors = [
-    { to: '/puzzles', art: HOME_ART.puzzles, title: t('practice.puzzles.title'), text: rating != null ? t('practice.puzzles.rating', { rating }) : t('practice.puzzles.text') },
+    { to: '/puzzles', art: HOME_ART.puzzles, title: t('practice.puzzles.title'),
+      text: today ?? (puzzles?.rating != null ? t('practice.puzzles.rating', { rating: puzzles.rating }) : t('practice.puzzles.text')) },
     { to: '/train', art: HOME_ART.train, title: t('practice.review.title'), text: due != null ? (due ? t('practice.review.due', { count: due }) : t('practice.review.caughtUp')) : t('practice.review.text') },
     { to: '/play/bots', art: HOME_ART.bots, title: t('practice.bot.title'), text: t('practice.bot.text') },
   ];
@@ -259,19 +264,6 @@ const visitorOfTheDay = (date = new Date()) => HOME_ART[VISITORS[Math.floor(date
 
 const isNight = (date = new Date()) => date.getHours() >= 19 || date.getHours() < 6;
 
-/** The other next step, under the hero. */
-function ReturnPractice(props: HomeProps) {
-  const { t } = useTranslation('home');
-  const { t: tPuzzles } = useTranslation('puzzles');
-  const step = otherStep(props, t, tPuzzles);
-  if (!step) return null;
-  return <Link to={step.to} className="home-resume home-recall">
-    <Mascot pose="idea" size={46} />
-    <span><strong>{step.title}</strong><br />{step.detail}</span>
-    <span className="home-resume-go">{step.action}</span>
-  </Link>;
-}
-
 /** This many rated puzzles or games: the player knows how the pieces move. */
 const KNOWS_THE_GAME = 10;
 const DAY = 864e5;
@@ -337,9 +329,8 @@ export function HomePage() {
         </Link>
       )}
       {today ? <PuzzlesHero today={today} /> : <ContinueHero catalog={catalog} boss={boss} />}
-      <ReturnPractice catalog={catalog} boss={boss} puzzles={puzzles} today={today} />
-      <PracticeRow rating={puzzles?.rating} />
       <StudioSlot name="home-actions" />
+      <PracticeRow puzzles={puzzles} leading={!!today} />
       <div className="home-below">
         <TodayStrip />
         <JourneyStrip catalog={catalog} />

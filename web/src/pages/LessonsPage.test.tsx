@@ -825,14 +825,3 @@ test('replaying a correction reads the feedback, not the original quiz', async (
   await waitFor(() => expect(said).toContain('Too exposed.'), { timeout: 3000 });
   expect(said).not.toContain('Where does the king go?');
 });
-
-test('home returns to the most recent unfinished lesson, skipping known lessons', async () => {
-  const server = fakeServer();
-  server.on('api/lessons', () => ({ problems: [], lessons: [
-    card({ step: 1, updated: '2026-12-10' }),
-    card({ slug: 'pins', title: 'Pins', steps: 5, step: 2, updated: '2026-12-16' }),
-    card({ slug: 'forks', step: 1, completed: '2026-12-17', updated: '2026-12-17', skipped: true }),
-  ] }));
-  renderAt('/');
-  expect(await screen.findByRole('link', { name: /Continue Pins/ })).toHaveAttribute('href', '/lessons/pins/3');
-});

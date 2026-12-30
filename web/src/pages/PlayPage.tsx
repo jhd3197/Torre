@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { STORY_CHAPTERS } from '../data/story';
 import { primeMoveSound } from '../hooks/useSounds';
 import { useBesideBoard, usePhone, useWidePhone } from '../hooks/usePhone';
-import { TopbarSlot, MoreMenu } from '../components/TopbarSlot';
+import { PageTools, MoreMenu } from '../components/PageTools';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { BotDifficultyVote } from '../components/bots/BotDifficultyVote';
 import { Dialog } from '../components/Dialog';
@@ -503,14 +503,14 @@ export function PlayPage() {
   );
   return (
     <TableContext.Provider value={{ ...visit, camera: localCamera }}>
-      {!phone && !atTable && <TopbarSlot slot="tools">
+      {!phone && !atTable && <PageTools>
         {livePlay && <ViewPicker />}
         <button className="icon-button" id="flip" type="button" title={t('board:workspace.flipTitle')} aria-label={t('board:workspace.flip')}
           onClick={() => setFlipped(!flipped)}>{FLIP_ICON}</button>
         <MoreMenu label={t('games:game.more')}>
           {exportsMenu}
         </MoreMenu>
-      </TopbarSlot>}
+      </PageTools>}
       <BoardWorkspace mode="play" heading={false} placing={atLive ? placing : null} initialFen={game.initialFen} moves={game.moves} cursor={cursor}
         onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
         players={{ white: info('white'), black: info('black') }} you={game.playerColor} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}

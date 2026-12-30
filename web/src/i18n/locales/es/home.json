@@ -36,7 +36,9 @@
   "puzzles": {
    "title": "Problemas",
    "rating": "Puntuación {{rating}}",
-   "text": "Táctica contra el reloj de tu propia puntuación."
+   "text": "Táctica contra el reloj de tu propia puntuación.",
+   "new_one": "{{count}} problema nuevo hoy",
+   "new_other": "{{count}} problemas nuevos hoy"
   },
   "review": {
    "title": "Corrige tus errores",

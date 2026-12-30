@@ -822,7 +822,7 @@ a.trail-node:active .trail-circle {
 body[data-focus="story"] .rail-shell,
 body[data-focus="story"] .rail-backdrop,
 body[data-focus="story"] .rail-menubar,
-body[data-focus="story"] .topbar {
+body[data-focus="story"] .page-bar {
   display: none;
 }
 /* No rail in focus mode: the column spans the window and centres its content. */
