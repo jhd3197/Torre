@@ -5,8 +5,7 @@
   "info": "About {{setting}}",
   "search": {
     "label": "Search settings",
-    "placeholder": "Search settings",
-    "section": "Section",
+    "placeholder": "Search",
     "found_one": "{{count}} setting matches “{{query}}”",
     "found_other": "{{count}} settings match “{{query}}”",
     "none": "No setting matches “{{query}}”."
@@ -21,28 +20,15 @@
       "play": "Play",
       "puzzles": "Puzzles",
       "coach": "Coach"
-    },
-    "notes": "Show descriptions",
-    "notesNote": "Show what each setting does under its name, instead of behind the (i)."
+    }
   },
   "account": {
     "title": "Account",
     "google": "Signed in with Google",
     "signOut": "Sign out",
-    "emails": "Emails",
-    "emailWords": "email notifications unsubscribe",
-    "daily": "Puzzle of the day",
-    "dailyNote": "A new puzzle every morning, with yesterday’s answer and your practice so far.",
-    "reminders": "Practice reminders",
-    "remindersNote": "When your streak is about to end, or you’ve been away for a few days.",
-    "weekly": "Weekly recap",
-    "weeklyNote": "What you did last week, on Mondays.",
-    "leaderboard": "Leaderboard",
+    "leaderboard": "What others see",
     "listed": "Show me on the leaderboard",
     "listedNote": "Players see a nickname, never your name or email.",
-    "nickname": "Nickname, tag and flag",
-    "nicknameNote": "You appear as {{name}}.",
-    "edit": "Edit",
     "privacy": "Privacy",
     "counts": "Share play statistics",
     "countsNote": "Play counts, response times and optional feedback on bot difficulty. Moves and contact details are left out.",
@@ -51,15 +37,22 @@
     "sharesNote": "The links you’ve made. You can turn any of them off.",
     "policy": "Privacy policy",
     "policyNote": "What Torre keeps and who can see it.",
-    "support": "Help",
-    "help": "Help and feedback",
-    "helpNote": "Ask a question or report a problem.",
     "delete": "Delete account",
     "deleteNote": "Ask for your account, games and progress to be deleted.",
     "loading": "Loading your account…",
     "failed": "Your choices couldn’t be loaded.",
     "retry": "Try again",
-    "unsaved": "That wasn’t saved. Try again."
+    "unsaved": "That wasn’t saved. Try again.",
+    "name": "Name",
+    "nameNote": "Leave it empty to be {{name}}.",
+    "save": "Save name",
+    "taken": "That name is taken. Try another one.",
+    "invalid": "Use 3 to 20 letters, numbers, - or _.",
+    "flag": "Flag",
+    "flagNote": "Beside your name. It also puts you on your country’s list.",
+    "noFlag": "No flag",
+    "totals": "Share puzzle totals and lesson stars",
+    "totalsNote": "You then also stand on those two lists."
   },
   "sidebar": {
     "title": "Sidebar",
@@ -93,24 +86,15 @@
     "preview": "Preview of the board with your settings"
   },
   "pieces": {
-    "label": "Piece set",
+    "label": "Pieces",
     "sets": {
-      "staunton": {
-        "name": "Staunton",
-        "note": "Polished tournament pieces, made for Torre."
-      },
-      "clay": {
-        "name": "Clay",
-        "note": "Soft, rounded pieces with a drawn outline."
-      },
-      "classic": {
-        "name": "Classic",
-        "note": "Flat, high-contrast pieces. Easiest to read at small sizes."
-      }
+      "staunton": "Staunton",
+      "clay": "Clay",
+      "classic": "Classic"
     }
   },
   "board": {
-    "title": "Board colours",
+    "title": "Board",
     "themes": {
       "forest": "Forest",
       "maple": "Forest & Maple",
@@ -118,7 +102,7 @@
       "walnut": "Walnut",
       "contrast": "High contrast"
     },
-    "behaviour": "On the board",
+    "behaviour": "In the game",
     "coordinates": "Coordinates",
     "coordinatesNote": "Files and ranks along the board's edge.",
     "lastMove": "Highlight the last move",
@@ -233,7 +217,6 @@
     "playBlindfoldNote": "Games against bots show the squares only, until the game ends."
   },
   "analysis": {
-    "viewGrades": "See these labels in your games",
     "title": "Analysis",
     "auto": "Analyze positions automatically",
     "device": "Analyze live positions on this device",
@@ -294,7 +277,9 @@
     "announce": "Announce moves",
     "announceNote": "A screen reader reads each move as it lands on the board.",
     "typed": "Type moves",
-    "typedNote": "A box under the board takes moves like e4, Nf3 or O-O."
+    "typedNote": "A box under the board takes moves like e4, Nf3 or O-O.",
+    "notes": "Show descriptions",
+    "notesNote": "Show what each setting does under its name, instead of behind the (i)."
   },
   "data": {
     "title": "Data",
@@ -355,8 +340,11 @@
       "pythonChess": "Chess rules, PGN and talking to engines",
       "puzzles": "The puzzles",
       "kokoro": "The recorded coach voices",
-      "fsrs": "When missed puzzles and drills come back"
-    }
+      "fsrs": "When missed puzzles and drills come back",
+      "stockfish": "The engine that runs in your browser"
+    },
+    "help": "Help and feedback",
+    "helpNote": "Ask a question or report a problem."
   },
   "ai": {
     "title": "AI",
@@ -486,14 +474,35 @@
   "phone": {
     "home": "Home",
     "back": "Settings",
-    "saved": "Changes save automatically",
     "muted": "Muted",
-    "quiet": "Quiet",
-    "groups": {
-      "app": "App",
-      "coach": "Coach",
-      "engine": "Engine",
-      "more": "More"
-    }
+    "quiet": "Quiet"
+  },
+  "emails": {
+    "daily": "Puzzle of the day",
+    "dailyNote": "A new puzzle every morning, with yesterday’s answer and your practice so far.",
+    "reminders": "Practice reminders",
+    "remindersNote": "When your streak is about to end, or you’ve been away for a few days.",
+    "weekly": "Weekly recap",
+    "weeklyNote": "What you did last week, on Mondays.",
+    "words": "email notifications reminders unsubscribe",
+    "title": "Emails",
+    "to": "Emails go to {{email}}.",
+    "none": "Torre doesn’t send practice emails yet. {{email}} only gets mail about your account and your payments.",
+    "refused": "{{email}} sent our mail back, so nothing goes there now. Write to us under Help.",
+    "coach": "From your coach",
+    "coachNote": "While one of these is on, they come instead of the reminders and the recap above.",
+    "practice": {
+      "daily": "A position every day",
+      "dailyNote": "One from your own games, to solve in Torre.",
+      "weekly": "Monday recap",
+      "weeklyNote": "Your week with the coach, in place of that day’s position."
+    },
+    "languages": "They are written in English for now."
+  },
+  "looks": {
+    "search": "Search",
+    "lately": "Used lately",
+    "all": "All",
+    "none": "Nothing you have goes by that name."
   }
 }

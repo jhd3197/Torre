@@ -1,176 +1,893 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-.bot-standings {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 10px 0 60px;
-  color: $lobby-ink;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+// The ranking is one scene: the sky runs to the edges of the window, a round clay stage stands in it, and the first
+// three, the player and the next opponent stand on the stage. The rest of the list follows on plain paper.
+.shell[data-rail] > main:has(> .ranking) {
+  max-width: none;
+  margin-left: var(--rail-offset, 0px);
+  padding-inline: 0;
+  background: linear-gradient($ranking-sky, $paper 480px) no-repeat;
 
-  header, .standings-tools, .standings-caption, .standings-scope, .standing-player {
+  > .rail-menubar {
+    padding-inline: var(--page-gutter);
+    border-color: rgba($pine, 0.14);
+  }
+}
+
+.ranking {
+  --stage: min(1180px, 100% - 2 * var(--page-gutter));
+  color: $pine-deep;
+  padding-bottom: 48px;
+
+  p {
+    margin: 0;
+  }
+  bdi {
+    overflow-wrap: anywhere;
+  }
+}
+
+// --- what is compared, and with whom ---
+.ranking-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: var(--stage);
+  margin: 0 auto;
+  padding-top: 16px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: $pine-deep;
+    font: 800 #{$fs-lg} $font-sans;
+    cursor: pointer;
+    transition: background 0.15s;
+    @include focus-ring;
+
+    &:hover:enabled {
+      background: rgba($white, 0.55);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    &[aria-pressed="true"] {
+      background: $ivory;
+      box-shadow: 0 3px 0 rgba($pine, 0.22);
+    }
+    > img {
+      object-fit: contain;
+    }
+  }
+}
+.ranking-metrics,
+.ranking-scopes {
+  display: flex;
+  gap: 4px;
+}
+.ranking-scopes .country-flag {
+  border-radius: 3px;
+}
+
+// --- the stage ---
+.ranking-scene {
+  position: relative;
+  display: grid;
+  grid-template: "me podium next" / minmax(200px, 1fr) minmax(0, 600px) minmax(200px, 1fr);
+  align-items: end;
+  width: var(--stage);
+  min-height: 454px;
+  margin: 0 auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 198px 0 auto;
+    height: 236px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, $sage-200, $sage-light);
+    box-shadow: 0 20px 0 $sage-shade;
+  }
+  > * {
+    position: relative;
+  }
+}
+.ranking-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  pointer-events: none;
+
+  > img {
+    position: absolute;
+    height: auto;
+  }
+  .cloud-left {
+    width: 190px;
+    left: 21%;
+    top: -22px;
+  }
+  .cloud-right {
+    width: 118px;
+    right: 23%;
+    top: 26px;
+  }
+}
+.ranking-sun {
+  position: absolute;
+  left: calc(6% + 88% * var(--gone));
+  top: calc(64% * (1 - var(--high)));
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: help;
+  @include focus-ring;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// --- the first three ---
+.podium {
+  grid-area: podium;
+  align-self: start;
+  padding-top: 8px;
+  display: grid;
+  // As high as the drum of whoever leads with somebody on it, so that the drums stand still while the list loads.
+  grid-template: 398px / 1fr 1.24fr 1fr;
+  align-items: end;
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+
+    &:nth-child(1) {
+      order: 2;
+    }
+    &:nth-child(2) {
+      order: 1;
+    }
+    &:nth-child(3) {
+      order: 3;
+    }
+  }
+}
+.podium-figure {
+  --height: 128px;
+  position: relative;
+  z-index: 1;
+  width: var(--height);
+  height: var(--height);
+  margin-bottom: calc(var(--height) * -0.17);
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 5px 3px rgba($pine-deep, 0.3));
+
+  [data-place="1"] & {
+    --height: 176px;
+  }
+  // The house pieces were photographed on white: the pale shadow around their foot would show on the dark cloth.
+  @each $figure, $right, $left in (king 30.8% 27.6%), (queen 30.6% 25.4%), (rook 26.8% 20.4%) {
+    &[data-house="#{$figure}"] {
+      clip-path: inset(0 $right 4.6% $left round 0 0 8% 8% / 0 0 4% 4%);
+    }
+  }
+}
+// Whoever has a person of their own stands there from head to toe. Their shadow ends where the cloth does.
+.podium-figure.player-figure {
+  --tall: 200px;
+  width: auto;
+  height: var(--tall);
+  margin: calc(var(--tall) * -0.12) 0 calc(var(--tall) * -0.115);
+  filter: none;
+  mask:
+    linear-gradient(black 0 0) top / 100% 72% no-repeat,
+    linear-gradient(90deg, transparent 8%, black 20%, black 78%, transparent 90%) bottom / 100% 28.4% no-repeat;
+
+  [data-place="1"] & {
+    --tall: 254px;
+  }
+}
+.podium-wreath {
+  position: absolute;
+  bottom: 164px;
+  width: 246px;
+  height: auto;
+  // The picture's own pale ground stays out of sight.
+  clip-path: inset(0 0 12.6% 0);
+}
+.podium-drum {
+  position: relative;
+  display: block;
+  width: 140px;
+
+  [data-place="1"] & {
+    width: 180px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: -10% 0 -9% -3.5%;
+    clip-path: inset(0 4.5% 10% 11.6% round 0 0 46% 46% / 0 0 16% 16%);
+  }
+  b {
+    position: absolute;
+    inset: 48% 2% auto 0;
+    color: $wheat-700;
+    font: 900 #{$fs-4xl}/1 $font-sans;
+    text-align: center;
+    text-shadow: 0 1px 0 $ivory;
+  }
+  [data-place="1"] & b {
+    font-size: $fs-6xl;
+  }
+}
+.podium-name {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1px;
+  min-height: 58px;
+  padding-top: 8px;
+  text-align: center;
+
+  strong {
+    font: 800 #{$fs-lg}/1.2 $font-sans;
+  }
+  .country-flag {
+    border-radius: 3px;
+  }
+  .mine & strong bdi {
+    padding: 1px 8px;
+    border-radius: 8px;
+    background: $sunlight;
+  }
+}
+.podium-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 #{$fs-2xl}/1.4 $font-sans;
+  font-variant-numeric: tabular-nums;
+}
+.follow-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: $sage-600;
+  cursor: pointer;
+  @include focus-ring;
+
+  &:hover:enabled,
+  &[aria-pressed="true"] {
+    color: $pine-leaf;
+  }
+  &:disabled {
+    cursor: progress;
+  }
+}
+
+// --- the player, and the next opponent ---
+.ranking-me,
+.ranking-next {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 700;
+}
+// Both stand towards the back of the stage, so that what is written about them has its place on it too.
+.ranking-me {
+  grid-area: me;
+  align-self: start;
+  padding-top: 104px;
+}
+.ranking-next {
+  grid-area: next;
+  align-self: start;
+  padding-top: 84px;
+}
+.flag-bearer {
+  position: relative;
+  width: 190px;
+  margin-bottom: 2px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  b {
+    position: absolute;
+    left: 35%;
+    top: 9.5%;
+    width: 44%;
+    color: $ivory;
+    font: 900 #{$fs-6xl}/1 $font-sans;
+    text-align: center;
+    transform: rotate(5deg);
+  }
+  // The country they are about to choose.
+  .country-flag {
+    width: 64%;
+    margin-inline: auto;
+    border-radius: 4px;
+    @include motion-ok {
+      animation: flag-up 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+  }
+}
+@keyframes flag-up {
+  from {
+    transform: scale(0.4);
+  }
+}
+.ranking-self {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: $fs-lg;
+  font-weight: 800;
+
+  b {
+    font-size: $fs-2xl;
+    font-weight: 900;
+  }
+}
+.ranking-next .button {
+  min-height: 44px;
+}
+.ranking-stand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.ranking-bubble {
+  @include bubble;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 14px);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 230px;
+  font-size: $fs-md;
+  cursor: help;
+
+  strong {
+    font-size: $fs-lg;
+    font-weight: 900;
+  }
+}
+.ranking-rival {
+  width: auto;
+  height: 204px;
+  object-fit: contain;
+}
+.ranking-ways {
+  display: flex;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+// --- everyone after them ---
+.ranking-list {
+  width: min(720px, 100% - 2 * var(--page-gutter));
+  position: relative;
+  margin: 12px auto 0;
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .near {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 3px dotted $sage-300;
+  }
+  li {
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-  header { flex-wrap: wrap; }
-  header img { flex: none; object-fit: contain; }
-  h1 {
-    flex: 1;
-    margin: 0;
-    font: 900 #{$fs-6xl}/1.15 $font-sans;
-    letter-spacing: -0.02em;
-  }
-  p { margin: 0; line-height: 1.4; font-size: $fs-base; }
-  .standings-caption {
-    justify-content: space-between;
-    color: $moss-700;
-    flex-wrap: wrap;
-  }
-  .world-place {
-    color: $forest;
-    font-size: $fs-md;
-    span { font-size: $fs-xl; font-weight: 900; }
-  }
-  input:not([type=checkbox]) {
-    border: 1.5px solid $lobby-hover-line;
-    color: $forest;
+    min-height: 52px;
+    padding: 4px 14px;
     border-radius: 12px;
-    background: $white;
-    padding: 8px 10px;
-    min-height: 42px;
-    min-width: 0;
-    font: 700 #{$fs-lg} $font-sans;
-    @include focus-ring;
-  }
-  button:not(.button) {
-    @include focus-ring;
-    font: 800 #{$fs-base} $font-sans;
-    cursor: pointer;
-    padding: 8px 14px;
-    min-height: 40px;
-    border-radius: 12px;
-    border: 0;
-    color: $forest;
-    background: transparent;
-    &:disabled { opacity: .55; cursor: default; }
-    &:hover:enabled { background: $lobby-pill; }
-  }
-  .standings-metric {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 4px;
-      font-size: $fs-lg;
-      background: $white;
-      border: 2px solid $lobby-line;
-      box-shadow: 0 3px 0 $lobby-line;
-      img { object-fit: contain; }
-      &[aria-pressed=true] {
-        background: $lobby-pill;
-        border-color: $forest;
-        box-shadow: 0 3px 0 $forest;
-      }
-    }
-  }
-  .standings-tools { flex-wrap: wrap; justify-content: space-between; }
-  .standings-scope {
-    background: $lobby-track;
-    border-radius: 15px;
-    gap: 0;
-    padding: 3px;
-    .country-flag { margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
-    button[aria-pressed=true] { background: $forest; color: $white; }
-  }
-  .standings-opt-in { justify-self: start; white-space: normal; }
-  table, .standings-empty {
-    background: $white;
-    border: 1.5px solid $lobby-line;
-    border-radius: 18px;
-    box-shadow: 0 3px 0 $lobby-line;
-  }
-  .standings-empty { display: grid; justify-items: center; gap: 14px; padding: 32px 16px; text-align: center; }
-  table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    overflow: hidden;
-    font-variant-numeric: tabular-nums;
-    text-align: left;
-  }
-  th, td {
-    padding: 10px 16px;
-    font-weight: 800;
-    &:last-child { text-align: right; padding-right: 24px; width: 18%; }
-    &:first-child { text-align: center; width: 10%; }
-  }
-  thead { background: $forest; color: $white; font-size: $fs-md; }
-  tbody {
-    font-size: $fs-lg;
-    tr + tr > * { border-top: 1px solid $lobby-line; }
-    .mine { background: $lobby-selected; }
-    // Below the places the ranking shows: how many are in between is not told.
-    .apart > * { border-top: 3px double $lobby-line-strong; }
-    td span {
-      display: inline-grid;
-      place-items: center;
-      min-width: 30px;
-      height: 30px;
-      border-radius: 50%;
-    }
-    .first { background: $gold-300; box-shadow: 0 2px 0 $gold-500; font-weight: 900; }
-  }
-  .standing-player {
-    gap: 10px;
-    flex-wrap: wrap;
-    min-height: 40px;
-    img { border-radius: 3px; box-shadow: 0 0 0 1px $lobby-line; }
-    bdi { overflow-wrap: anywhere; }
-    small { font-weight: 900; color: $moss-700; }
-    button { margin-left: auto; background: $lobby-tile; font-size: $fs-md; }
-  }
+    font: 800 #{$fs-lg} $font-sans;
 
-  @include down(md) {
-    gap: 12px;
-    header { gap: 8px; }
-    header > img { width: 36px; height: 36px; }
-    h1 { font-size: $fs-3xl; }
-    header .button { padding: 8px 10px; }
-    .standings-caption { gap: 4px; }
-    .standings-caption p { font-size: $fs-md; }
-    .standings-tools input { width: 100%; }
-    .standings-metric {
-      gap: 5px;
-      button {
-        flex-direction: column;
-        gap: 4px;
-        padding: 6px 2px;
-        font-size: $fs-sm;
-        line-height: 1.15;
-        overflow-wrap: anywhere;
-        img { width: 32px; height: 32px; }
+    &:hover {
+      background: $lobby-tile;
+    }
+    &.mine {
+      background: $lesson-row-current;
+    }
+  }
+  li + li {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 14px auto;
+      border-top: 1px solid $lobby-line-strong;
+    }
+  }
+  .rank {
+    flex: none;
+    width: 34px;
+    color: $sage-700;
+    text-align: center;
+  }
+  .player {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .player-badge {
+    position: relative;
+    flex: none;
+  }
+  .country-flag {
+    position: absolute;
+    right: -5px;
+    bottom: -1px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px $paper;
+  }
+  small {
+    color: $moss-700;
+    font-weight: 900;
+  }
+  .score {
+    min-width: 56px;
+    text-align: right;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .text-button {
+    display: block;
+    min-height: 44px;
+    margin: 6px auto 0;
+  }
+}
+
+// --- a question in place of the podium: which flag, or try again ---
+.ranking .text-button {
+  color: $brand-green;
+  font-size: $fs-md;
+  font-weight: 800;
+}
+.ranking-ask {
+  grid-area: podium;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-bottom: 46px;
+  text-align: center;
+  font: 800 #{$fs-xl} $font-sans;
+
+  > img {
+    width: 190px;
+    height: auto;
+  }
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+}
+.ranking :is(input, select) {
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1.5px solid $lobby-hover-line;
+  border-radius: 12px;
+  background: $white;
+  color: $pine-deep;
+  font: 700 #{$fs-lg} $font-sans;
+  @include focus-ring;
+}
+.ranking-add {
+  width: min(720px, 100% - 2 * var(--page-gutter));
+  margin: 26px auto 0;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font: 900 #{$fs-xl} $font-sans;
+  }
+  > div {
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+  }
+  p {
+    margin-top: 10px;
+  }
+}
+
+@include motion-ok {
+  .podium-figure {
+    animation: ranking-land 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+
+    [data-place="1"] & {
+      animation-delay: 0.24s;
+    }
+    [data-place="2"] & {
+      animation-delay: 0.12s;
+    }
+  }
+  .podium li:hover .podium-figure {
+    transform: translateY(-9px);
+    transition: transform 0.18s ease-out;
+  }
+  .ranking-rival {
+    transition: transform 0.2s ease-out;
+    transform-origin: bottom;
+
+    .ranking-next:has(.button:is(:hover, :focus-visible)) & {
+      transform: scale(1.05) rotate(-2deg);
+    }
+  }
+}
+@keyframes ranking-land {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+
+// Too narrow for three groups side by side: the player and the opponent stand under the podium.
+@include down(xl) {
+  .ranking-tabs button {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: $fs-md;
+  }
+  .ranking-scene {
+    grid-template: "podium podium" "me next" / minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 22px;
+  }
+  .podium {
+    justify-self: center;
+    width: min(600px, 100%);
+  }
+  .ranking-me,
+  .ranking-next {
+    align-self: end;
+    padding-top: 0;
+  }
+  .flag-bearer {
+    margin-bottom: 0;
+  }
+  .ranking-next {
+    padding-top: 98px;
+  }
+  .ranking-list {
+    margin-top: 24px;
+  }
+}
+// A phone: with whom you compare moves up beside the way back, and the podium fills the width.
+@include down(md) {
+  .shell main:has(> .ranking) > .page-bar {
+    padding-inline: var(--page-gutter);
+  }
+  .ranking {
+    padding-bottom: 20px;
+  }
+  .page-tools .ranking-scopes {
+    margin-left: auto;
+    padding: 3px;
+    border-radius: 14px;
+    background: $ivory;
+    box-shadow: 0 3px 0 rgba($pine, 0.18);
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px 12px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: $pine-deep;
+      font: 800 #{$fs-md} $font-sans;
+      cursor: pointer;
+      @include focus-ring;
+
+      &[aria-pressed="true"] {
+        background: $sage-200;
       }
     }
-    .standings-scope {
-      width: 100%;
-      button { flex: 1; padding: 8px 4px; font-size: $fs-md; }
+  }
+  .ranking-tabs {
+    padding-top: 8px;
+  }
+  .ranking-metrics {
+    width: 100%;
+
+    button {
+      flex: 1 1 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      min-width: 0;
+      padding: 3px 2px;
+      font-size: $fs-sm;
+      white-space: nowrap;
+
+      > img {
+        width: 26px;
+        height: 26px;
+      }
     }
-    .standing-player {
-      gap: 6px;
-      button { min-height: 36px; padding: 5px 10px; }
-      img { width: 21px; height: 14px; }
+  }
+  .ranking-scene {
+    row-gap: 6px;
+    min-height: 0;
+
+    &::before {
+      inset: 134px -4px auto;
+      height: 146px;
+      box-shadow: 0 12px 0 $sage-shade;
     }
-    th, td {
-      padding: 10px 5px;
+    // Whoever asks stands on the meadow, with the answer.
+    &:has(.ranking-ask)::before {
+      height: 214px;
+    }
+  }
+  .ranking-ask {
+    gap: 10px;
+    padding-bottom: 24px;
+
+    &:has(.flag-bearer) {
+      padding-top: 62px;
+    }
+  }
+  .ranking-sky {
+    .cloud-left {
+      z-index: 1;
+      width: 96px;
+      left: -10px;
+      top: 0;
+    }
+    .cloud-right {
+      z-index: 1;
+      width: 74px;
+      right: 0;
+      top: 6px;
+    }
+  }
+  // The wreath fills the middle, so the sun looks out over a cloud: on the left until Thursday, then on the right.
+  .ranking-sun {
+    left: 21%;
+    top: -2px;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+
+    &[data-late] {
+      left: 82%;
+    }
+  }
+  .podium {
+    padding-top: 2px;
+    grid-template-rows: 264px;
+  }
+  .podium-figure {
+    --height: 82px;
+
+    [data-place="1"] & {
+      --height: 112px;
+    }
+  }
+  .podium-figure.player-figure {
+    --tall: 132px;
+
+    [data-place="1"] & {
+      --tall: 166px;
+    }
+  }
+  .podium-wreath {
+    bottom: 112px;
+    width: 158px;
+  }
+  .podium-drum {
+    width: 88px;
+
+    [data-place="1"] & {
+      width: 112px;
+    }
+    b,
+    [data-place="1"] & b {
+      font-size: $fs-2xl;
+    }
+  }
+  .podium-name {
+    min-height: 46px;
+    padding-top: 4px;
+
+    // On the narrowest phones a little smaller, so that a name stays on one line.
+    strong {
+      font-size: min(#{$fs-sm}, 3.45vw);
+    }
+    .follow-button {
+      margin: -12px;
+    }
+  }
+  .podium-score {
+    font-size: $fs-lg;
+
+    .country-flag {
+      width: 18px;
+      height: 12px;
+    }
+  }
+  .ranking-me,
+  .ranking-next {
+    gap: 4px;
+    font-size: $fs-md;
+  }
+  .flag-bearer {
+    width: 112px;
+
+    b {
+      font-size: $fs-2xl;
+    }
+  }
+  .ranking-self {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 8px;
+    font-size: $fs-md;
+
+    b {
+      font-size: $fs-xl;
+    }
+  }
+  .ranking-rival {
+    height: 104px;
+  }
+  .ranking-next {
+    padding-top: 40px;
+  }
+  // One line, so that it stays clear of the podium: longer words reach out to the left.
+  .ranking-bubble {
+    --out: 84px;
+    right: calc(50% - var(--out));
+    bottom: calc(100% + 8px);
+    max-width: none;
+    padding: 6px 12px;
+    white-space: nowrap;
+
+    &::after {
+      right: calc(var(--out) - 8px);
+      left: auto;
+    }
+    strong {
       font-size: $fs-md;
-      &:last-child { padding-right: 10px; }
+      line-height: 1.2;
     }
+    span {
+      display: none;
+    }
+  }
+  .ranking-ways {
+    display: none;
+  }
+  // Nobody to compare with yet: adding a friend comes before everything else.
+  .ranking[data-alone] :is(.ranking-me, .ranking-next) {
+    display: none;
+  }
+  .ranking-list {
+    margin-top: 14px;
+
+    li {
+      gap: 8px;
+      padding-inline: 6px;
+      font-size: $fs-base;
+    }
+    .rank {
+      width: 26px;
+    }
+    .score {
+      min-width: 44px;
+    }
+  }
+}
+// A low phone: all of them are smaller, so that the podium, the player and the next opponent are in view together.
+@media (max-width: $bp-md) and (max-height: 650px) {
+  .ranking-tabs {
+    padding-top: 4px;
+  }
+  .ranking-scene {
+    row-gap: 0;
+
+    &::before {
+      inset: 98px -4px auto;
+      height: 124px;
+    }
+    &:has(.ranking-ask)::before {
+      height: 200px;
+    }
+  }
+  .ranking-ask:has(.flag-bearer) {
+    padding-top: 44px;
+  }
+  .podium {
+    grid-template-rows: 206px;
+  }
+  .podium-figure {
+    --height: 64px;
+
+    [data-place="1"] & {
+      --height: 88px;
+    }
+  }
+  .podium-figure.player-figure {
+    --tall: 104px;
+
+    [data-place="1"] & {
+      --tall: 128px;
+    }
+  }
+  .podium-wreath {
+    bottom: 88px;
+    width: 122px;
+  }
+  .podium-drum {
+    width: 68px;
+
+    [data-place="1"] & {
+      width: 88px;
+    }
+    b,
+    [data-place="1"] & b {
+      font-size: $fs-xl;
+    }
+  }
+  .flag-bearer {
+    width: 84px;
+  }
+  .ranking-rival {
+    height: 72px;
+  }
+  .ranking-next {
+    padding-top: 31px;
   }
 }

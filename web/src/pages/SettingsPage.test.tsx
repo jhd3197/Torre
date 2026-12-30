@@ -1,12 +1,12 @@
 // /settings/:section: one section per page, picked from the index; Engines has its own tests (components/EngineSettings.test.tsx).
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import i18n, { LANGUAGES } from '../i18n';
-import { forgetAccount } from '../hooks/useHostedAccount';
+import { forgetAccount, knownAccount } from '../hooks/useHostedAccount';
 import { resetPieceSet } from '../lib/pieces';
 import { boardTheme, settingNotes } from '../lib/settings';
 import { fakeServer, renderAt } from '../test/harness';
 import { anchorId } from './settings/controls';
-import { SEARCH_INDEX, SETTINGS_SECTIONS } from './settings/search';
+import { SEARCH_INDEX, searchEntries, SETTINGS_SECTIONS, visibleSection } from './settings/search';
 
 afterEach(() => {
   resetPieceSet();
@@ -23,12 +23,13 @@ test('each section is its own page, Engines included', async () => {
   const { location } = renderAt('/settings');
   const index = await screen.findByRole('navigation', { name: 'Settings sections' });
   expect(within(index).getAllByRole('link').map(link => link.textContent)).toEqual(
-    ['General', 'Sidebar', 'Board & pieces', 'Sound', 'Coach & voice', 'Learning & puzzles', 'Analysis', 'AI', 'Engines', 'Accessibility', 'Data', 'About']);
+    ['Board & pieces', 'Sound', 'Coach & voice', 'Learning & puzzles', 'Analysis', 'AI', 'Engines', 'General', 'Sidebar', 'Accessibility', 'Data', 'About']);
+  expect(screen.getByRole('heading', { level: 2, name: 'Board & pieces' })).toBeInTheDocument();
   fireEvent.click(within(index).getByRole('link', { name: 'Engines' }));
   expect(location().pathname).toBe('/settings/engines');
   expect(within(index).getByRole('link', { name: 'Engines' })).toHaveAttribute('aria-current', 'page');
   expect(screen.getByRole('heading', { level: 2, name: 'Engines' })).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { level: 2, name: 'General' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { level: 2, name: 'Board & pieces' })).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
   // Its panel loads when the section opens: it brings the whole bot list along.
   expect(await screen.findByRole('heading', { name: 'Installed' })).toBeInTheDocument();
@@ -49,7 +50,7 @@ test('old links and unknown sections land on a section page', async () => {
 
 test('General: the language and the start page', async () => {
   fakeServer();
-  renderAt('/settings');
+  renderAt('/settings/general');
   fireEvent.click(await screen.findByRole('button', { name: 'Español' }));
   expect(localStorage.getItem('chess-jd-language')).toBe('es');
   expect(document.documentElement.lang).toBe('es');
@@ -61,29 +62,40 @@ test('General: the language and the start page', async () => {
   expect(localStorage.getItem('chess-jd-start-page')).toBe('puzzles');
 });
 
-test('Board & pieces: the piece set, the colours and how the board behaves, shown on the preview', async () => {
+test('Board & pieces: the pieces, the board and how it behaves, shown on the preview', async () => {
   fakeServer();
   renderAt('/settings/display');
-  const staunton = await screen.findByRole('radio', { name: /Staunton/ });
-  expect(staunton).toHaveAttribute('aria-checked', 'true');
+  const option = (name: string) => screen.getByRole('option', { name });
+  const tab = (name: RegExp) => screen.getByRole('button', { name, pressed: false });
+  expect(await screen.findByRole('option', { name: 'Staunton' })).toHaveAttribute('aria-selected', 'true');
   const preview = screen.getByRole('img', { name: /Preview of the board/ });
-  expect(screen.getByRole('radio', { name: 'Forest' })).toHaveAttribute('aria-checked', 'true');
-  const maple = screen.getByRole('radio', { name: 'Forest & Maple' });
-  expect(maple).toHaveAttribute('aria-checked', 'false');
-  fireEvent.click(maple);
-  expect(document.documentElement.dataset.boardTheme).toBe('maple');
-  expect(localStorage.getItem('chess-jd-board-theme')).toBe('maple');
   expect(preview).toHaveClass('pieces-staunton');
-  fireEvent.click(screen.getByRole('radio', { name: /Classic/ }));
+  fireEvent.click(option('Classic'));
   expect(localStorage.getItem('chess-jd-piece-set')).toBe('classic');
-  expect(screen.getByRole('radio', { name: /Classic/ })).toHaveAttribute('aria-checked', 'true');
-  fireEvent.click(screen.getByRole('radio', { name: /Walnut/ }));
-  expect(document.documentElement.dataset.boardTheme).toBe('walnut');
-  fireEvent.click(screen.getByRole('radio', { name: /High contrast/ }));
-  expect(localStorage.getItem('chess-jd-board-theme')).toBe('contrast');
-  expect(screen.getByRole('heading', { level: 3, name: 'Piece set' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 3, name: 'Board colours' })).toBeInTheDocument();
+  await waitFor(() => expect(option('Classic')).toHaveAttribute('aria-selected', 'true'));
+  expect(preview).toHaveClass('pieces-classic');
+  expect(screen.getByRole('button', { name: /^Pieces\s*Classic/ })).toHaveAttribute('aria-pressed', 'true');
 
+  // One choice at a time: the boards wait behind their own tab.
+  expect(screen.queryByRole('option', { name: 'Forest' })).toBeNull();
+  fireEvent.click(tab(/^Board\s*Forest$/));
+  expect(option('Forest')).toHaveAttribute('aria-selected', 'true');
+  expect(screen.queryByRole('option', { name: 'Classic' })).toBeNull();
+  for (const [name, theme] of [['Forest & Maple', 'maple'], ['Walnut', 'walnut'], ['High contrast', 'contrast']]) {
+    fireEvent.click(option(name));
+    expect(document.documentElement.dataset.boardTheme).toBe(theme);
+    expect(localStorage.getItem('chess-jd-board-theme')).toBe(theme);
+    await waitFor(() => expect(option(name)).toHaveAttribute('aria-selected', 'true'));
+  }
+  // The arrow keys walk through the pictures, and one of them is the stop for Tab.
+  option('High contrast').focus();
+  fireEvent.keyDown(option('High contrast'), { key: 'ArrowLeft' });
+  expect(option('Walnut')).toHaveFocus();
+  fireEvent.keyDown(option('Walnut'), { key: 'Home' });
+  expect(option('Forest')).toHaveFocus();
+  expect(screen.getAllByRole('option').filter(tile => tile.tabIndex === 0)).toEqual([option('Forest')]);
+
+  fireEvent.click(tab(/^In the game$/));
   expect(preview.querySelectorAll('.coordinate')).toHaveLength(16);
   expect(preview.querySelectorAll('.last-move')).toHaveLength(2);
   fireEvent.click(switchNamed(/Coordinates/));
@@ -184,7 +196,6 @@ test('Analysis: the helpers the boards read, the depth and the number of lines',
   fireEvent.click(badges);
   expect(screen.queryByText('Clutch')).toBeNull();
   expect(screen.getByRole('link', { name: 'Mistakes' })).toHaveAttribute('href', '/coach/progress?grade=mistake');
-  expect(screen.getByRole('link', { name: /See these labels/ })).toHaveAttribute('href', '/coach/progress');
   expect(localStorage.getItem('chess-jd-review-badges')).toBe('0');
   fireEvent.click(choice('Analysis depth', 'Deep'));
   expect(localStorage.getItem('chess-jd-analysis-depth')).toBe('deep');
@@ -265,32 +276,71 @@ test('the app opens on the chosen start page once, and Home stays reachable afte
 
 const ABOUT = { name: 'Torre', version: '0.2.0', dataDir: 'C:\\Torre\\data', release: { title: 'Move ratings', date: '2026-10-07', summary: 'Ratings agree everywhere.' } };
 
-test('every setting the search knows has its text in every language and its row on its section page', async () => {
+test('every setting the search knows has its text in every language', () => {
+  for (const entry of SETTINGS_SECTIONS.flatMap(section => SEARCH_INDEX[section])) {
+    const [label, note] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
+    for (const lng of LANGUAGES) {
+      expect(i18n.exists(`settings:${label}`, { lng }), `${lng} ${label}`).toBe(true);
+      if (note) expect(i18n.exists(`settings:${note}`, { lng }) || i18n.exists(`settings:${note}_other`, { lng }), `${lng} ${note}`).toBe(true);
+    }
+  }
+});
+
+test.each(['a studio of your own', 'torre.sh'])('on %s every setting the search finds has its row on its page', async where => {
   const server = fakeServer();
   server.on('api/about', () => ABOUT);
-  server.on('auth/email-settings', () => ({ daily: true, reminders: true, weekly: true }));
-  server.on('auth/leaderboard-profile', () => ({ joined: true, alias: 'Quiet Bishop 47', tag: null }));
   const slot = document.createElement('meta');
   slot.name = 'activity-links';
-  for (const section of SETTINGS_SECTIONS) {
-    // Account is there only behind the gateway, and Engines only without it.
-    if (section === 'account') {
-      server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com', emails: true }));
-      forgetAccount();
-      document.head.append(slot);
-    } else {
-      slot.remove();
+  if (where === 'torre.sh') {
+    server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com', emails: true }));
+    server.on('auth/email-settings', () => ({ daily: true, reminders: true, weekly: true }));
+    server.on('membership/preferences', () => ({}));
+    server.on('auth/leaderboard-profile', () => ({ joined: true, alias: 'Quiet Bishop 47', tag: null, country: null, shareProgress: false }));
+    document.head.append(slot);
+  }
+  try {
+    forgetAccount();
+    const first = renderAt('/settings');
+    if (where === 'torre.sh') await waitFor(() => expect(knownAccount()).not.toBeNull());
+    await screen.findByRole('navigation', { name: 'Settings sections' });
+    first.unmount();
+    const hits = searchEntries(i18n.getFixedT('en', 'settings'));
+    expect(hits.some(hit => hit.section === 'emails')).toBe(where === 'torre.sh');
+    for (const section of SETTINGS_SECTIONS.filter(visibleSection)) {
+      const view = renderAt(`/settings/${section}`);
+      for (const { labelKey } of hits.filter(hit => hit.section === section && hit.labelKey))
+        await waitFor(() => expect(document.getElementById(anchorId(labelKey)), `${section}: ${labelKey}`).not.toBeNull());
+      view.unmount();
     }
-    const view = renderAt(`/settings/${section}`);
-    for (const entry of SEARCH_INDEX[section]) {
-      const [label, note] = typeof entry === 'string' ? [entry, `${entry}Note`] : entry;
-      for (const lng of LANGUAGES) {
-        expect(i18n.exists(`settings:${label}`, { lng }), `${lng} ${label}`).toBe(true);
-        if (note) expect(i18n.exists(`settings:${note}`, { lng }) || i18n.exists(`settings:${note}_other`, { lng }), `${lng} ${note}`).toBe(true);
-      }
-      await waitFor(() => expect(document.getElementById(anchorId(label)), `${section}: ${label}`).not.toBeNull());
-    }
-    view.unmount();
+  } finally {
+    slot.remove();
+  }
+});
+
+test('torre.sh has neither a sidebar to arrange nor a start page, and a page chosen elsewhere does not open there', async () => {
+  const server = fakeServer();
+  server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com' }));
+  const slot = document.createElement('meta');
+  slot.name = 'activity-links';
+  document.head.append(slot);
+  localStorage.setItem('chess-jd-start-page', 'puzzles');
+  try {
+    const home = renderAt('/');
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(home.location().pathname).toBe('/');
+    home.unmount();
+    const { location } = renderAt('/settings/sidebar');
+    await waitFor(() => expect(location().pathname).toBe('/settings'));
+    const index = await screen.findByRole('navigation', { name: 'Settings sections' });
+    expect(within(index).getAllByRole('link').map(link => link.textContent)).toEqual(expect.arrayContaining(['Account', 'Emails', 'Language']));
+    expect(within(index).queryByRole('link', { name: 'Sidebar' })).toBeNull();
+    fireEvent.click(within(index).getByRole('link', { name: 'Language' }));
+    expect(await screen.findByRole('button', { name: 'Deutsch' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Start page' })).toBeNull();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'start page' } });
+    expect(screen.getByRole('heading', { name: 'No setting matches “start page”.' })).toBeInTheDocument();
+  } finally {
+    slot.remove();
   }
 });
 
@@ -319,7 +369,7 @@ test('search finds settings in every section and opens the one picked at its row
   const results = screen.getByRole('heading', { level: 2, name: /settings match “volume”/ }).closest('section')!;
   const names = within(results).getAllByRole('link').map(link => link.querySelector('strong')!.textContent);
   expect(names).toEqual(expect.arrayContaining(['Main volume', 'Effects volume', 'Music volume', 'Voice volume']));
-  expect(screen.queryByRole('heading', { level: 2, name: 'General' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { level: 2, name: 'Board & pieces' })).not.toBeInTheDocument();
 
   fireEvent.click(within(results).getByRole('link', { name: /^Music volume/ }));
   expect(location().pathname).toBe('/settings/sound');
@@ -334,9 +384,19 @@ test('search finds settings in every section and opens the one picked at its row
   expect(screen.getByRole('heading', { level: 2, name: 'Sound' })).toBeInTheDocument();
 });
 
+test('search opens the part of Board & pieces that holds the row', async () => {
+  fakeServer();
+  const { location } = renderAt('/settings');
+  fireEvent.change(await screen.findByRole('searchbox', { name: 'Search settings' }), { target: { value: 'legal moves' } });
+  fireEvent.click(screen.getByRole('link', { name: /^Show legal moves/ }));
+  expect(location().hash).toBe('#setting-board-legalDots');
+  await waitFor(() => expect(switchNamed(/Show legal moves/)).toHaveFocus());
+  expect(screen.queryByRole('option')).toBeNull();
+});
+
 test('search ignores accents and matches every word', async () => {
   fakeServer();
-  renderAt('/settings');
+  renderAt('/settings/general');
   fireEvent.click(await screen.findByRole('button', { name: 'Español' }));
   fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar en los ajustes' }), { target: { value: 'musica volumen' } });
   const results = screen.getByRole('heading', { level: 2, name: /coincide/ }).closest('section')!;

@@ -1,467 +1,10 @@
-// Settings: one section per page (general, board, sound, coach and voice, learning, analysis,
-// engines, accessibility, data), picked from the index. The Engines rows live in _engines.scss.
-@use "sass:map";
+// Settings: the list of sections, and beside it the chosen one. A phone has the list as a page of its own.
+// The Engines rows live in _engines.scss.
 @use "sass:list";
 @use "tokens" as *;
 @use "mixins" as *;
 
-#settings {
-  padding-bottom: 72px;
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  align-items: start;
-  gap: 32px;
-  color: $lobby-ink;
-}
-
-/* The index: one link per section page. It stays put while a long section scrolls. */
-.settings-index {
-  position: sticky;
-  top: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-/* The title, and the search box beside it. */
-.settings-head {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-}
-.settings-head h1 {
-  flex: 1 1 auto;
-  margin: 0;
-}
-.settings-search {
-  flex: 0 1 320px;
-  min-width: 0;
-  min-height: 40px;
-  padding: 8px 14px 8px 38px;
-  border: 1.5px solid $lobby-line-strong;
-  border-radius: 12px;
-  background: $white
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b766b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")
-    no-repeat 13px center;
-  font: 600 #{$fs-md} $font-sans;
-  color: $lobby-ink;
-  @include focus-ring;
-}
-.settings-search::placeholder {
-  color: $lobby-muted;
-}
-.settings-index a {
-  padding: 6px 10px;
-  border-radius: 8px;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-muted;
-  text-decoration: none;
-  @include focus-ring;
-}
-.settings-index a:hover,
-.settings-index a[aria-current] {
-  background: $lobby-track;
-  color: $lobby-ink;
-}
-
-/* Sections: white cards of rows. */
-.settings-sections {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.settings-group {
-  scroll-margin-top: 24px;
-  padding: 14px 18px;
-  border: 1.5px solid $lobby-line;
-  border-radius: 18px;
-  background: $white;
-  box-shadow: 0 3px 0 $lobby-line;
-}
-.settings-group h2 {
-  margin: 0 0 2px;
-  font: 900 #{$fs-sm} $font-sans;
-  color: $lobby-muted;
-}
-
-/* A row: label and note on the left, the control on the right. */
-.settings-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 9px 0;
-  border-top: 1.5px solid $lobby-track;
-}
-.settings-group h2 + .settings-row,
-.settings-subheading + .settings-row {
-  border-top: 0;
-}
-/* A heading that splits a long section into parts. */
-.settings-subheading {
-  margin: 14px 0 2px;
-  padding-top: 12px;
-  border-top: 1.5px solid $lobby-track;
-  font: 900 #{$fs-xs} $font-sans;
-  color: $lobby-muted;
-}
-.settings-group h2 + .settings-subheading,
-.settings-board-options > .settings-subheading:first-child {
-  margin-top: 4px;
-  padding-top: 0;
-  border-top: 0;
-}
-.settings-row-text {
-  flex: 1 1 280px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.settings-row-text strong {
-  font: 900 #{$fs-md} $font-sans;
-}
-.settings-row-text small {
-  font-size: $fs-xs;
-  line-height: 1.35;
-  color: $lobby-muted;
-}
-.settings-row.disabled .settings-row-text {
-  opacity: 0.45;
-}
-.settings-switch:has(input:disabled) {
-  cursor: default;
-}
-.settings-switch input:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.settings-confirm {
-  display: flex;
-  gap: 8px;
-}
-
-/* Account: who is signed in, and rows that open another page. */
-.settings-group h2 + .settings-account { border-top: 0; }
-.settings-avatar {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: $gold-300;
-  color: $forest;
-  font: 900 #{$fs-lg} $font-sans;
-}
-.settings-account .settings-row-text {
-  flex-basis: 160px;
-  overflow-wrap: anywhere;
-}
-.settings-door {
-  flex-wrap: nowrap;
-  color: inherit;
-  text-decoration: none;
-  @include focus-ring;
-}
-.settings-door:hover strong {
-  text-decoration: underline;
-}
-
-/* The name and its (i): the description shows on hover, keyboard focus or a tap (TooltipLayer). */
-.settings-row-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.settings-info {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin: -4px 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: $lobby-muted;
-  cursor: help;
-  @include focus-ring;
-}
-.settings-info:hover {
-  background: $lobby-track;
-  color: $lobby-ink;
-}
-/* A row found by search: a moment of highlight so the eye lands on it. */
-.settings-row.settings-found,
-.settings-subheading.settings-found,
-.settings-block.settings-found {
-  margin-inline: -10px;
-  padding-inline: 10px;
-  border-radius: 10px;
-  background: $lobby-selected;
-  box-shadow: inset 0 0 0 1.5px $lobby-selected-line;
-  transition: background 0.4s;
-}
-.settings-section-note {
-  margin: 0 0 8px;
-  font-size: $fs-xs;
-  line-height: 1.4;
-  color: $lobby-muted;
-}
-.settings-value {
-  font: 800 #{$fs-md} $font-sans;
-}
-
-/* On/off: a small track with a sliding knob. */
-.settings-switch label {
-  cursor: pointer;
-}
-.settings-switch input {
-  appearance: none;
-  position: relative;
-  flex: none;
-  width: 40px;
-  height: 22px;
-  margin: 0;
-  border-radius: 999px;
-  background: $stone;
-  cursor: pointer;
-  transition: background 0.2s;
-  @include focus-ring;
-}
-.settings-switch input::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: $white;
-  box-shadow: 0 1px 2px rgba($black, 0.25);
-  transition: transform 0.2s;
-}
-.settings-switch input:checked {
-  background: $lobby-green;
-}
-.settings-switch input:checked::after {
-  transform: translateX(18px);
-}
-
-/* Segmented choices (language, voice, volume, analysis engine): a white pill on a sand track. */
-#settings .settings-segments {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 10px;
-  background: $lobby-track;
-}
-// The chosen option sits on the house green pill, as in the Arena and the bot lobby.
-#settings .settings-segments::before {
-  border-radius: 7px;
-  background: $lobby-button;
-  box-shadow: 0 2px 0 $lobby-button-shade;
-}
-#settings .settings-segments button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border: 0;
-  border-radius: 7px;
-  font: 800 #{$fs-sm} $font-sans;
-  white-space: nowrap;
-  color: $lobby-muted;
-}
-#settings .settings-segments button.selected {
-  color: $white;
-  font-weight: 800;
-}
-// A choice with a long or open-ended list (the analysis engine) is a dropdown, not segments.
-#settings .settings-select {
-  min-width: 200px;
-  padding: 8px 36px 8px 12px;
-  border: 1.5px solid $lobby-line-strong;
-  border-radius: 10px;
-  background: $white;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
-  cursor: pointer;
-}
-#settings .settings-select:focus-visible {
-  @include focus-ring;
-}
-// The lobby's segments show counts in small mono spans; a language name is not one.
-#settings .settings-segments button span {
-  margin: 0;
-  font: inherit;
-  opacity: 1;
-}
-#settings .settings-segments .flag-icon {
-  border-radius: 2px;
-}
-
-/* A level (volume) slider, its value, and an optional sample button. */
-.settings-level {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.settings-level input[type="range"] {
-  width: 180px;
-  height: 22px;
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  @include focus-ring;
-}
-.settings-level input[type="range"]::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(to right, $lobby-green var(--level), $lobby-track var(--level));
-}
-.settings-level input[type="range"]::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(to right, $lobby-green var(--level), $lobby-track var(--level));
-}
-.settings-level input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -6px;
-  border: 2px solid $lobby-green;
-  border-radius: 50%;
-  background: $white;
-  box-shadow: 0 1px 2px rgba($black, 0.25);
-}
-.settings-level input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 2px solid $lobby-green;
-  border-radius: 50%;
-  background: $white;
-}
-.settings-level input[type="range"]:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.settings-level output {
-  min-width: 40px;
-  font: 500 #{$fs-sm} $font-mono;
-  color: $lobby-muted;
-  text-align: right;
-}
-#settings .settings-sample {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  min-height: 32px;
-  padding: 0;
-}
-
-/* Board & pieces: the preview beside the options, stacked on narrow screens. */
-.settings-board-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  align-items: start;
-  gap: 8px 24px;
-}
-.settings-board-options {
-  min-width: 0;
-  grid-row: 1;
-  grid-column: 1;
-}
-.settings-preview {
-  position: sticky;
-  top: 28px;
-  grid-row: 1;
-  grid-column: 2;
-  margin: 8px 0 0;
-}
-.settings-preview-board {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 3px 0 $lobby-line;
-}
-.settings-preview-board .square img {
-  object-fit: contain;
-  width: 85%;
-  height: 85%;
-}
-.settings-preview-board .coordinate {
-  font-size: $fs-2xs;
-}
-
-/* Pieces and board colours: tiles with a swatch. */
-.settings-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 8px;
-  padding: 8px 0 4px;
-}
-.settings-tiles.boards {
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-}
-.settings-tile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 2px solid $lobby-line;
-  border-radius: 12px;
-  background: $white;
-  color: $lobby-ink;
-  font: 900 #{$fs-md} $font-sans;
-  text-align: left;
-  @include focus-ring;
-}
-.settings-tile:hover {
-  border-color: $lobby-hover-line;
-}
-.settings-tile[aria-checked="true"] {
-  border-color: $lobby-green;
-  background: $lobby-tile;
-}
-.settings-tile-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.settings-tile-text small {
-  font: 400 #{$fs-xs}/ 1.3 $font-sans;
-  color: $lobby-muted;
-}
-.settings-piece-swatch {
-  flex: none;
-  width: 60px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: var(--light-square);
-}
-.settings-piece-swatch img {
-  width: 19px;
-  height: 28px;
-  object-fit: contain;
-}
-.settings-board-swatch {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-radius: 6px;
-  overflow: hidden;
-}
+$gutter: 14px; // what a phone leaves free at the sides (_phone.scss)
 $board-swatches: (
   forest: ($board-forest-light, $board-forest-dark),
   maple: ($board-maple-light, $board-maple-dark),
@@ -469,104 +12,940 @@ $board-swatches: (
   walnut: ($board-walnut-light, $board-walnut-dark),
   contrast: ($board-contrast-light, $board-contrast-dark),
 );
-@each $theme, $colours in $board-swatches {
-  .settings-board-swatch.board-#{$theme} i {
-    background: list.nth($colours, 1);
-  }
-  .settings-board-swatch.board-#{$theme} i.dark {
-    background: list.nth($colours, 2);
+// What is chosen carries this mark, so it never depends on a colour alone.
+@mixin chosen-mark($inset: -7px) {
+  &::after {
+    @include check-mark($white, 14px);
+    position: absolute;
+    top: $inset;
+    right: $inset;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid $paper;
+    border-radius: 50%;
+    background: $pine;
   }
 }
 
-/* Voice packs: a compact table under the voice rows. */
+#settings {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+  padding-bottom: 72px;
+  color: $lobby-ink;
+}
+
+/* The list, with the title and the search on top. It stays while a long section scrolls. */
+.settings-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: var(--app-vh, 100vh);
+  margin: 0 -8px;
+  padding: 4px 8px 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  h1 {
+    margin: 0 0 0 8px;
+    font: 900 #{$fs-5xl}/1.15 $font-sans;
+    letter-spacing: -0.02em;
+  }
+}
+.settings-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px 8px 40px;
+  border: 1.5px solid $sage-300;
+  border-radius: 12px;
+  background: $white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23667166' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")
+    no-repeat 14px center;
+  font: 600 #{$fs-base} $font-sans;
+  color: $lobby-ink;
+  @include focus-ring;
+  &::placeholder {
+    color: $sage-600;
+  }
+}
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 3px 12px 3px 8px;
+    border-radius: 14px;
+    font: 800 #{$fs-base}/1.2 $font-sans;
+    color: $lobby-ink;
+    text-decoration: none;
+    &:focus-visible {
+      outline: 3px solid $focus-gold;
+      outline-offset: -1px;
+    }
+    &:hover {
+      background: $lobby-track;
+    }
+    &[aria-current] {
+      background: $pine;
+      color: $white;
+    }
+  }
+}
+.settings-picture {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  @include motion-ok {
+    transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.6, 1);
+    a:hover > & {
+      transform: scale(1.14) rotate(-5deg);
+    }
+  }
+}
+
+/* The chosen section lies on the page itself. */
+.settings-sections {
+  container: settings / inline-size;
+  min-width: 0;
+  padding-top: 8px;
+}
+.settings-group {
+  max-width: 720px;
+  &:has(> .looks) {
+    max-width: none;
+  }
+}
+
+/* A row: what it is on the left, its control on the right. */
+.settings-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 15px 0;
+  border-top: 1.5px solid $lobby-line;
+}
+.settings-group > .sr-only + .settings-row,
+.settings-group > :first-child,
+.settings-subheading + .settings-row,
+.settings-section-note + .settings-row,
+.looks-panel > :first-child {
+  border-top: 0;
+}
+.settings-group > .sr-only + .settings-row,
+.settings-group > .settings-row:first-child {
+  padding-top: 6px;
+}
+.settings-subheading {
+  margin: 34px 0 4px;
+  font: 900 #{$fs-2xl}/1.25 $font-sans;
+  color: $lobby-ink;
+}
+.settings-group > .sr-only + .settings-subheading,
+.settings-group > .settings-subheading:first-child {
+  margin-top: 0;
+}
+.settings-row-text {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  strong {
+    font: 800 #{$fs-lg}/1.3 $font-sans;
+  }
+  small {
+    max-width: 60ch;
+    font-size: $fs-md;
+    line-height: 1.4;
+    color: $sage-700;
+  }
+}
+.settings-row.disabled {
+  strong,
+  input,
+  .settings-segments {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+.settings-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-value {
+  font: 800 #{$fs-lg} $font-sans;
+}
+.settings-section-note {
+  max-width: 62ch;
+  margin: 0 0 8px;
+  font-size: $fs-base;
+  line-height: 1.45;
+  color: $sage-700;
+}
+.settings-problem {
+  flex-basis: 100%;
+  margin: 0 0 8px;
+  font-size: $fs-base;
+  font-weight: 700;
+  color: $red-600;
+}
+
+/* The name and its (i). With a mouse it only comes when the row is looked at. */
+.settings-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+// The small controls answer a finger beside them too.
+.settings-info,
+.settings-switch input,
+.settings-about-list a {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -9px -8px;
+  }
+}
+.settings-info {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: $sage-700;
+  cursor: help;
+  @include focus-ring;
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  &:hover {
+    background: $lobby-track;
+  }
+  @media (hover: hover) {
+    opacity: 0;
+    .settings-row:is(:hover, :focus-within) & {
+      opacity: 1;
+    }
+  }
+  @media (hover: none) {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+  }
+}
+/* A row found by search: a moment of light, so the eye lands on it. */
+.settings-found {
+  border-radius: 12px;
+  background: $lobby-pill;
+  box-shadow: 0 0 0 10px $lobby-pill;
+  transition: background 0.4s;
+}
+
+/* On and off: the knob moves and the track fills. */
+.settings-switch label {
+  cursor: pointer;
+}
+.settings-switch input {
+  appearance: none;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border: 2px solid $sage-600;
+  border-radius: 15px;
+  background: $white;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+  @include focus-ring;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $sage-600;
+    transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.6, 1), background 0.18s;
+  }
+  &:checked {
+    border-color: $pine-leaf;
+    background: $pine-leaf;
+    &::after {
+      background: $white;
+      transform: translateX(22px) scale(1.16);
+    }
+  }
+  &:active:not(:disabled)::after {
+    width: 23px;
+    border-radius: 9px;
+  }
+  &:checked:active:not(:disabled)::after {
+    transform: translateX(17px) scale(1.1);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* One of a few: the house green sits on the chosen one. */
+#settings .settings-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: $lobby-track;
+  &::before {
+    border-radius: 9px;
+    background: $lobby-button;
+    box-shadow: 0 2px 0 $lobby-button-shade;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 9px;
+    font: 800 #{$fs-base} $font-sans;
+    white-space: nowrap;
+    color: $sage-700;
+    &.selected {
+      color: $white;
+    }
+    span {
+      margin: 0;
+      font: inherit;
+      opacity: 1;
+    }
+  }
+}
+/* One of many (an engine, a flag), and a word to type. */
+#settings .settings-select,
+.settings-field input {
+  width: auto;
+  min-width: 200px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1.5px solid $sage-300;
+  border-radius: 12px;
+  background-color: $white;
+  font: 700 #{$fs-lg} $font-sans;
+  color: $lobby-ink;
+}
+#settings .settings-select {
+  cursor: pointer;
+}
+.settings-field {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+  .country-flag {
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba($ink, 0.12);
+  }
+  input[aria-invalid="true"] {
+    border-color: $red-600;
+  }
+  input::placeholder {
+    color: $sage-600;
+  }
+}
+
+/* How loud: a slider, its number and, where there is one, a sample to hear. */
+.settings-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  input[type="range"] {
+    width: 210px;
+    height: 30px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    @include focus-ring;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, $pine-leaf var(--level), $sage-200 var(--level));
+  }
+  input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, $pine-leaf var(--level), $sage-200 var(--level));
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -8px;
+    border: 3px solid $pine-leaf;
+    border-radius: 50%;
+    background: $white;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 3px solid $pine-leaf;
+    border-radius: 50%;
+    background: $white;
+  }
+  output {
+    min-width: 48px;
+    font: 800 #{$fs-base} $font-sans;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+#settings .settings-sample {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+/* Account: who is signed in, and the pages behind it. */
+.settings-account {
+  .settings-row-text {
+    flex-basis: 180px;
+    overflow-wrap: anywhere;
+  }
+  strong {
+    font-size: $fs-2xl;
+    font-weight: 900;
+  }
+}
+.settings-account-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.settings-door {
+  flex-wrap: nowrap;
+  color: inherit;
+  text-decoration: none;
+  @include focus-ring;
+  strong {
+    color: $brand-green;
+  }
+  &:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Nothing to choose here yet, and why. */
+.settings-nothing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  p {
+    flex: 1 1 260px;
+    max-width: 44ch;
+    margin: 0;
+    font-size: $fs-lg;
+    line-height: 1.5;
+  }
+}
+
+/* Language: four flags. */
+.settings-flags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+  max-width: 620px;
+  margin: 6px 0 22px;
+  padding: 6px 6px 0;
+  button {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    font: 800 #{$fs-lg} $font-sans;
+    color: $lobby-ink;
+    @include focus-ring;
+    &:focus-visible {
+      outline-offset: 10px;
+    }
+  }
+  .flag-icon {
+    width: 100%;
+    height: auto;
+    border-radius: 10%/15%;
+    @include motion-ok {
+      transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+  }
+  button:hover .flag-icon {
+    transform: rotate(-3deg) scale(1.03);
+  }
+  button:active .flag-icon {
+    transform: scale(0.96);
+  }
+  [aria-pressed="true"] {
+    @include chosen-mark(-10px);
+    .flag-icon {
+      box-shadow: 0 0 0 4px $paper, 0 0 0 8px $pine;
+    }
+  }
+}
+
+/* Board & pieces: a real board, and beside it what can stand and lie on it. */
+.looks {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 20px clamp(26px, 4cqw, 52px);
+}
+.looks-stand {
+  display: contents;
+}
+.looks-board {
+  --edge: var(--tour-rim, color-mix(in oklab, var(--dark-square), #{$ink} 42%));
+  grid-area: 1 / 1 / 3 / 2;
+  position: sticky;
+  top: 20px;
+  width: 100%;
+  max-width: calc(var(--app-vh, 100vh) - 90px);
+  margin: 0 0 10px;
+  padding: clamp(6px, 1.7cqw, 15px);
+  border-radius: clamp(10px, 2cqw, 18px);
+  background: var(--edge);
+  box-shadow:
+    inset 0 1.5px 0 rgba($white, 0.28),
+    0 clamp(4px, 1cqw, 9px) 0 color-mix(in oklab, var(--edge), $ink 52%),
+    0 clamp(8px, 2.6cqw, 22px) clamp(12px, 3cqw, 28px) rgba($ink, 0.16);
+}
+.settings-preview-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-radius: 4px;
+  overflow: hidden;
+  .square img {
+    object-fit: contain;
+    width: 85%;
+    height: 85%;
+  }
+  .coordinate {
+    font-size: $fs-xs;
+  }
+}
+.looks-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.looks-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 6px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: $lobby-ink;
+  text-align: center;
+  @include focus-ring;
+  > span {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .look-board {
+    width: 46px;
+  }
+  strong {
+    max-width: 100%;
+    font: 900 #{$fs-base}/1.25 $font-sans;
+  }
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 700 #{$fs-sm}/1.35 $font-sans;
+    color: $sage-700;
+  }
+  &:hover {
+    background: $lobby-track;
+  }
+  &[aria-pressed="true"] {
+    background: $lobby-pill;
+    box-shadow: inset 0 0 0 2.5px $pine;
+  }
+}
+.looks-panel {
+  grid-column: 2;
+  min-width: 0;
+  h4 {
+    margin: 20px 0 8px;
+    font: 800 #{$fs-base} $font-sans;
+    color: $sage-700;
+  }
+  .settings-search + h4 {
+    margin-top: 16px;
+  }
+}
+
+/* A board seen from above, four squares a side. */
+.look-board {
+  --edge: var(--tour-rim, color-mix(in oklab, var(--dark-square), #{$ink} 42%));
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+  border-radius: 3px;
+  background: repeating-conic-gradient(var(--dark-square) 0 25%, var(--light-square) 0 50%) 0 0 / 50% 50%;
+  box-shadow: 0 0 0 3px var(--edge), 0 4px 0 3px color-mix(in oklab, var(--edge), $ink 52%);
+  // One from the shop: its colours and its inlay come with it.
+  &.shop-stage[data-board] {
+    background: none;
+    .shop-position {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      border-radius: inherit;
+      overflow: hidden;
+      background: repeating-conic-gradient(var(--dark-square) 0 25%, var(--light-square) 0 50%) 0 0 / 50% 50%;
+    }
+  }
+}
+@each $theme, $colours in $board-swatches {
+  .look-board.board-#{$theme} {
+    --light-square: #{list.nth($colours, 1)};
+    --dark-square: #{list.nth($colours, 2)};
+    --tour-rim: initial;
+  }
+}
+
+/* Every set stands on a square of the board that is in use, so the picker is a piece of that board. */
+.looks-tiles {
+  display: grid;
+  .settings-search + & {
+    margin-top: 16px;
+  }
+  &.of-pieces {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    .look {
+      aspect-ratio: 1;
+      background: var(--light-square);
+      &:nth-child(even) {
+        background: var(--dark-square);
+      }
+      &:first-child {
+        border-top-left-radius: 10px;
+      }
+      &:nth-child(5) {
+        border-top-right-radius: 10px;
+      }
+    }
+    img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+    }
+  }
+  &.of-board {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 20px 16px;
+    padding: 6px;
+    .look {
+      border-radius: 6px;
+    }
+  }
+}
+.look {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  &:focus-visible {
+    z-index: 2;
+    outline: 3px solid $focus-gold;
+    outline-offset: 2px;
+  }
+  &[aria-selected="true"] {
+    z-index: 1;
+    @include chosen-mark;
+  }
+  .of-pieces > &[aria-selected="true"] {
+    box-shadow: inset 0 0 0 4px $pine, inset 0 0 0 6px $paper;
+  }
+  .of-board > &[aria-selected="true"] {
+    box-shadow: 0 0 0 7px $paper, 0 0 0 11px $pine;
+    &::after {
+      top: -14px;
+      right: -14px;
+    }
+  }
+  &[aria-busy="true"] {
+    opacity: 0.6;
+  }
+  @include motion-ok {
+    > * {
+      transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+    &:hover > * {
+      transform: translateY(-4px);
+    }
+    &:active > * {
+      transform: scale(0.94);
+    }
+  }
+}
+.looks-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  border-radius: 10px;
+  color: $brand-green;
+  text-decoration: none;
+  @include focus-ring;
+  > span {
+    display: flex;
+    gap: 12px;
+    padding: 0 10px 9px;
+    background: linear-gradient($sand-300, $sand-300) 0 100% / 100% 9px no-repeat;
+    border-radius: 3px;
+    box-shadow: 0 4px 0 $sand-400;
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 58px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .look-board {
+    width: 42px;
+  }
+  b {
+    font: 800 #{$fs-lg} $font-sans;
+  }
+  &:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @include motion-ok {
+    i {
+      transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+    @for $n from 1 through 3 {
+      &:hover i:nth-child(#{$n}) {
+        transform: translateY(-5px);
+        transition-delay: ($n - 1) * 45ms;
+      }
+    }
+  }
+}
+
+/* No room for two columns: a small board with the three choices beside it, and below what there is. */
+@container settings (max-width: 660px) {
+  .looks {
+    display: block;
+  }
+  .looks-stand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: var(--stand-top, 0px);
+    z-index: 4;
+    margin: 0 (-$gutter) 14px;
+    padding: 6px $gutter 16px;
+    background: $paper;
+  }
+  .looks-board {
+    position: static;
+    margin: 0;
+    max-width: 300px;
+  }
+  .settings-preview-board .coordinate {
+    display: none;
+  }
+  .looks-tabs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .looks-tab {
+    flex-direction: row;
+    gap: 10px;
+    padding: 5px 8px;
+    text-align: left;
+    > span {
+      flex: none;
+      width: 46px;
+      height: 46px;
+    }
+    .look-board {
+      width: 34px;
+    }
+    strong {
+      min-width: 0;
+    }
+  }
+}
+// A phone on its side: the whole board fits above the tab bar, with the three choices beside it.
+@media (max-height: 480px) {
+  .looks-stand {
+    position: static;
+    grid-template-columns: auto minmax(0, 340px);
+    gap: 28px;
+  }
+  .looks-board {
+    width: max(180px, calc(var(--app-vh, 100vh) - 164px));
+  }
+}
+
+/* Voice packs: a table under the voice rows. */
 .settings-packs {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding-bottom: 6px;
-}
-.settings-packs .settings-subheading {
-  margin-bottom: 0;
+  .settings-subheading {
+    margin-bottom: 0;
+  }
 }
 .settings-packs-note {
+  max-width: 62ch;
   margin: 0;
-  font-size: $fs-xs;
-  line-height: 1.35;
-  color: $lobby-muted;
+  font-size: $fs-base;
+  line-height: 1.45;
+  color: $sage-700;
 }
 #settings .voice-packs {
   gap: 0;
-  border: 1.5px solid $lobby-track;
-  border-radius: 12px;
-  overflow: hidden;
 }
 #settings .voice-pack {
   gap: 10px;
-  padding: 7px 10px;
+  padding: 10px 0;
   border: 0;
   border-radius: 0;
-  background: $white;
+  background: none;
+  + .voice-pack {
+    border-top: 1.5px solid $lobby-line;
+  }
 }
-#settings .voice-pack + .voice-pack {
-  border-top: 1.5px solid $lobby-track;
-}
-#settings .voice-pack.installed {
-  background: $lobby-tile;
-}
-#settings .voice-pack-info strong {
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
-}
-#settings .voice-pack-info small {
-  font: 500 #{$fs-xs} $font-mono;
-  color: $lobby-muted;
+#settings .voice-pack-info {
+  strong {
+    font: 800 #{$fs-base} $font-sans;
+    color: $lobby-ink;
+  }
+  small {
+    font: 600 #{$fs-sm} $font-sans;
+    color: $sage-700;
+  }
 }
 #settings .voice-pack .button {
-  min-height: 30px;
-  padding: 4px 12px;
-  font-size: $fs-xs;
+  min-height: 36px;
+  padding: 4px 14px;
+  font-size: $fs-md;
 }
 
-/* Search results: one link per matching setting, with its section and description. */
-.settings-results h2 {
-  margin-bottom: 8px;
-}
-.settings-results ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.settings-results li + li {
-  border-top: 1.5px solid $lobby-track;
-}
-.settings-results a {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 0 -10px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  color: $lobby-ink;
-  text-decoration: none;
-  @include focus-ring;
-}
-.settings-results a:hover {
-  background: $lobby-tile;
-}
-.settings-results strong {
-  font: 900 #{$fs-md} $font-sans;
-}
-.settings-results small {
-  font-size: $fs-xs;
-  line-height: 1.35;
-  color: $lobby-muted;
+/* What the search found, each leading to its row. */
+.settings-results {
+  h2 {
+    margin: 0 0 10px;
+    font: 900 #{$fs-2xl}/1.25 $font-sans;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li + li {
+    border-top: 1.5px solid $lobby-line;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 -12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: $lobby-ink;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  a:hover {
+    background: $lobby-track;
+  }
+  strong {
+    display: block;
+    font: 800 #{$fs-lg}/1.3 $font-sans;
+  }
+  small {
+    display: block;
+    font-size: $fs-md;
+    line-height: 1.4;
+    color: $sage-700;
+  }
 }
 
 /* Sidebar: the links in the rail, in order, and the pages that can be added. */
 .settings-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   margin: 4px 0 8px;
   padding: 0;
   list-style: none;
@@ -574,70 +953,74 @@ $board-swatches: (
 .settings-nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 4px 6px 4px 10px;
-  border: 1.5px solid $lobby-line;
-  border-radius: 12px;
-  background: $white;
-}
-.settings-nav-item[draggable="true"] {
-  cursor: grab;
-}
-.settings-nav-item.dragging {
-  opacity: 0.45;
-}
-.settings-nav-item.off {
-  border-style: dashed;
-  background: $lobby-track;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 0;
+  & + & {
+    border-top: 1.5px solid $lobby-line;
+  }
+  &[draggable="true"] {
+    cursor: grab;
+  }
+  &.dragging {
+    opacity: 0.45;
+  }
 }
 .settings-nav-grip {
   flex: none;
-  color: $lobby-muted;
+  color: $sage-600;
 }
 .settings-nav-icon {
   flex: none;
-  width: 20px;
-  height: 20px;
-  background: $lobby-ink;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-}
-.settings-nav-item.off .settings-nav-icon {
-  background: $lobby-muted;
+  width: 32px;
+  height: 32px;
+  background: var(--icon) center / contain no-repeat;
 }
 .settings-nav-name {
   flex: 1 1 auto;
   min-width: 0;
-  font: 800 #{$fs-md} $font-sans;
-  color: $lobby-ink;
+  font: 800 #{$fs-lg} $font-sans;
 }
 .settings-nav-actions {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-}
-.settings-nav-actions .icon-button {
-  width: 32px;
-  height: 32px;
-  display: inline-grid;
-  place-items: center;
-}
-.settings-nav-actions .icon-button:disabled {
-  opacity: 0.3;
-}
-.settings-nav-actions .text-button {
-  padding: 4px 10px;
-  font: 800 #{$fs-sm} $font-sans;
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    &:disabled {
+      opacity: 0.3;
+    }
+  }
+  .text-button {
+    padding: 8px 10px;
+    font: 800 #{$fs-base} $font-sans;
+  }
 }
 
-/* About: the version, the release, the data folder, engines, shortcuts and credits. */
+/* The grades of a review, as they look with this choice. */
+.settings-grade-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 12px;
+  font-size: $fs-base;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* About: who makes it, the version, shortcuts and what it is built with. */
 .torre-support {
-  margin: 8px 0;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: $paper;
-
   summary {
     display: flex;
     align-items: center;
@@ -645,14 +1028,21 @@ $board-swatches: (
     flex-wrap: wrap;
     gap: 6px 14px;
     padding-block: 10px;
+    border-radius: 10px;
     cursor: pointer;
     list-style: none;
-    font-size: $fs-md;
     @include focus-ring;
-
-    &::-webkit-details-marker { display: none; }
-    strong { font-weight: 900; }
-    small { display: block; color: $muted; font-size: $fs-sm; }
+    &::-webkit-details-marker {
+      display: none;
+    }
+    strong {
+      font: 900 #{$fs-2xl}/1.25 $font-sans;
+    }
+    small {
+      display: block;
+      font-size: $fs-base;
+      color: $sage-700;
+    }
     span:last-child {
       display: flex;
       align-items: center;
@@ -660,24 +1050,39 @@ $board-swatches: (
       font-weight: 800;
       color: $brand-green;
     }
-    &:hover span:last-child { text-decoration: underline; }
+    &:hover span:last-child {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
-  &[open] .glyph { transform: rotate(180deg); }
+  &[open] .glyph {
+    transform: rotate(180deg);
+  }
 }
 .torre-support-body {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 10px;
-  padding-block: 12px 16px;
-  border-top: 1px solid $lobby-line;
-  font-size: $fs-md;
-
-  p { margin: 0; max-width: 62ch; line-height: 1.5; }
-  img { grid-area: 1 / 2 / 3; }
+  gap: 12px 20px;
+  padding-block: 6px 20px;
+  font-size: $fs-base;
+  p {
+    max-width: 58ch;
+    margin: 0;
+    line-height: 1.5;
+  }
+  img {
+    grid-area: 1 / 2 / 3;
+  }
   @include down(sm) {
-    img { grid-row: 1; width: 68px; height: 68px; }
-    .torre-support-links { grid-column: 1 / -1; }
+    img {
+      grid-row: 1;
+      width: 72px;
+      height: 72px;
+    }
+    .torre-support-links {
+      grid-column: 1 / -1;
+    }
   }
 }
 .torre-support-links {
@@ -689,10 +1094,10 @@ $board-swatches: (
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 40px;
-    padding: 6px 12px;
-    border-radius: 10px;
-    font: 800 #{$fs-sm} $font-sans;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font: 800 #{$fs-base} $font-sans;
     text-decoration: none;
     color: $white;
     background: $lobby-button;
@@ -703,24 +1108,27 @@ $board-swatches: (
       background: $sunlight;
       @include press(3px, $brand-gold);
     }
-    &:hover { filter: brightness(1.06); }
-    @include down(sm) { flex: 1 1 auto; min-height: 44px; }
+    &:hover {
+      filter: brightness(1.06);
+    }
+    @include down(sm) {
+      flex: 1 1 auto;
+    }
   }
 }
 .settings-release {
+  max-width: 62ch;
   margin: 0 0 6px;
-  font-size: $fs-sm;
+  font-size: $fs-base;
   line-height: 1.5;
-  color: $lobby-ink;
 }
 .settings-path {
   display: block;
   margin: -2px 0 8px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: $lobby-track;
-  font: 500 #{$fs-sm} $font-mono;
-  color: $lobby-ink;
+  font: 500 #{$fs-md} $font-mono;
   overflow-wrap: anywhere;
 }
 .settings-about-list {
@@ -729,111 +1137,216 @@ $board-swatches: (
   margin: 2px 0 8px;
   padding: 0;
   list-style: none;
-}
-.settings-about-list li {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  padding: 7px 0;
-  font-size: $fs-sm;
-}
-.settings-about-list li + li {
-  border-top: 1.5px solid $lobby-track;
-}
-.settings-about-list strong {
-  min-width: 160px;
-  font-weight: 800;
-  color: $lobby-ink;
-}
-.settings-about-list span {
-  flex: 1 1 auto;
-  color: $lobby-muted;
-}
-.settings-about-list a {
-  font: 500 #{$fs-xs} $font-mono;
-  color: $lobby-green;
+  li {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    padding: 10px 0;
+    font-size: $fs-base;
+  }
+  li + li {
+    border-top: 1.5px solid $lobby-line;
+  }
+  strong {
+    min-width: 190px;
+    font-weight: 800;
+  }
+  span {
+    flex: 1 1 180px;
+    color: $sage-700;
+  }
+  a {
+    font-size: $fs-md;
+    font-weight: 700;
+    color: $brand-green;
+    &::before {
+      inset-block: -12px;
+    }
+  }
 }
 .settings-shortcuts {
   display: grid;
   grid-template-columns: max-content 1fr;
   align-items: center;
-  gap: 8px 16px;
-  margin: 4px 0 8px;
-  font-size: $fs-sm;
-}
-.settings-shortcuts dt {
-  display: flex;
-  gap: 4px;
-}
-.settings-shortcuts dd {
-  margin: 0;
-  color: $lobby-ink;
-}
-.settings-shortcuts kbd {
-  min-width: 26px;
-  padding: 2px 7px;
-  border: 1.5px solid $lobby-line-strong;
-  border-radius: 6px;
-  background: $white;
-  box-shadow: 0 2px 0 $lobby-line;
-  font: 600 #{$fs-xs} $font-mono;
-  text-align: center;
-  color: $lobby-ink;
+  gap: 10px 16px;
+  margin: 8px 0;
+  font-size: $fs-base;
+  dt {
+    display: flex;
+    gap: 4px;
+  }
+  dd {
+    margin: 0;
+  }
+  kbd {
+    min-width: 30px;
+    padding: 3px 8px;
+    border: 1.5px solid $sage-300;
+    border-radius: 7px;
+    background: $white;
+    box-shadow: 0 2px 0 $sage-300;
+    font: 700 #{$fs-sm} $font-mono;
+    text-align: center;
+  }
 }
 
-@include down(md) {
-  .settings-search {
-    flex-basis: 100%;
-  }
+@include down(lg) {
   #settings {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding-bottom: 48px;
+    grid-template-columns: 206px minmax(0, 1fr);
   }
-  .settings-index {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
+}
+
+/* A phone: the list of sections is a page of its own, and so is each section. */
+#settings.phone-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding-block: 0 48px;
+  &:has(> .phone-settings-head.sub) {
+    gap: 0;
   }
-  .settings-index a {
-    background: $lobby-track;
-    border-radius: 999px;
+}
+.phone-settings-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -4px;
+  padding-top: 10px;
+  h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font: 900 #{$fs-3xl}/1.2 $font-sans;
+    letter-spacing: 0;
   }
-  .settings-group {
-    padding: 12px 14px;
+  // It stays while the rows scroll beneath.
+  &.sub {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 (-$gutter);
+    padding: 8px 12px;
+    background: $paper;
+    h1 {
+      font-size: $fs-2xl;
+    }
   }
-  .settings-board-layout {
-    grid-template-columns: minmax(0, 1fr);
+}
+.phone-settings-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  border-radius: 14px;
+  color: $lobby-ink;
+  text-decoration: none;
+  @include focus-ring;
+  > :last-child {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
-  .settings-preview {
-    position: static;
-    grid-column: 1;
-    width: min(260px, 100%);
-    justify-self: center;
+  strong {
+    font: 900 #{$fs-2xl}/1.25 $font-sans;
   }
-  .settings-board-options {
-    grid-row: 2;
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: $fs-base;
+    color: $sage-700;
   }
-  .settings-level input[type="range"] {
-    width: 140px;
+}
+.phone-settings-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li + li {
+    background: linear-gradient($lobby-line, $lobby-line) 58px 0 / 100% 1.5px no-repeat;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    border-radius: 12px;
+    color: $lobby-ink;
+    text-decoration: none;
+    @include focus-ring;
+    &:active {
+      background: $lobby-track;
+    }
+  }
+  strong {
+    flex: 1;
+    min-width: 0;
+    font: 800 #{$fs-xl}/1.25 $font-sans;
+  }
+  small {
+    max-width: 44%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: $fs-base;
+    font-weight: 600;
+    color: $sage-700;
+  }
+}
+#settings .phone-settings-section {
+  --stand-top: 60px;
+  container: settings / inline-size;
+  .settings-row {
+    min-height: 60px;
+    padding: 12px 0;
+  }
+  .settings-row-text {
+    flex: 1 1 180px;
+  }
+  // The way out stands under the name, not under the figure.
+  .settings-account {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    gap: 10px 16px;
+    .settings-picture {
+      grid-row: 1 / 3;
+      align-self: start;
+    }
+  }
+  // Everything that is wider than a switch gets a line of its own.
+  .settings-segments,
+  .settings-level,
+  .settings-field {
+    flex: 1 1 100%;
+    display: flex;
+  }
+  .settings-segments button {
+    flex: 1;
+    min-height: 44px;
+  }
+  .settings-level > :is(input, select),
+  .settings-field > :is(input, select) {
+    flex: 1;
+    min-width: 0;
+  }
+  .settings-row > .button,
+  .settings-confirm .button {
+    min-height: 44px;
+  }
+  .settings-flags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 28px;
+    padding-inline: 12px;
   }
 }
 
 @include reduced-motion {
   .settings-switch input,
-  .settings-switch input::after {
+  .settings-switch input::after,
+  .settings-found {
     transition: none;
   }
-}
-
-.settings-grade-preview {
-  display: flex;
-  align-items: center;
-  gap: 6px 16px;
-  flex-wrap: wrap;
-  font-size: $fs-sm;
-  a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
-  a:hover { text-decoration: underline; }
 }

@@ -5,8 +5,7 @@
   "info": "Infos zu „{{setting}}“",
   "search": {
     "label": "Einstellungen durchsuchen",
-    "placeholder": "Einstellungen durchsuchen",
-    "section": "Bereich",
+    "placeholder": "Suchen",
     "found_one": "{{count}} Einstellung zu „{{query}}“ gefunden",
     "found_other": "{{count}} Einstellungen zu „{{query}}“ gefunden",
     "none": "Keine Einstellung zu „{{query}}“ gefunden."
@@ -21,28 +20,15 @@
       "play": "Spielen",
       "puzzles": "Aufgaben",
       "coach": "Trainer"
-    },
-    "notes": "Beschreibungen anzeigen",
-    "notesNote": "Zeigt Erklärungen direkt unter der jeweiligen Einstellung an. Sonst findest du sie über das Infosymbol (i)."
+    }
   },
   "account": {
     "title": "Konto",
     "google": "Mit Google angemeldet",
     "signOut": "Abmelden",
-    "emails": "E-Mails",
-    "emailWords": "e-mail email benachrichtigungen mitteilungen abbestellen",
-    "daily": "Aufgabe des Tages",
-    "dailyNote": "Jeden Morgen eine neue Aufgabe, dazu die Lösung vom Vortag und dein bisheriges Training.",
-    "reminders": "Erinnerungen ans Üben",
-    "remindersNote": "Wenn deine Serie bald endet oder du ein paar Tage nicht da warst.",
-    "weekly": "Wochenrückblick",
-    "weeklyNote": "Was du letzte Woche geschafft hast, jeden Montag.",
-    "leaderboard": "Rangliste",
+    "leaderboard": "Was andere sehen",
     "listed": "Mich in der Rangliste anzeigen",
     "listedNote": "Andere sehen einen Spitznamen, nie deinen Namen oder deine E-Mail-Adresse.",
-    "nickname": "Spitzname, Spielername und Flagge",
-    "nicknameNote": "Du erscheinst als {{name}}.",
-    "edit": "Bearbeiten",
     "privacy": "Datenschutz",
     "counts": "Spielstatistik teilen",
     "countsNote": "Anzahl der Partien, Antwortzeiten und freiwillige Rückmeldungen zur Stärke der Bots. Züge und Kontaktdaten sind nicht dabei.",
@@ -51,15 +37,22 @@
     "sharesNote": "Die Links, die du erstellt hast. Du kannst jeden davon deaktivieren.",
     "policy": "Datenschutzerklärung",
     "policyNote": "Was Torre speichert und wer es sehen kann.",
-    "support": "Hilfe",
-    "help": "Hilfe und Feedback",
-    "helpNote": "Stell eine Frage oder melde ein Problem.",
     "delete": "Konto löschen",
     "deleteNote": "Lass dein Konto, deine Partien und deinen Fortschritt löschen.",
     "loading": "Dein Konto wird geladen …",
     "failed": "Deine Einstellungen konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "unsaved": "Das wurde nicht gespeichert. Versuch es noch mal."
+    "unsaved": "Das wurde nicht gespeichert. Versuch es noch mal.",
+    "name": "Name",
+    "nameNote": "Lass das Feld leer, dann heißt du {{name}}.",
+    "save": "Namen speichern",
+    "taken": "Diesen Namen gibt es schon. Nimm einen anderen.",
+    "invalid": "Nimm 3 bis 20 Buchstaben, Ziffern, - oder _.",
+    "flag": "Flagge",
+    "flagNote": "Sie steht neben deinem Namen und bringt dich auf die Liste deines Landes.",
+    "noFlag": "Keine Flagge",
+    "totals": "Gelöste Aufgaben und Lektionssterne teilen",
+    "totalsNote": "Dann stehst du auch auf diesen beiden Listen."
   },
   "sidebar": {
     "title": "Seitenleiste",
@@ -93,24 +86,15 @@
     "preview": "Vorschau des Bretts mit deinen Einstellungen"
   },
   "pieces": {
-    "label": "Figurensatz",
+    "label": "Figuren",
     "sets": {
-      "staunton": {
-        "name": "Staunton",
-        "note": "Glänzende Turnierfiguren, eigens für Torre gestaltet."
-      },
-      "clay": {
-        "name": "Ton",
-        "note": "Weiche, runde Formen mit gezeichneten Konturen."
-      },
-      "classic": {
-        "name": "Klassisch",
-        "note": "Flache Figuren mit hohem Kontrast. Auch in kleiner Ansicht gut zu erkennen."
-      }
+      "staunton": "Staunton",
+      "clay": "Ton",
+      "classic": "Klassisch"
     }
   },
   "board": {
-    "title": "Brettfarben",
+    "title": "Brett",
     "themes": {
       "forest": "Wald",
       "maple": "Wald und Ahorn",
@@ -118,7 +102,7 @@
       "walnut": "Walnuss",
       "contrast": "Hoher Kontrast"
     },
-    "behaviour": "Auf dem Brett",
+    "behaviour": "Im Spiel",
     "coordinates": "Koordinaten",
     "coordinatesNote": "Linien und Reihen am Brettrand.",
     "lastMove": "Letzten Zug hervorheben",
@@ -233,7 +217,6 @@
     "playBlindfoldNote": "In Partien gegen Bots siehst du bis zum Partieende nur die Felder."
   },
   "analysis": {
-    "viewGrades": "Diese Bewertungen in deinen Partien ansehen",
     "title": "Analyse",
     "auto": "Stellungen automatisch analysieren",
     "device": "Aktuelle Stellungen auf diesem Gerät analysieren",
@@ -294,7 +277,9 @@
     "announce": "Züge ansagen",
     "announceNote": "Ein Screenreader liest jeden Zug vor, sobald er auf dem Brett erscheint.",
     "typed": "Züge eintippen",
-    "typedNote": "Unter dem Brett kannst du Züge wie e4, Sf3 oder O-O eingeben."
+    "typedNote": "Unter dem Brett kannst du Züge wie e4, Sf3 oder O-O eingeben.",
+    "notes": "Beschreibungen anzeigen",
+    "notesNote": "Zeigt Erklärungen direkt unter der jeweiligen Einstellung an. Sonst findest du sie über das Infosymbol (i)."
   },
   "data": {
     "title": "Daten",
@@ -355,8 +340,11 @@
       "pythonChess": "Schachregeln, PGN und Kommunikation mit Engines",
       "puzzles": "Die Aufgaben",
       "kokoro": "Die aufgenommenen Trainerstimmen",
-      "fsrs": "Wiederholungsintervalle für falsch gelöste Aufgaben und Übungen"
-    }
+      "fsrs": "Wiederholungsintervalle für falsch gelöste Aufgaben und Übungen",
+      "stockfish": "Die Engine, die in deinem Browser läuft"
+    },
+    "help": "Hilfe und Feedback",
+    "helpNote": "Stell eine Frage oder melde ein Problem."
   },
   "ai": {
     "title": "KI",
@@ -486,14 +474,35 @@
   "phone": {
     "home": "Start",
     "back": "Einstellungen",
-    "saved": "Änderungen werden automatisch gespeichert",
     "muted": "Stumm",
-    "quiet": "Leise",
-    "groups": {
-      "app": "App",
-      "coach": "Trainer",
-      "engine": "Engine",
-      "more": "Mehr"
-    }
+    "quiet": "Leise"
+  },
+  "emails": {
+    "daily": "Aufgabe des Tages",
+    "dailyNote": "Jeden Morgen eine neue Aufgabe, dazu die Lösung vom Vortag und dein bisheriges Training.",
+    "reminders": "Erinnerungen ans Üben",
+    "remindersNote": "Wenn deine Serie bald endet oder du ein paar Tage nicht da warst.",
+    "weekly": "Wochenrückblick",
+    "weeklyNote": "Was du letzte Woche geschafft hast, jeden Montag.",
+    "words": "e-mail email benachrichtigungen mitteilungen erinnerungen abbestellen",
+    "title": "E-Mails",
+    "to": "E-Mails gehen an {{email}}.",
+    "none": "Torre verschickt noch keine Trainingsmails. An {{email}} gehen nur Nachrichten zu deinem Konto und deinen Zahlungen.",
+    "refused": "{{email}} hat unsere Post zurückgeschickt, deshalb geht dort nichts mehr hin. Schreib uns unter Hilfe.",
+    "coach": "Von deinem Trainer",
+    "coachNote": "Solange eine davon an ist, kommen sie statt der Erinnerungen und des Rückblicks oben.",
+    "practice": {
+      "daily": "Jeden Tag eine Stellung",
+      "dailyNote": "Eine aus deinen eigenen Partien, zum Lösen in Torre.",
+      "weekly": "Rückblick am Montag",
+      "weeklyNote": "Deine Woche mit dem Trainer, statt der Stellung dieses Tages."
+    },
+    "languages": "Vorerst kommen sie auf Englisch."
+  },
+  "looks": {
+    "search": "Suchen",
+    "lately": "Zuletzt benutzt",
+    "all": "Alle",
+    "none": "Du hast nichts mit diesem Namen."
   }
 }

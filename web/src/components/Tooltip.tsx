@@ -1,7 +1,8 @@
 // One tooltip for the whole app. Any element with a `data-tip` attribute gets
 // it — on hover after a short pause, at once on keyboard focus, on tap for
 // touch — and Escape dismisses it. `data-tip-side="right"` puts the tip beside
-// the trigger, for the folded rail whose icons have no room above.
+// the trigger, for the folded rail whose icons have no room above, and "below"
+// under it, where the tip would cover what belongs to the trigger.
 import { useEffect, useRef, useState } from 'react';
 
 const TIP_ID = 'app-tooltip';
@@ -99,9 +100,9 @@ export function TooltipLayer() {
       setPos({ top: rect.top + rect.height / 2 - h / 2, left: rect.right + GAP, side: 'right' });
       return;
     }
-    let top = rect.top - h - GAP;
-    let below = false;
-    if (top < GAP) { top = rect.bottom + GAP; below = true; }
+    const under = rect.bottom + GAP;
+    const below = rect.top - h < 2 * GAP || (tip.side === 'below' && under + h + GAP <= window.innerHeight);
+    const top = below ? under : rect.top - h - GAP;
     const left = Math.min(Math.max(GAP, rect.left + rect.width / 2 - w / 2), vw - w - GAP);
     setPos({ top, left, below });
   }, [tip]);

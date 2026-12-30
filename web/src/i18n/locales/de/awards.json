@@ -1,14 +1,12 @@
 {
- "remaining": "Noch {{value}} bis {{tier}}",
- "completeTier": "Alle Stufen erreicht",
  "families": {
   "milestones": "Meilensteine",
   "tactics": "Taktik",
   "strategy": "Strategie"
  },
  "tiers": {
-  "locked": "Gesperrt",
-  "unlocked": "Freigeschaltet",
+  "locked": "Noch offen",
+  "unlocked": "Verdient",
   "bronze": "Bronze",
   "silver": "Silber",
   "gold": "Gold"
@@ -17,7 +15,20 @@
  "label": "Auszeichnungen",
  "earned_one": "{{count}} von {{total}} Auszeichnungen verdient",
  "earned_other": "{{count}} von {{total}} Auszeichnungen verdient",
- "intro": "Jede Partie und jede gelöste Aufgabe zählt. Schalte Auszeichnungen frei und hol dir dann Bronze, Silber und Gold.",
- "maxed": "{{value}} {{unit}} · höchste Stufe",
- "toNext": "{{value}} / {{next}} {{unit}}"
+ "turn": "Umdrehen",
+ "close": "Schließen",
+ "step": "{{tier}}: {{value}} {{unit}}",
+ "way": {
+  "play": "Gegen einen Bot spielen",
+  "puzzles": "Aufgaben lösen",
+  "games": "Partie durchgehen",
+  "import": "Partien importieren"
+ },
+ "nearly_one": "{{title}}: noch {{value}}",
+ "nearly_other": "{{title}}: noch {{value}}",
+ "standing": "{{title}}, {{tier}}, {{value}} {{unit}}",
+ "allGold": "Hier ist alles Gold",
+ "failed": "Deine Auszeichnungen wurden nicht geladen.",
+ "again": "Nochmal versuchen",
+ "colour": "Farbe"
 }

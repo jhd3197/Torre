@@ -1,0 +1,39 @@
+@use "tokens" as *;
+
+/* A player beside their name and from head to toe (components/PlayerFace.tsx). The face lies on a round of clay, which
+   carries the letters of the name where there is no face. */
+.player-face {
+  --face: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  background: $sage-200;
+  color: $pine-deep;
+  font: 900 #{$fs-sm} $font-sans;
+
+  .mine & {
+    background: $sunlight;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+}
+// Beside the board, as round as the opponent's.
+.player-avatar.portrait[data-face] {
+  background: $sunlight;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+.player-figure {
+  display: block;
+  height: auto;
+}

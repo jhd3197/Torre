@@ -1,14 +1,12 @@
 {
-  "remaining": "{{value}} more for {{tier}}",
-  "completeTier": "All tiers earned",
   "families": {
     "milestones": "Milestones",
     "tactics": "Tactics",
     "strategy": "Strategy"
   },
   "tiers": {
-    "locked": "Locked",
-    "unlocked": "Unlocked",
+    "locked": "Not yet earned",
+    "unlocked": "Earned",
     "bronze": "Bronze",
     "silver": "Silver",
     "gold": "Gold"
@@ -17,7 +15,20 @@
   "label": "Awards",
   "earned_one": "{{count}} of {{total}} awards earned",
   "earned_other": "{{count}} of {{total}} awards earned",
-  "intro": "Every game you play and every puzzle you solve counts. Unlock an award, then keep going for bronze, silver and gold.",
-  "maxed": "{{value}} {{unit}} · maxed",
-  "toNext": "{{value}} / {{next}} {{unit}}"
+  "turn": "Turn it over",
+  "close": "Close",
+  "step": "{{tier}}: {{value}} {{unit}}",
+  "way": {
+    "play": "Play a bot",
+    "puzzles": "Solve puzzles",
+    "games": "Go through a game",
+    "import": "Bring in your games"
+  },
+  "nearly_one": "{{title}}: {{value}} to go",
+  "nearly_other": "{{title}}: {{value}} to go",
+  "standing": "{{title}}, {{tier}}, {{value}} {{unit}}",
+  "allGold": "Everything here is gold",
+  "failed": "Your awards did not load.",
+  "again": "Try again",
+  "colour": "Colour"
 }

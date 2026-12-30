@@ -2,170 +2,88 @@
   "leaderboard": {
     "edit": "Edit profile",
     "title": "Leaderboard",
-    "shortcut": "Compare points, bot wins, puzzles and lesson stars.",
     "scoring": "Score to compare",
-    "private": "Torre gives you a random nickname.",
-    "joinNote": "Signed-in players can see your nickname or tag, flag, weekly points and past bot wins. Your account name stays private.",
-    "join": "Show me on the leaderboard",
-    "leave": "Hide me from the leaderboard",
-    "rank": "Rank",
-    "player": "Player",
-    "wins": "Wins",
+    "joinNote": "Others see your nickname, your flag, your points and wins, and the chess set you play with. Your account name stays private.",
     "you": "You",
-    "empty": "No players in this ranking yet.",
-    "loading": "Loading standings…",
-    "failed": "We couldn’t confirm your leaderboard status. Check again to see whether you’re listed.",
-    "retry": "Check again",
-    "flag": "Country flag (optional)",
-    "noFlag": "No flag",
-    "worldPlace": "worldwide",
-    "countryPlace": "in your country",
-    "top": "Top {{top}}",
-    "toTop": {
-      "points_one": "1 more point to reach the top {{top}}",
-      "points_other": "{{count}} more points to reach the top {{top}}",
-      "wins_one": "1 more win to reach the top {{top}}",
-      "wins_other": "{{count}} more wins to reach the top {{top}}",
-      "puzzles_one": "1 more puzzle to reach the top {{top}}",
-      "puzzles_other": "{{count}} more puzzles to reach the top {{top}}",
-      "stars_one": "1 more star to reach the top {{top}}",
-      "stars_other": "{{count}} more stars to reach the top {{top}}"
-    },
-    "week": "This week",
-    "allWins": "Bot wins",
-    "pointsNote": "1 point per XP · 10 per bot win · Resets Monday UTC",
-    "winsNote": "All-time checkmates from the normal start, without coaching.",
+    "failed": "The leaderboard did not load.",
+    "retry": "Try again",
     "compare": "Compare with",
     "world": "World",
     "friends": "Friends",
     "country": "My country",
-    "find": "Find a player",
-    "friendsNote": "Follow players under World, or search for a friend’s exact nickname or tag. Only you see this list.",
-    "points": "Points",
     "follow": "Follow",
-    "unfollow": "Unfollow",
     "followName": "Follow {{name}}",
     "unfollowName": "Unfollow {{name}}",
-    "noMatch": "No matching nickname in this group.",
-    "nobody": "Nobody has that exact nickname or tag.",
+    "nobody": "Nobody has this name. Check how it is written.",
     "openJoin": "Show me",
-    "hidden": "You’re hidden from the leaderboard.",
-    "nickname": "You’ll appear as {{alias}}.",
-    "listedAs": "On the leaderboard as {{alias}}.",
-    "useTag": "Show a public gamer tag",
-    "tag": "Gamer tag",
-    "invalid": "Use 3–20 letters, numbers, underscores or hyphens. Include a letter or number.",
-    "taken": "That tag is taken. Try another.",
-    "shareProgress": "Share puzzle totals and lesson stars",
-    "save": "Save",
-    "cancel": "Cancel",
-    "puzzleTab": "Puzzles",
-    "storyTab": "Lesson stars",
-    "puzzlesNote": "All-time clean solves. Each puzzle counts once.",
-    "starsNote": "All-time lesson stars. Skips, placement and bosses don’t count.",
-    "puzzles": "Solved",
-    "stars": "Stars"
+    "hidden": "Nobody sees you here.",
+    "tab": {
+      "points": "This week",
+      "wins": "Wins",
+      "puzzles": "Puzzles",
+      "stars": "Stars"
+    },
+    "unit": {
+      "points": "points",
+      "wins": "wins",
+      "puzzles": "puzzles solved",
+      "stars": "stars"
+    },
+    "podium": "First three",
+    "others": "The next places",
+    "near": "Around you",
+    "more": "Show more",
+    "place": "Place {{place}}",
+    "toPlace": {
+      "points_one": "{{count}} point to place {{place}}",
+      "points_other": "{{count}} points to place {{place}}",
+      "wins_one": "{{count}} win to place {{place}}",
+      "wins_other": "{{count}} wins to place {{place}}",
+      "puzzles_one": "{{count}} puzzle to place {{place}}",
+      "puzzles_other": "{{count}} puzzles to place {{place}}",
+      "stars_one": "{{count}} star to place {{place}}",
+      "stars_other": "{{count}} stars to place {{place}}"
+    },
+    "ahead": "{{count}} ahead of {{name}}",
+    "level": "Level with {{name}}",
+    "newWeek": "New week {{when}}",
+    "beat": {
+      "points": "Beat me for {{count}} points",
+      "wins": "Beat me for one more win",
+      "puzzles": "Every puzzle solved at the first try counts",
+      "stars": "Up to 3 stars in every lesson"
+    },
+    "beatPlace": "That puts you at place {{place}}.",
+    "beatRule": "A checkmate from the normal start counts, without help from Rooky.",
+    "play": "Play {{name}}",
+    "go": {
+      "puzzles": "Solve today’s puzzles",
+      "stars": "Next lesson"
+    },
+    "ways": {
+      "step": "A new step in a lesson: {{count}} points",
+      "puzzle": "A puzzle solved at the first try: {{count}} points"
+    },
+    "share": "Share my totals",
+    "shareWhat": "Others then see how many puzzles you solved and your lesson stars.",
+    "addFriend": "Add a friend",
+    "friendName": "Their name here",
+    "yourName": "Your name here:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "whichFlag": "Which flag do you play for?",
+    "takeFlag": "Take this flag",
+    "pickFlag": "Choose a country"
   },
   "label": "Your profile",
   "title": "Your profile",
   "level": "Level {{level}}",
-  "levelUnknown": "Level unknown",
-  "progress": "Your progress",
   "xp": "{{xp}} XP",
   "progressLabel": "Progress to the next level",
   "toNext": "{{xp}} of {{goal}} XP to level {{level}}",
   "loading": "Loading your profile…",
-  "streak": {
-    "days_one": "{{count}}-day streak",
-    "days_other": "{{count}}-day streak",
-    "goalMet": "Today’s goal is met. See you tomorrow.",
-    "progress": "{{xp}} of {{goal}} XP toward today’s goal."
-  },
-  "cards": {
-    "journal": {"title":"My progress","text":"Practice, mini-game records and game stats."},
-    "games": {
-      "title": "Games archive",
-      "text": "Every game you played or imported, replayed move by move."
-    },
-    "insights": {
-      "title": "Insights",
-      "text": "Form, openings and recurring mistakes across your archive."
-    },
-    "awards": {
-      "title": "Awards",
-      "text": "Trophies and badges earned along the way."
-    },
-    "lessons": {
-      "title": "Lesson library",
-      "text": "Browse every lesson freely, outside the story path."
-    },
-    "train": {
-      "title": "Train & review",
-      "text": "Spaced-repetition drills built from your own mistakes."
-    },
-    "settings": {
-      "title": "Settings",
-      "text": "Board, pieces, sounds and engine preferences."
-    }
-  },
   "crests": {
     "title": "Event crests"
-  },
-  "archive_one": "{{value}} game in your archive",
-  "archive_other": "{{value}} games in your archive",
-  "archiveEmpty": "No games in your archive yet",
-  "ratings": {
-    "snapshots": "Rating history",
-    "latest": "Latest rating",
-    "baseline": "Earlier rating",
-    "hide": "Close history",
-    "label": "Your numbers",
-    "play": {
-      "title": "Play rating",
-      "month": "{{change}} in 30 days",
-      "last": "From your game on {{date}}"
-    },
-    "puzzles": {
-      "title": "Puzzle rating",
-      "trend": "{{change}} over {{count}} rated puzzles",
-      "count_one": "{{value}} rated puzzle",
-      "count_other": "{{value}} rated puzzles"
-    },
-    "accuracy": {
-      "title": "Accuracy",
-      "games_one": "Across {{value}} analyzed game",
-      "games_other": "Across {{value}} analyzed games"
-    },
-    "awards": {
-      "title": "Awards",
-      "next": "Next: {{title}}",
-      "done": "Every award at gold"
-    }
-  },
-  "record": {
-    "title": "Record",
-    "all": "All stats",
-    "win": "Wins",
-    "draw": "Draws",
-    "loss": "Losses",
-    "last_one": "Last game",
-    "last_other": "Last {{count}} games",
-    "short": {
-      "win": "W",
-      "draw": "D",
-      "loss": "L"
-    },
-    "tip": "{{result}} vs {{opponent}}, {{date}}"
-  },
-  "openings": {
-    "title": "Your openings",
-    "all": "All openings",
-    "games_one": "{{value}} game",
-    "games_other": "{{value}} games",
-    "white": "As White",
-    "black": "As Black",
-    "score": "Score {{score}}%",
-    "note": "The square shows your colour; the bar shows your score."
   },
   "awards": {
     "title": "Awards",
@@ -173,33 +91,44 @@
     "all": "All awards"
   },
   "games": {
-    "title": "Recent games",
-    "all": "All games",
-    "vs": "vs {{opponent}}",
-    "moves_one": "{{count}} move",
-    "moves_other": "{{count}} moves",
-    "replay": "Replay",
-    "replayLabel": "Replay the game against {{opponent}}",
-    "result": {
-      "win": "Win",
-      "draw": "Draw",
-      "loss": "Loss"
-    }
-  },
-  "opponents": {
-    "title": "Most played",
-    "record_one": "{{value}} game · {{record}}",
-    "record_other": "{{value}} games · {{record}}"
+    "title": "Last games",
+    "win": "You beat {{opponent}}, {{date}}",
+    "draw": "Draw with {{opponent}}, {{date}}",
+    "loss": "{{opponent}} beat you, {{date}}"
   },
   "empty": {
-    "title": "No games yet",
-    "text": "Import your games or play a bot. Your record, openings and opponents will show here.",
     "import": "Import games",
-    "play": "Play a bot"
+    "play": "Play a bot",
+    "said": "You have not played yet. Shall we?"
   },
-  "more": "Shortcuts",
-  "account": {
-    "label": "Your account",
-    "signedIn": "Signed in as {{email}}"
+  "edit": "Name and flag",
+  "failed": "Your games did not load.",
+  "again": "Try again",
+  "streak_one": "{{count}} day in a row",
+  "streak_other": "{{count}} days in a row",
+  "rating": {
+    "play": "Rating in games: {{value}}",
+    "playMoved": "Rating in games: {{value}}, {{change}} in 30 days",
+    "puzzles": "Puzzle rating: {{value}}",
+    "puzzlesMoved": "Puzzle rating: {{value}}, {{change}} lately"
+  },
+  "record": {
+    "win_one": "{{value}} win",
+    "win_other": "{{value}} wins",
+    "draw_one": "{{value}} draw",
+    "draw_other": "{{value}} draws",
+    "loss_one": "{{value}} loss",
+    "loss_other": "{{value}} losses"
+  },
+  "rival": {
+    "said": "We played {{times}} times. You won {{won}}.",
+    "saidNone": "We played {{times}} times. Time you won one!",
+    "person": "{{times}} games with {{name}}, {{won}} won.",
+    "games": "See the games",
+    "next": "Shall we play?"
+  },
+  "best": {
+    "title": "Your best win",
+    "game": "See the game"
   }
 }

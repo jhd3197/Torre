@@ -2,170 +2,88 @@
   "leaderboard": {
     "edit": "Editar perfil",
     "title": "Clasificación",
-    "shortcut": "Compara puntos, victorias contra bots, problemas y estrellas de lecciones.",
     "scoring": "Puntuación para comparar",
-    "private": "Torre te asigna un apodo al azar.",
-    "joinNote": "Otros jugadores con sesión iniciada ven tu apodo o alias, bandera, puntos semanales y victorias anteriores contra bots. El nombre de tu cuenta es privado.",
-    "join": "Mostrarme en la clasificación",
-    "leave": "Ocultarme de la clasificación",
-    "rank": "Puesto",
-    "player": "Jugador",
-    "wins": "Victorias",
+    "joinNote": "Los demás ven tu apodo, tu bandera, tus puntos y victorias, y las piezas con las que juegas. El nombre de tu cuenta es privado.",
     "you": "Tú",
-    "empty": "Aún no hay jugadores en esta clasificación.",
-    "loading": "Cargando clasificación…",
-    "failed": "No pudimos confirmar si apareces en la clasificación. Vuelve a consultarla.",
-    "retry": "Volver a consultar",
-    "flag": "Bandera del país (opcional)",
-    "noFlag": "Sin bandera",
-    "worldPlace": "en el mundo",
-    "countryPlace": "en tu país",
-    "top": "Top {{top}}",
-    "toTop": {
-      "points_one": "Te falta 1 punto para entrar en el top {{top}}",
-      "points_other": "Te faltan {{count}} puntos para entrar en el top {{top}}",
-      "wins_one": "Te falta 1 victoria para entrar en el top {{top}}",
-      "wins_other": "Te faltan {{count}} victorias para entrar en el top {{top}}",
-      "puzzles_one": "Te falta 1 problema para entrar en el top {{top}}",
-      "puzzles_other": "Te faltan {{count}} problemas para entrar en el top {{top}}",
-      "stars_one": "Te falta 1 estrella para entrar en el top {{top}}",
-      "stars_other": "Te faltan {{count}} estrellas para entrar en el top {{top}}"
-    },
-    "week": "Semana",
-    "allWins": "Bots",
-    "pointsNote": "1 punto por XP · 10 por vencer a un bot · Reinicio el lunes UTC",
-    "winsNote": "Mates desde la posición inicial normal sin asistencia, de todos los tiempos.",
+    "failed": "La clasificación no cargó.",
+    "retry": "Probar de nuevo",
     "compare": "Comparar con",
     "world": "Mundo",
     "friends": "Amigos",
     "country": "Mi país",
-    "find": "Buscar jugador",
-    "friendsNote": "Sigue a jugadores en Mundo o busca el apodo o alias exacto de un amigo. Solo tú ves esta lista.",
-    "points": "Puntos",
     "follow": "Seguir",
-    "unfollow": "Dejar de seguir",
     "followName": "Seguir a {{name}}",
     "unfollowName": "Dejar de seguir a {{name}}",
-    "noMatch": "Ningún apodo coincide en este grupo.",
-    "nobody": "Nadie tiene exactamente ese apodo o alias.",
+    "nobody": "Nadie tiene ese nombre. Revisa cómo se escribe.",
     "openJoin": "Mostrarme",
-    "hidden": "No apareces en la clasificación.",
-    "nickname": "Aparecerás como {{alias}}.",
-    "listedAs": "En la clasificación apareces como {{alias}}.",
-    "useTag": "Mostrar un alias público",
-    "tag": "Alias de jugador",
-    "invalid": "Usa de 3 a 20 letras, números, guiones o guiones bajos. Incluye una letra o un número.",
-    "taken": "Ese alias ya está en uso. Prueba con otro.",
-    "shareProgress": "Compartir problemas resueltos y estrellas de lecciones",
-    "save": "Guardar",
-    "cancel": "Cancelar",
-    "puzzleTab": "Problemas",
-    "storyTab": "Estrellas de lecciones",
-    "puzzlesNote": "Problemas resueltos sin errores. Cada uno cuenta una sola vez.",
-    "starsNote": "Estrellas de lecciones. No cuentan los saltos, la prueba de nivel ni los jefes.",
-    "puzzles": "Resueltos",
-    "stars": "Estrellas"
+    "hidden": "Aquí nadie te ve.",
+    "tab": {
+      "points": "Esta semana",
+      "wins": "Victorias",
+      "puzzles": "Problemas",
+      "stars": "Estrellas"
+    },
+    "unit": {
+      "points": "puntos",
+      "wins": "victorias",
+      "puzzles": "problemas resueltos",
+      "stars": "estrellas"
+    },
+    "podium": "Los tres primeros",
+    "others": "Los siguientes puestos",
+    "near": "Cerca de ti",
+    "more": "Ver más",
+    "place": "Puesto {{place}}",
+    "toPlace": {
+      "points_one": "A {{count}} punto del puesto {{place}}",
+      "points_other": "A {{count}} puntos del puesto {{place}}",
+      "wins_one": "A {{count}} victoria del puesto {{place}}",
+      "wins_other": "A {{count}} victorias del puesto {{place}}",
+      "puzzles_one": "A {{count}} problema del puesto {{place}}",
+      "puzzles_other": "A {{count}} problemas del puesto {{place}}",
+      "stars_one": "A {{count}} estrella del puesto {{place}}",
+      "stars_other": "A {{count}} estrellas del puesto {{place}}"
+    },
+    "ahead": "Le llevas {{count}} a {{name}}",
+    "level": "Empate con {{name}}",
+    "newWeek": "Semana nueva {{when}}",
+    "beat": {
+      "points": "Gáname y son {{count}} puntos",
+      "wins": "Gáname y es una victoria más",
+      "puzzles": "Cuenta cada problema resuelto al primer intento",
+      "stars": "Hasta 3 estrellas en cada lección"
+    },
+    "beatPlace": "Así llegas al puesto {{place}}.",
+    "beatRule": "Cuenta el jaque mate desde la posición inicial normal, sin ayuda de Rooky.",
+    "play": "Jugar con {{name}}",
+    "go": {
+      "puzzles": "Resolver los de hoy",
+      "stars": "Siguiente lección"
+    },
+    "ways": {
+      "step": "Un paso nuevo en una lección: {{count}} puntos",
+      "puzzle": "Un problema resuelto al primer intento: {{count}} puntos"
+    },
+    "share": "Compartir mis totales",
+    "shareWhat": "Los demás verán cuántos problemas resolviste y tus estrellas de lecciones.",
+    "addFriend": "Agregar a un amigo",
+    "friendName": "Su nombre aquí",
+    "yourName": "Tu nombre aquí:",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "whichFlag": "¿Con qué bandera juegas?",
+    "takeFlag": "Elegir esta bandera",
+    "pickFlag": "Elige un país"
   },
   "label": "Tu perfil",
   "title": "Tu perfil",
   "level": "Nivel {{level}}",
-  "levelUnknown": "Nivel desconocido",
-  "progress": "Tu progreso",
   "xp": "{{xp}} XP",
   "progressLabel": "Progresa al siguiente nivel",
   "toNext": "{{xp}} de {{goal}} XP para el nivel {{level}}",
   "loading": "Cargando tu perfil...",
-  "streak": {
-    "days_one": "racha de {{count}} días",
-    "days_other": "racha de {{count}} días",
-    "goalMet": "Hoy has alcanzado tu meta. ¡Nos vemos mañana!",
-    "progress": "{{xp}} de {{goal}} XP hacia tu meta de hoy."
-  },
-  "cards": {
-    "journal": {"title":"Mi progreso","text":"Práctica, récords de minijuegos y estadísticas de partidas."},
-    "games": {
-      "title": "Archivo de partidas",
-      "text": "Cada partida que jugaste o importaste, reproducida movimiento por movimiento."
-    },
-    "insights": {
-      "title": "Conocimientos",
-      "text": "Forma, aperturas y errores recurrentes en tu archivo."
-    },
-    "awards": {
-      "title": "Premios",
-      "text": "Trofeos y insignias obtenidas en el camino."
-    },
-    "lessons": {
-      "title": "Biblioteca de lecciones",
-      "text": "Explora todas las lecciones libremente, fuera de la ruta principal."
-    },
-    "train": {
-      "title": "Entrena y repasa",
-      "text": "Ejercicios de repetición espaciada creados a partir de tus errores."
-    },
-    "settings": {
-      "title": "Ajustes",
-      "text": "Tablero, piezas, sonidos y preferencias del motor."
-    }
-  },
   "crests": {
     "title": "Emblemas de eventos"
-  },
-  "archive_one": "{{value}} partida en tu archivo",
-  "archive_other": "{{value}} partidas en tu archivo",
-  "archiveEmpty": "Aún no hay partidas en tu archivo",
-  "ratings": {
-    "snapshots": "Historial de rating",
-    "latest": "Último rating",
-    "baseline": "Rating anterior",
-    "hide": "Cerrar historial",
-    "label": "Tus números",
-    "play": {
-      "title": "Rating de juego",
-      "month": "{{change}} en 30 días",
-      "last": "De tu partida del {{date}}"
-    },
-    "puzzles": {
-      "title": "Rating de puzzles",
-      "trend": "{{change}} en {{count}} puzzles puntuados",
-      "count_one": "{{value}} puzzle puntuado",
-      "count_other": "{{value}} puzzles puntuados"
-    },
-    "accuracy": {
-      "title": "Precisión",
-      "games_one": "En {{value}} partida analizada",
-      "games_other": "En {{value}} partidas analizadas"
-    },
-    "awards": {
-      "title": "Premios",
-      "next": "Siguiente: {{title}}",
-      "done": "Todos los premios en oro"
-    }
-  },
-  "record": {
-    "title": "Historial",
-    "all": "Todas las estadísticas",
-    "win": "Victorias",
-    "draw": "Tablas",
-    "loss": "Derrotas",
-    "last_one": "Última partida",
-    "last_other": "Últimas {{count}} partidas",
-    "short": {
-      "win": "V",
-      "draw": "T",
-      "loss": "D"
-    },
-    "tip": "{{result}} contra {{opponent}}, {{date}}"
-  },
-  "openings": {
-    "title": "Tus aperturas",
-    "all": "Todas las aperturas",
-    "games_one": "{{value}} partida",
-    "games_other": "{{value}} partidas",
-    "white": "Con blancas",
-    "black": "Con negras",
-    "score": "Puntuación {{score}}%",
-    "note": "El cuadro muestra tu color; la barra, tu puntuación."
   },
   "awards": {
     "title": "Premios",
@@ -173,33 +91,44 @@
     "all": "Todos los premios"
   },
   "games": {
-    "title": "Partidas recientes",
-    "all": "Todas las partidas",
-    "vs": "contra {{opponent}}",
-    "moves_one": "{{count}} jugada",
-    "moves_other": "{{count}} jugadas",
-    "replay": "Repetir",
-    "replayLabel": "Repetir la partida contra {{opponent}}",
-    "result": {
-      "win": "Victoria",
-      "draw": "Tablas",
-      "loss": "Derrota"
-    }
-  },
-  "opponents": {
-    "title": "Más jugados",
-    "record_one": "{{value}} partida · {{record}}",
-    "record_other": "{{value}} partidas · {{record}}"
+    "title": "Últimas partidas",
+    "win": "Le ganaste a {{opponent}}, {{date}}",
+    "draw": "Tablas con {{opponent}}, {{date}}",
+    "loss": "Perdiste contra {{opponent}}, {{date}}"
   },
   "empty": {
-    "title": "Aún no hay partidas",
-    "text": "Importa tus partidas o juega contra un bot. Aquí aparecerán tu historial, aperturas y rivales.",
     "import": "Importar partidas",
-    "play": "Jugar contra un bot"
+    "play": "Jugar contra un bot",
+    "said": "Aún no has jugado. ¿Empezamos?"
   },
-  "more": "Accesos directos",
-  "account": {
-    "label": "Tu cuenta",
-    "signedIn": "Sesión iniciada como {{email}}"
+  "edit": "Nombre y bandera",
+  "failed": "Tus partidas no se cargaron.",
+  "again": "Reintentar",
+  "streak_one": "{{count}} día seguido",
+  "streak_other": "{{count}} días seguidos",
+  "rating": {
+    "play": "Rating en partidas: {{value}}",
+    "playMoved": "Rating en partidas: {{value}}, {{change}} en 30 días",
+    "puzzles": "Rating de puzzles: {{value}}",
+    "puzzlesMoved": "Rating de puzzles: {{value}}, {{change}} últimamente"
+  },
+  "record": {
+    "win_one": "{{value}} victoria",
+    "win_other": "{{value}} victorias",
+    "draw_one": "{{value}} tablas",
+    "draw_other": "{{value}} tablas",
+    "loss_one": "{{value}} derrota",
+    "loss_other": "{{value}} derrotas"
+  },
+  "rival": {
+    "said": "Jugamos {{times}} veces. Ganaste {{won}}.",
+    "saidNone": "Jugamos {{times}} veces. ¡Ya te toca ganar una!",
+    "person": "{{times}} partidas con {{name}}, ganaste {{won}}.",
+    "games": "Ver las partidas",
+    "next": "¿Jugamos?"
+  },
+  "best": {
+    "title": "Tu mejor victoria",
+    "game": "Ver la partida"
   }
 }

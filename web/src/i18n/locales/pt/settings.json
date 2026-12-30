@@ -5,8 +5,7 @@
  "info": "Sobre {{setting}}",
  "search": {
   "label": "Buscar nas configurações",
-  "placeholder": "Buscar nas configurações",
-  "section": "Seção",
+  "placeholder": "Buscar",
   "found_one": "{{count}} configuração para “{{query}}”",
   "found_other": "{{count}} configurações para “{{query}}”",
   "none": "Nenhuma configuração para “{{query}}”."
@@ -21,28 +20,15 @@
    "play": "Jogar",
    "puzzles": "Problemas",
    "coach": "Treinador"
-  },
-  "notes": "Mostrar descrições",
-  "notesNote": "Mostra o que cada opção faz logo abaixo do nome, em vez de deixar no (i)."
+  }
  },
  "account": {
   "title": "Conta",
   "google": "Você entrou com o Google",
   "signOut": "Sair",
-  "emails": "E-mails",
-  "emailWords": "e-mail email notificações avisos cancelar inscrição",
-  "daily": "Problema do dia",
-  "dailyNote": "Um problema novo toda manhã, com a solução do anterior e o seu treino até agora.",
-  "reminders": "Lembretes de treino",
-  "remindersNote": "Quando sua sequência está para acabar ou você fica uns dias sem jogar.",
-  "weekly": "Resumo semanal",
-  "weeklyNote": "O que você fez na semana passada, às segundas.",
-  "leaderboard": "Ranking",
+  "leaderboard": "O que os outros veem",
   "listed": "Aparecer no ranking",
   "listedNote": "Os outros veem um apelido, nunca seu nome nem seu e-mail.",
-  "nickname": "Apelido, nome de jogador e bandeira",
-  "nicknameNote": "Você aparece como {{name}}.",
-  "edit": "Editar",
   "privacy": "Privacidade",
   "counts": "Compartilhar estatísticas de jogo",
   "countsNote": "Partidas, tempos de resposta e sua avaliação opcional da dificuldade dos bots. Lances e dados de contato ficam de fora.",
@@ -51,15 +37,22 @@
   "sharesNote": "Os links que você criou. Você pode desativar qualquer um.",
   "policy": "Política de privacidade",
   "policyNote": "O que o Torre guarda e quem pode ver.",
-  "support": "Ajuda",
-  "help": "Ajuda e comentários",
-  "helpNote": "Faça uma pergunta ou avise sobre um problema.",
   "delete": "Excluir a conta",
   "deleteNote": "Peça a exclusão da sua conta, das suas partidas e do seu progresso.",
   "loading": "Carregando sua conta…",
   "failed": "Não foi possível carregar suas opções.",
   "retry": "Tentar de novo",
-  "unsaved": "Não foi salvo. Tente de novo."
+  "unsaved": "Não foi salvo. Tente de novo.",
+  "name": "Nome",
+  "nameNote": "Deixe vazio para se chamar {{name}}.",
+  "save": "Salvar nome",
+  "taken": "Esse nome já está em uso. Tente outro.",
+  "invalid": "Use de 3 a 20 letras, números, - ou _.",
+  "flag": "Bandeira",
+  "flagNote": "Aparece ao lado do seu nome e coloca você na lista do seu país.",
+  "noFlag": "Sem bandeira",
+  "totals": "Compartilhar problemas resolvidos e estrelas das lições",
+  "totalsNote": "Assim você também aparece nessas duas listas."
  },
  "sidebar": {
   "title": "Barra lateral",
@@ -93,24 +86,15 @@
   "preview": "Prévia do tabuleiro com as suas configurações"
  },
  "pieces": {
-  "label": "Jogo de peças",
+  "label": "Peças",
   "sets": {
-   "staunton": {
-    "name": "Staunton",
-    "note": "Peças de torneio bem-acabadas, feitas para o Torre."
-   },
-   "clay": {
-    "name": "Argila",
-    "note": "Peças macias e arredondadas, com contorno desenhado."
-   },
-   "classic": {
-    "name": "Clássico",
-    "note": "Peças planas e de alto contraste. As mais fáceis de ver em tamanho pequeno."
-   }
+   "staunton": "Staunton",
+   "clay": "Argila",
+   "classic": "Clássico"
   }
  },
  "board": {
-  "title": "Cores do tabuleiro",
+  "title": "Tabuleiro",
   "themes": {
    "forest": "Floresta",
    "maple": "Floresta e bordo",
@@ -118,7 +102,7 @@
    "walnut": "Nogueira",
    "contrast": "Alto contraste"
   },
-  "behaviour": "No tabuleiro",
+  "behaviour": "Na partida",
   "coordinates": "Coordenadas",
   "coordinatesNote": "Colunas e fileiras marcadas na borda do tabuleiro.",
   "lastMove": "Destacar o último lance",
@@ -233,7 +217,6 @@
   "playBlindfoldNote": "As partidas contra bots mostram só as casas até o fim do jogo."
  },
  "analysis": {
-  "viewGrades": "Ver esses selos nas suas partidas",
   "title": "Análise",
   "auto": "Analisar posições automaticamente",
   "device": "Analisar posições ao vivo neste aparelho",
@@ -294,7 +277,9 @@
   "announce": "Anunciar os lances",
   "announceNote": "Um leitor de tela lê cada lance assim que ele é jogado no tabuleiro.",
   "typed": "Digitar os lances",
-  "typedNote": "Um campo abaixo do tabuleiro aceita lances como e4, Cf3 ou O-O."
+  "typedNote": "Um campo abaixo do tabuleiro aceita lances como e4, Cf3 ou O-O.",
+  "notes": "Mostrar descrições",
+  "notesNote": "Mostra o que cada opção faz logo abaixo do nome, em vez de deixar no (i)."
  },
  "data": {
   "title": "Dados",
@@ -355,8 +340,11 @@
    "pythonChess": "Regras do xadrez, PGN e comunicação com os motores",
    "puzzles": "Os problemas",
    "kokoro": "As vozes gravadas do treinador",
-   "fsrs": "Quando os problemas errados e os exercícios voltam"
-  }
+   "fsrs": "Quando os problemas errados e os exercícios voltam",
+   "stockfish": "O motor que roda no seu navegador"
+  },
+  "help": "Ajuda e comentários",
+  "helpNote": "Faça uma pergunta ou avise sobre um problema."
  },
  "ai": {
   "title": "IA",
@@ -486,14 +474,35 @@
  "phone": {
   "home": "Início",
   "back": "Configurações",
-  "saved": "As mudanças são salvas automaticamente",
   "muted": "Sem som",
-  "quiet": "Silencioso",
-  "groups": {
-   "app": "App",
-   "coach": "Treinador",
-   "engine": "Motor",
-   "more": "Mais"
-  }
+  "quiet": "Silencioso"
+ },
+ "emails": {
+  "daily": "Problema do dia",
+  "dailyNote": "Um problema novo toda manhã, com a solução do anterior e o seu treino até agora.",
+  "reminders": "Lembretes de treino",
+  "remindersNote": "Quando sua sequência está para acabar ou você fica uns dias sem jogar.",
+  "weekly": "Resumo semanal",
+  "weeklyNote": "O que você fez na semana passada, às segundas.",
+  "words": "e-mail email notificações avisos lembretes cancelar inscrição",
+  "title": "E-mails",
+  "to": "Os e-mails chegam em {{email}}.",
+  "none": "O Torre ainda não envia e-mails de treino. {{email}} só recebe mensagens sobre a sua conta e os seus pagamentos.",
+  "refused": "{{email}} devolveu nossos e-mails, então não enviamos mais nada para lá. Escreva para nós em Ajuda.",
+  "coach": "Do seu treinador",
+  "coachNote": "Enquanto um destes estiver ligado, eles chegam no lugar dos lembretes e do resumo acima.",
+  "practice": {
+   "daily": "Uma posição por dia",
+   "dailyNote": "Uma das suas partidas, para resolver no Torre.",
+   "weekly": "Resumo de segunda",
+   "weeklyNote": "Sua semana com o treinador, no lugar da posição daquele dia."
+  },
+  "languages": "Por enquanto, eles vêm em inglês."
+ },
+ "looks": {
+  "search": "Buscar",
+  "lately": "Usados há pouco",
+  "all": "Todos",
+  "none": "Você não tem nada com esse nome."
  }
 }
