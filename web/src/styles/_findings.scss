@@ -739,5 +739,8 @@ $meadow: map.get($places, "basics");
       width: 54px;
       height: 54px;
     }
+    .face {
+      scale: 0.84;
+    }
   }
 }
