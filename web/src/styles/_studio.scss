@@ -276,23 +276,6 @@ h1 > span {
   color: $sage-500;
   margin-top: 2px;
 }
-.player-tag {
-  margin-left: auto;
-  font: #{$fs-2xs} $font-sans;
-  letter-spacing: 1px;
-  border: 1px solid $sage-200;
-  padding: 5px 8px;
-  border-radius: 3px;
-  color: $sage-600;
-}
-.you-badge {
-  font: #{$fs-2xs} $font-mono;
-  background: $sage-100;
-  padding: 2px 5px;
-  border-radius: 2px;
-  margin-left: 6px;
-  color: $moss-600;
-}
 .board-wrap {
   position: relative;
   padding-left: 22px;
@@ -463,29 +446,6 @@ h1 > span {
   margin-left: 4px;
   vertical-align: -3px;
 }
-.board-footnote {
-  margin: 13px 0 0 22px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: $fs-2xs;
-  color: $sage-500;
-}
-.board-footnote > span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.board-footnote .online-dot {
-  width: 4px;
-  height: 4px;
-}
-.board-footnote kbd {
-  font: #{$fs-2xs} $font-mono;
-  border: 1px solid var(--line);
-  padding: 1px 3px;
-  margin-left: 9px;
-}
 .analysis-panel {
   background: $neutral-50;
   border: 1px solid var(--line);
@@ -500,10 +460,6 @@ h1 > span {
   letter-spacing: 1px;
   padding: 17px 23px 12px;
   color: $sage-500;
-}
-.moves-heading span:last-child {
-  letter-spacing: 0;
-  color: $moss-600;
 }
 .move-list {
   height: 196px;
@@ -712,16 +668,6 @@ footer > span:last-child {
   font-family: $font-sans;
   letter-spacing: 0;
 }
-#play-settings {
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  gap: 10px;
-}
-#play-settings label {
-  font-size: $fs-xs;
-  color: $sage-600;
-}
 select {
   display: block;
   width: 100%;
@@ -891,9 +837,6 @@ textarea {
   .coach-note {
     padding: 15px;
   }
-  .board-footnote > span:last-child {
-    display: none;
-  }
   h1 {
     font-size: $fs-4xl;
   }
@@ -1010,9 +953,6 @@ textarea {
   .playback #copy-fen {
     display: block;
   }
-  .board-footnote > span:last-child {
-    display: block;
-  }
   .analysis-panel {
     margin: 0;
   }
@@ -1046,9 +986,6 @@ textarea {
     font-size: $fs-2xs;
   }
   footer {
-    font-size: $fs-2xs;
-  }
-  .board-footnote {
     font-size: $fs-2xs;
   }
   .coordinate {
@@ -1093,9 +1030,6 @@ textarea {
   }
   .playback #copy-fen {
     font-size: $fs-2xs;
-  }
-  .board-footnote > span:last-child {
-    display: none;
   }
 }
 .brand {
@@ -1184,21 +1118,6 @@ textarea {
   display: block;
   margin: 10px 0 0 auto;
   font-size: $fs-xs;
-}
-#play-settings {
-  display: block;
-  padding: 15px 21px;
-}
-#play-settings summary {
-  cursor: pointer;
-  font-size: $fs-xs;
-  font-weight: 550;
-}
-#play-settings summary > span {
-  float: right;
-  font-size: $fs-2xs;
-  color: $moss-500;
-  font-weight: 400;
 }
 .settings-fields {
   display: grid;
@@ -1301,9 +1220,6 @@ body[data-mode="play"] .move-list {
 }
 .coach-note {
   margin-top: 0 !important;
-}
-#play-settings summary > span {
-  display: none;
 }
 .controls-list {
   display: grid;

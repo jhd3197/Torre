@@ -139,7 +139,8 @@
     "whiteToMove": "White to move",
     "blackToMove": "Black to move",
     "check": "Check",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "yourMove": "Your move"
   },
   "arrows": {
     "playedInGame": "Played in the game",

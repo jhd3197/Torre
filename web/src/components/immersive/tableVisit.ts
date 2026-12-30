@@ -1,10 +1,11 @@
 import { createContext } from 'react';
 import type { PlaySave } from '../../lib/storage';
-import type { PlayView, Room, Traveller } from './views';
+import type { Place, PlayView, Room, Traveller } from './views';
 
 export interface TableVisit {
   traveller?: Traveller;
   room?: Room;
+  place?: Place;
   trainAvailable?: boolean;
   returnTo?: string;
 }

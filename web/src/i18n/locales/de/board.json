@@ -207,7 +207,8 @@
   "whiteToMove": "Weiß am Zug",
   "blackToMove": "Schwarz am Zug",
   "check": "Schach",
-  "loading": "Wird geladen …"
+  "loading": "Wird geladen …",
+  "yourMove": "Du bist dran"
  },
  "arrows": {
   "playedInGame": "In der Partie gespielt",

@@ -93,14 +93,14 @@ export function PhoneLobby({ open, ...lobby }: ReturnType<typeof useBotCollectio
     .filter(group => group.bots.length);
 
   // The sheet closes with Escape, like a dialog.
-  const sheet = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null), shown = picked?.bot.id;
   useEffect(() => {
-    if (!picked) return;
+    if (!shown) return;
     sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicked(null); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [picked?.bot.id]);
+  }, [shown]);
   // Its chip can be far along the row.
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => { row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView?.({ inline: 'center', block: 'nearest' }); }, []);

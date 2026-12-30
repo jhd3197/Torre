@@ -102,7 +102,17 @@ $breakpoints: (
     height: 16px;
     background: inherit;
     border-radius: 0 0 4px;
-    @if $side == bottom {
+    @if $side == top {
+      left: calc(50% - 8px);
+      top: -7px;
+      border-radius: 4px 0 0;
+      transform: rotate(45deg);
+    } @else if $side == left {
+      left: -6px;
+      top: 14px;
+      border-radius: 0 0 0 4px;
+      transform: rotate(45deg);
+    } @else if $side == bottom {
       left: calc(50% - 8px);
       bottom: -7px;
       box-shadow: 3px 3px 0 -1px rgba($pine, 0.14);

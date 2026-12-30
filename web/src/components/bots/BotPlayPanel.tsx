@@ -168,7 +168,7 @@ export function BotPlayPanel({ bot, suggested, reason, collection, lock, target,
         {rooky.choice}
         {!playable && <p className="bot-note">{isHosted() ? t('game.engineUnavailable') : playableBot ? t('lobby.installStockfish') : t('lobby.designPreview')}</p>}
         {unfinished && unfinished.moves.length > 0 && <p className="bot-note">
-          {t('lobby.replace')} <button type="button" className="text-button" onClick={() => navigate('/play')}>{t('lobby.playing')}</button></p>}
+          {t('lobby.replace')}</p>}
         <div className="bot-go">
           <ClockButton disabled={!playable} onClick={start}>{playable ? t('lobby.start') : t('lobby.previewOnly')}</ClockButton>
           <Options>{options}</Options>

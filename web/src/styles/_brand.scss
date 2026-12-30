@@ -84,41 +84,6 @@
 }
 
 /* Play: opponent and actions */
-.opponent-card {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--line);
-  background: $neutral-50;
-}
-.opponent-card img {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: $sand-100;
-  object-fit: cover;
-  object-position: 50% 100%;
-  flex: none;
-}
-.opponent-card strong {
-  display: block;
-  font-size: $fs-base;
-  font-weight: 800;
-}
-.opponent-card small {
-  display: block;
-  font: #{$fs-xs} $font-mono;
-  color: $sage-600;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-.opponent-card p {
-  margin: 6px 0 0;
-  font-size: $fs-sm;
-  font-style: italic;
-  color: $sage-700;
-}
 .play-actions {
   display: flex;
   flex-wrap: wrap;

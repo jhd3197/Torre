@@ -207,7 +207,8 @@
   "whiteToMove": "As brancas jogam",
   "blackToMove": "As pretas jogam",
   "check": "Xeque",
-  "loading": "Carregando…"
+  "loading": "Carregando…",
+  "yourMove": "Sua vez"
  },
  "arrows": {
   "playedInGame": "Jogado na partida",

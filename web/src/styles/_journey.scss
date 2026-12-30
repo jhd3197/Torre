@@ -55,6 +55,9 @@
     .scene-window {
       inset: 8% 5% 18%;
     }
+    [data-room='town'] .scene-window {
+      inset: 0;
+    }
     .scene-desk {
       height: calc(var(--caption) + 6cqh);
       background-size: cover;

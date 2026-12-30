@@ -87,7 +87,7 @@ test('Rooky coaches the player while Luisito stays opposite on the phone', async
   expect(loadPlay()?.moves).toHaveLength(0);
 });
 
-test('Rooky keeps the current hint and appears once as the animated opponent', async () => {
+test('Rooky keeps the current hint and appears once as the opponent', async () => {
   const server = fakeServer();
   const hint = vi.fn(() => ({ best: { uci: 'g1f3', san: 'Nf3', piece: 'knight', motifs: [] }, threat: null }));
   server.on('api/coach/hint', hint);
@@ -98,13 +98,13 @@ test('Rooky keeps the current hint and appears once as the animated opponent', a
   for (const name of ['Journey', 'Immersive', 'Classic']) {
     fireEvent.click(screen.getByRole('button', { name }));
     expect(screen.getByRole('button', { name: 'Which piece?' })).toBeEnabled();
-    expect(document.querySelectorAll('.cursor-rook')).toHaveLength(1);
-    expect(document.querySelector(name === 'Classic' ? '.moves-empty .cursor-rook' : '.seat-rook .cursor-rook')).toBeInTheDocument();
+    expect(document.querySelectorAll('.cursor-rook, .play-figure')).toHaveLength(1);
+    expect(document.querySelector(name === 'Classic' ? '.play-talk .play-figure' : '.seat-rook .cursor-rook')).toBeInTheDocument();
   }
   expect(hint).toHaveBeenCalledOnce();
 });
 
-test('switching the view keeps the selected square, engine request, Rooky and review cursor', async () => {
+test('switching the view keeps the selected square, engine request and review cursor', async () => {
   const server = fakeServer();
   let reply!: () => void;
   const engine = vi.fn(() => new Promise(resolve => { reply = () => resolve({ best: 'e7e5' }); }));
@@ -114,8 +114,6 @@ test('switching the view keeps the selected square, engine request, Rooky and re
   renderAt('/play');
   const pawn = await screen.findByRole('button', { name: 'White pawn on e2' });
   const view = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
-  const rook = document.querySelector('.cursor-rook');
-  expect(rook).toBeInTheDocument();
   await waitFor(() => {
     if (pawn.getAttribute('aria-pressed') !== 'true') fireEvent.click(pawn);
     expect(pawn).toHaveAttribute('aria-pressed', 'true');
@@ -125,7 +123,6 @@ test('switching the view keeps the selected square, engine request, Rooky and re
   view('Immersive');
   expect(document.querySelector('.play-table [data-square="e2"]')).toBe(pawn);
   expect(pawn).toHaveAttribute('aria-pressed', 'true');
-  expect(document.querySelector('.cursor-rook')).toBe(rook);
   fireEvent.click(screen.getByRole('button', { name: 'Empty e4' }));
   await waitFor(() => expect(engine).toHaveBeenCalledOnce());
   view('Classic');

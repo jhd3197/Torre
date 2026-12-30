@@ -590,25 +590,14 @@
       margin-bottom: 10px;
     }
     .workspace[data-mode="play"] {
-      --play-size: max(240px, var(--app-vh) - var(--play-header) - 149px);
-      grid-template-columns: minmax(0, var(--play-size)) clamp(292px, 26vw, 490px);
+      --play-size: max(240px, var(--app-vh) - var(--play-header) - 104px);
+      grid-template-columns: minmax(0, var(--play-size)) clamp(292px, 30vw, 560px);
       max-width: none;
       padding: 0;
       .player {
         margin: 0;
         height: 46px;
         zoom: 1;
-      }
-      .playback {
-        margin: 4px 0 0;
-        padding: 3px 10px;
-        gap: 4px;
-        border-radius: 10px;
-        background: $white;
-        button {
-          min-width: 34px;
-          height: 36px;
-        }
       }
       .analysis-panel {
         display: flex;
@@ -628,22 +617,6 @@
             height: auto;
             overflow-y: auto;
           }
-        }
-      }
-      .board-footnote {
-        margin: 0;
-        padding: 12px 18px;
-        background: $sage-50;
-        border-bottom: 1px solid var(--line);
-        color: $forest;
-        font-size: $fs-md;
-        font-weight: 750;
-        > span {
-          display: flex;
-        }
-        .online-dot {
-          width: 8px;
-          height: 8px;
         }
       }
       .planning-toolbar {
@@ -753,17 +726,8 @@
         .player {
           height: 41px;
         }
-        .playback {
-          margin: 0 0 4px;
-          button {
-            min-width: 25px;
-          }
-        }
         .analysis-panel {
           grid-column: 2;
-          .board-footnote {
-            padding-block: 6px;
-          }
           .coach-rook {
             padding-block: 5px;
             img {

@@ -622,6 +622,8 @@ $themes: (
   .bot-panel > .bot-nature {
     width: 150px;
     padding: 10px 8px 12px;
+    // Stockfish and Rooky have nothing but the words that do not fit here.
+    &:not(:has(> :not(.bot-desc))),
     .bot-desc,
     .rivalry-form {
       display: none;

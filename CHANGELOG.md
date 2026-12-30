@@ -31,6 +31,9 @@ the GitHub release's notes.
 - **Picking a bot on a phone is quicker.** Everyone shows as a face with a first name and a rating, so you see twelve at
   once instead of four. Tap one and its whole card fits the screen: who it is, your color and Start. Countries, events and
   legends open in the same list.
+- **The game has more room for the board and for whom you play.** On a computer your opponent stands beside a larger
+  board with their words, the moves and the keys in one calm panel, and the row under the board says when it is your move.
+  Arrows are drawn after a tap on the pencil. New games and copying the position are under the three dots.
 - **You choose before a game whether Rooky helps.** On your own, a win earns stars. With Rooky you get hints and can take
   moves back.
 - **A start button looks like what it starts.** Hit a chess clock to begin a game against somebody. Press the key with a

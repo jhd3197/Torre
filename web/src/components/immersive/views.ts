@@ -8,6 +8,10 @@ export const playViews: readonly PlayView[] = TABLE_ART ? ['classic', 'journey',
 export const playView = createSetting<PlayView>('chess-jd-play-view', 'classic', playViews);
 export type Room = 'sea' | 'air' | 'train';
 export const cabin = createSetting<Room>('chess-jd-play-cabin', 'sea', ['sea', 'air', 'train']);
+/** Where the opponent lives, for a build that has pictures of it: one for a narrow view and one for a wide table. */
+export interface Place { name: string; picture: string; wide: string }
+/** Play there, or in one of the rooms above. */
+export const outside = createSetting<'on' | 'off'>('chess-jd-play-outside', 'on', ['on', 'off']);
 /** A scripted journey takes precedence for this match, without overwriting the player's preferred room. */
 export function useRoom(fixed?: Room, trainAvailable = false) {
   const saved = cabin.use();

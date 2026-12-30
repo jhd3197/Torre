@@ -76,6 +76,8 @@ export interface BoardWorkspaceProps {
   /** If Rooky already sits at the table, omit the second animated mascot. */
   showEmptyRook?: boolean;
   panelBottom?: ReactNode;
+  /** Beside the keys under a game's moves. */
+  panelFoot?: ReactNode;
   /** The game as a whole (opening, grades, recap): its own Summary tab beside the moves and the engine. */
   summary?: ReactNode;
   /** Open the Summary tab once for each new key (the game page does when Rooky starts its recap). */
@@ -143,7 +145,7 @@ function materialOf(fen: string): number {
 
 export function BoardWorkspace(props: BoardWorkspaceProps) {
   const { mode, initialFen, flipped, onFlip, players, busy = false, busyText,
-    headerActions, heading = true, panelTop, panelBottom, summary, showSummary, startTab, movesTop, boardFooter, judgments, bestMoves, resultText,
+    headerActions, heading = true, panelTop, panelBottom, panelFoot, summary, showSummary, startTab, movesTop, boardFooter, judgments, bestMoves, resultText,
     autoplay = false, onBoard, opening, thinkTimes, longThink, startClock, loading, you, verdictAction, verdictNote, coachMarks, hidePieces, phoneHead, phoneSay, phoneActions } = props;
   const phone = usePhone() && !!phoneHead;
   const night = darkTable.use();
@@ -325,21 +327,29 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
 
   const bottom: Color = flipped ? 'black' : 'white', top: Color = flipped ? 'white' : 'black';
   // A review counts the material on the board: the side ahead shows by how much, beside its name.
-  const material = (mode === 'replay' || phone || props.journeyTable) && board ? materialOf(board.fen) : null;
+  const material = board ? materialOf(board.fen) : null;
   const lead = (color: Color) => material == null ? undefined : (color === 'white' ? material : -material) > 0 ? `+${Math.abs(material)}` : null;
   // In a reviewed game, the move just played gets its grade on the board and a verdict in the panel.
   const judged = mode === 'replay' && !trial && cursor > 0 ? judgments?.get(cursor) : undefined;
   const gradeMark = judged && moves[cursor - 1] ? { square: moves[cursor - 1].uci.slice(2, 4), grade: gradeOf(judged), onReview: showVerdict } : null;
   const status = busy ? (busyText ?? t('status.thinking'))
     : board?.result ? `${board.termination} · ${board.result}`
-    : board ? `${t(`status.${board.turn}ToMove`)}${board.check ? ` · ${t('status.check')}` : ''}` : t('status.loading');
+    : board ? `${board.turn === you && !analysisMode ? t('status.yourMove') : t(`status.${board.turn}ToMove`)}${board.check ? ` · ${t('status.check')}` : ''}` : t('status.loading');
+  // In a game, the row of whoever is to move says so.
+  const turnNote = (color: Color) => analysisMode || phone || !board || board.result || resultText || board.turn !== color ? undefined
+    : status;
   const best = engine.result?.best ?? null;
   const bestShown = analysisMode && autoAnalysis && showBest && !finished ? best : null;
   // The move actually played from here: the game's next move, or the line's after stepping back.
   const next = analysisMode && !trial && cursor < moves.length ? moves[cursor] : null;
   const nextShown = showNext ? next?.uci ?? null : null;
-  // Under the board in Play; in review and analysis it sits under the moves it steps through.
-  const playback = (
+  // Under the moves it steps through. A game keeps only the keys, and one to draw on the board.
+  const playback = !analysisMode ? (
+    <Playback cursor={cursor} total={moves.length} disabled={busy} onGo={step}>
+      <button type="button" id="draw-mode" aria-pressed={planning.drawMode} aria-label={t('planning.draw')} title={t('planning.drawTitle')}
+        onClick={planning.toggleDrawMode}><Glyph name="pencil" size={18} /></button>
+    </Playback>
+  ) : (
     <Playback progress={moveProgress(initialFen, cursor, moves.length)} cursor={cursor} total={moves.length} disabled={busy}
       onGo={ply => { setPlaying(false); step(ply); }} fen={board?.fen} onCopy={copyFen}
       autoplay={playing} onAutoplay={autoplay ? () => { if (!playing && cursor >= moves.length) onGo(0); setPlaying(!playing); } : undefined} />
@@ -475,9 +485,9 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             </div>
           </div>
         )}
-        {!journey && <PlayerStrip position="top" color={top} info={players[top]} lead={lead(top)} />}
+        {!journey && <PlayerStrip position="top" color={top} info={players[top]} lead={lead(top)} note={turnNote(top)} />}
         {boardView}
-        {!journey && <PlayerStrip position="bottom" color={bottom} info={players[bottom]} lead={lead(bottom)} />}
+        {!journey && <PlayerStrip position="bottom" color={bottom} info={players[bottom]} lead={lead(bottom)} note={turnNote(bottom)} />}
         {analysisMode && (
           <div className="arrow-legend" aria-label={t('arrows.label')}>
             <button type="button" className="arrow-key best" aria-pressed={showBest} disabled={!autoAnalysis || !engineAvailable}
@@ -491,11 +501,10 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {next && best && next.uci === best && bestShown && <span className="arrow-match"><Glyph name="check" /> {t('arrows.sameMove')}</span>}
           </div>
         )}
-        {!analysisMode && !table && playback}
         {boardFooter}
       </div>
       <aside className="analysis-panel" data-tab={tabbed ? activeTab : undefined}>
-        {!analysisMode && !table && <div className="board-footnote"><span><i className="online-dot" /> <span id="board-status" role="status">{resultText ?? status}</span></span></div>}
+        {!analysisMode && !table && <span className="sr-only" id="board-status" role="status">{resultText ?? status}</span>}
         {panelTop}
         {/* ←/→ stay with the board (stepping moves), so the tabs are plain buttons in the tab order. */}
         {loading ?? <>
@@ -514,10 +523,13 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {/* A reviewed game keeps the verdict's place on every move, so the list below never jumps. */}
             {verdict}
             {movesTop}
-            {mode !== 'replay' && <div className="moves-heading"><span>{t('moves.heading')}</span><span id="game-result">{board?.result || resultText || t('moves.inProgress')}</span></div>}
+            {!analysisMode && (board?.result || resultText) && <p className="moves-heading" id="game-result">{resultText ?? status}</p>}
             <MoveList showEmptyRook={props.showEmptyRook} initialFen={initialFen} moves={props.moves} cursor={props.cursor} onSelect={goGame} judgments={judgments} />
           </div>}
-          {!analysisMode && !table && <PlanningToolbar planning={planning} />}
+          {!analysisMode && !table && <>
+            {(planning.drawMode || planning.marks.length > 0) && <PlanningToolbar planning={planning} />}
+            <div className="play-foot">{playback}{panelFoot}</div>
+          </>}
           {analysisMode && (
             <div className="panel-page panel-engine" id="panel-engine" hidden={!shownTab('engine')}>
               <EnginePanel status={engine.status} result={engine.result} auto={autoAnalysis} onToggleAuto={() => autoAnalysisSetting.set(!autoAnalysis)}

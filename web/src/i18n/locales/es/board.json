@@ -139,7 +139,8 @@
   "whiteToMove": "Blancas al movimiento",
   "blackToMove": "Negras al movimiento",
   "check": "Jaque",
-  "loading": "Cargando…"
+  "loading": "Cargando…",
+  "yourMove": "Te toca"
  },
  "arrows": {
   "playedInGame": "Jugada en la partida",
