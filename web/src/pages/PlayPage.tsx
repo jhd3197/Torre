@@ -559,7 +559,7 @@ export function PlayPage() {
         panelTop={<>
           {beside && card}
           {view === 'journey' && !phoneJourney && scene}
-          <div className="play-talk" data-figure={(!atTable && view === 'classic') || undefined}>
+          <div className="play-talk" data-figure={(!atTable && view === 'classic') || undefined} data-self={bot?.coach || undefined}>
             {!atTable && view === 'classic' && <img className="play-figure" src={portrait} alt="" width="90" height="120" />}
             <div>
               {say}

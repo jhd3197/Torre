@@ -116,6 +116,23 @@
         height: 46px;
       }
     }
+    // Rooky as the opponent already sits across from you, so his words need no second picture of him.
+    .play-talk[data-self] :is(.coach-rook, .play-coach-head) {
+      display: flex;
+      justify-content: center;
+      .mascot {
+        display: none;
+      }
+    }
+    .play-talk[data-self]:not([data-figure]) .coach-bubble {
+      @include bubble(top);
+      background: $table-cream;
+      flex: 0 1 auto;
+      text-align: center;
+      &::before {
+        content: none;
+      }
+    }
     .play-about {
       margin: 0;
       font-size: $fs-sm;
@@ -152,6 +169,17 @@
       }
     }
 
+    // With a coach there is more to read. The moves give way first, and the keys stay in view.
+    .analysis-panel .panel-moves {
+      flex-basis: 84px;
+    }
+    .play-foot {
+      position: sticky;
+      z-index: 1;
+      bottom: 0;
+      margin-top: auto;
+      background: $white;
+    }
     .moves-heading {
       margin: 0;
       padding: 8px 18px 4px;
@@ -231,8 +259,7 @@
         white-space: nowrap;
       }
       &:has(.button + .button) {
-        flex: 1 0 100%;
-        order: -1;
+        flex: 1 0 auto;
       }
     }
   }
