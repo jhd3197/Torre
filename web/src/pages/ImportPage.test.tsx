@@ -51,7 +51,7 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
   expect(await screen.findByRole('heading', { name: '1 game added' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Review game against Rival/ })).toHaveAttribute('href', '/games/11');
   expect(server.calls.find(c => c.path === 'api/import/commit')?.body).toEqual({ ids: ['11'] });
-  expect(screen.getByRole('button', { name: 'Analyse new games' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Analyze new games' })).toBeEnabled();
   expect(screen.getByRole('link', { name: 'Open my games' })).toHaveAttribute('href', '/games');
 });
 
@@ -60,7 +60,7 @@ test('a duplicate-only import explains the count without awarding a reward', asy
   renderAt('/import');
   expect(await screen.findByText('2 were already there.')).toBeVisible();
   expect(screen.getByRole('heading', { name: '0 games added' })).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'Analyse new games' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Analyze new games' })).toBeNull();
 });
 
 test('files: asks which player you are when no name is yours', async () => {

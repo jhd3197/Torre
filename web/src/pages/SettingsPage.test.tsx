@@ -214,7 +214,7 @@ test('Accessibility: size, motion and colours apply to the whole page at once', 
   expect(document.documentElement.dataset.uiSize).toBeUndefined();
   fireEvent.click(choice('Animations', 'Reduced'));
   expect(document.documentElement.dataset.motion).toBe('reduce');
-  fireEvent.click(choice('Arrow and highlight colours', 'Colour-blind safe'));
+  fireEvent.click(choice('Arrow and highlight colors', 'Color-blind safe'));
   expect(document.documentElement.dataset.palette).toBe('colorblind');
   fireEvent.click(switchNamed(/High-contrast board/));
   expect(document.documentElement.dataset.boardTheme).toBe('contrast');

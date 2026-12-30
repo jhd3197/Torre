@@ -805,7 +805,7 @@ describe('Lessons', () => {
     tagged.stepResults = { develop: { firstTry: false, hintsUsed: 0, revealsUsed: 0, attempts: 3, completedAt: '2026-10-04' } };
     fakeServer().on('api/lessons/italian', () => tagged);
     renderAt('/lessons/italian/done');
-    fireEvent.click(await screen.findByRole('button', { name: 'Practise 1' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Practice 1' }));
     expect(await screen.findByRole('heading', { name: 'Develop' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'What you learned' })).toBeNull();
   });

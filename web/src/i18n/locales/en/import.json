@@ -81,7 +81,7 @@
     "count_other": "{{count}} games so far",
     "finishing": "Almost done…",
     "cancel": "Cancel",
-    "cancelled": "Import cancelled."
+    "cancelled": "Import canceled."
   },
   "preview": {
     "title_one": "{{count}} game found",
@@ -125,7 +125,7 @@
     "added_other": "{{count}} games added",
     "duplicates_one": "{{count}} was already there.",
     "duplicates_other": "{{count}} were already there.",
-    "analyze": "Analyse new games",
+    "analyze": "Analyze new games",
     "running": "Analysis running…",
     "analyzing": "Analysis started. Your insights update as each game finishes.",
     "open": "Open my games",

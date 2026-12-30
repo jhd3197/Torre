@@ -96,7 +96,7 @@
       },
       "moveMarks": {
         "term": "Move marks",
-        "text": "Move ratings: !! Brilliant, ! Great, star Best, checkmark Good, book Book, ?! Inaccuracy, ? Mistake, ?? Blunder. Each analysed move counts once."
+        "text": "Move ratings: !! Brilliant, ! Great, star Best, checkmark Good, book Book, ?! Inaccuracy, ? Mistake, ?? Blunder. Each analyzed move counts once."
       },
       "clear": {
         "term": "Clear drawings",

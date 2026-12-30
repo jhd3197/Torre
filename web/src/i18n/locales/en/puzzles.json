@@ -57,7 +57,7 @@
     "problems_one": "{{count}} puzzle could not be loaded",
     "problems_other": "{{count}} puzzles could not be loaded",
     "week": "{{delta}} this week",
-    "modesLabel": "Ways to practise",
+    "modesLabel": "Ways to practice",
     "retry": "Retry",
     "streakNew": "One mistake ends it",
     "stormNew": "3 minutes, as many as you can"
@@ -172,8 +172,8 @@
     "blackPlayed": "Then Black played {{move}}."
   },
   "room": {
-    "ideas": "Pick an idea to practise",
-    "practise": "Practise this",
+    "ideas": "Pick an idea to practice",
+    "practise": "Practice this",
     "tried": "{{tried}} of {{count}} tried, {{percent}}% at the first try",
     "last": "Your last puzzles",
     "rated": "Rated",

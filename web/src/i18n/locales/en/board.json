@@ -192,7 +192,7 @@
       "escape": "Moves the {{piece}} out of danger.",
       "protect": "Protects the {{piece}} on {{square}}.",
       "develop": "Brings the {{piece}} into the game.",
-      "centre": "Takes space in the centre."
+      "centre": "Takes space in the center."
     }
   },
   "verdict": {

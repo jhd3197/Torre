@@ -31,7 +31,7 @@
     "newBest": "Your best yet",
     "best": "Best {{count}}",
     "misses": "These got you",
-    "practise": "Practise {{game}}",
+    "practise": "Practice {{game}}",
     "passed": "Level {{level}} done",
     "missed": "Level {{level}}, almost",
     "failed": "This round was not saved.",

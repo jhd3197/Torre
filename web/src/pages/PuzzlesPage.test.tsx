@@ -84,7 +84,7 @@ describe('Puzzles', () => {
   test('the shelf holds the other ways to solve, with their numbers', async () => {
     serve();
     renderAt('/puzzles');
-    const shelf = await screen.findByRole('navigation', { name: 'Ways to practise' });
+    const shelf = await screen.findByRole('navigation', { name: 'Ways to practice' });
     const thing = (name: RegExp) => within(shelf).getByRole('link', { name });
     expect(thing(/^Rated\s*1489$/)).toHaveAttribute('href', '/puzzles/mixed');
     expect(thing(/^Rated/)).toHaveAttribute('data-tip', expect.stringContaining('+24 this week'));
@@ -103,7 +103,7 @@ describe('Puzzles', () => {
     const server = serve();
     server.on('api/puzzles', () => catalog({ rated: 0, solved_first: 0, week: 0, missed: 0, weak: [], recent: [], runs: undefined }));
     renderAt('/puzzles');
-    const shelf = await screen.findByRole('navigation', { name: 'Ways to practise' });
+    const shelf = await screen.findByRole('navigation', { name: 'Ways to practice' });
     expect(within(shelf).getAllByRole('link')).toHaveLength(3);
     expect(within(shelf).getByRole('link', { name: /^Rated/ }).getAttribute('data-tip')).not.toMatch(/week|first try\./);
     expect(screen.queryByRole('heading', { name: 'Your last puzzles' })).toBeNull();
@@ -133,13 +133,13 @@ describe('Puzzles', () => {
     // The weakest one is on the table first.
     expect(await idea('Forks')).toBeChecked();
     expect(screen.getByText('8 of 240 tried, 38% at the first try')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Practise this' })).toHaveAttribute('href', '/puzzles/fork');
+    expect(screen.getByRole('link', { name: 'Practice this' })).toHaveAttribute('href', '/puzzles/fork');
     fireEvent.click(await idea('Pins'));
     expect(await idea('Pins')).toBeChecked();
     expect(screen.getByRole('heading', { name: 'Pins' })).toBeInTheDocument();
     expect(screen.getByText('A piece that cannot move.')).toBeInTheDocument();
     expect(screen.queryByText(/tried,/)).toBeNull();
-    expect(screen.getByRole('link', { name: 'Practise this' })).toHaveAttribute('href', '/puzzles/pin');
+    expect(screen.getByRole('link', { name: 'Practice this' })).toHaveAttribute('href', '/puzzles/pin');
     // The way back from a puzzle finds the same idea.
     expect(location().search).toBe('?idea=pin');
   });

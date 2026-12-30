@@ -243,7 +243,7 @@
     "best": "Best-move arrow",
     "bestNote": "A gold arrow for Stockfish's choice.",
     "next": "Next-move arrow",
-    "nextNote": "A grey arrow for the move played next in the game.",
+    "nextNote": "A gray arrow for the move played next in the game.",
     "background": "Analyze new games in the background",
     "backgroundNote": "Stockfish reviews imported games on its own and bot games while you play. Your mistakes become drills and puzzles."
   },
@@ -268,11 +268,11 @@
     },
     "contrast": "High-contrast board",
     "contrastNote": "Light and dark squares far apart, for low vision. Also under Board & pieces.",
-    "palette": "Arrow and highlight colours",
-    "paletteNote": "Colour-blind safe uses blue and orange in place of green and red.",
+    "palette": "Arrow and highlight colors",
+    "paletteNote": "Color-blind safe uses blue and orange in place of green and red.",
     "palettes": {
       "standard": "Standard",
-      "colorblind": "Colour-blind safe"
+      "colorblind": "Color-blind safe"
     },
     "announce": "Announce moves",
     "announceNote": "A screen reader reads each move as it lands on the board.",
