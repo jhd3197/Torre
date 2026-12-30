@@ -1,0 +1,104 @@
+{
+  "title": "Mini-games",
+  "mix": "Play the mix",
+  "today": "Today",
+  "todayTip": "One mix for everybody, new every day.",
+  "list": "All games",
+  "level": "Level {{level}}",
+  "levelStars_one": "Level {{level}}, {{count}} star",
+  "levelStars_other": "Level {{level}}, {{count}} stars",
+  "board": {
+    "star": "Star on {{square}}",
+    "flag": "Flag on {{square}}",
+    "blocked": "Blocked, {{square}}"
+  },
+  "run": {
+    "leave": "Stop",
+    "lives_one": "{{count}} life left",
+    "lives_other": "{{count}} lives left",
+    "solved_one": "{{count}} board solved",
+    "solved_other": "{{count}} boards solved",
+    "time": "Time left",
+    "right": "Right.",
+    "wrong": "Not that one.",
+    "next": "Next board",
+    "faster": "Faster!",
+    "board": "Board {{number}}: {{pieces}}"
+  },
+  "end": {
+    "again": "Again",
+    "done": "All games",
+    "newBest": "Your best yet",
+    "best": "Best {{count}}",
+    "misses": "These got you",
+    "practise": "Practise {{game}}",
+    "passed": "Level {{level}} done",
+    "missed": "Level {{level}}, almost",
+    "failed": "This round was not saved.",
+    "retry": "Try again"
+  },
+  "xp": {
+    "earned": "+{{xp}} XP",
+    "done": "{{xp}}/{{xp}} XP",
+    "none": "5 boards give XP",
+    "tip": "A round gives {{xp}} XP, {{count}} times a day.",
+    "full": "You have today’s {{xp}} XP. Play on for fun.",
+    "week": "Every XP is a point in this week’s list.",
+    "paid": "{{count}} of {{limit}} rounds with XP today."
+  },
+  "games": {
+    "rook-race": {
+      "name": "Rook race",
+      "how": "Bring the rook to the flag in as few moves as it takes.",
+      "ask": "Rook to the flag in {{left}}"
+    },
+    "knight-hops": {
+      "name": "Knight hops",
+      "how": "Hop to the flag in as few jumps as it takes.",
+      "ask": "Knight to the flag in {{left}}"
+    },
+    "capture-chain": {
+      "name": "Capture chain",
+      "how": "Every move has to take a piece. Leave none.",
+      "ask": "Take them all, one per move"
+    },
+    "way-out": {
+      "name": "Way out",
+      "how": "Your king is in check. Only one move saves it.",
+      "ask": "Save your king"
+    },
+    "free-piece": {
+      "name": "Free piece",
+      "how": "Tap the one black piece you can take without losing anything.",
+      "ask": "Which one is free to take?"
+    },
+    "pawn-run": {
+      "name": "Pawn run",
+      "how": "Bring one pawn to the top before the king gets them.",
+      "ask": "Make a queen"
+    },
+    "find-square": {
+      "name": "Find the square",
+      "how": "Tap the square I name. The letters on the edge soon go away.",
+      "ask": "Tap {{square}}"
+    }
+  },
+  "men": {
+    "white": {
+      "king": "White king",
+      "queen": "White queen",
+      "rook": "White rook",
+      "bishop": "White bishop",
+      "knight": "White knight",
+      "pawn": "White pawn"
+    },
+    "black": {
+      "king": "Black king",
+      "queen": "Black queen",
+      "rook": "Black rook",
+      "bishop": "Black bishop",
+      "knight": "Black knight",
+      "pawn": "Black pawn"
+    }
+  }
+}

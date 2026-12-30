@@ -1,0 +1,2241 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The mini-games (MiniGamesPage.tsx). The page is a playground: a hill with the mix on it, and every game as a
+// piece of board lying on the mown lawn. A running game takes the whole window on ground of its own colour.
+
+@function lawn($part) {
+  @return map.get($playground, $part);
+}
+@mixin tones {
+  @each $name, $tone in $game-tones {
+    &[data-tone="#{$name}"] {
+      --sky: #{map.get($tone, sky)};
+      --ground: #{map.get($tone, ground)};
+      --shade: #{map.get($tone, shade)};
+    }
+  }
+}
+
+// ── A board lying in the grass: squares seen from low down, pieces standing upright on them ──
+.diorama {
+  --c: var(--cell);
+  --r: calc(var(--c) * 0.62);
+  position: relative;
+  display: block;
+  width: calc(var(--c) * var(--files));
+  height: calc(var(--r) * var(--ranks));
+  border-radius: calc(var(--c) * 0.14);
+  background: conic-gradient(var(--light-square) 25%, var(--dark-square) 0 50%, var(--light-square) 0 75%, var(--dark-square) 0)
+    0 100% / calc(var(--c) * 2) calc(var(--r) * 2);
+  // The slab's own thickness, then its shadow in the grass.
+  box-shadow:
+    0 calc(var(--c) * 0.17) 0 color-mix(in srgb, var(--dark-square), $black 38%),
+    0 calc(var(--c) * 0.3) calc(var(--c) * 0.16) rgba($moss-900, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  &[data-look="ice"] {
+    background-image: conic-gradient($ice-light 25%, $ice-dark 0 50%, $ice-light 0 75%, $ice-dark 0);
+    box-shadow:
+      0 calc(var(--c) * 0.17) 0 $ice-edge,
+      0 calc(var(--c) * 0.3) calc(var(--c) * 0.16) rgba($moss-900, 0.28);
+  }
+}
+// Whole pixels, or the squares get ragged edges.
+@supports (width: #{"round(1px, 1px)"}) {
+  .diorama {
+    --c: round(down, var(--cell), 1px);
+    --r: round(calc(var(--c) * 0.62), 1px);
+  }
+}
+.diorama-man,
+.diorama-mark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--c);
+  height: var(--r);
+  transform: translate(calc(var(--x) * var(--c)), calc(var(--y) * var(--r) * -1));
+}
+.diorama-mark {
+  background: $sunlight;
+  @include motion-ok {
+    animation: diorama-mark 0.3s ease-out;
+  }
+}
+.diorama-man {
+  z-index: calc(20 - var(--y));
+  transition: transform 0.36s cubic-bezier(0.4, 0.1, 0.3, 1), opacity 0.18s ease 0.24s;
+  &[data-gone] {
+    opacity: 0;
+  }
+  > img,
+  .finish-flag,
+  .diorama-star {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--r) * 0.16);
+    width: calc(var(--c) * 1.16);
+    height: calc(var(--c) * 1.16);
+    margin-left: calc(var(--c) * -0.58);
+    object-fit: contain;
+  }
+  .diorama-star img {
+    width: 100%;
+    height: 100%;
+    scale: 0.72;
+  }
+  @include motion-ok {
+    > img[data-hop="1"] {
+      animation: diorama-hop 0.36s ease-out;
+    }
+    > img[data-hop="0"] {
+      animation: diorama-hop-again 0.36s ease-out;
+    }
+  }
+}
+@include reduced-motion {
+  .diorama-man {
+    transition: none;
+  }
+}
+// Two names for one jump: a new name starts it again.
+@keyframes diorama-hop {
+  45% {
+    translate: 0 -34%;
+  }
+}
+@keyframes diorama-hop-again {
+  45% {
+    translate: 0 -34%;
+  }
+}
+@keyframes diorama-mark {
+  from {
+    transform: translate(calc(var(--x) * var(--c)), calc(var(--y) * var(--r) * -1)) scale(0.4);
+  }
+}
+
+.finish-flag {
+  .flag-shade {
+    fill: rgba($moss-900, 0.24);
+  }
+  .flag-cloth {
+    fill: $ivory;
+    stroke: $forest;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .flag-check {
+    fill: $forest;
+  }
+  .flag-pole {
+    fill: none;
+    stroke: $wheat-600;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+  }
+  .flag-top {
+    fill: $gold-300;
+    stroke: $gold-500;
+    stroke-width: 1;
+  }
+}
+
+// ── The playground ──
+.shell[data-rail] > main:has(> :is(.games-place, .game-screen)) {
+  max-width: none;
+  width: calc(100% - var(--rail-offset, 0px));
+  margin-left: var(--rail-offset, 0px);
+  padding-inline: 0;
+
+  > .page-bar {
+    max-width: none;
+    padding-inline: var(--page-gutter);
+  }
+}
+.shell[data-rail] > main:has(> .games-place) {
+  background: lawn(lawn);
+}
+.games-place {
+  position: relative;
+  color: $pine-deep;
+}
+.games-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  overflow: clip;
+  min-height: clamp(520px, calc(var(--app-vh) * 0.66), 720px);
+  padding: 40px var(--page-gutter) 44px;
+  background: linear-gradient(lawn(sky), lawn(haze) 82%);
+
+  > img {
+    position: absolute;
+    z-index: -1;
+    height: auto;
+  }
+}
+.stage-hills {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 58%;
+  .far {
+    fill: lawn(far);
+  }
+  .near {
+    fill: lawn(lawn);
+  }
+}
+.stage-sun {
+  top: 24px;
+  left: 6%;
+  width: 116px;
+}
+.stage-cloud.one {
+  top: 34px;
+  left: 17%;
+  width: 230px;
+}
+.stage-cloud.two {
+  top: 18px;
+  right: 7%;
+  width: 180px;
+}
+.stage-balloon {
+  top: 24px;
+  left: 45%;
+  width: clamp(84px, 6.5vw, 124px);
+}
+.stage-scene {
+  --cell: clamp(58px, 4.9vw, 84px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.stage-rooky {
+  z-index: 1;
+  width: clamp(250px, 21vw, 380px);
+  height: auto;
+  margin: 0 -26px -16px 0;
+}
+.mix-board {
+  display: grid;
+  place-items: end center;
+  width: calc(var(--cell) * 6);
+  min-height: calc(var(--cell) * 3.6);
+  padding-bottom: calc(var(--cell) * 0.35);
+}
+// Today's leaf hangs on a post in the grass.
+.today-leaf {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 118px;
+  margin: 0 0 72px 22px;
+  padding-bottom: 9px;
+  border-radius: 14px;
+  background: $ivory;
+  box-shadow: 0 5px 0 $stone;
+  color: $pine-deep;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+  @include focus-ring;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 60%;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: calc(40% + 72px);
+    border-radius: 7px;
+    background: $wheat-600;
+  }
+  > span {
+    width: 100%;
+    padding: 6px 0 5px;
+    border-radius: 14px 14px 0 0;
+    background: $red-600;
+    color: $white;
+    font: 900 #{$fs-lg} $font-sans;
+    text-align: center;
+  }
+  > b {
+    font: 900 #{$fs-display}/1.05 $font-sans;
+    letter-spacing: -0.03em;
+  }
+  > em {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font: 900 #{$fs-lg} $font-sans;
+  }
+  &:hover {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  &:active {
+    transform: translateY(2px);
+  }
+}
+.stage-go {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  .start-button {
+    min-width: 330px;
+  }
+}
+.stage-facts {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.stage-best {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: $fs-2xl;
+}
+.game-coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  border-radius: 10px;
+  @include focus-ring;
+  > b {
+    margin-right: 5px;
+    font-size: $fs-xl;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  > span {
+    display: grid;
+    padding: 3px;
+    border-radius: 50%;
+    // An empty place for it, until the round is played.
+    &:not([data-paid]) {
+      background: rgba($pine-deep, 0.17);
+      box-shadow: inset 0 2px 0 rgba($pine-deep, 0.14);
+      .xp-mark {
+        visibility: hidden;
+      }
+    }
+  }
+  > [data-fresh] {
+    @include motion-ok {
+      animation: coin-in 0.6s 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+  }
+}
+@keyframes coin-in {
+  from {
+    scale: 0;
+    rotate: -160deg;
+  }
+}
+
+.games-lawn {
+  --cell: 50px;
+  position: relative;
+  isolation: isolate;
+  padding: 34px var(--page-gutter) 110px;
+
+  // Mown in stripes, the way a lawn in a park is.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(100deg, transparent 0 140px, rgba($white, 0.09) 140px 280px);
+    mask: linear-gradient(transparent, $black 260px);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: 64px 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  // Nothing in a park stands in a row.
+  li:nth-child(3n + 2) {
+    margin-bottom: 38px;
+  }
+  li:nth-child(4n + 1) {
+    margin-bottom: 14px;
+  }
+  li:nth-child(5n + 3) {
+    --cell: 56px;
+  }
+  li[data-big] {
+    --cell: clamp(68px, 4.4vw, 84px);
+    .game-friend {
+      width: clamp(170px, 11.5vw, 220px);
+      height: auto;
+      aspect-ratio: 1;
+      margin-right: -24px;
+    }
+    strong {
+      font-size: $fs-3xl;
+    }
+  }
+}
+.lawn-nap img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+@include up(md) {
+  // In a row of its own it would leave half a lawn empty.
+  .lawn-nap {
+    display: none;
+  }
+}
+// Friends with a game of their own stand behind their boards on the path.
+.games-friends {
+  --cell: clamp(46px, 3.3vw, 60px);
+  position: relative;
+  isolation: isolate;
+  padding: 8px var(--page-gutter) 62px;
+  ul {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  li:nth-child(even) {
+    margin-bottom: 34px;
+  }
+}
+.friends-path {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 58%;
+  .kerb {
+    fill: lawn(kerb);
+  }
+  .path {
+    fill: lawn(path);
+  }
+}
+.game-spot.hosted {
+  grid-template: "friend" auto "board" auto "name" auto / auto;
+  justify-items: center;
+  .game-friend {
+    width: auto;
+    height: clamp(190px, 14.5vw, 270px);
+    margin: 0 0 calc(var(--cell) * -0.8);
+    z-index: 0;
+  }
+  .diorama {
+    z-index: 1;
+  }
+  strong,
+  small {
+    grid-column: 1;
+  }
+  strong {
+    font-size: $fs-3xl;
+  }
+}
+@include down(xl) {
+  .games-friends {
+    --cell: 36px;
+    ul {
+      gap: 16px;
+    }
+    .hosted .game-friend {
+      height: 180px;
+    }
+  }
+}
+@include down(lg) {
+  .games-friends {
+    --cell: 32px;
+    ul {
+      gap: 10px;
+    }
+    .hosted .game-friend {
+      height: 158px;
+    }
+    .hosted strong {
+      font-size: $fs-xl;
+    }
+  }
+}
+// What is played from memory: the sun has gone down, and somebody has lit a fire.
+.games-night {
+  --cell: 52px;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: 170px var(--page-gutter) 100px;
+  background: linear-gradient(lawn(dusk), lawn(night));
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: 60px 34px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  li:nth-child(even) {
+    margin-bottom: 40px;
+  }
+  .game-spot {
+    color: $ivory;
+  }
+  .diorama {
+    box-shadow:
+      0 calc(var(--cell) * 0.17) 0 color-mix(in srgb, var(--dark-square), $black 38%),
+      0 calc(var(--cell) * 0.3) calc(var(--cell) * 0.16) rgba($black, 0.3);
+  }
+}
+.night-edge {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 calc(100% - 1px);
+  width: 100%;
+  height: 90px;
+  path {
+    fill: lawn(dusk);
+  }
+}
+.night-hill {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 46%;
+  path {
+    fill: $pine-deep;
+    opacity: 0.5;
+  }
+}
+.night-moon {
+  position: absolute;
+  z-index: -1;
+  top: 20px;
+  left: 41%;
+  width: 140px;
+  height: auto;
+}
+.night-fire {
+  position: relative;
+  // Its light on the ground around it.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -34% -46%;
+    background: radial-gradient(closest-side, rgba($wheat-100, 0.3), rgba($wheat-100, 0));
+  }
+  img {
+    display: block;
+    width: clamp(220px, 17vw, 320px);
+    height: auto;
+  }
+}
+// The fire burns in the middle, half of the games on each side of it.
+@include up(md) {
+  .night-fire {
+    order: 1;
+  }
+  .night-fire ~ li:nth-child(n + 4) {
+    order: 2;
+  }
+}
+.game-spot {
+  position: relative;
+  display: grid;
+  grid-template: "friend board" auto ". name" auto / auto auto;
+  align-items: end;
+  color: $pine-deep;
+  text-decoration: none;
+  border-radius: 18px;
+  @include focus-ring;
+  .game-friend {
+    grid-area: friend;
+    width: 122px;
+    height: 122px;
+    margin: 0 -16px -4px 0;
+    object-fit: contain;
+    z-index: 1;
+    transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .diorama {
+    grid-area: board;
+  }
+  strong,
+  small {
+    grid-column: 2;
+    justify-self: center;
+    text-align: center;
+  }
+  strong {
+    margin-top: 20px;
+    font-size: $fs-xl;
+    font-weight: 900;
+  }
+  small {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $fs-md;
+    font-weight: 800;
+  }
+  &:hover {
+    .diorama {
+      transform: translateY(-5px);
+    }
+    .game-friend {
+      transform: translateY(-9px) rotate(-3deg);
+    }
+  }
+  &:active .diorama {
+    transform: translateY(4px);
+  }
+}
+@include down(lg) {
+  // Under the bar at the top there is sky.
+  .shell[data-rail] > main:has(> .games-place) {
+    background: linear-gradient(lawn(sky) 120px, lawn(lawn) 120px);
+  }
+}
+// The mix on a phone, upright or sideways: Rooky stands behind the board and looks over it.
+@mixin small-stage {
+  .games-stage {
+    min-height: 0;
+    padding: 34px var(--page-gutter) 26px;
+  }
+  .stage-hills {
+    height: 60%;
+  }
+  .stage-sun {
+    top: 8px;
+    left: 52%;
+    width: 58px;
+  }
+  .stage-cloud.one {
+    top: 74px;
+    left: -46px;
+    width: 128px;
+  }
+  .stage-cloud.two {
+    top: -14px;
+    right: -34px;
+    width: 116px;
+  }
+  .stage-balloon {
+    display: none;
+  }
+  .stage-scene {
+    --cell: min(56px, calc((100vw - 40px) / 6));
+    display: grid;
+    width: 100%;
+    justify-items: center;
+  }
+  .stage-rooky {
+    z-index: 0;
+    width: 214px;
+    margin: 0 0 -62px;
+    translate: -46px 0;
+  }
+  .mix-board {
+    z-index: 1;
+    min-height: calc(var(--cell) * 2.5);
+    padding-bottom: 18px;
+  }
+  .today-leaf {
+    position: absolute;
+    z-index: 1;
+    top: 4px;
+    right: 6px;
+    width: 88px;
+    margin: 0;
+    &::before {
+      display: none;
+    }
+    > b {
+      font-size: $fs-7xl;
+    }
+    > :is(span, em) {
+      font-size: $fs-md;
+    }
+  }
+}
+@include down(md) {
+  // The way back floats in the sky.
+  .shell[data-rail] > main:has(> :is(.games-place, .game-screen)) > .page-bar {
+    margin-bottom: -52px;
+  }
+  // The last ground goes on under the tab bar.
+  .games-place {
+    margin-bottom: -16px;
+  }
+  @include small-stage;
+  .stage-scene::after {
+    content: "";
+    position: absolute;
+    top: 70px;
+    right: 43px;
+    bottom: 34px;
+    width: 14px;
+    background: $wheat-600;
+  }
+  .stage-go {
+    justify-self: stretch;
+    justify-items: stretch;
+    gap: 6px;
+    margin-top: 6px;
+    .start-button {
+      --u: 0.92px;
+    }
+  }
+  .stage-facts {
+    justify-content: center;
+  }
+  // Two boards side by side, each with its friend looking over the edge, and now and then a large one.
+  .games-lawn,
+  .games-friends,
+  .games-night {
+    padding: 10px 12px 60px;
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 30px 12px;
+    }
+    li,
+    li:nth-child(5n + 3) {
+      --cell: min(34px, calc((50vw - 26px) / var(--files)));
+    }
+    li,
+    li:nth-child(3n + 2),
+    li:nth-child(4n + 1),
+    li:nth-child(even) {
+      margin: 0;
+    }
+  }
+  .games-lawn li[data-big] {
+    --cell: min(48px, calc((100vw - 130px) / var(--files)));
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    .game-friend {
+      width: 128px;
+      margin: 0 -22px -6px 0;
+      z-index: 1;
+    }
+    .game-spot {
+      grid-template: "friend board" auto ". name" auto / auto auto;
+      justify-content: center;
+    }
+    strong,
+    small {
+      grid-column: 2;
+    }
+    strong {
+      font-size: $fs-2xl;
+    }
+  }
+  .lawn-nap {
+    justify-self: center;
+  }
+  .games-friends {
+    padding-bottom: 66px;
+    ul {
+      gap: 22px 12px;
+    }
+    .game-spot .game-friend {
+      width: auto;
+      height: min(150px, 38vw);
+      margin-bottom: calc(var(--cell) * -0.7);
+    }
+    .game-spot strong {
+      font-size: $fs-lg;
+    }
+  }
+  .friends-path {
+    height: 88%;
+  }
+  .games-night {
+    padding: 30px 12px 74px;
+  }
+  .night-edge {
+    height: 56px;
+  }
+  .night-moon {
+    top: 22px;
+    right: 26px;
+    left: auto;
+    width: 92px;
+  }
+  .games-night .night-fire {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-left: 14px;
+    img {
+      width: 178px;
+    }
+  }
+  .game-spot {
+    grid-template: "friend" auto "board" auto "name" auto / 1fr;
+    justify-items: center;
+    .game-friend {
+      width: 92px;
+      height: 92px;
+      margin: 0 0 -26px;
+      z-index: 0;
+    }
+    .diorama {
+      z-index: 1;
+    }
+    strong,
+    small {
+      grid-column: 1;
+    }
+    strong {
+      margin-top: 14px;
+      font-size: $fs-lg;
+    }
+  }
+  :is(.games-lawn, .games-night) li:not([data-big]) {
+    .game-friend {
+      translate: -34px 0;
+    }
+    &:nth-child(even) .game-friend {
+      translate: 34px 0;
+    }
+  }
+}
+
+// ── One game before you play it: its board on a hill, stones up to the tenth level ──
+.game-screen {
+  @include tones;
+  --cell: clamp(66px, 5.4vw, 104px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template: "show words" auto "show stones" auto "show play" auto / minmax(0, 1.15fr) minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 26px clamp(20px, 3vw, 64px);
+  min-height: calc(var(--app-vh) - 62px);
+  padding: 20px var(--page-gutter) 80px;
+  color: $pine-deep;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto -14% -46%;
+    height: 96%;
+    border-radius: 50%;
+    background: var(--ground);
+  }
+}
+.shell[data-rail] > main:has(> .game-screen) {
+  @each $name, $tone in $game-tones {
+    &:has(> [data-tone="#{$name}"]) {
+      background: linear-gradient(map.get($tone, sky) 70%, map.get($tone, ground) 70%);
+    }
+  }
+}
+.game-screen > .stage-cloud {
+  position: absolute;
+  z-index: -2;
+  height: auto;
+}
+// The name of the game stands under this cloud. A low window has no room for both.
+@include up(md) {
+  .game-screen > .stage-cloud.two {
+    top: -20px;
+    right: 3%;
+    @media (max-height: 800px) {
+      width: 110px;
+    }
+    @media (max-height: 640px) {
+      display: none;
+    }
+  }
+}
+.game-show {
+  grid-area: show;
+  justify-self: end;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 40px;
+  .game-friend {
+    width: clamp(200px, 17vw, 300px);
+    height: auto;
+    margin: 0 -34px -18px 0;
+    z-index: 1;
+  }
+  &.hosted {
+    display: grid;
+    justify-items: center;
+    .game-friend {
+      width: auto;
+      height: clamp(260px, 22vw, 400px);
+      margin: 0 0 calc(var(--cell) * -0.8);
+      z-index: 0;
+    }
+    .diorama {
+      z-index: 1;
+    }
+  }
+}
+.game-words {
+  grid-area: words;
+  display: grid;
+  gap: 8px;
+  h1 {
+    font: 900 clamp(40px, 3.6vw, 68px)/1.02 $font-sans;
+    letter-spacing: -0.03em;
+  }
+  p {
+    max-width: 26ch;
+    font-size: clamp(18px, 1.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+.game-stones {
+  grid-area: stones;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 84px));
+  gap: 16px 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li:is(:nth-child(5n + 2), :nth-child(5n + 4)) {
+    translate: 0 16px;
+  }
+}
+.game-stone {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $ivory;
+  color: $pine-deep;
+  cursor: pointer;
+  @include press(7px, var(--shade));
+  @include focus-ring;
+  b {
+    font: 900 #{$fs-3xl}/1 $font-sans;
+  }
+  span {
+    display: flex;
+  }
+  &[data-next] {
+    background: $sunlight;
+  }
+  &:hover {
+    background: $white;
+  }
+  &[data-next]:hover {
+    background: $gold-300;
+  }
+}
+.game-play {
+  grid-area: play;
+  justify-self: start;
+  min-width: 270px;
+  margin-top: 28px;
+}
+@include down(lg) {
+  .game-screen {
+    --cell: min(84px, calc((100vw - 2 * var(--page-gutter)) / 6.4));
+    grid-template: "show" auto "words" auto "stones" auto "play" auto / minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+    min-height: calc(var(--app-vh) - 115px);
+    padding-bottom: 40px;
+    &::before {
+      inset: auto -40% -30%;
+      height: 92%;
+    }
+  }
+  .game-show {
+    justify-self: center;
+    align-self: end;
+  }
+  .game-words {
+    text-align: center;
+    p {
+      margin: 0 auto;
+    }
+  }
+  .game-stones {
+    justify-content: center;
+  }
+  .game-play {
+    justify-self: center;
+  }
+}
+// Everything down to the button fits on a small phone, whatever the shape of the game's board.
+@mixin small-game {
+  .game-screen {
+    grid-template-rows: 1fr auto auto auto;
+    min-height: calc(var(--app-vh) - 82px);
+    gap: 10px;
+    padding: 14px var(--page-gutter) 14px;
+  }
+  .game-show {
+    --tall: calc(var(--app-vh) * 0.46 - 96px);
+    --cell: min(54px, calc((100vw - 44px) / var(--files)), calc(var(--tall) * 0.9 / var(--ranks)));
+    display: grid;
+    justify-items: center;
+    padding: 0;
+    .game-friend {
+      z-index: 0;
+      width: min(150px, calc(var(--tall) * 0.44 + 30px));
+      margin: 0 0 -30px;
+      translate: -44px 0;
+    }
+    .diorama {
+      z-index: 1;
+    }
+  }
+  .game-words {
+    margin-top: 12px;
+    gap: 2px;
+    h1 {
+      font-size: $fs-5xl;
+    }
+    p {
+      max-width: 34ch;
+      font-size: $fs-base;
+    }
+  }
+  .game-show.hosted {
+    --cell: min(54px, calc((100vw - 44px) / var(--files)), calc(var(--tall) * 0.74 / var(--ranks)));
+    .game-friend {
+      width: auto;
+      height: calc(var(--tall) * 0.56 + var(--cell) * 0.7);
+      margin-bottom: calc(var(--cell) * -0.7);
+      translate: 0 0;
+    }
+  }
+  .game-stones {
+    grid-template-columns: repeat(5, minmax(0, 60px));
+    gap: 10px;
+    padding-bottom: 8px;
+    li:is(:nth-child(5n + 2), :nth-child(5n + 4)) {
+      translate: 0 8px;
+    }
+  }
+  .game-stone {
+    height: 44px;
+    @include press(6px, var(--shade));
+    b {
+      font-size: $fs-xl;
+    }
+    img {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  .game-play {
+    --u: 0.84px;
+    justify-self: stretch;
+    margin-top: 12px;
+    @media (max-height: 580px) {
+      --u: 0.74px;
+      margin-top: 4px;
+    }
+  }
+  .game-screen .stage-cloud.one {
+    top: 66px;
+    left: -52px;
+  }
+}
+@include down(md) {
+  @include small-game;
+}
+// A phone held sideways: the board on the left, everything to press on the right.
+@media (max-height: 520px) and (orientation: landscape) {
+  @include small-stage;
+  @include small-game;
+  .shell[data-rail] > main:has(> .game-screen) > .page-bar {
+    margin-bottom: -52px;
+  }
+  .games-stage {
+    padding-bottom: 10px;
+  }
+  .stage-scene {
+    --cell: min(46px, calc(52vw / 6));
+    justify-self: start;
+    width: 62%;
+    margin-left: 4%;
+  }
+  .stage-rooky {
+    width: 184px;
+    margin-bottom: -54px;
+    translate: 0 0;
+  }
+  .stage-scene::after {
+    display: none;
+  }
+  .today-leaf {
+    top: -14px;
+    right: auto;
+    left: calc(100% + 9vw);
+  }
+  .stage-go {
+    position: absolute;
+    right: 3%;
+    bottom: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 36%;
+    .start-button {
+      --u: 0.76px;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+  .stage-facts {
+    gap: 12px;
+    .game-coins .xp-mark {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  .game-screen {
+    --cell: 40px;
+    grid-template: "show words" auto "show stones" auto "show play" auto / minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-content: center;
+    justify-items: start;
+    gap: 6px 24px;
+    padding: 8px 20px 10px 64px;
+    @include up(md) {
+      min-height: calc(var(--app-vh) - 63px);
+    }
+    @include up(lg) {
+      min-height: calc(var(--app-vh) - 10px);
+    }
+    &::before {
+      inset: auto -20% -60%;
+      height: 96%;
+      @include up(md) {
+        height: 114%;
+      }
+    }
+  }
+  .game-show,
+  .game-show.hosted {
+    --tall: 230px;
+    // The board keeps to its own column.
+    --cell: min(54px, calc((45vw - 52px) / var(--files)), calc(var(--tall) * 0.74 / var(--ranks)));
+    justify-self: center;
+    align-self: center;
+  }
+  .game-words {
+    margin-top: 0;
+    text-align: left;
+    p {
+      margin: 0;
+      font-size: $fs-md;
+      // On the lowest screens the button goes first. Every board asks its question anyway.
+      @media (max-height: 340px) {
+        display: none;
+      }
+    }
+  }
+  .game-stones {
+    grid-template-columns: repeat(5, minmax(0, 52px));
+    justify-content: start;
+    gap: 6px 8px;
+  }
+  .game-play {
+    --u: 0.72px;
+    justify-self: stretch;
+    margin-top: 8px;
+  }
+}
+
+// ── A running game ──
+.lesson-screen.run-screen {
+  @include tones;
+  overflow: hidden;
+  background: var(--sky);
+  color: $pine-deep;
+  transition: background-color 0.18s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto -12% -34vh;
+    height: 72vh;
+    border-radius: 50%;
+    background: var(--ground);
+    transition: background-color 0.18s;
+  }
+  > * {
+    position: relative;
+  }
+}
+.run-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px clamp(16px, 3vw, 40px);
+}
+.run-time {
+  flex: 1;
+  height: 18px;
+  border-radius: 10px;
+  background: rgba($pine-deep, 0.16);
+  overflow: hidden;
+  i {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: $pine-leaf;
+    transform-origin: 0 50%;
+    animation: run-time linear both paused;
+    &[data-on] {
+      animation-play-state: running;
+    }
+  }
+}
+@keyframes run-time {
+  0%,
+  66% {
+    background: $pine-leaf;
+  }
+  74%,
+  100% {
+    background: $red-600;
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.run-pips {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  i {
+    flex: 1;
+    max-width: 96px;
+    height: 16px;
+    border-radius: 8px;
+    background: rgba($pine-deep, 0.16);
+    transition: background-color 0.2s;
+    &[data-done] {
+      background: $pine-leaf;
+    }
+  }
+}
+.run-lives {
+  flex: none;
+  display: flex;
+  img {
+    width: 42px;
+    height: 42px;
+    margin-left: -8px;
+    object-fit: contain;
+    transition: rotate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s, translate 0.35s;
+    &[data-lost] {
+      rotate: 90deg;
+      translate: 4px 9px;
+      opacity: 0.4;
+    }
+  }
+}
+.run-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  min-height: 0;
+  padding: 0 clamp(16px, 3vw, 40px) 28px;
+}
+.run-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.run-score {
+  font: 900 clamp(90px, 13vw, 210px)/0.9 $font-sans;
+  letter-spacing: -0.05em;
+  @include motion-ok {
+    animation: run-score 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+}
+@keyframes run-score {
+  from {
+    scale: 0.6;
+  }
+}
+.run-host {
+  position: relative;
+  .mascot {
+    display: block;
+    width: clamp(200px, 17vw, 330px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  // The friends are drawn down to the waist: they come up from the edge of the window.
+  .mascot.run-friend {
+    margin-bottom: -28px;
+    object-position: 50% 100%;
+  }
+}
+.run-bubble {
+  position: absolute;
+  z-index: 1;
+  left: 74%;
+  top: 0;
+  padding: 9px 15px;
+  border-radius: 16px 16px 16px 4px;
+  background: $ivory;
+  box-shadow: 0 4px 0 var(--shade);
+  font-size: $fs-xl;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.run-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  @include motion-ok {
+    animation: run-board 0.2s ease-out;
+  }
+}
+@keyframes run-board {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+.run-ask {
+  font: 900 clamp(26px, 2.7vw, 44px)/1.12 $font-sans;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  // The piece the question is about.
+  img {
+    display: inline-block;
+    width: 1.9em;
+    height: 1.9em;
+    margin: -0.5em 0 -0.4em 0.1em;
+    vertical-align: middle;
+    object-fit: contain;
+    @include motion-ok {
+      animation: run-score 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+    }
+  }
+}
+// No board to look at: the word is the task.
+.run-screen[data-bare="word"] {
+  .run-play {
+    justify-content: center;
+    gap: 5vh;
+  }
+  .run-ask {
+    font-size: clamp(150px, 20vw, 330px);
+    line-height: 0.9;
+  }
+  .run-choice {
+    @include up(lg) {
+      min-width: 220px;
+    }
+  }
+}
+.run-room {
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+  > .mini-board {
+    width: min(100cqw, calc((100cqh - 14px) * var(--files) / var(--ranks)), calc(var(--files) * 164px));
+  }
+}
+// Boards as answers want the room beside them.
+.run-screen[data-bare="boards"] .run-body {
+  grid-template-columns: minmax(220px, 0.6fr) minmax(0, 3.6fr) 0;
+}
+// After a mistake a tap anywhere goes on.
+.run-screen > .run-skip {
+  position: absolute;
+  z-index: 3;
+  inset: 76px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  &:focus-visible {
+    outline: none;
+  }
+}
+@include down(lg) {
+  .run-top {
+    gap: 14px;
+    padding: 12px 14px 8px;
+  }
+  .run-time,
+  .run-pips i {
+    height: 14px;
+  }
+  .run-lives img {
+    width: 36px;
+    height: 36px;
+    margin-left: -9px;
+  }
+  // The board first, as wide as the phone; Rooky and the score stand under it on the hill.
+  .run-body {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0;
+  }
+  .run-play {
+    flex: 1;
+    align-self: stretch;
+    gap: 8px;
+  }
+  .run-ask {
+    padding: 0 14px;
+    font-size: clamp(22px, 6.4vw, 34px);
+  }
+  // As high as the board is at full width, and lower only where the screen is short.
+  .run-room {
+    flex: 0 1 calc(100vw * var(--ranks) / var(--files) + 12px);
+    width: 100%;
+    padding: 0 6px;
+    > .mini-board {
+      width: min(100cqw, calc((100cqh - 12px) * var(--files) / var(--ranks)));
+    }
+  }
+  .run-side {
+    flex: none;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    height: 122px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  .run-score {
+    order: 2;
+    font-size: clamp(72px, 21vw, 120px);
+  }
+  .run-host .mascot {
+    width: 134px;
+  }
+  .run-host .mascot.run-friend {
+    width: 128px;
+    margin-bottom: calc(-8px - env(safe-area-inset-bottom));
+  }
+  .run-screen[data-choices] .run-side {
+    height: 96px;
+    .run-host .mascot {
+      width: 92px;
+    }
+  }
+  .run-bubble {
+    left: 62%;
+    top: -8px;
+    padding: 6px 11px;
+    font-size: $fs-lg;
+  }
+}
+// A phone held sideways: the board takes the whole height, the rest stands beside it.
+@media (max-height: 520px) and (orientation: landscape) {
+  .lesson-screen.run-screen:not([data-over]) {
+    display: grid;
+    grid-template: "board top" auto "board body" minmax(0, 1fr) / auto minmax(0, 1fr);
+    padding: 8px 12px 8px 8px;
+
+    .run-top {
+      grid-area: top;
+      padding: 0 0 0 16px;
+    }
+    .run-body,
+    .run-play {
+      display: contents;
+    }
+    .run-room {
+      grid-area: board;
+      width: min(58vw, calc((100vh - 16px) * var(--files) / var(--ranks)));
+      height: calc(100vh - 16px);
+      padding: 0;
+      > .mini-board {
+        width: min(100cqw, calc((100cqh - 10px) * var(--files) / var(--ranks)));
+      }
+    }
+    .run-ask {
+      grid-area: body;
+      align-self: start;
+      padding: 8px 0 0 16px;
+      font-size: $fs-3xl;
+    }
+    .run-side {
+      grid-area: body;
+      align-self: end;
+      height: auto;
+    }
+    .run-host .mascot {
+      width: 128px;
+    }
+    .run-host .mascot.run-friend {
+      margin-bottom: -8px;
+    }
+    .run-choices {
+      grid-area: body;
+      align-self: center;
+      padding-left: 16px;
+      z-index: 1;
+    }
+    // Boards as answers stand side by side, and nobody else fits in.
+    &[data-bare="boards"] .run-side {
+      display: none;
+    }
+    .run-choices[data-kind="board"] {
+      display: flex;
+      align-self: end;
+      gap: 12px;
+      padding: 0 8px;
+      .run-choice,
+      &[data-count="3"] .run-choice:last-child {
+        flex: 0 1 62vh;
+        width: auto;
+      }
+    }
+    // The word is the board.
+    &[data-bare="word"] {
+      grid-template-columns: 30vw minmax(0, 1fr);
+      .run-side {
+        grid-area: board;
+        align-self: end;
+      }
+      .run-ask {
+        padding-top: 5vh;
+        font-size: 40vh;
+      }
+      .run-choices {
+        align-self: end;
+      }
+    }
+  }
+}
+
+// ── Its board ──
+.mini-board {
+  position: relative;
+  display: grid;
+  grid-template: repeat(var(--ranks), minmax(0, 1fr)) / repeat(var(--files), minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: var(--files) / var(--ranks);
+  --corner: 14px;
+  border-radius: var(--corner);
+  box-shadow: 0 9px 0 color-mix(in srgb, var(--dark-square), $black 38%), 0 20px 24px -6px rgba($moss-900, 0.3);
+  user-select: none;
+  &[data-look="ice"] {
+    --light-square: #{$ice-light};
+    --dark-square: #{$ice-dark};
+    box-shadow: 0 9px 0 $ice-edge, 0 20px 24px -6px rgba($moss-900, 0.3);
+  }
+}
+.mini-square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--tint, var(--square));
+  cursor: default;
+  &.light {
+    --square: var(--light-square);
+  }
+  &.dark {
+    --square: var(--dark-square);
+  }
+  // The board has round corners, but nothing clips a piece that is dragged over its edge.
+  &[data-corner="tl"] {
+    border-top-left-radius: var(--corner);
+  }
+  &[data-corner="tr"] {
+    border-top-right-radius: var(--corner);
+  }
+  &[data-corner="bl"] {
+    border-bottom-left-radius: var(--corner);
+  }
+  &[data-corner="br"] {
+    border-bottom-right-radius: var(--corner);
+  }
+  &[data-state="from"] {
+    --tint: #{$drill-active-light};
+    &.dark {
+      --tint: #{$drill-active-dark};
+    }
+  }
+  &[data-state="last"] {
+    --tint: #{$drill-last-light};
+    &.dark {
+      --tint: #{$drill-last-dark};
+    }
+  }
+  &[data-state="spot"] {
+    --tint: #{$sunlight};
+  }
+  &[data-state="good"] {
+    --tint: #{$pine-leaf};
+  }
+  &[data-state="right"] {
+    --tint: #{$green-400};
+  }
+  &[data-state="bad"] {
+    --tint: #{$drill-wrong};
+  }
+  &:focus-visible {
+    outline: 4px solid $focus-gold;
+    outline-offset: -4px;
+    z-index: 2;
+  }
+}
+.mini-board[data-live]:not([data-dragging]) .mini-square:not([data-grabbable]) {
+  cursor: pointer;
+}
+.mini-piece,
+.mini-prop {
+  position: absolute;
+  z-index: 1;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.mini-square .finish-flag {
+  width: 88%;
+  height: 88%;
+}
+.mini-star {
+  width: 70%;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+.mini-dot,
+.mini-ring,
+.mini-burst {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.mini-dot {
+  width: 26%;
+  height: 26%;
+  background: rgba($pine-deep, 0.62);
+  box-shadow: 0 0 0 1.5px $ivory;
+}
+.mini-ring {
+  inset: 5%;
+  border: 5px solid rgba($pine-deep, 0.62);
+  box-shadow: 0 0 0 1.5px $ivory, inset 0 0 0 1.5px $ivory;
+}
+.mini-burst {
+  inset: 2%;
+  border: 6px solid $sunlight;
+  @include motion-ok {
+    animation: mini-burst 0.55s ease-out forwards;
+  }
+  @include reduced-motion {
+    display: none;
+  }
+}
+@keyframes mini-burst {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.mini-rank,
+.mini-file {
+  position: absolute;
+  font: 800 clamp(11px, 2.4cqw, 16px) $font-sans;
+}
+.mini-rank {
+  top: 3px;
+  left: 6px;
+}
+.mini-file {
+  bottom: 2px;
+  right: 6px;
+}
+.mini-square.light :is(.mini-rank, .mini-file) {
+  color: var(--dark-square);
+}
+.mini-square.dark :is(.mini-rank, .mini-file) {
+  color: var(--light-square);
+}
+.mini-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px $ivory) drop-shadow(0 0 1px $ivory);
+  line {
+    stroke: $pine;
+    stroke-width: 0.15;
+    stroke-linecap: round;
+    @include motion-ok {
+      animation: mini-arrow 0.22s ease-out calc(var(--step) * 0.13s) both;
+    }
+  }
+  marker path {
+    fill: $pine;
+  }
+}
+@keyframes mini-arrow {
+  from {
+    opacity: 0;
+  }
+}
+
+// A few clouds roll in from both sides, and when they have gone the board is another one.
+.mini-cloud {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  img {
+    position: absolute;
+    width: 86%;
+    height: auto;
+    max-width: none;
+    translate: -50% -50%;
+    &:nth-child(1) {
+      top: 22%;
+      left: 24%;
+    }
+    &:nth-child(2) {
+      top: 30%;
+      left: 78%;
+    }
+    &:nth-child(3) {
+      top: 82%;
+      left: 26%;
+    }
+    &:nth-child(4) {
+      top: 86%;
+      left: 80%;
+    }
+    &:nth-child(5) {
+      top: 56%;
+      left: 52%;
+    }
+  }
+  img:nth-child(odd) {
+    --from: -190%;
+  }
+  img:nth-child(even) {
+    --from: 190%;
+  }
+  &[data-cloud="over"] img {
+    @include motion-ok {
+      animation: cloud-in 0.4s ease-out both;
+    }
+  }
+  &[data-cloud="gone"] {
+    display: none;
+    @include motion-ok {
+      display: block;
+      img {
+        animation: cloud-in 0.42s ease-in reverse both;
+      }
+    }
+  }
+}
+// Nobody sees a piece between two clouds.
+.mini-board:has(> [data-cloud="over"]) .mini-piece {
+  opacity: 0;
+  transition: opacity 0.08s 0.32s;
+}
+@keyframes cloud-in {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+// ── Answers to tap ──
+.run-choices {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.run-choice {
+  display: grid;
+  place-items: center;
+  // Five of them still stand in one row.
+  min-width: min(150px, calc((100% - 48px) / 5));
+  min-height: 88px;
+  padding: 8px 28px;
+  border: 0;
+  border-radius: 18px;
+  background: $ivory;
+  color: $pine-deep;
+  font: 900 #{$fs-3xl} $font-sans;
+  cursor: pointer;
+  @include press(6px, var(--shade));
+  @include focus-ring;
+  > img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
+  &:hover:enabled:not([data-right], [data-wrong]) {
+    background: $white;
+  }
+  &[data-right] {
+    background: $pine-leaf;
+    color: $white;
+  }
+  &[data-wrong] {
+    background: $drill-wrong;
+    color: $white;
+  }
+  &:disabled {
+    cursor: default;
+  }
+}
+// Boards as answers: they are the whole screen, side by side or two by two.
+.run-choices[data-kind="board"] {
+  flex: 1;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 44px);
+  .run-choice {
+    flex: 0 1 min(56vh, 520px);
+    min-width: 0;
+    padding: 12px 12px 20px;
+    border-radius: 22px;
+  }
+}
+@include down(lg) {
+  // Answers as wide as the phone: one under each thumb.
+  .run-choices {
+    gap: 8px;
+    padding: 4px 10px 0;
+    .run-choice {
+      flex: 1 1 0;
+      min-width: 48px;
+      padding: 4px 6px;
+    }
+  }
+  .run-choices[data-kind="board"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, min(46vw, 34vh)));
+    align-content: center;
+    gap: 14px;
+    .run-choice {
+      padding: 6px 6px 13px;
+      border-radius: 18px;
+    }
+    // Two or three: one above the other would be larger, but not on a small phone.
+    &[data-count="3"] .run-choice:last-child {
+      grid-column: 1 / -1;
+      width: calc(50% - 7px);
+      justify-self: center;
+    }
+  }
+  .run-choice {
+    min-height: 58px;
+    font-size: $fs-xl;
+    > img {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}
+
+// ── The end ──
+.run-end {
+  flex: 1;
+  display: grid;
+  grid-template: "host result" 1fr "misses misses" auto / minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 60px;
+  width: min(1240px, 100%);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 40px) 34px;
+  overflow-y: auto;
+
+  > .lesson-exit {
+    position: fixed;
+    top: 16px;
+    left: clamp(16px, 3vw, 40px);
+  }
+  @include up(lg) {
+    &:has(.climb) {
+      grid-template: "host result climb" 1fr "misses misses misses" auto / minmax(0, 1fr) auto minmax(300px, 0.8fr);
+      width: min(1480px, 100%);
+    }
+  }
+}
+.end-climb {
+  grid-area: climb;
+  display: grid;
+  .climb {
+    box-shadow: 0 7px 0 var(--shade);
+  }
+  &:empty {
+    display: none;
+  }
+}
+.run-screen[data-over] .confetti {
+  position: fixed;
+}
+.end-host {
+  grid-area: host;
+  justify-self: end;
+  .mascot {
+    display: block;
+    width: clamp(240px, 24vw, 430px);
+    height: auto;
+    @include motion-ok {
+      animation: end-host 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+  }
+}
+@keyframes end-host {
+  from {
+    transform: translateY(60px) scale(0.8);
+    opacity: 0;
+  }
+}
+.end-result {
+  grid-area: result;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+.end-score {
+  display: grid;
+  > b {
+    font: 900 clamp(130px, 17vw, 270px)/0.85 $font-sans;
+    letter-spacing: -0.05em;
+    @include motion-ok {
+      animation: run-score 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+    }
+  }
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $fs-3xl;
+    font-weight: 900;
+  }
+}
+.end-level {
+  display: grid;
+  gap: 12px;
+  > b {
+    font: 900 clamp(34px, 3.4vw, 60px)/1.05 $font-sans;
+    letter-spacing: -0.02em;
+  }
+}
+.end-gain {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: $fs-2xl;
+  font-weight: 800;
+  .game-coins > b {
+    font-size: $fs-3xl;
+  }
+}
+.end-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: $fs-xl;
+}
+.end-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  .button {
+    min-width: 150px;
+    min-height: 54px;
+    border-radius: 16px;
+    font-size: $fs-2xl;
+    font-weight: 900;
+  }
+  .start-button {
+    min-width: 230px;
+  }
+}
+.end-misses {
+  grid-area: misses;
+  display: grid;
+  gap: 14px;
+  h2 {
+    font-size: $fs-2xl;
+    font-weight: 900;
+    text-align: center;
+  }
+  ul {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 34px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.end-miss {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: 900 #{$fs-lg} $font-sans;
+  cursor: pointer;
+  @include focus-ring;
+  > span:first-child {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    width: clamp(150px, min(13vw, 22vh), 220px);
+    transition: translate 0.16s ease;
+  }
+  &:hover > span:first-child {
+    translate: 0 -4px;
+  }
+  // The right answer looks like the button that was not pressed. It hangs under the board, off its pieces.
+  > span:has(strong) {
+    margin-bottom: 22px;
+  }
+  strong {
+    position: absolute;
+    top: 100%;
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: $pine-leaf;
+    color: $white;
+    white-space: nowrap;
+    img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+  }
+  // Too small to read.
+  :is(.mini-rank, .mini-file) {
+    display: none;
+  }
+  .mini-piece {
+    width: 116%;
+    height: 116%;
+  }
+}
+@include down(md) {
+  .run-end {
+    grid-template: "host result" auto "gain gain" auto "actions actions" auto "climb climb" auto "misses misses" auto / minmax(0, 0.9fr) minmax(0, 1fr);
+    align-content: start;
+    align-items: end;
+    gap: 12px 6px;
+    padding: 66px 16px 22px;
+  }
+  .end-result {
+    display: contents;
+  }
+  .end-host {
+    justify-self: stretch;
+    .mascot {
+      width: min(200px, 100%);
+    }
+  }
+  .end-score,
+  .end-level {
+    grid-area: result;
+    align-self: center;
+  }
+  .end-score > b {
+    font-size: clamp(110px, 34vw, 170px);
+  }
+  .end-score > span {
+    font-size: $fs-xl;
+  }
+  .end-level > b {
+    font-size: $fs-4xl;
+  }
+  .end-level img {
+    width: min(64px, 14.5vw);
+    height: auto;
+  }
+  .end-gain {
+    grid-area: gain;
+    justify-self: center;
+  }
+  .end-actions {
+    grid-area: actions;
+    .button {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+    }
+    .start-button {
+      --u: 0.84px;
+      flex: 1.6;
+      min-width: 0;
+    }
+  }
+  .end-climb {
+    margin-top: 10px;
+  }
+  .end-misses {
+    margin-top: 12px;
+    ul {
+      gap: 14px;
+    }
+  }
+  .end-miss {
+    gap: 14px;
+    font-size: $fs-sm;
+    > span:first-child {
+      width: min(108px, calc((100vw - 60px) / 3));
+    }
+    .mini-board {
+      --corner: 8px;
+    }
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .run-end,
+  .run-end:has(.climb) {
+    grid-template: "host result" auto "misses misses" auto / 170px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 24px;
+    padding: 12px 20px 20px 78px;
+  }
+  .run-end:has(.climb) {
+    grid-template: "host result climb" auto "misses misses misses" auto / 140px auto minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .end-host .mascot {
+    width: 100%;
+  }
+  .end-result {
+    display: grid;
+    gap: 8px;
+  }
+  .end-score,
+  .end-level,
+  .end-gain,
+  .end-actions {
+    grid-area: auto;
+    justify-self: start;
+  }
+  .end-score > b {
+    font-size: clamp(80px, 24vh, 110px);
+  }
+  .end-level img {
+    width: 52px;
+  }
+  .end-gain .game-coins {
+    > b {
+      font-size: $fs-xl;
+    }
+    .xp-mark {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  .end-actions {
+    gap: 8px;
+    .button {
+      min-width: 88px;
+      min-height: 50px;
+      padding-inline: 14px;
+      font-size: $fs-xl;
+    }
+    .start-button {
+      --u: 0.72px;
+      min-width: 176px;
+    }
+  }
+  .end-climb {
+    margin-top: 0;
+  }
+  // Without the week's list there is room for the boards beside the score.
+  @include up(md) {
+    .run-end:not(:has(.climb)) {
+      grid-template: "host result misses" 1fr / 150px auto minmax(0, 1fr);
+      column-gap: 22px;
+      .end-misses ul {
+        gap: 14px;
+      }
+      .end-misses li {
+        flex: 0 1 132px;
+        min-width: 0;
+      }
+      .end-miss {
+        width: 100%;
+        font-size: $fs-sm;
+        > span:first-child {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
