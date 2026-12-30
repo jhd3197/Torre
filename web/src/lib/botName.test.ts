@@ -1,6 +1,7 @@
 import FACES from '../data/botFaces.json';
 import art from '../../bot-art.json';
-import { shortName } from './botName';
+import type { Bot } from '../data/bots';
+import { nameAmong, sharedNames, shortName } from './botName';
 
 test('a bot goes by its first name, with a short title it is known by', () => {
   const names: [string, string][] = [
@@ -8,6 +9,12 @@ test('a bot goes by its first name, with a short title it is known by', () => {
     ['Gambit Gloria', 'Gloria'], ['Iron Wall Ivo', 'Ivo'], ['Abuelo Ramón', 'Ramón'], ['Baron Blunder', 'Blunder'], ['Rooky', 'Rooky'],
   ];
   for (const [name, short] of names) expect(shortName({ name, avatar: 'x' })).toBe(short);
+});
+
+test('namesakes in a list get their initial', () => {
+  const bots = ['Toby Bright', 'Toby Hops', 'Owen Shutter', 'Diego', 'Diego Ferreyra', 'Don Ramón Lugo', 'Don Ramón Paz'].map(name => ({ name, avatar: 'x' }) as Bot);
+  const shared = sharedNames(bots);
+  expect(bots.map(bot => nameAmong(bot, shared))).toEqual(['Toby B.', 'Toby H.', 'Owen', 'Diego', 'Diego F.', 'Don Ramón L.', 'Don Ramón P.']);
 });
 
 test('a legend goes by surname, an engine by its whole name', () => {

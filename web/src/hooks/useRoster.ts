@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { COACH_BOT, coachRating, type Bot } from '../data/bots';
 import { keptCount, lockOf, type BotCollection } from '../data/collections';
 import { isKept, loadEvents } from '../lib/events';
+import { sharedNames } from '../lib/botName';
 import { loadStars, starsKey } from '../lib/stars';
 import type { useBotCollections } from './useBotCollections';
 
@@ -28,6 +29,7 @@ export function useRoster({ collections, rating, suggestion: { target } }: Retur
     return collections.filter(c => c.kind !== 'season').flatMap((collection): BotPick[] => collection.bots.map(bot => ({ bot, collection })))
       .filter(({ bot }) => !seen.has(bot.id) && !!seen.add(bot.id));
   }, [collections]);
+  const shared = useMemo(() => sharedNames(everyone.map(({ bot }) => bot)), [everyone]);
 
   const ratingOf = (bot: Bot) => bot.coach ? coachRating(target) : bot.elo;
   const distance = ({ bot }: BotPick) => Math.abs(ratingOf(bot) - target);
@@ -42,7 +44,7 @@ export function useRoster({ collections, rating, suggestion: { target } }: Retur
   };
 
   return {
-    everyone, distance, beaten, lock, byDistance, nearest,
+    everyone, shared, distance, beaten, lock, byDistance, nearest,
     coach: { bot: COACH_BOT, collection: collections.find(c => c.id === 'always')! } as BotPick,
     /** Somebody for a first game: a person, not an engine or a legend. */
     next: nearest(everyone.filter(({ collection: c }) => c.kind !== 'core' || c.id === 'always')),

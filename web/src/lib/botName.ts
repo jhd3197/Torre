@@ -30,3 +30,15 @@ export function shortName({ name, avatar, masterId }: Pick<Bot, 'name' | 'avatar
   const titled = `${words[0]} ${words[1]}`;
   return titled.length > ROOM ? words[1] : titled;
 }
+
+/** The names two or more of them would share in a list. */
+export function sharedNames(bots: readonly Bot[]): ReadonlySet<string> {
+  const names = bots.map(shortName);
+  return new Set(names.filter((name, i) => names.indexOf(name) !== i));
+}
+
+/** The short name, with the initial of the last one for namesakes: Toby B. and Toby H. */
+export function nameAmong(bot: Bot, shared: ReadonlySet<string>): string {
+  const short = shortName(bot), last = bot.name.slice(bot.name.indexOf(short) + short.length).trim().split(' ').at(-1);
+  return shared.has(short) && last && !bot.masterId ? `${short} ${last[0]}.` : short;
+}

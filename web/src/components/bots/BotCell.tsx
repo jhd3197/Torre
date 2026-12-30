@@ -1,6 +1,6 @@
 // A bot in a list of many: the face, what it goes by for short and how strong it is.
 import { useTranslation } from 'react-i18next';
-import { shortName } from '../../lib/botName';
+import { nameAmong } from '../../lib/botName';
 import type { BotPick, Roster } from '../../hooks/useRoster';
 import { Glyph } from '../Glyph';
 import { BotFace } from './BotFace';
@@ -18,7 +18,7 @@ export function BotCell({ pick, roster, chosen, onPick }: {
       aria-label={[bot.name, strength, won && t('phone.beaten')].filter(Boolean).join(', ')} onClick={() => onPick(pick)}>
       <BotFace bot={bot} />
       {(won || locked) && <span className="bot-cell-mark"><Glyph name={locked ? 'lock' : 'star'} /></span>}
-      <strong>{shortName(bot)}</strong>
+      <strong>{nameAmong(bot, roster.shared)}</strong>
       <small>{strength}</small>
     </button>
   );
