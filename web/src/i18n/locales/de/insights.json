@@ -1,14 +1,80 @@
 {
- "gameStats": "Partiestatistik",
- "label": "Deine Schachstatistik",
- "sectionsLabel": "Bereiche der Statistik",
- "sections": {
-  "overview": "Überblick",
-  "openings": "Eröffnungen",
-  "learn": "Lernen",
-  "blunders": "Patzer"
+ "label": "Was deine Partien sagen",
+ "phases": {
+  "opening": "Eröffnung",
+  "middlegame": "Mittelspiel",
+  "endgame": "Endspiel"
  },
- "coverage": "{{analyzed}} / {{total}} Partien analysiert",
+ "range": {
+  "most": {
+   "opening": "Die Eröffnung kostet dich am meisten",
+   "middlegame": "Das Mittelspiel kostet dich am meisten",
+   "endgame": "Das Endspiel kostet dich am meisten"
+  },
+  "clean": "Keine groben Fehler",
+  "from_one": "Deine letzte Partie",
+  "from_other": "Deine letzten {{count}} Partien",
+  "practice": {
+   "opening": "Eröffnung üben",
+   "middlegame": "Mittelspiel üben",
+   "endgame": "Endspiel üben"
+  },
+  "parts": "Teil der Partie",
+  "moment": "Zug {{number}} gegen {{name}}"
+ },
+ "accuracy": {
+  "up": "Deine Genauigkeit steigt",
+  "down": "Deine Genauigkeit sinkt",
+  "steady": "Deine Genauigkeit bleibt gleich",
+  "few": "Deine Genauigkeit",
+  "change": "{{now}} % in den letzten {{count}} Partien, {{before}} % davor",
+  "wait_one": "Noch {{count}} Partie, dann siehst du, wohin sie geht",
+  "wait_other": "Noch {{count}} Partien, dann siehst du, wohin sie geht",
+  "game": {
+   "win": "Gegen {{name}} gewonnen, {{accuracy}} %",
+   "loss": "Gegen {{name}} verloren, {{accuracy}} %",
+   "draw": "Remis gegen {{name}}, {{accuracy}} %"
+  },
+  "key": {
+   "win": "Gewonnen",
+   "loss": "Verloren",
+   "draw": "Remis"
+  },
+  "weakest": "Schwächste Partie durchgehen"
+ },
+ "kinds": {
+  "title": "{{name}} in {{games}} von {{total}} Partien",
+  "games_one": "{{count}} Partie",
+  "games_other": "{{count}} Partien",
+  "practice": "Genau das üben"
+ },
+ "starts": {
+  "label": "Ergebnisse nach Farbe und Eröffnung",
+  "white": "Mit Weiß hast du {{won}} von {{games}} gewonnen",
+  "black": "Mit Schwarz hast du {{won}} von {{games}} gewonnen",
+  "first": {
+   "white": "Du beginnst mit {{move}}",
+   "black": "Sie beginnen mit {{move}}"
+  },
+  "results": "{{won}} gewonnen, {{drawn}} remis, {{lost}} verloren",
+  "learn": "Lernen",
+  "review": "Partie durchgehen",
+  "none": {
+   "white": "Noch keine Partie mit Weiß",
+   "black": "Noch keine Partie mit Schwarz"
+  }
+ },
+ "early": {
+  "first_one": "Spiel {{count}} Partie",
+  "first_other": "Spiel {{count}} Partien",
+  "title_one": "Noch {{count}} Partie",
+  "title_other": "Noch {{count}} Partien",
+  "unread_one": "{{count}} Partie muss noch analysiert werden",
+  "unread_other": "{{count}} Partien müssen noch analysiert werden",
+  "text": "Dann siehst du, wo du sie verlierst und was du üben kannst.",
+  "play": "Partie spielen",
+  "import": "Partien holen"
+ },
  "replay": "Nachspielen",
  "result": {
   "win": "Sieg",
@@ -16,95 +82,12 @@
   "draw": "Remis"
  },
  "status": {
-  "import": "Partien importieren",
   "retry": "Erneut versuchen",
-  "loading": "Statistik wird geladen…",
-  "empty": "Importiere Partien, um deine Statistik zu sehen."
- },
- "metrics": {
-  "games": "Partien",
-  "gamesNote": "{{wins}} Siege · {{draws}} Remis · {{losses}} Niederlagen",
-  "winRate": "Siegquote",
-  "winRateNote": "Alle importierten Partien",
-  "accuracy": "Genauigkeit",
-  "accuracyNote": "Deine analysierten Partien",
-  "avgLoss": "Ø Verlust pro Zug",
-  "avgLossNote": "In Zentibauern · je weniger, desto besser",
-  "blunders": "Patzer pro Partie",
-  "blundersNote_one": "{{count}} in analysierten Partien",
-  "blundersNote_other": "{{count}} in analysierten Partien",
-  "mistakes": "Fehler",
-  "mistakesNote_one": "{{count}} Ungenauigkeit",
-  "mistakesNote_other": "{{count}} Ungenauigkeiten"
- },
- "form": {
-  "previous": "Vorige Partie",
-  "next": "Nächste Partie",
-  "title": "Formkurve",
-  "accuracy": "Genauigkeit",
-  "cpl": "Verlust in Zentibauern",
-  "empty": "Analysiere Partien, um deine Fortschritte zu verfolgen.",
-  "chartLabel_one": "Genauigkeit und durchschnittlicher Verlust in Zentibauern in {{count}} analysierten Partie.",
-  "chartLabel_other": "Genauigkeit und durchschnittlicher Verlust in Zentibauern in {{count}} analysierten Partien.",
-  "detail": "{{result}} · ACPL {{acpl}} · Genauigkeit {{accuracy}} · {{blunders}} Patzer",
-  "explore": "Partieverlauf erkunden",
-  "help": "Fahre mit der Maus über die Grafik oder ziehe daran. Mit den Pfeiltasten wechselst du die Partie."
- },
- "phases": {
-  "title": "Nach Partiephase",
-  "counts": "{{blunders}} Patzer · {{mistakes}} Fehler · {{moves}} Züge",
-  "empty": "Noch keine Analyse nach Partiephasen."
- },
- "table": {
-  "games": "Partien",
-  "winRate": "Siegquote",
-  "acpl": "ACPL"
+  "loading": "Statistik wird geladen…"
  },
  "colors": {
-  "title": "Nach Farbe",
-  "color": "Farbe",
-  "blundersPerGame": "Patzer pro Partie",
   "white": "Weiß",
   "black": "Schwarz"
- },
- "opponents": {
-  "title": "Nach Gegner",
-  "opponent": "Gegner",
-  "wdl": "S / R / N"
- },
- "openings": {
-  "sort": "Eröffnungen sortieren",
-  "frequent": "Meiste Partien",
-  "weak": "Niedrigste Siegquote",
-  "strong": "Höchste Siegquote",
-  "colorGames_one": "{{color}} · {{count}} Partie",
-  "colorGames_other": "{{color}} · {{count}} Partien",
-  "winRate": "Siegquote",
-  "wdl": "{{w}} Siege, {{d}} Remis, {{l}} Niederlagen",
-  "analyzed_one": "ACPL {{acpl}} · {{count}} analysierte Partie",
-  "analyzed_other": "ACPL {{acpl}} · {{count}} analysierte Partien",
-  "empty": "Keine Eröffnungen gefunden."
- },
- "recurring": {
-  "title": "Wiederkehrende Stellungen",
-  "count_one": "{{count}} Mal · {{eco}}",
-  "count_other": "{{count}} Mal · {{eco}}",
-  "empty": "Noch keine wiederkehrenden Stellungen."
- },
- "learn": {
-  "empty": "Analysiere ein paar Partien, um passende Übungen zu finden.",
-  "example": "Deine Partie ansehen",
-  "takeLesson": "Lektion starten"
- },
- "blunders": {
-  "sort": "Fehler sortieren",
-  "cost": "Größter Verlust",
-  "recent": "Neueste zuerst",
-  "chance": "Gewinnchance von {{before}} % auf {{after}} %",
-  "empty": "Noch keine analysierten Fehler.",
-  "intro": "Diese Züge haben dich am meisten gekostet. Versuch es noch einmal oder schau dir die Partie an.",
-  "before": "Stellung vor dem Zug",
-  "replayMove": "Gespielten Zug prüfen"
  },
  "browse": {
   "return": "Zurück zu deinem Zug",
@@ -132,11 +115,6 @@
   "start": "{{side}} am Zug.",
   "gameLine": "Zum Nachspielen ziehen",
   "tunnel": "Nach {{san}} greift {{reply}} das Feld {{square}} auf dem anderen Flügel an. Vergleiche das mit der Stellung vor deinem Zug.",
-  "badges": "Nur Abzeichen",
-  "sort": "Züge sortieren",
-  "most": "Am häufigsten gespielt",
-  "rare": "Seltenste zuerst",
-  "name": "A–Z",
   "review": "{{move}} analysieren",
   "before": "Vorher",
   "played": "Dein Zug",
@@ -157,7 +135,6 @@
  },
  "quality": {
   "title": "Deine Züge",
-  "note": "{{moves}} analysierte Züge",
   "devious": "Hinterlistig",
   "tricky": "Trickreich",
   "double-edged": "Zweischneidig",
@@ -185,8 +162,8 @@
   "book": "Buchzug",
   "excellent": "Ausgezeichnet",
   "miss": "Verpasste Chancen",
-  "forced": "Erzwungen",
-  "updating": "Bewertungen für {{current}} von {{total}} Zügen aktualisiert. Die Anzahl der Abzeichen ändert sich noch, während ältere Partien geprüft werden."
+  "forced": "Erzwungen"
  },
- "loadError": "Die Analyse konnte nicht geladen werden. Versuche es erneut."
+ "loadError": "Die Analyse konnte nicht geladen werden. Versuche es erneut.",
+ "percent": "{{value}} %"
 }

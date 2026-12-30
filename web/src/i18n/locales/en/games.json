@@ -3,10 +3,55 @@
     "reviewFailed": "Could not review this game: {{error}}"
   },
   "index": {
-    "loading": "Loading your games…",
-    "emptyTitle": "No saved games yet",
-    "emptyBody": "Import your games from Chess.com, Lichess, PGN or JDM, or play against Stockfish.",
-    "play": "Play a game"
+    "loading": "Loading your games…"
+  },
+  "diary": {
+    "filters": {
+      "all": "All",
+      "win": "Won",
+      "loss": "Lost",
+      "draw": "Draws"
+    },
+    "result": {
+      "win": "Won",
+      "loss": "Lost",
+      "draw": "Draw",
+      "open": "Game"
+    },
+    "against": "against {{name}}",
+    "review": "Review",
+    "again": "Play again",
+    "open": "Review the game against {{name}}",
+    "you": {
+      "decided": "Your {{move}} on move {{number}} decided it.",
+      "lost": "Your {{move}} on move {{number}} lost {{piece}}.",
+      "mate": "Your {{move}} on move {{number}} allowed checkmate."
+    },
+    "them": {
+      "decided": "Their {{move}} on move {{number}} decided it.",
+      "lost": "Their {{move}} on move {{number}} lost {{piece}}.",
+      "mate": "Their {{move}} on move {{number}} allowed checkmate."
+    },
+    "end": {
+      "checkmate": "Checkmate on move {{number}}.",
+      "stalemate": "Stalemate on move {{number}}.",
+      "you": "You resigned on move {{number}}.",
+      "them": "They resigned on move {{number}}.",
+      "over": "It ended on move {{number}}."
+    },
+    "older": "Older games",
+    "newer": "Newer games",
+    "showAll": "Show all games",
+    "everyone": "Only games against {{name}}. Show all games",
+    "nextGame": "Your next game goes here.",
+    "import": "Bring in games",
+    "first": {
+      "title": "You haven’t played yet",
+      "text": "Every game you finish is kept here, with the move that decided it.",
+      "play": "Play a game",
+      "elsewhere": "Do you play somewhere else?",
+      "bring": "Bring your games in, and Rooky learns from them too."
+    }
   },
   "game": {
     "openingPlayed": "Opening played:",
@@ -20,14 +65,10 @@
     "openingTransposed": "This game reached the opening through a different move order.",
     "openingMoves": "How this game reached the opening",
     "openingPosition": "Go to the opening position",
-    "hearRecap": "Hear the recap",
-    "stopRecap": "Stop the recap",
     "unavailable": "Game unavailable",
     "openGames": "Open your games",
     "more": "More",
     "loading": "Loading game…",
-    "accuracy": "{{accuracy}}% accuracy",
-    "accuracyChessCom": "{{accuracy}}% accuracy (chess.com)",
     "white": "White",
     "black": "Black",
     "whitePieces": "White pieces",
@@ -42,17 +83,6 @@
     "reviewingDetail": "Rooky is checking every move.",
     "skip": "Skip to summary",
     "summary": "Analysis summary",
-    "brilliant": "{{count}} brilliant",
-    "bestMoves_one": "{{count}} best move",
-    "bestMoves_other": "{{count}} best moves",
-    "inaccuracies_one": "{{count}} inaccuracy",
-    "inaccuracies_other": "{{count}} inaccuracies",
-    "mistakes_one": "{{count}} mistake",
-    "mistakes_other": "{{count}} mistakes",
-    "blunders_one": "{{count}} blunder",
-    "blunders_other": "{{count}} blunders",
-    "blunderNote": "Blunder: {{number}}. {{san}}",
-    "goBefore": "Go to the position before it",
     "gradeTable": {
       "grade": "Grade",
       "accuracy": "Accuracy",
@@ -85,7 +115,6 @@
       "mistake": "Mistake",
       "blunder": "Blunder"
     },
-    "allMoves": "All moves",
     "keyMoments": "Worth another look",
     "keyMomentMove": "Move {{move}}: {{san}}",
     "keyMomentSwing": "win chance from {{before}}% to {{after}}%",
@@ -100,9 +129,6 @@
     "reviewCount": "{{done}} / {{total}} moves"
   },
   "library": {
-    "manage": "Your whole library",
-    "includes": "Imported games and saved games against bots, except Chess960. Choose PGN to share moves or JDM to compress the collection.",
-    "import": "Import PGN or JDM",
     "compact": "Compact library",
     "confirmNote": "Torre will rewrite game files only if it can save space. Analysis stays separate. Older versions need the original format. To restore it, run",
     "confirm": "Compact now",
@@ -118,37 +144,13 @@
     "useCli": "This collection exceeds the web import limit. Use the Torre command line to import it.",
     "failed": "Could not finish. Check your connection to Torre and try again.",
     "label": "Saved games",
-    "title": "Saved games",
     "botTitle": "Your games with {{name}}",
-    "record": "{{win}} won · {{draw}} drawn · {{loss}} lost",
-    "everyone": "Show all games",
     "noBotGames": "No finished games with this bot yet.",
     "searchPlaceholder": "Find an opponent…",
     "searchLabel": "Search games by opponent",
-    "filters": {
-      "all": "All games",
-      "win": "Wins",
-      "loss": "Losses",
-      "draw": "Draws"
-    },
-    "summary_one": "{{count}} game in your collection",
-    "summary_other": "{{count}} games in your collection",
     "loadError": "Your game library could not be loaded.",
     "retry": "Retry",
-    "cardLabel": "Replay game against {{opponent}} on {{date}}",
-    "results": {
-      "win": "WIN",
-      "loss": "LOSS",
-      "draw": "DRAW"
-    },
-    "undated": "Undated",
-    "vs": "vs",
-    "asWhite": "White",
-    "asBlack": "Black",
-    "moves_one": "{{count}} move",
-    "moves_other": "{{count}} moves",
-    "noMatch": "No games match this search.",
-    "showMore": "Show more games"
+    "noMatch": "No games match this search."
   },
   "summary": {
     "won": "You won",

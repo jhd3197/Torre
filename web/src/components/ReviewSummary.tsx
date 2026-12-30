@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BadgeHelp } from './BadgeHelp';
+import { PlayerFace } from './PlayerFace';
 import { GRADES, gradeIcon, type Grade } from '../lib/grades';
 import type { Outcome } from '../lib/commentary';
 
@@ -31,6 +32,11 @@ export function ResultBanner({ outcome, result, winner, ending }: {
  *  say, undefined when there is no estimate at all (not analysed). */
 export interface Side { name: string; accuracy: number | null; you: boolean; rating?: number | null; picture?: string }
 
+function Picture({ side }: { side: Side }) {
+  const picture = side.picture ? <img src={side.picture} alt="" width="30" height="30" /> : null;
+  return side.you && picture ? <PlayerFace className="player-face" size={30}>{picture}</PlayerFace> : picture;
+}
+
 /** Both players side by side: how strongly each played this game, then how accurately. `waiting`
  *  keeps their places while the engine is still at it. */
 export function Versus({ sides, waiting = false }: { sides: Side[]; waiting?: boolean }) {
@@ -42,7 +48,7 @@ export function Versus({ sides, waiting = false }: { sides: Side[]; waiting?: bo
     <div className="versus" aria-busy={waiting || undefined}>
       {sides.map(side => (
         <div key={side.name} className={`versus-side${side.you ? ' yours' : ''}`}>
-          <span className="versus-name">{side.picture && <img src={side.picture} alt="" width="30" height="30" />}<span>{side.name}</span></span>
+          <span className="versus-name"><Picture side={side} /><span>{side.name}</span></span>
           <span className="versus-what">{t(rated ? 'summary.strength' : 'summary.accuracy')}</span>
           <b title={rated ? t(side.rating == null ? 'summary.ratingShort' : 'summary.ratingNote') : undefined}>
             {waiting ? <i className="versus-wait" /> : rated ? <>{side.rating ?? '–'}{side.rating != null && <small>Elo</small>}</> : percent(side.accuracy)}

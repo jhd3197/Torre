@@ -1,84 +1,110 @@
 {
- "personal": "Deine Aufgaben · {{total}} neu",
- "byTheme": "Aufgaben nach Thema",
- "reviewMove": "{{move}} wiederholen",
  "page": {
-  "label": "Aus deinen Fehlern lernen"
+  "label": "Deine Fehler"
  },
- "counts": {
-  "due": "Fällig",
-  "newToday": "Heute neu",
-  "learned": "Gelernt",
-  "ofTotal": "von {{total}}",
-  "mastered": "Korrigiert"
+ "loading": "Deine Stellungen werden geladen.",
+ "failed": "Deine Stellungen wurden nicht geladen.",
+ "retry": "Erneut versuchen",
+ "noEngine": "Installiere Stockfish, um deine Züge zu prüfen.",
+ "name": {
+  "lessons": "Aus deinen Lektionen",
+  "opening": "Eröffnung",
+  "middlegame": "Mittelspiel",
+  "endgame": "Endspiel"
  },
- "tryAgain": "Erneut versuchen",
- "loading": "Deine Übungen werden geladen…",
- "done": {
-  "title": "Alles erledigt",
-  "nextReview": "Deine nächste Wiederholung ist {{when}} fällig.",
-  "comeBack": "Morgen warten neue Stellungen auf dich.",
-  "newWaiting_one": " {{count}} neue Stellung wartet auf dich. Du bekommst {{perDay}} pro Tag.",
-  "newWaiting_other": " {{count}} neue Stellungen warten auf dich. Du bekommst {{perDay}} pro Tag."
+ "moment": "Zug {{move}} gegen {{opponent}}",
+ "momentNoName": "Zug {{move}}",
+ "ask": {
+  "played": "Du hast {{move}} gespielt.",
+  "again": "Noch einmal: Du hast {{move}} gespielt.",
+  "find": "Finde etwas Besseres.",
+  "mate_one": "Hier konntest du in einem Zug mattsetzen.",
+  "mate_other": "Hier hattest du Matt in {{count}} Zügen.",
+  "findMate_one": "Finde das Matt.",
+  "findMate_other": "Finde den ersten Zug.",
+  "lesson": "Die kennst du aus „{{title}}“.",
+  "findLesson": "Finde den Zug noch einmal."
+ },
+ "piece": {
+  "n": "einen Springer",
+  "b": "einen Läufer",
+  "r": "einen Turm",
+  "q": "die Dame"
+ },
+ "said": {
+  "mate": "Richtig, das ist Schachmatt.",
+  "bestWins": "Richtig! {{move}} gewinnt {{piece}}.",
+  "best": "Richtig! {{move}} ist der beste Zug.",
+  "good": "Das geht auch. {{best}} ist noch stärker.",
+  "goodLesson": "Das geht auch.",
+  "wasWins": "Besser war {{best}}: Das gewinnt {{piece}}.",
+  "wasMate": "Besser war {{best}}: Das führt zum Matt.",
+  "was": "Besser war {{best}}.",
+  "replyWins": "Nach {{played}} kommt {{reply}} und gewinnt {{piece}}.",
+  "reply": "Nach {{played}} kommt {{reply}}.",
+  "drop": "Durch {{played}} sind deine Chancen von {{before}} % auf {{now}} % gefallen.",
+  "checking": "Lass mich mal sehen.",
+  "no": "Der ist es nicht."
+ },
+ "chance": "Deine Gewinnchancen: {{before}} % vor deinem Zug, {{now}} % danach",
+ "moves": {
+  "label": "Auf dem Brett zeigen",
+  "better": "Der bessere Zug",
+  "played": "Dein Zug in der Partie"
+ },
+ "next": "Weiter",
+ "finish": "Fertig",
+ "lesson": "Lektion öffnen",
+ "row": {
+  "label": "Die Stellungen dieser Runde",
+  "now": "{{number}}, {{name}}: auf dem Brett",
+  "next": "{{number}}, {{name}}: kommt noch",
+  "right": "{{number}}, {{name}}: gelöst",
+  "missed": "{{number}}, {{name}}: kommt am Ende noch einmal",
+  "fixed": "{{number}}, {{name}}: beim zweiten Mal gelöst",
+  "later": "{{number}}, {{name}}: kommt an einem anderen Tag wieder",
+  "somebody": "eine deiner Partien"
+ },
+ "end": {
+  "all_one": "Korrigiert",
+  "all_other": "Alle {{count}} korrigiert",
+  "some": "{{fixed}} von {{count}} korrigiert",
+  "sum": "{{solved}} von {{total}} Fehlern aus deinen Partien sind korrigiert.",
+  "kind": "{{solved}} von {{total}} Fehlern dieser Art sind korrigiert.",
+  "more_one": "Noch einer",
+  "more_other": "Noch {{count}}",
+  "coach": "Zurück zum Trainer",
+  "play": "Partie spielen"
  },
  "empty": {
-  "title": "Noch keine Übungen",
-  "body": "Aus Fehlern und Patzern in deinen analysierten Partien werden hier Übungen. Analysiere deine Partien, um deinen Übungsstapel zu füllen."
- },
- "why": {
-  "best": "Das ist der Zug der Engine.",
-  "mate": "Schachmatt.",
-  "good": "Auch gut. Die Engine bevorzugt {{move}}."
- },
- "source": "Gegen {{opponent}} · {{date}} · Zug {{move}}",
- "unknownOpponent": "Unbekannt",
- "prompt": {
-  "whiteToMove": "<strong>Weiß am Zug.</strong> Dein Zug wurde als „{{class}}“ bewertet. Finde einen besseren.",
-  "blackToMove": "<strong>Schwarz am Zug.</strong> Dein Zug wurde als „{{class}}“ bewertet. Finde einen besseren.",
-  "noEngine": " Installiere Stockfish, um deine Antworten zu prüfen.",
-  "lessonWhite": "<strong>Weiß am Zug.</strong> Das hast du schon in einer Lektion gelöst. Finde den Zug noch einmal.",
-  "lessonBlack": "<strong>Schwarz am Zug.</strong> Das hast du schon in einer Lektion gelöst. Finde den Zug noch einmal.",
-  "mateWhite_one": "<strong>Weiß am Zug.</strong> Hier hast du ein Matt in einem Zug übersehen. Findest du es jetzt?",
-  "mateWhite_other": "<strong>Weiß am Zug.</strong> Hier hast du ein erzwungenes Matt in {{count}} verpasst. Finde den ersten Zug.",
-  "mateBlack_one": "<strong>Schwarz am Zug.</strong> Hier hast du ein Matt in einem Zug übersehen. Findest du es jetzt?",
-  "mateBlack_other": "<strong>Schwarz am Zug.</strong> Hier hast du ein erzwungenes Matt in {{count}} verpasst. Finde den ersten Zug."
- },
- "verdict": {
-  "correct": "<strong>{{move}}</strong> ist richtig. {{why}}",
-  "missedAn": "<strong>{{move}}</strong> würde als „{{verdict}}“ gelten. Am besten war <best>{{best}}</best>.",
-  "missedA": "<strong>{{move}}</strong> würde als „{{verdict}}“ gelten. Am besten war <best>{{best}}</best>."
- },
- "detail": "In der Partie hast du {{played}} gespielt. Diese Stellung kommt {{when}} wieder.",
- "actions": {
-  "next": "Nächste Stellung",
-  "replay": "Partie nachspielen",
-  "lesson": "Lektion öffnen"
- },
- "modes": {
-  "label": "Trainingsarten",
-  "openings": "Eröffnungsrepertoire",
-  "endgames": "Endspieltraining",
-  "lessonsOnly": "Nur Lektionen wiederholen",
-  "everything": "Alles wiederholen"
- },
- "today": {
-  "title_one": "Heute gibt es {{count}} Fehler zu korrigieren",
-  "title_other": "Heute gibt es {{count}} Fehler zu korrigieren",
-  "allDone": "Du hast alle Fehler für heute korrigiert",
-  "steps": {
-   "drills": "Stellungen aus deinen Partien",
-   "reviews": "Aufgaben zum Wiederholen",
-   "mine": "Neue Aufgaben aus deinen Partien"
+  "games": {
+   "title": "Noch nichts zu korrigieren",
+   "text": "Züge, die in deinen Partien schiefgehen, warten hier auf dich."
   },
-  "left_one": "Noch {{count}}",
-  "left_other": "Noch {{count}}",
-  "go": "Start",
-  "drillsDone": "Für heute geschafft.",
-  "drillsNone": "Noch keine Stellungen. Sie stammen aus deinen analysierten Partien.",
-  "reviewsDone": "Nichts fällig. Ungelöste Aufgaben tauchen hier wieder auf.",
-  "mineDone": "Für heute geschafft.",
-  "mineNone": "Noch keine Aufgaben. Sie entstehen bei der Analyse deiner Partien."
+  "kind": {
+   "title": "Hier gibt es nichts zu korrigieren",
+   "text": "In deinen Partien gibt es keinen Fehler dieser Art."
+  },
+  "lessons": {
+   "title": "Noch nichts zu wiederholen",
+   "text": "Übungen aus Lektionen, die du abschließt, kommen hier wieder."
+  },
+  "openLessons": "Lektionen ansehen",
+  "import": "Partien holen"
  },
- "lessonSource": "Wiederholung aus der Lektion „{{title}}“",
- "lessonDetail": "Diese Übung kommt {{when}} wieder. Mit jeder richtigen Lösung wird der Abstand größer."
+ "rest": {
+  "kind": {
+   "title": "Alle davon sind korrigiert"
+  },
+  "lessons": {
+   "title": "Heute gibt es nichts zu wiederholen"
+  },
+  "next": "Der nächste kommt {{when}} wieder.",
+  "games": {
+   "title": "Für heute alles korrigiert"
+  }
+ },
+ "show": "Zeig es mir",
+ "chances": "Deine Chancen",
+ "percent": "{{value}} %"
 }

@@ -3,7 +3,7 @@
 studio.py serves these:
 
     home(data_dir, lang)          GET  /api/coach/home       briefing, focus, today's session, game lessons
-    act(data_dir, payload)        POST /api/coach/focus      pin, unpin or skip a skill
+    act(data_dir, payload)        POST /api/coach/focus      choose, pin, unpin or skip a skill
     session(data_dir, skill)      POST /api/coach/session    the day's session for a focus skill
     game(data_dir, id, lang)      GET  /api/games/<id>/coach  the lesson from a game and Rooky's recap tail
 
@@ -11,8 +11,10 @@ Each visit moves the focus on (coach_focus.update) and keeps what changed for th
 briefing can announce a graduation or a new focus once, on the day it happened.
 """
 import threading
+from datetime import timedelta
 from pathlib import Path
 
+from torre.coaching import coach_evidence
 from torre.coaching import coach_focus
 from torre.coaching import coach_ledger
 from torre.coaching import coach_lessons
@@ -134,10 +136,13 @@ def home(data_dir, lang='en', now=None, award=None):
                                       bool(today_session and today_session['completed']), has_games,
                                       seed=now.date().toordinal())
     name = lambda skill: {'name': lines.skill(skill), 'title': lines.skill(skill, 'title'), 'idea': lines.skill(skill, 'idea')}
+    evidence = coach_evidence.Evidence(data_dir, events, lines)
     return {
         'briefing': briefing, 'day': now.date().isoformat(),
+        'says': coach_lessons.says(lines, focus, state['news']['changes'], has_games, seed=now.date().toordinal(),
+                                   played=evidence.played_since(now - timedelta(days=7))),
         'focus': [{**row, **name(row['skill']), 'themes': skills.SKILLS[row['skill']]['puzzle_themes'],
-                   'lessons': skills.teaching_lessons(row['skill'])[:3]} for row in focus],
+                   'lessons': skills.teaching_lessons(row['skill'])[:3], **evidence.of(row['skill'], row['since'])} for row in focus],
         'session': today_session,
         'changes': [{**c, **name(c['skill'])} for c in state['news']['changes']],
         'graduated': [{**g, **name(g['skill'])} for g in state['graduated'][-6:][::-1]],
@@ -172,6 +177,15 @@ def game(data_dir, game_id, lang='en', now=None):
             'completed': progress.get('completed'),
             'slips': coach_lessons.slips(record, analysis, rows, lines) if record and analysis else [],
             'skills': sorted({s for s in touched if s})}
+
+
+def slip(data_dir, game_id, ply, lang='en'):
+    """Why one move of yours went wrong, in Rooky's recorded words (coach_lessons.slips), or None."""
+    record, analysis = coach_lessons.find_game(data_dir, game_id)
+    if not record or not analysis:
+        return None
+    rows = coach_ledger.scan_games(data_dir).get(game_id, [])
+    return next((s for s in coach_lessons.slips(record, analysis, rows, coach_lessons.Lines(lang)) if s['ply'] == ply), None)
 
 
 def lesson(data_dir, slug, lang='en'):

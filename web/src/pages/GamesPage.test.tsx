@@ -385,7 +385,7 @@ test('a contextual badge reaches the board and verdict while the mistake remains
   serve(812, detail);
   renderAt('/games/812/3');
   expect(await screen.findByText('2. Nf3 is hasty', { exact: false })).toBeVisible();
-  expect(document.querySelector('[data-square="f3"] .grade-mark')).toHaveAttribute('src', 'badges/hasty.svg');
+  expect(document.querySelector('[data-square="f3"] .grade-mark')).toHaveAttribute('src', 'icons/grades/hasty.webp');
   expect(document.querySelector('.move-verdict')).toHaveClass('grade-mistake');
   fireEvent.click(screen.getByRole('button', { name: 'Summary' }));
   expect(await screen.findByText('1 Hasty')).toBeInTheDocument();

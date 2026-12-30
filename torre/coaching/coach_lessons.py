@@ -114,6 +114,10 @@ class Lines:
         nudges = _locale(self.lang, 'play')['coach']['nudge']
         return {'rule': nudges['general_helper'], 'clue': nudges['free']}
 
+    def rule(self, skill, kind):
+        """What to do next time after a slip of this kind."""
+        return (self.seek(skill, kind) or {}).get('rule') or self.skill(skill, 'idea')
+
     def move_words(self, board, move):
         """A move in recorded words ('knight takes on f5', 'with check'), as commentary.ts moveWords()."""
         words = []
@@ -684,6 +688,24 @@ def briefing(lines, focus, changes, games_since, session_done, has_games, seed=0
                 out.append(lines.t('briefing.almost'))
         out.append(lines.t('briefing.sessionDone' if session_done else 'briefing.session', seed))
     return [line for line in out if line]
+
+
+def says(lines, focus, changes, has_games, seed=0, played=False):
+    """What Rooky says on the Coach page, in recorded lines: the news about the weakness when there is any, and the
+    idea that helps. The page names the weakness and counts the slips itself, so the lines do not repeat that.
+    `played`: a game of yours from the last seven days is analyzed."""
+    if not has_games or not focus:
+        return [lines.t('briefing.hello', seed), lines.t('briefing.noGames')]
+    top, fresh = focus[0], focus[0].get('fresh') or {}
+    done = next((c for c in reversed(changes) if c['kind'] == 'graduated'), None)
+    if done:
+        return [lines.t('briefing.graduated', skill=lines.skill(done['skill'])), lines.t('briefing.focus', skill=lines.skill(top['skill']))]
+    idea = lines.skill(top['skill'], 'idea')
+    if fresh.get('count', 0) >= 3 and fresh.get('pct') is not None and lines.in_domain('percent', fresh['pct']):
+        close = fresh['pct'] >= top['goal']['pct'] and fresh['count'] >= top['goal']['count'] - 2
+        return [lines.t('briefing.progress', percent=fresh['pct']), lines.t('briefing.almost') if close else idea]
+    clean = played and not top['week']['games_missed'] and skills.SKILLS[top['skill']]['motif_tags']
+    return [lines.t('briefing.cleanWeek'), idea] if clean else [idea]
 
 
 def recap_lines(lines, focus_skill, lesson_slug):

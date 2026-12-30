@@ -1,13 +1,13 @@
 {
  "label": "Importar partidas",
  "link": {
-  "title": "Analise uma partida pelo link",
+  "title": "Link da partida",
   "placeholder": "https://lichess.org/… ou https://www.chess.com/game/…",
-  "open": "Abrir a análise",
+  "open": "Revisar esta partida",
   "busy": "Buscando a partida…",
   "choose": "Qual dos jogadores era você?"
  },
- "sourceLabel": "Onde estão suas partidas",
+ "sourceLabel": "Onde estão suas partidas?",
  "sources": {
   "chesscom": {
    "name": "Chess.com",
@@ -20,6 +20,10 @@
   "file": {
    "name": "Arquivo PGN ou JDM",
    "note": "Abra arquivos ou cole uma partida"
+  },
+  "link": {
+   "name": "Um link",
+   "note": "Uma só partida do Chess.com ou Lichess"
   }
  },
  "account": {
@@ -84,8 +88,8 @@
   "title_other": "{{count}} partidas encontradas",
   "fresh_one": "{{count}} nova",
   "fresh_other": "{{count}} novas",
-  "have_one": "{{count}} já está na sua biblioteca",
-  "have_other": "{{count}} já estão na sua biblioteca",
+  "have_one": "você já tem {{count}}",
+  "have_other": "você já tem {{count}}",
   "selectNew": "Marcar as novas",
   "selectNone": "Desmarcar todas",
   "nothing": "Nenhuma partida encontrada. Tente um período maior.",
@@ -98,7 +102,7 @@
    "moves": "Lances"
   },
   "pick": "Importar a partida contra {{opponent}}, {{date}}",
-  "inLibrary": "Na biblioteca",
+  "inLibrary": "Você já tem",
   "white": "Brancas",
   "black": "Pretas",
   "results": {
@@ -117,14 +121,14 @@
  },
  "done": {
   "review": "Analisar a partida contra {{name}}",
-  "added_one": "{{count}} partida adicionada à sua biblioteca",
-  "added_other": "{{count}} partidas adicionadas à sua biblioteca",
+  "added_one": "{{count}} partida adicionada",
+  "added_other": "{{count}} partidas adicionadas",
   "duplicates_one": "{{count}} já estava lá.",
   "duplicates_other": "{{count}} já estavam lá.",
   "analyze": "Analisar as novas",
   "running": "Análise em andamento…",
   "analyzing": "A análise começou. Seus insights são atualizados a cada partida concluída.",
-  "open": "Abrir partidas",
+  "open": "Abrir minhas partidas",
   "more": "Importar mais"
  }
 }

@@ -1,7 +1,4 @@
 {
-  "resumeFrom": "Continue from step {{step}}",
-  "resumeLesson": "Continue {{title}} · step {{step}} of {{total}}",
-  "inProgress": "All lessons in progress",
   "strengths": "What is working",
   "focus": "Focus on",
   "drill": {
@@ -10,13 +7,12 @@
     "openings": "Review openings",
     "play": "Play a game"
   },
-  "stale": "New activity is available. Your saved plan stays here until you update it.",
-  "empty": "Import and analyze some games, then ask your coach for a plan.",
-  "thinking": "Your coach is reading your games…",
-  "error": "The coach could not answer: {{error}}",
+  "stale": "You have played since then.",
+  "thinking": "Rooky is reading your games",
+  "error": "Rooky could not write it: {{error}}",
   "model": "Model: {{model}}.",
-  "regenerate": "Update plan",
-  "ask": "Ask the coach",
+  "regenerate": "Write a new one",
+  "ask": "Write my report",
   "setup": {
     "off": "The AI coach is off on this Torre. Lessons, puzzles and game analysis work without it.",
     "prompture_missing": "The AI coach reads your games and writes you a training plan. It needs Prompture, a small Python library, installed once.",
@@ -37,38 +33,18 @@
     "thinking": "Your coach is going over the game…",
     "lesson": "Take away:"
   },
-  "saved": "Your saved plan is up to date. No new AI request is needed.",
-  "savedAt": "Saved {{date}}",
-  "onDemand": "Advice is generated when you ask for it.",
-  "loading": "Loading your saved plan…",
-  "loadFailed": "Your plan could not load.",
+  "saved": "Nothing new since then.",
+  "savedAt": "Written on {{date}}.",
+  "loadFailed": "Rooky's report did not load.",
   "retry": "Try again",
   "hub": {
-    "journal": "Progress",
     "myProgress": "My progress",
-    "seeStats": "See game stats",
-    "offline": "The AI coach is unavailable right now.",
-    "label": "Coach",
-    "navigation": "Coach sections",
-    "plan": "Your plan",
-    "progress": "Stats",
-    "learn": "Learning centers",
-    "planIntro": "A small plan built from your games. Practise here and watch it grow.",
-    "progressIntro": "How your play is changing, game by game.",
-    "learnIntro": "Choose a place to learn, practice, or review your own games.",
-    "open": "Explore",
-    "level": "Level {{level}}",
-    "levelLabel": "Level {{level}}: {{xp}} of {{goal}} XP to the next level",
-    "xpLevel": "{{xp}}/{{goal}} XP",
-    "coverage": "{{analyzed}} of {{total}} games analyzed",
-    "coverageMoves": "{{analyzed}} of {{total}} games analyzed · {{moves}} of your moves checked by Stockfish"
+    "offline": "Rooky cannot write reports right now.",
+    "label": "Coach"
   },
   "tasks": {
-    "title": "Practice plan",
-    "complete": "{{count}} of {{total}} completed",
-    "progress": "{{count}} / {{goal}} completed",
-    "done": "Completed",
-    "again": "Practice again",
+    "progress": "{{count}} of {{goal}} done",
+    "again": "Once more",
     "kind": {
       "puzzles": "Sharpen your tactics",
       "lessons": "Learn a useful idea",
@@ -76,71 +52,100 @@
       "play": "Put it into practice"
     },
     "goal": {
-      "puzzles": "Solve {{count}} puzzles without hints or mistakes.",
-      "lessons": "Complete {{count}} lesson.",
-      "openings": "Answer {{count}} repertoire cards correctly.",
-      "play": "Finish {{count}} game in Play."
-    }
-  },
-  "centers": {
-    "lessons": {
-      "title": "Lessons",
-      "body": "Guided ideas, examples, and positions to solve."
-    },
-    "puzzles": {
-      "title": "Puzzles",
-      "body": "Train a specific tactic or practice a mixed set."
-    },
-    "train": {
-      "title": "Your mistakes",
-      "body": "Revisit positions from your own games."
-    },
-    "openings": {
-      "title": "Openings",
-      "body": "Build and remember your own repertoire."
-    },
-    "endgames": {
-      "title": "Endgames",
-      "body": "Practice converting the positions that matter."
-    },
-    "story": {
-      "title": "Story",
-      "body": "Follow the guided path through chess."
+      "puzzles": "Solve {{count}} puzzles without a hint.",
+      "openings": "Answer {{count}} opening cards.",
+      "lessons_one": "Finish {{count}} lesson.",
+      "lessons_other": "Finish {{count}} lessons.",
+      "play_one": "Play {{count}} game to the end.",
+      "play_other": "Play {{count}} games to the end."
     }
   },
   "notes": {
-    "title": "Rooky noticed"
+    "title": "Rooky's report"
   },
   "menu": {
     "local": "{{model}} · on this computer",
     "change": "Change the coach's model",
     "settings": "AI settings"
   },
-  "stats": {
-    "rangeLabel": "Show",
-    "range": {
-      "month": "Last 30 days",
-      "half": "6 months",
-      "all": "All time"
+  "fix": {
+    "often": "{{count}} of your last {{total}} games",
+    "count": "{{count}} of {{total}} games",
+    "choose": "Work on this instead: {{skill}}",
+    "choices": "Something else to work on",
+    "loading": "Rooky is looking through your games.",
+    "failed": "Rooky could not open your games.",
+    "retry": "Try again",
+    "moment": "Move {{move}} against {{opponent}}",
+    "momentNoName": "Move {{move}}",
+    "somebody": "Somebody",
+    "previous": "The moment before",
+    "next": "The next moment",
+    "again": "Show it again",
+    "play": "Play a game",
+    "import": "Bring in games",
+    "unread_one": "Rooky has not looked at your game yet.",
+    "unread_other": "Rooky has not looked at your {{count}} games yet."
+  },
+  "line": {
+    "label": "Your last {{count}} games, oldest first",
+    "clean": "{{name}}, {{when}}: clean",
+    "slip": "{{name}}, {{when}}: move {{move}}",
+    "before": "Before: {{slips}} of {{count}} games",
+    "lately": "Now: {{slips}} of {{count}} games",
+    "few_one": "One more game shows whether it gets better.",
+    "few_other": "{{count}} more games show whether it gets better."
+  },
+  "steps": {
+    "label": "The way to fix it",
+    "slips": {
+      "title": "Your slips",
+      "left": "{{count}} to fix",
+      "done": "All fixed",
+      "action_one": "Fix 1 slip",
+      "action_other": "Fix {{count}} slips",
+      "first": "Fix the first {{number}}"
     },
-    "inRange": "Analyzed games in this range",
-    "rangeEmpty": "No analyzed games in this range.",
-    "read": {
-      "title": "Rooky's read on your stats",
-      "phase": "Your weakest phase: {{phase}}",
-      "phaseText": "{{accuracy}}% accuracy there, against {{bestAccuracy}}% in your best phase ({{best}}).",
-      "peakText": "{{rate}}% of your moves there are inaccuracies or worse."
+    "practice": {
+      "title": "Practice",
+      "minutes": "{{count}} min",
+      "going": "Step {{step}} of {{steps}}",
+      "done": "Done for today",
+      "puzzles": "Puzzles",
+      "action": "Practice {{count}} minutes",
+      "continue": "Go on practicing",
+      "solve": "Solve puzzles"
     },
-    "peak": "Peak: moves {{bucket}}",
-    "heatNote": "% of your moves that were inaccuracies or worse, by move number",
-    "strengthNote": "Score %, by the opponent's rating against yours",
-    "timeBlunders": "blunders",
-    "timeErrors": "other errors",
-    "colors": "By color",
-    "colorGames_one": "{{color}} · {{count}} game",
-    "colorGames_other": "{{color}} · {{count}} games",
-    "colorNote": "ACPL {{acpl}} · {{blunders}} blunders/game",
-    "opponentsAll": "Show all {{count}}",
-    "opponentsTop": "Show top {{count}}"
+    "watched": {
+      "title": "A game with Rooky",
+      "todo": "He warns you in time",
+      "done": "Played",
+      "action": "Play with Rooky"
+    },
+    "alone": {
+      "title": "On your own",
+      "clean": "{{clean}} of {{count}} games clean",
+      "action": "Play {{name}}",
+      "any": "Play a bot"
+    }
+  },
+  "about": "Rooky reads your latest games and writes down what went well and what to work on.",
+  "skills": {
+    "title": "Your skills",
+    "loading": "Your skills are loading.",
+    "failed": "Your skills did not load.",
+    "never": "You haven't played yet",
+    "few": "Rooky needs a few more games",
+    "appear": "After a game or two, your skills stand on these steps.",
+    "better": "It is getting better.",
+    "worse": "It went down lately.",
+    "fixed": "You fixed it on {{date}}.",
+    "work": "Work on this",
+    "levels": {
+      "weak": "Needs work",
+      "fair": "Getting there",
+      "good": "Good",
+      "strong": "Strong"
+    }
   }
 }

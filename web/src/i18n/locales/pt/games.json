@@ -3,10 +3,55 @@
   "reviewFailed": "Não foi possível analisar esta partida: {{error}}"
  },
  "index": {
-  "loading": "Carregando suas partidas…",
-  "emptyTitle": "Nenhuma partida salva ainda",
-  "emptyBody": "Importe suas partidas do Chess.com, do Lichess ou de arquivos PGN e JDM, ou jogue contra o Stockfish.",
-  "play": "Jogar uma partida"
+  "loading": "Carregando suas partidas…"
+ },
+ "diary": {
+  "filters": {
+   "all": "Todas",
+   "win": "Vitórias",
+   "loss": "Derrotas",
+   "draw": "Empates"
+  },
+  "result": {
+   "win": "Vitória",
+   "loss": "Derrota",
+   "draw": "Empate",
+   "open": "Partida"
+  },
+  "against": "contra {{name}}",
+  "review": "Revisar",
+  "again": "Jogar de novo",
+  "open": "Revisar a partida contra {{name}}",
+  "you": {
+   "decided": "Seu {{move}} no lance {{number}} decidiu a partida.",
+   "lost": "Seu {{move}} no lance {{number}} perdeu {{piece}}.",
+   "mate": "Seu {{move}} no lance {{number}} permitiu o mate."
+  },
+  "them": {
+   "decided": "O {{move}} do rival no lance {{number}} decidiu a partida.",
+   "lost": "O {{move}} do rival no lance {{number}} perdeu {{piece}}.",
+   "mate": "O {{move}} do rival no lance {{number}} permitiu o mate."
+  },
+  "end": {
+   "checkmate": "Xeque-mate no lance {{number}}.",
+   "stalemate": "Afogamento no lance {{number}}.",
+   "you": "Você abandonou no lance {{number}}.",
+   "them": "O rival abandonou no lance {{number}}.",
+   "over": "Terminou no lance {{number}}."
+  },
+  "older": "Partidas anteriores",
+  "newer": "Partidas mais novas",
+  "showAll": "Ver todas as partidas",
+  "everyone": "Só partidas contra {{name}}. Ver todas",
+  "nextGame": "Sua próxima partida vai aqui.",
+  "import": "Trazer partidas",
+  "first": {
+   "title": "Você ainda não jogou",
+   "text": "Toda partida que você terminar fica guardada aqui, com o lance que a decidiu.",
+   "play": "Jogar uma partida",
+   "elsewhere": "Você joga em outro lugar?",
+   "bring": "Traga suas partidas, e o Rooky aprende com elas também."
+  }
  },
  "game": {
   "openingPlayed": "Abertura jogada:",
@@ -20,14 +65,10 @@
   "openingTransposed": "Esta partida chegou à abertura por outra ordem de lances.",
   "openingMoves": "Como esta partida chegou à abertura",
   "openingPosition": "Ir para a posição da abertura",
-  "hearRecap": "Ouvir o resumo",
-  "stopRecap": "Parar o resumo",
   "unavailable": "Partida indisponível",
   "openGames": "Abrir suas partidas",
   "more": "Mais",
   "loading": "Carregando a partida…",
-  "accuracy": "{{accuracy}}% de precisão",
-  "accuracyChessCom": "{{accuracy}}% de precisão (chess.com)",
   "white": "Brancas",
   "black": "Pretas",
   "whitePieces": "Peças brancas",
@@ -42,17 +83,6 @@
   "reviewingDetail": "O Rooky está conferindo cada lance.",
   "skip": "Ir para o resumo",
   "summary": "Resumo da análise",
-  "brilliant": "Brilhantes: {{count}}",
-  "bestMoves_one": "{{count}} melhor lance",
-  "bestMoves_other": "{{count}} melhores lances",
-  "inaccuracies_one": "{{count}} imprecisão",
-  "inaccuracies_other": "{{count}} imprecisões",
-  "mistakes_one": "{{count}} erro",
-  "mistakes_other": "{{count}} erros",
-  "blunders_one": "{{count}} erro grave",
-  "blunders_other": "{{count}} erros graves",
-  "blunderNote": "Erro grave: {{number}}. {{san}}",
-  "goBefore": "Ir para a posição anterior a ele",
   "gradeTable": {
    "grade": "Classificação",
    "accuracy": "Precisão",
@@ -85,7 +115,6 @@
    "mistake": "Erro",
    "blunder": "Erro grave"
   },
-  "allMoves": "Todos os lances",
   "keyMoments": "Vale a pena rever",
   "keyMomentMove": "Lance {{move}}: {{san}}",
   "keyMomentSwing": "chance de vitória: de {{before}}% para {{after}}%",
@@ -100,9 +129,6 @@
   "reviewCount": "{{done}} / {{total}} lances"
  },
  "library": {
-  "manage": "Sua biblioteca inteira",
-  "includes": "Partidas importadas e partidas salvas contra bots, exceto Xadrez960. Escolha PGN para compartilhar os lances ou JDM para comprimir a coleção.",
-  "import": "Importar PGN ou JDM",
   "compact": "Compactar biblioteca",
   "confirmNote": "O Torre só vai regravar os arquivos das partidas se isso economizar espaço. As análises ficam separadas. Versões mais antigas precisam do formato original. Para restaurá-lo, execute",
   "confirm": "Compactar agora",
@@ -118,37 +144,13 @@
   "useCli": "Esta coleção passa do limite de importação pela web. Use a linha de comando do Torre para importá-la.",
   "failed": "Não foi possível concluir. Verifique sua conexão com o Torre e tente de novo.",
   "label": "Partidas salvas",
-  "title": "Partidas salvas",
   "botTitle": "Suas partidas com {{name}}",
-  "record": "Vitórias: {{win}} · Empates: {{draw}} · Derrotas: {{loss}}",
-  "everyone": "Mostrar todas as partidas",
   "noBotGames": "Nenhuma partida terminada contra este bot ainda.",
   "searchPlaceholder": "Busque um adversário…",
   "searchLabel": "Buscar partidas por adversário",
-  "filters": {
-   "all": "Todas as partidas",
-   "win": "Vitórias",
-   "loss": "Derrotas",
-   "draw": "Empates"
-  },
-  "summary_one": "{{count}} partida na sua coleção",
-  "summary_other": "{{count}} partidas na sua coleção",
   "loadError": "Não foi possível carregar sua biblioteca de partidas.",
   "retry": "Tentar de novo",
-  "cardLabel": "Rever a partida contra {{opponent}}, {{date}}",
-  "results": {
-   "win": "VITÓRIA",
-   "loss": "DERROTA",
-   "draw": "EMPATE"
-  },
-  "undated": "Sem data",
-  "vs": "vs.",
-  "asWhite": "Brancas",
-  "asBlack": "Pretas",
-  "moves_one": "{{count}} lance",
-  "moves_other": "{{count}} lances",
-  "noMatch": "Nenhuma partida corresponde a esta busca.",
-  "showMore": "Mostrar mais partidas"
+  "noMatch": "Nenhuma partida corresponde a esta busca."
  },
  "summary": {
   "won": "Você venceu",

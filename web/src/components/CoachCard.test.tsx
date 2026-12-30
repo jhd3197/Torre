@@ -35,21 +35,19 @@ describe('CoachCard', () => {
     expect(screen.getByRole('link', { name: 'Practice puzzles' })).toHaveAttribute('href', '/puzzles/fork');
     expect(screen.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute('href', '/lessons/back-rank-mate');
     expect(screen.getByRole('link', { name: 'Play a game' })).toHaveAttribute('href', '/play/bots');
-    // The week's plan is Rooky's to say (CoachHome), not this card's.
-    expect(screen.queryByText('Tue: one rapid game')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'qwen3:8b · on this computer' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Update plan' })).toBeDisabled();
-    expect(screen.queryByText(/Your games changed/)).not.toBeInTheDocument();
+    // It says when it was written, and that a new one would find nothing new.
+    expect(screen.getByRole('button', { name: 'Write a new one' })).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Written on October 6. Nothing new since then.');
   });
 
-  test('regenerates on demand and shows the coach thinking', async () => {
+  test('writes a new report on demand and shows Rooky reading', async () => {
     const server = fakeServer();
     server.on('api/coach', body => body ? coach({ job: { running: true, error: null } }) : coach({ fresh: false }));
     show();
-    expect(await screen.findByText(/New activity is available/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Update plan' }));
-    expect(await screen.findByText('Your coach is reading your games…')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Update plan' })).toBeDisabled();
+    expect(await screen.findByRole('status')).toHaveTextContent('You have played since then.');
+    fireEvent.click(screen.getByRole('button', { name: 'Write a new one' }));
+    expect(await screen.findByRole('button', { name: 'Rooky is reading your games' })).toBeDisabled();
     expect(server.calls.filter(c => c.path === 'api/coach' && c.body).length).toBe(1);
   });
 
@@ -128,15 +126,15 @@ describe('CoachCard', () => {
     view.unmount();
     server.on('api/coach', () => coach({ advice: null, fresh: false, job: { running: false, error: 'connection refused' } }));
     show();
-    expect(await screen.findByText('The coach could not answer: connection refused')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Ask the coach' })).toBeEnabled();
+    expect(await screen.findByText('Rooky could not write it: connection refused')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Write my report' })).toBeEnabled();
   });
 
-  test('offers retry when the saved plan cannot load', async () => {
+  test('offers retry when the saved report cannot load', async () => {
     const server = fakeServer();
     show();
     await waitFor(() => expect(server.calls.some(c => c.path === 'api/coach')).toBe(true));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Your plan could not load.');
+    expect(await screen.findByRole('alert')).toHaveTextContent("Rooky's report did not load.");
     expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
   });
 
@@ -146,19 +144,19 @@ describe('CoachCard', () => {
     expect(drillPath({ kind: 'openings', target: 'C30' })).toBe('/openings');
   });
 
-  test('shows saved task progress and real destinations without regenerating on visits', async () => {
+  test('shows how far each task is, and opening the page writes nothing new', async () => {
     const server = fakeServer();
     server.on('api/coach', () => coach({ tasks: [
       { id: 'forks', kind: 'puzzles', target: 'fork', title: 'Forks', why: 'Practice double attacks.', goal: 5, progress: 2, done: false },
       { id: 'lesson', kind: 'lessons', target: 'back-rank-mate', title: 'Back rank', why: '', goal: 1, progress: 1, done: true },
     ] }));
     const first = show();
-    expect(await screen.findByText('2 / 5 completed')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: '2 of 5 done' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Practice puzzles' })).toHaveAttribute('href', '/puzzles/fork');
-    expect(screen.getByRole('link', { name: 'Practice again' })).toHaveAttribute('href', '/lessons/back-rank-mate');
+    expect(screen.getByRole('link', { name: 'Once more' })).toHaveAttribute('href', '/lessons/back-rank-mate');
     first.unmount();
     show();
-    expect(await screen.findByText('2 / 5 completed')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: '2 of 5 done' })).toBeInTheDocument();
     expect(server.calls.filter(c => c.path === 'api/coach' && c.body)).toHaveLength(0);
   });
 });

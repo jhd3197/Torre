@@ -1,5 +1,4 @@
 // /games/:id/:ply — replay a saved (or imported) game with automatic engine analysis.
-import '../styles/_import.scss';
 import { PhaseTable } from '../components/BotReport';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -8,7 +7,7 @@ import { BoardWorkspace } from '../components/BoardWorkspace';
 import { FLIP_ICON } from '../components/workspace/PhoneParts';
 import { MoreMenu, PageTools } from '../components/PageTools';
 import { GameLibrary } from '../components/GameLibrary';
-import { LibraryTools } from '../components/LibraryTools';
+import { FirstPage } from '../components/diary/FirstPage';
 import { AnalysisBanner } from '../components/AnalysisBanner';
 import { GameReview } from '../components/CoachExplain';
 import { GameRecap, recapKey, recapWillPlay } from '../components/GameRecap';
@@ -16,7 +15,6 @@ import { GradeTable } from '../components/GradeTable';
 import { EvalGraph, type EvalMark, type EvalPoint } from '../components/EvalGraph';
 import { GradeChips, ResultBanner, Versus, WorthALook, type Moment } from '../components/ReviewSummary';
 import { ClockGraph, ClockNumbers } from '../components/ClockGraph';
-import { GameLinkForm } from '../components/GameLinkForm';
 import { Mascot } from '../components/Reward';
 import { cachedBoard, isReviewed, reviewedEvals, reviewedResult, reviewPlies } from '../hooks/useChess';
 import { sideToMove, startPly } from '../lib/format';
@@ -28,6 +26,7 @@ import { api } from '../lib/api';
 import { loadPlay } from '../lib/storage';
 import { botById, botPicture } from '../data/bots';
 import { figureSrc } from '../lib/pieces';
+import { opponentBot } from '../components/OpponentFace';
 import { gamePath, mistakesPath } from '../lib/routes';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { lastVisited } from '../state/lastVisited';
@@ -148,21 +147,12 @@ function isBotGame(game: GameDetail) {
   return game.record?.type === 'studio' || game.record?.type === 'local';
 }
 
-/** /games — the saved games, each opening its review. */
+/** /games — the diary of saved games, each opening its review. */
 export function GamesIndex() {
   const { t } = useTranslation('games');
-  const { games, gamesLoaded, gamesError } = useGameData();
+  const { games, archive, gamesLoaded, gamesError } = useGameData();
   if (!gamesLoaded) return <p className="page-status" role="status">{t('index.loading')}</p>;
-  if (games.length || gamesError) return <GameLibrary />;
-  return (
-    <div className="page-empty">
-      <h2>{t('index.emptyTitle')}</h2>
-      <p>{t('index.emptyBody')}</p>
-      <LibraryTools />
-      <Link className="button primary" to="/play/bots">{t('index.play')}</Link>
-      <GameLinkForm />
-    </div>
-  );
+  return games.length || archive.total || gamesError ? <GameLibrary /> : <FirstPage />;
 }
 
 /** "600+5" as "10+5"; anything else as it came. */
@@ -243,8 +233,8 @@ export function GamePage() {
   const botGame = isBotGame(game);
   const userColor: Color = record?.user_color === 'black' ? 'black' : 'white';
   const isFlipped = flipped ?? userColor === 'black';
-  const oppBot = botGame ? botById(record?.opponent ?? '') : undefined;
-  const botName = botGame && (location.state?.botName || oppBot?.name || record?.opponent);
+  const oppBot = botGame ? opponentBot({ bot: record?.bot_id, name: record?.opponent }) : undefined;
+  const botName = botGame && (location.state?.botName || botById(record?.opponent ?? '')?.name || record?.opponent);
   const oppPicture = oppBot ? botPicture(oppBot) : figureSrc(userColor === 'white' ? 'black' : 'white', 'king');
   const whiteName = botName ? (userColor === 'white' ? t('summary.you') : botName) : game.headers.White || t('game.white');
   const blackName = botName ? (userColor === 'black' ? t('summary.you') : botName) : game.headers.Black || t('game.black');
@@ -271,6 +261,8 @@ export function GamePage() {
   }, emptyGrades());
   const errors = [...judgments.values()].filter(m => yours(m.ply) && (m.class || m.miss));
   const counts = judgments.size ? tally(true) : undefined;
+  // Beside the board: whose side it is, or the face of the bot.
+  const face = (color: Color) => record?.user_color === color ? { you: true } : { avatar: oppBot && botPicture(oppBot) };
   const userName = userColor === 'white' ? whiteName : blackName;
   const oppName = userColor === 'white' ? blackName : whiteName;
 
@@ -419,8 +411,8 @@ export function GamePage() {
         ) : undefined}
         flipped={isFlipped} onFlip={() => setFlipped(!isFlipped)}
         players={{
-          white: { name: whiteName, detail: [game.headers.WhiteElo, t('game.whitePieces')].filter(Boolean).join(' · ') },
-          black: { name: blackName, detail: [game.headers.BlackElo, t('game.blackPieces')].filter(Boolean).join(' · ') },
+          white: { name: whiteName, detail: [game.headers.WhiteElo, t('game.whitePieces')].filter(Boolean).join(' · '), ...face('white') },
+          black: { name: blackName, detail: [game.headers.BlackElo, t('game.blackPieces')].filter(Boolean).join(' · '), ...face('black') },
         }}
         movable={false}
         reviewFocus={focused}

@@ -483,7 +483,7 @@ if __name__ == "__main__":
 
 
 class TodayPlanTests(unittest.TestCase):
-    """GET /api/today: drills, puzzles to retry and new puzzles from your games, in one plan."""
+    """GET /api/today: drills, puzzles to retry and new puzzles from your games. `todo` is what the Mistakes page asks."""
     def setUp(self):
         import json, tempfile
         from torre.learning import puzzles
@@ -505,7 +505,7 @@ class TodayPlanTests(unittest.TestCase):
         self.assertEqual((plan["drills"]["due"], plan["drills"]["new"]), (0, 1))  # the blunder, not the inaccuracy
         self.assertEqual(plan["reviews"]["due"], 0)
         self.assertEqual(plan["mine"], {"total": 7, "fresh": 7, "today": self.studio.MINE_PER_DAY})
-        self.assertEqual(plan["todo"], 1 + self.studio.MINE_PER_DAY)
+        self.assertEqual(plan["todo"], 1)
         packs = self.puzzles.load_packs()
         state = self.puzzles.load_state(self.data / "puzzles.json")
         self.puzzles.record(packs, state, "mine0", ["a", "b"], False, False, 5, now)  # a miss: retry it
@@ -514,4 +514,4 @@ class TodayPlanTests(unittest.TestCase):
         plan = self.studio.today_view(now)
         self.assertEqual(plan["reviews"]["due"], 1)
         self.assertEqual(plan["mine"], {"total": 7, "fresh": 5, "today": self.studio.MINE_PER_DAY - 2})
-        self.assertEqual(plan["todo"], 1 + 1 + self.studio.MINE_PER_DAY - 2)
+        self.assertEqual(plan["todo"], 1)

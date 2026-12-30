@@ -3,10 +3,55 @@
   "reviewFailed": "Die Partie konnte nicht analysiert werden. {{error}}"
  },
  "index": {
-  "loading": "Deine Partien werden geladen…",
-  "emptyTitle": "Noch keine gespeicherten Partien",
-  "emptyBody": "Importiere deine Partien von Chess.com oder Lichess, öffne PGN- oder JDM-Dateien oder spiele gegen Stockfish.",
-  "play": "Partie spielen"
+  "loading": "Deine Partien werden geladen…"
+ },
+ "diary": {
+  "filters": {
+   "all": "Alle",
+   "win": "Gewonnen",
+   "loss": "Verloren",
+   "draw": "Remis"
+  },
+  "result": {
+   "win": "Gewonnen",
+   "loss": "Verloren",
+   "draw": "Remis",
+   "open": "Partie"
+  },
+  "against": "gegen {{name}}",
+  "review": "Durchgehen",
+  "again": "Noch einmal",
+  "open": "Partie gegen {{name}} durchgehen",
+  "you": {
+   "decided": "Dein {{move}} in Zug {{number}} hat die Partie entschieden.",
+   "lost": "Dein {{move}} in Zug {{number}} hat {{piece}} gekostet.",
+   "mate": "Dein {{move}} in Zug {{number}} hat Matt zugelassen."
+  },
+  "them": {
+   "decided": "{{move}} des Gegners in Zug {{number}} hat die Partie entschieden.",
+   "lost": "{{move}} des Gegners in Zug {{number}} hat {{piece}} gekostet.",
+   "mate": "{{move}} des Gegners in Zug {{number}} hat Matt zugelassen."
+  },
+  "end": {
+   "checkmate": "Schachmatt in Zug {{number}}.",
+   "stalemate": "Patt in Zug {{number}}.",
+   "you": "Du hast in Zug {{number}} aufgegeben.",
+   "them": "Der Gegner hat in Zug {{number}} aufgegeben.",
+   "over": "Nach Zug {{number}} war Schluss."
+  },
+  "older": "Ältere Partien",
+  "newer": "Neuere Partien",
+  "showAll": "Alle Partien zeigen",
+  "everyone": "Nur Partien gegen {{name}}. Alle zeigen",
+  "nextGame": "Hierhin kommt deine nächste Partie.",
+  "import": "Partien holen",
+  "first": {
+   "title": "Du hast noch nicht gespielt",
+   "text": "Jede Partie, die du beendest, steht hier, mit dem Zug, der sie entschieden hat.",
+   "play": "Partie spielen",
+   "elsewhere": "Spielst du auch woanders?",
+   "bring": "Hol deine Partien hierher, dann lernt auch Rooky daraus."
+  }
  },
  "game": {
   "openingPlayed": "Gespielte Eröffnung:",
@@ -20,14 +65,10 @@
   "openingTransposed": "In dieser Partie entstand die Eröffnung durch Zugumstellung.",
   "openingMoves": "So entstand diese Eröffnung",
   "openingPosition": "Zur Eröffnungsstellung",
-  "hearRecap": "Zusammenfassung anhören",
-  "stopRecap": "Wiedergabe stoppen",
   "unavailable": "Partie nicht verfügbar",
   "openGames": "Deine Partien öffnen",
   "more": "Mehr",
   "loading": "Partie wird geladen…",
-  "accuracy": "{{accuracy}} % Genauigkeit",
-  "accuracyChessCom": "{{accuracy}} % Genauigkeit (chess.com)",
   "white": "Weiß",
   "black": "Schwarz",
   "whitePieces": "Weiße Figuren",
@@ -42,17 +83,6 @@
   "reviewingDetail": "Rooky prüft jeden Zug.",
   "skip": "Zur Zusammenfassung springen",
   "summary": "Analyse im Überblick",
-  "brilliant": "{{count}} brillant",
-  "bestMoves_one": "{{count}} bester Zug",
-  "bestMoves_other": "{{count}} beste Züge",
-  "inaccuracies_one": "{{count}} Ungenauigkeit",
-  "inaccuracies_other": "{{count}} Ungenauigkeiten",
-  "mistakes_one": "{{count}} Fehler",
-  "mistakes_other": "{{count}} Fehler",
-  "blunders_one": "{{count}} Patzer",
-  "blunders_other": "{{count}} Patzer",
-  "blunderNote": "Patzer bei {{number}}. {{san}}",
-  "goBefore": "Zur Stellung davor",
   "gradeTable": {
    "grade": "Zugbewertung",
    "accuracy": "Genauigkeit",
@@ -85,7 +115,6 @@
    "mistake": "Fehler",
    "blunder": "Patzer"
   },
-  "allMoves": "Alle Züge",
   "keyMoments": "Einen zweiten Blick wert",
   "keyMomentMove": "Zug {{move}}: {{san}}",
   "keyMomentSwing": "Gewinnchance von {{before}} % auf {{after}} %",
@@ -100,9 +129,6 @@
   "reviewCount": "{{done}} / {{total}} Züge"
  },
  "library": {
-  "manage": "Deine gesamte Bibliothek",
-  "includes": "Enthält importierte Partien und gespeicherte Bot-Partien außer Chess960. Wähle PGN zum Teilen der Züge oder JDM, um die Sammlung zu komprimieren.",
-  "import": "PGN oder JDM importieren",
   "compact": "Bibliothek komprimieren",
   "confirmNote": "Torre schreibt Partiedateien nur um, wenn dadurch Platz frei wird. Analysen bleiben separat. Ältere Versionen benötigen das Originalformat. Zum Wiederherstellen dient dieser Befehl",
   "confirm": "Jetzt komprimieren",
@@ -118,37 +144,13 @@
   "useCli": "Diese Sammlung ist zu groß für den Import im Browser. Importiere sie über die Torre-Kommandozeile.",
   "failed": "Vorgang fehlgeschlagen. Prüfe die Verbindung zu Torre und versuche es erneut.",
   "label": "Gespeicherte Partien",
-  "title": "Gespeicherte Partien",
   "botTitle": "Deine Partien gegen {{name}}",
-  "record": "{{win}} gewonnen · {{draw}} remis · {{loss}} verloren",
-  "everyone": "Alle Partien anzeigen",
   "noBotGames": "Noch keine abgeschlossenen Partien gegen diesen Bot.",
   "searchPlaceholder": "Gegner suchen…",
   "searchLabel": "Partien nach Gegner suchen",
-  "filters": {
-   "all": "Alle Partien",
-   "win": "Siege",
-   "loss": "Niederlagen",
-   "draw": "Remis"
-  },
-  "summary_one": "{{count}} Partie in deiner Sammlung",
-  "summary_other": "{{count}} Partien in deiner Sammlung",
   "loadError": "Deine Partienbibliothek konnte nicht geladen werden.",
   "retry": "Erneut versuchen",
-  "cardLabel": "Partie gegen {{opponent}} vom {{date}} nachspielen",
-  "results": {
-   "win": "SIEG",
-   "loss": "NIEDERLAGE",
-   "draw": "REMIS"
-  },
-  "undated": "Ohne Datum",
-  "vs": "gegen",
-  "asWhite": "Weiß",
-  "asBlack": "Schwarz",
-  "moves_one": "{{count}} Zug",
-  "moves_other": "{{count}} Züge",
-  "noMatch": "Keine Partie entspricht deiner Suche.",
-  "showMore": "Weitere Partien anzeigen"
+  "noMatch": "Keine Partie entspricht deiner Suche."
  },
  "summary": {
   "won": "Du hast gewonnen",

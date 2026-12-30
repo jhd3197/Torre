@@ -252,6 +252,17 @@ def see(board, square):
         board.pop()
 
 
+def piece_won(board, move):
+    """The piece `move` wins: the one it takes, when the exchange that follows costs less than it
+    is worth ('p', 'n', 'b', 'r', 'q'). None when it takes nothing or gives as much back."""
+    taken = chess.PAWN if board.is_en_passant(move) else board.piece_type_at(move.to_square)
+    if not taken:
+        return None
+    after = board.copy(stack=False)
+    after.push(move)
+    return chess.piece_symbol(taken) if PIECE_VALUES[taken] - see(after, move.to_square) >= 1 else None
+
+
 def material_offered(board, move):
     """Material the mover puts up for grabs with `move`: the most the opponent
     can win by static exchange on any of the mover's pieces afterwards, net of

@@ -1,0 +1,637 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The mistakes page (TrainPage, components/mistakes): the ground of the Coach page (_coach.scss) with a board big enough
+// to play on, Rooky beside it, and the opponents of this row waiting in front.
+$display: var(--studio-display, #{$font-sans});
+$place: map.get($places, "basics");
+
+.run-name {
+  font-size: $fs-lg;
+  font-weight: 800;
+}
+
+.coach-ground.is-solving {
+  grid-template: "board rooky" 1fr "board line" auto / calc(min(var(--app-vh, 100dvh) - 216px, 700px) + 26px) minmax(0, 1fr);
+  gap: 18px 44px;
+  .ground-view {
+    height: 62%;
+  }
+  // High enough to stay clear of what Rooky says.
+  .ground-cloud.a {
+    left: auto;
+    right: 22%;
+    top: 10px;
+  }
+  .ground-cloud.b {
+    top: 34px;
+  }
+  .ground-rooky {
+    align-content: end;
+    justify-self: center;
+    width: min(100%, 460px);
+    padding-bottom: 0;
+  }
+  .rook-speaker {
+    gap: 14px;
+  }
+  .rook-speaker-bubble p span:first-child {
+    font-weight: 850;
+  }
+}
+
+/* ── The lower edge of the frame: which game, and your chances in it ── */
+.demo-caption > span:first-child,
+.is-solving .demo-caption > a {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: $fs-md;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: balance;
+}
+.chance {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 3px 10px;
+  strong {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 3.1em;
+    font-size: $fs-lg;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+.chance-name {
+  font-size: $fs-xs;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.chance-bar {
+  position: relative;
+  width: 210px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--rim);
+  i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    min-width: 8px;
+    border-radius: 6px;
+    background: $gold-400;
+    @include motion-ok {
+      transition: width 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+    }
+  }
+  // Where the chances stood before the move.
+  b {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 3px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: $ivory;
+  }
+}
+
+/* ── After the answer ── */
+// The room of the answer is there from the start, so nothing jumps when it comes.
+.solve-answer {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  min-height: 176px;
+  > .button {
+    min-height: 48px;
+    margin-top: 4px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+}
+.solve-note {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: $ivory;
+  font-weight: 650;
+}
+.solve-moves {
+  display: flex;
+  gap: 10px;
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 6px 16px 6px 10px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: inherit;
+    font: 800 #{$fs-lg} $font-sans;
+    cursor: pointer;
+    @include focus-ring;
+    &:hover {
+      background: rgba($ivory, 0.6);
+    }
+    &:active {
+      transform: translateY(1px);
+    }
+    &[aria-pressed="true"] {
+      background: $ivory;
+      box-shadow: 0 3px 0 rgba($pine, 0.2);
+    }
+  }
+  img {
+    display: block;
+  }
+}
+.is-solving .coach-explain {
+  margin: 0;
+  max-width: 440px;
+  text-align: center;
+  .text-button {
+    min-height: 44px;
+    padding-inline: 12px;
+    color: $pine-deep;
+    font-size: $fs-md;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+// What he answers is one more thing he says.
+.is-solving div.coach-explain > p {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: $ivory;
+  font-size: $fs-lg;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ── The opponents of this row ── */
+.row-line {
+  grid-area: line;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  > li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    flex: 0 1 108px;
+    min-width: 0;
+    height: 146px;
+    > .figure img,
+    > .row-lesson {
+      display: block;
+      width: 82px;
+      height: auto;
+      transform-origin: 50% 100%;
+      @include motion-ok {
+        transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.25s;
+      }
+    }
+    .figure-coin {
+      margin: 0 0 12px;
+    }
+  }
+  [data-now] > :is(.figure, .row-lesson) {
+    z-index: 1;
+    > img {
+      transform: scale(1.26);
+    }
+  }
+  [data-now] > .row-lesson {
+    transform: scale(1.26);
+  }
+  [data-state="next"]:not([data-now]) > :is(.figure, .row-lesson) {
+    opacity: 0.62;
+  }
+  .game-mark {
+    right: calc(50% - 44px);
+    bottom: 8px;
+    z-index: 2;
+    &.is-right,
+    &.is-fixed {
+      background: $pine;
+    }
+    &.is-missed {
+      background: $gold-400;
+      color: $pine-deep;
+    }
+    &.is-later {
+      background: $red-600;
+    }
+  }
+}
+// Heads in the line beside the way back.
+.row-line.is-small {
+  gap: 8px;
+  > li {
+    flex: none;
+    height: auto;
+  }
+  .face,
+  .row-lesson {
+    width: 40px;
+    height: 40px;
+    transform: none !important;
+  }
+  [data-now] > :is(.face, .row-lesson) {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+  [data-state="next"]:not([data-now]) > .face {
+    opacity: 0.55;
+  }
+  .game-mark {
+    right: -5px;
+    bottom: -4px;
+    width: 19px;
+    height: 19px;
+    font-size: $fs-2xs;
+    box-shadow: 0 0 0 2px var(--paper, #{$paper});
+  }
+}
+
+/* ── The end of a row ── */
+.coach-ground.is-finish {
+  display: grid;
+  grid-template: "rooky" auto / minmax(0, 1fr);
+  align-content: center;
+  min-height: min(calc(var(--app-vh, 100dvh) - 170px), 760px);
+  .ground-view {
+    height: 58%;
+  }
+  .ground-cloud.a {
+    left: 12%;
+  }
+  .ground-rooky {
+    justify-items: center;
+    gap: 14px;
+    padding: 0;
+    text-align: center;
+  }
+  h2 {
+    margin: 0;
+    max-width: 22ch;
+    font: 600 #{$fs-display}/1.06 $display;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    font-size: $fs-lg;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .ground-actions {
+    margin-top: 14px;
+  }
+}
+.finish-team {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin-top: 14px;
+  .row-line {
+    grid-area: auto;
+    z-index: 1;
+    width: 100%;
+    margin-top: -62px;
+  }
+}
+.finish-sum {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.finish-bar {
+  position: relative;
+  width: min(340px, 70vw);
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba($pine, 0.18);
+  i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    min-width: 12px;
+    border-radius: 8px;
+    background: $gold-400;
+  }
+}
+
+@include down(xxl) {
+  .coach-ground.is-finish .ground-cloud.a {
+    left: 5%;
+  }
+}
+@include down(xl) {
+  .coach-ground.is-solving {
+    grid-template-columns: calc(min(var(--app-vh, 100dvh) - 200px, 54vw) + 26px) minmax(0, 1fr);
+    gap: 14px 24px;
+    .ground-cloud {
+      display: none;
+    }
+    .rook-speaker-bubble {
+      padding: 12px 14px 10px;
+      font-size: $fs-lg;
+    }
+  }
+  .chance-bar {
+    width: 120px;
+  }
+  .row-line > li {
+    height: 112px;
+    > .figure img,
+    > .row-lesson {
+      width: 62px;
+    }
+    .game-mark {
+      right: calc(50% - 34px);
+    }
+  }
+}
+
+@include down(lg) {
+  .row-line:not(.is-small) > li {
+    height: 92px;
+    > .figure img,
+    > .row-lesson {
+      width: 46px;
+    }
+    .game-mark {
+      right: calc(50% - 26px);
+      width: 20px;
+      height: 20px;
+      font-size: $fs-xs;
+    }
+  }
+}
+
+/* ── A phone: the heads stand in the line at the top, the board fills the width, the answer needs no scrolling ── */
+@include down(md) {
+  .train-room {
+    padding-bottom: 28px;
+  }
+  .coach-ground.is-solving {
+    display: flex;
+    gap: 10px;
+    min-height: calc(var(--app-vh, 100dvh) - 78px);
+    padding: 8px 10px 16px;
+    .ground-view {
+      height: 46%;
+    }
+    .ground-board {
+      width: min(100%, max(290px, var(--app-vh, 100dvh) - 314px));
+    }
+    .demo-board {
+      margin-bottom: 0;
+      padding: 7px 7px 0;
+    }
+    .demo-caption {
+      min-height: 42px;
+      padding-bottom: 5px;
+      > span:first-child,
+      > a {
+        font-size: $fs-sm;
+      }
+    }
+    .ground-rooky {
+      width: 100%;
+      gap: 10px;
+    }
+    .rook-speaker {
+      gap: 8px;
+    }
+    .rook-speaker .mascot {
+      width: 64px !important;
+      height: 64px !important;
+    }
+    .ground-actions .button {
+      min-height: 48px;
+      padding-inline: 26px;
+    }
+  }
+  // The two moves and the way on share one line.
+  .solve-answer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    min-height: 0;
+    > .button {
+      min-height: 48px;
+      margin: 0;
+    }
+    > .solve-moves {
+      flex: 1 1 auto;
+      gap: 4px;
+    }
+    > .coach-explain {
+      flex: 1 0 100%;
+      max-width: none;
+    }
+    > div.coach-explain:has(> .text-button) {
+      margin-top: -8px;
+    }
+  }
+  .chance-bar {
+    width: 104px;
+    height: 12px;
+  }
+  .chance strong {
+    width: 2.7em;
+    font-size: $fs-md;
+  }
+  .solve-moves button {
+    flex: 1;
+    justify-content: center;
+    padding: 4px 10px 4px 8px;
+    font-size: $fs-md;
+  }
+  .coach-ground.is-finish {
+    min-height: calc(var(--app-vh, 100dvh) - 90px);
+    padding: 18px 12px 24px;
+    h2 {
+      font-size: $fs-5xl;
+    }
+    p {
+      font-size: $fs-md;
+    }
+    .mascot {
+      width: 150px !important;
+      height: 150px !important;
+    }
+    .ground-cloud {
+      width: 62px;
+      top: 8px;
+      &.a {
+        left: 5%;
+      }
+    }
+    .ground-actions {
+      width: 100%;
+      .button {
+        flex: 1;
+        padding-inline: 12px;
+        font-size: $fs-lg;
+      }
+    }
+  }
+  .finish-team {
+    margin-top: 4px;
+    .row-line {
+      margin-top: -34px;
+    }
+  }
+}
+
+/* ── A low window: Rooky takes less of the height ── */
+@media (max-height: 780px) and (min-width: 741px) {
+  .coach-ground.is-solving {
+    row-gap: 8px;
+    padding-block: 18px 16px;
+    .ground-cloud {
+      display: none;
+    }
+    .rook-speaker .mascot {
+      width: 104px;
+      height: 104px;
+    }
+    .solve-answer {
+      gap: 8px;
+      min-height: 158px;
+    }
+    .row-line > li {
+      height: 104px;
+    }
+    .demo-board {
+      margin-bottom: 18px;
+    }
+  }
+}
+
+/* ── A phone held sideways: the board takes the height, everything else stands beside it ── */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .coach-ground.is-solving {
+    display: grid;
+    grid-template: "board rooky" 1fr "board line" auto / calc(var(--app-vh, 100dvh) - 122px) minmax(0, 1fr);
+    gap: 4px 14px;
+    min-height: 0;
+    padding: 8px 14px 10px;
+    .ground-cloud {
+      display: none;
+    }
+    .ground-board {
+      width: 100%;
+      align-self: start;
+    }
+    .demo-board {
+      margin-bottom: 0;
+      padding: 6px 6px 0;
+    }
+    .demo-caption {
+      min-height: 34px;
+      padding-bottom: 5px;
+      > span:first-child,
+      > a {
+        font-size: $fs-xs;
+      }
+    }
+    .chance-bar {
+      width: 72px;
+      height: 10px;
+    }
+    .chance strong {
+      width: 2.6em;
+      font-size: $fs-sm;
+    }
+    .ground-rooky {
+      align-content: center;
+      width: 100%;
+      gap: 8px;
+    }
+    .rook-speaker {
+      flex-direction: row;
+      gap: 10px;
+      .mascot {
+        width: 62px !important;
+        height: 62px !important;
+      }
+    }
+    .rook-speaker-bubble {
+      flex: 1;
+      width: auto;
+      padding: 8px 12px;
+      font-size: $fs-md;
+      &::before {
+        left: -7px;
+        top: calc(50% - 8px);
+        bottom: auto;
+        width: 16px;
+        height: 16px;
+        box-shadow: none;
+      }
+    }
+    .rook-speaker-actions {
+      display: none;
+    }
+    .solve-answer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .row-line:not(.is-small) > li {
+      height: 62px;
+      > .figure img,
+      > .row-lesson {
+        width: 38px;
+      }
+    }
+  }
+  // The end of a row: the words and the way on beside Rooky and everyone he stands behind.
+  .coach-ground.is-finish {
+    min-height: calc(var(--app-vh, 100dvh) - 90px);
+    padding: 10px 20px 18px;
+    h2 {
+      font-size: $fs-4xl;
+    }
+    .mascot {
+      width: 124px !important;
+      height: 124px !important;
+    }
+    .ground-rooky {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 8px 20px;
+    }
+    .finish-bar {
+      width: 250px;
+    }
+    .finish-team {
+      grid-area: 1 / 2 / span 4 / auto;
+      margin: 0;
+    }
+  }
+}

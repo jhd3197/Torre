@@ -3,10 +3,55 @@
   "reviewFailed": "No pudimos revisar esta partida: {{error}}"
  },
  "index": {
-  "loading": "Cargando tus partidas…",
-  "emptyTitle": "Aún no tienes partidas guardadas",
-  "emptyBody": "Importa tus partidas de Chess.com, Lichess o archivos PGN o JDM, o juega contra Stockfish.",
-  "play": "Jugar una partida"
+  "loading": "Cargando tus partidas…"
+ },
+ "diary": {
+  "filters": {
+   "all": "Todas",
+   "win": "Ganadas",
+   "loss": "Perdidas",
+   "draw": "Tablas"
+  },
+  "result": {
+   "win": "Ganaste",
+   "loss": "Perdiste",
+   "draw": "Tablas",
+   "open": "Partida"
+  },
+  "against": "contra {{name}}",
+  "review": "Revisar",
+  "again": "Jugar otra vez",
+  "open": "Revisar la partida contra {{name}}",
+  "you": {
+   "decided": "Tu {{move}} en la jugada {{number}} decidió la partida.",
+   "lost": "Tu {{move}} en la jugada {{number}} perdió {{piece}}.",
+   "mate": "Tu {{move}} en la jugada {{number}} permitió el mate."
+  },
+  "them": {
+   "decided": "Su {{move}} en la jugada {{number}} decidió la partida.",
+   "lost": "Su {{move}} en la jugada {{number}} perdió {{piece}}.",
+   "mate": "Su {{move}} en la jugada {{number}} permitió el mate."
+  },
+  "end": {
+   "checkmate": "Jaque mate en la jugada {{number}}.",
+   "stalemate": "Ahogado en la jugada {{number}}.",
+   "you": "Te rendiste en la jugada {{number}}.",
+   "them": "Se rindió en la jugada {{number}}.",
+   "over": "Terminó en la jugada {{number}}."
+  },
+  "older": "Partidas anteriores",
+  "newer": "Partidas más nuevas",
+  "showAll": "Ver todas las partidas",
+  "everyone": "Solo partidas contra {{name}}. Ver todas",
+  "nextGame": "Aquí va tu próxima partida.",
+  "import": "Traer partidas",
+  "first": {
+   "title": "Todavía no has jugado",
+   "text": "Cada partida que termines se guarda aquí, con la jugada que la decidió.",
+   "play": "Jugar una partida",
+   "elsewhere": "¿Juegas en otro sitio?",
+   "bring": "Trae tus partidas y Rooky también aprenderá de ellas."
+  }
  },
  "game": {
   "openingPlayed": "Apertura jugada:",
@@ -20,14 +65,10 @@
   "openingTransposed": "Esta partida llegó a la apertura mediante un orden de jugadas distinto.",
   "openingMoves": "Cómo se llegó a esta apertura",
   "openingPosition": "Ir a la posición de la apertura",
-  "hearRecap": "Escuchar el resumen",
-  "stopRecap": "Detener el resumen",
   "unavailable": "Partida no disponible",
   "openGames": "Abre tus partidas",
   "more": "Más",
   "loading": "Cargando partida…",
-  "accuracy": "{{accuracy}}% de precisión",
-  "accuracyChessCom": "{{accuracy}}% de precisión (chess.com)",
   "white": "Blancas",
   "black": "Negras",
   "whitePieces": "Piezas blancas",
@@ -42,17 +83,6 @@
   "reviewingDetail": "Rooky está revisando cada jugada.",
   "skip": "Saltar al resumen",
   "summary": "Resumen del análisis",
-  "brilliant": "{{count}} brillante",
-  "bestMoves_one": "{{count}} mejor jugada",
-  "bestMoves_other": "{{count}} mejores jugadas",
-  "inaccuracies_one": "{{count}} imprecisión",
-  "inaccuracies_other": "{{count}} imprecisiones",
-  "mistakes_one": "{{count}} error",
-  "mistakes_other": "{{count}} errores",
-  "blunders_one": "{{count}} burda",
-  "blunders_other": "{{count}} burdas",
-  "blunderNote": "Burda: {{number}}. {{san}}",
-  "goBefore": "Ve a la posición anterior",
   "gradeTable": {
    "grade": "Calificación",
    "accuracy": "Precisión",
@@ -85,7 +115,6 @@
    "mistake": "Error",
    "blunder": "Error grave"
   },
-  "allMoves": "Todas las jugadas",
   "keyMoments": "Vale la pena mirar otra vez",
   "keyMomentMove": "Jugada {{move}}: {{san}}",
   "keyMomentSwing": "probabilidad de ganar: de {{before}}% a {{after}}%",
@@ -100,9 +129,6 @@
   "reviewCount": "{{done}} / {{total}} jugadas"
  },
  "library": {
-  "manage": "Toda tu biblioteca",
-  "includes": "Partidas importadas y guardadas contra bots, excepto Chess960. Elige PGN para compartir jugadas o JDM para comprimir la colección.",
-  "import": "Importar PGN o JDM",
   "compact": "Compactar biblioteca",
   "confirmNote": "Torre solo reescribirá los archivos de partidas si ahorra espacio. Los análisis se guardan por separado. Las versiones anteriores necesitan el formato original. Para restaurarlo, ejecuta",
   "confirm": "Compactar ahora",
@@ -118,37 +144,13 @@
   "useCli": "Esta colección supera el límite de importación web. Usa la línea de comandos de Torre para importarla.",
   "failed": "No se pudo completar la operación. Comprueba tu conexión a Torre y vuelve a intentarlo.",
   "label": "Partidas guardadas",
-  "title": "Partidas guardadas",
-    "botTitle": "Tus partidas con {{name}}",
-    "record": "{{win}} victorias · {{draw}} tablas · {{loss}} derrotas",
-    "everyone": "Ver todas las partidas",
-    "noBotGames": "Aún no has terminado partidas con este bot.",
+  "botTitle": "Tus partidas con {{name}}",
+  "noBotGames": "Aún no has terminado partidas con este bot.",
   "searchPlaceholder": "Buscar un oponente…",
   "searchLabel": "Buscar partidas por rival",
-  "filters": {
-   "all": "Todas las partidas",
-   "win": "Victorias",
-   "loss": "Derrotas",
-   "draw": "Empates"
-  },
-  "summary_one": "{{count}} juego en tu colección",
-  "summary_other": "{{count}} juegos en tu colección",
   "loadError": "No se pudo cargar tu biblioteca de juegos.",
   "retry": "Reintentar",
-  "cardLabel": "Reproducir la partida contra {{opponent}} el {{date}}",
-  "results": {
-   "win": "VICTORIA",
-   "loss": "DERROTA",
-   "draw": "TABLAS"
-  },
-  "undated": "Sin fecha",
-  "vs": "vs",
-  "asWhite": "Blancas",
-  "asBlack": "Negras",
-  "moves_one": "{{count}} jugada",
-  "moves_other": "{{count}} jugadas",
-  "noMatch": "Ninguna partida coincide con esta búsqueda.",
-  "showMore": "Ver más partidas"
+  "noMatch": "Ninguna partida coincide con esta búsqueda."
  },
  "summary": {
   "won": "Ganaste",

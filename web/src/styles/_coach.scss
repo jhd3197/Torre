@@ -1,120 +1,938 @@
+@use "sass:map";
 @use "tokens" as *;
 @use "mixins" as *;
 
-// The Coach hub (CoachPage): its tabs, your level, the coach's model, and the learning centers.
-.coach-hub {
-  padding: 24px 0 48px;
-  color: $lobby-ink;
+// The Coach page (CoachPage, CoachHome): the ground where Rooky trains one weakness with you, and the steps below it.
+$display: var(--studio-display, #{$font-sans});
+$place: map.get($places, "basics");
+
+// Where there is little room Rooky stands small beside what he says. He is his own button there.
+@mixin rooky-beside {
+  gap: 12px;
+  justify-items: stretch;
+  padding-bottom: 0;
+  .rook-speaker {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .cursor-rook,
+  .mascot {
+    width: 76px !important;
+    height: 76px !important;
+    > :is(img, svg) {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .rook-speaker-bubble {
+    flex: 1;
+    width: auto;
+    padding: 10px 12px;
+    font-size: $fs-base;
+    &::before {
+      left: -7px;
+      top: calc(50% - 8px);
+      bottom: auto;
+      width: 16px;
+      height: 16px;
+      box-shadow: none;
+    }
+    p {
+      line-height: 1.34;
+    }
+  }
+  .rook-speaker-actions {
+    display: none;
+  }
 }
 
-// Header: tabs and a line on the left, level and model on the right.
-.coach-head {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-.coach-head-main {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-.coach-head-main > h1 {
-  margin: 0;
-  font: 900 #{$fs-display}/ 1 $font-sans;
-  letter-spacing: -0.02em;
+.coach-hub {
+  padding: 8px 0 48px;
   color: $lobby-ink;
 }
-.coach-head-main > p {
-  margin: 0;
-  color: $sage-600;
-  font-size: $fs-base;
-  max-width: 60ch;
+.coach-fix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
 }
-.coach-head-side {
-  margin-left: auto;
+
+/* ── The ground ── */
+.coach-ground {
+  --board: #{map.get($place, board)};
+  --rim: #{map.get($place, rim)};
+  position: relative;
+  display: grid;
+  grid-template: "board sign rooky" auto "line line line" auto / minmax(0, 424px) minmax(0, 1fr) minmax(0, 348px);
+  gap: 0 36px;
+  padding: 24px 36px 22px;
+  border-radius: 30px 30px 34px 34px;
+  background: map.get($place, ground);
+  // The side of the ground: a strip of earth, and a darker one under it.
+  box-shadow:
+    0 13px 0 map.get($place, earth),
+    0 24px 0 map.get($place, deep);
+  color: $pine-deep;
+}
+.coach-ground.is-empty {
+  grid-template: "board rooky" auto / minmax(0, 424px) minmax(0, 348px);
+  justify-content: center;
+  column-gap: 12%;
+}
+.ground-view {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 330px;
+  overflow: hidden;
+  border-radius: 30px 30px 0 0;
+  background: linear-gradient(map.get($place, sky), color-mix(in srgb, map.get($place, sky) 45%, #{$white}) 74%);
+  svg {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: 150px;
+  }
+  .far {
+    fill: map.get($place, far);
+  }
+  .near {
+    fill: map.get($place, near);
+  }
+  // Where the hills end the ground begins.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto -4% -40px;
+    height: 74px;
+    border-radius: 50% 50% 0 0;
+    background: map.get($place, ground);
+  }
+}
+.ground-cloud {
+  position: absolute;
+  height: auto;
+  &.a {
+    left: 39%;
+    top: 26px;
+  }
+  &.b {
+    right: 5%;
+    top: 96px;
+  }
+}
+.ground-board {
+  grid-area: board;
+  position: relative;
+  align-self: end;
+}
+.ground-rooky {
+  grid-area: rooky;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 14px;
+  padding-bottom: 12px;
+  .rook-speaker {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .rook-speaker-mascot {
+    border-radius: 24px;
+  }
+  .rook-speaker-bubble {
+    flex: none;
+    width: 100%;
+    padding: 16px 20px 12px;
+    border: 0;
+    background: $ivory;
+    box-shadow: 0 4px 0 rgba($pine, 0.18);
+    font-size: $fs-xl;
+    font-weight: 650;
+    &::before {
+      left: calc(50% - 9px);
+      top: auto;
+      bottom: -8px;
+      width: 18px;
+      height: 18px;
+      border: 0;
+      background: $ivory;
+      box-shadow: 4px 4px 0 rgba($pine, 0.18);
+    }
+    p {
+      position: relative;
+      line-height: 1.42;
+    }
+  }
+  .rook-speaker-actions {
+    margin-top: 6px;
+  }
+}
+.ground-next {
+  --u: 0.95px;
+  min-width: 240px;
+}
+.ground-actions .button {
+  min-height: 54px;
+  padding-inline: 28px;
+  border-radius: 14px;
+  font-size: $fs-xl;
+  font-weight: 850;
+}
+.ground-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.ground-notice {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  p {
+    margin: 0;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: $ivory;
+    font-size: $fs-lg;
+    font-weight: 650;
+  }
+}
+
+/* ── The coach's board, on two posts ── */
+.demo-board {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 13px 13px 0;
+  border-radius: 14px;
+  background: var(--board);
+  box-shadow:
+    inset 0 0 0 5px var(--rim),
+    0 7px 0 var(--rim);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 100%;
+    width: 16px;
+    height: 42px;
+    border-radius: 0 0 7px 7px;
+    background: var(--rim);
+  }
+  &::before {
+    left: 15%;
+  }
+  &::after {
+    right: 15%;
+  }
+  .board-wrap {
+    padding-left: 0;
+    > svg {
+      left: 0;
+      width: 100%;
+    }
+    .eval-track {
+      display: none;
+    }
+  }
+  .insight-board {
+    border-radius: 4px;
+  }
+}
+.demo-play {
+  position: relative;
+  container: demo-play / inline-size;
+}
+// On a small board the letters and numbers would sit on the pieces.
+@container demo-play (max-width: 280px) {
+  .demo-play .coordinate {
+    display: none;
+  }
+}
+.demo-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: $lesson-sky;
+  object-fit: contain;
+  padding: 8%;
+}
+.demo-board:not(:has(.demo-caption)) {
+  padding-bottom: 13px;
+}
+.demo-caption {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.bots-segments.coach-tabs {
-  width: fit-content;
-  padding: 4px;
-  border-radius: 14px;
-  background: $lobby-track;
-  &::before {
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba($moss-900, 0.15);
-  }
-  button {
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    color: $lobby-muted;
-    &.selected {
-      font-weight: 800;
-      color: $lobby-ink;
+  gap: 4px;
+  min-height: 56px;
+  padding-bottom: 5px;
+  color: $ivory;
+  a {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: inherit;
+    font-size: $fs-md;
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    @include focus-ring;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   }
 }
-
-// Your level: a badge, the level and the XP into it.
-.coach-level {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 7px;
-  border-radius: 999px;
-  background: $white;
-  border: 1.5px solid $lobby-line-strong;
-  color: $lobby-ink;
-  text-decoration: none;
-  &:hover {
-    background: $lobby-selected;
-  }
-  @include focus-ring;
-}
-.coach-level-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: $lobby-button;
-  color: $white;
+.demo-turn {
+  flex: none;
   display: grid;
   place-items: center;
-  font: 900 #{$fs-md} $font-mono;
-}
-.coach-level-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  strong {
-    font: 900 #{$fs-sm}/ 1 $font-sans;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: $fs-xl;
+  cursor: pointer;
+  @include focus-ring;
+  &:hover {
+    background: var(--rim);
   }
-  > span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* ── The sign with the weakness, and what else could be one ── */
+.ground-sign {
+  grid-area: sign;
+  position: relative;
+  z-index: 0;
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-bottom: 40px;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: calc(50% - 9px);
+    top: 20px;
+    bottom: -4px;
+    width: 18px;
+    border-radius: 6px 6px 8px 8px;
+    background: var(--rim);
+  }
+}
+.sign-plank {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: var(--board);
+  box-shadow:
+    inset 0 0 0 4px var(--rim),
+    0 6px 0 var(--rim);
+  color: $ivory;
+  text-align: center;
+  &.is-now {
+    padding: 34px 18px 30px;
+    transform: rotate(-1.2deg);
+  }
+  h2 {
+    margin: 0;
+    font: 600 clamp(#{$fs-4xl}, 1.9vw, #{$fs-6xl})/1.06 $display;
+    letter-spacing: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  p {
+    margin: 10px 0 0;
+    font-size: $fs-lg;
+    font-weight: 750;
+  }
+}
+.sign-others {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 250px);
+  .sign-plank {
+    padding: 11px 14px 10px;
+    border: 0;
+    font-family: $font-sans;
+    cursor: pointer;
+    transition: transform 0.16s ease;
+    @include focus-ring;
+    &:nth-child(odd) {
+      transform: rotate(1deg);
+    }
+    &:hover {
+      transform: rotate(0) scale(1.03);
+    }
+    &:active {
+      transform: rotate(0) scale(0.98);
+    }
+  }
+  strong,
+  small {
+    display: block;
+    line-height: 1.25;
+  }
+  strong {
+    font-size: $fs-md;
+    font-weight: 800;
   }
   small {
-    font: 600 #{$fs-2xs} $font-mono;
-    color: $lobby-muted;
+    margin-top: 2px;
+    font-size: $fs-sm;
+    font-weight: 650;
   }
 }
-.coach-level-bar {
-  width: 90px;
-  height: 6px;
-  border-radius: 999px;
-  background: $neutral-100;
-  overflow: hidden;
-  > span {
+
+/* ── The opponents of the last games ── */
+.game-line {
+  grid-area: line;
+  display: flex;
+  gap: 34px;
+}
+.game-half {
+  flex-basis: 0;
+  min-width: 0;
+  ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    flex: 1;
+    min-width: 0;
+  }
+  > p {
+    margin: 6px 0 0;
+    font-size: $fs-md;
+    font-weight: 750;
+    text-align: center;
+  }
+}
+.game-guest {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  @include focus-ring;
+  img {
     display: block;
-    height: 100%;
-    background: $lobby-star;
+    width: min(100%, 78px);
+    height: auto;
+    transition: transform 0.18s ease;
+  }
+}
+button.game-guest {
+  cursor: pointer;
+  &:hover img {
+    transform: translateY(-5px);
+  }
+}
+// The one whose moment is on the board stands forward.
+.game-guest[aria-pressed="true"] img {
+  transform: scale(1.14);
+  transform-origin: 50% 100%;
+}
+li:not([data-slip]) > .game-guest img {
+  transform: scale(0.9);
+  transform-origin: 50% 100%;
+}
+span.figure {
+  display: block;
+}
+// An opponent's head beside words: the upper part of the same figure.
+.face {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $sunlight;
+  color: $pine-deep;
+  font-weight: 850;
+  line-height: 1;
+  img {
+    display: block;
+    width: 128%;
+    height: 128%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0;
+    align-self: start;
+  }
+}
+.figure-coin {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-top: 34px;
+  border-radius: 50%;
+  background: $sunlight;
+  box-shadow: inset 0 0 0 4px $rail-ring, 0 4px 0 $rail-ring;
+  color: $pine-deep;
+  font: 900 #{$fs-3xl}/1 $font-sans;
+}
+.game-mark {
+  position: absolute;
+  right: calc(50% - 40px);
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: $white;
+  font-size: $fs-sm;
+  box-shadow: 0 0 0 3px map.get($place, ground);
+  &.is-clean {
+    background: $pine;
+  }
+  &.is-slip {
+    background: $red-600;
+  }
+}
+
+/* ── The steps: islands on a trail ── */
+.fix-steps {
+  position: relative;
+  ol {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.fix-trail {
+  position: absolute;
+  top: 46px;
+  height: 90px;
+  overflow: visible;
+  path {
+    fill: none;
+    stroke: $sand-300;
+    stroke-width: 5px;
+    stroke-linecap: round;
+    stroke-dasharray: 2 14;
+    vector-effect: non-scaling-stroke;
+  }
+}
+.fix-step {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 18px;
+  color: $lobby-ink;
+  text-align: center;
+  text-decoration: none;
+  @include focus-ring;
+  img {
+    display: block;
+    width: 142px;
+    height: 142px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 10px rgba($moss-900, 0.16));
+    transition: transform 0.2s ease;
+  }
+  &:hover img {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+  &:active img {
+    transform: translateY(1px);
+  }
+  strong {
+    display: block;
+    font: 800 #{$fs-2xl}/1.15 $font-sans;
+  }
+  small {
+    font-size: $fs-md;
+    color: $sage-700;
+  }
+}
+.fix-island {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 160px;
+  .game-mark {
+    right: 6px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    font-size: $fs-lg;
+    box-shadow: 0 0 0 4px var(--paper, #{$paper});
+  }
+}
+[aria-current="step"] > .fix-step img {
+  width: 164px;
+  height: 164px;
+}
+
+@include down(xxl) {
+  .coach-ground {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr) minmax(0, 300px);
+    column-gap: 24px;
+    padding: 22px 26px;
+  }
+  .sign-plank.is-now {
+    padding: 24px 14px 20px;
+  }
+  .ground-rooky .rook-speaker-bubble {
+    padding: 14px 16px 10px;
+    font-size: $fs-lg;
+  }
+}
+
+// Too narrow for the sign to stand between the board and Rooky: it hangs above them.
+@media (max-width: 1339px) {
+  .coach-ground {
+    grid-template: "sign sign" auto "board rooky" auto "line line" auto / minmax(0, 396px) minmax(0, 1fr);
+    gap: 0 26px;
+    padding: 22px 24px;
+  }
+  .ground-sign {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr);
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    &::before {
+      display: none;
+    }
+  }
+  .sign-plank.is-now {
+    padding: 14px 16px 12px;
+    h2 {
+      font-size: $fs-4xl;
+    }
+    p {
+      margin-top: 4px;
+    }
+  }
+  .sign-others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+@include down(xl) {
+  .game-line {
+    gap: 16px;
+  }
+  .game-guest img {
+    width: min(100%, 60px);
+  }
+  .game-mark {
+    right: calc(50% - 30px);
+  }
+  .fix-step img {
+    width: 116px;
+    height: 116px;
+  }
+  [aria-current="step"] > .fix-step img {
+    width: 132px;
+    height: 132px;
+  }
+  .fix-island {
+    height: 132px;
+  }
+  .fix-step strong {
+    font-size: $fs-lg;
+  }
+}
+
+/* ── A phone: the name, the board with the move, Rooky and the button are the first screen ── */
+@include down(md) {
+  .coach-hub {
+    padding-top: 0;
+  }
+  .coach-fix {
+    gap: 34px;
+  }
+  .coach-ground {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-inline: calc(var(--page-gutter, 16px) * -1);
+    padding: 10px 16px 22px;
+    border-radius: 0 0 30px 30px;
+  }
+  .ground-view {
+    height: 270px;
+    border-radius: 0;
+  }
+  // Beside the sign, not in the gap between it and the board.
+  .coach-fix .ground-cloud.a {
+    left: -46px;
+    top: 40px;
+    width: 122px;
+  }
+  .coach-fix .ground-cloud.b {
+    right: -34px;
+    top: 104px;
+  }
+  // The other weaknesses go to the end of the ground.
+  .ground-sign {
+    display: contents;
+  }
+  .sign-plank.is-now {
+    z-index: 1;
+    width: auto;
+    align-self: center;
+    padding: 9px 24px 8px;
+    transform: none;
+    h2 {
+      font-size: $fs-3xl;
+    }
+    p {
+      margin-top: 1px;
+      font-size: $fs-md;
+    }
+  }
+  .sign-others {
+    order: 9;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  // As big as leaves room for Rooky and the button on the same screen.
+  .ground-board {
+    align-self: center;
+    width: min(100%, max(220px, var(--app-vh, 100dvh) - 412px));
+  }
+  .demo-board {
+    margin-bottom: 4px;
+    padding: 10px 10px 0;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 0 4px var(--rim),
+      0 5px 0 var(--rim);
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+  .demo-caption {
+    min-height: 50px;
+    padding-bottom: 4px;
+    a {
+      padding-inline: 2px;
+      font-size: $fs-sm;
+    }
+  }
+  // Going on and back plays a moment again too.
+  .demo-turn.is-again:not(:only-of-type) {
+    display: none;
+  }
+  .ground-rooky {
+    @include rooky-beside;
+  }
+  .ground-next {
+    --u: 0.84px;
+  }
+  .game-line {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .game-half {
+    flex-grow: 0 !important;
+    flex-basis: auto;
+    > p {
+      margin-top: 2px;
+    }
+  }
+  .game-guest img {
+    width: min(100%, 54px);
+  }
+  .game-mark {
+    right: calc(50% - 28px);
+    width: 21px;
+    height: 21px;
+    font-size: $fs-xs;
+  }
+  .figure-coin {
+    width: 46px;
+    height: 46px;
+    margin-top: 22px;
+    font-size: $fs-xl;
+  }
+  // The trail runs down the screen, from side to side.
+  .fix-trail {
+    display: none;
+  }
+  .fix-steps {
+    ol {
+      flex-direction: column;
+      gap: 6px;
+    }
+    li:nth-child(even) .fix-step {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+  }
+  .fix-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 2px 6px;
+    text-align: left;
+    strong {
+      font-size: $fs-xl;
+    }
+    img {
+      width: 108px;
+      height: 108px;
+    }
+  }
+  [aria-current="step"] > .fix-step img {
+    width: 124px;
+    height: 124px;
+  }
+  .fix-island {
+    height: 114px;
+  }
+}
+// The smallest phones, with the browser's own bars around the page.
+@media (max-width: 740px) and (max-height: 600px) {
+  .coach-ground:not(.is-solving, .is-finish) {
+    gap: 8px;
+    padding-top: 6px;
+    .ground-board {
+      width: 204px;
+    }
+    .sign-plank.is-now {
+      padding-block: 8px 4px;
+      h2 {
+        font-size: $fs-2xl;
+      }
+      p {
+        font-size: $fs-sm;
+      }
+    }
+    .demo-caption {
+      gap: 0;
+      min-height: 44px;
+      padding-bottom: 2px;
+      a {
+        padding: 0;
+      }
+    }
+    .ground-rooky {
+      gap: 8px;
+      .rook-speaker {
+        gap: 8px;
+      }
+      :is(.cursor-rook, .mascot) {
+        width: 60px !important;
+        height: 60px !important;
+      }
+      .rook-speaker-bubble {
+        padding: 8px 11px;
+        font-size: $fs-md;
+      }
+    }
+    .ground-next {
+      --u: 0.74px;
+    }
+  }
+}
+// A phone on its side: the board as high as the screen, everything about it on its right.
+@media (max-width: 950px) and (max-height: 480px) and (orientation: landscape) {
+  .coach-ground:not(.is-solving, .is-finish) {
+    display: grid;
+    grid-template: "board sign" auto "board rooky" 1fr "line line" auto "others others" auto / auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 18px;
+    padding: 8px 18px 20px;
+    .ground-cloud {
+      display: none;
+    }
+    .ground-board {
+      width: calc(var(--app-vh, 100dvh) - 132px);
+      align-self: start;
+    }
+    .ground-sign {
+      display: contents;
+    }
+    .sign-plank.is-now {
+      grid-area: sign;
+      position: relative;
+      justify-self: start;
+      width: auto;
+      padding: 6px 20px;
+      transform: none;
+      h2 {
+        font-size: $fs-2xl;
+      }
+      p {
+        margin: 0;
+        font-size: $fs-sm;
+      }
+    }
+    .sign-others {
+      grid-area: others;
+    }
+    .ground-rooky {
+      @include rooky-beside;
+      align-content: center;
+      gap: 10px;
+    }
+    .ground-actions {
+      justify-content: start;
+    }
+    .game-line {
+      flex-direction: row;
+    }
+    .demo-board {
+      margin-bottom: 4px;
+      padding: 10px 10px 0;
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+    .demo-caption {
+      min-height: 48px;
+      padding-bottom: 4px;
+      a {
+        padding: 2px;
+        font-size: $fs-sm;
+      }
+    }
+    .demo-turn.is-again:not(:only-of-type) {
+      display: none;
+    }
   }
 }
 
@@ -165,499 +983,203 @@
     color: $lobby-muted;
   }
 }
-.coach-model {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1.5px solid $lobby-line;
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font: 700 #{$fs-sm} $font-sans;
-  }
-  input {
-    min-width: 0;
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1.5px solid $lobby-line-strong;
-    font: 500 #{$fs-sm} $font-mono;
-  }
-  small {
-    color: $lobby-muted;
-    font-size: $fs-xs;
-  }
-}
-.coach-model-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-// "Rooky noticed" (CoachCard): the AI coach's notes beside the plan.
-.coach-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 22px;
-  background: $white;
-  border: 1.5px solid $lobby-line;
-  box-shadow: 0 3px 0 $lobby-line;
-  h2 {
-    margin: 0;
-    font: 900 #{$fs-xl} $font-sans;
-  }
-  h3 {
-    margin: 0;
-    font: 800 #{$fs-md} $font-sans;
-  }
-  > .button {
-    align-self: flex-start;
-  }
-}
-.coach-notes-loading {
-  min-height: 120px;
-  align-items: center;
-  justify-content: center;
-  color: $lobby-muted;
-}
-.coach-notes-headline {
-  margin: 0;
-  font: 800 #{$fs-md}/ 1.45 $font-sans;
-  text-wrap: pretty;
-}
+// A quiet line and its link, under an answer and in the model's menu.
 .coach-notes-text {
   margin: 0;
   color: $sage-700;
   font-size: $fs-sm;
   line-height: 1.5;
 }
-.coach-notes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li {
-    display: flex;
-    gap: 10px;
-  }
-  li > span {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: $white;
-    font: 900 #{$fs-xs} $font-sans;
-  }
-  li.is-good > span {
-    background: $lobby-green;
-  }
-  li.is-fix > span {
-    background: $orange-400;
-  }
-  li > div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  p {
-    margin: 0;
-    font-size: $fs-md;
-    line-height: 1.4;
-    color: $sage-800;
-  }
-  strong {
-    color: $lobby-ink;
-  }
-}
-.coach-notes-list p.coach-notes-why {
-  font-size: $fs-sm;
-  color: $lobby-muted;
-}
 .coach-notes-act {
   width: fit-content;
-  font: 900 #{$fs-sm} $font-sans;
+  font: 800 #{$fs-sm} $font-sans;
   color: $brand-green;
   &:hover {
     color: $lobby-ink;
   }
 }
-.coach-tasks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.coach-tasks-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  span {
-    color: $lobby-muted;
-    font-size: $fs-xs;
-  }
-}
-.coach-task-progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  span {
-    flex: none;
-    font: 600 #{$fs-xs} $font-sans;
-    color: $lobby-muted;
-  }
-  progress {
-    flex: 1;
-    height: 6px;
-    border: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    accent-color: $lobby-green;
-  }
-  progress::-webkit-progress-bar {
-    background: $neutral-100;
-  }
-  progress::-webkit-progress-value {
-    background: $lobby-green;
-  }
-  progress::-moz-progress-bar {
-    background: $lobby-green;
-  }
-}
-.coach-notes-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1.5px solid $lobby-line;
-  p {
-    margin: 0;
-    flex: 1;
-    min-width: 0;
-    font-size: $fs-xs;
-    color: $lobby-muted;
-  }
-  small {
-    display: block;
-    margin-top: 2px;
-  }
-  .button {
-    flex: none;
-    min-height: 32px;
-    padding: 6px 12px;
-    font-size: $fs-xs;
-  }
-}
 
-// Learning centers.
-.coach-centers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.coach-center {
+// Rooky's report (CoachCard): a line about it while there is none, and the written one on a sheet of paper.
+.report-note {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 22px;
-  background: $white;
-  border: 1.5px solid $lobby-line;
-  box-shadow: 0 3px 0 $lobby-line;
-  color: $lobby-ink;
-  img {
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+  color: $sage-800;
+  .mascot {
+    flex: none;
     object-fit: contain;
   }
-  h3 {
-    margin: 0 0 6px;
-    font: 850 #{$fs-xl} $font-sans;
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    max-width: 860px;
   }
   p {
-    color: $sage-600;
-    max-width: 44ch;
-    margin: 0 0 12px;
+    margin: 0;
+    max-width: 46ch;
+    font-size: $fs-lg;
+    line-height: 1.45;
+    text-wrap: pretty;
   }
-  span {
-    color: $brand-green;
+}
+.coach-letter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 26px;
+  filter: drop-shadow(0 3px 0 rgba($pine, 0.14));
+  > .mascot {
+    flex: none;
+    object-fit: contain;
+  }
+}
+.letter-sheet {
+  position: relative;
+  max-width: 900px;
+  padding: 30px 38px 26px;
+  background: $white;
+  // A folded corner makes it a sheet.
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+  color: $lobby-ink;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 34px;
+    height: 34px;
+    background: $sand-300;
+    border-radius: 0 0 0 8px;
+  }
+  h2 {
+    margin: 0;
+    font: 600 #{$fs-2xl}/1.2 $display;
+    color: $pine;
+  }
+}
+.letter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 22px;
+  p {
+    margin: 0;
+    color: $sage-700;
+    font-size: $fs-md;
+  }
+}
+.letter-headline {
+  margin: 8px 40px 0 0;
+  font-size: $fs-2xl;
+  font-weight: 800;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.letter-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 44px;
+  margin-top: 18px;
+  ul {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: $fs-base;
+    line-height: 1.45;
+  }
+  a {
+    color: $pine;
     font-weight: 800;
+    text-underline-offset: 3px;
+    @include focus-ring;
   }
-  &:hover {
-    border-color: $lobby-hover-line;
+}
+.letter-good li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  .glyph {
+    margin-top: 4px;
+    color: $pine;
+  }
+}
+.letter-tasks {
+  p {
+    margin: 0;
+  }
+  li[data-done] p {
+    color: $sage-700;
+  }
+}
+.task-dots {
+  display: flex;
+  gap: 6px;
+  margin: 7px 0 5px;
+  i {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: $sage-200;
+    &[data-on] {
+      background: $gold-400;
+    }
+  }
+}
+@include down(md) {
+  .report-note {
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 14px;
+    .mascot {
+      width: 64px;
+      height: 64px;
+    }
+    p {
+      font-size: $fs-base;
+    }
+    .button {
+      min-height: 46px;
+    }
+  }
+  .coach-letter {
+    display: block;
+    > .mascot {
+      display: block;
+      width: 96px;
+      height: 96px;
+      margin: 0 0 -14px 14px;
+    }
+  }
+  .letter-sheet {
+    padding: 24px 18px 20px;
+    .button {
+      min-height: 46px;
+    }
+  }
+  .letter-headline {
+    margin-right: 0;
+    font-size: $fs-xl;
+  }
+  .letter-parts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @include down(md) {
-  .coach-hub {
-    padding-top: 16px;
-  }
-  // The page's name with your level beside it, then the tabs: what to do next is on the first screen.
-  .coach-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px 12px;
-    margin-bottom: 14px;
-  }
-  .coach-head-main {
-    display: contents;
-    > h1 {
-      order: -2;
-    }
-    > .coach-tabs,
-    > p {
-      grid-column: 1 / -1;
-    }
-  }
-  .coach-hub:not([data-view="progress"]) .coach-head-main > p {
-    display: none;
-  }
-  .coach-head-side {
-    order: -1;
-    margin-left: 0;
-    // The model's name needs a line of its own.
-    &:has(.coach-model-menu) {
-      grid-column: 1 / -1;
-    }
-  }
-  .coach-level-text > span {
-    display: none;
-  }
-  .bots-segments.coach-tabs {
-    width: 100%;
-    flex-wrap: nowrap;
-    button {
-      flex: 1;
-      padding: 7px 8px;
-    }
-  }
   .coach-model-panel {
     right: auto;
     left: 0;
   }
-  .coach-centers {
-    grid-template-columns: 1fr;
-  }
-  .coach-center {
-    gap: 14px;
-    padding: 18px;
-    img {
-      width: 56px;
-      height: 56px;
-    }
-  }
 }
 
-// The Stats tab's overview (CoachStats), on the Torre Stats design.
-@mixin stat-card {
-  border-radius: 22px;
-  background: $white;
-  border: 1.5px solid $lobby-line;
-  box-shadow: 0 3px 0 $lobby-line;
-}
-
-.coach-hub .insights {
-  max-width: none;
-}
-.coach-hub[data-view="progress"] {
-  --page-top: 14px;
-  .coach-head { margin-bottom: 8px; }
-  .coach-head-main {
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    h1 { order: -1; font-size: $fs-2xl; }
-    p { margin-left: auto; font-size: $fs-sm; }
-  }
-  .insights-toolbar { margin-bottom: 12px; }
-  .insights-toolbar nav a { padding-block: 8px; }
-  .analysis-runner { margin-block: 10px; padding: 10px 14px; }
-  .coach-stats { gap: 18px; }
-  .coach-stats-range > span { display: none; }
-  .coach-stats-range button { padding: 5px 12px; }
-  .coach-kpis {
-    gap: 0;
-    border-block: 1px solid var(--line);
-    padding: 12px 0;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
-    row-gap: 14px;
-  }
-  .coach-kpi {
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0 12px;
-    border-left: 1px solid var(--line);
-    &:first-child { border: 0; }
-    strong { font-size: $fs-3xl; }
-  }
-  .coach-stat-card { border-radius: 12px; box-shadow: none; }
-  @include down(md) {
-    .coach-head-main p { margin-left: 0; }
-    .coach-kpis { grid-template-columns: repeat(2, 1fr); }
-    .coach-kpi:nth-child(odd) { border: 0; }
-  }
-}
-.coach-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  color: $lobby-ink;
-  h2 {
-    margin: 0;
-    font: 900 #{$fs-2xl} $font-sans;
-  }
-}
-.coach-stats-range {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  > span {
-    color: $lobby-muted;
-    font: 800 #{$fs-sm} $font-sans;
-  }
-}
-.coach-stat-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  > span {
-    margin-left: auto;
-    color: $lobby-muted;
-    font-size: $fs-sm;
-  }
-  > .coach-peak {
-    color: $lobby-warm;
-    font-weight: 800;
-  }
-  > .button {
-    margin-left: auto;
-  }
-}
-.coach-stat-empty {
-  margin: 0;
-  color: $lobby-muted;
-  font-size: $fs-sm;
-}
-.coach-stat-note {
-  color: $lobby-muted;
-  font-size: $fs-xs;
-}
-.coach-stat-act {
-  width: fit-content;
-  color: $brand-green;
-  font: 900 #{$fs-xs} $font-sans;
-}
-
-.coach-read {
-  color: $lobby-ink;
-  padding: 0 14px;
-  border-left: 3px solid $lobby-green;
-  h2 { font: 800 #{$fs-sm} $font-sans; color: $lobby-muted; }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 10px 24px;
-    margin: 6px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  li { display: grid; gap: 3px; align-content: start; }
-  li strong { font: 800 #{$fs-md}/1.35 $font-sans; }
-  li span { font-size: $fs-sm; color: $sage-700; }
-}
-
-// Headline figures.
-.coach-kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 12px;
-}
-.coach-kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 18px;
-  @include stat-card;
-  border-radius: 20px;
-  span {
-    color: $lobby-muted;
-    font: 800 #{$fs-sm} $font-sans;
-  }
-  strong {
-    font: 900 #{$fs-5xl}/ 1.05 $font-sans;
-    font-variant-numeric: tabular-nums;
-  }
-  small {
-    color: $lobby-muted;
-    font: 700 #{$fs-xs} $font-sans;
-  }
-}
-
-// Equal hit areas keep a single rare move as easy to reach as the largest group.
-.coach-moves {
-  min-width: 0;
-  .move-tools {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    margin-bottom: 10px;
-    > span { margin-right: auto; font-size: $fs-sm; color: $lobby-muted; }
-    button, select {
-      font: 750 $fs-sm $font-sans;
-      background: $white;
-      color: $lobby-ink;
-      min-height: 36px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      cursor: pointer;
-    }
-    select { width: auto; }
-    button[aria-pressed="true"] { background: $sage-800; color: $white; }
-  }
-}
-.coach-moves-legend {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 293px), 1fr));
-  gap: 0 24px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  li { border-top: 1px solid var(--line); min-width: 0; }
-  button {
-    display: grid;
-    width: 100%;
-    grid-template-columns: auto minmax(0, 1fr) auto 48px;
-    gap: 9px;
-    align-items: center;
-    min-height: 47px;
-    padding: 7px;
-    font: 800 $fs-md $font-sans;
-    font-variant-numeric: tabular-nums;
-    background: transparent;
-    color: $lobby-ink;
-    border: 0;
-    text-align: left;
-    cursor: pointer;
-    &:hover, &:focus-visible { background: $sage-100; }
-    span { overflow-wrap: anywhere; }
-    small { font-size: $fs-sm; font-weight: 600; color: $lobby-muted; text-align: right; }
-  }
-}
+// The moves of one grade (MoveBrowser): a board with what was played, and the list of games they come from.
 #move-examples {
   width: min(864px, calc(100% - 24px));
   max-width: none;
@@ -667,7 +1189,7 @@
   background: $white;
   color: $lobby-ink;
   border: 0;
-  border-radius: 16px;
+  border-radius: 22px;
   header, .example-pages {
     display: flex;
     gap: 12px;
@@ -675,7 +1197,7 @@
   }
   header { margin-bottom: 16px; }
   h2, h3, p { margin: 0; }
-  h2 { font: 900 $fs-2xl $font-sans; }
+  h2 { font: 600 $fs-3xl $display; }
   h2 small { font: 700 $fs-md $font-sans; margin-left: 5px; color: $lobby-muted; }
   h3 { font: 800 $fs-md $font-sans; overflow-wrap: anywhere; }
   header > div { min-width: 0; overflow-wrap: anywhere; }
@@ -687,8 +1209,9 @@
     font: 700 $fs-sm $font-sans;
     background: transparent;
     cursor: pointer;
-    &:hover { background: $sage-100; }
-    &[aria-pressed="true"] { color: $sage-900; background: $sage-200; box-shadow: inset 3px 0 $sage-700; }
+    border-radius: 8px;
+    &:hover { background: $wheat-100; }
+    &[aria-pressed="true"] { color: $pine-deep; background: $wheat-100; }
   }
   .example-close, .example-pages button {
     width: 40px;
@@ -712,9 +1235,6 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    background: $sage-100;
-    border-radius: 10px;
-    padding: 14px;
     margin-bottom: 6px;
     overflow-wrap: anywhere;
     img { flex: none; }
@@ -814,7 +1334,7 @@
     width: calc(100% - 12px);
     padding: 12px;
     max-height: 96dvh;
-    .example-verdict { padding: 10px; gap: 8px; }
+    .example-verdict { gap: 8px; }
     .example-verdict img { width: 30px; height: 30px; }
     .example-verdict strong { font-size: $fs-lg; }
     .example-close, .example-pages button { width: 44px; height: 44px; }
@@ -835,334 +1355,5 @@
     .example-games button { grid-template-columns: 86px 1fr; gap: 1px 6px; }
     .example-games b { grid-row: span 2; }
     .example-pages { gap: 6px; }
-  }
-}
-@include down(sm) {
-  .coach-moves .move-tools {
-    > span { flex-basis: calc(100% - 130px); text-align: right; }
-    select { margin-left: auto; }
-  }
-}
-
-// Cards: form, phases, where errors happen, strength, think time, colour.
-.coach-stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  padding: 18px 20px;
-  @include stat-card;
-  .insight-chart {
-    border: 0;
-    border-radius: 14px;
-  }
-}
-.coach-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 16px;
-}
-.coach-track {
-  display: flex;
-  height: 10px;
-  border-radius: 999px;
-  background: $neutral-100;
-  overflow: hidden;
-  i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: $lobby-green;
-  }
-  &.is-stacked i {
-    border-radius: 0;
-  }
-}
-.coach-phase {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  > div {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 8px;
-  }
-  strong {
-    font: 900 #{$fs-base} $font-sans;
-  }
-  small {
-    color: $lobby-muted;
-    font-size: $fs-xs;
-  }
-  b {
-    margin-left: auto;
-    font: 900 #{$fs-2xl} $font-mono;
-  }
-  &.is-good b {
-    color: $moss-800;
-  }
-  &.is-fair i {
-    background: $lobby-hover-line;
-  }
-  &.is-low {
-    b {
-      color: $lobby-warm;
-    }
-    i {
-      background: $lobby-star;
-    }
-  }
-}
-.coach-heat {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  height: 170px;
-  margin: 0;
-  padding: 10px 0 0;
-  list-style: none;
-  li {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-  }
-  span,
-  small {
-    color: $sage-500;
-    font: 600 #{$fs-2xs} $font-mono;
-  }
-  i {
-    display: block;
-    width: 100%;
-    border-radius: 6px 6px 2px 2px;
-    background: $stone;
-  }
-  li.is-high i {
-    background: $wheat-200;
-  }
-  li.is-peak {
-    i {
-      background: $orange-400;
-    }
-    span {
-      color: $lobby-warm;
-    }
-  }
-}
-.coach-bar-row {
-  display: grid;
-  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 3.5rem;
-  align-items: center;
-  gap: 10px;
-  > span:first-child {
-    font: 800 #{$fs-sm} $font-sans;
-  }
-  b {
-    text-align: right;
-    font: 600 #{$fs-sm} $font-mono;
-  }
-  .coach-track {
-    height: 12px;
-  }
-  &.is-fair i {
-    background: $lobby-star;
-  }
-  &.is-low i {
-    background: $orange-400;
-  }
-  &.is-time {
-    grid-template-columns: 4rem minmax(0, 1fr) 3.5rem;
-    > span:first-child {
-      font: 600 #{$fs-sm} $font-mono;
-    }
-  }
-}
-.coach-track i.is-blunder,
-.coach-key.is-blunder {
-  background: $red-600;
-}
-.coach-track i.is-error,
-.coach-key.is-error {
-  background: $lobby-star;
-}
-.coach-key {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin: 0 4px 0 0;
-  border-radius: 2px;
-}
-.coach-color {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  border-radius: 16px;
-  background: $paper;
-  > span:nth-child(2) {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  strong {
-    font: 900 #{$fs-lg} $font-sans;
-  }
-  small {
-    color: $lobby-muted;
-    font-size: $fs-xs;
-  }
-  b {
-    margin-left: auto;
-    font: 900 #{$fs-4xl} $font-mono;
-  }
-}
-.coach-color-king {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  border: 1.5px solid $stone;
-  font-size: $fs-4xl;
-  line-height: 1;
-  &.is-white {
-    background: $white;
-    color: $stone;
-  }
-  &.is-black {
-    background: $charcoal;
-    color: $neutral-100;
-  }
-}
-
-// Blind spots (BlindSpots), in the card look.
-.coach-blind .blind-spots {
-  margin: 0;
-  padding: 18px 20px;
-  @include stat-card;
-  h3 {
-    font: 900 #{$fs-lg} $font-sans;
-  }
-  .phase-track {
-    height: 8px;
-    border-radius: 999px;
-    background: $neutral-100;
-    i {
-      border-radius: 999px;
-      background: $red-600;
-    }
-  }
-  .insight-columns > div + div .phase-track i {
-    background: $blue-600;
-  }
-}
-
-// By opponent: a table of rows with a win / draw / loss bar.
-.coach-opponents {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.coach-opponent-table {
-  overflow: hidden;
-  @include stat-card;
-}
-.coach-opponent-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) 4rem minmax(7rem, 2fr) 4rem;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  border-top: 1.5px solid $lobby-track;
-  &.is-head {
-    border-top: 0;
-    background: $neutral-50;
-    color: $sage-500;
-    font: 900 #{$fs-xs} $font-sans;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    > span:nth-child(2),
-    > span:nth-child(4) {
-      text-align: right;
-    }
-  }
-  .is-num {
-    text-align: right;
-    font: 600 #{$fs-sm} $font-mono;
-  }
-  .rooky-face {
-    border-radius: 10px;
-  }
-}
-.coach-opponent-name {
-  min-height: 44px;
-  color: var(--green);
-  &:hover { text-decoration: underline; }
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  > span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font: 800 #{$fs-base} $font-sans;
-  }
-}
-.coach-wdl {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  small {
-    color: $lobby-muted;
-    font: 500 #{$fs-xs} $font-mono;
-    white-space: nowrap;
-  }
-}
-.coach-wdl-bar {
-  flex: 1;
-  display: flex;
-  height: 10px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: $neutral-100;
-  .is-win {
-    background: $lobby-green;
-  }
-  .is-draw {
-    background: $sand-300;
-  }
-  .is-loss {
-    background: $red-600;
-  }
-}
-
-@include down(md) {
-  .coach-head-main > h1 {
-    font-size: $fs-7xl;
-  }
-  .coach-stats-range {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-  .coach-read {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .coach-kpi strong {
-    font-size: $fs-4xl;
-  }
-  .coach-opponent-row {
-    grid-template-columns: minmax(0, 1fr) 3rem 3.5rem;
-    > :nth-child(3) {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
   }
 }
