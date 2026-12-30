@@ -130,9 +130,6 @@
       "20": "Volle Stärke · Stufe 20"
     },
     "earlierPosition": "Das ist eine frühere Stellung. Zum Weiterspielen musst du zur aktuellen Stellung zurückkehren.",
-    "youBadge": "DU",
-    "youWhite": "Du · Weiß",
-    "youBlack": "Du · Schwarz",
     "botRated": "Wertung {{elo}}",
     "botLevel": "Stufe {{level}}",
     "whitePieces": "Weiße Figuren",
@@ -149,8 +146,6 @@
     "keepPlaying": "Weiterspielen",
     "resign": "Aufgeben",
     "settings": "Partieeinstellungen",
-    "settingsOpponent": "Gegner und Farbe",
-    "settingsStrength": "Spielstärke und Farbe",
     "opponentStrength": "Gegnerische Spielstärke",
     "newGame": "Neue Partie starten",
     "engineUnavailable": "Engine nicht verfügbar",

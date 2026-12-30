@@ -225,7 +225,6 @@
  },
  "moves": {
   "heading": "Züge",
-  "inProgress": "LÄUFT",
   "goTo": "Zu Zug {{number}} springen, {{san}}{{grade}}",
   "label": "Partiezüge",
   "empty": "Noch keine Züge.",
@@ -297,8 +296,6 @@
   }
  },
  "players": {
-  "white": "WEISS",
-  "black": "SCHWARZ",
   "ahead_one": "{{count}} Bauer Materialvorteil",
   "ahead_other": "{{count}} Bauern Materialvorteil"
  },

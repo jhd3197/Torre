@@ -225,7 +225,6 @@
  },
  "moves": {
   "heading": "Lances",
-  "inProgress": "EM ANDAMENTO",
   "goTo": "Ir para o lance {{number}}, {{san}}{{grade}}",
   "label": "Lances da partida",
   "empty": "Nenhum lance ainda.",
@@ -297,8 +296,6 @@
   }
  },
  "players": {
-  "white": "BRANCAS",
-  "black": "PRETAS",
   "ahead_one": "{{count}} peão de vantagem material",
   "ahead_other": "{{count}} peões de vantagem material"
  },

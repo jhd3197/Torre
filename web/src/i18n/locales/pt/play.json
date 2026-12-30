@@ -130,9 +130,6 @@
    "20": "Força total · nível 20"
   },
   "earlierPosition": "Esta é uma posição anterior. Volte à posição atual para jogar.",
-  "youBadge": "VOCÊ",
-  "youWhite": "Você · Peças brancas",
-  "youBlack": "Você · Peças pretas",
   "botRated": "Rating {{elo}}",
   "botLevel": "Nível {{level}}",
   "whitePieces": "Peças brancas",
@@ -149,8 +146,6 @@
   "keepPlaying": "Continuar jogando",
   "resign": "Abandonar",
   "settings": "Configurações da partida",
-  "settingsOpponent": "Adversário e peças",
-  "settingsStrength": "Força e peças",
   "opponentStrength": "Força do adversário",
   "newGame": "Começar nova partida",
   "engineUnavailable": "Motor indisponível",

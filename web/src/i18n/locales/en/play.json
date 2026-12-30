@@ -130,9 +130,6 @@
       "20": "Full strength · level 20"
     },
     "earlierPosition": "This is an earlier position. Return to your current game to play.",
-    "youBadge": "YOU",
-    "youWhite": "You · White pieces",
-    "youBlack": "You · Black pieces",
     "botRated": "{{elo}} rated",
     "botLevel": "Level {{level}}",
     "whitePieces": "White pieces",
@@ -149,8 +146,6 @@
     "keepPlaying": "Keep playing",
     "resign": "Resign",
     "settings": "Game settings",
-    "settingsOpponent": "Opponent & pieces",
-    "settingsStrength": "Strength & pieces",
     "opponentStrength": "Opponent strength",
     "newGame": "Start new game",
     "engineUnavailable": "Engine unavailable",

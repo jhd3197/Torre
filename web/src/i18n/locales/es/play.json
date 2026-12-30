@@ -130,9 +130,6 @@
       "20": "A toda fuerza · nivel 20"
     },
     "earlierPosition": "Esta es una posición anterior. Regresa a tu partida actual para jugar.",
-    "youBadge": "TÚ",
-    "youWhite": "Tú · piezas blancas",
-    "youBlack": "Tú · piezas negras",
     "botRated": "{{elo}} Elo",
     "botLevel": "Nivel {{level}}",
     "whitePieces": "Piezas blancas",
@@ -149,8 +146,6 @@
     "keepPlaying": "Sigue jugando",
     "resign": "Abandona",
     "settings": "Configuración del juego",
-    "settingsOpponent": "Oponente y piezas",
-    "settingsStrength": "Dificultad y piezas",
     "opponentStrength": "Dificultad del oponente",
     "newGame": "Comienza una nueva partida",
     "engineUnavailable": "Motor no disponible",

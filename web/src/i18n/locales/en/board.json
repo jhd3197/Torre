@@ -157,7 +157,6 @@
   },
   "moves": {
     "heading": "Moves",
-    "inProgress": "IN PROGRESS",
     "goTo": "Go to move {{number}}, {{san}}{{grade}}",
     "label": "Game moves",
     "empty": "No moves yet.",
@@ -229,8 +228,6 @@
     }
   },
   "players": {
-    "white": "WHITE",
-    "black": "BLACK",
     "ahead_one": "{{count}} pawn of material ahead",
     "ahead_other": "{{count}} pawns of material ahead"
   },

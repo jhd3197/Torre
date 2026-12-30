@@ -157,7 +157,6 @@
  },
  "moves": {
   "heading": "Jugadas",
-  "inProgress": "EN CURSO",
   "goTo": "Ir a la jugada {{number}}, {{san}}{{grade}}",
   "label": "Jugadas de la partida",
   "empty": "Aún no hay jugadas.",
@@ -229,8 +228,6 @@
   }
  },
  "players": {
-  "white": "BLANCAS",
-  "black": "NEGRO",
   "ahead_one": "{{count}} peón de material de ventaja",
   "ahead_other": "{{count}} peones de material de ventaja"
  },
