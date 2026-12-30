@@ -1,0 +1,1192 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The Arena (pages/ArenaPage.tsx): a small theatre with a match on its stage, the console that runs it, the front row,
+// and the foyer with the posters of the other matches.
+$room: map.get($theatre, room);
+$deep: map.get($theatre, deep);
+$light: map.get($theatre, light);
+$gold: map.get($theatre, gold);
+
+.shell[data-rail] > main:has(> .arena-watch) {
+  --valance: 146px;
+  --board: clamp(300px, calc(var(--app-vh) - var(--valance) - 316px), 760px);
+  --figure: calc(var(--board) * 0.74);
+  max-width: none;
+  min-height: var(--app-vh);
+  margin-left: var(--rail-offset, 0px);
+  padding-inline: 0;
+  position: relative;
+
+  > .rail-menubar {
+    padding-inline: var(--page-gutter);
+    border: 0;
+    background: $deep;
+    color: $ivory;
+
+    .rail-burger { border-color: rgba($ivory, 0.45); color: $ivory; }
+  }
+  // The way back lies over the curtain: the theatre begins at the very top.
+  > .page-bar {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    left: 18px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  // Under the bar with the menu button the theatre begins lower.
+  &:has(> .rail-menubar) {
+    --bar: 53px;
+
+    > .page-bar { top: 68px; }
+  }
+}
+.arena-watch {
+  padding-bottom: 56px;
+}
+
+// --- the room ---
+// From back to front: the wall, the board, the curtain, the drapes at the sides, the two players, the title.
+.arena-hall {
+  position: relative;
+  overflow: hidden;
+  background: $deep;
+  color: $ivory;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  padding: var(--valance) 0 0;
+}
+.stage-room {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(transparent calc(100% - 128px), map.get($theatre, seam) calc(100% - 128px), map.get($theatre, boards) calc(100% - 124px), map.get($theatre, lip) 100%),
+    radial-gradient(ellipse 62% 70% at 50% 46%, rgba($room, 0.35), rgba($deep, 0.9)),
+    var(--cloth) center / 232px 100% repeat-x;
+}
+.stage-light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 25% 62% at 17% 60%, rgba($light, 0.34), transparent),
+    radial-gradient(ellipse 25% 62% at 83% 60%, rgba($light, 0.34), transparent);
+  transition: opacity 0.6s;
+}
+.stage-frame {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: var(--valance);
+    background: var(--swags) center top / auto 100% repeat-x;
+  }
+  img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(238px, 12.5vw);
+    height: 118%;
+
+    &:first-child {
+      right: auto;
+      left: 0;
+      transform: scaleX(-1);
+    }
+  }
+}
+.stage-curtains {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 12px;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50.5%;
+    background:
+      linear-gradient(rgba($deep, 0.5), transparent 40%, rgba($deep, 0.35)),
+      var(--cloth) right / 232px 100% repeat-x;
+    transform-origin: left;
+
+    & + i {
+      right: 0;
+      left: auto;
+      background-position: left;
+      transform-origin: right;
+    }
+  }
+  &[data-curtain="open"] {
+    display: none;
+  }
+  @include motion-ok {
+    &[data-curtain="opening"] i {
+      animation: curtain-left 1.5s 1.7s cubic-bezier(0.6, 0, 0.3, 1) both;
+
+      & + i {
+        animation-name: curtain-right;
+      }
+    }
+  }
+}
+@keyframes curtain-left {
+  to { transform: translateX(-88%) scaleX(0.35); }
+}
+@keyframes curtain-right {
+  to { transform: translateX(88%) scaleX(0.35); }
+}
+.stage-floor {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  min-height: calc(var(--board) + 82px);
+  padding-bottom: 24px;
+}
+
+// --- the board ---
+.hall-middle {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: calc(var(--board) + 28px);
+
+  // Behind the curtain while there is one.
+  .stage:has(.hall-title) & { z-index: 0; }
+}
+.hall-swing {
+  position: relative;
+  height: 20px;
+  border: 3px solid $gold;
+  border-radius: 10px;
+  background: $charcoal;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-right: 4px solid $gold;
+    background: $ivory;
+    transition: width 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+.hall-board {
+  position: relative;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient($table-rim, $table-walnut);
+  box-shadow: 0 14px 0 -4px rgba($deep, 0.55), inset 0 2px 0 rgba($light, 0.4);
+
+  .board-wrap {
+    padding: 0;
+  }
+  .board {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .lesson-circle {
+    stroke: map.get($theatre, refuse);
+    opacity: 1;
+  }
+}
+.hall-board .board .square .hall-ghost {
+  z-index: 3;
+  opacity: 0.72;
+  transform: translateY(-16%);
+  filter: drop-shadow(0 0 5px $white);
+  @include motion-ok { animation: ghost-in 0.55s ease-out both; }
+}
+@keyframes ghost-in {
+  from { transform: translateY(-70%) scale(1.25); opacity: 0; }
+}
+// The picture of a big moment bursts in on the side of the player who moved.
+.hall-moment {
+  position: absolute;
+  z-index: 5;
+  bottom: 6px;
+  display: grid;
+  justify-items: center;
+  width: 210px;
+  filter: drop-shadow(0 8px 10px rgba($deep, 0.6));
+
+  &.white {
+    right: calc(100% - 40px);
+  }
+  &.black {
+    left: calc(100% - 40px);
+  }
+  img {
+    width: 170px;
+    height: 170px;
+  }
+  strong {
+    margin-top: -14px;
+    padding: 5px 14px;
+    border-radius: 10px;
+    background: $sunlight;
+    color: map.get($theatre, lip-shade);
+    font-size: $fs-xl;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @include motion-ok {
+    animation: moment-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+  }
+}
+@keyframes moment-pop {
+  from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+}
+.hall-title {
+  position: absolute;
+  z-index: 5;
+  inset: calc(var(--valance) * 0.8) 0 10%;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  justify-items: center;
+  padding-inline: 12%;
+  text-align: center;
+
+  strong {
+    max-width: 15ch;
+    color: $light;
+    font-size: clamp(30px, 5vw, 76px);
+    font-weight: 900;
+    line-height: 1.02;
+    text-shadow: 0 4px 0 rgba($deep, 0.7);
+    text-wrap: balance;
+  }
+  span {
+    font-size: $fs-2xl;
+    font-weight: 700;
+  }
+  @include motion-ok {
+    &[data-leaving] {
+      animation: title-away 0.5s 1.6s ease-in both;
+    }
+  }
+}
+@keyframes title-away {
+  to { transform: translateY(-30px); opacity: 0; }
+}
+
+// --- the players ---
+.cast {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  align-self: stretch;
+  align-content: end;
+  padding-inline: min(110px, 5.7vw) 24px;
+
+  &.cast-black {
+    padding-inline: 24px min(110px, 5.7vw);
+  }
+}
+// Whoever speaks stands in the light; in between both do.
+[data-light="white"] .cast-black .cast-stand,
+[data-light="black"] .cast-white .cast-stand {
+  filter: brightness(0.66) saturate(0.85);
+}
+.cast-stand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  transition: filter 0.6s;
+
+  // Its shadow on the boards.
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 2%;
+    width: 60%;
+    height: 11%;
+    border-radius: 50%;
+    background: rgba($deep, 0.4);
+  }
+}
+.cast-figure {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: var(--figure);
+}
+.cast-wreath {
+  position: absolute;
+  top: -9%;
+  width: calc(var(--figure) * 0.84);
+  height: auto;
+  clip-path: inset(0 0 13%); // the picture has a white floor under it
+}
+.cast-plate {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-self: end;
+  min-width: 190px;
+  margin-top: -22px;
+  padding: 8px 16px;
+  border: 3px solid $gold;
+  border-radius: 10px;
+  background: $charcoal;
+  color: $ivory;
+  text-align: center;
+
+  strong {
+    font-size: $fs-2xl;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  span {
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+  .cast-white & {
+    background: $ivory;
+    color: $ink;
+  }
+}
+.cast-plate .cast-tries {
+  font-weight: 900;
+
+  .cast-white & { color: map.get($theatre, refuse); }
+  .cast-black & { color: $red-400; }
+}
+.cast-says {
+  position: absolute;
+  bottom: calc(var(--figure) + 50px);
+  width: max-content;
+  max-width: min(330px, 100% - 20px);
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: $ivory;
+  color: $ink;
+  font-size: $fs-lg;
+  font-weight: 600;
+  line-height: 1.35;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 34%;
+    border: 12px solid transparent;
+    border-bottom: 0;
+    border-top-color: $ivory;
+  }
+  .cast-white & { right: 14px; }
+  .cast-black & {
+    left: 14px;
+
+    &::after { left: 58%; }
+  }
+  p {
+    margin: 0;
+  }
+  &.no {
+    text-align: center;
+
+    s {
+      color: map.get($theatre, refuse);
+      font-size: $fs-4xl;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+  }
+}
+
+// --- the console in front of the stage ---
+.stage-front {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+  padding: 12px var(--page-gutter) 24px;
+  border-top: 5px solid $gold;
+  background: linear-gradient(map.get($theatre, lip), map.get($theatre, lip-shade));
+}
+.hall-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(860px, 100%);
+  min-height: 58px;
+  margin-inline: auto;
+
+  .mascot {
+    flex: none;
+    margin-block: -30px -4px;
+  }
+  p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: $fs-2xl;
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  b {
+    margin-right: 6px;
+    color: $sunlight;
+  }
+}
+.hall-deck {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(1180px, 100%);
+  margin-inline: auto;
+
+  button,
+  .button {
+    flex: none;
+  }
+}
+.deck-play {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 20px;
+  background: $sunlight;
+  color: map.get($theatre, lip-shade);
+  @include press(5px, $drill-star-edge);
+  @include focus-ring;
+
+  &:hover { background: $drill-star-glow; }
+}
+.deck-next {
+  min-height: 48px;
+  font-size: $fs-lg;
+}
+.deck-small {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: $sage-50;
+  color: map.get($theatre, lip-shade);
+  font: 900 #{$fs-lg} $font-sans;
+  @include press(3px, $sage-200);
+  @include focus-ring;
+
+  &:hover { background: $sage-200; }
+  &[aria-pressed="true"] {
+    background: $sunlight;
+    @include press(3px, $drill-star-edge);
+  }
+}
+.timeline {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: rgba($deep, 0.55);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:focus-visible ~ .timeline-now,
+    &:hover ~ .timeline-now { transform: scaleX(1.8); }
+  }
+  &:has(input:focus-visible) {
+    outline: 3px solid $focus-gold;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+.timeline-black { fill: $charcoal; }
+.timeline-white { fill: $table-cream; }
+.timeline-even { stroke: rgba($gold, 0.6); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.timeline-now {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 5px;
+  margin-left: -2.5px;
+  border-radius: 3px;
+  background: $sunlight;
+  pointer-events: none;
+}
+.timeline-moment {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: $sunlight;
+  box-shadow: 0 0 0 3px map.get($theatre, lip-shade);
+  pointer-events: none;
+
+  &[data-seen] {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    background: none;
+    box-shadow: none;
+  }
+  img { width: 42px; height: 42px; }
+}
+
+// --- the front row ---
+// Four people in the two corners, only where the console leaves room for them.
+.front-row {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 0;
+  pointer-events: none;
+
+  @include up(xxl) {
+    display: block;
+  }
+  span {
+    position: absolute;
+    bottom: 0;
+    left: -62px;
+    width: 176px;
+    height: 128px;
+    overflow: hidden;
+
+    &:nth-child(2) { left: 104px; height: 116px; }
+    &:nth-child(3) { right: 104px; left: auto; height: 122px; }
+    &:nth-child(4) { right: -62px; left: auto; height: 134px; }
+  }
+  img {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 176px;
+    height: auto;
+  }
+  .guest {
+    top: 0;
+    left: 13px;
+    width: 148px;
+  }
+}
+
+// --- how it was made ---
+.made {
+  width: min(1180px, 100% - 2 * var(--page-gutter));
+  margin: 18px auto 0;
+
+  summary {
+    display: inline-block;
+    padding: 10px 0;
+    color: $pine;
+    font-size: $fs-lg;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    @include focus-ring;
+  }
+}
+.made-sheet {
+  max-width: 74ch;
+  padding: 4px 0 10px;
+  color: $ink;
+  font-size: $fs-lg;
+  line-height: 1.5;
+
+  ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+  }
+}
+
+// --- the foyer ---
+.foyer {
+  margin-top: 26px;
+
+  h2 {
+    margin: 0 0 20px;
+    font-size: $fs-5xl;
+    font-weight: 900;
+    text-align: center;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 34px 30px;
+    width: min(1480px, 100% - 2 * var(--page-gutter));
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+}
+.poster {
+  --w: 264px;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 8px;
+  width: var(--w);
+  min-height: calc(var(--w) * 1.42);
+  padding: 22px 18px 18px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 10px 18px -8px rgba($deep, 0.45);
+
+  &.large { --w: 318px; }
+  &.small { --w: 236px; margin-top: 26px; }
+
+  @each $name, $tone in $posters {
+    &[data-paper="#{$name}"] {
+      background: radial-gradient(circle at 50% 46%, mix($white, map.get($tone, paper), 14%), map.get($tone, paper) 62%);
+      color: map.get($tone, ink);
+      box-shadow: inset 0 0 0 7px map.get($tone, paper), inset 0 0 0 9px map.get($tone, shade), 0 10px 18px -8px rgba($deep, 0.45);
+    }
+  }
+  a {
+    color: inherit;
+    font-size: calc(var(--w) * 0.102);
+    font-weight: 900;
+    line-height: 1.04;
+    text-decoration: none;
+    text-wrap: balance;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+    }
+    &:focus-visible {
+      outline: 0;
+
+      &::after { outline: 3px solid $focus-gold; outline-offset: 3px; }
+    }
+  }
+  @include motion-ok {
+    transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    &:hover { transform: translateY(-6px) rotate(-0.7deg); }
+    &:active { transform: translateY(1px); }
+  }
+}
+.poster-art {
+  align-self: center;
+  width: 78%;
+  height: auto;
+}
+.poster-players {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  font-size: $fs-md;
+  font-weight: 800;
+  line-height: 1.2;
+
+  img { width: 46px; height: auto; }
+
+  .small & {
+    grid-template-columns: 1fr;
+
+    img { display: none; }
+  }
+}
+.poster-ask {
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 2px solid currentcolor;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: 800 #{$fs-md} $font-sans;
+  @include focus-ring;
+
+  &:hover { background: rgba($white, 0.18); }
+  &:active { transform: translateY(1px); }
+}
+.poster-stamp {
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: $ivory;
+  color: $brand-green;
+  font-size: $fs-lg;
+  font-weight: 900;
+  transform: rotate(-3deg);
+}
+
+// --- your own match ---
+.arena-running {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 10px var(--page-gutter);
+  background: $sunlight;
+  color: $event-ink;
+  font-size: $fs-lg;
+  font-weight: 800;
+}
+.own-door {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  width: min(920px, 100% - 2 * var(--page-gutter));
+  margin: 60px auto 0;
+  text-align: center;
+
+  > img {
+    width: auto;
+    height: 270px;
+  }
+  > div {
+    align-self: center;
+  }
+  h2 {
+    margin: 0 0 18px;
+    font-size: $fs-6xl;
+    font-weight: 900;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .button {
+    min-height: 54px;
+    padding-inline: 28px;
+    font-size: $fs-xl;
+  }
+}
+
+// --- low windows: the valance hangs shorter, so the board keeps its size ---
+@media (max-height: 840px) {
+  .shell[data-rail] > main:has(> .arena-watch) {
+    --valance: 84px;
+    --board: clamp(280px, min(calc(var(--app-vh) - 340px - var(--bar, 0px)), 46vw), 560px);
+  }
+  .stage-front { padding-bottom: 16px; }
+}
+// Little room between the players and the board: the moment stands half on its frame, the bubbles are narrower.
+@include down(xxl) {
+  .hall-moment {
+    width: 150px;
+
+    &.white { right: calc(100% - 78px); }
+    &.black { left: calc(100% - 78px); }
+    img { width: 128px; height: 128px; }
+    strong { font-size: $fs-lg; }
+  }
+  .cast-says { max-width: min(300px, 100% - 20px); font-size: $fs-base; }
+}
+@include down(xl) {
+  .shell[data-rail] > main:has(> .arena-watch) {
+    --valance: 84px;
+    --board: clamp(280px, min(calc(var(--app-vh) - 340px - var(--bar, 0px)), 44vw), 560px);
+    --figure: min(calc(var(--board) * 0.74), 25vw);
+  }
+}
+
+// --- narrower: Black stands above the board and White below it, each on its own side ---
+@include down(lg) {
+  .shell[data-rail] > main:has(> .arena-watch) {
+    --valance: 92px;
+    --figure: 136px;
+    --board: clamp(300px, min(100vw - 110px, calc(var(--app-vh) - 640px)), 720px);
+  }
+  .stage {
+    padding-top: calc(var(--valance) * 0.8);
+  }
+  .stage-frame img {
+    width: 13vw;
+  }
+  .stage-floor {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: 0;
+    padding-bottom: 8px;
+  }
+  .hall-middle {
+    order: 0;
+  }
+  .cast {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-content: normal;
+    align-items: center;
+    column-gap: 14px;
+    width: calc(var(--board) + 28px);
+    height: calc(var(--figure) + 4px);
+    padding-inline: 0;
+
+    &.cast-white { order: 1; }
+    &.cast-black {
+      order: -1;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      padding-inline: 0;
+    }
+  }
+  .cast .cast-stand { grid-area: 1 / 1; }
+  .cast .cast-plate { grid-area: 1 / 2; align-self: center; min-width: 0; margin: 0; }
+  .cast-says {
+    position: static;
+    grid-area: 1 / 3;
+    align-self: center;
+    max-width: 100%;
+    justify-self: start;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: $fs-md;
+    line-height: 1.28;
+
+    &::after { display: none; }
+    p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+  }
+  .cast.cast-black {
+    .cast-stand { grid-column: 3; }
+    .cast-says { grid-column: 1; justify-self: end; }
+  }
+  // In the row of the side that does not speak now.
+  .hall-moment {
+    width: auto;
+
+    &.white { top: calc(-1 * var(--figure) + 2px); right: auto; bottom: auto; left: 0; }
+    &.black { right: 0; bottom: calc(-1 * var(--figure) - 2px); left: auto; }
+    img { width: 118px; height: 118px; }
+    strong { font-size: $fs-lg; }
+  }
+}
+
+// --- phones, upright and sideways: the board leads, each player gets one row, the words one place, and the controls lie under the thumb ---
+@mixin compact {
+  .stage { padding-top: 0; }
+  // The valance hangs only while the curtain is there: afterwards Black stands in its place.
+  .stage-frame {
+    overflow: hidden;
+
+    &::before { transition: transform 0.6s ease-in; }
+    img { display: none; }
+  }
+  .stage:not(:has(.hall-title)) .stage-frame::before { transform: translateY(-110%); }
+  .stage-room {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba($room, 0.2), rgba($deep, 0.8)),
+      var(--cloth) center / 150px 100% repeat-x;
+  }
+  .stage-light { display: none; }
+  .stage-curtains { bottom: 0; }
+  .stage-floor { justify-items: center; min-height: 0; padding: 0; }
+  .hall-middle { gap: 0; width: var(--board); }
+  .hall-swing { height: 10px; border-width: 2px 0; border-radius: 0; }
+  .hall-board { padding: 0; border-radius: 0; box-shadow: none; }
+
+  .cast {
+    z-index: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: normal;
+    align-items: center;
+    column-gap: 8px;
+    width: 100%;
+    height: var(--figure);
+    padding-inline: 8px;
+
+    &.cast-black {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-inline: 58px 8px;
+    }
+  }
+  .cast .cast-stand { grid-area: 1 / 1; }
+  .cast-stand::before { display: none; }
+  // A row this low shows them from the waist up.
+  .cast .cast-figure,
+  .line-face {
+    width: max(48px, calc(var(--figure) * 0.75));
+    height: var(--figure);
+    object-fit: cover;
+    object-position: 50% 14%;
+  }
+  .cast .cast-wreath { top: -6px; width: 56px; }
+  .cast .cast-plate {
+    grid-area: 1 / 2;
+    gap: 0;
+    justify-items: start;
+    align-self: center;
+    justify-self: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+
+    strong { font-size: $fs-lg; }
+    span { font-size: $fs-xs; line-height: 1.2; }
+  }
+  .cast.cast-white .cast-plate { background: none; color: $ivory; }
+  .cast.cast-black {
+    .cast-stand { grid-column: 2; }
+    .cast-plate { grid-column: 1; justify-items: end; justify-self: end; text-align: right; }
+  }
+  .cast .cast-plate .cast-tries { color: $sunlight; }
+
+  // A big moment rises over the board and settles beside Black.
+  .hall-moment {
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    max-width: 150px;
+
+    &.white, &.black { right: auto; bottom: auto; }
+    img { flex: none; width: 44px; height: 44px; }
+    strong { margin: 0; padding: 0; background: none; color: $sunlight; font-size: $fs-md; text-align: left; }
+  }
+  .hall-title {
+    gap: 6px;
+    padding-inline: 20px;
+
+    span { font-size: $fs-lg; }
+    p { display: flex; gap: 24px; margin: 14px 0 0; }
+    img { width: auto; }
+  }
+
+  .stage-front { gap: 2px; padding: 0 8px 10px; }
+  .hall-line {
+    gap: 8px;
+    min-height: 0;
+
+    .mascot { width: 46px; height: 46px; margin: 0; }
+    p {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: $fs-md;
+      line-height: 1.25;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    s { color: $red-400; font-weight: 900; }
+  }
+  .line-face { flex: none; width: 46px; height: 50px; }
+  .hall-deck { gap: 14px; }
+  .deck-play {
+    width: 54px;
+    height: 46px;
+    border-radius: 14px;
+    @include press(4px, $drill-star-edge);
+
+    img { width: 28px; height: 28px; }
+  }
+  .timeline { height: 40px; }
+  .timeline-moment {
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    box-shadow: 0 0 0 2px map.get($theatre, lip-shade);
+
+    &[data-seen] { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+    img { width: 30px; height: 30px; }
+  }
+  .deck-next {
+    max-width: 118px;
+    min-height: 46px;
+    padding: 4px 10px;
+    font-size: $fs-md;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  // Speed and voice stand at the end of White's row.
+  .deck-small {
+    position: absolute;
+    right: 8px;
+    bottom: calc(100% + 3px);
+    width: 44px;
+    height: 38px;
+
+    & + .deck-small { right: 60px; }
+  }
+}
+
+@include down(md) {
+  .shell[data-rail] > main:has(> .arena-watch) {
+    --tabs: calc(67px + env(safe-area-inset-bottom));
+    --valance: 32px;
+    --rest: calc(var(--app-vh) - var(--tabs));
+    --board: min(100vw, calc(var(--rest) - 206px));
+    --figure: clamp(42px, calc((var(--rest) - 100vw - 121px) / 2), 118px);
+
+    > .page-bar { top: 3px; left: 8px; }
+  }
+  @include compact;
+
+  .hall-moment {
+    // Between the way back and Black's name, also where the board is narrower than the screen.
+    &.white, &.black { top: calc(-1 * var(--figure) / 2 - 19px); left: calc(55px - (100vw - var(--board)) / 2); }
+    gap: 3px;
+    img { width: 38px; height: 38px; }
+    strong { font-size: $fs-sm; line-height: 1.1; }
+    @include motion-ok { animation: moment-land 1.5s cubic-bezier(0.4, 0, 0.3, 1) both; }
+  }
+  .hall-title {
+    inset: 20px 0 0;
+
+    strong { font-size: clamp(30px, 10.6vw, 46px); }
+    img { height: clamp(110px, 26vh, 220px); }
+  }
+  .stage-front { border-top-width: 3px; }
+  .hall-line { height: 52px; }
+
+  .made { margin-top: 8px; }
+  .foyer {
+    margin-top: 12px;
+
+    h2 { margin: 0 14px 10px; font-size: $fs-3xl; text-align: left; }
+    ul {
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      width: 100%;
+      padding: 4px 14px 22px;
+      overflow-x: auto;
+      scroll-padding-inline: 14px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+  }
+  .poster {
+    --w: 226px;
+    flex: none;
+    margin: 0;
+    padding: 18px 14px 14px;
+    scroll-snap-align: start;
+
+    &.large { --w: 262px; }
+    &.small { --w: 206px; margin: 0; }
+  }
+  .poster-ask { min-height: 44px; }
+  .own-door {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    gap: 6px 0;
+    margin-top: 20px;
+
+    > img { height: 190px; }
+    > div { grid-area: 2 / 1 / auto / -1; }
+    h2 { margin-bottom: 12px; font-size: $fs-4xl; }
+  }
+}
+@keyframes moment-land {
+  0% { opacity: 0; transform: translate(24vw, 40vw) scale(0.6); }
+  18% { opacity: 1; transform: translate(24vw, 40vw) scale(2.5); }
+  72% { opacity: 1; transform: translate(24vw, 40vw) scale(2.4); }
+  100% { opacity: 1; transform: none; }
+}
+
+// Sideways: the board on the left, everything else beside it.
+@media (max-height: 520px) and (min-aspect-ratio: 5/3) {
+  .shell[data-rail] > main:has(> .arena-watch) {
+    --rest: calc(var(--app-vh) - 53px);
+    --board: calc(var(--rest) - 10px);
+    --figure: 50px;
+    --valance: 30px;
+
+    > .page-bar,
+    &:has(> .rail-menubar) > .page-bar { left: calc(var(--board) + 8px); }
+    > .page-bar { top: 3px; }
+    &:has(> .rail-menubar) > .page-bar { top: 56px; }
+  }
+  .shell[data-rail="tabs"] > main:has(> .arena-watch) {
+    --rest: calc(var(--app-vh) - 67px - env(safe-area-inset-bottom));
+  }
+  @include compact;
+
+  .stage-floor {
+    grid-template: var(--figure) var(--figure) minmax(0, 1fr) / var(--board) minmax(0, 1fr);
+    align-items: start;
+    height: var(--rest);
+  }
+  .hall-middle { grid-area: 1 / 1 / -1 / 2; }
+  .cast.cast-black { grid-area: 1 / 2; }
+  .cast.cast-white { grid-area: 2 / 2; }
+  .hall-title {
+    inset: 14px auto 0 0;
+    width: var(--board);
+
+    strong { font-size: 32px; }
+    img { height: 120px; }
+  }
+  .hall-moment {
+    &.white, &.black { top: 24%; left: 50%; }
+    @include motion-ok { animation: moment-flash 1.7s ease-in-out both; }
+  }
+  .stage-front {
+    position: absolute;
+    inset: calc(2 * var(--figure) + 3px) 0 auto var(--board);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: calc(var(--rest) - 2 * var(--figure) - 3px);
+    border: 0;
+    border-top: 3px solid $gold;
+  }
+  .hall-line {
+    height: auto;
+
+    p { font-size: $fs-base; -webkit-line-clamp: 5; }
+  }
+}
+@keyframes moment-flash {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  18%, 76% { opacity: 1; transform: translateX(-50%) scale(2.2); }
+  100% { opacity: 0; transform: translateX(-50%) scale(2.2); }
+}

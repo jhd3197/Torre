@@ -2,4 +2,4 @@
 python-chess==1.999
 fsrs==6.3.2
 # The AI coach and translate_content.py (the app can also install it from Insights)
-prompture[openai,anthropic,google,groq]>=1.13
+prompture[openai,anthropic,google,groq]>=1.13.11

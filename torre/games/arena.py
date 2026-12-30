@@ -37,6 +37,7 @@ from torre.analysis import engines
 from torre.analysis import insights
 from torre.server import jobs
 from torre import jsonio
+from torre.games import impossible
 from torre.games import masters
 from torre.analysis import scoring
 log = logging.getLogger(__name__)
@@ -254,6 +255,11 @@ class Player:
                                   options={**ENGINE_OPTIONS, **self.options}) as engine:
             yield engine
 
+    @staticmethod
+    def version(engine):
+        """The engine's own name and version ("Stockfish 18"), as it gives them."""
+        return (getattr(engine, 'id', None) or {}).get('name')
+
     def choose(self, engine, board, movetime, rng):
         """(move, note): the note says where the move came from (book, slip, or the engine's score)."""
         if self.book is not None:
@@ -280,23 +286,49 @@ class Player:
 
 AI_EFFORTS = ('low', 'medium', 'high', 'xhigh', 'max')
 AI_LEVELS = range(6)            # Prompture's harness levels, 0 (every legal move, no help) to 5
+# The rules of a turn. The model is always given the list of legal moves. An answer that cannot be
+# played is refused with the reason and asked again, and after the last try a random legal move is
+# played for it, marked as such. So a game never holds an impossible move, and it never stalls.
+AI_TRIES = 3
+AI_FALLBACK = 'random'
+# How the model answers. listed: its reply can only be a move on the list, where the provider can
+# hold it to that. free: it writes its move itself, so it can still get one wrong, and that is kept
+# (impossible.explain) for whoever watches.
+AI_ANSWERS = ('listed', 'free')
 AI_MAX_TOKENS = 32000           # the reply, reasoning included; Fable at max effort can think past 16k
+AI_FEWEST_TOKENS = 200          # below this no model can finish an answer
 AI_TIMEOUT_S = 900              # stream read timeout: active long thinks keep the connection alive
 AI_ENGINE_LIMIT = chess.engine.Limit(depth=14, time=0.3)  # the harness's engine at levels 2+
 
 
+def chess_harness(answers):
+    """Prompture's chess harness, or one whose reply may name any move (AI_ANSWERS). The prompt and
+    the check are the same: only the shape asked of the reply differs."""
+    from prompture.games.chess import ChessHarness
+    if answers != 'free':
+        return ChessHarness
+
+    class FreeAnswer(ChessHarness):
+        @staticmethod
+        def schema(candidates):
+            shape = ChessHarness.schema(candidates)
+            shape['properties']['move'] = {'type': 'string'}
+            return shape
+    return FreeAnswer
+
+
 class AiPlayer:
     """A language model through Prompture's chess harness. Each turn the model is shown the
-    position and a menu of legal moves and must pick one, so it never plays an illegal move;
-    `level` is how much the harness helps (0: every legal move, nothing else; 2 and up lean on
-    Stockfish, see prompture.games). The model is asked with the key saved for the coach, if any,
-    or through the host's AI (torre.ai.policy)."""
+    position and a menu of legal moves and must pick one, so it never plays an illegal move (the
+    rules above); `level` is how much the harness helps (0: every legal move, nothing else; 2 and
+    up lean on Stockfish, see prompture.games). The model is asked with the key saved for the
+    coach, if any, or through the host's AI (torre.ai.policy)."""
 
     def __init__(self, spec, data_dir=None):
         model = str(spec.get('model') or '')
         if '/' not in model:
             raise ValueError('An AI player needs a model such as "claude/claude-fable-5-1".')
-        from torre.ai import policy
+        from torre.ai import policy, runtime
         refused = policy.refusal(model)
         if refused:
             raise ValueError(refused)
@@ -306,13 +338,26 @@ class AiPlayer:
         effort = spec.get('effort', 'high')  # explicit None keeps the provider's default
         if effort is not None and effort not in AI_EFFORTS:
             raise ValueError(f'"effort" must be one of {", ".join(AI_EFFORTS)}.')
-        try:
-            from prompture.games.chess import ChessHarness  # noqa: F401 (checked before the match starts)
-        except ImportError as error:
-            raise ValueError('AI players need a Prompture with the chess harness (prompture.games).') from error
+        answers = spec.get('answers', 'listed')
+        if answers not in AI_ANSWERS:
+            raise ValueError(f'"answers" must be one of {", ".join(AI_ANSWERS)}.')
+        room = spec.get('maxTokens', AI_MAX_TOKENS)
+        if isinstance(room, bool) or not isinstance(room, int) or not AI_FEWEST_TOKENS <= room <= AI_MAX_TOKENS:
+            raise ValueError(f'"maxTokens" must be a whole number from {AI_FEWEST_TOKENS} to {AI_MAX_TOKENS}.')
+        # Said before the match starts, not at its first move.
+        if not runtime.prompture_installed():
+            raise ValueError(runtime.MISSING_PROMPTURE)
+        if runtime.outdated():
+            raise ValueError(runtime.OLD_PROMPTURE)
         if level >= 2 and not engines.installed('stockfish'):
             raise ValueError(f'Level {level} needs Stockfish, and it is not installed.')
         self.model, self.level, self.effort, self.data_dir = model, level, effort, data_dir
+        self.answers, self.room = answers, room
+        # For torre.tools.arena_shows: more options of each kind, the build of a model on this PC, and
+        # whether a turn it never finished (it thought past its room) gets a random move or ends the match,
+        # a driver of its own, and the most tokens that one thinks before it has to answer.
+        self.call_options, self.harness_options, self.build, self.patient = {}, {}, None, False
+        self.driver, self.thinking = None, None
         self.label = str(spec.get('name') or model.split('/', 1)[1])
 
     @property
@@ -322,51 +367,70 @@ class AiPlayer:
     def describe(self):
         return {'name': self.name, 'engineId': None, 'modelId': None, 'masterId': None, 'elo': None,
                 'nodes': None, 'depth': None, 'engine': self.model, 'rating': None,
-                'ai': {'model': self.model, 'level': self.level, 'effort': self.effort}}
+                'ai': {'model': self.model, 'level': self.level, 'effort': self.effort, 'answers': self.answers,
+                       'tries': AI_TRIES, 'fallback': AI_FALLBACK, **({'thinking': self.thinking} if self.thinking else {})}}
 
     def prepare(self):
         pass
 
+    def version(self, harness):
+        """The model's build where it is known: a cloud provider only gives the model's name."""
+        return self.build
+
     def options(self):
         """The model call's options: room to reason, and the effort in each provider's own word."""
-        options = {'max_tokens': AI_MAX_TOKENS, 'timeout': AI_TIMEOUT_S}
+        options = {'max_tokens': self.room, 'timeout': AI_TIMEOUT_S}
         if self.effort:
             provider = self.model.split('/', 1)[0]
             options['reasoning_effort' if provider in ('openai', 'azure') else 'effort'] = self.effort
-        return options
+        return {**options, **self.call_options}
 
     @contextlib.contextmanager
     def process(self):
-        from prompture.games.chess import ChessHarness
         from torre.ai import calls, policy
         with contextlib.ExitStack() as stack:
             engine = (stack.enter_context(engines.POOL.session('stockfish', options=ENGINE_OPTIONS, profile=False))
                       if self.level >= 2 else None)
-            driver = calls.driver(self.model, self.data_dir) if self.data_dir or policy.host() else None
-            yield ChessHarness(self.model, driver=driver, level=self.level, engine=engine,
-                               engine_limit=AI_ENGINE_LIMIT if engine else None, options=self.options(),
-                               concepts='all' if self.level >= 1 else (), stream=True)
+            driver = self.driver or (calls.driver(self.model, self.data_dir) if self.data_dir or policy.host() else None)
+            yield chess_harness(self.answers)(
+                self.model, driver=driver, level=self.level, engine=engine, engine_limit=AI_ENGINE_LIMIT if engine else None,
+                options=self.options(), concepts='all' if self.level >= 1 else (), stream=True,
+                max_retries=AI_TRIES - 1, failure_policy='rescue', **self.harness_options)
 
     def choose(self, harness, board, movetime, rng):
-        """(move, note): the note keeps the model's reason, its rejected tries, and what the turn cost."""
+        """(move, note): the note keeps the model's reason, the impossible moves it tried first, its
+        other rejected answers, and what the turn cost (nothing where a host pays: the price is theirs)."""
         started = time.monotonic()
         decision = harness.choose(board)
-        from torre.ai import calls
+        from torre.ai import calls, policy
         errors = [calls.message(a.error) for a in decision.attempts if a.error]
         # No try produced an answer (no credit, the provider down, a reply cut off at max_tokens
         # or not JSON): the harness would play a random move for it, and the game would no
         # longer be the model's. Stop the match instead, so it can be continued. A model that
         # answered with moves it was not offered is still rescued; that is its own mistake.
-        if decision.rescued and errors and all(getattr(a, 'reply', None) is None for a in decision.attempts):
+        silent = decision.rescued and errors and all(getattr(a, 'reply', None) is None for a in decision.attempts)
+        if silent and not (self.patient and all('max_tokens' in error for error in errors)):
             raise RuntimeError(f'{self.name}: {errors[-1]}')
         note = {'ai': {'reason': decision.reason, 'plan': decision.plan,
                        'tries': len(decision.attempts), 'rescued': decision.rescued,
-                       'cost': round(decision.usage.get('cost') or 0.0, 6),
+                       'cost': 0.0 if policy.host() else round(decision.usage.get('cost') or 0.0, 6),
                        'tokens': int(decision.usage.get('total_tokens') or 0),
                        'seconds': round(time.monotonic() - started, 1)}}
         if errors:
             note['ai']['errors'] = errors
+        tried = [found for found in map(lambda a: self._impossible(board, a), decision.attempts) if found]
+        if tried:
+            note['ai']['impossible'] = tried
         return decision.move, note
+
+    @staticmethod
+    def _impossible(board, attempt):
+        """What a refused answer wanted to play and why it cannot be (impossible.explain), or None
+        for an accepted answer and one that named no move."""
+        reply = getattr(attempt, 'reply', None)
+        if not attempt.error or not isinstance(reply, str) or not reply.strip():
+            return None
+        return impossible.explain(board, reply)
 
 
 def make_player(spec, data_dir=None):
@@ -430,15 +494,17 @@ class ArenaJob(jobs.BackgroundJob):
 
     def recent(self, limit=12):
         """The last finished matches, newest first, without their move lists."""
-        keys = ('id', 'date', 'players', 'score', 'games_played', 'elo_diff', 'stopped', 'settings', 'wdl', 'early', 'sprt', 'cost', 'capped')
+        keys = ('id', 'date', 'players', 'score', 'games_played', 'elo_diff', 'stopped', 'settings', 'wdl', 'early', 'sprt', 'cost', 'capped',
+                'impossible', 'rescued')
         return [{k: row.get(k) for k in keys} for row in self._matches()[-limit:][::-1]]
 
     def saved(self, match_id):
         """A finished match with its games' moves, or None."""
         return next((copy.deepcopy(row) for row in self._matches() if row.get('id') == match_id), None)
 
-    def start(self, payload, data_dir):
-        """Validate the match and start it. Raises ValueError for a bad request."""
+    def start(self, payload, data_dir, tune=None):
+        """Validate the match and start it. Raises ValueError for a bad request. `tune` gets each
+        player before play (torre.tools.arena_shows sets more options than a request may)."""
         players = payload.get('players')
         if not isinstance(players, list) or len(players) != 2:
             raise ValueError('A match needs two players.')
@@ -465,13 +531,15 @@ class ArenaJob(jobs.BackgroundJob):
         if cost_cap is not None and (isinstance(cost_cap, bool) or not isinstance(cost_cap, (int, float)) or cost_cap <= 0):
             raise ValueError('"costCap" must be a positive number of dollars.')
         sides = [make_player(spec, data_dir) for spec in players]
+        for side in sides if tune else ():
+            tune(side)
         self.data_dir = data_dir
         self.launch({'running': True, 'match': {
             'id': uuid.uuid4().hex[:12], 'date': utc_now().strftime('%Y-%m-%d %H:%M'),
             'players': [p.describe() for p in sides], 'phase': 'preparing',
             'settings': {'games': games, 'movetime': movetime, 'openings': openings, 'pace': pace, 'sprt': sprt, 'seed': seed,
                          'costCap': cost_cap, 'startMoves': start_moves},
-            'cost': [0.0, 0.0], 'capped': False, 'score': [0.0, 0.0], 'wdl': [0, 0, 0], 'grades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)],
+            'cost': [0.0, 0.0], 'capped': False, 'impossible': [0, 0], 'rescued': [0, 0], 'score': [0.0, 0.0], 'wdl': [0, 0, 0], 'grades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)],
             'standardGrades': [dict.fromkeys(GRADES, 0), dict.fromkeys(GRADES, 0)], 'games': [], 'current': None, 'error': None, 'stopped': False,
             'early': False, 'sprt': sprt_status((0, 0, 0), sprt) if sprt else None}},
             sides, games, movetime, openings, pace, sprt, seed, start_moves)
@@ -521,6 +589,9 @@ class ArenaJob(jobs.BackgroundJob):
         self._update(phase='playing')
         with contextlib.ExitStack() as stack:
             processes = [stack.enter_context(side.process()) for side in sides]
+            with self.lock:
+                for player, side, process in zip(self.state['match']['players'], sides, processes):
+                    player['version'] = side.version(process)
             judge_engine = (stack.enter_context(engines.POOL.session('stockfish', options={'Threads': 1, 'Hash': 32}, profile=False))
                             if engines.installed('stockfish') else None)
             for number in range(games):
@@ -611,6 +682,8 @@ class ArenaJob(jobs.BackgroundJob):
                 if grade_name(grade):
                     grades[mover][grade_name(grade)] += 1
             notes.append(note)
+            if 'ai' in note:
+                self._count_tries(mover, note['ai'])
             capped = 'ai' in note and self._spend(mover, note['ai']['cost'])
             if pace == 'watch' and not capped:
                 time.sleep(max(0.0, WATCH_SECONDS - (time.monotonic() - started)))
@@ -655,6 +728,13 @@ class ArenaJob(jobs.BackgroundJob):
                 'opening': opening_id, **extra, 'plies': len(moves), 'moves': [m['uci'] for m in moves],
                 'book': self._book_counts(notes, order), 'grades': grades, **self._ai_record(notes)})
 
+    def _count_tries(self, player, note):
+        """Count the impossible moves a model named, and the turns a random legal move was played for it."""
+        with self.lock:
+            match = self.state['match']
+            match['impossible'][player] += len(note.get('impossible') or [])
+            match['rescued'][player] += bool(note.get('rescued'))
+
     def _spend(self, player, cost):
         """Add an AI turn's cost to its player; True (and the match stops) once the cap is reached."""
         with self.lock:
@@ -685,7 +765,7 @@ class ArenaJob(jobs.BackgroundJob):
 
     def _save(self, match):
         path = Path(self.data_dir) / 'arena.jsonl'
-        record = {k: match.get(k) for k in ('id', 'date', 'players', 'settings', 'score', 'wdl', 'grades', 'standardGrades', 'games', 'elo_diff', 'stopped', 'early', 'sprt', 'cost', 'capped')}
+        record = {k: match.get(k) for k in ('id', 'date', 'players', 'settings', 'score', 'wdl', 'grades', 'standardGrades', 'games', 'elo_diff', 'stopped', 'early', 'sprt', 'cost', 'capped', 'impossible', 'rescued')}
         record['games_played'] = len(match['games'])
         with path.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(record) + '\n')
