@@ -215,6 +215,18 @@
   filter: drop-shadow(0 4px 6px rgba($black, 0.28));
   animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
+// The player from head to toe stands on the lower edge of the band.
+.result-band:has(> .player-figure) {
+  padding-bottom: 0;
+}
+.result-figure.player-figure {
+  align-self: flex-end;
+  width: auto;
+  height: 136px;
+  margin: -14px -10px -4px -16px;
+  filter: none;
+  transform-origin: 50% 96%;
+}
 .result-close {
   align-self: flex-start;
   flex: none;
@@ -381,14 +393,22 @@
 }
 // The ways on stay in reach while the rest scrolls.
 .result-actions {
-  display: grid;
+  display: flex;
   flex: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
   border-top: 1.5px solid $lobby-line;
   background: $white;
+  // The clock shares its row with the plain button beside it.
+  .start-clock {
+    --u: 0.66px;
+    flex: 1.5 1 184px;
+    margin-block: -4px;
+  }
   .button {
+    flex: 1 1 110px;
     min-width: 0;
     min-height: 46px;
     padding-inline: 8px;
@@ -396,7 +416,7 @@
     font-size: $fs-base;
     white-space: normal;
     text-align: center;
-    &.primary, &:nth-child(4) { grid-column: 1 / -1; }
+    &.primary { flex-basis: 100%; }
   }
 }
 
@@ -409,6 +429,7 @@
     p { font-size: $fs-sm; }
   }
   .result-figure { width: 48px; height: 48px; }
+  .result-figure.player-figure { width: auto; height: 104px; margin: -12px -8px -3px -14px; }
   .result-body { gap: 9px; padding: 10px 14px; }
   .result-body .versus-side {
     gap: 1px;
@@ -416,7 +437,7 @@
     b { font-size: $fs-4xl; }
     small { font-size: $fs-sm; }
   }
-  .result-body .versus-name img { width: 24px; height: 24px; }
+  .result-body .versus-name :is(img, .player-face) { width: 24px; height: 24px; }
   .result-body .versus-accuracy { font-size: $fs-xs; white-space: nowrap; }
   .move-tally {
     gap: 4px 8px;
@@ -429,6 +450,11 @@
   .result-coach .mascot { width: 42px; height: 42px; }
   .result-actions { gap: 8px; padding-top: 10px; padding-inline: 14px; }
   .result-actions .button { min-height: 44px; font-size: $fs-md; }
+  .result-actions .start-clock {
+    --u: 0.58px;
+    flex-basis: 164px;
+    font-size: $fs-lg;
+  }
 }
 @container (max-width: 340px) { @include result-compact; }
 @media (max-height: 720px) { @include result-compact; }

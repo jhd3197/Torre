@@ -32,7 +32,7 @@
       border-color: var(--target);
     }
   }
-  :is(.square, .drill-square, .insight-board > span):not([data-lifted]) {
+  :is(.square, .drill-square, .mini-square, .insight-board > span):not([data-lifted]) {
     &.dark > img:not(.grade-mark) {
       filter: drop-shadow(0 0 1px $board-maple-edge) drop-shadow(1px 3px 1px rgba($black, 0.5));
     }
@@ -115,7 +115,8 @@
 
 // Both interactive boards use the same captured-pointer states.
 .board,
-.drill-board {
+.drill-board,
+.mini-board {
   [data-grabbable] {
     cursor: grab;
     touch-action: none;
@@ -369,9 +370,8 @@
       gap: 5px;
       overflow-wrap: anywhere;
       svg {
-        width: 23px;
-        height: 23px;
-        stroke-width: 1.9;
+        width: 24px;
+        height: 24px;
       }
       &.danger {
         color: $white;

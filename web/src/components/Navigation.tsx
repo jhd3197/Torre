@@ -7,11 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { TooltipLayer } from './Tooltip';
 import { useRail } from './rail/useRail';
 import { currentEntry, parentPage, PHONE_TABS, useMenu, type NavSection } from '../lib/nav';
-import { initials, useHostedAccount, type HostedAccount } from '../hooks/useHostedAccount';
+import { useHostedAccount, type HostedAccount } from '../hooks/useHostedAccount';
 import { usePhone } from '../hooks/usePhone';
 import { cardDue, markStarred, REPO_URL, snooze } from '../lib/githubStar';
 import { Glyph } from './Glyph';
 import { DevBadge } from './DevBadge';
+import { PlayerFace } from './PlayerFace';
 import { BackButton } from './rail/BackButton';
 import { EntryLink, iconStyle, useEntryWords } from './rail/entries';
 import { MoreSheet } from './rail/MoreSheet';
@@ -19,16 +20,6 @@ import { HelpDialog } from './HelpDialog';
 
 // Anything a click on the rail should leave alone: links, controls, menus.
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"], .rail-star-card, .rail-fly';
-
-const chevronsRight = (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 6 6 6-6 6" /><path d="m12 6 6 6-6 6" /></svg>
-);
-const chevronsLeft = (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 6-6 6 6 6" /><path d="m12 6-6 6 6 6" /></svg>
-);
-const closeCross = (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 5l14 14M19 5 5 19" /></svg>
-);
 
 /** A popover anchored to its trigger; Escape or a click elsewhere closes it. */
 function usePopover() {
@@ -48,17 +39,13 @@ function usePopover() {
   return { open, setOpen, ref };
 }
 
-const starIcon = (
-  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-);
-
 /** The star beside the logo: Torre's page on GitHub, where a star helps others find it. */
 function GithubStar({ onStarred }: { onStarred: () => void }) {
   const { t } = useTranslation('nav');
   return (
     <a className="rail-star" href={REPO_URL} target="_blank" rel="noopener noreferrer"
       aria-label={t('star.label')} data-tip={t('star.tip')} onClick={onStarred}>
-      {starIcon}
+      <Glyph name="star" size={17} />
       <span className="rail-star-sparks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
     </a>
   );
@@ -99,10 +86,10 @@ function WorkspaceMenu({ folded, name, account, documentLinks }: {
         data-tip={folded && !open ? name : undefined}
         data-tip-side="right"
       >
-        <span className="rail-avatar" aria-hidden="true">{initials(name)}</span>
+        <PlayerFace name={name} />
         <span className="rail-user-name">{name}</span>
         {account?.admin && !folded && <span aria-hidden="true"><DevBadge /></span>}
-        <svg className="rail-caret" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m7 10 5 5 5-5" /></svg>
+        <Glyph className="rail-caret" name="down" size={14} />
       </button>
       {open && (
         <div className={`rail-menu ${folded ? 'rail-menu-beside' : 'rail-menu-above'}`} role="menu" aria-label={t('workspace.label')}>
@@ -220,7 +207,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const menubar = narrow && !phone && (
     <div className="rail-menubar">
       <button type="button" className="rail-burger" aria-label={t('rail.openMenu')} onClick={openDrawer}>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <Glyph name="menu" size={20} />
       </button>
       <img className="rail-menubar-logo" src={prefix + 'art/logo/app-icon-64.png'} alt="" width="24" height="24" />
       <span>{t('brand')}</span>
@@ -236,8 +223,8 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
         </EntryLink>
       ))}
       <button type="button" className={`tab-item${open && PHONE_TABS.includes(open.key) ? '' : ' within'}`} aria-haspopup="dialog"
-        style={iconStyle('icons/nav/more.svg', documentLinks)} onClick={() => setMore(true)}>
-        <span className="tab-icon" aria-hidden="true" />
+        onClick={() => setMore(true)}>
+        <Glyph className="tab-mark" name="more" size={30} />
         <span>{t('rail.more')}</span>
       </button>
     </nav>
@@ -261,7 +248,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
               data-tip-side="right"
             >
               <img className="rail-logo" src={prefix + 'art/logo/mark.png'} alt="" width="26" height="26" />
-              <span className="rail-open-icon">{chevronsRight}</span>
+              <span className="rail-open-icon"><Glyph name="unfold" size={17} /></span>
             </button>
           ) : (
             <>
@@ -280,7 +267,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
                 aria-expanded="true"
                 data-tip={narrow ? closeLabel : `${closeLabel}  [`}
               >
-                {narrow ? closeCross : chevronsLeft}
+                <Glyph name={narrow ? 'cross' : 'fold'} size={17} />
               </button>
             </>
           )}
@@ -289,7 +276,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
         {starCard && !folded && <GithubStarCard onStarred={starred} onLater={() => { snooze(); setStarCard(false); }} />}
         <div className="rail-foot">
           {studioHost() && createElement('torre-rail-inbox', { 'data-folded': String(folded) })}
-          <button type="button" className="rail-item rail-help" style={iconStyle('icons/nav/help.svg', documentLinks)} aria-haspopup="dialog"
+          <button type="button" className="rail-item rail-help" style={iconStyle('art/nav/help.webp', documentLinks)} aria-haspopup="dialog"
             data-tip={folded ? t('rail.help') : undefined} data-tip-side="right" onClick={() => setHelp(true)}>
             <span className="rail-icon" aria-hidden="true" />
             <span className="rail-text">{t('rail.help')}</span>

@@ -77,8 +77,42 @@ $breakpoints: (
 
 @mixin focus-ring {
   &:focus-visible {
-    outline: 3px solid $gold-400;
+    outline: 3px solid $focus-gold;
     outline-offset: 3px;
+  }
+}
+// A shelf seen from slightly above: its top catches the light, its front carries the names.
+@mixin shelf($top: 16px) {
+  background: linear-gradient($table-cream $top, $sand-300 $top, $sand-300 ($top + 2px), $board-forest-light ($top + 2px));
+  color: $pine-deep;
+}
+// Somebody says something: the point of the bubble sits below it, or beside it.
+@mixin bubble($side: bottom) {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: $ivory;
+  box-shadow: 0 3px 0 rgba($pine, 0.18);
+  text-wrap: balance;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    border-radius: 0 0 4px;
+    @if $side == bottom {
+      left: calc(50% - 8px);
+      bottom: -7px;
+      box-shadow: 3px 3px 0 -1px rgba($pine, 0.14);
+      transform: rotate(45deg);
+    } @else {
+      right: -6px;
+      top: calc(50% - 8px);
+      border-radius: 0 4px 0 0;
+      transform: rotate(45deg);
+    }
   }
 }
 // A drawn check mark for ::before/::after: text check marks turn into emoji on some phones.

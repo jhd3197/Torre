@@ -324,15 +324,12 @@
   "clear": "Löschen"
  },
  "analysis": {
-  "queue_one": "{{count}} Partie ausstehend",
-  "queue_other": "{{count}} Partien ausstehend",
-  "batch_one": "1 Partie analysieren",
-  "batch_other": "Nächste {{count}} analysieren",
-  "hosted": "Der Server verwendet gespeicherte Analysen erneut. Starte die nächste Runde, wenn du bereit bist.",
+  "batch_one": "Analysieren",
+  "batch_other": "{{count}} Partien analysieren",
   "running": "Deine Partien werden analysiert",
   "progress": "{{done}} von {{total}}",
   "versus": "gegen {{opponent}}",
-  "unknown": "Unbekannt",
+  "unknown": "jemanden",
   "progressLabel": "Analysefortschritt",
   "stop": "Stoppen",
   "stopped": "Analyse angehalten",
@@ -344,11 +341,9 @@
   "toAnalyze_other": "{{count}} Partien zu analysieren, davon {{outdated}} mit alter Bewertung",
   "notAnalyzedYet_one": "{{count}} Partie noch nicht analysiert",
   "notAnalyzedYet_other": "{{count}} Partien noch nicht analysiert",
-  "estimate": "Stockfish prüft jeden Zug · ca. {{minutes}} Min. · Du kannst das Studio weiter nutzen.",
+  "estimate": "Etwa {{minutes}} Min. Du kannst solange weiterspielen.",
   "all": "Alle analysieren",
-  "mining": "Aus deinen Fehlern entstehen Aufgaben",
-  "mined_one": "Bisher {{count}} Aufgabe aus deinen Partien",
-  "mined_other": "Bisher {{count}} Aufgaben aus deinen Partien"
+  "mining": "Aus deinen Fehlern entstehen Aufgaben"
  },
  "coachRook": {
   "reviewing": "Du schaust dir frühere Züge an? Kehre zur aktuellen Stellung zurück, um weiterzuspielen.",
@@ -367,9 +362,7 @@
   "name": "Der Name.",
   "idea": "Die Idee.",
   "lesson": "Zur Lektion",
-  "famousGame": "Berühmte Partie „{{label}}“",
-  "library": "Eröffnungsbibliothek",
-  "libraryIntro": "Woher die Namen stammen und welchen Plan jede Eröffnung verfolgt."
+  "famousGame": "Berühmte Partie „{{label}}“"
  },
  "stars_one": "{{count}} von 3 Sternen",
  "stars_other": "{{count}} von 3 Sternen",

@@ -104,6 +104,20 @@ test('the next tap wakes an interrupted context, even for effects alone', async 
   expect(contexts[0].state).toBe('suspended');
 });
 
+test('the music waits while a film plays its own', async () => {
+  allowed = true;
+  window.dispatchEvent(new Event('click'));
+  await settle();
+  const film = {};
+  music.holdMusic(film, true);
+  expect(contexts[0].disconnected).toBe(1);
+  window.dispatchEvent(new Event('click'));
+  await settle();
+  const started = contexts[0].starts;
+  music.holdMusic(film, false);
+  expect(contexts[0].starts).toBeGreaterThan(started);
+});
+
 test('an effects-only page unlocks before an asynchronous move and respects the shared levels and style', async () => {
   music.backgroundMusic.set('off');
   audio.masterVolume.set(50);

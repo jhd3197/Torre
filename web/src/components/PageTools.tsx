@@ -2,6 +2,7 @@
 // the line; a page renders <PageTools> anywhere and its children are portalled there while the page is shown.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Glyph } from './Glyph';
 
 export const PageToolsContext = createContext<HTMLElement | null>(null);
 
@@ -25,7 +26,7 @@ export function MoreMenu({ label, children }: { label: string; children: ReactNo
   return (
     <div className="more-menu" ref={ref}>
       <button type="button" className="icon-button more-button" aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open}
-        onClick={() => setOpen(!open)}><span aria-hidden="true">•••</span></button>
+        onClick={() => setOpen(!open)}><Glyph name="more" size={24} /></button>
       {open && <div className="more-items" role="menu" onClick={() => setOpen(false)}>{children}</div>}
     </div>
   );

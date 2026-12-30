@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { PhoneHome } from '../components/home/PhoneHome';
 import { PieceStage, lessonPiece } from '../components/PieceStage';
+import { PawnButton } from '../components/StartButton';
 import { STORY_CHAPTERS } from '../data/story';
 import type { Bot } from '../data/bots';
 import { useProfile } from '../hooks/useProfile';
@@ -18,8 +19,7 @@ import { lastAnswer, type Kept } from '../lib/lastAnswer';
 import { actionLabel, continueNode, nodeKind, nodeLine, nodePath, nodeTitle, todayText, type CatalogState, type TodaySummary } from '../lib/nextStep';
 import { resumablePlay, type PlaySave } from '../lib/storage';
 import type { LessonCatalog, PuzzleCatalog, TodayPlan } from '../types';
-import { FlameIcon } from '../components/story/Streak';
-import { streakWeek } from '../components/story/Sidebar';
+import { FlameIcon, streakWeek } from '../components/story/Streak';
 import { TodayBars } from '../components/puzzles/TodayBars';
 import { usePhone } from '../hooks/usePhone';
 import { puzzlePath, PUZZLE_TODAY } from '../lib/routes';
@@ -82,7 +82,7 @@ function ContinueHero({ catalog, boss }: { catalog: CatalogState; boss?: Bot }) 
         <div className="home-hero-text">
           <h1>{t('hero.failedTitle')}</h1>
           <p className="home-hero-sub">{t('hero.failedText')}</p>
-          <Link className="home-start-btn" to="/story">{t('hero.openStory')}</Link>
+          <PawnButton to="/story">{t('hero.openStory')}</PawnButton>
         </div>
       </section>
     );
@@ -102,7 +102,7 @@ function ContinueHero({ catalog, boss }: { catalog: CatalogState; boss?: Bot }) 
           <p className="home-hero-chapter">{t('hero.doneEyebrow')}</p>
           <h1>{t('hero.doneTitle')}</h1>
           <p className="home-hero-sub">{t('hero.doneText')}</p>
-          <Link className="home-start-btn" to="/story">{t('hero.revisit')}</Link>
+          <PawnButton to="/story">{t('hero.revisit')}</PawnButton>
         </div>
         <div className="home-hero-art"><img className="home-hero-scene" src={STORY_ART.complete} alt="" /></div>
       </section>
@@ -124,7 +124,7 @@ function ContinueHero({ catalog, boss }: { catalog: CatalogState; boss?: Bot }) 
         <p className="home-hero-chapter">{nodeLine(current, t)}</p>
         <h1>{nodeTitle(current, t, boss)}</h1>
         <p className="home-hero-sub">{current.node.lesson?.summary ?? current.chapter.tagline}</p>
-        <Link className="home-start-btn" to={to} onClick={start}>{actionLabel(current.node, t)}</Link>
+        <PawnButton to={to} onClick={start}>{actionLabel(current.node, t)}</PawnButton>
       </div>
       <div className="home-hero-art">
         <img className="home-hero-scene" src={kind === 'gauntlet' ? STORY_ART.gauntlet : kind === 'boss' ? STORY_ART.bossGate : storyChapterArt(current.chapter.id)} alt="" />
@@ -144,7 +144,7 @@ function PuzzlesHero({ today }: { today: TodaySummary }) {
         <h1>{t('today.title')}</h1>
         <p className="home-hero-sub">{todayText(t, today)}</p>
         <TodayBars done={today.done} total={today.total} />
-        <Link className="home-start-btn" to={puzzlePath(PUZZLE_TODAY)}>{t(today.done ? 'today.resume' : 'today.start')}</Link>
+        <PawnButton to={puzzlePath(PUZZLE_TODAY)}>{t(today.done ? 'today.resume' : 'today.start')}</PawnButton>
       </div>
       <div className="home-hero-art"><img className="home-hero-scene" src={HOME_ART.puzzles} alt="" /></div>
     </section>

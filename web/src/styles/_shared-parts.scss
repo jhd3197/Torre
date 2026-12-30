@@ -1,12 +1,32 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-// The streak icon appears on Home, Profile, Story and completed lessons.
+// The streak's clay flame on Home, Profile, in Story and after puzzles. Until the day is done it is grey.
 .flame {
-  color: $sage-300;
+  flex: none;
+  object-fit: contain;
 }
-.flame.lit {
-  color: $orange-500;
+.flame:not(.lit) {
+  filter: grayscale(1) opacity(0.55);
+}
+
+// XP is a green coin with a rook (XpMark), and a Tally is any picture with its number.
+.xp-mark {
+  flex: none;
+}
+.tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  > img {
+    flex: none;
+    object-fit: contain;
+  }
+  b {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* Legends in the bot lobby and in Play. */

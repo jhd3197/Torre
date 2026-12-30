@@ -40,7 +40,7 @@ test('a separate document shares the account, root links, and saved sidebar with
   expect(fetch).toHaveBeenCalledExactlyOnceWith('/auth/me');
   const links = within(nav()).getAllByRole('link');
   expect(links.map(link => link.getAttribute('href'))).toEqual(['/profile', '/play/bots']);
-  expect(links[1].style.getPropertyValue('--icon')).toContain(window.location.origin + '/art/nav/play.png');
+  expect(links[1].style.getPropertyValue('--icon')).toContain(window.location.origin + '/art/nav/play.webp');
   expect(container.querySelector('.rail-logo')).toHaveAttribute('src', '/art/logo/mark.png');
 
   // The click must reach the browser instead of changing this document's route.

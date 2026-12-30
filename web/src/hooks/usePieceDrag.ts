@@ -11,6 +11,8 @@ export function boardPoint(bounds: DOMRect, point: { clientX: number; clientY: n
 
 interface Grip {
   project?: BoardProjection;
+  /** Files and ranks of the board. */
+  cells: readonly [number, number];
   id: number;
   startX: number;
   startY: number;
@@ -29,11 +31,12 @@ interface Grip {
 
 function targetAt(grip: Grip, event: PointerEvent) {
   const { x, y } = boardPoint(grip.bounds, event, grip.project);
-  const file = Math.floor(8 * x);
-  const rank = Math.floor(8 * y);
-  if (file < 0 || file >= 8 || rank < 0 || rank >= 8) return;
+  const [files, ranks] = grip.cells;
+  const file = Math.floor(files * x);
+  const rank = Math.floor(ranks * y);
+  if (file < 0 || file >= files || rank < 0 || rank >= ranks) return;
   // The DOM is already in display order, including when flipped.
-  return grip.board.children[rank * 8 + file] as HTMLElement;
+  return grip.board.children[rank * files + file] as HTMLElement;
 }
 
 function release(grip: Grip) {
@@ -47,7 +50,7 @@ function release(grip: Grip) {
 // Use the same transform for following the pointer and the first frame of
 // landing. The reference point changes from the origin to the destination.
 function lifted(grip: Grip, point: PointerEvent, cx: number, cy: number) {
-  const size = grip.bounds.width / 8;
+  const size = grip.bounds.width / grip.cells[0];
   if (grip.project) {
     const start = boardPoint(grip.bounds, { clientX: cx, clientY: cy }, grip.project);
     const target = boardPoint(grip.bounds, point, grip.project);
@@ -62,10 +65,12 @@ function lifted(grip: Grip, point: PointerEvent, cx: number, cy: number) {
   return `translate3d(${dx}px,${dy}px,0) scale(${grip.touch ? 1.4 : 1.12})`;
 }
 
+const CHESS_BOARD = [8, 8] as const;
+
 /** One captured pointer. Only the start and end of a drag need a React render. */
 export function usePieceDrag(position: string | undefined, flipped: boolean, enabled: boolean,
   select: ((from: string | null) => void) | null, drop: (from: string, to: string, landing: string) => void,
-  project?: BoardProjection) {
+  project?: BoardProjection, cells: readonly [number, number] = CHESS_BOARD) {
   const active = useRef<Grip | null>(null);
   const suppressClick = useRef(false);
   const touch = useRef<{ id: number; x: number; y: number; square: string } | null>(null);
@@ -120,7 +125,7 @@ export function usePieceDrag(position: string | undefined, flipped: boolean, ena
     // Capture on the button so taps still produce its ordinary accessible click.
     origin.setPointerCapture?.(event.pointerId);
     const grip: Grip = {
-      id: event.pointerId, startX: event.clientX, startY: event.clientY, project,
+      id: event.pointerId, startX: event.clientX, startY: event.clientY, project, cells,
       touch: event.pointerType === 'touch', board, bounds, scale: board.offsetWidth / bounds.width,
       origin, from, image, cx: square.left + square.width / 2, cy: square.top + square.height / 2, moving: false,
     };

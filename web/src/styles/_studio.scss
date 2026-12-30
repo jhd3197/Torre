@@ -209,12 +209,6 @@ h1 > span {
   color: $sage-50;
   border-color: var(--green);
 }
-.import-trigger {
-  margin-top: 12px;
-}
-.import-trigger > span {
-  font-size: $fs-xl;
-}
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
@@ -465,9 +459,9 @@ h1 > span {
   font: #{$fs-2xs} $font-mono;
   color: $sage-500;
 }
-.playback #copy-fen span {
-  font-size: $fs-md;
+.playback #copy-fen svg {
   margin-left: 4px;
+  vertical-align: -3px;
 }
 .board-footnote {
   margin: 13px 0 0 22px;
@@ -644,28 +638,6 @@ h1 > span {
   color: $sage-500;
   margin-top: 5px;
 }
-.library-section {
-  margin-top: 36px;
-}
-.library-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.library-heading h2 {
-  font: 650 #{$fs-3xl} $font-sans;
-  letter-spacing: -0.7px;
-  margin-top: 8px;
-}
-.library-heading h2 span {
-  font: #{$fs-xs} $font-sans;
-  color: $sage-500;
-  vertical-align: middle;
-  margin-left: 8px;
-  padding: 3px 7px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
 .search {
   display: flex;
   align-items: center;
@@ -690,66 +662,6 @@ h1 > span {
 .search input::placeholder {
   color: $sage-400;
 }
-.library-bot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  margin-top: 8px;
-  font-size: $fs-sm;
-}
-.library-filters {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin: 22px 0 15px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 10px;
-}
-.library-filters button {
-  border: 0;
-  background: none;
-  color: $sage-500;
-  padding: 3px 0;
-  font-size: $fs-xs;
-  position: relative;
-}
-.library-filters button.active {
-  color: var(--ink);
-  font-weight: 600;
-}
-.library-filters button.active:after {
-  content: "";
-  position: absolute;
-  bottom: -11px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--green);
-}
-.library-filters > span {
-  margin-left: auto;
-  color: $sage-500;
-  font-size: $fs-2xs;
-}
-.game-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-.game-card {
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: $neutral-50;
-  padding: 16px;
-  position: relative;
-  min-width: 0;
-}
-.game-card.active {
-  border-color: $moss-500;
-  box-shadow: inset 0 0 0 1px rgba($moss-500, 0.25);
-}
 .card-top {
   display: flex;
   align-items: center;
@@ -772,18 +684,6 @@ h1 > span {
 .result-badge.draw {
   color: $moss-500;
   background: $sage-100;
-}
-.game-card h3 {
-  font: 600 #{$fs-sm} $font-sans;
-  margin: 0 0 6px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.game-card h3 > span {
-  font: #{$fs-xs} $font-sans;
-  color: $sage-500;
-  margin-right: 5px;
 }
 .card-bottom {
   display: flex;
@@ -929,15 +829,11 @@ textarea {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-.workspace,
-.library-section {
+.workspace {
   animation: arrive 0.45s ease-out both;
 }
 .workspace {
   animation-delay: 0.07s;
-}
-.library-section {
-  animation-delay: 0.14s;
 }
 @keyframes arrive {
   from {
@@ -1000,9 +896,6 @@ textarea {
   }
   h1 {
     font-size: $fs-4xl;
-  }
-  .game-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .engine-actions .button {
     font-size: $fs-2xs;
@@ -1142,17 +1035,6 @@ textarea {
   .text-button {
     font-size: $fs-xs;
   }
-  .library-section {
-    margin-top: 30px;
-  }
-  .library-heading {
-    align-items: flex-start;
-    gap: 12px;
-    flex-direction: column;
-  }
-  .library-heading h2 {
-    font-size: $fs-3xl;
-  }
   .search {
     width: 100%;
     margin-top: 4px;
@@ -1160,23 +1042,7 @@ textarea {
   .search input {
     width: 100%;
   }
-  .game-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .game-card {
-    padding: 12px;
-  }
-  .game-card h3 {
-    font-size: $fs-xs;
-  }
   .card-top {
-    font-size: $fs-2xs;
-  }
-  .library-filters {
-    gap: 20px;
-  }
-  .library-filters > span {
     font-size: $fs-2xs;
   }
   footer {
@@ -1214,9 +1080,6 @@ textarea {
   }
   .coach-note {
     padding: 15px 20px;
-  }
-  .library-section {
-    margin-top: 28px;
   }
   .playback {
     padding: 6px 8px;
@@ -1439,13 +1302,6 @@ body[data-mode="play"] .move-list {
 .coach-note {
   margin-top: 0 !important;
 }
-.library-heading h2 {
-  font-size: $fs-xl;
-  margin-top: 0;
-}
-.library-section {
-  padding-bottom: 35px;
-}
 #play-settings summary > span {
   display: none;
 }
@@ -1499,9 +1355,6 @@ body[data-mode="play"] .move-list {
   .move-list,
   body[data-mode="play"] .move-list {
     height: 200px;
-  }
-  .library-heading h2 {
-    font-size: $fs-xl;
   }
 }
 /* Legal planning and live evaluation. */

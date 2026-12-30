@@ -67,18 +67,6 @@
 }
 
 /* Portraits */
-.bot-hello {
-  font-style: italic;
-  opacity: 0.9;
-}
-.bot-best {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: $fs-sm;
-  margin-top: 10px;
-  opacity: 0.9;
-}
 .player-avatar.portrait {
   width: 40px;
   height: 40px;
@@ -206,231 +194,6 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-}
-
-/* Awards */
-.awards {
-  padding-bottom: 60px;
-}
-.awards-hero {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 22px 26px;
-  border-radius: 20px;
-  background: linear-gradient(120deg, $sage-100, var(--cream) 60%);
-  border: 1px solid var(--line);
-  margin-bottom: 28px;
-}
-.awards-hero h2 {
-  margin: 0 0 6px;
-  font: 850 #{$fs-4xl} $font-sans;
-  letter-spacing: -0.6px;
-}
-.awards-hero p {
-  margin: 0 0 12px;
-  color: $sage-700;
-  max-width: 560px;
-}
-.awards-tally {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.awards-tally span {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: $fs-sm;
-  font-weight: 700;
-  background: $white;
-  border: 1px solid var(--line);
-}
-.awards-tally b {
-  font-size: $fs-md;
-}
-.tally-gold b {
-  color: $gold-500;
-}
-.tally-silver b {
-  color: $slate-500;
-}
-.tally-bronze b {
-  color: $orange-600;
-}
-.awards-group {
-  margin-bottom: 30px;
-}
-.awards-group h3 {
-  margin: 0 0 12px;
-  font: 800 #{$fs-xl} $font-sans;
-}
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 12px;
-}
-.award-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 16px 12px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: $neutral-50;
-  text-align: center;
-  transition:
-    transform 0.18s,
-    box-shadow 0.18s;
-}
-.award-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba($forest, 0.08);
-}
-.award-card[aria-pressed="true"] {
-  border-color: var(--green);
-  box-shadow: 0 0 0 2px rgba($brand-green, 0.2);
-}
-.award-art {
-  width: 96px;
-  height: 96px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 4px;
-}
-.award-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba($black, 0.13));
-}
-.award-card.tier-locked .award-art img {
-  filter: grayscale(1) opacity(0.35);
-}
-.award-card strong {
-  font-size: $fs-md;
-  font-weight: 800;
-}
-.award-tier {
-  font: #{$fs-xs} $font-mono;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: $sage-100;
-  color: $sage-600;
-}
-.tier-unlocked .award-tier {
-  background: $sage-100;
-  color: $brand-green;
-}
-.tier-bronze .award-tier {
-  background: $sand-200;
-  color: $orange-700;
-}
-.tier-silver .award-tier {
-  background: $neutral-100;
-  color: $slate-700;
-}
-.tier-gold .award-tier {
-  background: $wheat-100;
-  color: $gold-600;
-}
-.award-progress {
-  width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: $sage-100;
-  overflow: hidden;
-  margin-top: 6px;
-}
-.award-progress i {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--brand-gold);
-}
-.tier-locked .award-progress i {
-  background: $sage-400;
-}
-.award-card small {
-  font-size: $fs-xs;
-  color: $sage-600;
-}
-.award-detail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-  margin-top: 14px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: $neutral-50;
-  border: 1px solid var(--line);
-}
-.award-detail h4 {
-  margin: 0;
-  font: 800 #{$fs-xl} $font-sans;
-}
-.award-detail p {
-  margin: 4px 0 0;
-  color: $sage-700;
-  font-size: $fs-md;
-}
-.award-steps {
-  list-style: none;
-  display: flex;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-}
-.award-steps li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: $fs-xs;
-  color: $sage-500;
-  width: 82px;
-  text-align: center;
-}
-.award-steps img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  filter: grayscale(1) opacity(0.35);
-}
-.award-steps li.done img {
-  filter: drop-shadow(0 4px 8px rgba($black, 0.13));
-}
-.award-steps li.done {
-  color: var(--ink);
-  font-weight: 700;
-}
-.award-steps small {
-  font-weight: 400;
-  color: $sage-500;
-}
-@include down(md) {
-  .awards {
-    padding: 18px 16px 40px;
-  }
-  .awards-hero {
-    flex-direction: column;
-    text-align: center;
-  }
-  .awards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  }
-}
-.award-card {
-  position: relative;
-}
-.award-lock {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  opacity: 0.85;
 }
 
 /* Topic art */
@@ -748,11 +511,6 @@
 .icon-text img {
   object-fit: contain;
 }
-.playback button.autoplay img {
-  display: block;
-  margin: auto;
-  object-fit: contain;
-}
 .bots-empty {
   display: flex;
   align-items: center;
@@ -872,7 +630,7 @@
   color: $sage-600;
 }
 
-/* The first-run welcome: language and voice, over whatever page opened first. */
+/* The first visit (Welcome.tsx): language, voice and one question, over whatever page opened first. */
 .welcome {
   position: fixed;
   inset: 0;
@@ -880,106 +638,99 @@
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 24px 16px;
-  background: color-mix(in srgb, var(--paper, $neutral-50) 94%, transparent);
-  backdrop-filter: blur(6px);
+  padding: 24px 18px;
+  background: $paper;
 }
 .welcome-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(520px, 100%);
-  padding: 28px 30px 24px;
-  border-radius: 24px;
-  background: $neutral-50;
-  border: 1px solid var(--line);
-  box-shadow: 0 24px 60px -30px rgba($moss-900, 0.5);
+  width: min(560px, 100%);
+  color: $ink;
   text-align: center;
-}
-.welcome-card h1 {
-  margin: 6px 0 6px;
-  font: 800 #{$fs-4xl}/ 1.15 $font-sans;
-  letter-spacing: -1px;
-  color: $moss-900;
+
+  h1 {
+    margin: 8px 0 4px;
+    font: 900 #{$fs-5xl}/1.1 $font-sans;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    align-self: flex-start;
+    margin: 24px 0 9px;
+    font: 850 #{$fs-lg}/1.3 $font-sans;
+  }
+  .voice-packs {
+    width: 100%;
+  }
 }
 .welcome-lead {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: $fs-md;
-  line-height: 1.6;
-  color: $sage-700;
-}
-.welcome-card h2 {
-  align-self: flex-start;
-  margin: 18px 0 8px;
-  font: 700 #{$fs-xs} $font-mono;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: $moss-600;
+  line-height: 1.5;
+  color: $muted;
+  text-wrap: balance;
 }
 .welcome-languages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 9px;
   width: 100%;
+
   @include down(sm) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.welcome-voices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .welcome-language {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 16px 2px 14px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: $neutral-50;
+  min-height: 52px;
+  padding: 14px 4px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: $white;
+  color: $ink;
   font: 800 #{$fs-md} $font-sans;
-  color: $sage-900;
-  transition:
-    transform 0.12s,
-    border-color 0.12s;
-}
-@media (max-width: 360px) {
-  .welcome-language {
-    font-size: $fs-sm;
+  @include press(4px, $line);
+  @include focus-ring;
+
+  .flag-icon {
+    border-radius: 4px;
   }
-}
-.welcome-language:hover {
-  transform: translateY(-2px);
-}
-.welcome-language .flag-icon {
-  border-radius: 4px;
-  box-shadow: 0 3px 8px -3px rgba($black, 0.27);
-}
-.welcome-language.chosen {
-  border-color: var(--green);
-  background: $sage-50;
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-.welcome-voices {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  &.chosen {
+    background: $table-cream;
+    @include press(4px, $rail-ring);
+  }
 }
 .welcome-note {
   align-self: stretch;
   margin: 0 0 10px;
   font-size: $fs-sm;
-  line-height: 1.55;
-  color: $sage-600;
+  line-height: 1.5;
+  color: $muted;
   text-align: left;
 }
-.welcome-card .voice-packs {
+.welcome-starts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 18px;
   width: 100%;
-}
-.welcome-start {
-  width: 100%;
-  margin-top: 20px;
-  padding: 15px 18px;
-  font-size: $fs-base;
-}
-.welcome-skip {
-  margin-top: 10px;
-  font-size: $fs-sm;
+  padding-bottom: 12px;
+
+  /* Small enough to stand beside each other on a computer. */
+  @include up(md) {
+    .start-button {
+      --u: 0.9px;
+    }
+  }
 }
 
 /* Flags beside language names (Flag.tsx). */

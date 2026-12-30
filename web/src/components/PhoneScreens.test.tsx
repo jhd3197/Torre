@@ -46,8 +46,8 @@ test('Home on a phone has settings at the top and your last games, each opening 
   const recent = await screen.findByRole('region', { name: 'Recent games' });
   expect(document.querySelector('.phone-door[href="/games/301"] img')).toHaveAttribute('src', 'art/topics/analysis.webp');
   expect(document.querySelector('.phone-door[href="/play/bots"] img')).toHaveAttribute('src', 'art/topics/bots.webp');
-  expect(document.querySelector('.phone-door[href="/puzzles"] img')).toHaveAttribute('src', 'art/badges/tactician-color.webp');
-  expect(document.querySelector('.phone-door[href="/arena"] img')).toHaveAttribute('src', 'art/topics/middlegame.webp');
+  expect(document.querySelector('.phone-door[href="/puzzles"] img')).toHaveAttribute('src', 'art/nav/puzzles.webp');
+  expect(document.querySelector('.phone-door[href="/arena"] img')).toHaveAttribute('src', 'art/nav/arena.webp');
   expect(within(recent).getByRole('link', { name: /vs Duke-BOT/ })).toHaveAttribute('href', '/games/301');
   expect(within(recent).getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/games');
 });
@@ -115,7 +115,7 @@ test('the phone lobby opens a bot in a sheet, and Start begins the game without 
   fakeServer();
   const { location } = renderAt('/play/bots');
   expect(await screen.findByRole('heading', { name: 'Pick a bot' })).toBeInTheDocument();
-  const first = document.querySelector<HTMLButtonElement>('.phone-bot-grid button')!;
+  const first = document.querySelector<HTMLButtonElement>('.bot-cells button')!;
   fireEvent.click(first);
   const sheet = await screen.findByRole('dialog');
   fireEvent.click(within(sheet).getByRole('button', { name: 'Start game' }));
@@ -141,14 +141,22 @@ test('a review on a phone gives the tab bar\'s room to its own controls', async 
   expect(screen.getByRole('button', { name: /^Go to move 1, e4/ })).toHaveAttribute('aria-current', 'step');
 });
 
-test('signed in on a phone (no rail, so no account menu), Profile offers Sign out', async () => {
+test('signed in on a phone (no rail, so no account menu), Settings opens with your account and its way out', async () => {
   phone();
   const server = fakeServer();
-  server.on('auth/me', () => ({ name: 'Juan', email: 'juan@example.com', admin: false }));
-  renderAt('/profile');
-  expect(await screen.findByRole('link', { name: 'Sign out' })).toHaveAttribute('href', 'logout');
-  expect(screen.getByText('Signed in as juan@example.com')).toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: 'Admin' })).toBeNull();
+  server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com', admin: false }));
+  server.on('auth/leaderboard-profile', () => ({ joined: false, alias: null, tag: null, country: null, shareProgress: false }));
+  const slot = document.createElement('meta');
+  slot.name = 'activity-links';
+  document.head.append(slot);
+  try {
+    const { location } = renderAt('/settings');
+    fireEvent.click(await screen.findByRole('link', { name: /Ana.*ana@example\.com/ }));
+    await waitFor(() => expect(location().pathname).toBe('/settings/account'));
+    expect(await screen.findByRole('link', { name: 'Sign out' })).toHaveAttribute('href', 'logout');
+  } finally {
+    slot.remove();
+  }
 });
 
 test('Settings on a phone lists the sections, and each opens as a page of its own', async () => {
@@ -158,6 +166,13 @@ test('Settings on a phone lists the sections, and each opens as a page of its ow
   // The sidebar's section is left out: a phone has a tab bar.
   expect(await screen.findByRole('link', { name: /Board & pieces/ })).toHaveAttribute('href', '/settings/display');
   expect(screen.queryByRole('link', { name: /^Sidebar/ })).toBeNull();
+  // Neither does the search offer it, or keys that a phone has not got.
+  const search = screen.getByRole('searchbox', { name: 'Search settings' });
+  for (const missing of ['sidebar', 'shortcuts']) {
+    fireEvent.change(search, { target: { value: missing } });
+    expect(screen.getByRole('heading', { name: `No setting matches “${missing}”.` })).toBeInTheDocument();
+  }
+  fireEvent.change(search, { target: { value: '' } });
   fireEvent.click(screen.getByRole('link', { name: /^Sound/ }));
   await waitFor(() => expect(location().pathname).toBe('/settings/sound'));
   expect(await screen.findByRole('switch', { name: 'Mute everything' })).toBeInTheDocument();

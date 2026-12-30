@@ -11,7 +11,7 @@
   background: var(--rail-bg);
   border-top: 1.5px solid var(--rail-edge);
   // Long words touch on the narrowest phones.
-  @media (max-width: 350px) {
+  @media (max-width: 365px) {
     padding-inline: 2px;
     letter-spacing: -0.05em;
   }
@@ -36,7 +36,8 @@
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   @include focus-ring;
-  &.active {
+  // Also on the pages under it. More stands for every page that no tab has.
+  &:is(.active, .within) {
     background: var(--rail-active);
     color: var(--rail-edge);
     font-weight: 900;
@@ -45,20 +46,21 @@
     outline-color: var(--rail-active);
     outline-offset: -2px;
   }
-  &.active:focus-visible {
+  &:is(.active, .within):focus-visible {
     outline-color: var(--rail-edge);
   }
-  &:active:not(.active) {
+  &:active:not(.active, .within) {
     background: var(--rail-hover);
   }
 }
 
 .tab-icon {
-  width: 24px;
-  height: 24px;
-  background: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
+  width: 30px;
+  height: 30px;
+  background: var(--icon) center / contain no-repeat;
+}
+:is(.active, .within) > .tab-icon {
+  filter: drop-shadow(0 1px 1px rgba($event-ink, 0.5));
 }
 
 // More: what is not a tab. It comes up from the bottom, where the thumb is, over the tab bar.
@@ -84,13 +86,14 @@
     background: rgba($sage-900, 0.6);
     backdrop-filter: none;
   }
-  :is(a, button) {
-    color: inherit;
-    font-family: inherit;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    @include focus-ring;
-  }
+}
+// Weak on purpose: the page you are on is gold, and its words are dark.
+:where(#more-sheet) :is(a, button) {
+  color: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  @include focus-ring;
 }
 // The free space above the sheet closes it.
 .more-out {
@@ -144,6 +147,11 @@
     width: 40px;
     height: 40px;
     font-size: $fs-md;
+
+    &[data-face] {
+      width: 48px;
+      height: 48px;
+    }
   }
   > span:last-child {
     min-width: 0;
@@ -186,8 +194,8 @@
   overflow-wrap: anywhere;
 
   .tab-icon {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
   }
   &:active {
     background: var(--rail-hover);
@@ -195,6 +203,10 @@
   &.active {
     background: var(--rail-active);
     color: var(--rail-edge);
+  }
+  // "Mitgliedschaft" is as wide as its tile on a narrow phone.
+  &:lang(de) {
+    letter-spacing: -0.045em;
   }
 }
 .more-groups {

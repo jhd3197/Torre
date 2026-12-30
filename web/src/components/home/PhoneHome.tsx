@@ -19,15 +19,9 @@ import { Glyph } from '../Glyph';
 import { MiniBoard } from '../MiniBoard';
 import { resumeStep } from '../story/lessonResume';
 import { Mascot } from '../Reward';
+import { PawnButton } from '../StartButton';
 import { FlameIcon } from '../story/Streak';
 import { StudioSlot } from '../StudioSlot';
-
-const GEAR = (
-  <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="3" />
-    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-  </svg>
-);
 
 const greeting = (date = new Date()) => date.getHours() < 5 ? 'evening' : date.getHours() < 12 ? 'morning' : date.getHours() < 18 ? 'afternoon' : 'evening';
 
@@ -50,7 +44,7 @@ function PhoneHero({ catalog, boss, name, today }: HomeProps & { name: string | 
       <p className="phone-hero-hello">{hello}</p>
       <h1>{title}</h1>
       {detail && <p className="phone-hero-detail">{detail}</p>}
-      {to && <Link className="phone-hero-go" to={to}>{button}</Link>}
+      {to && <PawnButton to={to}>{button}</PawnButton>}
       <span className="phone-hero-rooky" aria-hidden="true"><Mascot pose={today ? 'ready' : catalog === 'failed' ? 'shrug' : catalog && !current ? 'trophy' : 'wave'} size={104} /></span>
     </section>
   );
@@ -103,7 +97,6 @@ function PhoneToday(props: HomeProps) {
     <section className="phone-today" aria-labelledby="phone-today-title">
       <div className="phone-section-head"><h2 id="phone-today-title">{t('today.label')}</h2></div>
       <div className="phone-rows">
-        <StudioSlot name="news" />
         {waiting && <span className="phone-row waiting" aria-hidden="true"><i /><span><strong /><small /></span></span>}
         {other && <Row to={other.to} art={other.art} title={other.title} detail={other.short ?? other.detail} action={tPuzzles(other.begun ? 'today.resume' : 'today.start')} />}
         {done && <Row to={puzzlePath(PUZZLE_TODAY)} art={PAGE_ART.Puzzles} title={tPuzzles('today.title')} detail={tPuzzles('today.cardDone')} done />}
@@ -164,7 +157,7 @@ export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { sa
           <FlameIcon lit={streak > 0} size={15} />{t('phone.days', { count: streak })}
         </Link>
         <StudioSlot name="inbox" />
-        <Link className="phone-icon-button" to="/settings" aria-label={t('phone.settings')}>{GEAR}</Link>
+        <Link className="phone-icon-button" to="/settings" aria-label={t('phone.settings')}><img src={PAGE_ART.Settings} alt="" width="30" height="30" /></Link>
       </header>
       <PhoneHero {...props} name={name} />
       {saved && savedBot && <PhoneResume saved={saved} bot={savedBot} />}

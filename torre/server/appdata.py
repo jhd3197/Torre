@@ -49,6 +49,15 @@ def _by_id(path):
     return index
 
 
+def _bots(path):
+    return {row['id']: row.get('bot_id') for row in jsonio.read_records(path) if row.get('id')}
+
+
+def bot_ids():
+    """{game id: the bot's id} for the saved games against bots."""
+    return jsonio.cached(DATA_DIR / 'played.jsonl', _bots)
+
+
 def _played_summary(row):
     """A game against a bot with the fields the library lists, named as the player saw the bot."""
     game = game_stats.normalize_game(row)

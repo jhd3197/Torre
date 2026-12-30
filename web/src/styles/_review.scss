@@ -517,30 +517,30 @@ $board-chrome: 290px;
   li small { font: 500 #{$fs-sm}/1.35 $font-sans; color: $sage-700; }
   &__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 }
-:is(#{$analysis}, #arena) .moves-heading {
+:is(#{$analysis}, .arena-own) .moves-heading {
   padding: 12px 16px 6px;
   font: 600 #{$fs-sm} $font-sans;
   letter-spacing: 0;
   color: $sage-600;
 }
-:is(#{$analysis}, #arena) .move-list {
+:is(#{$analysis}, .arena-own) .move-list {
   padding: 0 10px 8px;
 }
 /* Moves: White's in a light box, Black's in a dark one, the current move ringed in green. */
-:is(#{$analysis}, #arena) .move-row {
+:is(#{$analysis}, .arena-own) .move-row {
   grid-template-columns: 34px 1fr 1fr;
   gap: 6px;
   min-height: 0;
   padding: 3px 4px;
   background: none;
 }
-:is(#{$analysis}, #arena) .move-row:nth-child(odd) {
+:is(#{$analysis}, .arena-own) .move-row:nth-child(odd) {
   background: none;
 }
-:is(#{$analysis}, #arena) .move-number {
+:is(#{$analysis}, .arena-own) .move-number {
   font-size: $fs-sm;
 }
-:is(#{$analysis}, #arena) .move-row button {
+:is(#{$analysis}, .arena-own) .move-row button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -549,27 +549,27 @@ $board-chrome: 290px;
   padding: 6px 10px;
   border-radius: 7px;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(2) {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(2) {
   background: $white;
   border: 1px solid $neutral-200;
   color: $neutral-950;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(3) {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(3) {
   background: $neutral-900;
   border: 1px solid $neutral-900;
   color: $neutral-50;
 }
-:is(#{$analysis}, #arena) .move-row > button:hover {
+:is(#{$analysis}, .arena-own) .move-row > button:hover {
   border-color: $green-500;
 }
-:is(#{$analysis}, #arena) .move-row button.current {
+:is(#{$analysis}, .arena-own) .move-row button.current {
   box-shadow: 0 0 0 2px $green-500;
   border-color: $green-500;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(2).current {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(2).current {
   background: $sage-100;
 }
-:is(#{$analysis}, #arena) .move-row button .move-grade {
+:is(#{$analysis}, .arena-own) .move-row button .move-grade {
   width: 18px;
   height: 18px;
 } .move-row button .move-grade {
@@ -684,21 +684,16 @@ $board-chrome: 290px;
   min-height: 48px;
 }
 
-/* Play/pause: a light button, so the green icon does not sit on green. */
+/* Play/pause: a light button. */
 .playback button.autoplay {
   background: $sage-100;
+  color: $forest;
   border: 1px solid $sage-200;
   border-radius: 8px;
 }
 .playback button.autoplay:hover:not(:disabled) {
   background: $sage-200;
 }
-
-/* Saved games, now their own page at /games. */
-.library-section {
-  margin-top: 8px;
-}
-
 /* Below a desktop window the review stacks: board, then the panel at its natural height. */
 @include down(md) {
   #{$analysis} {
@@ -739,9 +734,7 @@ $board-chrome: 290px;
 .more-menu {
   position: relative;
 }
-.more-button span {
-  font-size: $fs-xs;
-  letter-spacing: 1px;
+.more-button {
   color: $moss-800;
 }
 .more-items {
@@ -828,7 +821,7 @@ $replay: 'body[data-mode="replay"]';
   .player-avatar.light-piece {
     background: $sage-200;
   }
-  .player-avatar img {
+  .player-avatar:not(.portrait) img {
     width: 32px;
     height: 32px;
   }
@@ -1144,7 +1137,7 @@ $replay: 'body[data-mode="replay"]';
       small { font-size: $fs-xs; }
     }
   }
-  .player-avatar, .player-avatar img {
+  .player-avatar, .player-avatar:not(.portrait) img {
     width: 26px;
     height: 26px;
   }

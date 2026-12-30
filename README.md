@@ -255,15 +255,16 @@ every check and builds the interface before packaging.
   | Address | Screen |
   | --- | --- |
   | `/` | Home |
-  | `/play`, `/play/bots` | your game against Stockfish; choosing a bot |
+  | `/play` | your game against Stockfish |
+  | `/play/bots` | choosing a bot; `?bot=toby-bright` opens one card, `?list=countries` and `?list=collections` the other lists |
   | `/play/960`, `/play/960?seed=3` | Chess960 with a shuffled or chosen start |
-  | `/games/<id>/<move>` | a saved game, at a move (`/games` opens the latest) |
-  | `/train` | drills from your mistakes |
+  | `/games` | your games as a diary, newest first; `/import` brings games in |
+  | `/games/<id>/<move>` | a saved game, at a move |
+  | `/train` | five of your mistakes to fix; `/train?skill=hanging-piece` takes one weakness |
   | `/puzzles/<theme>/<id>` | rated puzzles by theme (`mixed`, `missed`); `/puzzles` is the overview |
-  | `/coach` | saved practice plan, task progress, and daily XP |
-  | `/coach/progress/<section>` | overview, openings, learn, blunders |
-  | `/coach/learn` | links to the app's learning centers |
-  | `/insights/<section>` | legacy direct access to the same stats |
+  | `/minigames/<game>/<level>` | a mini-game; `/minigames/mix` and `/minigames/today` start a mix, `/minigames` shows all games |
+  | `/coach` | the weakness you work on now and the steps that fix it |
+  | `/insights` | what your games say; `/coach/progress` leads here too |
 
 </details>
 
@@ -285,6 +286,25 @@ every check and builds the interface before packaging.
   on the next turn and only one legal move avoided it, try that decision again.
   An incorrect answer shows how the opponent can give mate. Surviving this
   turn can still leave you in a losing position.
+
+</details>
+
+<details>
+<summary><strong>Play the mini-games or add one of your own</strong></summary>
+
+- **Seven games** take a few seconds a board: race a rook to the flag, hop there with a
+  knight, take something with every move, find the only way out of check, spot the free
+  piece, queen a pawn, or find a square by its name. Every board is made at random, and
+  every board can be solved.
+- **The mix** plays one game after another, faster and harder until your third mistake.
+  Today's mix is the same for everybody and changes at midnight UTC. Each game also has
+  ten levels of five boards.
+- **XP:** a level that is passed or a mix with five solved boards gives 10 XP, three times
+  a day. Your bests and stars are saved in `data/minigames.json`.
+- **A new game** is one `defineGame` in `web/src/lib/minigames/games/`: `make` builds a
+  board for a level, `act` judges a move and `answer` solves the board. List it in
+  `web/src/lib/minigames/index.ts` and put its words into `minigames.json` of every
+  language. `games.test.ts` then plays hundreds of its boards.
 
 </details>
 
@@ -317,14 +337,19 @@ every check and builds the interface before packaging.
 <details>
 <summary><strong>Analyze your library and train on your mistakes</strong></summary>
 
-- **Analyze all:** Home, Insights and Train show how many archived games are not
+- **Analyze all:** Coach, Insights and Train say how many archived games are not
   analyzed yet (or use older scoring) and run `torre/analysis/analyze.py` on them in the
-  background, with progress and a Stop button. Insights refresh when it finishes.
+  background, with progress and a Stop button. The page goes on when it finishes.
+- **Coach** picks one weakness from your games, or you choose another, and shows the moments
+  on a board. Steps lead through fixing it: your own slips, a lesson, a game that Rooky
+  watches, then games on your own. Your last twelve games, in two halves, show whether it
+  gets better.
 - **Train:** every mistake and blunder from your analyzed games becomes a drill:
   the position before your move, to answer with a better one. The engine's move or
-  any move it judges no worse than an inaccuracy counts as solved. Reviews are
-  scheduled with FSRS (the open algorithm Anki uses): missed positions return within
-  minutes, solved ones after growing intervals. Ten new positions are added a day.
+  any move it judges no worse than an inaccuracy counts as solved. They come in rows of
+  five, and one that you miss is asked again at the end of the row. After that, FSRS (the
+  open algorithm Anki uses) brings each position back after growing intervals. Ten new
+  positions are added a day, and you can always ask for five more.
   Progress is saved in `drills.json` beside your analysis.
 
 </details>
@@ -365,9 +390,10 @@ every check and builds the interface before packaging.
 - **Import PGN:** paste game notation, including games with a custom starting FEN.
 - Use **left/right arrows** to navigate, **F** to flip the board, and **FEN** to
   copy the current position.
-- **Insights:** Overview includes progress, results, phase analysis, and
-  opponent/color breakdowns; Openings, Learn, and Blunders retain the existing
-  analysis. Replay links open games on Studio's board.
+- **Insights:** where your games go wrong (opening, middlegame or endgame), how your
+  accuracy moves, which kind of mistake turns up in the most games, and your results by
+  color and opening. Each picture leads to one thing to do. Games against bots count, and
+  five analyzed games are enough. At the foot, your moves are sorted by grade.
 
 </details>
 

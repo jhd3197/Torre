@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion, motionReduced } from '../../lib/settings';
 import { cabin, layer, playView, playViews, scenery, shades, useRoom, type PlayView, type Room, type Traveller } from './views';
 import { CursorRook } from '../CursorRook';
+import { Glyph } from '../Glyph';
 import type { mountVista } from './vista';
 import '../../styles/_play-views.scss';
 import '../../styles/_table.scss';
@@ -222,15 +223,7 @@ function RoomControls({ immersive, room: fixed, trainAvailable }: RoomProps) {
             aria-pressed={closed}
             onClick={() => shades.set(closed ? 'up' : 'down')}
           >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path
-                d="M2 3h16M4 6h12M4 9h12M4 12h12M10 13v4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-              />
-            </svg>
+            <Glyph name="shade" size={20} />
           </button>
         )}
         {!reduced && (
@@ -240,9 +233,7 @@ function RoomControls({ immersive, room: fixed, trainAvailable }: RoomProps) {
             title={t(paused ? 'view.resume' : 'view.pause')}
             onClick={() => scenery.set(paused ? 'play' : 'pause')}
           >
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d={paused ? 'M4 2L14 8 4 14Z' : 'M4 2h3v12H4zM10 2h3v12h-3z'} />
-            </svg>
+            <Glyph name={paused ? 'play' : 'pause'} size={20} />
           </button>
         )}
       </div>

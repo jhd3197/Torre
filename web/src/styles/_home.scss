@@ -133,11 +133,6 @@
     .home-hero-sub {
       color: $sage-600;
     }
-    .home-start-btn {
-      --unit-dark: #{$forest};
-      background: var(--green);
-      color: var(--cream);
-    }
   }
   &.loading h1 {
     opacity: 0.55;
@@ -170,21 +165,9 @@
 .home-hero .today-bars {
   margin: -8px 0 28px;
 }
-.home-start-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 240px;
-  min-height: 58px;
-  padding: 14px 34px;
-  border-radius: 14px;
-  background: $sunlight;
-  color: $pine-deep;
-  font: 850 #{$fs-xl} $font-sans;
-  text-decoration: none;
-  &:hover {
-    background: $wheat-100;
-  }
+.home-hero .start-button {
+  --u: 0.95px;
+  min-width: 250px;
 }
 
 // The picture side: the chapter's clay scene, and the piece on its board in front.
@@ -692,7 +675,7 @@
     width: 168px;
     margin: 0;
   }
-  .home-start-btn {
+  .home-hero .start-button {
     width: 100%;
   }
   .home-deco-cloud,

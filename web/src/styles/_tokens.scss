@@ -23,10 +23,13 @@ $pine-leaf: #167648;
 $sage-light: #bce89c;
 $sage-shade: #70b36d;
 $ivory: #fffcf4;
+$ivory-edge: #dccda6; // the lower edge of an ivory card that lies on a picture
 $rail-bg: #144b37;
 $rail-edge: #0f362b;
 $rail-hover: #21674b;
 $sunlight: #ffcf61;
+$sunlight-shade: #c8851b; // the lower edge of a yellow key
+$stage-sky: #a9dbe6; // behind the clay towns
 $rail-active: $sunlight;
 $rail-ring: #f1ab2a;
 $rail-label: #f9f6e6;
@@ -87,6 +90,8 @@ $wheat-600: #8a6d30;
 $wheat-700: #79632c;
 $gold-300: #f5c64a;
 $gold-400: #d29a20;
+// The ring around what the keyboard is on: clear on cream and on the green menu.
+$focus-gold: #bd7c10;
 $gold-500: #b28a2a;
 $gold-600: #86651a;
 $peach-200: #f0d3b1;
@@ -141,7 +146,7 @@ $lobby-tile: #f1f5ea;
 $lobby-track: #efede3;
 $lobby-pill: #e6eedb;
 $lobby-ink: #1e3d2c;
-$lobby-muted: #6b766b;
+$lobby-muted: #667166; // 4.8:1 on paper
 $lobby-green: #5e9356;
 $lobby-selected: #eef5e6;
 $lobby-selected-line: #c9dcba;
@@ -203,6 +208,47 @@ $table-dark: #8b411f;
 $table-selected: #69bc9c;
 $cabin-blue: #142c42;
 $cabin-water: #35b4b5;
+
+// The seven places of Story (_story-map.scss): the sky, the hills behind, the ground the path runs over,
+// the road and its edge, the earth under the island, and the boards of its sign.
+$places: (
+  "basics": (sky: #cfeaf0, far: #9ccb9c, near: #a9cd78, ground: #c6df96, road: #f5e4b8, edge: #cfb377, earth: #8d6137, deep: #6b4527, board: #8b5a2f, rim: #633d1d),
+  "checkmates": (sky: #c5d9d8, far: #6f9b90, near: #7fa67d, ground: #a6c48f, road: #e2d6b1, edge: #a99868, earth: #5f4a38, deep: #46352a, board: #5b4636, rim: #3c2d23),
+  "openings": (sky: #fde8c4, far: #eab36b, near: #d9b85f, ground: #efd888, road: #fbefcf, edge: #cfa655, earth: #96602f, deep: #704521, board: #9a5a2a, rim: #6d3b18),
+  "tactics": (sky: #fde2ca, far: #df9470, near: #e8a87c, ground: #f5cda3, road: #fdebd3, edge: #d2915f, earth: #a9532f, deep: #7f3a20, board: #8a4a28, rim: #5f2f17),
+  "strategy": (sky: #f8e0e6, far: #b3cba6, near: #a9c98c, ground: #cde0ae, road: #f3ead4, edge: #bfae82, earth: #7a5a3f, deep: #5b412d, board: #a2392f, rim: #702219),
+  "endgames": (sky: #c9dff1, far: #9dbbd8, near: #cfe0ee, ground: #eaf2f8, road: #cbd9e8, edge: #9fb6cf, earth: #7f93ab, deep: #5f7389, board: #7a5236, rim: #523420),
+  "history": (sky: #fbecce, far: #cfc08d, near: #b9c17f, ground: #dcdca9, road: #f7eed8, edge: #bda977, earth: #8f7a52, deep: #6b5a3b, board: #d9cfb5, rim: #a3967a),
+);
+
+// The sky over the ranking's podium.
+$ranking-sky: #cdebea;
+
+// The mini-games (_minigames.scss): the playground with its lawn, the ground of a running game by the game's tone,
+// and the board made of ice.
+$playground: (sky: #cdebea, haze: #f6f6df, far: #c3e0a0, lawn: #a9d283, path: #eedcb0, kerb: #d3bb84, dusk: #17454a, night: #23604c);
+$game-tones: (
+  "mint": (sky: #cff0de, ground: #a0d9b6, shade: #6fb48b),
+  "sun": (sky: #ffebb8, ground: #f7d17a, shade: #d2a647),
+  "lime": (sky: #e7f4ba, ground: #c0dd7f, shade: #93b454),
+  "peach": (sky: #ffe2d2, ground: #f5bb99, shade: #cf8d67),
+  "sky": (sky: #d8eef9, ground: #a3cee6, shade: #6d9fbb),
+  "sand": (sky: #f7eed6, ground: #e2cb9d, shade: #b69e6d),
+);
+// The Arena's theatre (_arena-show.scss): the dark room behind the players, its wooden stage, the light on it, the
+// console in front with its lines, and the papers its posters are printed on.
+$theatre: (room: #4b1217, deep: #21080b, boards: #b9824e, seam: #96643a, lip: #6b3f20, lip-shade: #3d2110, light: #ffe6b0, gold: #e2a63c, refuse: #b3261e);
+$posters: (
+  "forest": (paper: #17523b, shade: #0f3d2b, ink: #fff4d6),
+  "wine": (paper: #8c2430, shade: #6b1721, ink: #fff0d9),
+  "amber": (paper: #f3bd55, shade: #d99c33, ink: #3a2207),
+  "night": (paper: #1f3b57, shade: #142a40, ink: #f4ecd4),
+  "cream": (paper: #f8ebcb, shade: #e6d2a3, ink: #3a2a12),
+);
+
+$ice-light: #eaf6fb;
+$ice-dark: #a9d3e6;
+$ice-edge: #6f9fb8;
 
 // The board everywhere: torre.sh draws its diagrams, emails and shared pictures in the same two colors (gateway/board.py).
 $board-forest-light: #f5ecd7;

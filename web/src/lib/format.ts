@@ -3,8 +3,6 @@ import type { EngineLine } from '../types';
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
-export const displayDate = (value?: string | null) => value && !value.startsWith('1970') ? value.replaceAll('.', ' / ') : i18n.t('common:date.undated');
-
 export const formatNumber = (value: number | null | undefined) =>
   Number.isFinite(value) ? new Intl.NumberFormat(i18n.language || 'en').format(value as number) : '–';
 

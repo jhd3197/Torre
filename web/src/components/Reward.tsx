@@ -18,7 +18,8 @@ export type MascotPose =
   | 'rival';
 
 export function Mascot({ pose, size = 120, className = '' }: { pose: MascotPose; size?: number; className?: string }) {
-  return <img className={`mascot ${className}`.trim()} src={`art/mascot/${pose}.webp`} alt="" width={size} height={size} />;
+  // Small, he is drawn without the strokes around him: at that size they are only noise.
+  return <img className={`mascot ${className}`.trim()} src={`art/mascot/${size <= 76 ? 'small/' : ''}${pose}.webp`} alt="" width={size} height={size} />;
 }
 
 export function Star({ size, earned = true }: { size: number; earned?: boolean }) {
@@ -34,5 +35,3 @@ export function Stars({ count, size = 20, animate = false, label }: { count: num
     </span>
   );
 }
-
-export const brandIcon = (name: 'hint' | 'resign') => `art/icons/${name}.png`;

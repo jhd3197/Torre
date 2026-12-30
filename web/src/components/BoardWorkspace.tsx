@@ -449,7 +449,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
                 {autoplay && (
                   <button type="button" id="autoplay" className="phone-play" aria-label={playing ? t('playback.pause') : t('playback.autoplay')} disabled={!moves.length}
                     onClick={() => { if (!playing && cursor >= moves.length) onGo(0); setPlaying(!playing); }}>
-                    <img src={`art/ui3d/${playing ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" />
+                    <Glyph name={playing ? 'pause' : 'play'} size={22} />
                     <span>{moveProgress(initialFen, cursor, moves.length)}</span>
                   </button>
                 )}

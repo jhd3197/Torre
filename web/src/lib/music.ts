@@ -35,6 +35,8 @@ const speakers = new Set<object>(); // the voices talking right now
 let track: HTMLAudioElement | null = null;
 let synth: Synth | null = null;
 let dispose: (() => void) | undefined;
+const holders = new Set<object>(); // what plays its own music right now
+let resync: (() => void) | undefined;
 
 const level = () => musicLevel.get() / 100 * mainGain() * (speakers.size ? duckedShare() : 1);
 
@@ -49,6 +51,14 @@ export function duckMusic(speaker: object, on: boolean) {
   if (on) speakers.add(speaker);
   else speakers.delete(speaker);
   applyLevel();
+}
+
+/** No music while `owner` plays its own, such as a film. It comes back when everybody is done. */
+export function holdMusic(owner: object, on: boolean) {
+  if (holders.has(owner) === on) return;
+  if (on) holders.add(owner);
+  else holders.delete(owner);
+  resync?.();
 }
 
 function stop() {
@@ -80,7 +90,7 @@ export function initAudio(url: string | null = MUSIC_URL, { music = true } = {})
     syncEffects();
     if (!interacted) return;
     const quiet = hiddenQuiet();
-    const withMusic = !quiet && music && backgroundMusic.get() === 'on' && level() > 0;
+    const withMusic = !quiet && music && !holders.size && backgroundMusic.get() === 'on' && level() > 0;
     musicSession(withMusic);
     if (quiet) return stop();
     // Unlock before waiting for the MP3, even if only effects are enabled.
@@ -104,6 +114,7 @@ export function initAudio(url: string | null = MUSIC_URL, { music = true } = {})
       synth?.start();
     }
   };
+  resync = sync;
   // The board can consume a gesture. Capture it first, and retry on finger lift
   // and after interruptions, even when music is switched off.
   const wake = () => { interacted = true; sync(); };
@@ -124,6 +135,7 @@ export function initAudio(url: string | null = MUSIC_URL, { music = true } = {})
     musicSession(false);
     if (track) track.onerror = null;
     track = null;
+    resync = undefined;
     dispose = undefined;
   };
   return dispose;

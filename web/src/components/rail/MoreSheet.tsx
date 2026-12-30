@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { forgetAnswers } from '../../lib/lastAnswer';
 import { PHONE_TABS, type NavItem, type NavSection } from '../../lib/nav';
-import { initials, type HostedAccount } from '../../hooks/useHostedAccount';
+import { type HostedAccount } from '../../hooks/useHostedAccount';
 import { Dialog } from '../Dialog';
+import { Glyph } from '../Glyph';
+import { PlayerFace } from '../PlayerFace';
+import { StudioSlot } from '../StudioSlot';
 import { EntryLink, iconStyle, useEntryWords } from './entries';
 
 export function MoreSheet({ open, onClose, onHelp, menu, item: here, name, account, documentLinks }: {
@@ -22,10 +25,11 @@ export function MoreSheet({ open, onClose, onHelp, menu, item: here, name, accou
       <div className="more-sheet">
         <div className="more-head">
           <Link className="more-player" to="/profile" reloadDocument={documentLinks} onClick={onClose}>
-            <span className="rail-avatar" aria-hidden="true">{initials(name)}</span>
+            <PlayerFace name={name} />
             <span><b>{name}</b><small>{t('rail.profile')}</small></span>
           </Link>
-          <button type="button" className="icon-button" aria-label={t('rail.closeMenu')} onClick={onClose}>×</button>
+          <StudioSlot name="inbox" />
+          <button type="button" className="icon-button" aria-label={t('rail.closeMenu')} onClick={onClose}><Glyph name="cross" size={22} /></button>
         </div>
         <nav aria-label={t('rail.sections')}>
           {doors.length > 0 && <div className="more-doors">{doors.map(section => (

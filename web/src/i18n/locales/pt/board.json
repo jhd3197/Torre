@@ -324,15 +324,12 @@
   "clear": "Limpar"
  },
  "analysis": {
-  "queue_one": "{{count}} partida pendente",
-  "queue_other": "{{count}} partidas pendentes",
-  "batch_one": "Analisar 1 partida",
-  "batch_other": "Analisar as próximas {{count}}",
-  "hosted": "O servidor reaproveita as análises salvas. Comece o próximo lote quando quiser.",
+  "batch_one": "Analisar",
+  "batch_other": "Analisar {{count}} partidas",
   "running": "Analisando suas partidas",
   "progress": "{{done}} de {{total}}",
   "versus": "contra {{opponent}}",
-  "unknown": "Desconhecido",
+  "unknown": "alguém",
   "progressLabel": "Progresso da análise",
   "stop": "Parar",
   "stopped": "Análise interrompida",
@@ -344,11 +341,9 @@
   "toAnalyze_other": "{{count}} partidas para analisar, {{outdated}} com avaliação antiga",
   "notAnalyzedYet_one": "{{count}} partida ainda sem análise",
   "notAnalyzedYet_other": "{{count}} partidas ainda sem análise",
-  "estimate": "O Stockfish analisa cada lance · cerca de {{minutes}} min · você pode continuar usando o Torre",
+  "estimate": "Cerca de {{minutes}} min. Enquanto isso, você pode continuar jogando.",
   "all": "Analisar todas",
-  "mining": "Transformando seus erros em problemas",
-  "mined_one": "{{count}} problema das suas partidas até agora",
-  "mined_other": "{{count}} problemas das suas partidas até agora"
+  "mining": "Transformando seus erros em problemas"
  },
  "coachRook": {
   "reviewing": "Olhando para trás? Volte à posição atual para continuar jogando.",
@@ -367,9 +362,7 @@
   "name": "O nome.",
   "idea": "A ideia.",
   "lesson": "Lição: aprenda esta abertura",
-  "famousGame": "Partida famosa: {{label}}",
-  "library": "Biblioteca de aberturas",
-  "libraryIntro": "De onde vêm os nomes e o que cada abertura tenta fazer."
+  "famousGame": "Partida famosa: {{label}}"
  },
  "stars_one": "{{count}} de 3 estrelas",
  "stars_other": "{{count}} de 3 estrelas",
