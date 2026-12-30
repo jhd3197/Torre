@@ -72,7 +72,7 @@ Paste this game into **Import**. In the replay, select **6...Bxd1**. Turn off th
 
 </details>
 
-<sub>Screenshots from a local Torre development build with fictional players, a simulated data service and Stockfish 19 analysis.</sub>
+<sub>Screenshots from a local Torre development build with fictional players and Stockfish 18 analysis.</sub>
 
 ## Screenshots
 
