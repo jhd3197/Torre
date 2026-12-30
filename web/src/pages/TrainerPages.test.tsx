@@ -136,7 +136,8 @@ test('the coach names the mistake the way the page writes moves', async () => {
   await reveal();
   fireEvent.click(await screen.findByRole('button', { name: 'Why was Qb3 a mistake?' }, SLOW));
   expect(await screen.findByText('Qb3 leaves a knight on e4.', {}, SLOW)).toBeInTheDocument();
-  expect(server.calls.filter(c => c.path === 'api/explain').at(-1)?.body).toEqual({ fen: 'x', move: 'Qb3' });
+  // The page may look for a saved answer again at any time. The question itself goes out once.
+  expect(server.calls.filter(c => c.path === 'api/explain' && !(c.body as { cachedOnly?: boolean }).cachedOnly).map(c => c.body)).toEqual([{ fen: 'x', move: 'Qb3' }]);
   resetAiStatus();
 });
 
