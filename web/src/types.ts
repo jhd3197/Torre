@@ -455,6 +455,8 @@ export interface Lesson extends LessonInfo {
   rules?: LessonRule[];
   /** Per-step result ledger, keyed by step id (stars and XP are derived from these). */
   stepResults?: Record<string, StepResult>;
+  /** XP for the first completion of a scored step. */
+  xpPerStep?: number;
   /** 0–3 stars for the lesson, derived server-side from the step ledger. */
   stars?: number;
   /** Set when the coach built this lesson (coach_lessons.py): from a game, or a day's session on a skill. */

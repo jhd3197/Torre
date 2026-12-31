@@ -18,6 +18,7 @@ import { storyLessonPath } from '../../components/story/lessonResume';
 import type { Lesson } from '../../types';
 import type { Cinema } from './cinema';
 import { LessonFooter } from './LessonChrome';
+import { recoveredXp } from './receipt';
 import { useCatalog } from './useCatalog';
 import { useToast } from '../../state/AppData';
 
@@ -25,7 +26,7 @@ import { useToast } from '../../state/AppData';
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 /** The finish screen: stars, what the run cost and earned, and the road to the next lesson. */
-export function Finished({ lesson, cinema, xp, startedAt, climb }: { lesson: Lesson; cinema: Cinema; xp: number; startedAt: number | null; climb?: ReactNode }) {
+export function Finished({ lesson, cinema, xp: confirmed, startedAt, climb, waiting = [] }: { lesson: Lesson; cinema: Cinema; xp: number; startedAt: number | null; climb?: ReactNode; waiting?: string[] }) {
   const { t } = useTranslation('lessons');
   const { catalog } = useCatalog();
   const [result, setResult] = useState<Lesson | null>(null);
@@ -56,6 +57,7 @@ export function Finished({ lesson, cinema, xp, startedAt, climb }: { lesson: Les
     return () => { live = false; };
   }, [lesson.slug]);
 
+  const xp = confirmed + recoveredXp(waiting, result);
   const stars = typeof result?.stars === 'number' ? result.stars : null;
   const scored = lesson.steps.filter(step => step.scored);
   const hints = scored.reduce((sum, step) => {

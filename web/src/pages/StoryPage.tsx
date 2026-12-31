@@ -192,7 +192,7 @@ export function LessonFocusGate() {
   const focused = storyLessonFocus(slug);
 
   // Another lesson (or the library list) opens: the story run is over.
-  useEffect(() => { if (slug && !focused) leaveStoryLesson(); }, [slug, focused]);
+  useEffect(() => { if (!focused) leaveStoryLesson(); }, [focused]);
 
   if (!focused) return <LessonsPage />;
   // The lesson draws its own header (exit, step bars); the gate adds the exit modal around it.

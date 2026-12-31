@@ -448,6 +448,7 @@ def lesson(req):
         ledger = story.load(appdata.DATA_DIR / 'story.json')
     return {**found, 'step': lessons.position(found, progress), 'completed': progress.get('completed'),
             'skipped': bool(progress.get('skipped')), 'stepResults': story.step_results(found, ledger),
+            'xpPerStep': story.XP_PER_STEP,
             'stars': story.stars(found, ledger, None if progress.get('skipped') else progress.get('completed'))}
 
 

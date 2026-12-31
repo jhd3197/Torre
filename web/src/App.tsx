@@ -177,8 +177,9 @@ export function App() {
   return (
     <AppDataProvider>
       <PromotionProvider>
-        <RouterProvider router={router} />
-        <FirstRun go={to => void router.navigate(to)} />
+        <FirstRun go={to => void router.navigate(to)}>
+          <RouterProvider router={router} />
+        </FirstRun>
         <Captions />
       </PromotionProvider>
     </AppDataProvider>
