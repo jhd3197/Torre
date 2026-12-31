@@ -558,7 +558,8 @@ export function PlayPage() {
         onGo={ply => setCursor(Math.max(0, Math.min(total, ply)))} flipped={flipped} onFlip={() => setFlipped(!flipped)}
         players={{ white: info('white'), black: info('black') }} you={game.playerColor} movable={result ? false : game.playerColor} onMove={move} busy={busy} hidePieces={blindfold}
         busyText={busy && game.coached && turn === game.playerColor ? t(brief ? 'coach.lookingShort' : 'coach.looking') : t(brief ? 'game.thinkingShort' : 'game.thinking', { name: botName })} onBoard={onBoard}
-        coachMarks={held ? { annotations: [held.uci, held.judged.uci[1]].flatMap((uci, i) => (uci ? [{ from: uci.slice(0, 2), to: uci.slice(2, 4), threat: i > 0 }] : [])) } : game.coached ? coach.marks : undefined} resultText={game.resigned ? t('game.resigned', { result: game.result }) : undefined}
+        coachMarks={held ? { annotations: [held.uci, held.judged.uci[1]].flatMap((uci, i) => (uci ? [{ from: uci.slice(0, 2), to: uci.slice(2, 4), threat: i > 0 }] : [])) } : game.coached ? coach.marks : undefined} resultText={game.resigned ? t('result.resigned') : result && live?.termination
+          ? t(`arena:endings.${live.termination.replace(/ /g, '_')}`, { defaultValue: live.termination }) : undefined}
         tableMenu={atTable ? { name: botName,
           strength: game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? undefined : t('game.botLevel', { level: game.level }),
           onClose: () => setConfirmResign(false), settings: <>
