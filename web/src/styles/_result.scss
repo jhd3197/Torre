@@ -131,6 +131,7 @@
   small { color: $sage-600; font-size: $fs-sm; }
 }
 
+.result-body > .recap-invitation { order: -2; }
 .recap-invitation {
   flex: none;
   box-sizing: border-box;
@@ -183,15 +184,24 @@
 }
 .shell main .workspace[data-mode="play"].phone-workspace {
   .phone-talk:has(.phone-game-end) { order: 0; height: auto; overflow: visible; }
-  // A tour win can also have a ranking and a travel ticket above the board.
+  // Reserve space for the dock, player rows and variable-height result before sizing the board.
   @media (orientation: portrait) {
-    &:has(.phone-game-end .recap-invitation) {
-      --result-rows: 277px;
-      &:has(.phone-game-end > :nth-child(3)) { --result-rows: 357px; }
-      &:has(.phone-game-end > :nth-child(4)) { --result-rows: 415px; }
-      &:has(.recap-invitation button) { --invite-actions: 56px; }
-      .phone-board:has(.flat-table) {
-        max-width: max(190px, var(--app-vh) - var(--result-rows) - var(--invite-actions, 0px) - env(safe-area-inset-bottom));
+    &:has(.phone-game-end .recap-invitation):has(.phone-board .flat-table) {
+      height: var(--app-vh, 100dvh);
+      > * { flex-shrink: 0; }
+      .phone-board {
+        flex: 1 0 180px;
+        container-type: size;
+        min-height: 0;
+        width: 100%;
+        max-width: none;
+        display: grid;
+        place-items: center;
+        grid-template-columns: minmax(0, 1fr);
+        .flat-table { display: block; width: min(100cqw, 100cqh); }
+      }
+      @media (max-height: 700px) {
+        .phone-moves { display: none; }
       }
     }
   }
