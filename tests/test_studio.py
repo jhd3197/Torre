@@ -57,6 +57,24 @@ class ChessStudioTests(unittest.TestCase):
         self.assertEqual(state(board)['result'], '0-1')
         self.assertEqual(state(board)['termination'], 'checkmate')
 
+    def test_repetition_claim_explains_the_intended_move_without_playing_it(self):
+        cycle = ['g1f3', 'g8f6', 'f3g1', 'f6g8']
+        board = position({'moves': cycle + cycle[:3]})
+        original = board.fen(), board.move_stack.copy()
+        result = state(board)
+        self.assertEqual((result['termination'], result['drawMove']), ('threefold repetition', 'Ng8'))
+        self.assertEqual((board.fen(), board.move_stack), original)
+        board.push_uci('f6g8')
+        self.assertNotIn('drawMove', state(board))
+
+    def test_fifty_move_claim_only_names_a_move_if_it_is_still_needed(self):
+        board = chess.Board('7k/8/8/8/8/8/3R4/3K4 w - - 99 51')
+        result = state(board)
+        self.assertEqual(result['termination'], 'fifty moves')
+        board.push_san(result['drawMove'])
+        self.assertTrue(board.is_fifty_moves())
+        self.assertNotIn('drawMove', state(board))
+
     def test_repetition_history_preserved(self):
         board = position({'moves': ['g1f3', 'g8f6', 'f3g1', 'f6g8'] * 2})
         self.assertEqual(state(board)['termination'], 'threefold repetition')

@@ -137,13 +137,15 @@ export function PhaseTable({ phases, other, ratings, starts, onGo }: {
 }
 
 /** Why a game was drawn, for players who think the bot cheated them out of a win. */
-export function DrawRule({ termination, onNavigate }: { termination: string; onNavigate?: () => void }) {
+export function DrawRule({ termination, move, onNavigate }: { termination: string; move?: string; onNavigate?: () => void }) {
   const { t } = useTranslation('play');
   const key = termination.replace(/ (\w)/g, (_, c: string) => c.toUpperCase());
   const known = ['stalemate', 'insufficientMaterial', 'threefoldRepetition', 'fivefoldRepetition', 'fiftyMoves', 'seventyfiveMoves'];
   if (!known.includes(key)) return null;
+  const rule = move && key === 'threefoldRepetition' ? 'repetitionClaim'
+    : move && key === 'fiftyMoves' ? 'fiftyClaim' : key;
   return (
-    <p className="result-rule">{t(`drawRule.${key}`)}{' '}
+    <p className="result-rule">{t(`drawRule.${rule}`, { move })}{' '}
       <Link className="text-button" to={lessonPath(key === 'stalemate' ? 'stalemate' : 'draws')} onClick={onNavigate}>{t('drawRule.lesson')}</Link>
     </p>
   );

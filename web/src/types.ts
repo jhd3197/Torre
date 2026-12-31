@@ -17,6 +17,8 @@ export interface BoardState {
   check: string | null;
   result: string | null;
   termination: string | null;
+  /** Intended move for a draw claimed before the final repetition or quiet move. */
+  drawMove?: string;
   plans: Record<string, string[]>;
   control: Record<string, SquareControl>;
 }

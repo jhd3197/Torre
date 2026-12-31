@@ -448,7 +448,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
     );
     return (
       <section className="workspace phone-workspace" data-review={review || undefined} data-tab={phoneTab} data-mode={mode} data-dark={mode === 'play' && night || undefined} aria-label={t('workspace.label')}>
-        {!table && <PhoneHead {...phoneHead!} title={mode === 'play' ? resultText ?? status : phoneHead!.title} onFlip={onFlip} />}
+        {!table && <PhoneHead {...phoneHead!} title={phoneHead!.title ?? resultText ?? status} onFlip={onFlip} />}
         {loading ?? <>
           {summary && (
             <Segments className="bots-segments phone-tabs" role="group" aria-label={t('panel.label')}>
@@ -481,7 +481,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
               {mode === 'play' && stepButton('next', cursor + 1, cursor === moves.length)}
             </div>}
             {mode === 'play' && phoneSay}
-            {!table && <span className="sr-only" id="board-status" role="status">{status}</span>}
+            {!table && !(mode === 'play' && resultText) && <span className="sr-only" id="board-status" role="status">{status}</span>}
             {mode === 'replay' ? (
               <div className="phone-dock phone-playback">
                 {stepButton('first', 0, cursor === 0)}

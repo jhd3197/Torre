@@ -570,7 +570,8 @@ export function PlayPage() {
         </> } : undefined}
         showEmptyRook={!phoneJourney && atTable && !bot?.coach && !(traveller && game.coached)}
         tableScene={atTable ? scene : null} journeyTable={phoneJourney}
-        phoneHead={{ title: botName, back: '/play/bots', tools: livePlay && <ViewPicker compact /> }}
+        phoneHead={{ title: game.resigned ? t('games:game.youVs', { name: botName }) : undefined,
+          back: '/play/bots', tools: livePlay && <ViewPicker compact /> }}
         phoneTalk={result ? card : game.coached ? helper && inBar ? helper : undefined : botLine && atLive ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
           <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
@@ -690,7 +691,7 @@ function ResultDialog({ open, beside, compact, askDifficulty, onClose, game, res
             </ul>
           </div>}
           {climb}
-          {outcome === 'draw' && termination && <DrawRule termination={termination} onNavigate={onClose} />}
+          {outcome === 'draw' && termination && <DrawRule termination={termination} move={finalBoard?.drawMove ? sanText(finalBoard.drawMove) : undefined} onNavigate={onClose} />}
           <div className="result-news">
             {rival && <Rivalry id={rival} brief />}
             {unlocked && <p className="result-note rival-unlocked">{t('rivalry.unlocked', { mode: t(`rivalry.names.${unlocked}`) })}</p>}

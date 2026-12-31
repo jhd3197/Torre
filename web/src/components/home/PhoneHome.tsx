@@ -21,6 +21,7 @@ import { resumeStep } from '../story/lessonResume';
 import { Mascot } from '../Reward';
 import { PawnButton } from '../StartButton';
 import { FlameIcon } from '../story/Streak';
+import { WeeklyRace } from './WeeklyRace';
 import { StudioSlot } from '../StudioSlot';
 
 const greeting = (date = new Date()) => date.getHours() < 5 ? 'evening' : date.getHours() < 12 ? 'morning' : date.getHours() < 18 ? 'afternoon' : 'evening';
@@ -168,6 +169,7 @@ export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { fo
         <Door to="/puzzles" art={PAGE_ART.Puzzles} title={t('practice.puzzles.title')} />
         <Door to={latest.length ? gamePath(String(latest[0].id)) : '/games'} art={latest.length ? ANALYSIS_ART : PAGE_ART.Games} title={t('phone.doors.review')} />
       </nav>
+      {!saved && <WeeklyRace />}
       <PhoneToday {...props} />
       <PhoneRecent games={latest} />
     </section>

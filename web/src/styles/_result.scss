@@ -184,7 +184,8 @@
   background: var(--cream);
   &[open] { display: flex; }
 
-  // A single scroll area keeps even long sets of actions reachable on a short screen.
+  // Scroll the report between the heading and actions. On very short screens
+  // the card can still scroll if wrapped buttons leave no room for the report.
   @media (max-width: 740px), (pointer: coarse) and (max-height: 520px) and (min-aspect-ratio: 5/3) {
     width: 100%;
     height: 100dvh;
@@ -193,10 +194,10 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
     border-radius: 0;
     .result-card { overflow-y: auto; overscroll-behavior: contain; }
-    .result-body { flex: none; overflow: visible; }
+    .result-body { min-height: min(8rem, 22dvh); }
     .result-band { position: sticky; top: 0; z-index: 2; }
     .result-close { background: $ivory; color: $pine-deep; }
-    .result-actions { flex-shrink: 0; }
+    .result-actions { margin-top: 0; }
   }
 }
 // Beside the board it takes the panel's place, and the finished position stays in view.

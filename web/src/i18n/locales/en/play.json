@@ -172,7 +172,7 @@
     "resigned": "You resigned",
     "botWon": "{{name}} won this one",
     "coachWin": "That’s how it’s done! The review shows your best moves.",
-    "coachDraw": "Half a point is still a point. The review shows where a win was hiding.",
+    "coachDraw": "In the review, try a different move and see how the position changes.",
     "coachResigned": "Resigning is fine. The review shows where the game slipped away.",
     "coachLoss": "Tough one. The review shows the moment it turned.",
     "close": "Close result",
@@ -388,6 +388,8 @@
   "drawRule": {
     "stalemate": "Stalemate: the side to move had no legal move and was not in check. That is a draw, not a win.",
     "insufficientMaterial": "Not enough material: neither side has the pieces left to give checkmate.",
+    "repetitionClaim": "{{move}} would repeat the same position for a third time. Torre claims the draw automatically.",
+    "fiftyClaim": "After {{move}}, both sides would have played 50 moves without a pawn move or capture. Torre claims the draw automatically.",
     "threefoldRepetition": "The same position came up three times, so the game is a draw.",
     "fivefoldRepetition": "The same position came up five times, so the game is a draw.",
     "fiftyMoves": "Fifty moves each passed with no capture and no pawn move, so the game is a draw.",

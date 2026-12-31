@@ -223,6 +223,19 @@
   "need_one": "Mais {{count}} ponto para entrar no top {{top}}",
   "need_other": "Mais {{count}} pontos para entrar no top {{top}}"
  },
+ "race": {
+  "rank": "{{place}}º na semana",
+  "score_one": "{{score}} ponto",
+  "score_other": "{{score}} pontos",
+  "ahead_one": "{{count}} ponto à frente de {{name}}",
+  "ahead_other": "{{count}} pontos à frente de {{name}}",
+  "chase_one": "A {{count}} ponto de {{name}}",
+  "chase_other": "A {{count}} pontos de {{name}}",
+  "tie": "Empate com {{name}}",
+  "today": "+{{score}} hoje",
+  "play": "Jogar com bot",
+  "win": "+{{count}} por vitória"
+ },
  "climb": {
   "passed": "Você passou {{names}}",
   "group": "Você passou {{name}} e mais {{others}} pessoas",

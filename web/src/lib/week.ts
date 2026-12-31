@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { nextPlace, ranking, WIN, type NextPlace, type Player, type Ranked, type Standings } from '../components/ranking/standings';
 import { useHostedAccount } from '../hooks/useHostedAccount';
 import { api } from './api';
+import { startRace } from './weeklyRace';
 
 const isList = (data: unknown): data is Standings =>
   !!data && Array.isArray((data as Standings).rows) && typeof (data as Standings).joined === 'boolean';
@@ -40,7 +41,11 @@ export function useWeekBefore(under: boolean): Standings | null {
     if (!ask) return;
     let live = true;
     setBefore(null);
-    void askWeek().then(answer => { if (live) setBefore(answer); });
+    void askWeek().then(answer => {
+      if (!live) return;
+      startRace(answer);
+      setBefore(answer);
+    });
     return () => { live = false; };
   }, [ask]);
   return before;

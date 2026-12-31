@@ -144,9 +144,34 @@ def board_guidance(board):
     return {'plans': plans, 'control': control}
 
 
+def _draw_move(board, outcome):
+    """A claim may name an intended move. Keep it separate from moves actually played."""
+    if outcome is None:
+        return None
+    if outcome.termination == chess.Termination.THREEFOLD_REPETITION:
+        reached = board.is_repetition
+    elif outcome.termination == chess.Termination.FIFTY_MOVES:
+        reached = board.is_fifty_moves
+    else:
+        return None
+    if reached():
+        return None
+    for move in board.legal_moves:
+        board.push(move)
+        try:
+            found = reached()
+        finally:
+            board.pop()
+        if found:
+            return board.san(move)
+    return None
+
+
 def state(board):
     outcome = board.outcome(claim_draw=True)
+    claim = _draw_move(board, outcome)
     return {
+        **({'drawMove': claim} if claim else {}),
         **board_guidance(board),
         'fen': board.fen(), 'turn': 'white' if board.turn else 'black',
         'pieces': {chess.square_name(s): p.symbol() for s, p in board.piece_map().items()},

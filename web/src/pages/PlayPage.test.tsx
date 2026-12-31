@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { language } from '../i18n';
 import { loadPlay, savePlay } from '../lib/storage';
 import { boardAfter, botCell, engineEntry, fakeServer, renderAt, START, STOCKFISH } from '../test/harness';
 
@@ -188,6 +189,27 @@ test('resigning ends the game and shows its stars', async () => {
   expect(screen.queryByText('How did this bot feel?')).toBeNull();
 });
 
+test.each([
+  ['en', /^You vs .+/, 'You resigned', 'Rematch'],
+  ['es', /^Tú vs .+/, 'Abandonaste la partida', 'Revancha'],
+  ['pt', /^Você contra .+/, 'Você abandonou', 'Revanche'],
+  ['de', /^Du gegen .+/, 'Du hast aufgegeben', 'Revanche'],
+] as const)('a phone resignation in %s shows the matchup and a single result', async (lang, matchup, outcome, rematch) => {
+  language.set(lang);
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(max-width: 920px)' || query === '(max-width: 740px)',
+    addEventListener() {}, removeEventListener() {},
+  }));
+  serveMoves();
+  savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }],
+    playerColor: 'white', level: 4, botId: 'baron-blunder', elo: 330, result: '0-1', resigned: true });
+  renderAt('/play');
+  expect(await screen.findByRole('heading', { name: matchup })).toBeVisible();
+  expect(screen.getByText(outcome).closest('.phone-game-end')).toBeVisible();
+  expect(screen.getByRole('button', { name: rematch })).toBeVisible();
+  expect(document.getElementById('board-status')).toBeNull();
+});
+
 test('a draw gets two upright kings and one relieved coach', async () => {
   const server = serveMoves();
   server.on('api/position', () => ({ ...boardAfter(['e6b6'], []),
@@ -204,8 +226,13 @@ test('a draw gets two upright kings and one relieved coach', async () => {
 const MATED = ['f2f3', 'e7e5', 'g2g4', 'd8h4'].map((uci, i) => ({ uci, san: ['f3', 'e5', 'g4', 'Qh4#'][i] }));
 const serveMate = () => {
   const server = serveMoves();
-  server.on('api/position', () => ({ ...boardAfter(MATED.map(m => m.uci), []),
-    fen: 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3', result: '0-1', termination: 'checkmate', check: 'e1' }));
+  server.on('api/position', body => {
+    const moves = body?.moves as string[];
+    // The rematch asks for its own starting board, not the previous game's mate.
+    if (!moves.length) return boardAfter([]);
+    return { ...boardAfter(MATED.map(m => m.uci), []),
+      fen: 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3', result: '0-1', termination: 'checkmate', check: 'e1' };
+  });
   return server;
 };
 

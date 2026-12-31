@@ -172,7 +172,7 @@
   "resigned": "Você abandonou",
   "botWon": "{{name}} levou esta",
   "coachWin": "É assim que se faz! A análise mostra seus melhores lances.",
-  "coachDraw": "Meio ponto também é ponto. A análise mostra onde a vitória estava escondida.",
+  "coachDraw": "Na análise, experimente outro lance e veja como a posição muda.",
   "coachResigned": "Abandonar faz parte. A análise mostra onde a partida escapou.",
   "coachLoss": "Essa foi dura. A análise mostra o momento em que o jogo virou.",
   "close": "Fechar resultado",
@@ -388,6 +388,8 @@
  "drawRule": {
   "stalemate": "Afogamento: quem tinha a vez não tinha nenhum lance legal e não estava em xeque. É empate, não vitória.",
   "insufficientMaterial": "Material insuficiente: nenhum dos lados tem peças para dar xeque-mate.",
+  "repetitionClaim": "Com {{move}}, a posição se repetiria pela terceira vez. O Torre pede o empate automaticamente.",
+  "fiftyClaim": "Com {{move}}, cada lado chegaria a 50 lances sem capturas nem movimento de peão. O Torre pede o empate automaticamente.",
   "threefoldRepetition": "A mesma posição apareceu três vezes, então a partida terminou empatada.",
   "fivefoldRepetition": "A mesma posição apareceu cinco vezes, então a partida terminou empatada.",
   "fiftyMoves": "Foram cinquenta lances de cada lado sem captura e sem mover peão, então a partida terminou empatada.",

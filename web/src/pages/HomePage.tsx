@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ReturnPractice } from '../components/home/ReturnPractice';
 import { availableMove } from '../lib/returnMove';
+import { WeeklyRace } from '../components/home/WeeklyRace';
 import { PhoneHome } from '../components/home/PhoneHome';
 import { PieceStage, lessonPiece } from '../components/PieceStage';
 import { PawnButton } from '../components/StartButton';
@@ -324,6 +325,7 @@ export function HomePage() {
         <Decor src={HOME_ART.cloudPuff} className="home-deco-puff" />
         <Decor src={HOME_ART.balloon} className="home-deco-balloon" />
       </div>
+      {!saved && <WeeklyRace />}
       {saved && savedBot && (
         <Link className="home-resume" to="/play">
           <img src={HOME_ART.break} alt="" width="52" height="52" />

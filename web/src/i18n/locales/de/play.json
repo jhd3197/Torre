@@ -172,7 +172,7 @@
     "resigned": "Du hast aufgegeben",
     "botWon": "{{name}} hat diesmal gewonnen",
     "coachWin": "So macht man das! Die Analyse zeigt dir deine besten Züge.",
-    "coachDraw": "Auch ein halber Punkt zählt. Die Analyse zeigt dir, wo ein Sieg möglich war.",
+    "coachDraw": "Probiere in der Analyse einen anderen Zug aus und vergleiche die Stellungen.",
     "coachResigned": "Aufgeben ist in Ordnung. In der Analyse siehst du, wo dir die Partie entglitten ist.",
     "coachLoss": "Das war hart. Die Analyse zeigt dir den Wendepunkt.",
     "close": "Ergebnis schließen",
@@ -388,6 +388,8 @@
   "drawRule": {
     "stalemate": "Patt! Die Seite am Zug hatte keinen erlaubten Zug mehr, stand aber nicht im Schach. Die Partie endet remis.",
     "insufficientMaterial": "Zu wenig Material. Keine Seite hat noch genug Figuren, um mattzusetzen.",
+    "repetitionClaim": "Nach {{move}} entstünde dieselbe Stellung zum dritten Mal. Torre reklamiert automatisch Remis.",
+    "fiftyClaim": "Nach {{move}} hätten beide Seiten 50 Züge ohne Bauernzug oder Schlagzug gespielt. Torre reklamiert automatisch Remis.",
     "threefoldRepetition": "Die gleiche Stellung kam dreimal vor. Die Partie endet remis.",
     "fivefoldRepetition": "Die gleiche Stellung kam fünfmal vor. Die Partie endet remis.",
     "fiftyMoves": "Beide Seiten haben je fünfzig Züge lang nichts geschlagen und keinen Bauern gezogen. Die Partie endet remis.",
