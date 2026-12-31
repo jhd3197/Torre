@@ -50,7 +50,7 @@
     "beat": {
       "points": "Gáname y son {{count}} puntos",
       "wins": "Gáname y es una victoria más",
-      "puzzles": "Cuenta cada problema resuelto al primer intento",
+      "puzzles": "Cada problema cuenta una vez",
       "stars": "Hasta 3 estrellas en cada lección"
     },
     "beatPlace": "Así llegas al puesto {{place}}.",
@@ -65,6 +65,17 @@
       "puzzle": "Un problema resuelto al primer intento: {{count}} puntos"
     },
     "share": "Compartir mis totales",
+    "emptyScores": "Aún no hay puntuaciones públicas",
+    "soloScore": "Solo tú compartes una puntuación aquí.",
+    "sharingRule": "Aquí solo aparecen quienes comparten sus totales.",
+    "rule": {
+      "puzzles": "Cada problema cuenta una vez al resolverlo sin errores, pistas ni ayuda. Puedes volver a intentarlo.",
+      "stars": "Gana hasta 3 estrellas por lección de Historia. Las lecciones omitidas y las estrellas contra bots no cuentan."
+    },
+    "privateTotals": "Tus totales son privados.",
+    "publicTotals": "Compartes ambos totales",
+    "ownTotals": "Solo tú ves estos totales",
+    "hideTotals": "Ocultar mis totales",
     "shareWhat": "Los demás verán cuántos problemas resolviste y tus estrellas de lecciones.",
     "addFriend": "Agregar a un amigo",
     "friendName": "Su nombre aquí",

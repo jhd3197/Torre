@@ -6,7 +6,8 @@
   inset: auto 0 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(max-content, 1fr));
+  column-gap: 4px;
   padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
   background: var(--rail-bg);
   border-top: 1.5px solid var(--rail-edge);
@@ -14,6 +15,7 @@
   @media (max-width: 365px) {
     padding-inline: 2px;
     letter-spacing: -0.05em;
+    .tab-item { font-size: 10px; }
   }
 }
 

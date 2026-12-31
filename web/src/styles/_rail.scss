@@ -961,3 +961,120 @@
     transform: scale(1.25) rotate(20deg);
   }
 }
+
+// The same sound controls stay within reach on a board, the map and the phone.
+.rail-quick .glyph { flex: none; width: 26px; }
+.quick-bar, .quick-inline {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgba($ivory, 0.15);
+  cursor: pointer;
+  @include focus-ring;
+}
+.quick-bar { margin-left: auto; background: $sage-100; color: $pine; }
+
+dialog:has(> .quick-settings) {
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: none;
+  padding: 0;
+  border-radius: 24px;
+  color: $pine-deep;
+  background: $ivory;
+  box-shadow: 0 4px 0 $ivory-edge, 0 18px 52px rgba($pine-deep, 0.34);
+  font: 800 16px/1.2 $font-sans;
+  &::backdrop { background: rgba($pine-deep, 0.6); }
+}
+
+.quick-settings {
+  padding: 14px 18px 18px;
+  .quick-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    h2 { margin: 0; font: 900 21px/1.2 $font-sans; letter-spacing: -0.02em; }
+    button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: $sage-100;
+      color: inherit;
+      cursor: pointer;
+      @include focus-ring;
+    }
+  }
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: $rail-active;
+    box-shadow: 0 3px 0 $rail-ring;
+    color: $pine-deep;
+    text-align: center;
+    text-decoration: none;
+    @include focus-ring;
+    &:active { transform: translateY(2px); box-shadow: none; }
+  }
+}
+
+:is(#table-sheet, #table-preferences, .quick-settings) .quick-switches {
+  margin: 8px 0 14px;
+  .quick-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 54px;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    font: 800 16px/1.2 $font-sans;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    @include focus-ring;
+    + button { border-top: 1px solid $sage-100; }
+    .glyph { flex: none; }
+    span {
+      box-sizing: border-box;
+      flex: none;
+      margin-left: auto;
+      padding: 3px;
+      width: 46px;
+      height: 28px;
+      border-radius: 18px;
+      background: $sage-500;
+      i {
+        display: block;
+        height: 22px;
+        width: 22px;
+        border-radius: 50%;
+        background: $ivory;
+        @include motion-ok { transition: transform 0.15s; }
+      }
+    }
+    &[aria-checked="true"] span {
+      background: $pine-leaf;
+      i { transform: translateX(18px); }
+    }
+  }
+}

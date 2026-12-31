@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AudioSwitches } from '../QuickSettings';
 import { Dialog } from '../Dialog';
 import { Glyph, type Mark } from '../Glyph';
 import { useSounds } from '../../hooks/useSounds';
@@ -79,6 +80,7 @@ export function PhoneTableOptions() {
     <PhoneAction id="table-options" icon="options" label={t('phone.options')} onClick={() => setOpen(true)} />
     <Dialog id="table-preferences" open={open} onClose={() => setOpen(false)}>
       <h2>{t('game.settings')}</h2>
+      <AudioSwitches />
       <fieldset>
         <legend>{t('settings:sound.moveSound')}</legend>
         <div className="sound-choices">

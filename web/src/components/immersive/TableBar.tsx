@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AudioSwitches } from '../QuickSettings';
 import { Dialog } from '../Dialog';
 import { Glyph } from '../Glyph';
 import { FLIP_ICON } from '../workspace/PhoneParts';
@@ -97,6 +98,7 @@ export function TableBar({
           history
         ) : (
           <>
+            <AudioSwitches />
             <WindowControls immersive />
             {settings}
           </>

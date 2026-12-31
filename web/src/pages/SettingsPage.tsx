@@ -81,7 +81,14 @@ export function SettingsPage() {
     const row = document.getElementById(hash.slice(1));
     if (!row) return;
     row.scrollIntoView?.({ block: 'center', behavior: motionReduced() ? 'auto' : 'smooth' });
-    (row.matches('a') ? row : row.querySelector<HTMLElement>('input, select, summary, a, button:not(.settings-info)'))?.focus({ preventScroll: true });
+    let control = row.matches('a') ? row : row.querySelector<HTMLElement>('input, select, summary, a, button:not(.settings-info)');
+    // A disabled volume slider cannot take focus. Put the keyboard on the
+    // switch that enables it, without turning anything on during a search.
+    if (control?.matches('input[type="range"]:disabled') && row.id.startsWith('setting-sound-')) {
+      control = document.querySelector<HTMLElement>('#setting-sound-mute input:checked')
+        ?? row.previousElementSibling?.querySelector<HTMLElement>('input[role="switch"]') ?? null;
+    }
+    control?.focus({ preventScroll: true });
     row.classList.add('settings-found');
     const timer = setTimeout(() => row.classList.remove('settings-found'), FOUND_MS);
     return () => { clearTimeout(timer); row.classList.remove('settings-found'); };

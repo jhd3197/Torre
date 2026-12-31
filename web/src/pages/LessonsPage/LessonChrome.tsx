@@ -1,6 +1,7 @@
 // The lesson screen's frame (Torre Lesson design): a header with the exit and one bar per step,
 // the section chip over each step, the step outline, and the sticky footer that holds the hint
 // and the one primary action. Intro, steps and the finish screen all sit in it.
+import { QuickSettings } from '../../components/QuickSettings';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -97,6 +98,7 @@ export function LessonHeader({ lesson, index, reached, onNavigate, tools }: {
             : <span key={s.id} className={state} aria-label={i <= reached ? name : t('view.stepNotReached', { number: i + 1 })} />;
         })}
       </nav>
+      <QuickSettings />
       {tools}
       <span className="lesson-top-count">{index !== null && index < count && `${index + 1} / ${count}`}</span>
     </header>

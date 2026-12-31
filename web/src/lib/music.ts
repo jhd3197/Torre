@@ -5,6 +5,7 @@
 // one brings it back if the browser held or interrupted it. It dips
 // while the coach speaks (as far as Settings says) and pauses while the tab is hidden.
 import { createLevel, createSetting, syncSettings } from './settings';
+import { syncAccountAudio } from './accountAudio';
 import {
   audioContext, duckedShare, effectsGain, effectsVolume, hiddenQuiet, lessonSound, mainGain, masterVolume, moveSoundStyle,
   musicDip, muteAll, quietWhenHidden, soundEffects, speechSpeed, syncEffects, voiceVolume,
@@ -27,7 +28,7 @@ try {
   }
 } catch { /* storage unavailable */ }
 
-export const backgroundMusic = createSetting('chess-jd-music', 'on', ON_OFF);
+export const backgroundMusic = createSetting('chess-jd-music', 'off', ON_OFF);
 /** The music's own volume, 0 to 100, under the main volume. */
 export const musicLevel = createLevel(LEVEL_KEY, 35);
 
@@ -67,11 +68,17 @@ function stop() {
   synth = null;
 }
 
+const choices = [masterVolume, muteAll, effectsVolume, voiceVolume, moveSoundStyle, soundEffects,
+  speechSpeed, lessonSound, musicDip, quietWhenHidden, backgroundMusic, musicLevel];
+
+/** A separate navigation bundle on hosted pages shares the account, without starting another player. */
+export const syncAudioChoices = () => syncAccountAudio(choices);
+
 /** Pass null for the synthesized loop, or disable music on a page with just an embedded board. */
 export function initAudio(url: string | null = MUSIC_URL, { music = true } = {}) {
   if (dispose) return dispose;
-  const unsync = syncSettings(masterVolume, muteAll, effectsVolume, voiceVolume, moveSoundStyle, soundEffects,
-    speechSpeed, lessonSound, musicDip, quietWhenHidden, backgroundMusic, musicLevel);
+  const unsyncAccount = syncAudioChoices();
+  const unsync = syncSettings(...choices);
   let interacted = false;
   // On iOS a synthesized loop can use the ringer channel until a recorded voice
   // plays. Request media playback for music, releasing it for effects-only play.
@@ -132,6 +139,7 @@ export function initAudio(url: string | null = MUSIC_URL, { music = true } = {})
     unsync();
     for (const remove of unsubscribe) remove();
     stop();
+    unsyncAccount();
     musicSession(false);
     if (track) track.onerror = null;
     track = null;

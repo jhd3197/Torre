@@ -18,10 +18,13 @@ export function Podium({ ranked, metric, busy, onFollow }: {
 }) {
   const { t } = useTranslation('profile', { keyPrefix: 'leaderboard' });
   const names = useCountryNames();
+  // Learning totals are opt-in. Empty plinths there can look like missing scores.
+  const learning = metric === 'puzzles' || metric === 'stars';
   return (
-    <ol className="podium" aria-label={t('podium')}>
+    <ol className="podium" aria-label={t('podium')} data-shared={learning ? ranked.length : undefined}>
       {FIGURES.map((_, spot) => {
         const { row, place = spot + 1 } = ranked[spot] ?? {};
+        if (learning && !row) return null;
         const figure = FIGURES[Math.min(place, 3) - 1];
         return (
           <li key={spot} data-place={place} className={row?.me ? 'mine' : undefined}>

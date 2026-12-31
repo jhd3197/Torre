@@ -119,6 +119,9 @@ test('Sound: one main volume and mute over effects and music, with their own lev
   expect(localStorage.getItem('chess-jd-effects-volume')).toBe('40');
   fireEvent.click(choice('Move sound', 'Soft'));
   expect(localStorage.getItem('chess-jd-move-sound')).toBe('soft');
+  expect(switchNamed(/Background music/)).not.toBeChecked();
+  expect(slider('Music volume')).toBeDisabled();
+  fireEvent.click(switchNamed(/Background music/));
   fireEvent.change(slider('Music volume'), { target: { value: '80' } });
   expect(localStorage.getItem('chess-jd-music-level')).toBe('80');
 
@@ -353,7 +356,7 @@ test('descriptions sit behind an (i) unless Show descriptions is on; a greyed-ou
   // Clicking the (i) inside a switch's label leaves the switch alone.
   fireEvent.click(screen.getByRole('button', { name: 'About Mute everything' }));
   expect(switchNamed(/Mute everything/)).not.toBeChecked();
-  fireEvent.click(switchNamed(/Background music/));
+  expect(switchNamed(/Background music/)).not.toBeChecked();
   expect(screen.getByText('Only while background music is on.')).toBeInTheDocument();
 
   settingNotes.set(true);
@@ -361,7 +364,15 @@ test('descriptions sit behind an (i) unless Show descriptions is on; a greyed-ou
   expect(screen.queryByRole('button', { name: 'About Main volume' })).not.toBeInTheDocument();
 });
 
+test('search for an inactive music slider focuses its switch without turning music on', async () => {
+  fakeServer();
+  renderAt('/settings/sound#setting-sound-musicVolume');
+  await waitFor(() => expect(switchNamed(/Background music/)).toHaveFocus());
+  expect(switchNamed(/Background music/)).not.toBeChecked();
+});
+
 test('search finds settings in every section and opens the one picked at its row', async () => {
+  localStorage.setItem('chess-jd-music', 'on');
   fakeServer();
   const { location } = renderAt('/settings');
   const box = await screen.findByRole('searchbox', { name: 'Search settings' });

@@ -18,8 +18,10 @@ import { api, ApiError } from '../lib/api';
 import { PAGE_ART, PROGRESS_ART } from '../lib/art';
 import { formatNumber } from '../lib/format';
 
-type Change = { follow: string; following: boolean } | { joined: true } | { shareProgress: true } | { country: string };
-const endpoint = 'auth/bot-leaderboard';
+type Change = { follow: string; following: boolean } | { joined: true } | { shareProgress: boolean } | { country: string };
+// A viewer can see their private totals before deciding whether to publish both.
+type Board = Standings & { personal?: { puzzles: number; stars: number } };
+const endpoint = 'auth/bot-leaderboard?personal=1';
 const TAB_ART: Record<Metric, string> = { points: PROGRESS_ART.calendar, wins: PAGE_ART.Bots, puzzles: PAGE_ART.Puzzles, stars: goldStar };
 const SCOPES = ['world', 'friends', 'country'] as const;
 /** Places shown before "Show more". */
@@ -29,7 +31,7 @@ export function LeaderboardPage() {
   const { t, i18n } = useTranslation('profile', { keyPrefix: 'leaderboard' });
   const [params, setParams] = useSearchParams();
   const metric = METRICS.find(name => name === params.get('metric')) ?? 'points';
-  const [board, setBoard] = useState<Standings | null>(null);
+  const [board, setBoard] = useState<Board | null>(null);
   const [busy, setBusy] = useState(true);
   const [failed, setFailed] = useState(false);
   const [unknown, setUnknown] = useState(false);
@@ -44,7 +46,7 @@ export function LeaderboardPage() {
     setFailed(false);
     setUnknown(false);
     try {
-      const data = await api<Standings>(endpoint, change, signal);
+      const data = await api<Board>(endpoint, change, signal);
       if (!data || !Array.isArray(data.rows) || typeof data.joined !== 'boolean') throw new Error();
       if (signal?.aborted) return false;
       setBoard(data);
@@ -72,7 +74,9 @@ export function LeaderboardPage() {
   const me = board?.rows.find(row => row.me);
   const ranked = board ? ranking(board.rows, metric, scope, i18n.language) : [];
   const mine = ranked.find(({ row }) => row.me);
-  const need = board?.need[scope === 'country' ? 'country' : 'world']?.[metric];
+  const learning = metric === 'puzzles' || metric === 'stars';
+  // Friends have no cutoff. One point always puts an unranked friend on the list.
+  const need = scope === 'friends' ? 1 : board?.need[scope]?.[metric];
   const noFlag = scope === 'country' && !!board && !me?.country;
   const follow = me && ((player: Player) => void refresh({ follow: player.alias, following: !player.following }));
   const reach = (gain: number) => {
@@ -113,12 +117,20 @@ export function LeaderboardPage() {
             <button type="button" className="button primary" onClick={() => void refresh()}>{t('retry')}</button>
           </Ask>
         ) : noFlag ? <CountryChoice names={names} busy={busy} onChoose={country => void refresh({ country })} /> : <>
-          <Podium ranked={ranked.slice(0, 3)} metric={metric} busy={busy} onFollow={follow} />
+          {board && learning && !ranked.length ? (
+            <div className="ranking-empty" role="status">
+              <img src={TAB_ART[metric]} alt="" width="108" height="108" />
+              <strong>{t('emptyScores')}</strong>
+            </div>
+          ) : <Podium ranked={ranked.slice(0, 3)} metric={metric} busy={busy} onFollow={follow} />}
           {board && <You board={board} me={me} mine={mine} ranked={ranked} metric={metric} need={need} busy={busy} onChange={change => void refresh(change)} />}
           {board && <NextPoints metric={metric} reach={reach} />}
         </>}
       </div>
 
+      {board && !noFlag && learning && (
+        <LearningScores metric={metric} board={board} me={me} busy={busy} onShare={shareProgress => void refresh({ shareProgress })} />
+      )}
       {board && !noFlag && <Rest ranked={ranked} metric={metric} more={more || scope === 'friends'} busy={busy} onMore={() => setMore(true)} onFollow={follow} />}
       {board && scope === 'friends' && me && <AddFriend me={me} busy={busy} unknown={unknown} onType={() => setUnknown(false)}
         onAdd={name => refresh({ follow: name, following: true })} />}
@@ -166,13 +178,45 @@ function You({ board, me, mine, ranked, metric, need, busy, onChange }: {
       </span>
       {me ? <>
         <p className="ranking-self"><bdi>{displayName(me)}</bdi>{shares && !above && <b>{formatNumber(me[metric])}<span className="sr-only"> {t(`unit.${metric}`)}</span></b>}</p>
-        {!shares ? <button type="button" className="button" disabled={busy} data-tip={t('shareWhat')} onClick={() => onChange({ shareProgress: true })}>{t('share')}</button>
+        {!shares ? <p>{t('privateTotals')}</p>
+          : mine && ranked.length === 1 && (metric === 'puzzles' || metric === 'stars') ? <p>{t('soloScore')}</p>
           : next ? <p>{t(`toPlace.${metric}`, { count: next.missing, place: next.place })}</p>
             : second && <p>{lead ? t('ahead', { count: lead, name: displayName(second.row) }) : t('level', { name: displayName(second.row) })}</p>}
       </> : !board.joined && <>
         <p className="ranking-self">{t('hidden')}</p>
         <button type="button" className="button" disabled={busy} data-tip={t('joinNote')} onClick={() => onChange({ joined: true })}>{t('openJoin')}</button>
       </>}
+    </div>
+  );
+}
+
+/** Both totals use one sharing choice. Private numbers never enter the ranking. */
+function LearningScores({ metric, board, me, busy, onShare }: {
+  metric: 'stars' | 'puzzles'; board: Board; me?: Player; busy: boolean; onShare: (value: boolean) => void;
+}) {
+  const { t } = useTranslation('profile', { keyPrefix: 'leaderboard' });
+  const sharing = me?.puzzles !== undefined && me.stars !== undefined;
+  const scores = sharing ? me : board.personal;
+  return (
+    <div className="learning-scores">
+      <div className="learning-rule">
+        <strong>{t('sharingRule')}</strong>
+        <p>{t(`rule.${metric}`)}</p>
+      </div>
+      {me && <div className="learning-sharing">
+        <div>
+          <strong>{t(sharing ? 'publicTotals' : 'ownTotals')}</strong>
+          {scores ? <div className="learning-counts">{(['puzzles', 'stars'] as const).map(kind => (
+            <span key={kind}>
+              <img src={TAB_ART[kind]} alt="" width="24" height="24" />
+              {t(`tab.${kind}`)} <b>{formatNumber(scores[kind])}</b>
+            </span>
+          ))}</div> : <p>{t('shareWhat')}</p>}
+        </div>
+        <button type="button" className={sharing ? 'button' : 'button primary'} disabled={busy} onClick={() => onShare(!sharing)}>
+          {t(sharing ? 'hideTotals' : 'share')}
+        </button>
+      </div>}
     </div>
   );
 }

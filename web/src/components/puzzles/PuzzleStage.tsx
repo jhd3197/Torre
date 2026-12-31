@@ -1,5 +1,6 @@
 // One puzzle on one screen, in the lesson's frame: the board, what Rooky says about it and one big button.
 // Today's set, rated puzzles, Streak and Storm share it; they differ in the header and in what comes next.
+import { QuickSettings } from '../QuickSettings';
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -51,6 +52,7 @@ export function PuzzleFrame({ title, exit, middle, end, children }: {
           : <button type="button" className="lesson-exit" aria-label={exit.label} title={exit.label} onClick={exit.onClick}>{cross}</button>}
         <div className="lesson-top-name"><strong>{title}</strong></div>
         {middle ?? <span className="lesson-footer-gap" />}
+        <QuickSettings />
         {end}
       </header>
       {children}

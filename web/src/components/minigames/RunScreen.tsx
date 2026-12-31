@@ -1,4 +1,5 @@
 // A game under way: one board after another on the whole screen, with Rooky watching.
+import { QuickSettings } from '../QuickSettings';
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LEVEL_BOARDS } from '../../lib/minigames';
@@ -177,6 +178,7 @@ export function RunScreen({ plan, day, record, onSaved, onAgain, onLevel, onPrac
             {Array.from({ length: LEVEL_BOARDS }, (_, i) => <i key={i} data-done={i < solved || undefined} />)}
           </span>
         )}
+        <QuickSettings />
         <Lives left={lives} />
       </header>
       <div className="run-body">

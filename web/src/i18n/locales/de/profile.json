@@ -50,7 +50,7 @@
     "beat": {
       "points": "Schlag mich für {{count}} Punkte",
       "wins": "Schlag mich für einen Sieg mehr",
-      "puzzles": "Jede Aufgabe, die du beim ersten Versuch löst, zählt",
+      "puzzles": "Jede Aufgabe zählt einmal",
       "stars": "Bis zu 3 Sterne in jeder Lektion"
     },
     "beatPlace": "Damit bist du auf Platz {{place}}.",
@@ -65,6 +65,17 @@
       "puzzle": "Eine Aufgabe beim ersten Versuch gelöst: {{count}} Punkte"
     },
     "share": "Meine Zahlen teilen",
+    "emptyScores": "Hier gibt es noch keine öffentlichen Ergebnisse",
+    "soloScore": "Nur du hast hier ein Ergebnis geteilt.",
+    "sharingRule": "Hier steht nur, wer seine Ergebnisse teilt.",
+    "rule": {
+      "puzzles": "Jede Aufgabe zählt einmal, wenn du sie ohne Fehler, Tipp oder Lösungshilfe löst. Du kannst es erneut versuchen.",
+      "stars": "Pro abgeschlossener Lektion in der Geschichte gibt es bis zu 3 Sterne. Übersprungene Lektionen und Sterne aus Bot-Partien zählen nicht."
+    },
+    "privateTotals": "Deine Ergebnisse sind privat.",
+    "publicTotals": "Du teilst beide Ergebnisse",
+    "ownTotals": "Nur du siehst diese Ergebnisse",
+    "hideTotals": "Ergebnisse ausblenden",
     "shareWhat": "Andere sehen dann, wie viele Aufgaben du gelöst hast, und deine Lektionssterne.",
     "addFriend": "Freund hinzufügen",
     "friendName": "Name hier eintragen",

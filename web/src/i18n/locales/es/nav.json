@@ -26,6 +26,15 @@
     "Minigames": "Minijuegos",
     "Progress": "Mi progreso"
   },
+  "quick": {
+    "title": "Ajustes rápidos",
+    "sound": "Audio",
+    "music": "Música de fondo",
+    "effects": "Efectos de sonido",
+    "mute": "Silenciar todo",
+    "all": "Todos los ajustes",
+    "close": "Cerrar"
+  },
   "rail": {
     "home": "Inicio",
     "story": "Historia",

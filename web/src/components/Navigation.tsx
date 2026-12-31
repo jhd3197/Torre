@@ -17,6 +17,8 @@ import { BackButton } from './rail/BackButton';
 import { EntryLink, iconStyle, useEntryWords } from './rail/entries';
 import { MoreSheet } from './rail/MoreSheet';
 import { HelpDialog } from './HelpDialog';
+import { QuickSettings } from './QuickSettings';
+import { syncAudioChoices } from '../lib/music';
 
 // Anything a click on the rail should leave alone: links, controls, menus.
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"], .rail-star-card, .rail-fly';
@@ -149,6 +151,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
   const { t } = useTranslation('nav');
   const { words } = useEntryWords();
   const { pathname, search } = useLocation();
+  useEffect(() => documentLinks ? syncAudioChoices() : undefined, [documentLinks]);
   const prefix = documentLinks ? '/' : '';
   const { narrow, collapsed, drawer, toggle, openDrawer, closeDrawer } = useRail();
   const phone = usePhone();
@@ -211,6 +214,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
       </button>
       <img className="rail-menubar-logo" src={prefix + 'art/logo/app-icon-64.png'} alt="" width="24" height="24" />
       <span>{t('brand')}</span>
+      <QuickSettings place="bar" documentLinks={documentLinks} />
     </div>
   );
   const tabs = withTabs && (
@@ -222,6 +226,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
           <span>{words(section)}</span>
         </EntryLink>
       ))}
+      <QuickSettings place="tab" documentLinks={documentLinks} />
       <button type="button" className={`tab-item${open && PHONE_TABS.includes(open.key) ? '' : ' within'}`} aria-haspopup="dialog"
         onClick={() => setMore(true)}>
         <Glyph className="tab-mark" name="more" size={30} />
@@ -276,6 +281,7 @@ export function Navigation({ children, name, documentLinks = false, showTabbar =
         {starCard && !folded && <GithubStarCard onStarred={starred} onLater={() => { snooze(); setStarCard(false); }} />}
         <div className="rail-foot">
           {studioHost() && createElement('torre-rail-inbox', { 'data-folded': String(folded) })}
+          {!narrow && <QuickSettings place="rail" documentLinks={documentLinks} />}
           <button type="button" className="rail-item rail-help" style={iconStyle('art/nav/help.webp', documentLinks)} aria-haspopup="dialog"
             data-tip={folded ? t('rail.help') : undefined} data-tip-side="right" onClick={() => setHelp(true)}>
             <span className="rail-icon" aria-hidden="true" />

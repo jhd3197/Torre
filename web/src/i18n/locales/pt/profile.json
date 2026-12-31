@@ -50,7 +50,7 @@
   "beat": {
    "points": "Ganhe de mim: {{count}} pontos",
    "wins": "Ganhe de mim: mais uma vitória",
-   "puzzles": "Cada problema resolvido de primeira conta",
+   "puzzles": "Cada problema conta uma vez",
    "stars": "Até 3 estrelas em cada lição"
   },
   "beatPlace": "Assim você chega ao lugar {{place}}.",
@@ -65,6 +65,17 @@
    "puzzle": "Um problema resolvido de primeira: {{count}} pontos"
   },
   "share": "Compartilhar meus totais",
+  "emptyScores": "Ainda não há pontuações públicas",
+  "soloScore": "Só você compartilha uma pontuação aqui.",
+  "sharingRule": "Aqui só aparece quem compartilha seus totais.",
+  "rule": {
+   "puzzles": "Cada problema conta uma vez ao ser resolvido sem erros, dicas ou ajuda. Você pode tentar de novo.",
+   "stars": "Ganhe até 3 estrelas por lição da História. Lições puladas e estrelas de partidas contra bots não contam."
+  },
+  "privateTotals": "Seus totais são privados.",
+  "publicTotals": "Você compartilha os dois totais",
+  "ownTotals": "Só você vê estes totais",
+  "hideTotals": "Ocultar meus totais",
   "shareWhat": "Os outros vão ver quantos problemas você resolveu e suas estrelas de lições.",
   "addFriend": "Adicionar um amigo",
   "friendName": "Escreva o nome aqui",

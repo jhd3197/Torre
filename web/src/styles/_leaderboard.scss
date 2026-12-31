@@ -398,6 +398,86 @@
   margin-top: 4px;
 }
 
+// Learning leaderboards have a separate opt-in. Center the people with a
+// shared score even if there's only one, and put the scoring rules in reach.
+.podium[data-shared="1"] {
+  grid-template-columns: 1fr;
+}
+.podium[data-shared="2"] {
+  grid-template-columns: 1fr 1fr;
+  width: min(450px, 100%);
+  justify-self: center;
+}
+.ranking-empty {
+  grid-area: podium;
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 136px 10px 0;
+  font: 900 #{$fs-2xl}/1.2 $font-sans;
+  text-wrap: balance;
+  img {
+    filter: drop-shadow(0 7px 4px rgba($pine, 0.14));
+    object-fit: contain;
+  }
+}
+.learning-scores {
+  width: min(720px, 100% - 2 * var(--page-gutter));
+  margin: 14px auto 18px;
+  font-size: $fs-base;
+  color: $sage-700;
+  strong {
+    color: $pine-deep;
+    font-weight: 900;
+  }
+}
+.learning-rule {
+  margin-bottom: 12px;
+  text-align: center;
+  text-wrap: balance;
+  p {
+    margin-top: 3px;
+  }
+}
+.learning-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border: 1px solid $lobby-selected-line;
+  border-radius: 18px;
+  background: $lobby-selected;
+
+  .button {
+    min-height: 44px;
+  }
+}
+.learning-counts {
+  margin-top: 5px;
+  display: flex;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+  }
+  b {
+    color: $pine-deep;
+    font-size: $fs-lg;
+    font-variant-numeric: tabular-nums;
+  }
+  img {
+    object-fit: contain;
+  }
+}
+
 // --- everyone after them ---
 .ranking-list {
   width: min(720px, 100% - 2 * var(--page-gutter));
@@ -671,6 +751,32 @@
       height: 214px;
     }
   }
+  .ranking-empty {
+    height: 264px;
+    padding-top: 78px;
+    align-content: start;
+    font-size: $fs-xl;
+    img {
+      width: 80px;
+      height: 80px;
+    }
+  }
+  .learning-scores {
+    margin-top: 16px;
+    font-size: $fs-md;
+  }
+  .learning-sharing {
+    justify-content: center;
+    text-align: center;
+    padding: 11px 10px;
+    .button {
+      width: 100%;
+    }
+  }
+  .learning-counts {
+    justify-content: center;
+    gap: 4px 14px;
+  }
   .ranking-ask {
     gap: 10px;
     padding-bottom: 24px;
@@ -706,7 +812,7 @@
     }
   }
   .podium {
-    padding-top: 2px;
+    padding-top: 30px;
     grid-template-rows: 264px;
   }
   .podium-figure {
@@ -848,6 +954,11 @@
   }
   .ranking-ask:has(.flag-bearer) {
     padding-top: 44px;
+  }
+  .ranking-empty {
+    height: 206px;
+    padding-top: 58px;
+    gap: 10px;
   }
   .podium {
     grid-template-rows: 206px;

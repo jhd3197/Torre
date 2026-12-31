@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
 
-const endpoint = 'auth/bot-leaderboard';
+const endpoint = 'auth/bot-leaderboard?personal=1';
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const click = (name: string | RegExp) => fireEvent.click(button(name));
 const nickname = 'Quiet Bishop 47';
@@ -56,7 +56,9 @@ function leaderboard({ joined = true, top = 20, self = {}, others = [] as Row[] 
     if (body?.joined) joined = true;
     if (body?.country) me.country = body.country;
     if (body?.shareProgress) Object.assign(me, { stars: 6, puzzles: 0 });
-    return standings(joined ? [...players, me] : players, top);
+    if (body?.shareProgress === false) { delete me.stars; delete me.puzzles; }
+    const personal = joined && me.stars === undefined ? { stars: 6, puzzles: 0 } : undefined;
+    return { ...standings(joined ? [...players, me] : players, top), personal };
   });
   return () => server.calls.filter(c => c.body && c.path === endpoint).map(c => c.body);
 }
@@ -141,6 +143,49 @@ test('lesson stars and puzzles are compared only by players who share them', asy
   expect(await screen.findByText('1 puzzle to place 2')).toBeInTheDocument();
   expect(screen.queryByText(/^Place/)).toBeNull();
   expect(screen.getByRole('link', { name: 'Solve today’s puzzles' })).toHaveAttribute('href', '/puzzles/today');
+});
+
+test('private totals can be previewed without ranking, shared together, then removed together', async () => {
+  const calls = leaderboard();
+  renderAt('/leaderboard?metric=stars');
+  await screen.findByText('Only you can see these totals');
+  expect(screen.getByText('Only players who share their totals appear here.')).toBeVisible();
+  expect(screen.getByText(/Skipped lessons and stars from bot games/)).toBeVisible();
+  expect(spots().map(spot => spot[2])).toEqual(['Amber King 12']);
+  expect(screen.getByText('6')).toBeVisible();
+  expect(calls()).toEqual([]);
+  click('Share my totals');
+  await screen.findByText('You’re sharing both totals');
+  expect(spots().map(spot => spot[2])).toEqual(['You', 'Amber King 12']);
+  click('Hide my totals');
+  await screen.findByText('Your totals are private.');
+  expect(spots().map(spot => spot[2])).toEqual(['Amber King 12']);
+  click('Puzzles');
+  expect(screen.getByText(/without a mistake, hint or reveal/)).toBeVisible();
+  expect(screen.queryByText(/^Place/)).toBeNull();
+  expect(calls()).toEqual([{ shareProgress: true }, { shareProgress: false }]);
+});
+
+test('one sharing player gets one podium and zero clean solves get no place', async () => {
+  leaderboard({ self: { stars: 2, puzzles: 0, country: 'VE' } });
+  renderAt('/leaderboard?metric=stars');
+  await screen.findByText('Place 2');
+  click('Venezuela');
+  expect(spots().map(spot => spot[2])).toEqual(['You']);
+  expect(screen.getByText('You’re the only player with a shared score here.')).toBeVisible();
+  click('Puzzles');
+  expect(screen.getByText('No shared scores here yet')).toBeVisible();
+  expect(screen.queryByRole('list', { name: 'First three' })).toBeNull();
+  expect(screen.getByText('1 puzzle to place 1')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Solve today’s puzzles' })).toHaveAttribute('href', '/puzzles/today');
+});
+
+test('an empty friends ranking does not borrow the world cutoff', async () => {
+  leaderboard({ self: { stars: 0, puzzles: 0 }, top: 1 });
+  renderAt('/leaderboard?metric=stars');
+  await screen.findByText('6 stars to place 1');
+  click('Friends');
+  expect(screen.getByText('1 star to place 1')).toBeVisible();
 });
 
 test('a ranking that did not load can be asked for again', async () => {

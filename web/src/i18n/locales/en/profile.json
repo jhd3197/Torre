@@ -50,7 +50,7 @@
     "beat": {
       "points": "Beat me for {{count}} points",
       "wins": "Beat me for one more win",
-      "puzzles": "Every puzzle solved at the first try counts",
+      "puzzles": "Each puzzle counts once",
       "stars": "Up to 3 stars in every lesson"
     },
     "beatPlace": "That puts you at place {{place}}.",
@@ -65,6 +65,17 @@
       "puzzle": "A puzzle solved at the first try: {{count}} points"
     },
     "share": "Share my totals",
+    "emptyScores": "No shared scores here yet",
+    "soloScore": "You’re the only player with a shared score here.",
+    "sharingRule": "Only players who share their totals appear here.",
+    "rule": {
+      "puzzles": "Each puzzle counts once when you solve it without a mistake, hint or reveal. You can try again.",
+      "stars": "Earn up to 3 stars per Story lesson. Skipped lessons and stars from bot games don’t count."
+    },
+    "privateTotals": "Your totals are private.",
+    "publicTotals": "You’re sharing both totals",
+    "ownTotals": "Only you can see these totals",
+    "hideTotals": "Hide my totals",
     "shareWhat": "Others then see how many puzzles you solved and your lesson stars.",
     "addFriend": "Add a friend",
     "friendName": "Their name here",

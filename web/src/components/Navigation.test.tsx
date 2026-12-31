@@ -119,7 +119,7 @@ test('a phone has five sections as tabs, and everything else under More', async 
   const { container } = show({ documentLinks: true });
   await act(async () => {});
   expect(container.querySelector('.rail-shell')).toBeNull();
-  expect(within(nav()).getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Coach']);
+  expect(within(nav()).getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Coach', 'Sound']);
   // The shop is not a tab, so More is the one you are in.
   const more = within(nav()).getByRole('button', { name: 'More' });
   expect(more).toHaveClass('within');
@@ -144,4 +144,24 @@ test('a page inside a section has a way back, which names where it leads', async
   show();
   await screen.findByRole('button', { name: 'Ana' });
   expect(screen.queryByRole('link', { name: /^Back/ })).toBeNull();
+});
+
+test.each([390, 1350])('quick settings at %ipx change music without changing effects or leaving the page', async width => {
+  atWidth(width);
+  show();
+  await act(async () => {});
+  fireEvent.click(screen.getByRole('button', { name: 'Quick settings' }));
+  const panel = within(screen.getByRole('dialog', { name: 'Quick settings' }));
+  const music = panel.getByRole('switch', { name: 'Background music' });
+  const effects = panel.getByRole('switch', { name: 'Sound effects' });
+  expect(music).not.toBeChecked();
+  expect(effects).toBeChecked();
+  fireEvent.click(music);
+  expect(music).toBeChecked();
+  fireEvent.click(music);
+  expect(effects).toBeChecked();
+  expect(panel.getByRole('link', { name: 'All settings' })).toHaveAttribute('href', '/settings');
+  fireEvent.click(panel.getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(location.pathname).toBe('/es/example');
 });
