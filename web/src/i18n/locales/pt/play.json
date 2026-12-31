@@ -160,6 +160,13 @@
   "leaveNote": "Você ainda não fez nenhum lance, então esta partida não conta."
  },
  "result": {
+  "recap": {
+   "question": "Quer receber seus destaques por e-mail às segundas?",
+   "accept": "Receber resumo",
+   "decline": "Não, obrigado",
+   "saved": "Resumo semanal ativado.",
+   "failed": "Não foi possível confirmar. Confira as configurações de e-mail."
+  },
   "difficulty": {
    "question": "Como foi jogar com este bot?",
    "too_easy": "Muito fácil",

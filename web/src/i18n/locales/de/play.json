@@ -160,6 +160,13 @@
     "leaveNote": "Du hast noch keinen Zug gemacht. Diese Partie zählt also nicht."
   },
   "result": {
+    "recap": {
+      "question": "Deine Schachwoche montags per E-Mail?",
+      "accept": "Rückblick erhalten",
+      "decline": "Nein, danke",
+      "saved": "Wochenrückblick aktiviert.",
+      "failed": "Keine Bestätigung. E-Mail-Einstellungen prüfen."
+    },
     "difficulty": {
       "question": "Wie stark war der Bot für dich?",
       "too_easy": "Zu leicht",

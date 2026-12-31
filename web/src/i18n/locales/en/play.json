@@ -160,6 +160,13 @@
     "leaveNote": "You have not moved yet, so this game does not count."
   },
   "result": {
+    "recap": {
+      "question": "Want your chess highlights by email on Mondays?",
+      "accept": "Email my recap",
+      "decline": "No thanks",
+      "saved": "Weekly recap turned on.",
+      "failed": "Couldn’t confirm. Check your email settings."
+    },
     "difficulty": {
       "question": "How did this bot feel?",
       "too_easy": "Too easy",

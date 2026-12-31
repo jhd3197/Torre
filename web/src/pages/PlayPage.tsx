@@ -12,6 +12,7 @@ import { useBesideBoard, usePhone, useWidePhone } from '../hooks/usePhone';
 import { PageTools, MoreMenu } from '../components/PageTools';
 import { BoardWorkspace } from '../components/BoardWorkspace';
 import { BotDifficultyVote } from '../components/bots/BotDifficultyVote';
+import { useRecapInvitation } from '../components/bots/useRecapInvitation';
 import { Dialog } from '../components/Dialog';
 import { Glyph } from '../components/Glyph';
 import { Mascot, Stars } from '../components/Reward';
@@ -532,7 +533,8 @@ export function PlayPage() {
     {!atTable && live && <button type="button" role="menuitem" id="copy-fen" onClick={() => copyFen(live.fen)}>{t('board:playback.copyFen')}</button>}
   </>;
   const card = result && (
-    <ResultDialog open={resultOpen} beside={beside} compact={handheld} askDifficulty={voteFor === game.gameId}
+    <ResultDialog key={game.gameId} open={resultOpen} beside={beside} compact={handheld} askDifficulty={voteFor === game.gameId}
+      newlySaved={!!recordedId && recordedId === game.gameId}
       onClose={() => { setResultOpen(false); setVoteFor(null); setResumeMove(false); }} game={game} result={result} bot={bot} botName={botName} picture={portrait}
       resumeMove={resumeMove} openedChapter={openedChapter}
       onReview={setPoint} unlocked={unlocked} rival={rival}
@@ -610,7 +612,8 @@ const ENDED = { win: 'won', draw: 'drew', loss: 'lost' } as const;
 
 /** How the game went: both players' strength first, then the stars, the story and the moves worth
  *  another look. The details stay folded, and the ways on are always in reach at the bottom. */
-function ResultDialog({ open, beside, compact, askDifficulty, onClose, game, result, bot, botName, picture, finalBoard, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, climb, resumeMove, openedChapter, onReview, rival, unlocked }: {
+function ResultDialog({ open, beside, compact, newlySaved, askDifficulty, onClose, game, result, bot, botName, picture, finalBoard, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, climb, resumeMove, openedChapter, onReview, rival, unlocked }: {
+  newlySaved: boolean;
   resumeMove: boolean; openedChapter: number | null;
   /** Their row climbing this week's list, after a win. */
   climb: ReactNode;
@@ -633,6 +636,7 @@ function ResultDialog({ open, beside, compact, askDifficulty, onClose, game, res
   const termination = finalBoard?.termination;
   const lastMove = game.moves.at(-1);
   const yourMoves = yourMoveCount(game);
+  const recap = useRecapInvitation(newlySaved && yourMoves > 0 && (compact || open));
   const goals = starGoals(result, game.playerColor, yourMoves);
   const title = outcome === 'win' ? t('result.won') : outcome === 'draw' ? t('result.draw') : game.resigned ? t('result.resigned') : t('result.botWon', { name: botName });
   // A draw has no line of its own: the bot says one in its voice (data/botChatter.ts).
@@ -661,6 +665,7 @@ function ResultDialog({ open, beside, compact, askDifficulty, onClose, game, res
     {isBoss && <Link className="button phone-chapter" to={chapterPath} onClick={onClose}>
       {chapter ? story('chapter.opened', { title: chapter.title }) : story('page.return')}
     </Link>}
+    {recap}
   </div>;
   return (
     <Dialog id="result-dialog" open={open} onClose={onClose} modal={!beside}>
@@ -677,6 +682,7 @@ function ResultDialog({ open, beside, compact, askDifficulty, onClose, game, res
           <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}><Glyph name="cross" size={22} /></button>
         </header>
         <div className="result-body">
+          {recap}
           {report !== null && <Versus waiting={checking} sides={[
             { ...side('you'), name: t('report.you'), picture: figureSrc(game.playerColor, 'king') }, { ...side('bot'), name: botName, picture },
           ]} />}

@@ -131,6 +131,34 @@
   small { color: $sage-600; font-size: $fs-sm; }
 }
 
+.recap-invitation {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: $sunlight;
+  color: $pine-deep;
+  font: 800 #{$fs-md}/1.25 $font-sans;
+  text-align: center;
+  text-wrap: balance;
+  a { color: inherit; text-decoration: underline; }
+  > div { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
+  button {
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: normal;
+    cursor: pointer;
+    &:first-child { background: $lobby-button; color: $white; }
+    &:hover { text-decoration: underline; }
+    &:disabled { cursor: wait; opacity: .7; }
+  }
+}
 // The last position stays on screen. The full report opens only on request.
 .phone-game-end {
   display: flex;
@@ -155,6 +183,18 @@
 }
 .shell main .workspace[data-mode="play"].phone-workspace {
   .phone-talk:has(.phone-game-end) { order: 0; height: auto; overflow: visible; }
+  // A tour win can also have a ranking and a travel ticket above the board.
+  @media (orientation: portrait) {
+    &:has(.phone-game-end .recap-invitation) {
+      --result-rows: 277px;
+      &:has(.phone-game-end > :nth-child(3)) { --result-rows: 357px; }
+      &:has(.phone-game-end > :nth-child(4)) { --result-rows: 415px; }
+      &:has(.recap-invitation button) { --invite-actions: 56px; }
+      .phone-board:has(.flat-table) {
+        max-width: max(190px, var(--app-vh) - var(--result-rows) - var(--invite-actions, 0px) - env(safe-area-inset-bottom));
+      }
+    }
+  }
   .phone-actions .phone-action.primary {
     color: var(--table-on-active);
     background: var(--table-active);

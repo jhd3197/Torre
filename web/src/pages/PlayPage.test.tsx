@@ -236,6 +236,66 @@ const serveMate = () => {
   return server;
 };
 
+const mailCalls = (server: ReturnType<typeof fakeServer>) =>
+  server.calls.filter(call => call.path === 'auth/email-settings').map(call => call.body);
+
+function recapGame({ emails = true, recorded = true, weekly = true, played = true } = {}) {
+  const server = serveMate();
+  server.on('auth/me', () => ({ email: 'ana@example.com', emails }));
+  server.on('auth/email-settings', body => body?.invitation === 'offer' ? { offer: true, token: 'ticket' } : { weekly });
+  server.on('api/played', () => ({ recorded, improved: [] }));
+  savePlay({ initialFen: START, moves: played ? MATED : [], playerColor: 'white', level: 4, result: '0-1', resigned: !played });
+  return server;
+}
+
+test('a phone keeps one recap offer through the detailed report and declining never enables mail', async () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(max-width: 920px)' || query === '(max-width: 740px)',
+    addEventListener() {}, removeEventListener() {},
+  }));
+  const server = recapGame();
+  renderAt('/play');
+  expect((await screen.findByRole('button', { name: 'Email my recap' })).closest('.phone-game-end')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Review the game' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'See result' }));
+  expect((await screen.findByRole('button', { name: 'Email my recap' })).closest('.result-body')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
+  expect(mailCalls(server)).toEqual([{ invitation: 'offer' }]);
+  fireEvent.click(await screen.findByRole('button', { name: 'No thanks' }));
+  expect(mailCalls(server)).toEqual([{ invitation: 'offer' }, { invitation: 'decline', token: 'ticket' }]);
+  expect(screen.queryByText('Email my recap')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Rematch' })).toBeVisible();
+});
+
+test.each([true, false])('a recap is only confirmed if the gateway verifies the choice (weekly=%s)', async weekly => {
+  const server = recapGame({ weekly });
+  renderAt('/play');
+  fireEvent.click(await screen.findByRole('button', { name: 'Email my recap' }));
+  await screen.findByText(weekly ? 'Weekly recap turned on.' : /Check your email settings/);
+  expect(!!screen.queryByText('Weekly recap turned on.')).toBe(weekly);
+  expect(mailCalls(server)).toEqual([{ invitation: 'offer' }, { invitation: 'accept', token: 'ticket' }]);
+});
+
+test.each([{ emails: false }, { recorded: false }, { played: false }])('no recap request for an ineligible result %o', async options => {
+  const server = recapGame(options);
+  renderAt('/play');
+  await screen.findByRole('button', { name: 'Share' });
+  expect(mailCalls(server)).toEqual([]);
+});
+
+test('an invisible result does not claim the offer when the recorded reply arrives late', async () => {
+  const server = recapGame();
+  let save: (value: unknown) => void = () => {};
+  server.on('api/played', () => new Promise(resolve => { save = resolve; }));
+  renderAt('/play');
+  fireEvent.click(await screen.findByRole('button', { name: 'Close result' }));
+  await act(async () => save({ recorded: true, improved: [] }));
+  expect(mailCalls(server)).toEqual([]);
+  fireEvent.click(await screen.findByRole('button', { name: 'See result' }));
+  expect(await screen.findByRole('button', { name: 'Email my recap' })).toBeVisible();
+  expect(mailCalls(server)).toEqual([{ invitation: 'offer' }]);
+});
+
 test.each(['portrait', 'landscape'])('on a %s phone the final board leads directly to review, with details on request', async orientation => {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query === '(max-width: 920px)' || (orientation === 'portrait' ? query === '(max-width: 740px)' : query.startsWith('(pointer: coarse)')),
