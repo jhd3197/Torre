@@ -110,6 +110,7 @@ $display: var(--studio-display, #{$font-sans});
     strong {
       flex: 1;
       text-align: start;
+      text-wrap: balance;
       overflow-wrap: anywhere;
     }
     em {
@@ -132,6 +133,7 @@ $display: var(--studio-display, #{$font-sans});
     font-size: $fs-md;
     font-weight: 800;
     text-align: center;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
   .mine {
