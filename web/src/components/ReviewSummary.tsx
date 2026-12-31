@@ -3,6 +3,8 @@
 // show the same pieces, so the second opens where the first left off.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Glyph } from './Glyph';
+import { Mascot } from './Reward';
 import { BadgeHelp } from './BadgeHelp';
 import { PlayerFace } from './PlayerFace';
 import { GRADES, gradeIcon, type Grade } from '../lib/grades';
@@ -142,6 +144,54 @@ export function WorthALook({ moments, cursor, onGo, note, allMoves }: {
         </button>
       )}
       {note && <p className="key-moments-note">{note}</p>}
+    </section>
+  );
+}
+
+/** A single screen. The move buttons open the board, the coach opens the full review. */
+export function ReviewOverview({ sides, ending, highlights, insight, onMove, openAI }: {
+  sides: (Side & { won: boolean })[];
+  ending: string;
+  highlights: Moment[];
+  insight: string | null;
+  onMove: (ply: number) => void;
+  openAI: () => void;
+}) {
+  const { t } = useTranslation('games');
+  const rated = sides.some(side => side.rating != null);
+  const scored = sides.some(side => side.accuracy != null);
+  return (
+    <section className="review-overview">
+      <div className="review-score">
+        {sides.map((side, i) => (
+          <div key={i} className="review-side" data-winner={side.won || undefined}>
+            <div className="review-face"><Picture side={side} /></div>
+            <strong title={side.name}>{side.name}</strong>
+            {side.won && <span className="review-winner"><Glyph name="trophy" size={18} />{t('summary.winBadge')}</span>}
+            {scored && <div className="review-accuracy">
+              <b>{side.accuracy == null ? '–' : Math.round(side.accuracy) + '%'}</b>
+              <span>{t('summary.accuracy')}</span>
+            </div>}
+            {rated && <small title={t(side.rating == null ? 'summary.ratingShort' : 'summary.ratingNote')}>
+              {t('summary.strength')} <b>{side.rating == null ? '–' : side.rating + ' Elo'}</b>
+            </small>}
+          </div>
+        ))}
+      </div>
+      <div className="review-ending">{ending}</div>
+      {highlights.length > 0 && <div className="review-picks">
+        <h3>{t('summary.turns')}</h3>
+        {highlights.map(m => <button type="button" key={m.ply} onClick={() => onMove(m.ply)}>
+          <img src={gradeIcon(m.grade)} alt="" width="31" height="31" />
+          <span><strong>{m.title}</strong><small>{m.detail}</small></span>
+          <span aria-hidden="true">›</span>
+        </button>)}
+      </div>}
+      <button type="button" className="review-teaser" onClick={openAI}>
+        <Mascot pose="magnify" size={76} />
+        <span><strong>{t('summary.aiReview')}</strong>{insight && <span>{insight}</span>}</span>
+        <span aria-hidden="true">›</span>
+      </button>
     </section>
   );
 }

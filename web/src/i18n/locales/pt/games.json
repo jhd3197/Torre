@@ -153,6 +153,9 @@
   "noMatch": "Nenhuma partida corresponde a esta busca."
  },
  "summary": {
+  "winBadge": "Vitória",
+  "turns": "Lances decisivos",
+  "aiReview": "Análise com IA",
   "won": "Você venceu",
   "lost": "Você perdeu",
   "drew": "Empate",

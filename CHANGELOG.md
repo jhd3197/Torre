@@ -8,6 +8,14 @@ the GitHub release's notes.
 
 ### Added
 
+- **Pick up a lesson or retry a move from your last loss.** Home offers a
+  saved game first, then a position to revisit or the next exercise due.
+  Solving a retry leaves the original game and its result intact.
+
+- **Follow Story straight into the next challenge.** The last lesson in a
+  chapter leads to its gauntlet. Earning the first boss star can open the
+  next chapter even when you lose after playing twenty moves of your own.
+
 - **Play mini-games of a few seconds each.** Open Mini-games in the menu and start the mix: a new board every time,
   three lives, and it gets faster as you go. Today's mix is the same for everybody. Each of the seven games also has ten
   levels of its own. A finished round gives 10 XP, three times a day.

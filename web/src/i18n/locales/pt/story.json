@@ -55,10 +55,11 @@
   }
  },
  "chapter": {
+  "opened": "Capítulo desbloqueado · {{title}}",
   "lockedLabel": "Capítulo {{number}}, bloqueado",
   "steps": "{{done}} / {{total}} etapas",
   "stars": "{{earned}} de {{available}} estrelas",
-  "beatBoss": "Vença {{boss}} para abrir este capítulo.",
+  "beatBoss": "Ganhe uma estrela contra {{boss}} para abrir este capítulo.",
   "finishPrevious": "Termine o capítulo anterior para abrir este."
  },
  "node": {
@@ -180,7 +181,7 @@
  "says": {
   "name": "{{name}}: {{line}}",
   "wait": "Espero você no final.",
-  "locked": "Primeiro você precisa vencer {{boss}}. Depois é a minha vez.",
+  "locked": "Primeiro ganhe uma estrela contra {{boss}}. Depois é a minha vez.",
   "near_one": "Mais um passo e você chega ao meu portão.",
   "near_other": "Mais {{count}} passos e você chega ao meu portão.",
   "ready": "Estou aqui. É a sua vez.",
@@ -223,6 +224,8 @@
   "need_other": "Mais {{count}} pontos para entrar no top {{top}}"
  },
  "climb": {
+  "passed": "Você passou {{names}}",
+  "group": "Você passou {{name}} e mais {{others}} pessoas",
   "up": "Do {{from}}º para o {{to}}º lugar",
   "entered": "Você entrou na lista: {{to}}º lugar",
   "same": "{{to}}º lugar esta semana",

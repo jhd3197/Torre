@@ -20,6 +20,7 @@ $display: var(--studio-display, #{$font-sans});
 
 .world {
   min-width: 0;
+  container-type: inline-size;
   overflow-x: clip;
   padding-bottom: 34px;
 }
@@ -39,10 +40,14 @@ $display: var(--studio-display, #{$font-sans});
 }
 .land {
   // High enough for the boss and three lines of what they say, on wide maps too.
-  --view: calc(256px + 80px * var(--s));
+  --view: clamp(300px, 36.5cqw, 434px);
   position: relative;
   border-radius: 0 0 34px 34px;
-  background: var(--ground);
+  background:
+    radial-gradient(ellipse at 35% 32%, color-mix(in srgb, var(--near) 25%, transparent) 0 3px, transparent 4px) 0 0 / 117px 91px,
+    radial-gradient(ellipse at 58% 71%, rgb(255 245 194 / 30%) 0 2px, transparent 3px) 0 0 / 95px 63px,
+    linear-gradient(92deg, color-mix(in srgb, var(--near) 19%, transparent), transparent 32%, transparent 74%, color-mix(in srgb, var(--near) 21%, transparent)),
+    var(--ground);
   // The island's side: a strip of earth, and a darker one under it.
   box-shadow:
     0 13px 0 var(--earth),
@@ -66,122 +71,52 @@ $display: var(--studio-display, #{$font-sans});
   position: relative;
   height: var(--view);
   overflow: hidden;
-  background: linear-gradient(var(--sky), color-mix(in srgb, var(--sky) 55%, #{$white}) 78%);
+  background: linear-gradient(color-mix(in srgb, var(--sky) 72%, #6ccded), var(--sky) 34%, var(--ground) 68%);
 }
 .land.locked .land-view {
   border-radius: 0 0 34px 34px;
 }
+.land-horizon {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--view);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(#000 78%, transparent 94%);
+  }
+}
+.mirrored .land-horizon {
+  transform: scaleX(-1);
+}
 .land-cloud {
   position: absolute;
   height: auto;
-  opacity: 0.92;
+  pointer-events: none;
   &.a {
-    left: 41%;
-    bottom: 208px;
-    width: 116px;
+    left: 36%;
+    top: calc(100% - var(--view) * 1.04);
+    width: 10%;
   }
   &.b {
-    right: 33%;
-    bottom: 268px;
-    width: 72px;
+    left: 61%;
+    top: calc(100% - var(--view) * .98);
+    width: 6%;
   }
 }
-.mirrored .land-cloud {
-  &.a {
-    left: auto;
-    right: 40%;
-  }
-  &.b {
-    right: auto;
-    left: 33%;
-  }
-}
-.land-birds {
-  position: absolute;
-  left: 58%;
-  bottom: 236px;
-  width: 74px;
-  height: auto;
-}
-.land-ridge {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 168px;
-  .far {
-    fill: var(--far);
-  }
-  .near {
-    fill: var(--near);
+@include motion-ok {
+  .land:not(.locked) .land-cloud {
+    animation: story-drift 19s ease-in-out infinite alternate;
+    &.b {
+      animation-delay: -9s;
+      animation-duration: 26s;
+    }
   }
 }
-.mirrored .land-ridge {
-  transform: scaleX(-1);
-}
-// Where the hills end the ground begins.
-.land-view::after {
-  content: "";
-  position: absolute;
-  inset: auto -4% -34px;
-  height: 74px;
-  border-radius: 50% 50% 0 0;
-  background: var(--ground);
-}
-.land-tree {
-  position: absolute;
-  height: auto;
-  bottom: 44px;
-  &.t1 {
-    left: 38%;
-    width: 78px;
-  }
-  &.t2 {
-    left: 67%;
-    bottom: 62px;
-    width: 58px;
-  }
-  &.t3 {
-    left: 92%;
-    bottom: 52px;
-    width: 92px;
-  }
-}
-.mirrored .land-tree {
-  &.t1 {
-    left: auto;
-    right: 38%;
-  }
-  &.t2 {
-    left: auto;
-    right: 67%;
-  }
-  &.t3 {
-    left: -2%;
-  }
-}
-.land-scene {
-  position: absolute;
-  left: -14px;
-  bottom: -2px;
-  z-index: 1;
-  width: min(46%, 440px);
-  height: auto;
-}
-.mirrored .land-scene {
-  left: auto;
-  right: -14px;
-  transform: scaleX(-1);
-}
-// Finished: the island with the crown stands there instead.
-.land-scene[data-complete] {
-  left: 3%;
-  bottom: 8px;
-  width: 290px;
-}
-.mirrored .land-scene[data-complete] {
-  left: auto;
-  right: 3%;
-  transform: none;
+@keyframes story-drift {
+  from { transform: translateX(-16%); }
+  to { transform: translateX(54%); }
 }
 
 /* The sign: a board on two posts, standing in the ground beside the road. */
@@ -189,11 +124,11 @@ $display: var(--studio-display, #{$font-sans});
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: 26px;
+  bottom: 16px;
   display: grid;
   justify-items: center;
   max-width: 34%;
-  transform: translateX(-34%);
+  transform: translateX(-50%);
   &::before,
   &::after {
     content: "";
@@ -202,7 +137,8 @@ $display: var(--studio-display, #{$font-sans});
     width: 13px;
     height: 74px;
     border-radius: 4px 4px 6px 6px;
-    background: var(--rim);
+    background: linear-gradient(90deg, #673e26, #ae6636 35%, #8a4928 74%, #562e19);
+    box-shadow: 2px 4px 3px rgb(55 45 16 / 24%);
   }
   &::before {
     left: 17%;
@@ -214,35 +150,30 @@ $display: var(--studio-display, #{$font-sans});
 .mirrored .land-sign {
   left: auto;
   right: 50%;
-  transform: translateX(34%);
+  transform: translateX(50%);
 }
 .sign-board {
   position: relative;
   z-index: 1;
-  margin-bottom: 48px;
-  padding: 16px 24px 15px;
-  border-radius: 12px;
-  background:
-    linear-gradient(transparent calc(50% - 1px), var(--rim) 0 calc(50% + 1px), transparent 0),
-    var(--board);
-  box-shadow:
-    inset 0 0 0 4px var(--rim),
-    0 6px 0 var(--rim),
-    0 14px 14px rgba($moss-900, 0.18);
+  min-width: min(224px, 30cqw);
+  margin-bottom: 38px;
+  padding: 18px 28px;
+  background: url("../assets/story/sign.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 3px rgb(65 32 14 / 20%));
   color: $ivory;
+  text-shadow: 0 2px 1px #63341e;
   text-align: center;
   h2 {
     position: relative;
     margin: 0;
     padding: 0 6px;
-    background: var(--board);
     font: 600 #{$fs-4xl}/1.12 $display;
     letter-spacing: 0;
     text-wrap: balance;
   }
 }
-.land-history .sign-board {
-  color: $pine-deep;
+.sign-board[data-complete] .sign-bar i {
+  background: $sage-light;
 }
 .sign-progress {
   position: relative;
@@ -251,7 +182,6 @@ $display: var(--studio-display, #{$font-sans});
   gap: 9px;
   margin-top: 6px;
   padding: 0 6px;
-  background: var(--board);
   font-size: $fs-md;
   font-weight: 800;
   line-height: 1.3;
@@ -267,7 +197,8 @@ $display: var(--studio-display, #{$font-sans});
   height: 9px;
   overflow: hidden;
   border-radius: 5px;
-  background: var(--rim);
+  background: #613319;
+  box-shadow: 0 1px 1px #d6884b;
   i {
     display: block;
     height: 100%;
@@ -384,7 +315,7 @@ $display: var(--studio-display, #{$font-sans});
     stroke-linejoin: round;
   }
   .road-meadow {
-    fill: color-mix(in srgb, var(--ground) 62%, var(--near));
+    fill: color-mix(in srgb, var(--near) 18%, transparent);
   }
   .road-square {
     fill: var(--road);
@@ -393,12 +324,18 @@ $display: var(--studio-display, #{$font-sans});
   }
   .road-edge {
     stroke: var(--edge);
-    stroke-width: calc(50px * var(--s));
-    transform: translateY(5px);
+    stroke-width: calc(48px * var(--s));
+    transform: translateY(4px);
+    filter: drop-shadow(0 3px 3px rgb(93 66 22 / 20%));
   }
   .road-face {
     stroke: var(--road);
     stroke-width: calc(42px * var(--s));
+  }
+  .road-stones {
+    stroke: color-mix(in srgb, var(--road) 60%, #fff4dc);
+    stroke-width: calc(32px * var(--s));
+    stroke-dasharray: calc(9px * var(--s)) calc(42px * var(--s));
   }
   // What you have walked: a line of footmarks.
   .road-steps {
@@ -425,17 +362,6 @@ $display: var(--studio-display, #{$font-sans});
 }
 .scenery-landmark {
   width: calc(168px * var(--s));
-}
-.scenery-edge {
-  bottom: 0;
-  width: min(44%, 400px);
-  translate: none;
-  &.scenery-left {
-    left: -10px;
-  }
-  &.scenery-right {
-    right: -10px;
-  }
 }
 .step {
   position: absolute;
@@ -489,13 +415,29 @@ $display: var(--studio-display, #{$font-sans});
 .step.current {
   z-index: 3;
 }
-.step.locked {
-  .step-stone {
-    --top: #{$sage-50};
+.land-path .step {
+  .step-stone::before {
+    inset: auto -2% -8%;
+    height: 49%;
+    border-radius: 0;
+    box-shadow: none;
+    background: url("../assets/story/waiting.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 5px 4px rgb(54 57 18 / 28%));
+  }
+  &.done .step-stone::before {
+    background-image: url("../assets/story/open.webp");
+  }
+  &.current .step-stone::before {
+    background-image: url("../assets/story/next.webp");
   }
   .step-figure {
-    filter: grayscale(0.75);
-    opacity: 0.62;
+    filter: drop-shadow(1px 4px 3px rgb(58 45 26 / 22%));
+  }
+  &.locked .step-figure {
+    filter: saturate(.5) brightness(.93) drop-shadow(1px 3px 2px rgb(48 53 23 / 18%));
+  }
+  .step-mark {
+    box-shadow: 0 2px 4px rgb(36 76 41 / 24%);
   }
 }
 a.step {
@@ -511,13 +453,13 @@ a.step {
   }
 }
 // The boss's gate, with the boss in front of it.
-.step.boss {
+.land-path .step.boss {
   transform: translate(-50%, calc(-150px * var(--s)));
   .step-stone {
     width: calc(196px * var(--s));
     height: calc(178px * var(--s));
     &::before {
-      height: 32%;
+      height: 36%;
     }
   }
   .step-figure {
@@ -908,68 +850,47 @@ a.step {
   .land.locked .land-view {
     border-radius: 0 0 26px 26px;
   }
-  .land-ridge {
-    height: 128px;
-  }
-  .land-scene {
-    left: -22px;
-    width: 218px;
-  }
-  .mirrored .land-scene {
-    right: -22px;
-  }
-  .land-scene[data-complete] {
-    left: 2px;
-    width: 168px;
-  }
-  .mirrored .land-scene[data-complete] {
-    right: 2px;
-  }
-  .land-tree.t2,
-  .land-tree.t3 {
+  .land-cloud {
     display: none;
   }
-  .land-tree.t1 {
-    width: 58px;
-  }
-  .land-cloud.a {
-    bottom: 196px;
-    width: 78px;
-  }
-  .land-cloud.b,
-  .land-birds {
-    display: none;
-  }
-  .land-sign {
-    left: 14px;
-    bottom: auto;
-    top: calc(100% - var(--view) + 14px);
-    max-width: 170px;
-    transform: none;
-    justify-items: start;
-    &::before,
-    &::after {
-      display: none;
+  @media (max-width: 539px) {
+    .land-sign {
+      left: 14px;
+      bottom: auto;
+      top: calc(100% - var(--view) + 7px);
+      max-width: min(170px, 44cqw);
+      transform: none;
+      justify-items: start;
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+    .mirrored .land-sign {
+      left: auto;
+      right: 14px;
+      transform: none;
+      justify-items: end;
+    }
+    .sign-board {
+      margin: 0;
     }
   }
-  .mirrored .land-sign {
-    left: auto;
-    right: 14px;
-    transform: none;
-    justify-items: end;
-  }
   .sign-board {
-    margin: 0;
-    padding: 10px 11px;
+    max-width: 100%;
+    padding: 13px clamp(10px, 4cqw, 18px);
     h2 {
-      font-size: $fs-2xl;
+      font-size: clamp(16px, 5cqw, 21px);
+      overflow-wrap: anywhere;
     }
   }
   .sign-progress {
-    gap: 7px;
+    gap: 5px;
+    font-size: clamp(12px, 3.5cqw, 14px);
+    padding: 0;
   }
   .sign-bar {
-    width: 42px;
+    width: clamp(30px, 10cqw, 42px);
   }
   .land-boss {
     right: 16px;

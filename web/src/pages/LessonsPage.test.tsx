@@ -5,7 +5,7 @@ import { setLessonSoundOn } from '../hooks/useNarration';
 import { moveLabel, narrationBeats } from './LessonsPage';
 import { namedSquares } from './LessonsPage/text';
 import { lessonHighlights } from '../lib/settings';
-import { enterStoryLesson, leaveStoryLesson } from '../lib/story';
+import { completeGauntlet, enterStoryLesson, leaveStoryLesson } from '../lib/story';
 import { makeDrill, reach, squareName } from '../lib/drills';
 import type { Lesson, LessonCatalog } from '../types';
 
@@ -421,6 +421,44 @@ describe('Lessons', () => {
     expect(screen.getByText('Black escapes.')).toBeInTheDocument();
   });
 
+  test.each([0, 10])('the finish waits for the step to confirm %i XP before checking the weekly place', async xpGained => {
+    const server = fakeServer();
+    let saved = false;
+    let finish!: () => void;
+    const posted = new Promise<void>(resolve => { finish = resolve; });
+    server.on('auth/me', () => ({ email: 'player@example.org' }));
+    server.on('auth/bot-leaderboard', () => ({
+      joined: true, weekStart: '2026-12-14', top: 20, need: {}, rows: [
+        { alias: 'Blue Bear', points: 45, places: { world: { points: saved ? 2 : 1 } } },
+        { alias: 'Red Fox', me: true, points: saved ? 50 : 40, places: { world: { points: saved ? 1 : 2 } } },
+      ],
+    }));
+    server.on('api/lessons/italian', () => lesson({ step: 1 }));
+    server.on('api/lessons/progress', body => ({ step: body?.step }));
+    server.on('api/lessons/italian/steps/quiz', async () => {
+      await posted;
+      saved = xpGained > 0;
+      return { ok: true, xpGained, xp: 40 + xpGained, level: 1 };
+    });
+    const asked = () => server.calls.filter(call => call.path === 'auth/bot-leaderboard').length;
+    renderAt('/lessons/italian/2');
+    fireEvent.click(await screen.findByRole('button', { name: 'Castled' }));
+    await waitFor(() => expect(asked()).toBe(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finish lesson/ }));
+    await waitFor(() => expect(document.querySelector('.lesson-done')).toBeInTheDocument());
+    expect(asked()).toBe(1);
+    await act(async () => finish());
+    if (xpGained) {
+      const link = await screen.findByRole('link', { name: /Up from 2 to 1 this week.*You passed Blue Bear/ });
+      expect(link).toHaveClass('compact');
+      expect(asked()).toBe(2);
+    } else {
+      expect(document.querySelector('.climb')).toBeNull();
+      expect(asked()).toBe(1);
+    }
+  });
+
   test('a choose step shuffles once, explains each answer and shows the next lesson on finish', async () => {
     const random = vi.spyOn(Math, 'random').mockReturnValue(0); // This seed swaps the two answers.
     onTestFinished(() => random.mockRestore());
@@ -525,6 +563,21 @@ describe('Lessons', () => {
     } finally {
       leaveStoryLesson();
     }
+  });
+
+  test.each(['gauntlet', 'boss'])('the last lesson in a Story chapter leads to its %s', async kind => {
+    enterStoryLesson('italian');
+    onTestFinished(leaveStoryLesson);
+    if (kind === 'boss') completeGauntlet('opening-ideas');
+    const server = fakeServer();
+    server.on('api/lessons/italian', () => lesson({ step: 2, completed: '2026-10-04' }));
+    server.on('api/lessons', () => ({
+      lessons: [card({ completed: '2026-10-04' }), card({ slug: 'pins', title: 'Pins', category: 'tactics' })],
+      problems: [],
+    }));
+    const { container } = renderAt('/lessons/italian/done');
+    await waitFor(() => expect(container.querySelector(`a[href="/story/${kind}/opening-ideas"]`)).toBeVisible());
+    expect(screen.getByRole('link', { name: 'Back to the map' })).toHaveAttribute('href', '/story');
   });
 
   test('a reel step plays the game like a video: transport, seek, captions', async () => {

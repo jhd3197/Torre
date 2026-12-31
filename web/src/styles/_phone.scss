@@ -210,6 +210,23 @@ $gutter: 14px;
     font-weight: 900;
   }
 }
+.phone-resume.home-recall {
+  img {
+    flex: none;
+    object-fit: contain;
+  }
+  > b {
+    max-width: 36%;
+    text-align: center;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 360px) {
+    gap: 8px;
+    padding: 10px;
+    img { width: 36px; }
+  }
+}
 .phone-resume-board {
   flex: none;
   width: 64px;

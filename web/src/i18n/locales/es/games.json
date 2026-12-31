@@ -153,6 +153,9 @@
   "noMatch": "Ninguna partida coincide con esta búsqueda."
  },
  "summary": {
+  "winBadge": "Victoria",
+  "turns": "Jugadas clave",
+  "aiReview": "Análisis con IA",
   "won": "Ganaste",
   "lost": "Perdiste",
   "drew": "Tablas",

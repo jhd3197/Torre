@@ -4,7 +4,7 @@
 $display: var(--studio-display, #{$font-sans});
 
 /* A few rows of this week's list: beside the Story map (WeekPlace.tsx), and after a win, when your row
-   climbs past the names it passes (Climb.tsx). */
+   shows the points gained and players passed (Climb.tsx). */
 
 .week-place,
 .climb {
@@ -102,53 +102,68 @@ $display: var(--studio-display, #{$font-sans});
     font-weight: 800;
     text-align: center;
   }
-}
-// Four rows are in view. Every row knows its number in the list, so one step moves two of them.
-.climb-view {
-  --row: 40px;
-  position: relative;
-  display: block;
-  height: calc(var(--rows) * var(--row));
-  overflow: hidden;
-  .week-row {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--row);
-    transform: translateY(calc((var(--at) - var(--top)) * var(--row)));
-    &[data-out] {
-      visibility: hidden;
+  min-width: 0;
+
+  .week-head {
+    justify-content: space-between;
+    line-height: 1.16;
+    strong {
+      flex: 1;
+      text-align: start;
+      overflow-wrap: anywhere;
     }
-    @include motion-ok {
-      transition: transform var(--step) cubic-bezier(0.3, 0, 0.3, 1), visibility var(--step);
-    }
-  }
-  .mine {
-    z-index: 1;
-    grid-template-columns: 26px auto minmax(0, 1fr) auto auto;
-    @include motion-ok {
-      transition: transform var(--step) cubic-bezier(0.3, 0, 0.3, 1), background-color 0.4s ease, box-shadow 0.3s ease;
-      &.climbing {
-        background: $sunlight;
-        box-shadow: 0 5px 12px rgba($pine-deep, 0.18);
+    em {
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: $pine-leaf;
+      color: $white;
+      font-size: $fs-md;
+      font-style: normal;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      @include motion-ok {
+        animation: climb-gain 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
       }
     }
   }
-  em {
-    padding: 1px 8px;
-    border-radius: 9px;
-    background: $pine-leaf;
-    color: $white;
+  .climb-pass {
+    color: $pine-deep;
     font-size: $fs-md;
-    font-style: normal;
-    font-weight: 900;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .mine {
     @include motion-ok {
-      animation: climb-gain 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+      animation: climb-arrive 0.45s ease-out both;
     }
+  }
+  &.compact {
+    order: 0;
+    width: min(100%, 390px);
+    gap: 3px;
+    padding: 7px 10px;
+    border-radius: 14px;
+    .week-head {
+      gap: 6px;
+      strong { font-size: $fs-base; }
+      img { width: 24px; height: 24px; }
+    }
+    .week-note,
+    .climb-pass,
+    .week-head em { font-size: $fs-sm; }
+  }
+}
+@keyframes climb-arrive {
+  from {
+    transform: translateY(6px);
+    background: $sunlight;
   }
 }
 @keyframes climb-gain {
   from {
     opacity: 0;
-    transform: scale(0.4);
+    transform: scale(0.65);
   }
 }

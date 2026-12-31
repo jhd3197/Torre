@@ -111,7 +111,9 @@ test('phone review opens your graded moves even before the game save succeeds', 
   const review = await screen.findByRole('link', { name: 'Review the game' });
   const path = '/games/' + loadPlay()?.gameId;
   expect(review).toHaveAttribute('href', path);
-  expect(document.querySelector('.phone-actions a[href^="/games/"]')).toHaveAttribute('href', path);
+  expect(document.querySelector('#result-dialog[open]')).toBeNull();
+  expect(document.querySelector('.phone-actions > :first-child')).toBe(review);
+  expect(screen.getByRole('button', { name: 'Rematch' })).toBeEnabled();
   fireEvent.click(review);
   const row = await screen.findByRole('button', { name: /Move 1: d4/ });
   expect(document.querySelector('.phone-summary')).toContainElement(row);
@@ -206,6 +208,26 @@ const serveMate = () => {
     fen: 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3', result: '0-1', termination: 'checkmate', check: 'e1' }));
   return server;
 };
+
+test.each(['portrait', 'landscape'])('on a %s phone the final board leads directly to review, with details on request', async orientation => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(max-width: 920px)' || (orientation === 'portrait' ? query === '(max-width: 740px)' : query.startsWith('(pointer: coarse)')),
+    addEventListener() {}, removeEventListener() {},
+  }));
+  serveMate();
+  savePlay({ initialFen: START, moves: MATED, playerColor: 'white', level: 4, result: '0-1' });
+  renderAt('/play');
+  const review = await screen.findByRole('link', { name: 'Review the game' });
+  expect(review).toHaveClass('primary');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(document.querySelector('.phone-game-end .stars')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'See result' }));
+  expect(await screen.findByText('Checkmate · Qh4#')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  fireEvent.click(screen.getByRole('button', { name: 'Rematch' }));
+  await waitFor(() => expect(loadPlay()).toMatchObject({ moves: [], result: null, playerColor: 'white', level: 4 }));
+});
 
 test.each(['white', 'black'] as const)('mate names the last move without drawing the board again, from the %s side', async playerColor => {
   serveMate();

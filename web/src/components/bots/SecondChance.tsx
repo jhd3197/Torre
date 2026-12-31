@@ -5,6 +5,7 @@ import { usePlanning } from '../../hooks/usePlanning';
 import { useSounds } from '../../hooks/useSounds';
 import { useNarration } from '../../hooks/useNarration';
 import { api } from '../../lib/api';
+import { finishMove, rememberMove } from '../../lib/returnMove';
 import type { PlaySave } from '../../lib/storage';
 import type { Move } from '../../types';
 import { ChessBoard } from '../ChessBoard';
@@ -34,6 +35,8 @@ export function useMoment(game: PlaySave, on: boolean): Moment | null {
     }, request.signal).then(result => {
       if (request.signal.aborted) return;
       cache.set(game, result);
+      if (result.moment) rememberMove(game);
+      else finishMove(game);
       setMoment(result.moment);
     }).catch(() => { /* Optional on older servers. */ });
     return () => request.abort();
@@ -42,7 +45,7 @@ export function useMoment(game: PlaySave, on: boolean): Moment | null {
 }
 
 // A sandbox for one decision. No game writes, hints or solution views affect the original score.
-export function SecondChance({ moment, onBack }: { moment: Moment; onBack: () => void }) {
+export function SecondChance({ moment, onBack, onSolved }: { moment: Moment; onBack: () => void; onSolved?: () => void }) {
   const { t } = useTranslation('play');
   const { speak, stop } = useNarration();
   const sounds = useSounds('lesson');
@@ -67,8 +70,10 @@ export function SecondChance({ moment, onBack }: { moment: Moment; onBack: () =>
     const reply = moment.replies[uci];
     setLine([{ uci, san: moment.choices[uci] }, ...(reply ? [reply] : [])]);
     setHint(false);
-    if (moment.answers.includes(uci)) sounds.correct();
-    else sounds.wrong();
+    if (moment.answers.includes(uci)) {
+      onSolved?.();
+      sounds.correct();
+    } else sounds.wrong();
   }
 
   return <section className="turning-point" aria-labelledby="moment-title">

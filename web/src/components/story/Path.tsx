@@ -39,6 +39,7 @@ export function Road({ layout, walked, rise }: { layout: PathLayout; walked: num
       <ellipse className="road-square" cx={gateX} cy={gateY + 34 * layout.scale} rx={Math.min(220 * layout.scale, layout.width * 0.46)} ry={96 * layout.scale} />
       <path className="road-edge" d={whole} />
       <path className="road-face" d={whole} />
+      <path className="road-stones" d={whole} />
       <path className="road-steps" d={entryPath(layout, rise) + (split ? trailPath(layout, 0, split).replace(/^M[-\d.,]+/, '') : '')} />
     </svg>
   );

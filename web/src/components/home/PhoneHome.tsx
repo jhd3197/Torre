@@ -1,6 +1,6 @@
 // Home on a phone: the next step, the game you left, four places to go, today's short list and your last games.
 // Every part has its place from the start, so nothing moves when an answer comes in late.
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { usePosition } from '../../hooks/useChess';
@@ -88,7 +88,7 @@ function PhoneToday(props: HomeProps) {
   const { t } = useTranslation('home');
   const { t: tPuzzles } = useTranslation('puzzles');
   const { catalog, puzzles, today } = props;
-  const other = otherStep(props, t, tPuzzles);
+  const other = today || (puzzles?.today && puzzles.today.done < puzzles.today.total) ? otherStep(props, t, tPuzzles) : null;
   const set = puzzles?.today;
   const done = !today && set && set.done >= set.total;
   const waiting = !other && !done && !catalog;
@@ -137,7 +137,7 @@ function PhoneRecent({ games }: { games: GameSummary[] }) {
   );
 }
 
-export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { saved: PlaySave | null; savedBot?: string; games: GameSummary[] }) {
+export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { followUp?: ReactNode; saved: PlaySave | null; savedBot?: string; games: GameSummary[] }) {
   const { t } = useTranslation('home');
   const profile = useProfile();
   const account = useHostedAccount();
@@ -159,8 +159,8 @@ export function PhoneHome({ saved, savedBot, games, ...props }: HomeProps & { sa
         <StudioSlot name="inbox" />
         <Link className="phone-icon-button" to="/settings" aria-label={t('phone.settings')}><img src={PAGE_ART.Settings} alt="" width="30" height="30" /></Link>
       </header>
+      {saved && savedBot ? <PhoneResume saved={saved} bot={savedBot} /> : props.followUp}
       <PhoneHero {...props} name={name} />
-      {saved && savedBot && <PhoneResume saved={saved} bot={savedBot} />}
       <nav className="phone-doors" aria-label={t('practice.label')}>
         <Door to="/play/bots" art={PAGE_ART.Bots} title={t('phone.doors.bots')} />
         {/* Friends play on torre.sh only, so there the arena is one tap further, under More. */}

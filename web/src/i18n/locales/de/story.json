@@ -55,10 +55,11 @@
   }
  },
  "chapter": {
+  "opened": "Kapitel freigeschaltet · {{title}}",
   "lockedLabel": "Kapitel {{number}}, gesperrt",
   "steps": "{{done}} / {{total}} Schritte",
   "stars": "{{earned}} von {{available}} Sternen",
-  "beatBoss": "Besiege {{boss}}, um dieses Kapitel freizuschalten.",
+  "beatBoss": "Verdiene einen Stern gegen {{boss}}, um dieses Kapitel freizuschalten.",
   "finishPrevious": "Schließe zuerst das vorige Kapitel ab."
  },
  "node": {
@@ -180,7 +181,7 @@
  "says": {
   "name": "{{name}}: {{line}}",
   "wait": "Ich warte am Ende auf dich.",
-  "locked": "Erst musst du {{boss}} schlagen. Dann bin ich dran.",
+  "locked": "Hol dir erst einen Stern gegen {{boss}}. Dann bin ich dran.",
   "near_one": "Noch ein Schritt, dann stehst du vor meinem Tor.",
   "near_other": "Noch {{count}} Schritte, dann stehst du vor meinem Tor.",
   "ready": "Hier bin ich. Du bist am Zug.",
@@ -223,6 +224,8 @@
   "need_other": "Noch {{count}} Punkte bis in die Top {{top}}"
  },
  "climb": {
+  "passed": "Du hast {{names}} überholt",
+  "group": "Du hast {{name}} und {{others}} weitere überholt",
   "up": "Von Platz {{from}} auf Platz {{to}}",
   "entered": "Jetzt auf der Liste: Platz {{to}}",
   "same": "Platz {{to}} diese Woche",

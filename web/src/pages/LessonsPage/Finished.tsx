@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Confetti } from '../../components/Confetti';
@@ -12,7 +12,9 @@ import { api } from '../../lib/api';
 import { STORY_ART } from '../../lib/art';
 import { LessonArtwork } from '../../components/LessonArtwork';
 import { gamePath, lessonPath, puzzlePath } from '../../lib/routes';
-import { storyLessonFocus } from '../../lib/story';
+import { bossBeaten, gauntletDone, storyLessonFocus } from '../../lib/story';
+import { STORY_CHAPTERS } from '../../data/story';
+import { storyLessonPath } from '../../components/story/lessonResume';
 import type { Lesson } from '../../types';
 import type { Cinema } from './cinema';
 import { LessonFooter } from './LessonChrome';
@@ -23,7 +25,7 @@ import { useToast } from '../../state/AppData';
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 /** The finish screen: stars, what the run cost and earned, and the road to the next lesson. */
-export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; cinema: Cinema; xp: number; startedAt: number | null }) {
+export function Finished({ lesson, cinema, xp, startedAt, climb }: { lesson: Lesson; cinema: Cinema; xp: number; startedAt: number | null; climb?: ReactNode }) {
   const { t } = useTranslation('lessons');
   const { catalog } = useCatalog();
   const [result, setResult] = useState<Lesson | null>(null);
@@ -36,7 +38,11 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
   const others = pool.filter(l => l.slug !== lesson.slug && !l.completed);
   const position = pool.findIndex(l => l.slug === lesson.slug);
   const next = others.find(l => pool.indexOf(l) > position) ?? others[0];
-  const nextPath = (slug: string) => (inStory ? `/story/lesson/${slug}` : lessonPath(slug));
+  const nextPath = next && (inStory ? storyLessonPath(next) : lessonPath(next.slug));
+  const chapter = inStory && pool.length && STORY_CHAPTERS.find(ch => ch.category === lesson.category);
+  const challenge = chapter && !gauntletDone(chapter.id)
+    ? { label: t('story:node.gauntlet'), to: `/story/gauntlet/${chapter.id}` }
+    : chapter && !bossBeaten(chapter) ? { label: t('home:hero.start.boss'), to: `/story/boss/${chapter.id}` } : null;
 
   // The completion fanfare plays once, when the screen arrives.
   useEffect(() => sounds.complete(), [sounds]);
@@ -61,8 +67,8 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
   const back = inStory ? { label: t('finished.backToMap'), to: '/story' } : { label: t('finished.backToPath'), to: lessonPath() };
   const primary = lesson.coach?.kind === 'placement' ? undefined
     : lesson.coach ? { label: t('finished.backToCoach'), to: '/coach' }
-    : next ? { label: t('finished.next', { title: next.title }), to: nextPath(next.slug) }
-    : back;
+    : next && nextPath ? { label: t('finished.next', { title: next.title }), to: nextPath }
+    : challenge ?? back;
   return (
     <>
       <Place category={lesson.category} className="lesson-done">
@@ -84,9 +90,10 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
           {scored.length > 0 && result && <span>{seconds === null ? help : t('finished.took', { help, time: clock(seconds) })}</span>}
         </p>
 
+        {climb}
         {lesson.coach?.kind === 'placement' ? (
           <PlacementResult lesson={lesson} result={result} titles={Object.fromEntries((catalog?.lessons ?? []).map(l => [l.slug, l.title]))} />
-        ) : !lesson.coach && next ? (
+        ) : !lesson.coach && next && nextPath ? (
           <div className="done-road">
             <span className="road-step done">
               <span className="step-stone">
@@ -95,7 +102,7 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
               </span>
             </span>
             <PlayerFigure className="road-hero"><img className="road-hero" src={STORY_ART.hero} alt="" width="320" height="320" /></PlayerFigure>
-            <Link className="road-step current" to={nextPath(next.slug)}>
+            <Link className="road-step current" to={nextPath}>
               <span className="step-stone"><LessonArtwork lesson={next} size={150} className="step-figure" /></span>
               <strong>{next.title}</strong>
             </Link>
@@ -105,7 +112,7 @@ export function Finished({ lesson, cinema, xp, startedAt }: { lesson: Lesson; ci
         {!lesson.coach && lesson.steps.some(step => step.kind === 'play') && <p className="done-review">{t('finished.reviewLater')}</p>}
 
         <div className="done-links">
-          {inStory && next && !lesson.coach && <Link className="text-button" to="/story">{t('finished.backToMap')}</Link>}
+          {inStory && (next || challenge) && !lesson.coach && <Link className="text-button" to="/story">{t('finished.backToMap')}</Link>}
           {lesson.coach?.game && <Link className="text-button" to={gamePath(lesson.coach.game)}>{t('finished.backToGame')}</Link>}
           <Link className="text-button" to={lessonPath(lesson.slug, 0)}>{t('finished.again')}</Link>
           {lesson.practice && <Link className="text-button" to={puzzlePath(lesson.practice)}>{t('finished.practise')}</Link>}

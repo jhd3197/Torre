@@ -26,6 +26,8 @@ export interface Player {
 export interface Standings {
   joined: boolean;
   alias?: string | null;
+  /** Monday in UTC. Older gateways omit the marker. */
+  weekStart?: string;
   /** How many places a ranking shows. */
   top: number;
   /** What the viewer still needs for a place in it. */

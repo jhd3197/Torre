@@ -126,8 +126,10 @@ export function heroWalk(layout: PathLayout, from: number, to: number): string {
 /** The piece of road that comes over the hill to the first step. */
 export function entryPath(layout: PathLayout, height: number): string {
   const [x, y] = layout.points[0] ?? [layout.width / 2, 0];
-  const lean = (layout.mirrored ? 1 : -1) * layout.gutter * 0.4;
-  return `M${x + lean},${-height} C${x + lean},${-height * 0.3} ${x},${y - 70 * layout.scale} ${x},${y}`;
+  // The paving stones finish just left of the tower in both camera framings.
+  const offset = Math.round(layout.width * (layout.width < 540 ? 0.274 : 0.225));
+  const entrance = layout.mirrored ? layout.width - offset : offset;
+  return `M${entrance},${-height} C${entrance},${-height * 0.3} ${x},${y - 70 * layout.scale} ${x},${y}`;
 }
 
 /** The ground is not one flat field: every other row lies on a meadow of its own, with a wavy edge. */

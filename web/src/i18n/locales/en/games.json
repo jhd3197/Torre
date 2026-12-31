@@ -153,6 +153,9 @@
     "noMatch": "No games match this search."
   },
   "summary": {
+    "winBadge": "Winner",
+    "turns": "Key moves",
+    "aiReview": "AI review",
     "won": "You won",
     "lost": "You lost",
     "drew": "Draw",

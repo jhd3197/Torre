@@ -26,6 +26,10 @@
     }
   },
   "practice": {
+    "retryGame": "Try one move against {{name}}",
+    "retryDetail": "Find a better move from your last game.",
+    "lessonReview": "Review a lesson move",
+    "gameReview": "Revisit a move from your game",
     "remember": "One position from your practice",
     "recall": "Can you solve it without help this time?",
     "reviewOne": "Try it again",

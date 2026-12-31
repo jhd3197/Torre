@@ -4,9 +4,9 @@ import { useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { STORY_CHAPTERS, type StoryChapter } from '../../data/story';
 import { chapterBoss } from '../../data/storyBoss';
-import { STORY_ART, STORY_BIOMES, storyChapterArt } from '../../lib/art';
+import { STORY_ART, STORY_BIOMES } from '../../lib/art';
 import { bossStars, chapterNodes, nodeStates } from '../../lib/story';
-import { chapterScenery, pathLayout, RIDGES, seeded } from '../../lib/storyScenery';
+import { chapterScenery, pathLayout } from '../../lib/storyScenery';
 import type { LessonCard } from '../../types';
 import { Star } from '../Reward';
 import { BossFigure, bossMood } from './Boss';
@@ -14,7 +14,7 @@ import { Hero, Road, SceneryItem, StoryStep } from './Path';
 import { useWidth } from './Scenery';
 
 /** How far the road reaches up into the view, to the top of its hill. */
-const RISE = 84;
+const RISE = 42;
 
 export function Land({ chapter, index, lessons, unlocked, here, botStars, lessonStars }: {
   chapter: StoryChapter; index: number; lessons: LessonCard[]; unlocked: boolean;
@@ -40,28 +40,23 @@ export function Land({ chapter, index, lessons, unlocked, here, botStars, lesson
   const biome = STORY_BIOMES[chapter.category];
   const layout = pathLayout(nodes.length, width, mirrored, current);
   const scenery = biome && unlocked ? chapterScenery(chapter.id, biome, layout, nodes.map(node => node.lesson?.title ?? t('node.gauntlet'))) : [];
-  const ridge = RIDGES[chapter.category];
+  const landscape = new URL(`../../assets/story/${chapter.category}.webp`, import.meta.url).href;
+  const portrait = new URL(`../../assets/story/${chapter.category}-phone.webp`, import.meta.url).href;
   const column = (layout.width - 2 * layout.gutter) / layout.cols;
   const next = current >= 0 ? nodes[current].lesson?.title ?? t('node.gauntlet') : undefined;
-  const tree = (n: number) => biome?.trees[Math.floor(seeded(`${chapter.id}:ridge${n}`) * biome.trees.length)];
   return (
     <section className={`land land-${chapter.category}${unlocked ? '' : ' locked'}${mirrored ? ' mirrored' : ''}`}
       style={{ '--s': layout.scale, zIndex: STORY_CHAPTERS.length - index } as CSSProperties}
       aria-labelledby={unlocked ? `story-${chapter.id}` : undefined} aria-label={unlocked ? undefined : t('chapter.lockedLabel', { number: index + 1 })}>
       <div className="land-view">
+        <picture className="land-horizon">
+          <source media="(max-width: 539px)" srcSet={portrait} width="858" height="708" />
+          <img src={landscape} alt="" width="1836" height="684" loading={index === 0 ? 'eager' : 'lazy'} />
+        </picture>
         <img className="land-cloud a" src={STORY_ART.cloud} alt="" width="224" height="224" loading="lazy" />
         <img className="land-cloud b" src={STORY_ART.cloud} alt="" width="224" height="224" loading="lazy" />
-        {index === 0 && <img className="land-birds" src={STORY_ART.birds} alt="" width="224" height="224" />}
-        {ridge && (
-          <svg className="land-ridge" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-            <path className="far" d={ridge.far} /><path className="near" d={ridge.near} />
-          </svg>
-        )}
-        {biome && [1, 2, 3].map(n => <img key={n} className={`land-tree t${n}`} src={tree(n)} alt="" width="224" height="224" loading="lazy" />)}
-        {biome && <img className="land-scene" src={complete ? STORY_ART.complete : biome.edges[0] ?? storyChapterArt(chapter.id)}
-          data-complete={complete || undefined} alt="" width="640" height="547" />}
         <div className="land-sign">
-          <div className="sign-board" data-tip={chapter.tagline}>
+          <div className="sign-board" data-tip={chapter.tagline} data-complete={complete || undefined}>
             <h2 id={`story-${chapter.id}`}>{chapter.title}</h2>
             {unlocked ? (
               <span className="sign-progress" aria-label={`${t('chapter.steps', { done, total: nodes.length })}, ${t('chapter.stars', { earned, available })}`}
@@ -88,7 +83,7 @@ export function Land({ chapter, index, lessons, unlocked, here, botStars, lesson
       {unlocked && (
         <div className="land-path" ref={map} style={{ height: layout.height }}>
           <Road layout={layout} walked={current >= 0 ? current : done} rise={RISE * layout.scale} />
-          {scenery.map((decor, k) => <SceneryItem key={k} decor={decor} />)}
+          {scenery.filter(decor => decor.kind !== 'edge').map((decor, k) => <SceneryItem key={k} decor={decor} />)}
           {nodes.map((node, i) => (
             <StoryStep key={node.lesson?.slug ?? node.kind} chapter={chapter} node={node} state={states[i]} hero={here && i === current}
               at={layout.points[i]} width={node.kind === 'boss' ? 260 : Math.min(230, column - 8)} botStars={botStars} left={left} next={next}

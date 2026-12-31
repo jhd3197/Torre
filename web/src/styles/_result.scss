@@ -131,6 +131,47 @@
   small { color: $sage-600; font-size: $fs-sm; }
 }
 
+// The last position stays on screen. The full report opens only on request.
+.phone-game-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-block: 5px;
+  color: var(--table-ink, #{$lobby-ink});
+  [role="status"] {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    font-size: $fs-lg;
+  }
+  .stars { flex: none; }
+  .button { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; font-size: $fs-md; white-space: normal; }
+  .start-button { --u: .64px; width: 100%; }
+}
+.shell main .workspace[data-mode="play"].phone-workspace {
+  .phone-talk:has(.phone-game-end) { order: 0; height: auto; overflow: visible; }
+  .phone-actions .phone-action.primary {
+    color: var(--table-on-active);
+    background: var(--table-active);
+  }
+}
+// A rotated phone can use the two-column board. Reserve its left column before
+// the player names are placed, or the board pushes the controls below the fold.
+@media (orientation: landscape) and (max-height: 520px) {
+  .workspace[data-mode="play"]:not(.phone-workspace):has(.phone-actions) {
+    .flat-table { grid-column: 1; grid-row: 1 / 5; }
+    .player { grid-column: 2; }
+    .analysis-panel { grid-row: 3 / 5; }
+    .phone-actions { padding: 6px; gap: 4px; }
+    .phone-action { min-height: 48px; overflow-wrap: anywhere; }
+  }
+}
+
 // ---- the card after a game ----
 #result-dialog {
   width: min(460px, calc(100% - 32px));
@@ -143,18 +184,20 @@
   background: var(--cream);
   &[open] { display: flex; }
 
-  // On a phone it stands on the bottom edge, as wide as the screen.
-  @include down(md) {
+  // A single scroll area keeps even long sets of actions reachable on a short screen.
+  @media (max-width: 740px), (pointer: coarse) and (max-height: 520px) and (min-aspect-ratio: 5/3) {
     width: 100%;
-    height: min(95dvh, 800px); // steady while the numbers come in
+    height: 100dvh;
     max-height: none;
-    margin: auto 0 0;
-    border-radius: 24px 24px 0 0;
-    @include motion-ok { animation: result-rise 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    border-radius: 0;
+    .result-card { overflow-y: auto; overscroll-behavior: contain; }
+    .result-body { flex: none; overflow: visible; }
+    .result-band { position: sticky; top: 0; z-index: 2; }
+    .result-close { background: $ivory; color: $pine-deep; }
+    .result-actions { flex-shrink: 0; }
   }
-}
-@keyframes result-rise {
-  from { transform: translateY(45%); opacity: 0.4; }
 }
 // Beside the board it takes the panel's place, and the finished position stays in view.
 .analysis-panel:has(> #result-dialog[open]) {

@@ -26,6 +26,10 @@
   }
  },
  "practice": {
+  "retryGame": "Tente outro lance contra {{name}}",
+  "retryDetail": "Encontre um lance melhor na sua última partida.",
+  "lessonReview": "Revise um lance da lição",
+  "gameReview": "Revise um lance da sua partida",
   "remember": "Uma posição do seu treino",
   "recall": "Consegue resolver sem ajuda desta vez?",
   "reviewOne": "Tentar de novo",

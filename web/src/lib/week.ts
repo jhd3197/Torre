@@ -1,7 +1,8 @@
 // This week's list, where there is one. The site behind the sign-in keeps it; Torre on your own computer has
 // none, and then everything here stays quiet.
 import { useEffect, useState } from 'react';
-import { nextPlace, placeWith, ranking, type NextPlace, type Player, type Ranked, type Standings } from '../components/ranking/standings';
+import { useTranslation } from 'react-i18next';
+import { nextPlace, ranking, WIN, type NextPlace, type Player, type Ranked, type Standings } from '../components/ranking/standings';
 import { useHostedAccount } from '../hooks/useHostedAccount';
 import { api } from './api';
 
@@ -22,7 +23,7 @@ export function useWeek(when = true): Standings | null | undefined {
   const [list, setList] = useState<Standings | null>();
   const ask = !!account && when;
   useEffect(() => {
-    if (!ask) return;
+    if (!ask) { setList(undefined); return; }
     let live = true;
     void askWeek().then(answer => { if (live) setList(answer); });
     return () => { live = false; };
@@ -58,31 +59,40 @@ export function neighbours(list: Standings, language: string): Placed[] {
 }
 
 export interface Climb {
-  /** Everybody else with a place, best first. */
-  others: Ranked[];
-  /** How many of them are ahead of the player, before and now. */
-  was: number; now: number;
-  /** Points before and now. */
+  /** Nearby players in the current weekly ranking. Never fill gaps with unranked players. */
+  rows: Ranked[];
+  /** Current public listings that went from strictly ahead to strictly behind. */
+  passed: Player[];
   had: number; points: number;
-  /** The place before and now. There is none outside the list's top. */
+  /** Official positions, only when published in the top of each list. */
   from?: number; to?: number;
   next: NextPlace | null;
 }
 
-/** What changed for the player between two looks at the list. Counted in the list as it is now, so that the
- *  names somebody passes and the places agree. */
-export function climb(before: Standings, after: Standings, language: string): Climb | null {
-  const me = after.joined ? after.rows.find(row => row.me) : undefined;
-  if (!me) return null;
+/** Compare two snapshots of the same week. Other players can score, change their tag or hide while we play. */
+export function climb(before: Standings, after: Standings, language: string, botWin = false): Climb | null {
+  const old = before.joined && before.rows.find(row => row.me);
+  const me = after.joined && after.rows.find(row => row.me);
+  if (!old || !me || !old.alias || me.alias !== old.alias || before.weekStart !== after.weekStart) return null;
+  if (me.points <= old.points || (botWin && (me.wins <= old.wins || me.points - old.points < WIN.points))) return null;
+
   const ranked = ranking(after.rows, 'points', 'world', language);
-  const others = ranked.filter(({ row }) => !row.me);
-  const old = before.rows.find(row => row.me);
-  const had = old ? Math.min(old.points, me.points) : me.points;
-  const ahead = (points: number) => others.filter(({ row }) => row.points > points).length;
+  const ahead = new Set(before.rows.filter(row => !row.me && row.places.world?.points && row.points > old.points)
+    .map(row => row.alias));
+  const passed = ranked.filter(({ row }) => row.points < me.points && ahead.has(row.alias)).map(({ row }) => row);
+  const mine = ranked.findIndex(({ row }) => row.me);
+  const start = Math.max(0, Math.min(mine - 1, ranked.length - 4));
   return {
-    others, was: ahead(had), now: ahead(me.points), had, points: me.points,
-    from: old?.places.world?.points ? placeWith(ranked, 'points', had) : undefined,
-    to: ranked.find(({ row }) => row.me)?.place,
+    rows: mine < 0 ? [] : ranked.slice(start, start + 4),
+    passed, had: old.points, points: me.points,
+    from: old.places.world?.points, to: me.places.world?.points,
     next: nextPlace(ranked, 'points', me, after.need.world?.points),
   };
+}
+
+/** Wait for the write before asking again. Keep the same result when switching between phone and full report. */
+export function useClimb(before: Standings | null, saved: boolean, botWin = false) {
+  const { i18n } = useTranslation();
+  const after = useWeek(!!before?.joined && saved);
+  return before && saved && after ? climb(before, after, i18n.language, botWin) : null;
 }

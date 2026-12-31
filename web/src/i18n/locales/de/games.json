@@ -153,6 +153,9 @@
   "noMatch": "Keine Partie entspricht deiner Suche."
  },
  "summary": {
+  "winBadge": "Sieg",
+  "turns": "Schlüsselzüge",
+  "aiReview": "KI-Analyse",
   "won": "Du hast gewonnen",
   "lost": "Du hast verloren",
   "drew": "Remis",

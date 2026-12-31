@@ -55,10 +55,11 @@
     }
   },
   "chapter": {
+    "opened": "Chapter unlocked · {{title}}",
     "lockedLabel": "Chapter {{number}}, locked",
     "steps": "{{done}} / {{total}} steps",
     "stars": "{{earned}} of {{available}} stars",
-    "beatBoss": "Beat {{boss}} to open this chapter.",
+    "beatBoss": "Earn a star against {{boss}} to open this chapter.",
     "finishPrevious": "Finish the chapter before to open this one."
   },
   "node": {
@@ -180,7 +181,7 @@
   "says": {
     "name": "{{name}}: {{line}}",
     "wait": "I’m waiting for you at the end.",
-    "locked": "First you have to beat {{boss}}. Then it’s my turn.",
+    "locked": "First earn a star against {{boss}}. Then it’s my turn.",
     "near_one": "One more step and you’re at my gate.",
     "near_other": "{{count}} more steps and you’re at my gate.",
     "ready": "Here I am. Your move.",
@@ -223,6 +224,8 @@
     "need_other": "{{count}} more points for the top {{top}}"
   },
   "climb": {
+    "passed": "You passed {{names}}",
+    "group": "You passed {{name}} and {{others}} others",
     "up": "Up from {{from}} to {{to}} this week",
     "entered": "You’re on this week’s list: number {{to}}",
     "same": "Number {{to}} this week",

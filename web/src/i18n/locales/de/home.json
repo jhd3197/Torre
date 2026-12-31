@@ -26,6 +26,10 @@
   }
  },
  "practice": {
+  "retryGame": "Noch ein Zug gegen {{name}}",
+  "retryDetail": "Finde in deiner letzten Partie einen besseren Zug.",
+  "lessonReview": "Wiederhole einen Zug aus der Lektion",
+  "gameReview": "Prüfe einen Zug aus deiner Partie",
   "remember": "Eine Stellung aus deinem Training",
   "recall": "Schaffst du es diesmal ohne Hilfe?",
   "reviewOne": "Noch einmal versuchen",

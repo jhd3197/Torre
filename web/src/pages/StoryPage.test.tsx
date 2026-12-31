@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, playMove, renderAt, START, type FakeServer } from '../test/harness';
 import { savePlay } from '../lib/storage';
-import { recordStars } from '../lib/stars';
+import { loadStars, recordStars } from '../lib/stars';
 import { STORY_CHAPTERS } from '../data/story';
 import { chapterBoss } from '../data/storyBoss';
 import { bossMood } from '../components/story/Boss';
@@ -63,7 +63,7 @@ describe('StoryPage', () => {
     const waiting = screen.getAllByRole('button', { name: new RegExp(`^${first.name}: `) })[0];
     expect(waiting).toHaveAccessibleName(`${first.name}: I’m waiting for you at the end of the trail.`);
     expect(screen.getByRole('button', { name: new RegExp(`^${second.name}: `) }))
-      .toHaveAccessibleName(`${second.name}: First you have to beat ${first.name}. Then it’s my turn.`);
+      .toHaveAccessibleName(`${second.name}: First earn a star against ${first.name}. Then it’s my turn.`);
     fireEvent.click(waiting);
     expect(waiting).toHaveAccessibleName(`${first.name}: ${first.hello}`);
   });
@@ -405,6 +405,23 @@ describe('the placement offer', () => {
 });
 
 describe('Story focus mode', () => {
+  test.each([
+    { turns: 20, previous: 0, opens: true },
+    { turns: 19, previous: 0, opens: false },
+    { turns: 20, previous: 1, opens: false },
+  ])('a loss after $turns moves with $previous previous stars only announces a new chapter once', async ({ turns, previous, opens }) => {
+    lessonsServer([{ ...card('back-rank', 'checkmates'), step: 1 }]);
+    const botId = STORY_CHAPTERS[0].bossBotId;
+    if (previous) recordStars(botId, previous);
+    const cycle = ['g1f3', 'g8f6', 'f3g1', 'f6g8'];
+    const moves = Array.from({ length: 2 * turns }, (_, i) => ({ uci: cycle[i % 4], san: 'N' + cycle[i % 4].slice(2) }));
+    savePlay({ initialFen: START, playerColor: 'white', level: 4, result: '0-1', resigned: true, botId, practice: true, moves });
+    renderAt('/play');
+    const link = await screen.findByRole('link', { name: opens ? 'Chapter unlocked · The Mating Net' : 'Back to the map' });
+    await waitFor(() => expect(link).toHaveAttribute('href', opens ? '/story/lesson/back-rank/2' : '/story'));
+    expect(loadStars()[botId] ?? 0).toBe(turns === 20 ? 1 : 0);
+  });
+
   test('the boss page renders shell-less with an exit X that asks before leaving', async () => {
     fakeServer();
     const view = renderAt(`/story/boss/${STORY_CHAPTERS[0].id}`);

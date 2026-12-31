@@ -10,10 +10,11 @@ import { GameLibrary } from '../components/GameLibrary';
 import { FirstPage } from '../components/diary/FirstPage';
 import { AnalysisBanner } from '../components/AnalysisBanner';
 import { GameReview } from '../components/CoachExplain';
-import { GameRecap, recapKey, recapWillPlay } from '../components/GameRecap';
+import '../styles/_game-review.scss';
+import { GameRecap } from '../components/GameRecap';
 import { GradeTable } from '../components/GradeTable';
 import { EvalGraph, type EvalMark, type EvalPoint } from '../components/EvalGraph';
-import { GradeChips, ResultBanner, Versus, WorthALook, type Moment } from '../components/ReviewSummary';
+import { GradeChips, ReviewOverview, WorthALook, type Moment } from '../components/ReviewSummary';
 import { ClockGraph, ClockNumbers } from '../components/ClockGraph';
 import { Mascot } from '../components/Reward';
 import { cachedBoard, isReviewed, reviewedEvals, reviewedResult, reviewPlies } from '../hooks/useChess';
@@ -175,7 +176,7 @@ export function GamePage() {
   const toast = useToast();
   const { game, error, fetchGame } = useGame(id);
   const [flipped, setFlipped] = useState<boolean | null>(null);
-  const phone = usePhone();
+  const phone = usePhone(true);
   const [focus, setFocus] = useState<{ id: string; ply: number; group: number[] } | null>(() =>
     location.state?.fromCoach && ply ? { id, ply: Number(ply), group: [Number(ply)] } : null);
 
@@ -338,7 +339,21 @@ export function GamePage() {
   const ending = botGame && game.headers.Termination === 'Resignation' ? t('play:result.resigned')
     : game.headers.Termination || (termination && t(`arena:endings.${termination.replaceAll(' ', '_')}`, { defaultValue: termination }))
       || t('summary.moves', { count: moveNumber(total) });
-  const winner = game.headers.Result === '1-0' ? whiteName : game.headers.Result === '0-1' ? blackName : null;
+  const userSide = !!record?.user_color;
+  const winner = winnerSide ?? (outcome === 'won' ? userColor : outcome === 'lost' ? (userColor === 'white' ? 'black' : 'white') : null);
+  const moveCount = t('summary.moves', { count: Math.ceil(total / 2) });
+  const finish = [...new Set([winner === 'draw' && t('summary.drew'), ending, moveCount].filter(Boolean))].join(' · ');
+  const sides = [
+    { name: userSide ? t('summary.you') : userName, accuracy: analysis?.accuracy ?? record?.user_accuracy ?? null,
+      you: userSide, picture: figureSrc(userColor, 'king'), rating: showRating ? game.rating?.user : undefined, won: winner === userColor },
+    { name: oppName, accuracy: analysis?.opp_accuracy ?? null, you: false, picture: oppPicture,
+      rating: showRating ? game.rating?.opp : undefined, won: !!winner && winner !== 'draw' && winner !== userColor },
+  ];
+  const choices = botGame ? featured : moments;
+  const standout = choices.find(m => m.ply === strong?.ply);
+  const slip = choices.find(m => ['miss', 'blunder', 'mistake'].includes(m.grade));
+  const picks = [...new Set([slip, standout, ...choices])].filter((m): m is Moment => !!m).slice(0, 2).sort((a, b) => a.ply - b.ply);
+  const inspect = (ply: number) => jumpTo(ply, [ply]);
 
   const title = record?.user_color ? t('game.youVs', { name: oppName }) : t('game.versus', { white: whiteName, black: blackName });
   // The current move as the share sheet names it: "23. Nxe5 (Brilliant) in You vs Duke-BOT".
@@ -428,28 +443,21 @@ export function GamePage() {
         resultText={game.headers.Result} judgments={judgments} bestMoves={bestMoves} autoplay opening={opening} thinkTimes={thinkTimes} you={record?.user_color ? userColor : undefined}
         longThink={longThink(game.headers.TimeControl)} startClock={startClock}
         heading={false} startTab={opened.current.whole ? 'summary' : 'moves'}
-        showSummary={opened.current.whole && record && recap.length && recapWillPlay(record.id) ? recapKey(record.id) : null}
-        movesTop={!reviewing && <>
-          <EvalGraph points={points} marks={marks} cursor={cursor} initialFen={game.initialFen} sans={game.moves.map(m => m.san)} onGo={go}
-            bookExit={game.opening?.exit?.ply} />
-          {thinkTimes && <ClockGraph moves={game.moves} thinkTimes={thinkTimes} startClock={startClock} grades={gradeByPly}
-            longThink={longThink(game.headers.TimeControl)} initialFen={game.initialFen} cursor={cursor} onGo={go} />}
-        </>}
-        summary={<>
-          {game.headers.Result && <ResultBanner outcome={record?.user_color ? outcome : null} result={game.headers.Result} winner={winner} ending={ending} />}
-          {!reviewing && record?.user_color && (
-            <Versus sides={[
-              { name: t('summary.you'), accuracy: analysis?.accuracy ?? record.user_accuracy ?? null, you: true, picture: figureSrc(userColor, 'king'), rating: showRating ? game.rating?.user : undefined },
-              { name: oppName, accuracy: analysis?.opp_accuracy ?? null, you: false, picture: oppPicture, rating: showRating ? game.rating?.opp : undefined },
-            ]} />
-          )}
-          <GameRecap gameId={record?.id ?? null} recap={recap} analyzed={!!(record && analysis)} autoplay={opened.current.whole}
+        finalBoard={finalBoard}
+        summary={openAI => <ReviewOverview sides={sides} ending={finish} highlights={picks}
+          insight={storyText ?? (slip ? slip.title + ' · ' + slip.detail : null)} onMove={inspect} openAI={openAI} />}
+        ai={<>
+          <GameRecap gameId={record?.id ?? null} recap={recap} analyzed={!!(record && analysis)} autoplay={false}
             pose={outcome === 'won' ? 'trophy' : outcome === 'lost' ? 'hug' : outcome === 'drew' ? 'nod' : 'notes'} />
           {record && analysis && <GameReview id={record.id} />}
+          <EvalGraph points={points} marks={marks} cursor={cursor} initialFen={game.initialFen} sans={game.moves.map(m => m.san)} onGo={inspect}
+            bookExit={game.opening?.exit?.ply} />
+          {thinkTimes && <ClockGraph moves={game.moves} thinkTimes={thinkTimes} startClock={startClock} grades={gradeByPly}
+            longThink={longThink(game.headers.TimeControl)} initialFen={game.initialFen} cursor={cursor} onGo={inspect} />}
           {botGame && !reviewing && <WorthALook moments={featured} allMoves={personal} cursor={cursor} onGo={ply => jumpTo(ply, [ply])} />}
           {counts && !reviewing && <GradeChips onGrade={grade => reviewGrade(grade, 0)} counts={counts}
             title={botGame ? t('summary.grades') : record?.user_color ? t('summary.yourMoves') : t('summary.allMoves')} />}
-          {!botGame && !reviewing && <WorthALook moments={moments} cursor={cursor} onGo={go} note={t('game.keyMomentsNote')} />}
+          {!botGame && !reviewing && <WorthALook moments={moments} cursor={cursor} onGo={inspect} note={t('game.keyMomentsNote')} />}
           {!reviewing && thinkTimes && <ClockNumbers moves={game.moves} thinkTimes={thinkTimes} startClock={startClock} initialFen={game.initialFen}
             names={{ white: whiteName, black: blackName }} />}
           {game.opening && (
@@ -459,7 +467,7 @@ export function GamePage() {
               {game.opening.transposed && <p>{t('game.openingTransposed')}</p>}
               {game.opening.exit && (
                 <p>
-                  <button type="button" className="text-button" onClick={() => go(game.opening!.exit!.ply)}>
+                  <button type="button" className="text-button" onClick={() => inspect(game.opening!.exit!.ply)}>
                     {t('game.bookExit', { move: game.opening.exit.move_number, who: t(`game.bookExitBy.${record?.user_color
                       ? (game.opening.exit.played_by === record.user_color ? 'you' : 'opponent') : game.opening.exit.played_by}`) })}
                   </button>
@@ -469,13 +477,13 @@ export function GamePage() {
                 <summary>{t('game.openingMoves')}</summary>
                 <p>{game.opening.line}</p>
               </details>
-              <button type="button" className="text-button" onClick={() => go(game.opening!.ply)}>
+              <button type="button" className="text-button" onClick={() => inspect(game.opening!.ply)}>
                 {t('game.openingPosition')}
               </button>
             </div>
           )}
           {!reviewing && game.phases && record?.user_color && (
-            <div className="game-phases summary-block"><h3>{t('game.byPhase')}</h3><PhaseTable phases={game.phases} other={oppName} starts={game.phase_starts} onGo={go} /></div>
+            <div className="game-phases summary-block"><h3>{t('game.byPhase')}</h3><PhaseTable phases={game.phases} other={oppName} starts={game.phase_starts} onGo={inspect} /></div>
           )}
           {counts && !reviewing && record?.user_color && (
             <details className="summary-block grade-compare">

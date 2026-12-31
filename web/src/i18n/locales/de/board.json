@@ -397,6 +397,7 @@
   }
  },
  "panel": {
+  "ai": "KI",
   "label": "Partieübersicht",
   "moves": "Züge",
   "engine": "Engine",

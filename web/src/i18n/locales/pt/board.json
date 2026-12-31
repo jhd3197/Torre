@@ -397,6 +397,7 @@
   }
  },
  "panel": {
+  "ai": "IA",
   "label": "Painel da partida",
   "moves": "Lances",
   "engine": "Motor",

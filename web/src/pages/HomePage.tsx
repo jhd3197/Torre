@@ -6,6 +6,8 @@ import '../styles/_home.scss';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
+import { ReturnPractice } from '../components/home/ReturnPractice';
+import { availableMove } from '../lib/returnMove';
 import { PhoneHome } from '../components/home/PhoneHome';
 import { PieceStage, lessonPiece } from '../components/PieceStage';
 import { PawnButton } from '../components/StartButton';
@@ -17,7 +19,7 @@ import { HOME_ART, STORY_ART, storyChapterArt } from '../lib/art';
 import type { GamePage } from '../lib/gameLibrary';
 import { lastAnswer, type Kept } from '../lib/lastAnswer';
 import { actionLabel, continueNode, nodeKind, nodeLine, nodePath, nodeTitle, todayText, type CatalogState, type TodaySummary } from '../lib/nextStep';
-import { resumablePlay, type PlaySave } from '../lib/storage';
+import { loadPlay, type PlaySave } from '../lib/storage';
 import type { LessonCatalog, PuzzleCatalog, TodayPlan } from '../types';
 import { FlameIcon, streakWeek } from '../components/story/Streak';
 import { TodayBars } from '../components/puzzles/TodayBars';
@@ -308,9 +310,11 @@ export function HomePage() {
   const phone = usePhone();
   const { puzzles, games, today, settled } = useTodayFirst();
   const catalog = settled ? lessons.catalog : null, boss = lessons.boss;
-  const saved = resumablePlay();
-  const savedBot = useSavedBot(saved);
-  if (phone) return <PhoneHome catalog={catalog} boss={boss} puzzles={settled ? puzzles : null} today={today} games={games} saved={saved} savedBot={savedBot} />;
+  const last = loadPlay();
+  const saved = last?.result ? null : last;
+  const savedBot = useSavedBot(saved ?? (availableMove(last) ? last : null));
+  const followUp = !saved && <ReturnPractice catalog={catalog} puzzles={settled ? puzzles : null} name={savedBot} phone={phone} />;
+  if (phone) return <PhoneHome followUp={followUp} catalog={catalog} boss={boss} puzzles={settled ? puzzles : null} today={today} games={games} saved={saved} savedBot={savedBot} />;
 
   return (
     <section id="home" className="home" aria-label={t('label')}>
@@ -328,6 +332,7 @@ export function HomePage() {
           <span className="home-resume-go">{t('resume.continue')}</span>
         </Link>
       )}
+      {followUp}
       {today ? <PuzzlesHero today={today} /> : <ContinueHero catalog={catalog} boss={boss} />}
       <StudioSlot name="home-actions" />
       <PracticeRow puzzles={puzzles} leading={!!today} />

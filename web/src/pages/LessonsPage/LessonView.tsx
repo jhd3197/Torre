@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNarration, setLessonSoundOn, useLessonSoundOn } from '../../hooks/useNarration';
@@ -6,7 +6,9 @@ import { refreshProfile } from '../../hooks/useProfile';
 import { api } from '../../lib/api';
 import { lessonPath } from '../../lib/routes';
 import { useToast } from '../../state/AppData';
+import { Climb } from '../../components/Climb';
 import { Glyph } from '../../components/Glyph';
+import { useWeekBefore } from '../../lib/week';
 import { LessonIntro } from '../../components/LessonIntro';
 import { Stuck } from '../../components/Stuck';
 import type { Lesson, LessonStep, StepReport, StepScore } from '../../types';
@@ -37,6 +39,8 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
   const [error, setError] = useState<string | null>(null);
   const [autoplay, setAutoplay] = useState(false);
   const [sessionXp, setSessionXp] = useState(0);
+  const [pendingScores, setPendingScores] = useState(0);
+  const visit = useRef(0);
   // When this visit opened its first step: the finish screen shows how long the lesson took.
   const [startedAt, setStartedAt] = useState<number | null>(null);
   // This visit's answers, by step: the recap judges each rule on them.
@@ -60,19 +64,29 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
   }, [slug]);
 
   const onStep = stepParam !== undefined && !finished;
-  useEffect(() => { if (onStep) setStartedAt(at => at ?? Date.now()); }, [onStep]);
+  const week = useWeekBefore(onStep);
+  useEffect(() => {
+    if (!onStep) return;
+    visit.current++;
+    setStartedAt(Date.now());
+    setSessionXp(0);
+    setPendingScores(0);
+  }, [onStep]);
   // Leaving the done screen (taking the lesson again) brings the recap back next time.
   useEffect(() => { if (!finished) { setRecapDone(false); setPractice(null); } }, [finished]);
 
   // A scored step was completed: post its result, bank the XP, refresh the header chip.
   const reportScore = useCallback((stepId: string, result: StepReport) => {
+    const run = visit.current;
+    setPendingScores(n => n + 1);
     setRuns(r => ({ ...r, [stepId]: result }));
     api<StepScore>(`api/lessons/${encodeURIComponent(slug)}/steps/${encodeURIComponent(stepId)}`, result)
       .then(score => {
-        if (score.xpGained > 0) setSessionXp(xp => xp + score.xpGained);
+        if (run === visit.current && score.xpGained > 0) setSessionXp(xp => xp + score.xpGained);
         refreshProfile();
       })
-      .catch(e => toast((e as Error).message));
+      .catch(e => toast((e as Error).message))
+      .finally(() => { if (run === visit.current) setPendingScores(n => n - 1); });
   }, [slug, toast]);
 
   if (error) return <LessonScreen><Stuck action={{ label: t('view.allLessons'), to: lessonPath() }}>{error}</Stuck></LessonScreen>;
@@ -145,7 +159,8 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
               onContinue={() => { stop(); setPractice(p => p && p.at + 1 < p.steps.length ? { ...p, at: p.at + 1 } : null); }} />
           : finished && lesson.rules?.length && !recapDone
             ? <Recap lesson={lesson} runs={runs} cinema={cinema} onPractise={steps => setPractice({ steps, at: 0 })} onFinish={() => setRecapDone(true)} />
-          : finished ? <Finished lesson={lesson} cinema={cinema} xp={sessionXp} startedAt={startedAt} />
+          : finished ? <Finished lesson={lesson} cinema={cinema} xp={sessionXp} startedAt={startedAt}
+              climb={sessionXp > 0 && !pendingScores && <Climb before={week} saved compact />} />
           : <StepView key={step.id} step={step} onContinue={advance} last={last} cinema={cinema} report={report} />}
       </LessonPlaceContext.Provider>
     </LessonScreen>

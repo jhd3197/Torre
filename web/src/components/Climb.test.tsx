@@ -5,15 +5,16 @@ import { boardAfter, fakeServer, playMove, renderAt, START } from '../test/harne
 const row = (alias: string, points: number, place: number, me = false) =>
   ({ alias, points, me, wins: 0, country: null, following: false, places: { world: { points: place } } });
 const before = [row('Calm Owl', 62, 1), row('Quick Fox', 47, 2), row('Late Crab', 44, 3), row('Me', 40, 4, true)];
-const after = [row('Calm Owl', 62, 1), row('Me', 50, 2, true), row('Quick Fox', 47, 3), row('Late Crab', 44, 4)];
+const after = [row('Calm Owl', 62, 1), { ...row('Me', 50, 2, true), wins: 1 }, row('Quick Fox', 47, 3), row('Late Crab', 44, 4)];
 
 /** A game that one move wins, on a site that keeps a list. */
-async function win({ joined = true, coached = false, signedIn = true } = {}) {
+async function win({ joined = true, coached = false, signedIn = true, recorded = true, phone = false } = {}) {
+  if (phone) vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
   const server = fakeServer();
   let won = false;
   if (signedIn) server.on('auth/me', () => ({ email: 'player@example.org' }));
   server.on('auth/bot-leaderboard', () => ({ joined, top: 20, need: {}, rows: won ? after : before }));
-  server.on('api/played', () => { won = true; return { improved: [], recorded: true }; });
+  server.on('api/played', () => { won = true; return { improved: [], recorded }; });
   server.on('api/position', body => {
     const moves = body?.moves as string[];
     return { ...boardAfter(moves), ...(moves.length ? { result: '1-0', termination: 'checkmate' } : {}) };
@@ -26,6 +27,7 @@ async function win({ joined = true, coached = false, signedIn = true } = {}) {
   if (coached) return asked;
   if (signedIn) await waitFor(() => expect(asked()).toBe(1));
   await playMove(/on e2$/, /e4$/);
+  if (phone) return asked;
   // The ways on are there from the start.
   await screen.findByRole('heading', { name: 'You won!' });
   expect(within(document.querySelector<HTMLElement>('.result-actions')!).getByRole('button', { name: 'Rematch' })).toBeEnabled();
@@ -34,13 +36,28 @@ async function win({ joined = true, coached = false, signedIn = true } = {}) {
 
 test('a win shows your row climbing past the names it passed, once the site has counted it', async () => {
   const asked = await win();
-  const climb = await screen.findByRole('link', { name: /^Up from 4 to 2 this week\. 12 points to place\s1$/ });
+  const climb = await screen.findByRole('link', { name: /^Up from 4 to 2 this week\. \+10 points\. You passed Quick Fox and Late Crab\. 12 points to place\s1$/ });
   expect(climb).toHaveAttribute('href', '/leaderboard');
   await waitFor(() => expect(climb.querySelector('.week-head')).toHaveTextContent('Up from 4 to 2 this week'));
   const parts = (line: Element) => [...line.children].map(part => part.textContent);
-  expect(parts(climb.querySelector('.mine')!)).toEqual(['2', 'M', 'You', '+10', '50']);
+  expect(parts(climb.querySelector('.mine')!)).toEqual(['2', 'M', 'You', '50']);
   expect([...climb.querySelectorAll('.week-row:not(.mine)')].map(parts)).toEqual([['1', 'CO', 'Calm Owl', '62'], ['3', 'QF', 'Quick Fox', '47'], ['4', 'LC', 'Late Crab', '44']]);
   expect(asked()).toBe(2);
+});
+
+test('a phone shows who was passed alongside the final position without opening a dialog', async () => {
+  const asked = await win({ phone: true });
+  const climb = await screen.findByRole('link', { name: /You passed Quick Fox and Late Crab/ });
+  expect(climb.closest('.phone-game-end')).toBeVisible();
+  expect(climb).toHaveTextContent('+10 points');
+  expect(climb.querySelector('.week-rows')).toBeNull();
+  expect(asked()).toBe(2);
+});
+
+test('a result the journal did not record cannot claim points from another game', async () => {
+  const asked = await win({ recorded: false });
+  expect(asked()).toBe(1);
+  expect(document.querySelector('.climb')).toBeNull();
 });
 
 test('it stays quiet where nothing can climb', async () => {

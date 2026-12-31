@@ -329,6 +329,7 @@
     }
   },
   "panel": {
+    "ai": "AI",
     "label": "Game panel",
     "moves": "Moves",
     "engine": "Engine",

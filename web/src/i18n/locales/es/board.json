@@ -329,6 +329,7 @@
   }
  },
  "panel": {
+  "ai": "IA",
   "label": "Panel de la partida",
   "moves": "Jugadas",
   "engine": "Motor",
