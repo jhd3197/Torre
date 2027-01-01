@@ -8,6 +8,7 @@ import { api } from '../lib/api';
 import { gradeIcon, type Grade } from '../lib/grades';
 import { lessonPath } from '../lib/routes';
 import { PHASES, type Phase, type PlaySave } from '../lib/storage';
+import type { Judgment } from '../types';
 import type { ReviewPoint } from './bots/TurningPoint';
 
 /** One side's phase: `grade` is null with too few moves to judge (bot_report.phase_grade), `rating`
@@ -27,64 +28,66 @@ export interface BotReportData {
   /** How strongly you and the bot played the whole game, in rating points; null when too short to say. */
   rating?: { you: number | null; bot: number | null };
   /** Your costliest mistake and the position before it, to play again from there. */
-  retry: ({ ply: number; san: string; class: string; fen: string } & Partial<ReviewPoint>) | null;
+  retry: ({ ply: number; san: string; class: Judgment; fen: string } & Partial<ReviewPoint>) | null;
+  /** How many moves of each grade, and the evaluations, White's view (older servers send neither). */
+  grades?: Record<'you' | 'bot', Partial<Record<Grade, number>>>;
+  evals?: [number | null, number | null][];
 }
 
 // A trip to the interactive retry and back must not request the whole game again.
 const reports = new WeakMap<PlaySave, BotReportData>();
 
-export function BotReport({ game, botName, onRetry, onReview }: {
-  game: PlaySave; botName: string; onRetry?: (fen: string) => void; onReview?: (point: ReviewPoint) => void;
-}) {
-  const { t } = useTranslation('play');
-  const [report, setReport] = useState<BotReportData | null>(() => reports.get(game) ?? null);
-  const [failed, setFailed] = useState(false);
+/** The finished game's report, asked for once per game while `on`: undefined while the engine is at
+ *  it, null when there is none (too short, or no engine). */
+export function useBotReport(game: PlaySave, on: boolean): BotReportData | null | undefined {
+  const [report, setReport] = useState<BotReportData | null | undefined>(() => reports.get(game));
   const key = `${game.initialFen} ${game.moves.map(m => m.uci).join(' ')}`;
 
   useEffect(() => {
-    if (game.moves.length < 2) return;
+    if (!on) return;
+    if (game.moves.length < 2) { setReport(null); return; }
     const cached = reports.get(game);
-    if (cached) { setReport(cached); return; }
+    setReport(cached);
+    if (cached) return;
     let live = true;
-    setReport(null);
-    setFailed(false);
     api<BotReportData>('api/played/report', {
-      initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, notes: game.botNotes ?? [],
-    }).then(data => { if (live) { reports.set(game, data); setReport(data); } }, () => { if (live) setFailed(true); });
+      initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, notes: game.botNotes ?? [], elo: game.elo,
+    }).then(data => { if (live) { reports.set(game, data); setReport(data); } }, () => { if (live) setReport(null); });
     return () => { live = false; };
     // The key is the game itself; the save object changes identity on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, on]);
+  return report;
+}
 
-  if (failed || game.moves.length < 2) return null;
-  if (!report) return <p className="bot-report-loading" role="status">{t('report.loading', { name: botName })}</p>;
+/** The costliest mistake as a position to solve, when the report kept the engine's line for it. */
+export function reviewPoint(report: BotReportData | null | undefined): (ReviewPoint & { class: Judgment }) | null {
+  const retry = report?.retry;
+  return retry?.line?.uci?.[0] && retry.line.moves?.[0] && retry.played ? { ...retry, line: retry.line, played: retry.played } : null;
+}
+
+/** The details, folded away under the result: phase by phase, and what the bot was set to. */
+export function BotReport({ report, botName, onRetry, open }: { report: BotReportData; botName: string; onRetry?: (fen: string) => void; open?: boolean }) {
+  const { t } = useTranslation('play');
   const ratings = PHASES.map(phase => report.ratings[phase]?.join(' / ') ?? null);
   const set = ratings.filter(Boolean);
   const steady = new Set(set).size <= 1;
   const retry = report.retry;
-  const point = retry?.line?.uci?.[0] && retry.line.moves?.[0] && retry.played
-    ? { ...retry, line: retry.line, played: retry.played } : null;
   return (
-    <section className="bot-report" aria-label={t('report.title', { name: botName })}>
-      <h3>{t('report.title', { name: botName })}</h3>
-      {point && onReview && <button type="button" className="button primary turning-open" onClick={() => onReview(point)}>
-        {t('turning.open', { san: point.san })}
-      </button>}
+    <details className="bot-report" open={open}>
+      <summary><h3>{t('report.title')}</h3></summary>
       <PhaseTable phases={report.phases} other={botName} ratings={set.length ? ratings : undefined} />
-      {report.rating?.you != null && report.rating.bot != null && (
-        <p className="game-rating-line" title={t('report.ratingNote')}>{t('report.rating', { you: report.rating.you, name: botName, bot: report.rating.bot })}</p>
-      )}
       {set.length > 0 && <p>{steady
         ? t('report.steady', { name: botName, elo: set[0] })
         : t('report.byPhase', { name: botName })}</p>}
       {report.slips.length > 0 && <p>{t('report.slips', { name: botName, count: report.slips.length })}{' '}
         {report.luckySlips > 0 ? t('report.lucky', { count: report.luckySlips }) : t('report.unlucky')}</p>}
-      {report.retry && onRetry && (
-        <button type="button" className="button" onClick={() => onRetry(report.retry!.fen)}>
-          {t('report.retry', { san: report.retry.san, move: `${report.retry.fen.split(' ')[5]}${report.retry.fen.split(' ')[1] === 'b' ? '...' : '.'}` })}
+      {retry && onRetry && (
+        <button type="button" className="button" onClick={() => onRetry(retry.fen)}>
+          {t('report.retry', { san: retry.san, move: `${retry.fen.split(' ')[5]}${retry.fen.split(' ')[1] === 'b' ? '...' : '.'}` })}
         </button>
       )}
-    </section>
+    </details>
   );
 }
 
@@ -134,13 +137,15 @@ export function PhaseTable({ phases, other, ratings, starts, onGo }: {
 }
 
 /** Why a game was drawn, for players who think the bot cheated them out of a win. */
-export function DrawRule({ termination, onNavigate }: { termination: string; onNavigate?: () => void }) {
+export function DrawRule({ termination, move, onNavigate }: { termination: string; move?: string; onNavigate?: () => void }) {
   const { t } = useTranslation('play');
   const key = termination.replace(/ (\w)/g, (_, c: string) => c.toUpperCase());
   const known = ['stalemate', 'insufficientMaterial', 'threefoldRepetition', 'fivefoldRepetition', 'fiftyMoves', 'seventyfiveMoves'];
   if (!known.includes(key)) return null;
+  const rule = move && key === 'threefoldRepetition' ? 'repetitionClaim'
+    : move && key === 'fiftyMoves' ? 'fiftyClaim' : key;
   return (
-    <p className="result-rule">{t(`drawRule.${key}`)}{' '}
+    <p className="result-rule">{t(`drawRule.${rule}`, { move })}{' '}
       <Link className="text-button" to={lessonPath(key === 'stalemate' ? 'stalemate' : 'draws')} onClick={onNavigate}>{t('drawRule.lesson')}</Link>
     </p>
   );

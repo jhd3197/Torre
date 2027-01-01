@@ -3,13 +3,13 @@
 // words, then the line to follow glows, then an arrow shows the move.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { MascotPose } from '../../components/Reward';
+import { Star, type MascotPose } from '../../components/Reward';
 import { useSounds, useVerdictSound } from '../../hooks/useSounds';
 import { between, lines, makeDrill, nextMove, reach, squareName, whyNot, type DrillLayout, type Occupants } from '../../lib/drills';
 import { hardMode } from '../../lib/settings';
 import type { DrillStep } from '../../types';
 import { useAutoplayStart, useContinueAfter, useSpeakThenContinue } from './cinema';
-import { DrillBoard, DrillStar, type DrillMarks } from './DrillBoard';
+import { DrillBoard, type DrillMarks } from './DrillBoard';
 import { StepLayout, type ScoredProps, type StepBar } from './StepLayout';
 
 /** How long each move of a watched drill takes. */
@@ -229,7 +229,7 @@ export function DrillView({ step, onContinue, last, cinema, report }: ScoredProp
       {step.kind === 'stars' && (
         <div className="drill-tray" aria-label={t('drill.collected', { count: collected, total: layout.stars.length })}>
           <span className="drill-tray-stars">
-            {layout.stars.map((s, i) => <span key={s} className={i < collected ? 'got' : ''}><DrillStar /></span>)}
+            {layout.stars.map((s, i) => <span key={s} className={i < collected ? 'got' : ''}><Star size={28} earned={i < collected} /></span>)}
           </span>
           {!watching && <span className="drill-moves">{t('drill.moves', { count: run.moves, par: layout.par })}</span>}
         </div>

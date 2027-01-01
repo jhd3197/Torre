@@ -1,4 +1,6 @@
 // Stars: up to three per game, and the best result against each bot, kept in this browser.
+import type { Bot } from '../data/bots';
+import type { BotCollection } from '../data/collections';
 import type { Color } from '../types';
 
 const STARS_KEY = 'chess-jd-stars-v1';
@@ -25,6 +27,11 @@ export function starGoals(result: string, you: Color, yourMoves: number): StarGo
     { id: 'win', earned: outcome === 'win' },
   ];
 }
+
+/** Where a bot's stars are kept: Stockfish's per skill level, and an event's bots (on its rating ladder) apart
+ *  from the same bot at its usual rating. */
+export const starsKey = (bot: Pick<Bot, 'id'>, level: number, collection?: BotCollection) =>
+  bot.id === 'sf18' ? `sf18-l${level}` : collection?.kind === 'season' ? `${collection.id}:${bot.id}` : bot.id;
 
 export const starCount = (goals: StarGoal[]) => goals.filter(goal => goal.earned).length;
 

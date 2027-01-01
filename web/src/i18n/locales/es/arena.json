@@ -3,37 +3,27 @@
   "title": "Arena",
   "enginesLink": "Motores",
   "vs": "vs",
-  "start": "Empezar match",
+  "start": "Empezar la partida",
   "starting": "Empezando…",
-  "stop": "Detener match",
-  "close": "Volver al match en vivo",
+  "stop": "Detener la partida",
+  "close": "Volver a la partida en vivo",
   "eloGap": "{{name}} ≈ +{{elo}} Elo",
   "setup": {
-    "label": "Configuración del match",
-    "title": "Configuración del match",
-    "player1": "Jugador 1",
-    "player2": "Jugador 2",
     "choose": "Elige un jugador",
-    "change": "Cambiar jugador",
-    "pickerLabel": "Jugadores para {{seat}}",
     "legendEra": "Leyendas · {{era}}",
-    "anyStrength": "cualquier fuerza",
-    "legends": "Leyendas",
     "engines": "Motores",
     "humanLike": "Estilo humano",
-    "strength": "Fuerza",
     "fullStrength": "Fuerza máxima",
     "rating": "Juega a {{elo}}",
-    "ccrl": "CCRL {{elo}}",
-    "modelNote": "Entrenado con partidas humanas para jugar como alguien de {{elo}}.",
+    "modelNote": "{{name}} aprendió de partidas humanas y juega como alguien de {{elo}}.",
     "ratings": "Rating",
     "nodeLimit": "Límite de nodos (más gradual)",
     "nodes": "{{nodes}} nodos",
     "nodesRated": "{{nodes}} nodos (~{{elo}})",
-    "legendNote_one": "Abre con las jugadas de su {{games}} partida y luego Stockfish juega a {{elo}}.",
-    "legendNote_other": "Abre con las jugadas de sus {{games}} partidas y luego Stockfish juega a {{elo}}.",
-    "legendNoteUnrated_one": "Abre con las jugadas de su {{games}} partida y luego Stockfish juega a {{elo}} (en su época no había ratings).",
-    "legendNoteUnrated_other": "Abre con las jugadas de sus {{games}} partidas y luego Stockfish juega a {{elo}} (en su época no había ratings).",
+    "legendNote_one": "{{name}} abre con jugadas de {{games}} partida real. Después sigue Stockfish con {{elo}}.",
+    "legendNote_other": "{{name}} abre con jugadas de {{games}} partidas reales. Después sigue Stockfish con {{elo}}.",
+    "legendNoteUnrated_one": "{{name}} abre con jugadas de {{games}} partida real. Después sigue Stockfish. En su época no había Elo, así que juega con {{elo}}.",
+    "legendNoteUnrated_other": "{{name}} abre con jugadas de {{games}} partidas reales. Después sigue Stockfish. En su época no había Elo, así que juega con {{elo}}.",
     "games": "Partidas",
     "movetime": "Tiempo por jugada",
     "seconds": "{{seconds}} s",
@@ -64,8 +54,7 @@
     "aiModelLabel": "Cualquier modelo de IA",
     "aiModelPlaceholder": "proveedor/modelo, p. ej. ollama/llama3.2:3b",
     "aiSeat": "Sentarlo",
-    "aiNote": "Elige entre las jugadas legales que se le muestran, así que nunca juega una ilegal. Ayuda: {{level}}.",
-    "aiLevel": "Ayuda",
+    "aiNote": "{{name}} recibe la posición y todas las jugadas legales, y elige una.",
     "aiLevels": {
       "0": "Ninguna: todas las jugadas legales",
       "1": "Datos y avisos tácticos (sin motor)",
@@ -74,7 +63,6 @@
       "4": "Las 3 mejores de Stockfish, con evaluación",
       "5": "Solo la mejor de Stockfish"
     },
-    "aiEffort": "Razonamiento",
     "aiEffortDefault": "El del modelo",
     "aiEfforts": {
       "low": "Bajo",
@@ -85,20 +73,18 @@
     },
     "costCap": "Límite de gasto",
     "costCapNone": "Sin límite",
-    "aiHint": "Los jugadores de IA usan tus claves de API y pueden tardar minutos por jugada; el límite detiene el match cuando hayan gastado esa cantidad."
+    "aiHint": "Los jugadores de IA usan tus claves de API y pueden tardar minutos por jugada; el límite detiene el match cuando hayan gastado esa cantidad.",
+    "engineNote": "{{name}} es un motor de ajedrez. Puedes cambiar su nivel en Más opciones."
   },
   "kinds": {
-    "legend": "Leyenda",
-    "engine": "Motor",
     "model": "Humano",
     "ai": "Modelo de IA"
   },
   "predict": {
-    "title": "Puntuación esperada",
     "label": "Puntuación esperada: {{first}} {{a}}, {{second}} {{b}}",
-    "even": "Parejos sobre el papel",
+    "even": "Está muy igualado",
     "gap": "{{name}} tiene {{points}} puntos más de rating",
-    "unknown": "Aún no hay ratings que comparar"
+    "unknown": "Nadie sabe quién va a ganar."
   },
   "legends": {
     "more_one": "Añadir {{count}} leyenda más",
@@ -106,13 +92,9 @@
     "source": "Descarga las partidas de una leyenda desde PGN Mentor. Solo se usan las jugadas.",
     "downloading": "Descargando…"
   },
-  "player": {
-    "legend": "sus partidas, luego {{engine}} {{elo}}",
-    "evalTitle": "La evaluación de este motor (vista de las blancas)"
-  },
   "score": {
     "label": "Marcador del match",
-    "preparing": "Leyendo las partidas de las leyendas…",
+    "preparing": "Las leyendas repasan sus partidas.",
     "game": "Partida {{number}} de {{total}}",
     "finished_one": "Match terminado tras {{count}} partida",
     "finished_other": "Match terminado tras {{count}} partidas",
@@ -123,11 +105,10 @@
     "capped_other": "Detenido por el límite de gasto tras {{count}} partidas"
   },
   "book": {
-    "line": "{{name}} jugó esto en {{count}} de {{total}} de sus partidas desde aquí, una de ellas contra {{opponent}} ({{year}}).",
-    "opening": "Todavía en la línea de apertura que recibieron ambos jugadores."
+    "line": "{{name}} jugó esto en {{count}} de {{total}} partidas."
   },
   "replay": {
-    "back": "Volver al duelo",
+    "back": "Volver a la partida",
     "loading": "Preparando la partida…",
     "unavailable": "Esta partida ya no está disponible."
   },
@@ -169,7 +150,6 @@
     "london": "Sistema Londres"
   },
   "recent": {
-    "title": "Matches recientes",
     "games_one": "{{count}} partida",
     "games_other": "{{count}} partidas",
     "stopped": "detenido antes",
@@ -182,7 +162,7 @@
     "open": "SPRT: LLR {{llr}} entre {{lower}} y {{upper}}"
   },
   "ladder": {
-    "title": "Clasificación",
+    "title": "Elo de tus partidas",
     "rankLabel": "Puesto {{rank}}",
     "rangeText": "Rango 95%: {{low}}–{{high}}",
     "scoreText": "{{score}}% de puntos",
@@ -192,21 +172,18 @@
     "hint_other": "Calculado con {{count}} partidas del Arena. Los motores con Elo fijo anclan la escala; más partidas estrechan el rango.",
     "groups_one": "",
     "groups_other": "{{count}} grupos nunca han jugado entre sí, así que compara el Elo solo dentro de cada grupo.",
-    "aiTitle": "Clasificación de IA",
+    "aiTitle": "Modelos de IA",
     "aiLevel": "nivel {{level}}",
     "aiCost": "{{cost}} por partida",
     "aiHint": "Cada modelo, con un nivel de ayuda y un ajuste de razonamiento, tiene su propio Elo. Las partidas contra Stockfish con Elo fijo ponen a los modelos en la escala del ajedrez.",
-    "aiRelative": "Estos modelos solo han jugado entre sí, así que su Elo solo sirve para compararlos. Enfrenta uno a Stockfish con Elo fijo para ponerlos en la escala del ajedrez."
-  },
-  "chance": {
-    "label": "{{first}} {{firstChance}}% · {{second}} {{secondChance}}%",
-    "pending": "Evaluando la posición…"
+    "aiRelative": "Estos modelos solo han jugado entre sí, así que su Elo solo sirve para compararlos. Enfrenta uno a Stockfish con Elo fijo para ponerlos en la escala del ajedrez.",
+    "chessTitle": "Motores y leyendas"
   },
   "result": {
     "wins": "{{name}} gana",
-    "draw": "Match empatado",
+    "draw": "Empate",
     "rematch": "Revancha",
-    "newMatch": "Nuevo match",
+    "newMatch": "Nueva partida",
     "back": "Volver"
   },
   "tally": {
@@ -245,11 +222,122 @@
   "moves": "Jugadas",
   "ai": {
     "thinking": "pensando…",
-    "noReason": "(sin explicación)",
-    "turn": "{{seconds}} s · {{cost}}",
-    "rescued": "el arnés eligió por él",
-    "retried_one": "{{count}} respuesta rechazada",
-    "retried_other": "{{count}} respuestas rechazadas",
     "spent": "Gasto: {{first}} {{a}} · {{second}} {{b}}"
+  },
+  "show": {
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "again": "Ver otra vez",
+    "fast": "El doble de rápido",
+    "sound": "Voz y sonidos",
+    "timeline": "Ir a una jugada",
+    "moveOf": "Jugada {{move}} de {{moves}}",
+    "nextMoment": "Siguiente momento",
+    "nextMatch": "Siguiente partida",
+    "versus": "{{white}} contra {{black}}",
+    "won": "Ganó {{name}}. {{ending}}.",
+    "drawn": "No ganó nadie. {{ending}}.",
+    "whiteAhead": "Las blancas van por delante",
+    "blackAhead": "Las negras van por delante",
+    "level": "Nadie va por delante",
+    "boardStart": "El tablero antes de la primera jugada",
+    "boardAfter": "El tablero después de {{move}}",
+    "impossible_one": "{{count}} jugada imposible",
+    "impossible_other": "{{count}} jugadas imposibles",
+    "randomNote": "Tres respuestas imposibles. Los dados eligen esta jugada.",
+    "loading": "Los jugadores están tomando asiento.",
+    "failed": "La partida no se cargó.",
+    "retry": "Intentar de nuevo",
+    "moments": {
+      "random": "Jugada a los dados",
+      "promotion": "Un peón se convierte en {{piece}}",
+      "impossible": "Jugada imposible",
+      "blunder": "Error grave",
+      "brilliant": "Jugada brillante",
+      "great": "Gran jugada",
+      "mate": "Jaque mate",
+      "draw": "Tablas"
+    },
+    "pieces": {
+      "pawn": "peón",
+      "knight": "caballo",
+      "bishop": "alfil",
+      "rook": "torre",
+      "queen": "dama",
+      "king": "rey"
+    },
+    "why": {
+      "gone": "Ya no tiene {{piece}}.",
+      "empty": "Ahí no hay ninguna pieza.",
+      "theirs": "Esa pieza es del otro bando.",
+      "own": "Ahí está una pieza suya.",
+      "there": "La pieza ya está ahí.",
+      "blocked": "Hay algo en el camino.",
+      "king": "Su rey quedaría en jaque.",
+      "castle": "Aquí no se puede enrocar.",
+      "pawn": "Los peones no se mueven así.",
+      "reach": "Esa pieza no llega ahí.",
+      "unclear": "Dos piezas podrían ir ahí.",
+      "words": "Eso no es una jugada."
+    },
+    "engine": "Motor de ajedrez",
+    "model": "Modelo de IA"
+  },
+  "shows": {
+    "more": "Más partidas",
+    "ask": "¿Quién ganó?",
+    "askFor": "¿Quién ganó «{{title}}»?",
+    "won": "Ganó {{name}}",
+    "drawn": "No ganó nadie",
+    "the-mate-that-was-not-there": "El mate que no existía",
+    "the-queen-was-gone": "Movió una dama ya capturada",
+    "called-one-move-early": "Claude lo vio venir",
+    "seventy-one-impossible-moves": "71 jugadas imposibles",
+    "saved-by-checks": "Salvado por los jaques",
+    "the-pawn-that-became-a-knight": "El peón que se hizo caballo",
+    "one-pawn-traps-a-queen": "Un peón gana una dama",
+    "seven-knight-moves": "Siete jugadas de caballo seguidas",
+    "the-patient-bishop": "El alfil que esperó",
+    "already-there": "El caballo ya estaba ahí"
+  },
+  "made": {
+    "title": "Cómo se hizo esta partida",
+    "real": "Una partida real del {{date}}, mostrada jugada por jugada.",
+    "engine": "es un motor de ajedrez. Tuvo {{seconds}} segundos por jugada.",
+    "model": "es un modelo de IA ({{model}}).",
+    "here": "Funcionó en una computadora normal ({{build}}).",
+    "helpList": "Recibió la posición y una lista de todas las jugadas legales.",
+    "helpFacts": "Recibió la posición y todas las jugadas legales, con lo que cada una captura o ataca.",
+    "effort": "Reflexión: {{effort}}.",
+    "thinking": "Podía pensar {{tokens}} tokens; después tenía que responder.",
+    "listed": "Solo podía responder con una jugada de la lista.",
+    "free": "Podía escribir cualquier jugada. Después de {{count}} respuestas imposibles seguidas, los dados elegían una legal.",
+    "judge": "{{judge}} juzgó cada posición después. De ahí salen la barra y los grandes momentos.",
+    "words": "Lo que dicen los modelos es lo que escribieron, en inglés y abreviado."
+  },
+  "own": {
+    "title": "Tu propia partida",
+    "open": "Elegir a dos jugadores",
+    "running": "Tu partida está en marcha: {{first}} contra {{second}}.",
+    "watch": "Verla",
+    "who": "¿Quién contra quién?",
+    "pickWhite": "¿Quién lleva las blancas?",
+    "pickBlack": "¿Quién lleva las negras?",
+    "everyone": "Ver a todos",
+    "fewer": "Ver menos",
+    "more": "Más opciones",
+    "strengthOf": "{{side}}: ¿qué nivel tiene {{name}}?",
+    "helpOf": "{{side}}: ayuda para {{name}}",
+    "thinkingOf": "{{side}}: cuánto piensa {{name}}",
+    "live": "Tu partida",
+    "soon": "Los jugadores están en camino",
+    "numbers": "Todas las jugadas y los números",
+    "past": "Tus partidas",
+    "answersOf": "{{side}}: ¿qué puede responder {{name}}?",
+    "answersListed": "Solo jugadas que se pueden hacer",
+    "answersFree": "Cualquier jugada; las imposibles se cuentan",
+    "left_one": "Te queda {{count}} partida con un modelo de IA este mes",
+    "left_other": "Te quedan {{count}} partidas con un modelo de IA este mes",
+    "leftNone": "Este mes ya no te quedan partidas con un modelo de IA. El día 1 tienes nuevas."
   }
 }

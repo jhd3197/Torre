@@ -1,13 +1,13 @@
 {
   "label": "Import games",
   "link": {
-    "title": "Review one game from its link",
+    "title": "Link to the game",
     "placeholder": "https://lichess.org/… or https://www.chess.com/game/…",
-    "open": "Open the review",
+    "open": "Review this game",
     "busy": "Fetching the game…",
     "choose": "Which player were you?"
   },
-  "sourceLabel": "Where your games are",
+  "sourceLabel": "Where are your games?",
   "sources": {
     "chesscom": {
       "name": "Chess.com",
@@ -18,8 +18,12 @@
       "note": "Every game from your account"
     },
     "file": {
-      "name": "PGN file or JDM archive",
+      "name": "PGN or JDM file",
       "note": "Open files or paste a game"
+    },
+    "link": {
+      "name": "One link",
+      "note": "A single game from Chess.com or Lichess"
     }
   },
   "account": {
@@ -77,15 +81,15 @@
     "count_other": "{{count}} games so far",
     "finishing": "Almost done…",
     "cancel": "Cancel",
-    "cancelled": "Import cancelled."
+    "cancelled": "Import canceled."
   },
   "preview": {
     "title_one": "{{count}} game found",
     "title_other": "{{count}} games found",
     "fresh_one": "{{count}} new",
     "fresh_other": "{{count}} new",
-    "have_one": "{{count}} already in your library",
-    "have_other": "{{count}} already in your library",
+    "have_one": "you already have {{count}}",
+    "have_other": "you already have {{count}}",
     "selectNew": "Select new",
     "selectNone": "Select none",
     "nothing": "No games were found. Try a longer range.",
@@ -98,7 +102,7 @@
       "moves": "Moves"
     },
     "pick": "Import the game against {{opponent}} on {{date}}",
-    "inLibrary": "In library",
+    "inLibrary": "You have it",
     "white": "White",
     "black": "Black",
     "results": {
@@ -117,14 +121,14 @@
   },
   "done": {
     "review": "Review game against {{name}}",
-    "added_one": "{{count}} game added to your library",
-    "added_other": "{{count}} games added to your library",
+    "added_one": "{{count}} game added",
+    "added_other": "{{count}} games added",
     "duplicates_one": "{{count}} was already there.",
     "duplicates_other": "{{count}} were already there.",
-    "analyze": "Analyse new games",
+    "analyze": "Analyze new games",
     "running": "Analysis running…",
     "analyzing": "Analysis started. Your insights update as each game finishes.",
-    "open": "Open games",
+    "open": "Open my games",
     "more": "Import more"
   }
 }

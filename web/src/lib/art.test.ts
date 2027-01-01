@@ -1,6 +1,6 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { lessonArt, openingArt, PAGE_ART, PROGRESS_ART, PUZZLE_ART } from './art';
+import { BOSS_POSES, bossArt, lessonArt, openingArt, PAGE_ART, PROGRESS_ART, PUZZLE_ART } from './art';
 import type { LessonCategory } from '../types';
 
 test('openings are matched by name, most specific first', () => {
@@ -26,9 +26,25 @@ test('lessons find their art by slug, then by whole words', () => {
   expect(lessonArt('something-new')).toBe('art/badges/scholar-color.webp');
 });
 
+test('no two lessons of a Story chapter show the same picture', () => {
+  const folder = resolve('../torre/content/lessons');
+  const chapters: Record<string, [string, string][]> = {};
+  for (const file of readdirSync(folder).filter(name => name.endsWith('.json') && name !== 'units.json')) {
+    const slug = file.slice(0, -'.json'.length);
+    const { unit, category } = JSON.parse(readFileSync(resolve(folder, file), 'utf-8')) as { unit?: string; category: string };
+    // The Story map draws this one itself (LessonArtwork).
+    if (slug !== 'en-passant') (chapters[category] ??= []).push([slug, lessonArt(slug, unit)]);
+  }
+  expect(Object.keys(chapters)).toHaveLength(7);
+  for (const lessons of Object.values(chapters)) {
+    const twice = lessons.filter(([, art]) => lessons.filter(other => other[1] === art).length > 1);
+    expect(twice).toEqual([]);
+  }
+});
+
 test('a series without its own art takes its champion or era', () => {
   expect(lessonArt('some-game', 'Judit Polgár')).toBe('art/history/polgar.webp');
-  expect(lessonArt('hastings-1895', 'Great Tournaments')).toBe('art/history/romantic-era.webp');
+  expect(lessonArt('some-event', 'Great Tournaments')).toBe('art/history/romantic-era.webp');
   expect(lessonArt('the-rook', 'Rules of the game')).toBe('art/pieces/white-rook.webp');
 });
 
@@ -57,4 +73,9 @@ test('the coach picks a cover from the lesson metadata even if the slug contains
   expect(placement('endgames')).toBe(PAGE_ART.Endgames);
   expect(placement('openings')).toBe(PAGE_ART.Openings);
   expect(placement('tactics')).toBe(PAGE_ART.Puzzles);
+});
+
+test('every drawn pose of a boss exists', () => {
+  const files = Object.keys(BOSS_POSES).flatMap(id => BOSS_POSES[id].map(pose => bossArt({ id }, pose)!));
+  expect(files.filter(file => !existsSync(resolve('public', file)))).toEqual([]);
 });

@@ -1,21 +1,18 @@
 // The lesson screen's frame (Torre Lesson design): a header with the exit and one bar per step,
 // the section chip over each step, the step outline, and the sticky footer that holds the hint
 // and the one primary action. Intro, steps and the finish screen all sit in it.
+import { QuickSettings } from '../../components/QuickSettings';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { PawnButton } from '../../components/StartButton';
 import { useFocusExit } from '../../components/story/FocusMode';
 import { lessonPath } from '../../lib/routes';
 import type { Lesson, LessonStep } from '../../types';
 import { sectionOf, type Section } from './kinds';
-import { Glyph } from '../../components/Glyph';
+import { Glyph, type Mark } from '../../components/Glyph';
 
-const SECTION_ICONS: Record<Section, string> = {
-  learn: 'M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z',
-  watch: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  try: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-  quiz: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
-};
+const SECTION_MARKS: Record<Section, Mark> = { learn: 'book', watch: 'eye', try: 'target', quiz: 'ask' };
 
 /** The lesson the screen shows and where the reader is in it, for the parts that list its steps. */
 export interface LessonPlace {
@@ -30,8 +27,7 @@ export function SectionChip({ section, icon = true, label }: { section: Section;
   const { t } = useTranslation('lessons');
   return (
     <span className={`lesson-chip section-${section}`}>
-      {icon && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"
-        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SECTION_ICONS[section]} /></svg>}
+      {icon && <Glyph name={SECTION_MARKS[section]} size={15} />}
       {label ?? t(`section.${section}`)}
     </span>
   );
@@ -79,20 +75,16 @@ export function LessonHeader({ lesson, index, reached, onNavigate, tools }: {
   const { t } = useTranslation('lessons');
   const exit = useFocusExit();
   const count = lesson.steps.length;
-  const cross = (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-      <path d="M6 6l12 12M18 6 6 18" />
-    </svg>
-  );
-  const label = index === null ? t('view.intro') : index >= count ? t('view.complete') : `${index + 1} / ${count}`;
+  const cross = <Glyph name="cross" size={22} />;
+  const unit = lesson.unitTitle ?? lesson.unit ?? t('intro.kicker');
   return (
     <header className="lesson-top">
       {exit
         ? <button type="button" className="lesson-exit" aria-label={t('view.leave')} title={t('view.leave')} onClick={exit}>{cross}</button>
         : <Link className="lesson-exit" to={lessonPath()} aria-label={t('view.leave')} title={t('view.leave')}>{cross}</Link>}
       <div className="lesson-top-name">
-        <span>{lesson.unitTitle ?? lesson.unit ?? t('intro.kicker')}</span>
-        <strong>{lesson.title}</strong>
+        {index !== null && <span>{unit}</span>}
+        <strong>{index === null ? unit : lesson.title}</strong>
       </div>
       <nav className="lesson-bars" aria-label={t('view.steps')}>
         {lesson.steps.map((s, i) => {
@@ -106,14 +98,17 @@ export function LessonHeader({ lesson, index, reached, onNavigate, tools }: {
             : <span key={s.id} className={state} aria-label={i <= reached ? name : t('view.stepNotReached', { number: i + 1 })} />;
         })}
       </nav>
+      <QuickSettings />
       {tools}
-      <span className="lesson-top-count">{label}</span>
+      <span className="lesson-top-count">{index !== null && index < count && `${index + 1} / ${count}`}</span>
     </header>
   );
 }
 
 export interface FooterAction {
   label: string; onClick?: () => void; disabled?: boolean; to?: string;
+  /** It starts the whole thing: the clay key with the pawn. */
+  start?: boolean;
   /** For a button that shows or hides a part of the page: whether it is open, and that part's id. */
   expanded?: boolean; controls?: string;
 }
@@ -170,8 +165,7 @@ export function LessonFooter({ tone = 'neutral', primary, secondary = [], hint }
           <button type="button" className={`lesson-hint-button${hint.used ? ' used' : ''}`} aria-label={hint.label} title={hint.label}
             disabled={hint.disabled} onClick={hint.onClick}>
             <span className="hint-word">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"
-                strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z" /></svg>
+              <Glyph name="hint" size={20} />
               {hint.word ?? t('footer.hint')}
             </span>
             <span className="hint-pips" aria-hidden="true">
@@ -185,7 +179,7 @@ export function LessonFooter({ tone = 'neutral', primary, secondary = [], hint }
           : <button key={action.label} type="button" className="lesson-soft-button" disabled={action.disabled}
               aria-expanded={action.expanded} aria-controls={action.controls} onClick={action.onClick}>{action.label}</button>)}
         <span className="lesson-footer-gap" />
-        {primary && (primary.to
+        {primary && (primary.start ? <PawnButton onClick={primary.onClick}>{primary.label}</PawnButton> : primary.to
           ? <Link className="lesson-go verdict-primary" to={primary.to}>{primaryBody}</Link>
           : <button type="button" className="lesson-go verdict-primary" disabled={primary.disabled} onClick={primary.onClick}>{primaryBody}</button>)}
       </div>

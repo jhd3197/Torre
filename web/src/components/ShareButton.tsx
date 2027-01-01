@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Sharer } from '../hooks/useShare';
 import type { ShareRequest } from '../lib/share';
+import { Glyph } from './Glyph';
 
 export function ShareButton({ sharer, request, children, className = 'button', id, title, label }: {
   sharer: Sharer;
@@ -24,11 +25,4 @@ export function ShareButton({ sharer, request, children, className = 'button', i
 }
 
 /** A box with an arrow leaving it: the usual sign for sharing. */
-export function ShareIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d="M12 3v12" /><path d="M7 8l5-5 5 5" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
-    </svg>
-  );
-}
+export const ShareIcon = ({ size = 18 }: { size?: number }) => <Glyph name="share" size={size} />;

@@ -1,11 +1,13 @@
-// The lesson's landing screen: the piece or idea it is about, the coach introducing it, the steps
-// ahead, and one Start button that turns the coach on. Starting from a click also lets the browser
-// play audio straight away, so narration begins with the first step.
+// The lesson's first screen, in its land of the Story: its figure on its stone, the coach introducing it, the
+// steps ahead, and one Start button that turns the coach on. Starting from a click also lets the browser play
+// audio straight away, so narration begins with the first step.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mascot } from './Reward';
+import { Glyph } from './Glyph';
 import { VideoDialog } from './VideoDialog';
 import { LessonArtwork } from './LessonArtwork';
+import { Place } from './story/Place';
 import type { Narration } from '../hooks/useNarration';
 import type { Lesson } from '../types';
 import { LessonFooter, StepOutline } from '../pages/LessonsPage/LessonChrome';
@@ -27,13 +29,13 @@ export function LessonIntro({ lesson, resumeAt, speaking, speak, soundOn, onStar
   const [watching, setWatching] = useState(false);
   return (
     <>
-      <div className="lesson-intro">
+      <Place category={lesson.category} className="lesson-intro">
         <div className="lesson-intro-art">
-          <LessonArtwork lesson={lesson} size={200} />
+          <span className="step-stone"><LessonArtwork lesson={lesson} size={200} className="step-figure" /></span>
         </div>
         <div className="lesson-intro-body">
-          <span className="lesson-pill">{t('meta.stepsAbout', { count, minutes: lesson.minutes })}</span>
           <h2>{lesson.title}</h2>
+          <p className="lesson-length">{t('meta.stepsAbout', { count, minutes: lesson.minutes })}</p>
           <div className="coach-row">
             <span className="coach-avatar"><Mascot pose={speaking ? 'excited' : 'wave'} size={72} /></span>
             <div className="coach-bubble">
@@ -41,7 +43,7 @@ export function LessonIntro({ lesson, resumeAt, speaking, speak, soundOn, onStar
               <div className="lesson-intro-sound">
                 <button type="button" className={`lesson-intro-check${speaking ? ' speaking' : ''}`}
                   onClick={() => speak({ narration: t('intro.soundCheck') })}>
-                  <img src="art/ui3d/sound.webp" alt="" width="16" height="16" />{speaking ? t('intro.playing') : t('intro.testSound')}
+                  <Glyph name="sound" size={17} />{speaking ? t('intro.playing') : t('intro.testSound')}
                 </button>
                 <span>{t('intro.coachTitle')}</span>
               </div>
@@ -50,9 +52,9 @@ export function LessonIntro({ lesson, resumeAt, speaking, speak, soundOn, onStar
           <StepOutline variant="intro" steps={lesson.steps} done={i => i < resumeAt} current={resuming ? resumeAt : undefined} />
           {lesson.skipped && <p className="lesson-intro-meta">{t('intro.markedKnown')}</p>}
         </div>
-      </div>
+      </Place>
       <LessonFooter
-        primary={{ label: resuming ? t('intro.continueFrom', { step: resumeAt + 1 }) : t('intro.start'), onClick: () => onStart(true) }}
+        primary={{ label: resuming ? t('intro.continueFrom', { step: resumeAt + 1 }) : t('intro.start'), onClick: () => onStart(true), start: true }}
         secondary={[
           { label: soundOn ? t('intro.startWithoutSound') : t('intro.startSilently'), onClick: () => onStart(false) },
           ...(lesson.video ? [{ label: t('intro.watch'), onClick: () => setWatching(true) }] : []),

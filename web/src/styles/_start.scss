@@ -1,0 +1,310 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The clay buttons that start something (components/StartButton.tsx). One unit is one pixel of the picture at full
+// size, so a smaller button only sets a smaller --u. The ends and the parts that move lie on one sheet with free
+// space between them, and the middle comes from a long strip beside it. Until the pictures are there, the words
+// stand on a plain strip of the same colour.
+@function u($number) {
+  @return calc(#{$number} * var(--u));
+}
+// One part of the sheet, in a box of its own size.
+@mixin part($x, $width, $height, $y: 0) {
+  width: u($width);
+  height: u($height);
+  background: var(--sheet) u(-$x) u(-$y) / u(var(--sheet-width)) auto no-repeat;
+}
+
+.start-button {
+  --u: 1px;
+  --plate: #{$sunlight};
+  --row: 0 0 / auto 100%;
+  --strip: 8;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: $pine-deep;
+  font: 900 #{u(26)}/1 $font-sans;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  @include focus-ring;
+
+  &:focus-visible {
+    border-radius: 18px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  .start-word {
+    position: relative;
+  }
+  .start-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: drop-shadow(0 u(2.5) u(2) rgba($event-ink, 0.32));
+  }
+  &:disabled .start-art {
+    filter: grayscale(0.75) opacity(0.55);
+  }
+  i {
+    all: unset;
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  // Left end, middle, right end. The right end fades in over the middle, on its first 54 units.
+  .start-stretch {
+    isolation: isolate;
+    box-sizing: border-box;
+    height: u(var(--high));
+    padding: 0 u(calc(var(--right-width) - 55)) 0 u(calc(var(--left-width) - 4));
+    background:
+      var(--middle) var(--row) repeat-x content-box,
+      linear-gradient(var(--plate), var(--plate)) 0 u(var(--strip)) / 100% u(38) no-repeat content-box;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: u(var(--left-width));
+      height: 100%;
+      background: var(--sheet) u(calc(-1 * var(--left))) 0 / u(var(--sheet-width)) auto no-repeat;
+    }
+    &::after {
+      right: 0;
+      left: auto;
+      width: u(var(--right-width));
+      background-position-x: u(calc(-1 * var(--right)));
+    }
+  }
+}
+
+// The chess clock: your button is the yellow one. You hit it, and theirs comes up.
+.start-clock {
+  --sheet: url("/art/start/clock.webp");
+  --sheet-width: 394;
+  --middle: url("/art/start/clock-mid.webp");
+  --high: 86;
+  --left: 0;
+  --left-width: 104;
+  --right: 108;
+  --right-width: 158;
+  --strip: 33;
+  height: u(86);
+  max-width: u(900);
+  padding: u(18) u(99) 0;
+
+  &.cream {
+    --sheet: url("/art/start/clock-cream.webp");
+    --middle: url("/art/start/clock-cream-mid.webp");
+    --plate: #{$ivory};
+  }
+  .start-word {
+    font-size: clamp(#{u(17)}, calc(#{u(288)} / var(--letters, 1)), 1em);
+    text-shadow: 0 1px 0 rgba($white, 0.7);
+  }
+  .start-knob {
+    top: 0;
+    left: u(26);
+    width: u(40);
+    height: u(32);
+
+    // The button slides behind the front of its socket.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      @include part(270, 40, 32, 36);
+    }
+    > i {
+      inset: u(-8) 0 u(4);
+      overflow: hidden;
+
+      > i {
+        top: u(8);
+        left: 0;
+        @include part(270, 40, 32);
+      }
+    }
+  }
+  .start-knob.theirs {
+    right: u(26);
+    left: auto;
+
+    &::after {
+      @include part(314, 40, 32, 36);
+    }
+    > i > i {
+      @include part(314, 40, 32);
+      translate: 0 u(11.1);
+    }
+  }
+  .start-hands {
+    top: u(32.9);
+    left: u(28);
+    width: u(36);
+    height: u(36);
+
+    > i {
+      inset: 0;
+      transform-origin: 50% u(20.4);
+      @include part(358, 36, 36, 40);
+      rotate: -62deg;
+    }
+    > i:last-child {
+      background-position-y: 0;
+      rotate: 18deg;
+    }
+  }
+  .start-hands.theirs {
+    right: u(28);
+    left: auto;
+
+    > i {
+      rotate: 128deg;
+    }
+    > i:last-child {
+      rotate: -60deg;
+    }
+  }
+  &:active:not(:disabled) {
+    .start-knob > i > i {
+      translate: 0 u(11.1);
+    }
+    .start-knob.theirs > i > i {
+      translate: 0 0;
+    }
+    .start-hands.theirs > i:last-child {
+      rotate: -36deg;
+    }
+    .start-art,
+    .start-word {
+      translate: 0 u(1);
+    }
+  }
+}
+
+// The key: it stands in a green tray and sinks behind the front of it.
+.start-key {
+  --sheet: url("/art/start/key.webp");
+  --sheet-width: 510;
+  --middle: url("/art/start/key-mid.webp");
+  --high: 76;
+  --row: 0 0 / auto 200%;
+  --left: 0;
+  --left-width: 92;
+  --right: 96;
+  --right-width: 88;
+  height: u(76);
+  max-width: u(560);
+  padding: 0 u(26) u(26.6) u(86);
+
+  .start-art {
+    --plate: #{$pine-deep};
+    --strip: 34;
+  }
+  .start-word {
+    text-shadow:
+      0 1px 0 rgba($lime, 0.95),
+      0 -1px 1px rgba($event-ink, 0.25);
+  }
+  // Room above for the pawn when it steps.
+  .start-well {
+    inset: u(-44) 0 u(19.1);
+    overflow: hidden;
+  }
+  .start-top {
+    --row: 0 100% / auto 200%;
+    --plate: #{$sunlight};
+    --strip: 8;
+    --left: 188;
+    --right: 280;
+    top: u(44);
+    right: 0;
+    left: 0;
+  }
+  .start-shade {
+    top: u(-3.91);
+    left: u(8.45);
+    @include part(424, 86, 48);
+  }
+  .start-pawn {
+    top: u(-19.91);
+    left: u(8.45);
+    transform-origin: 50% 88%;
+    @include part(372, 48, 64);
+  }
+  &:active:not(:disabled) :is(.start-top, .start-word) {
+    translate: 0 u(6.7);
+  }
+}
+
+@media (hover: hover) {
+  .start-button:hover:not(:disabled) .start-art {
+    filter: drop-shadow(0 u(3.5) u(3) rgba($event-ink, 0.34)) brightness(1.035);
+  }
+}
+@include motion-ok {
+  .start-button :is(.start-knob > i > i, .start-hands > i, .start-top, .start-word) {
+    transition:
+      translate 0.15s cubic-bezier(0.3, 1.5, 0.5, 1),
+      rotate 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  .start-button:active :is(.start-knob > i > i, .start-top, .start-word) {
+    transition-duration: 0.05s;
+  }
+  .start-clock:is(:hover, :focus-visible):not(:disabled, :active) .start-knob:not(.theirs) > i > i {
+    translate: 0 u(-3);
+  }
+  // One square forward in an arc, and back in a slide.
+  .start-key :is(.start-pawn, .start-shade) {
+    transition: translate 0.22s ease-in-out;
+  }
+  .start-key:is(:hover, :focus-visible, :active):not(:disabled) {
+    .start-pawn {
+      translate: u(28.5) 0;
+      transition: none;
+      animation: start-step 0.34s ease-in-out;
+    }
+    .start-shade {
+      translate: u(28.5) 0;
+    }
+  }
+}
+@keyframes start-step {
+  0% {
+    transform: translate(u(-28.5), 0);
+  }
+  50% {
+    transform: translate(u(-14), u(-17)) rotate(7deg);
+  }
+  88% {
+    transform: scale(1.05, 0.92);
+  }
+}
+// A high contrast mode draws its own colours: the words in a plain frame.
+@media (forced-colors: active) {
+  .start-button {
+    border: 2px solid;
+  }
+  .start-button .start-art {
+    display: none;
+  }
+}

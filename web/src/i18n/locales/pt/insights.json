@@ -1,14 +1,80 @@
 {
- "gameStats": "Estatísticas das partidas",
- "label": "Seus insights de xadrez",
- "sectionsLabel": "Seções dos insights",
- "sections": {
-  "overview": "Visão geral",
-  "openings": "Aberturas",
-  "learn": "Aprender",
-  "blunders": "Erros graves"
+ "label": "O que suas partidas dizem",
+ "phases": {
+  "opening": "Abertura",
+  "middlegame": "Meio-jogo",
+  "endgame": "Final"
  },
- "coverage": "{{analyzed}} / {{total}} partidas analisadas",
+ "range": {
+  "most": {
+   "opening": "A abertura é o que mais custa a você",
+   "middlegame": "O meio-jogo é o que mais custa a você",
+   "endgame": "O final é o que mais custa a você"
+  },
+  "clean": "Nenhum erro grave",
+  "from_one": "Sua última partida",
+  "from_other": "Suas últimas {{count}} partidas",
+  "practice": {
+   "opening": "Praticar a abertura",
+   "middlegame": "Praticar o meio-jogo",
+   "endgame": "Praticar o final"
+  },
+  "parts": "Parte da partida",
+  "moment": "Lance {{number}} contra {{name}}"
+ },
+ "accuracy": {
+  "up": "Sua precisão está subindo",
+  "down": "Sua precisão está caindo",
+  "steady": "Sua precisão está estável",
+  "few": "Sua precisão",
+  "change": "{{now}}% nas últimas {{count}} partidas, {{before}}% antes",
+  "wait_one": "Mais {{count}} partida e você verá para onde ela vai",
+  "wait_other": "Mais {{count}} partidas e você verá para onde ela vai",
+  "game": {
+   "win": "Vitória contra {{name}}, {{accuracy}}%",
+   "loss": "Derrota para {{name}}, {{accuracy}}%",
+   "draw": "Empate com {{name}}, {{accuracy}}%"
+  },
+  "key": {
+   "win": "Vitória",
+   "loss": "Derrota",
+   "draw": "Empate"
+  },
+  "weakest": "Revisar sua partida mais fraca"
+ },
+ "kinds": {
+  "title": "{{name}} em {{games}} de {{total}} partidas",
+  "games_one": "{{count}} partida",
+  "games_other": "{{count}} partidas",
+  "practice": "Praticar isso"
+ },
+ "starts": {
+  "label": "Resultados por cor e abertura",
+  "white": "De brancas você venceu {{won}} de {{games}}",
+  "black": "De pretas você venceu {{won}} de {{games}}",
+  "first": {
+   "white": "Você começa com {{move}}",
+   "black": "Eles começam com {{move}}"
+  },
+  "results": "{{won}} vitórias, {{drawn}} empates, {{lost}} derrotas",
+  "learn": "Aprender",
+  "review": "Revisar a partida",
+  "none": {
+   "white": "Nenhuma partida de brancas ainda",
+   "black": "Nenhuma partida de pretas ainda"
+  }
+ },
+ "early": {
+  "first_one": "Jogue {{count}} partida",
+  "first_other": "Jogue {{count}} partidas",
+  "title_one": "Mais {{count}} partida",
+  "title_other": "Mais {{count}} partidas",
+  "unread_one": "Falta analisar {{count}} partida",
+  "unread_other": "Falta analisar {{count}} partidas",
+  "text": "Aí você verá onde as perde e o que praticar.",
+  "play": "Jogar uma partida",
+  "import": "Trazer partidas"
+ },
  "replay": "Rever",
  "result": {
   "win": "Vitória",
@@ -16,95 +82,12 @@
   "draw": "Empate"
  },
  "status": {
-  "import": "Importar partidas",
   "retry": "Tentar de novo",
-  "loading": "Carregando insights…",
-  "empty": "Importe partidas para ver seus insights."
- },
- "metrics": {
-  "games": "Partidas",
-  "gamesNote": "{{wins}} vitórias · {{draws}} empates · {{losses}} derrotas",
-  "winRate": "Taxa de vitórias",
-  "winRateNote": "Todas as partidas importadas",
-  "accuracy": "Precisão",
-  "accuracyNote": "Suas partidas analisadas",
-  "avgLoss": "Perda média / lance",
-  "avgLossNote": "Centipeões · quanto menor, melhor",
-  "blunders": "Erros graves / partida",
-  "blundersNote_one": "{{count}} nas partidas analisadas",
-  "blundersNote_other": "{{count}} nas partidas analisadas",
-  "mistakes": "Erros",
-  "mistakesNote_one": "{{count}} imprecisão",
-  "mistakesNote_other": "{{count}} imprecisões"
- },
- "form": {
-  "previous": "Partida anterior",
-  "next": "Próxima partida",
-  "title": "Sua forma ao longo do tempo",
-  "accuracy": "Precisão",
-  "cpl": "Perda em centipeões",
-  "empty": "Analise partidas para ver seu progresso.",
-  "chartLabel_one": "Precisão e perda média em centipeões em {{count}} partida analisada.",
-  "chartLabel_other": "Precisão e perda média em centipeões em {{count}} partidas analisadas.",
-  "detail": "{{result}} · ACPL {{acpl}} · Precisão {{accuracy}} · Erros graves: {{blunders}}",
-  "explore": "Explorar o histórico de partidas",
-  "help": "Passe o mouse ou arraste para explorar · Use as setas do teclado para trocar de partida"
- },
- "phases": {
-  "title": "Por fase da partida",
-  "counts": "Erros graves: {{blunders}} · Erros: {{mistakes}} · Lances: {{moves}}",
-  "empty": "Ainda não há análise por fase."
- },
- "table": {
-  "games": "Partidas",
-  "winRate": "Taxa de vitórias",
-  "acpl": "ACPL"
+  "loading": "Carregando insights…"
  },
  "colors": {
-  "title": "Por cor",
-  "color": "Cor",
-  "blundersPerGame": "Erros graves/partida",
   "white": "Brancas",
   "black": "Pretas"
- },
- "opponents": {
-  "title": "Por adversário",
-  "opponent": "Adversário",
-  "wdl": "V / E / D"
- },
- "openings": {
-  "sort": "Ordenar aberturas",
-  "frequent": "Mais jogadas",
-  "weak": "Menor taxa de vitórias",
-  "strong": "Maior taxa de vitórias",
-  "colorGames_one": "{{color}} · {{count}} partida",
-  "colorGames_other": "{{color}} · {{count}} partidas",
-  "winRate": "de vitórias",
-  "wdl": "Vitórias: {{w}}, empates: {{d}}, derrotas: {{l}}",
-  "analyzed_one": "ACPL {{acpl}} · {{count}} partida analisada",
-  "analyzed_other": "ACPL {{acpl}} · {{count}} partidas analisadas",
-  "empty": "Nenhuma abertura encontrada."
- },
- "recurring": {
-  "title": "Posições recorrentes",
-  "count_one": "{{count}} ocorrência · {{eco}}",
-  "count_other": "{{count}} ocorrências · {{eco}}",
-  "empty": "Ainda não há posições recorrentes."
- },
- "learn": {
-  "empty": "Analise algumas partidas para receber sugestões de treino.",
-  "example": "Ver sua partida",
-  "takeLesson": "Fazer a lição"
- },
- "blunders": {
-  "sort": "Ordenar erros",
-  "cost": "Maior perda",
-  "recent": "Mais recentes",
-  "chance": "Chance de vitória: de {{before}}% para {{after}}%",
-  "empty": "Ainda não há erros analisados.",
-  "intro": "Os lances que mais custaram caro. Tente a posição ou reveja o que aconteceu.",
-  "before": "Posição antes do lance",
-  "replayMove": "Rever o lance jogado"
  },
  "browse": {
   "return": "Voltar ao seu lance",
@@ -132,11 +115,6 @@
   "start": "{{side}} jogam.",
   "gameLine": "Arraste para rever",
   "tunnel": "Depois de {{san}}, {{reply}} ataca {{square}} na outra ala. Compare com a posição antes do seu lance.",
-  "badges": "Só com selos",
-  "sort": "Ordenar lances",
-  "most": "Mais jogados",
-  "rare": "Mais raros",
-  "name": "A–Z",
   "review": "Analisar {{move}}",
   "before": "Antes",
   "played": "Você jogou",
@@ -157,7 +135,6 @@
  },
  "quality": {
   "title": "Seus lances",
-  "note": "{{moves}} lances analisados",
   "devious": "Ardilosos",
   "tricky": "Traiçoeiros",
   "double-edged": "De dois gumes",
@@ -185,8 +162,8 @@
   "book": "De livro",
   "excellent": "Excelentes",
   "miss": "Chances perdidas",
-  "forced": "Forçados",
-  "updating": "Classificações atualizadas: {{current}} de {{total}} lances. A contagem de selos muda conforme as partidas antigas são analisadas de novo."
+  "forced": "Forçados"
  },
- "loadError": "Não deu para carregar a análise. Tente de novo."
+ "loadError": "Não deu para carregar a análise. Tente de novo.",
+ "percent": "{{value}}%"
 }

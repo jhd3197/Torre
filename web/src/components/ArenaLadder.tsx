@@ -25,29 +25,31 @@ export function ArenaLadder({ refresh }: { refresh?: string }) {
   // Models that only ever met each other are rated around 1500, not on the chess scale.
   const relative = models.length > 0 && models.every(p => p.placed_by === 'average');
   return (
-    <>
+    <details className="made arena-ladders">
+      <summary>{t('ladder.title')}</summary>
       {models.length > 0 && (
-        <Rungs id="arena-ai-ladder-title" title={t('ladder.aiTitle')} players={models}
+        <Rungs id="arena-ai-ladder-title" title={t('ladder.aiTitle')} players={models} alone={!chess.length}
           hint={relative ? t('ladder.aiRelative') : t('ladder.aiHint')} />
       )}
       {chess.length > 0 && (
-        <Rungs id="arena-ladder-title" title={t('ladder.title')} players={chess}
+        <Rungs id="arena-ladder-title" title={t('ladder.chessTitle')} players={chess} alone={!models.length}
           hint={`${t('ladder.hint', { count: ladder.games })}${ladder.groups > 1 ? ` ${t('ladder.groups', { count: ladder.groups })}` : ''}`} />
       )}
-    </>
+    </details>
   );
 }
 
-function Rungs({ id, title, players, hint }: { id: string; title: string; players: Rung[]; hint: string }) {
+/** One list of ratings. Its heading only shows when there are two lists to tell apart. */
+function Rungs({ id, title, players, hint, alone }: { id: string; title: string; players: Rung[]; hint: string; alone: boolean }) {
   const { t } = useTranslation('arena');
   // Every range bar shares one scale, from the lowest bound to the highest, with a little room either side.
   const low = Math.min(...players.map(p => p.ci_low)) - 50;
   const high = Math.max(...players.map(p => p.ci_high)) + 50;
   const at = (rating: number) => `${((rating - low) / (high - low)) * 100}%`;
   return (
-    <section className="arena-recent arena-ladder" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      <ol className="arena-list">
+    <section className="arena-ladder" aria-labelledby={id}>
+      <h2 id={id} className={alone ? 'sr-only' : undefined}>{title}</h2>
+      <ol>
         {players.map((p, i) => {
           const fixed = p.placed_by === 'anchor' || p.placed_by === 'nominal';
           const details = [
@@ -59,7 +61,7 @@ function Rungs({ id, title, players, hint }: { id: string; title: string; player
           ];
           return (
             <li key={p.id} className="arena-rung">
-              <span className={`arena-rank${i < 3 ? ` medal-${i + 1}` : ''}`} aria-label={t('ladder.rankLabel', { rank: i + 1 })}>{i + 1}</span>
+              <span className="arena-rank" aria-label={t('ladder.rankLabel', { rank: i + 1 })}>{i + 1}</span>
               <div className="arena-rung-main">
                 <div className="arena-rung-name">
                   <strong>{p.name}</strong>

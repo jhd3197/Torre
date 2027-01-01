@@ -33,6 +33,9 @@ const tap = (at = 0, gain = 1, pitch = 1): Tone[] => [
   { freq: 660 * pitch, slide: 520 * pitch, at, dur: 0.08, type: 'sine', gain: 0.06 * gain },
 ];
 
+// A chess clock is hit: one button goes down, the other one comes up.
+const CLOCK: Tone[] = [...knock(0, 0.5, 1.45), ...knock(0.075, 0.22, 1.8)];
+
 const CHECK_TONE: Tone = { freq: 1318.5, dur: 0.18, type: 'sine', gain: 0.035 };
 
 /** The move sounds built on one kind of hit (a knock or a tap). */
@@ -167,6 +170,9 @@ export function playEffect(kind: SoundEffect = 'move') {
   const style = moveSoundStyle.get();
   if (style !== 'none') play(MOVE_TONES[style][kind]);
 }
+
+/** The click of a chess clock when a game starts. */
+export const playClock = () => play(CLOCK);
 
 /** A check confirmed after a local drop gets just the ping, without a second knock. */
 export function playCheck() {

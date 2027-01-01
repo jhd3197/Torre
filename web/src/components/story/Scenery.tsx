@@ -1,34 +1,11 @@
-// The Story map's dressing: the trail joining the nodes, the scenery beside
-// it, and the pop-in as things scroll into view. All decorative: hidden from
-// assistive tech, no pointer events.
-import { useEffect, useState, type CSSProperties, type RefObject } from 'react';
-import { trailPath, type Decor, type PathLayout } from '../../lib/storyScenery';
-
-export function SceneryItem({ decor }: { decor: Decor }) {
-  const style = (decor.kind === 'edge' ? {} : { left: decor.x, top: decor.y }) as CSSProperties;
-  return (
-    <img className={`scenery scenery-${decor.kind} scenery-${decor.side} reveal${decor.flip ? ' flip' : ''}`}
-      src={decor.src} alt="" aria-hidden="true" loading="lazy" style={style} />
-  );
-}
-
-/** The dashed trail: walked up to the current node in the chapter's colour, grey beyond. */
-export function PathTrail({ layout, walked }: { layout: PathLayout; walked: number }) {
-  const last = layout.points.length - 1;
-  if (last < 1) return null;
-  const split = Math.max(0, Math.min(walked, last));
-  return (
-    <svg className="path-trail" width={layout.width} height={layout.height} aria-hidden="true">
-      {split < last && <path className="trail-todo" d={trailPath(layout, split, last)} />}
-      {split > 0 && <path className="trail-done" d={trailPath(layout, 0, split)} />}
-    </svg>
-  );
-}
+// What the Story map needs to know about the page: how wide it is, and what has come into view.
+import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 
 /** The element's content width, tracked as it resizes (a fallback before layout, and in tests). */
 export function useWidth(ref: RefObject<HTMLElement | null>, fallback: number): number {
   const [width, setWidth] = useState(fallback);
-  useEffect(() => {
+  // Before the first paint: the page scrolls to the next step, and that has to be where it will stay.
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const read = () => { if (el.clientWidth > 0) setWidth(el.clientWidth); };

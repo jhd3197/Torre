@@ -1,6 +1,8 @@
 // The drill board (Torre Lesson design): a bare board with one piece of yours, your pawns, Black's
 // pieces, and the goal markers (bobbing stars, a flag). The active piece is already selected.
 import { useTranslation } from 'react-i18next';
+import goalFlag from '../../assets/goal-flag.webp';
+import goldStar from '../../assets/star-gold.webp';
 import { usePieceDrag } from '../../hooks/usePieceDrag';
 import { useSquareFocus } from '../../hooks/useSquareFocus';
 import { squareIndex, squareName, type DrillPiece } from '../../lib/drills';
@@ -24,19 +26,7 @@ export interface DrillMarks {
   active: number | null;
 }
 
-const STAR = 'M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.1L12 16.9l-5.5 2.85 1.05-6.1L3.1 9.3l6.15-.9z';
 const PIECE_NAMES: Record<string, string> = { r: 'rook', b: 'bishop', q: 'queen', n: 'knight', k: 'king', p: 'pawn' };
-
-export function DrillStar() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12.5" r="12" className="drill-star-glow" />
-      <path d={STAR} className="drill-star-shade" transform="translate(0 1.2)" />
-      <path d={STAR} className="drill-star-face" />
-      <path d="M9.4 9.6c.6-1.3 1.3-2.6 2-3.9" className="drill-star-shine" />
-    </svg>
-  );
-}
 
 export function DrillBoard({ piece, at, own, enemies, stars, flag, marks, onTap, interactive }: {
   piece: DrillPiece;
@@ -95,9 +85,9 @@ export function DrillBoard({ piece, at, own, enemies, stars, flag, marks, onTap,
             {i >> 3 === 7 && <span className="drill-file">{name[0]}</span>}
             {symbol && <img src={pieceSrc(symbol, set)} alt="" className={`drill-piece${symbol === symbol.toLowerCase() ? ' enemy' : ''}`}
               data-piece={PIECE_NAMES[symbol.toLowerCase()]} draggable={false} />}
-            {isStar && <span className="drill-star" style={{ animationDelay: `${(((i * 37) % 10) / 10) * -2.6}s` }}><DrillStar /></span>}
+            {isStar && <span className="drill-star" style={{ animationDelay: `${(((i * 37) % 10) / 10) * -2.6}s` }}><img src={goldStar} alt="" draggable={false} /></span>}
             {isFlag && <span className="drill-flag" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 21V4" /><path d="M6 4h11l-2.5 4L17 12H6" /></svg>
+              <img src={goalFlag} alt="" draggable={false} />
             </span>}
             {marks.burst === i && <span className="drill-burst" />}
             {marks.dots.includes(i) && !symbol && !isStar && !isFlag && <span className="drill-dot" />}

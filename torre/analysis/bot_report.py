@@ -15,9 +15,13 @@ on that, from the engine's review of the finished game:
     ratings  the rating the bot was set to in each phase it played
     rating   how strongly you and the bot played the whole game, in rating points (game_rating)
     retry    your costliest mistake, with the position before it, to play again from there
+    grades   how many moves of each grade you and the bot played, as the review counts them
+    evals    the evaluations behind it all, for the one-line story of the game
 
 All evals are White-POV [cp, mate] pairs, one per position (the start and after every move).
 """
+from collections import Counter
+
 import chess
 
 from torre.analysis import game_rating
@@ -47,10 +51,11 @@ def _pair(ev):
     return tuple(ev)
 
 
-def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
+def report(initial_fen, ucis, player_color, evals, notes=(), grades=None, bot_rating=None):
     """The card for a finished game. `evals` holds len(ucis) + 1 White-POV evals; `notes` the
     bot's own record of its moves ({ply, slip, elo}), as the play page saved them; `grades` each
-    move's scoring.classify flags (index ply - 1), for the brilliant and great moves."""
+    move's scoring.classify flags (index ply - 1), for the brilliant and great moves; `bot_rating` the
+    rating the bot was set to, from which its estimate starts, as in the review (game_rating.for_game)."""
     board = chess.Board(initial_fen)
     lines = evals  # The review already searched these positions. Reuse its PV for practice.
     evals = [_pair(ev) for ev in evals]
@@ -105,8 +110,9 @@ def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
                    if rated else {})}
 
     overall = {side: summary([m for phase in game_stats.PHASES for m in rows[phase][side]]) for side in SIDES}
-    played = game_rating.game_ratings(evals, chess.Board(initial_fen), [chess.Move.from_uci(u) for u in ucis])
     bot = 'black' if you == chess.WHITE else 'white'
+    played = game_rating.game_ratings(evals, chess.Board(initial_fen), [chess.Move.from_uci(u) for u in ucis],
+                                      ratings={bot: bot_rating})
     return {
         'phases': {phase: {side: summary(rows[phase][side], rated=True) for side in SIDES} for phase in game_stats.PHASES},
         # The ply of each phase's first move, to jump there.
@@ -118,4 +124,6 @@ def report(initial_fen, ucis, player_color, evals, notes=(), grades=None):
         'ratings': {phase: sorted(values) for phase, values in ratings.items()},
         'rating': {'you': played['white' if you == chess.WHITE else 'black'], 'bot': played[bot]},
         'retry': {k: v for k, v in worst.items() if k != 'drop'} if worst else None,
+        'grades': {side: Counter(m['grade'] for phase in game_stats.PHASES for m in rows[phase][side] if m['grade']) for side in SIDES},
+        'evals': [list(ev) for ev in evals],
     }

@@ -8,13 +8,14 @@ test('existing stars unlock character challenges without blocking Classic or Ada
   const server = fakeServer();
   recordStars('granny-rose', 1);
   renderAt('/play/bots/always?bot=granny-rose');
-  const select = await screen.findByLabelText('Match style');
+  fireEvent.click(await screen.findByRole('button', { name: 'More options' }));
+  const select = screen.getByLabelText('Match style');
   expect(select).toHaveValue('classic');
   expect(within(select).getByText('Adaptive')).toBeEnabled();
   expect(within(select).getByText(/All-out attack/)).toBeDisabled();
   fireEvent.change(select, { target: { value: 'fortress' } });
   fireEvent.click(screen.getByText('Black', { selector: 'button' }));
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(server.calls.find(call => call.path === 'api/engine')?.body).toMatchObject({
     play: true, style: { quirk: 'fortress', chance: 0.85 }, elo: 2600,
   }));
@@ -30,7 +31,7 @@ test('adaptive play is opt-in and applies the latest result only on rematch', as
   expect(await screen.findByText(/New match style unlocked/)).toBeInTheDocument();
   expect(loadPlay()?.elo).toBe(2525);
   expect(meetings('granny-rose')).toHaveLength(2);
-  fireEvent.click(within(screen.getByRole('dialog')).getByText('Rematch'));
+  fireEvent.click(screen.getByRole('button', { name: 'Rematch' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ moves: [], elo: 2600, rivalMode: 'adaptive', result: null }));
   expect(await screen.findByText(/I remember that win/)).toBeInTheDocument();
 });
@@ -85,7 +86,7 @@ test('one-turn review accepts another verified defense and preserves the finishe
   await playMove('White pawn on d2', 'Empty d4');
   expect(await screen.findByText(/You stopped every immediate checkmate/)).toBeInTheDocument();
   fireEvent.click(screen.getByText(/Back to results/));
-  expect(await within(await screen.findByRole('dialog')).findByText('Rematch')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Rematch' })).toBeInTheDocument();
   expect(loadPlay()).toEqual(saved);
   expect(server.calls.filter(c => c.path === 'api/played')).toHaveLength(1);
 });

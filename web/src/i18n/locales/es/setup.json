@@ -1,17 +1,16 @@
 {
  "title": "Bienvenido a Torre",
- "lead": "Aprende, juega y fortalece tu juego, un movimiento a la vez. Dos opciones rápidas y listo.",
+ "lead": "Aprende, juega y mejora, una jugada a la vez.",
  "language": "Idioma",
  "voice": "Voz de entrenador",
  "voiceNote": "Descarga la narración de voz grabada para una narración natural que también funciona sin conexión. Puedes cambiar esto más adelante en Ajustes.",
- "start": "Empezar",
- "waiting": "Descargando...",
- "skip": "Omitir por ahora, usar la voz del navegador",
+ "question": "¿Has jugado ajedrez antes?",
+ "teach": "Enséñame",
+ "play": "Ya sé jugar",
  "hosted": {
   "hello": "¡Hola, {{name}}!",
   "title": "Te damos la bienvenida a torre.sh",
-  "lead": "Soy Rooky y voy a ser tu entrenador. Elige lo que prefieras y empezamos.",
-  "voiceNote": "Toca una voz para escucharla. Puedes cambiarla después en Ajustes.",
-  "start": "¡Vamos!"
+  "lead": "Soy Rooky y voy a ser tu entrenador.",
+  "voiceNote": "Toca una voz para escucharla. Puedes cambiarla después en Ajustes."
  }
 }

@@ -7,7 +7,7 @@ move you send is checked on the server:
 - A win counts once you mate, or once you have converted (promoted a pawn, or
   left the defender a bare king) into a position that is clearly won: by the Syzygy
   tablebases when they are installed (`probe`), else when Stockfish scores it
-  at WIN_CP or better, or sees mate. A draw by rule, or running out of
+  at WIN_CP or better (BARE_WIN_CP against a bare king), or sees mate. A draw by rule, or running out of
   `moves` before converting, fails.
 - A draw counts once the game is drawn by rule (stalemate, insufficient
   material, repetition, fifty moves), or when you have held for `moves` moves
@@ -28,6 +28,7 @@ import chess
 LOCK = threading.Lock()
 DEFENDER_DEPTH = 12
 WIN_CP = 700
+BARE_WIN_CP = 300  # Stockfish 17 and 18 score a queen or a rook against a bare king near +500
 LOST_CP = 1000
 HOLD_CP = 400
 MATE = 100_000
@@ -191,11 +192,14 @@ def catalog(state, lang="en"):
     return {"positions": positions, "completed": sum(1 for p in positions if p["completed"]), "total": len(positions)}
 
 
+def _bare(board, side):
+    return chess.popcount(board.occupied_co[side]) == 1
+
+
 def _converted(board, start, me):
     """You promoted a pawn, or the defender is down to a bare king."""
     promoted = len(board.pieces(chess.QUEEN, me)) > len(start.pieces(chess.QUEEN, me))
-    bare = chess.popcount(board.occupied_co[not me]) == 1 < chess.popcount(start.occupied_co[not me])
-    return promoted or bare
+    return promoted or (_bare(board, not me) and not _bare(start, not me))
 
 
 def _replay(position, moves):
@@ -257,7 +261,7 @@ def play(position, moves, think, probe=None):
     move, score = think(board)
     mine_cp = -score
     if mine is None:
-        if win and simplified and mine_cp >= WIN_CP:
+        if win and simplified and mine_cp >= (BARE_WIN_CP if _bare(board, not me) else WIN_CP):
             return finish("success", "converted")
         if not win and mine_cp <= -LOST_CP:
             return finish("failed", "lost")

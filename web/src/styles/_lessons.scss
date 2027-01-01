@@ -4,13 +4,6 @@
 .lessons {
   padding: 8px 0 40px;
 }
-.lessons-intro {
-  margin: 14px 0 6px;
-  font-size: $fs-md;
-  line-height: 1.7;
-  color: $sage-600;
-  max-width: 620px;
-}
 .lessons-empty {
   margin: 18px 0;
   font-size: $fs-md;
@@ -57,33 +50,11 @@
   color: $moss-500;
   font-weight: 650;
 }
-.lesson-card .lesson-first {
-  font-size: $fs-xs;
-  color: $wheat-600;
-}
-.lesson-progress {
-  display: block;
-  height: 4px;
-  margin-top: auto;
-  border-radius: 2px;
-  background: $sage-100;
-  overflow: hidden;
-}
-.lesson-progress i {
-  display: block;
-  height: 100%;
-  background: var(--green);
-}
 .lesson-status {
-  display: flex;
-  justify-content: space-between;
+  margin-top: auto;
   font-size: $fs-sm;
   font-weight: 750;
   color: $green-700;
-}
-.lesson-card.completed .lesson-status {
-  color: $sage-600;
-  font-weight: 500;
 }
 .lesson-problems {
   margin-top: 30px;
@@ -270,7 +241,8 @@
   align-items: center;
   gap: 8px;
 }
-.lesson-demo ol {
+.lesson-demo ol,
+.reel-moves {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 4px;
@@ -279,20 +251,35 @@
   padding: 0;
   list-style: none;
 }
-.lesson-demo ol button {
+.lesson-demo ol button,
+.reel-moves button {
   border: 0;
   background: none;
   padding: 4px 6px;
   border-radius: 3px;
   font: #{$fs-xs} $font-mono;
-  color: $sage-500;
+  color: $sage-600;
 }
-.lesson-demo ol button.played {
+.lesson-demo ol button.played,
+.reel-moves button.played {
   color: var(--ink);
 }
-.lesson-demo ol button[aria-current] {
+.lesson-demo ol button[aria-current],
+.reel-moves button[aria-current] {
   background: $moss-200;
   color: $moss-800;
+}
+// A finger needs more room than a pointer.
+@media (max-width: $bp-md), (pointer: coarse) {
+  .lesson-demo .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .lesson-demo ol button,
+  .reel-moves button {
+    min-width: 36px;
+    min-height: 36px;
+  }
 }
 .lesson-arrow {
   fill: none;
@@ -327,14 +314,19 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   background: $white;
+  color: $forest;
   transition: border-color 0.18s;
+  position: relative;
+  // A finger gets more room than the drawing shows.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -5px -3px;
+    border-radius: 50%;
+  }
 }
 .transport-button:hover {
   border-color: $moss-400;
-}
-.transport-button img {
-  display: block;
-  object-fit: contain;
 }
 .transport-button.speaking,
 .teacher-listen.speaking {
@@ -396,17 +388,16 @@
   border: 0;
   border-radius: 50%;
   background: $white;
+  color: $forest;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
 }
 .teacher-listen:hover {
   background: $sage-100;
-}
-.teacher-listen img {
-  display: block;
-  object-fit: contain;
-}
-.lesson-replay img {
-  display: block;
-  object-fit: contain;
 }
 @include reduced-motion {
   .lesson-teacher .mascot {
@@ -546,46 +537,6 @@
   margin-left: 6px;
   font-size: $fs-sm;
   color: var(--muted, $sage-600);
-}
-.opening-library {
-  margin-top: 40px;
-}
-.opening-library-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
-  align-items: start;
-}
-.opening-library-item {
-  border: 1px solid var(--line, $sage-200);
-  border-radius: 10px;
-  background: $neutral-50;
-  overflow: hidden;
-}
-.opening-library-item summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-.opening-library-item summary::-webkit-details-marker {
-  display: none;
-}
-.opening-library-item summary span {
-  display: flex;
-  flex-direction: column;
-}
-.opening-library-item summary small {
-  font: #{$fs-xs} $font-mono;
-  color: $moss-600;
-}
-.opening-library-item img {
-  object-fit: contain;
-}
-.opening-library-item .opening-story {
-  padding: 12px 14px;
 }
 
 /* The verdict bar: a neutral footer while answering, a full-width banner once committed. */
@@ -830,7 +781,8 @@
   color: $sage-700;
 }
 .finished-sub .teacher-listen {
-  position: static;
+  position: relative;
+  inset: auto;
   background: $sage-50;
 }
 .finished-card .stars {
@@ -1045,64 +997,9 @@
   }
 }
 
-/* The lesson library: a plain catalog grouped by category (Story is the guided route). */
-.lessons-lead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 6px 0 4px;
-}
-.lessons-lead .lessons-intro {
-  margin: 0;
-}
-.lesson-group-head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 12px;
-}
-.lesson-group-head h2 {
-  margin: 0;
-  font: 800 #{$fs-2xl} $font-sans;
-  letter-spacing: -0.4px;
-  color: $moss-900;
-}
-.lesson-group-head span {
-  font: 600 #{$fs-xs} $font-sans;
-  letter-spacing: 0.6px;
-  color: $sage-500;
-}
-.lesson-tile {
-  border-radius: 16px;
-}
-.lesson-tile .card-art {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 6px rgba($black, 0.13));
-}
-.lesson-tile p {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.lesson-tile.completed .lesson-status {
-  color: $green-700;
-  font-weight: 700;
-}
-
 /* Hard mode replaces the hint ladder with a reminder of where to turn it off. */
 .lesson-hint.hard-mode {
   color: $sage-500;
-  font-size: $fs-sm;
-}
-
-/* A category's placement check, offered beside its progress. */
-.lesson-group-head > .text-button {
-  margin-left: 12px;
   font-size: $fs-sm;
 }
 

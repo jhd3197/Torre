@@ -7,6 +7,7 @@
     "findTitle": "Encuentra la mejor jugada",
     "whyTitle": "¿Qué salió mal?",
     "sessionSummary": "Un error tuyo, una lección rápida y problemas elegidos para ti.",
+    "sessionSummaryNew": "Una lección rápida y problemas elegidos para ti.",
     "placementTitle": "¿Qué sabes ya? {{category}}",
     "placementIntro": "Aquí tienes una posición de cada una de {{count}} lecciones de {{category}} que no has hecho. Resuélvela al primer intento, sin pistas, y podrás marcar esa lección como sabida y saltarla.",
     "placementSummary": "Una prueba rápida para saltarte las lecciones que ya sabes."

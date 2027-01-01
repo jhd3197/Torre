@@ -1,76 +1,107 @@
 {
- "browse": "Encontre uma abertura",
- "find": "Nome ou primeiros lances",
- "noMatch": "Nenhuma linha encontrada.",
- "returnDeck": "Voltar ao repertório",
- "practice": "Treinar de {{color}}",
- "show": "Mostrar o próximo lance",
- "wrong": "{{move}} é outra linha. Tente de novo.",
- "complete": "Linha concluída",
- "again": "Repetir",
- "switch": "Trocar de lado",
- "choose": "Escolha uma linha para treinar sem mudar seu repertório.",
  "page": {
-  "label": "Treino do repertório de aberturas",
-  "modes": "Modos de treino",
-  "drills": "Treino dos seus erros",
-  "endgames": "Treino de finais"
+  "label": "Aberturas"
  },
- "counts": {
-  "due": "Para revisar",
-  "newToday": "Novas hoje",
-  "learned": "Aprendidas",
-  "ofTotal": "de {{total}}"
- },
+ "loading": "Carregando suas aberturas…",
  "tryAgain": "Tentar de novo",
- "loading": "Carregando seu repertório…",
- "done": {
-  "title": "Repertório revisado",
-  "nextReview": "Sua próxima revisão é {{when}}.",
-  "comeBack": "Volte amanhã para ver posições novas.",
-  "newWaiting_one": " Há {{count}} posição nova na fila; você recebe {{perDay}} por dia.",
-  "newWaiting_other": " Há {{count}} posições novas na fila; você recebe {{perDay}} por dia."
- },
- "empty": {
-  "title": "Ainda não há repertório",
-  "body": "As posições que sempre aparecem nas aberturas das suas partidas viram cartões aqui. Importe mais partidas ou adicione uma linha sua abaixo."
- },
- "source": {
-  "start": "Posição inicial",
-  "after": "Depois de {{line}}"
- },
- "prompt": {
-  "white": "<strong>As brancas jogam.</strong> Faça o lance do seu repertório.",
-  "black": "<strong>As pretas jogam.</strong> Faça o lance do seu repertório.",
-  "seen_one": " Você chegou a esta posição em {{count}} partida.",
-  "seen_other": " Você chegou a esta posição em {{count}} partidas.",
-  "custom": " Esta posição vem de uma linha que você adicionou."
- },
- "verdict": {
-  "correct": "<strong>{{move}}</strong> Esse é o lance do seu repertório.",
-  "missed": "<strong>{{move}}</strong> não é o lance do seu repertório. Aqui você joga <best>{{best}}</best>."
- },
- "detail": {
-  "corrected": "Você ainda não fez um lance sólido aqui, então este cartão pede a escolha do motor.",
-  "played": "Nas suas partidas: {{moves}}.",
-  "returns": "Esta posição volta {{when}}."
- },
- "actions": {
-  "next": "Próxima posição"
- },
  "color": {
   "white": "Brancas",
   "black": "Pretas"
  },
- "lines": {
+ "places": {
+  "label": "Quando você precisa de uma abertura",
+  "white": "Brancas",
+  "whiteTip": "Você joga de brancas e faz o primeiro lance.",
+  "e4": "Contra e4",
+  "e4Tip": "Você joga de pretas e as brancas começam com o peão na frente do rei.",
+  "d4": "Contra d4",
+  "d4Tip": "Você joga de pretas e as brancas começam com o peão na frente da dama.",
+  "known": "Você já sabe uma abertura para isso."
+ },
+ "room": {
+  "play": "Ver os lances de novo",
+  "learn": "Aprender",
+  "goOn": "Continuar aprendendo",
+  "again": "Jogar de novo",
+  "known": "Você sabe {{known}} de {{total}} lances",
+  "due_one": "{{count}} para repetir",
+  "due_other": "{{count}} para repetir",
+  "back": "Próxima repetição {{when}}"
+ },
+ "due": {
+  "title_one": "{{count}} lance para repetir",
+  "title_other": "{{count}} lances para repetir",
+  "white": "Aqui você joga de brancas. O que você joga?",
+  "black": "Aqui você joga de pretas. O que você joga?",
+  "start": "Repetir agora"
+ },
+ "own": {
   "title": "Suas próprias linhas",
-  "body": "Adicione uma linha para treinar. Os lances dela têm prioridade sobre os das suas partidas.",
-  "color": "Jogar a linha de",
-  "moves": "Lances",
-  "placeholder": "1. e4 e5 2. Cf3 Cc6",
-  "add": "Adicionar linha",
-  "added": "Linha adicionada ao seu repertório.",
+  "add": "Adicionar sua própria linha",
+  "fresh_one": "{{count}} lance novo das suas partidas e linhas",
+  "fresh_other": "{{count}} lances novos das suas partidas e linhas",
   "remove": "Remover",
-  "removeLabel": "Remover {{line}}"
+  "removeLabel": "Remover {{line}}",
+  "new": "Sua própria linha",
+  "how": "Faça os lances no tabuleiro, os dos lados.",
+  "side": "Você joga de",
+  "paste": "Colar os lances",
+  "broken": "O tabuleiro para no primeiro lance que não é possível.",
+  "save": "Salvar",
+  "undo": "Desfazer",
+  "saved": "Sua linha foi salva."
+ },
+ "learn": {
+  "exit": "Voltar às aberturas",
+  "part": "Parte {{number}} de {{total}}",
+  "xp": "{{count}} XP",
+  "follow": "Siga a seta.",
+  "memory": "Agora sem a seta.",
+  "otherWhite": "As brancas também podem jogar outra coisa.",
+  "otherBlack": "As pretas também podem jogar outra coisa.",
+  "watch": "Veja o próximo lance.",
+  "good": "Certo.",
+  "play": "Jogue <strong>{{move}}</strong>.",
+  "ask": "A resposta foi <strong>{{move}}</strong>. O que você joga?",
+  "askFirst": "Você começa. O que você joga?",
+  "notThis": "Esse não.",
+  "hint": "Dica",
+  "show": "Mostrar",
+  "moves": "Lances até agora",
+  "shown": "Essa é a linha inteira. Você consegue jogar sem a seta?",
+  "toMemory": "Jogar de memória",
+  "right": "De memória!",
+  "clean": "Todos os lances estavam certos.",
+  "almost": "Quase.",
+  "slips_one": "Faltou um lance. Ele volta ainda hoje.",
+  "slips_other": "Faltaram {{count}} lances. Eles voltam ainda hoje.",
+  "next": "Continuar",
+  "finish": "Terminar",
+  "again": "Mais uma vez",
+  "unsaved": "Não foi possível salvar. Verifique sua conexão e tente de novo."
+ },
+ "done": {
+  "known_one": "Agora você sabe este lance.",
+  "known_other": "Agora você sabe os {{count}} lances.",
+  "back": "Amanhã eles voltam para uma repetição curta.",
+  "play": "Jogar contra o Rooky",
+  "soon_one": "O lance que você errou volta hoje, os outros amanhã.",
+  "soon_other": "Os {{count}} lances que você errou voltam hoje, os outros amanhã.",
+  "next": "Outra abertura"
+ },
+ "repeat": {
+  "title": "Repetição",
+  "again": "Mais uma vez.",
+  "best": "Aqui você joga <strong>{{move}}</strong>.",
+  "corrected": "Nas suas partidas não havia um bom lance aqui, então este é do motor.",
+  "games": "Nas suas partidas: {{moves}}.",
+  "returns": "Volta {{when}}.",
+  "move": "Faça seu lance",
+  "done": "Tudo repetido",
+  "nothing": "Nada para repetir",
+  "score_one": "{{right}} de {{count}} certo na primeira tentativa",
+  "score_other": "{{right}} de {{count}} certos na primeira tentativa",
+  "leave": "Todas as aberturas",
+  "progress": "{{done}} de {{total}} repetidos"
  }
 }

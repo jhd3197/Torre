@@ -294,7 +294,7 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
         <svg id="arrows" viewBox="0 0 800 800" aria-hidden="true">
           {/* Heads start where the trimmed line ends (refX 0), so no line or round cap shows past them. */}
           <defs>
-            {(['arrowhead', 'plan-arrowhead', 'lesson-arrowhead', 'next-arrowhead'] as const).map(id => (
+            {(['arrowhead', 'plan-arrowhead', 'lesson-arrowhead', 'threat-arrowhead', 'next-arrowhead'] as const).map(id => (
               <marker key={id} id={id} markerWidth="2.6" markerHeight="3" refX="0" refY="1.5" orient="auto">
                 <path className={id} d="M0,0 L2.6,1.5 L0,3 Z" />
               </marker>
@@ -307,8 +307,8 @@ export function ChessBoard({ board, flipped, planning, lastMove, placing, movabl
               const a = center(mark.from, flipped);
               return mark.from === mark.to
                 ? <circle key={`${mark.from}-circle`} className="lesson-circle" cx={a.x} cy={a.y} r={39} />
-                : <path key={`${mark.from}-${mark.to}`} className="lesson-arrow" data-from-piece={board.pieces[mark.from] || undefined}
-                    d={arrowPath(board, mark.from, mark.to, flipped, ARROW_TRIM)} markerEnd="url(#lesson-arrowhead)" />;
+                : <path key={`${mark.from}-${mark.to}`} className={`lesson-arrow${mark.threat ? ' threat' : ''}`} data-from-piece={board.pieces[mark.from] || undefined}
+                    d={arrowPath(board, mark.from, mark.to, flipped, ARROW_TRIM)} markerEnd={`url(#${mark.threat ? 'threat' : 'lesson'}-arrowhead)`} />;
             })}
           </g>
           <g id="planning-marks">

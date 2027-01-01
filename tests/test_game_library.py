@@ -137,6 +137,23 @@ class GameLibraryTests(unittest.TestCase):
             {'result': 'loss', 'elo': None}, {'result': 'draw', 'elo': 450}, {'result': 'win', 'elo': 380},
         ])
 
+    def test_the_opponent_met_most_and_the_best_win_stand_out(self):
+        self.assertEqual((page()['overview']['rival']['opponent'], page()['overview']['best_win']), ('King', None))
+        self.path.write_text(''.join(json.dumps(game) + '\n' for game in (
+            {'id': 'a', 'date': '2026.09.01', 'opponent': 'anna', 'user_result': 1, 'opp_rating': 1510},
+            {'id': 'b', 'date': '2026.09.02', 'opponent': 'ben', 'user_result': 0, 'opp_rating': 1900})), encoding='utf-8')
+        self.assertIsNone(page()['overview']['rival'])  # Nobody was met twice.
+        game = {'date': '2026.10.01', 'user_color': 'black', 'result': '0-1', 'bot_id': 'alon', 'bot_name': 'Alon Luz',
+                'moves': ['e2e4', 'e7e5', 'g1f3', 'b8c6'], 'elo': 900}
+        rows = [{}, {'result': '1-0'}, {'elo': 1510}, {'elo': 2400, 'coached': True}, {'elo': 2400, 'initialFen': 'custom'},
+                {'bot_id': 'coach-rooky', 'elo': 2400}, {'bot_id': 'granny-rose', 'result': '1/2-1/2', 'elo': 2400}]
+        (appdata.DATA_DIR / 'played.jsonl').write_text(''.join(
+            json.dumps({**game, **row, 'id': f'bot-{i}'}) + '\n' for i, row in enumerate(rows)), encoding='utf-8')
+        overview = page()['overview']
+        self.assertEqual(overview['rival'], {'opponent': 'Alon Luz', 'bot_id': 'alon', 'counts': {'win': 2, 'draw': 0, 'loss': 1}})
+        self.assertEqual((overview['best_win']['id'], overview['best_win']['bot_id'], overview['best_win']['opp_rating']), ('bot-2', 'alon', 1510))
+        self.assertEqual(overview['form'][0]['bot_id'], 'granny-rose')
+
     def test_stockfish_level_and_practice_are_saved_separately_from_elo(self):
         payload = {'gameId': 'practice', 'botId': 'sf18', 'level': 1, 'moves': ['f2f3', 'e7e5', 'g2g4', 'd8h4'],
                    'playerColor': 'white', 'result': '0-1', 'coached': True}

@@ -33,9 +33,7 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
   renderAt('/import');
 
   const username = await screen.findByLabelText('Your Chess.com username');
-  expect(screen.getByRole('radio', { name: /Chess.com/ }).querySelector('img')).toBeNull();
-  expect(screen.getByRole('radio', { name: /Lichess/ }).querySelector('img')).toBeNull();
-  expect(screen.getByRole('radio', { name: /PGN file/ }).querySelector('img')).toHaveAttribute('src', 'art/topics/import.webp');
+  expect(screen.getAllByRole('radio').map(source => source.querySelector('strong')?.textContent)).toEqual(['Chess.com', 'Lichess', 'PGN or JDM file', 'One link']);
   expect(await screen.findByDisplayValue('jhd3197')).toBe(username);
   fireEvent.click(screen.getByRole('button', { name: 'All time' }));
   fireEvent.click(screen.getByRole('button', { name: 'Find games' }));
@@ -45,24 +43,24 @@ test('chess.com: fetch, preview with new games ticked, import, then offer analys
   expect(fetch?.body).toEqual({ source: 'chesscom', username: 'jhd3197', since: null });
   expect(screen.getByRole('checkbox', { name: /Rival/ })).toBeChecked();
   expect(screen.getByRole('checkbox', { name: /Old friend/ })).not.toBeChecked();
-  expect(screen.getByText('In library')).toBeInTheDocument();
+  expect(screen.getByText('1 new, you already have 1')).toBeInTheDocument();
+  expect(screen.getByText('You have it')).toBeInTheDocument();
   expect(screen.getByText('1 game could not be read')).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Import 1 game' }));
-  expect(await screen.findByRole('heading', { name: '1 game added to your library' })).toBeInTheDocument();
-  expect(document.querySelector('.import-done img')).toHaveAttribute('src', 'art/topics/games.webp');
+  expect(await screen.findByRole('heading', { name: '1 game added' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Review game against Rival/ })).toHaveAttribute('href', '/games/11');
   expect(server.calls.find(c => c.path === 'api/import/commit')?.body).toEqual({ ids: ['11'] });
-  expect(screen.getByRole('button', { name: 'Analyse new games' })).toBeEnabled();
-  expect(screen.getByRole('link', { name: 'Open games' })).toHaveAttribute('href', '/games');
+  expect(screen.getByRole('button', { name: 'Analyze new games' })).toBeEnabled();
+  expect(screen.getByRole('link', { name: 'Open my games' })).toHaveAttribute('href', '/games');
 });
 
 test('a duplicate-only import explains the count without awarding a reward', async () => {
   fakeServer().on('api/import/status', () => ({ ...idle, phase: 'done', duplicates: 2 }));
   renderAt('/import');
   expect(await screen.findByText('2 were already there.')).toBeVisible();
-  expect(screen.getByRole('heading', { name: '0 games added to your library' })).toBeVisible();
-  expect(document.querySelector('.import-done img')).toBeNull();
+  expect(screen.getByRole('heading', { name: '0 games added' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Analyze new games' })).toBeNull();
 });
 
 test('files: asks which player you are when no name is yours', async () => {
@@ -73,7 +71,7 @@ test('files: asks which player you are when no name is yours', async () => {
     : { ...idle, phase: 'choose', players: [{ name: 'Magnus', games: 3 }, { name: 'Hikaru', games: 1 }] });
   renderAt('/import');
 
-  fireEvent.click(await screen.findByRole('radio', { name: /PGN file/ }));
+  fireEvent.click(await screen.findByRole('radio', { name: /PGN or JDM file/ }));
   fireEvent.change(screen.getByLabelText('PGN game notation'), { target: { value: '[White "Magnus"]\n\n1. e4 *' } });
   fireEvent.click(screen.getByRole('button', { name: 'Read games' }));
 
@@ -112,7 +110,7 @@ test('portable JDM and PGN share the preview, player selection and commit path',
   expect(server.calls.filter(c => c.path === 'api/import/files').map(c => c.body)).toEqual([{ files }, { files, me: 'Ana' }]);
   expect(server.calls.some(c => c.path === 'api/import/commit')).toBe(false);
   fireEvent.click(screen.getByText('Import 1 game'));
-  expect(await screen.findByText('1 game added to your library')).toBeVisible();
+  expect(await screen.findByText('1 game added')).toBeVisible();
   expect(server.calls.find(c => c.path === 'api/import/commit')?.body).toEqual({ ids: ['11'] });
 });
 
@@ -161,7 +159,7 @@ test('JDM stays local until a selected game is submitted as PGN', async () => {
   });
   try {
     renderAt('/import');
-    fireEvent.click(await screen.findByRole('radio', { name: /PGN file/ }));
+    fireEvent.click(await screen.findByRole('radio', { name: /PGN or JDM file/ }));
     const file = new File(['JDI3'], 'collection.jdm');
     fireEvent.change(screen.getByLabelText('choose files'), { target: { files: [file] } });
     fireEvent.change(await screen.findByRole('combobox', { name: 'PGN file' }), { target: { value: 'Second.pgn' } });
@@ -233,7 +231,7 @@ test('a fetch in progress shows the month being read and can be cancelled', asyn
   expect(await screen.findByRole('heading', { name: "Finding someone's games on Lichess" })).toBeInTheDocument();
   expect(screen.getByText('0 games so far')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-  expect(await screen.findByRole('radio', { name: /Lichess/ })).toHaveAttribute('aria-checked', 'true');
+  expect(await screen.findByRole('radio', { name: /^Lichess/ })).toHaveAttribute('aria-checked', 'true');
 });
 
 test('an unknown account shows the server message', async () => {
@@ -253,8 +251,9 @@ test('a pasted game link opens that game’s review, asking which player you wer
   server.on('api/import/link', body => (body?.me ? { id: 'li-abcdEFGH', added: true } : { choose: ['Ana', 'Bea'] }));
   server.on('api/games/li-abcdEFGH', () => new Promise(() => {}));
   const { location } = renderAt('/import');
-  fireEvent.change(await screen.findByLabelText('Review one game from its link'), { target: { value: 'https://lichess.org/abcdEFGH' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Open the review' }));
+  fireEvent.click(await screen.findByRole('radio', { name: /One link/ }));
+  fireEvent.change(screen.getByLabelText('Link to the game'), { target: { value: 'https://lichess.org/abcdEFGH' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Review this game' }));
   const sides = await screen.findByRole('group', { name: 'Which player were you?' });
   fireEvent.click(within(sides).getByRole('button', { name: 'Bea' }));
   await waitFor(() => expect(location().pathname).toBe('/games/li-abcdEFGH'));
@@ -267,8 +266,8 @@ test('a link the server cannot use says why', async () => {
   server.on('api/import/status', () => idle);
   server.on('api/setup', () => ({ onboarded: true, accounts: {} }));
   server.on('api/import/link', () => { throw new Error('That game was not found. It may be private, or the link may be wrong.'); });
-  renderAt('/import');
-  fireEvent.change(await screen.findByLabelText('Review one game from its link'), { target: { value: 'https://lichess.org/zzzzZZZZ' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Open the review' }));
+  renderAt('/import?source=link');
+  fireEvent.change(await screen.findByLabelText('Link to the game'), { target: { value: 'https://lichess.org/zzzzZZZZ' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Review this game' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('That game was not found.');
 });

@@ -12,6 +12,7 @@ on this computer writes to.
 import importlib
 import importlib.metadata
 import importlib.util
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,12 +20,13 @@ from pathlib import Path
 from torre.server import jobs
 
 # With the packages Prompture calls these providers through: without them a key saves but no model answers.
-PACKAGE = 'prompture[openai,anthropic,google,groq]>=1.13'
+PACKAGE = 'prompture[openai,anthropic,google,groq]>=1.13.11'
 PYLIB = 'pylib'  # Prompture's install folder in the data folder when the studio runs outside a virtualenv
 INSTALL_TIMEOUT_S = 900
 DATA_DIR = Path('data')  # the data folder in use, set by use_data_dir
 
 MISSING_PROMPTURE = 'Prompture is not installed. Install it in Settings > AI.'
+OLD_PROMPTURE = 'AI players need a newer Prompture. Update it with: pip install --upgrade prompture'
 NO_MODEL = 'No AI model is chosen. Pick one in Settings > AI.'
 
 
@@ -50,6 +52,14 @@ def prompture_version():
         return importlib.metadata.version('prompture')
     except importlib.metadata.PackageNotFoundError:
         return None
+
+
+def outdated():
+    """Whether the installed Prompture is older than PACKAGE asks for."""
+    def numbers(text):
+        return tuple(map(int, re.findall(r'\d+', text)[:3]))
+    found = numbers(prompture_version() or '')
+    return bool(found) and found < numbers(PACKAGE.rpartition('>=')[2])
 
 
 def in_virtualenv():

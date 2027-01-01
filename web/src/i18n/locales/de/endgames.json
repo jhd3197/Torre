@@ -1,24 +1,11 @@
 {
- "skill": "Endspieltechnik",
- "allSkills": "Alle Techniken",
- "unfinished": "Nicht abgeschlossen",
- "continueDrill": "Als Nächstes üben",
  "lastMove": "Letzten Zug wiederholen",
- "reply": "Stockfish hat {{move}} gespielt",
- "played": "Du bist am Zug",
- "empty": "Hier gibt es keine offenen Stellungen.",
- "showAll": "Alle anzeigen",
  "page": {
-  "label": "Endspieltraining",
-  "modes": "Trainingsarten",
-  "drills": "Aus Fehlern lernen",
-  "openings": "Eröffnungsrepertoire"
+  "label": "Endspieltraining"
  },
  "tryAgain": "Erneut versuchen",
  "loading": "Endspiele werden geladen…",
- "notFound": "Dieses Endspiel gibt es nicht.",
  "noEngine": "Installiere Stockfish, um diese Stellungen auszuspielen.",
- "intro": "Spiele klassische Endspiele gegen Stockfish aus. {{completed}} von {{total}} hast du schon geschafft.",
  "groups": {
   "mates": "Einfache Mattführungen",
   "pawns": "Bauernendspiele",
@@ -35,14 +22,8 @@
    "black": "Schwarz am Zug hält remis"
   }
  },
- "meta": {
-  "win_one": "in höchstens {{count}} Zug",
-  "win_other": "in höchstens {{count}} Zügen",
-  "draw_one": "{{count}} Zug durchhalten",
-  "draw_other": "{{count}} Züge durchhalten"
- },
+ "meta": {},
  "status": {
-  "new": "Noch nicht versucht",
   "tried_one": "{{count}} Versuch",
   "tried_other": "{{count}} Versuche",
   "done_one": "In {{count}} Zug geschafft",
@@ -57,7 +38,7 @@
  "result": {
   "success": {
    "mate": "Schachmatt! Geschafft in {{count}} Zügen.",
-   "converted": "Gewonnen! Du hast eine klare Gewinnstellung erreicht.",
+   "converted": "Gewonnen! Dein Vorsprung ist jetzt groß genug.",
    "held": "Du hast die Stellung {{count}} Züge lang remis gehalten.",
    "drawn": "Remis. Gut verteidigt!"
   },
@@ -73,5 +54,28 @@
   "retry": "Erneut versuchen",
   "next": "Nächstes Endspiel",
   "all": "Alle Endspiele"
+ },
+ "short": {
+  "win": "Gewinnen",
+  "draw": "Remis"
+ },
+ "play": "Ausspielen",
+ "progress": "{{done}} von {{total}} Endspielen geschafft",
+ "allDone": "Alle Endspiele geschafft",
+ "again": "Spiel eins noch mal, vielleicht mit weniger Zügen.",
+ "moves": "Züge bisher",
+ "task": {
+  "win": {
+   "white_one": "Du hast Weiß. Gewinne in höchstens {{count}} Zug.",
+   "white_other": "Du hast Weiß. Gewinne in höchstens {{count}} Zügen.",
+   "black_one": "Du hast Schwarz. Gewinne in höchstens {{count}} Zug.",
+   "black_other": "Du hast Schwarz. Gewinne in höchstens {{count}} Zügen."
+  },
+  "draw": {
+   "white_one": "Du hast Weiß. Halte {{count}} Zug lang remis.",
+   "white_other": "Du hast Weiß. Halte {{count}} Züge lang remis.",
+   "black_one": "Du hast Schwarz. Halte {{count}} Zug lang remis.",
+   "black_other": "Du hast Schwarz. Halte {{count}} Züge lang remis."
+  }
  }
 }

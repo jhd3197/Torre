@@ -1,27 +1,37 @@
 // /train/mistakes/:id — replay an analyzed game and find a better move at each of your errors.
 // /train/guess/:master/:game — replay a legend's game and guess their moves (trainer.py).
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import '../styles/_lesson-screen.scss';
+import '../styles/_puzzles.scss';
 import '../styles/_practice-browser.scss';
-import { useEngine, usePosition } from '../hooks/useChess';
+import { judgeMove, useEngine, usePosition, type MoveJudgement } from '../hooks/useChess';
 import { useMasters } from '../hooks/useMasters';
 import { legendFigure } from '../data/legends';
+import { useNarration } from '../hooks/useNarration';
 import { usePlanning } from '../hooks/usePlanning';
+import { useSounds } from '../hooks/useSounds';
 import { api } from '../lib/api';
-import { displayDate } from '../lib/format';
+import { gradeIcon } from '../lib/grades';
 import { gamePath, guessPath } from '../lib/routes';
-import { useGameData, useToast } from '../state/AppData';
-import { ExplainMove } from '../components/CoachExplain';
-import type { Color, Judgment, Move } from '../types';
-import { Glyph } from '../components/Glyph';
 import { sanText } from '../lib/notation';
+import { saysWhy, whyItFails } from '../lib/whyItFails';
+import { useGameData, useToast } from '../state/AppData';
+import { ExplainMove, useCoachReady } from '../components/CoachExplain';
+import { PuzzleFrame } from '../components/puzzles/PuzzleStage';
+import { KeyMove } from '../components/ReviewSummary';
+import { Mascot, type MascotPose } from '../components/Reward';
+import type { Color, Grade, Judgment, Move } from '../types';
+import { LessonFooter } from './LessonsPage/LessonChrome';
+import { TeacherRow, type BubbleTone } from './LessonsPage/TeacherRow';
 
 const NO_MOVES: Move[] = [];
 
 export interface MistakeStop {
-  ply: number; move_number: number; class: Judgment; played: string; played_san: string;
+  /** No class: a chance let go that was no error by itself ("miss"). */
+  ply: number; move_number: number; class: Judgment | null; played: string; played_san: string;
   fen: string; best: string; best_san: string;
 }
 interface Walkthrough {
@@ -29,10 +39,10 @@ interface Walkthrough {
   user_color: Color | null; opponent: string | null; date: string | null;
   progress: { best: number; total: number; runs: number } | null;
 }
-interface JudgeResult { verdict: 'good' | 'worse'; loss: number; line: string[]; uci: string[] }
-interface Answer { kind: 'found' | 'missed' | 'same' | 'revealed'; uci?: string; san?: string; judge?: JudgeResult }
+interface Answer { kind: 'found' | 'missed' | 'same' | 'shown'; move?: Move; judge?: MoveJudgement }
 
 const REPLAY_STEP_MS = 350;
+const LEAD_IN = 4; // half-moves shown before a mistake
 const OPPONENT_DELAY_MS = 600;
 
 const turnAt = (initialFen: string, ply: number): Color =>
@@ -54,204 +64,288 @@ function useLoad<T>(path: string | null) {
   return { data: fresh ? state.data : null, error: fresh ? state.error : null, retry: () => setAttempt(n => n + 1) };
 }
 
+/** Why each slip went wrong and the rule to take from it, in Rooky's words, by ply (coach_lessons.slips).
+ *  Nice to have: without them the page still has the moves and their grades. */
+function useReasons(id: string) {
+  const { data } = useLoad<{ slips?: { ply: number; line: string; idea: string; seek?: { rule: string } | null }[] }>(`api/games/${encodeURIComponent(id)}/coach`);
+  // The idea guards your own pieces. A free one you walked past has a rule of its own.
+  return useMemo(() => new Map((data?.slips ?? []).map(slip => [slip.ply, { line: slip.line, rule: slip.seek?.rule ?? slip.idea }])), [data]);
+}
+type Reasons = ReturnType<typeof useReasons>;
+
 export function MistakesPage() {
   const { t } = useTranslation('trainer');
   const { id = '' } = useParams();
-  const [inaccuracies, setInaccuracies] = useState(false);
-  const { data, error, retry } = useLoad<Walkthrough>(`api/trainer/mistakes/${encodeURIComponent(id)}${inaccuracies ? '?inaccuracies=1' : ''}`);
+  const path = `api/trainer/mistakes/${encodeURIComponent(id)}`;
+  const { data, error, retry } = useLoad<Walkthrough>(path);
+  // The inaccuracies are a round of their own, offered once the big ones are done.
+  const all = useLoad<Walkthrough>(data ? `${path}?inaccuracies=1` : null).data;
+  const [small, setSmall] = useState(false);
+  const reasons = useReasons(id);
 
   useEffect(() => { document.body.dataset.page = 'train'; }, []);
 
-  let content;
-  if (error) content = <p className="train-empty" role="alert">{error} <button type="button" className="text-button" onClick={retry}>{t('tryAgain')}</button></p>;
-  else if (!data) content = <p className="train-empty" role="status">{t('loading')}</p>;
-  else content = <Walk key={`${id}-${inaccuracies}`} data={data} />;
-
+  if (error || !data) {
+    return (
+      <PuzzleFrame title={t('mistakes.title')} exit={{ label: t('mistakes.backToGame'), to: gamePath(id) }}>
+        {error ? <p className="puzzles-empty" role="alert">{error} <button type="button" className="text-button" onClick={retry}>{t('tryAgain')}</button></p>
+          : <p className="puzzles-empty" role="status">{t('loading')}</p>}
+      </PuzzleFrame>
+    );
+  }
+  const big = new Set(data.mistakes.map(stop => stop.ply));
+  const smaller = all?.mistakes.filter(stop => !big.has(stop.ply)) ?? [];
   return (
-    <section id="trainer-mistakes" className="train" aria-label={t('mistakes.label')}>
-      <header className="lesson-header">
-        <h2>{t('mistakes.title')}</h2>
-        {data && <p className="train-source">{t('mistakes.source', { opponent: data.opponent || t('mistakes.unknownOpponent'), date: displayDate(data.date) })}</p>}
-        <label><input type="checkbox" checked={inaccuracies} onChange={e => setInaccuracies(e.target.checked)} /> {t('mistakes.inaccuracies')}</label>
-      </header>
-      {content}
+    <section id="trainer-mistakes" aria-label={t('mistakes.label')}>
+      <Walk key={`${id}-${small}`} data={data} stops={small ? smaller : data.mistakes} reasons={reasons}
+        smaller={small ? 0 : smaller.length} onSmaller={() => setSmall(true)} saves={!small} />
     </section>
   );
 }
 
-function Walk({ data }: { data: Walkthrough }) {
+const leadIn = (stop: MistakeStop | undefined) => Math.max(0, (stop?.ply ?? 1) - 1 - LEAD_IN);
+
+/** One mistake at a time, on the puzzles' screen: what you played and why it failed, and the position to do better in. */
+function Walk({ data, stops, reasons, smaller, onSmaller, saves }: {
+  data: Walkthrough; stops: MistakeStop[]; reasons: Reasons;
+  /** How many inaccuracies are left for a second round. */
+  smaller: number; onSmaller: () => void;
+  /** The first round's score is kept as the game's best. */
+  saves: boolean;
+}) {
   const { t } = useTranslation('trainer');
+  const { t: tPuzzle } = useTranslation('puzzles');
+  const { t: tLesson } = useTranslation('lessons');
   const toast = useToast();
+  const navigate = useNavigate();
+  const coach = useNarration();
+  const sounds = useSounds();
   const { engineAvailable } = useGameData();
-  const stops = data.mistakes;
+  const explains = useCoachReady();
   const [index, setIndex] = useState(0);
-  const [cursor, setCursor] = useState(0);
+  const [cursor, setCursor] = useState(() => leadIn(stops[0]));
   const [outcomes, setOutcomes] = useState<(boolean | null)[]>(() => stops.map(() => null));
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [preview, setPreview] = useState<Move[]>([]);
+  const [hinted, setHinted] = useState(false);
+  const [details, setDetails] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [saved, setSaved] = useState<{ best: number; total: number; runs: number } | null>(data.progress);
+  const [saved, setSaved] = useState(data.progress);
   const posted = useRef(false);
+  /** The try on the board. An engine answer that comes after it was taken back is dropped. */
+  const turn = useRef(0);
 
   const stop = stops[index] ?? null;
   const done = index >= stops.length;
   const target = stop ? stop.ply - 1 : data.moves.length;
   const shownMoves = useMemo(() => data.moves.slice(0, cursor), [data.moves, cursor]);
   const { board, current } = usePosition(data.initialFen, [...shownMoves, ...preview]);
-  const { result } = useEngine(data.initialFen, shownMoves, !!answer && answer.uci !== stop?.best && engineAvailable, 100);
-  const bestLine = result?.lines[0];
+  const over = answer?.kind === 'found' || answer?.kind === 'shown';
+  const { result } = useEngine(data.initialFen, shownMoves, over && answer.move?.uci !== stop?.best && engineAvailable, 100);
   const replaying = cursor !== target || !current;
   const planning = usePlanning(board);
   const found = outcomes.filter(Boolean).length;
 
-  // Play the game forward to the next error, one move at a time.
+  // The last moves before the mistake play by themselves, so you see how it came about.
   useEffect(() => {
     if (cursor === target || done) return;
-    const timer = setTimeout(() => setCursor(c => (c < target ? c + 1 : target)), REPLAY_STEP_MS);
+    const timer = setTimeout(() => setCursor(c => Math.min(c + 1, target)), REPLAY_STEP_MS);
     return () => clearTimeout(timer);
   }, [cursor, target, done]);
 
   useEffect(() => {
-    if (!done || posted.current || !stops.length) return;
+    if (!done || posted.current || !stops.length || !saves) return;
     posted.current = true;
     api<{ best: number; total: number; runs: number }>('api/trainer/mistakes/result', { gameId: data.id, found, total: stops.length })
       .then(setSaved).catch(e => toast((e as Error).message));
-  }, [done, data.id, found, stops.length, toast]);
+  }, [done, data.id, found, saves, stops.length, toast]);
 
-  const prefix = (s: MistakeStop) => data.moves.slice(0, s.ply - 1).map(m => m.uci);
-
+  const clear = () => { turn.current++; setBusy(false); setAnswer(null); setPreview([]); setDetails(false); };
+  const go = (to: number) => { coach.stop(); clear(); setHinted(false); setIndex(to); setCursor(leadIn(stops[to])); };
   function settle(result: boolean, next: Answer) {
+    // The first try is the one that counts.
     setOutcomes(list => list.map((v, i) => (i === index && v === null ? result : v)));
     setAnswer(next);
   }
 
-  function clearAnswer() {
-    setAnswer(null);
-    setPreview([]);
-  }
-
   async function play(uci: string) {
     if (!stop || answer || replaying || busy) return;
-    if (uci === stop.played) { settle(false, { kind: 'same', uci, san: stop.played_san }); return; }
+    const lead = data.moves.slice(0, stop.ply - 1);
+    if (uci === stop.played) {
+      const move = { uci, san: stop.played_san };
+      sounds.wrong();
+      setPreview([move]);
+      return settle(false, { kind: 'same', move });
+    }
+    const mine = ++turn.current;
+    if (uci === stop.best) {
+      // The review knows this one already. The engine is only asked what the opponent answers.
+      const move = { uci, san: stop.best_san };
+      sounds.correct();
+      setPreview([move]);
+      settle(true, { kind: 'found', move });
+      judgeMove(data.initialFen, lead, uci, uci)
+        .then(judge => { if (mine === turn.current) setAnswer(found => found && { ...found, judge }); }, () => { /* only the reply */ });
+      return;
+    }
     setBusy(true);
+    setPreview([{ uci, san: uci }]);
     try {
-      const judged = await api<JudgeResult>('api/judge', { initialFen: data.initialFen, moves: prefix(stop), move: uci, expected: stop.best });
-      const good = judged.verdict === 'good';
-      settle(good, { kind: good ? 'found' : 'missed', uci, san: judged.line[0] ?? uci, judge: judged });
-    } catch (e) { toast((e as Error).message); }
-    finally { setBusy(false); }
+      const judged = await judgeMove(data.initialFen, lead, uci, stop.best);
+      if (mine !== turn.current) return;
+      const move = { uci, san: judged.line[0] ?? uci }, good = judged.verdict === 'good';
+      if (good) sounds.correct(); else sounds.wrong();
+      // A move that fails shows what answers it.
+      setPreview(!good && judged.uci[1] ? [move, { uci: judged.uci[1], san: judged.line[1] }] : [move]);
+      settle(good, { kind: good ? 'found' : 'missed', move, judge: judged });
+    } catch (e) {
+      if (mine !== turn.current) return;
+      setPreview([]);
+      toast((e as Error).message);
+    } finally { if (mine === turn.current) setBusy(false); }
   }
 
-  const next = () => { setIndex(i => i + 1); clearAnswer(); };
-  const restart = () => {
-    posted.current = false;
-    setIndex(0); setCursor(0); setOutcomes(stops.map(() => null)); clearAnswer();
-  };
+  function help() {
+    if (!stop) return;
+    if (!hinted) { clear(); return setHinted(true); }
+    const best = { uci: stop.best, san: stop.best_san };
+    setPreview([best]);
+    settle(false, { kind: 'shown', move: best });
+  }
+
+  const frame = (body: ReactNode) => (
+    <PuzzleFrame title={t('mistakes.title')} exit={{ label: t('mistakes.backToGame'), to: gamePath(data.id) }}
+      middle={stops.length ? (
+        <div className="lesson-bars" role="img" aria-label={`${Math.min(index + 1, stops.length)} / ${stops.length}`}>
+          {stops.map((s, i) => <span key={s.ply} className={i === index ? 'current' : outcomes[i] ? 'solved' : outcomes[i] === false ? 'missed' : ''} />)}
+        </div>
+      ) : undefined}
+      end={stops.length ? <span className="lesson-top-count" aria-hidden="true">{Math.min(index + 1, stops.length)} / {stops.length}</span> : undefined}>
+      {body}
+    </PuzzleFrame>
+  );
+  const more = smaller > 0 && <button type="button" className="button" onClick={onSmaller}>{t('mistakes.smaller', { count: smaller })}</button>;
+  const back = { label: t('mistakes.backToGame'), to: gamePath(data.id) };
 
   if (!stops.length) {
-    return (
-      <div className="train-done">
-        <p>{t('mistakes.none')}</p>
-        <Link className="button" to={gamePath(data.id)}>{t('mistakes.backToGame')}</Link>
+    return frame(<>
+      <div className="lesson-done puzzle-done">
+        <Mascot pose="trophy" size={132} />
+        <h2>{t('mistakes.none')}</h2>
+        {more}
       </div>
-    );
+      <LessonFooter tone="correct" primary={back} />
+    </>);
   }
-
+  const moveTitle = (s: MistakeStop) => t('games:game.keyMomentMove', { move: s.move_number, san: sanText(s.played_san) });
   if (done) {
-    return (
-      <div className="train-done" id="mistakes-summary">
-        <h2>{t('mistakes.summaryTitle')}</h2>
-        <p>{t('mistakes.summary', { found, total: stops.length })}</p>
-        {saved && <p className="train-detail">{t('mistakes.previous', saved)}</p>}
-        <ul>
+    return frame(<>
+      <div className="lesson-done puzzle-done" id="mistakes-summary">
+        <Mascot pose={found === stops.length ? 'trophy' : found ? 'proud' : 'hug'} size={132} />
+        <h2>{t('mistakes.summary', { found, total: stops.length })}</h2>
+        {saves && saved && saved.best > found && <p className="done-sub">{t('mistakes.previous', saved)}</p>}
+        <ol className="mistakes-list">
           {stops.map((s, i) => (
-            <li key={s.ply}>
-              <span aria-hidden="true"><Glyph name={outcomes[i] ? 'check' : 'cross'} /></span>{' '}
-              <Link className="text-button" to={gamePath(data.id, s.ply)} state={{ fromCoach: true }}>
-                {t('mistakes.item', { number: s.move_number, played: s.played_san, best: s.best_san })}
-              </Link>
-            </li>
+            <li key={s.ply}><KeyMove grade={s.class ?? 'miss'} title={moveTitle(s)}
+              detail={outcomes[i] ? t('mistakes.right') : t('mistakes.best', { best: sanText(s.best_san) })}
+              onOpen={() => navigate(gamePath(data.id, s.ply), { state: { fromCoach: true } })} /></li>
           ))}
-        </ul>
-        <div className="train-actions">
-          <button className="button primary" type="button" onClick={restart}>{t('mistakes.restart')}</button>
-          <Link className="text-button" to={gamePath(data.id)}>{t('mistakes.backToGame')}</Link>
-        </div>
+        </ol>
+        {more}
       </div>
-    );
+      <LessonFooter tone="correct" primary={back} secondary={[{ label: t('mistakes.restart'), onClick: () => {
+        posted.current = false;
+        setOutcomes(stops.map(() => null));
+        go(0);
+      } }]} />
+    </>);
   }
 
   const side = turnAt(data.initialFen, stop.ply - 1);
   const flipped = (data.user_color ?? side) === 'black';
-  const userMove = answer?.uci && answer.kind !== 'revealed' ? [answer.uci.slice(0, 2), answer.uci.slice(2, 4)] : [];
-  const comparison: [string, Move[]][] = [
-    [t('beforeMove'), []],
-    [t('playedMove'), [{ uci: stop.played, san: stop.played_san }]],
-  ];
-  const attempt = answer?.judge;
-  if (attempt && answer?.uci && answer.uci !== stop.best) {
-    const tried = { uci: answer.uci, san: answer.san ?? answer.uci };
-    comparison.push([t('tryMove'), [tried]]);
-    if (attempt.uci[0] === tried.uci && attempt.uci[1]) comparison.push([t('response'), [tried, { uci: attempt.uci[1], san: attempt.line[1] }]]);
-  }
+  const grade: Grade = stop.class ?? 'miss';
+  const reason = reasons.get(stop.ply);
   const best = { uci: stop.best, san: stop.best_san };
-  comparison.push([t('bestMove'), [best]]);
-  const continuation = answer?.uci === stop.best ? attempt : bestLine;
-  if (continuation?.uci?.[0] === stop.best && continuation.uci[1]) {
-    comparison.push([t('response'), [best, { uci: continuation.uci[1], san: ('line' in continuation ? continuation.line : continuation.moves)[1] }]]);
-  }
-  const lineText = (moves: string[] | null | undefined) => (moves ?? []).join(' ');
-  const strong = { strong: <strong /> };
-  let verdict = null;
-  if (answer?.kind === 'found') {
-    verdict = answer.uci === stop.best
-      ? <Trans t={t} i18nKey="mistakes.foundBest" values={{ move: answer.san }} components={strong} />
-      : <Trans t={t} i18nKey="mistakes.foundAlso" values={{ move: answer.san, best: stop.best_san }} components={strong} />;
-  } else if (answer?.kind === 'missed') {
-    verdict = <Trans t={t} i18nKey="mistakes.missed" values={{ move: answer.san, loss: `${answer.judge?.loss ?? 0} cp`, line: lineText(answer.judge?.line) }} components={strong} />;
-  } else if (answer?.kind === 'same') {
-    verdict = <Trans t={t} i18nKey="mistakes.same" values={{ move: answer.san }} components={strong} />;
-  }
+  // What there is to look back at: the move you played, the better one and what follows it.
+  const line = answer?.move?.uci === stop.best ? answer.judge : result?.lines[0] && { uci: result.lines[0].uci, line: result.lines[0].moves };
+  const views: [string, Move[]][] = [
+    [t('playedMove'), [{ uci: stop.played, san: stop.played_san }]],
+    ...(answer?.kind === 'found' && answer.move && answer.move.uci !== stop.best ? [[t('tryMove'), [answer.move]] as [string, Move[]]] : []),
+    [t('bestMove'), [best]],
+    ...(line?.uci?.[0] === stop.best && line.uci[1] ? [[t('response'), [best, { uci: line.uci[1], san: line.line[1] }]] as [string, Move[]]] : []),
+  ];
 
-  return (
-    <div className="train-layout">
-      <div className="train-board-column">
+  const strong = { strong: <strong /> };
+  const said = (key: string, values: object) => <Trans t={t} i18nKey={`mistakes.${key}`} values={values} components={strong} />;
+  const tag = (
+    <span className="grade-tag"><img src={gradeIcon(grade)} alt="" width="24" height="24" />{t(`games:game.gradeTable.${grade}`)}
+      <small>{t('mistakes.move', { number: stop.move_number })}</small></span>
+  );
+  function say(): { pose: MascotPose; tone?: BubbleTone; tag: ReactNode; text: ReactNode } {
+    const san = answer?.move && sanText(answer.move.san);
+    if (answer?.kind === 'found') return { pose: 'clap', tone: 'good', tag: t('mistakes.right'),
+      text: <>{answer.move?.uci === stop.best ? said('foundBest', { move: san }) : said('foundAlso', { move: san, best: sanText(stop.best_san) })} {reason?.rule}</> };
+    if (answer?.kind === 'shown') return { pose: 'nod', tag: t('mistakes.shown'), text: <>{said('foundBest', { move: san })} {reason?.rule}</> };
+    if (answer?.kind === 'same') return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'), text: said('same', { move: san }) };
+    if (answer) return { pose: 'confused', tone: 'bad', tag: t('mistakes.wrong'),
+      text: <>{said('missed', { move: san })} {answer.judge && saysWhy(answer.judge) && whyItFails(tLesson, answer.judge, tLesson(side === 'white' ? 'side.black' : 'side.white'))}</> };
+    if (busy) return { pose: 'ready', tag, text: t('mistakes.checking') };
+    if (replaying) return { pose: 'ready', tag, text: t('mistakes.replaying') };
+    if (!engineAvailable) return { pose: 'point-board', tag, text: <>{said('prompt', { played: sanText(stop.played_san) })} {reason?.line} {t('noEngine')}</> };
+    if (hinted) return { pose: 'idea', tone: 'hint', tag, text: <Trans t={tPuzzle} i18nKey="solver.hint" components={strong} /> };
+    return { pose: 'point-board', tag, text: <>{said('prompt', { played: sanText(stop.played_san) })} {reason?.line} {t('mistakes.find')}</> };
+  }
+  const rooky = say();
+
+  return frame(<>
+    <div className="lesson-stage">
+      <div className="lesson-board">
         <ChessBoard board={board} flipped={flipped} planning={planning} lastMove={preview.at(-1)?.uci ?? data.moves[cursor - 1]?.uci ?? null}
           movable={answer || replaying || !engineAvailable ? false : side} onMove={play} busy={busy}
-          highlight={preview.length ? [] : userMove} bestMove={!preview.length && answer && answer.kind !== 'found' ? stop.best : null} />
+          annotations={hinted && !answer ? [{ from: stop.best.slice(0, 2), to: stop.best.slice(0, 2) }] : []} />
       </div>
-      <aside className="train-panel" aria-live="polite">
-        <p className="train-source">{t('mistakes.progress', { current: index + 1, total: stops.length, found })}</p>
-        {replaying && !answer ? <>
-          <p className="train-prompt" role="status">{t('mistakes.replaying')}</p>
-          {cursor < target && <button className="button" type="button" onClick={() => setCursor(target)}>{t('jump')}</button>}
-        </> : !answer ? <>
-          <p className="train-prompt"><Trans t={t} i18nKey="mistakes.prompt" components={strong}
-            values={{ side: t(side === 'white' ? 'mistakes.white' : 'mistakes.black'), played: stop.played_san, class: t(`board:grades.${stop.class}.short`) }} />
-            {!engineAvailable && ` ${t('noEngine')}`}</p>
-          <div className="train-actions">
-            <button className="text-button" type="button" disabled={busy} onClick={() => settle(false, { kind: 'revealed' })}>{t('mistakes.showAnswer')}</button>
+      <aside className={`lesson-aside${details ? ' show-details' : ''}`} aria-live="polite">
+        <TeacherRow pose={rooky.pose} tone={rooky.tone} tag={rooky.tag} speaking={coach.speaking} onListen={text => coach.speak({ narration: text })}>
+          {rooky.text}
+        </TeacherRow>
+        {over ? (
+          <div className="puzzle-details" id="puzzle-details">
+            <ExplainMove fen={stop.fen} move={stop.played_san} open={details}>
+              {text => <TeacherRow pose="point-board" tag={tag} speaking={coach.speaking}
+                onListen={said => coach.speak({ narration: said })}>{text}</TeacherRow>}
+            </ExplainMove>
+            <div className="practice-tools mistake-views">
+              {views.map(([label, moves]) => {
+                const key = moves.map(move => move.uci).join(' ');
+                return <button key={key} type="button" aria-pressed={key === preview.map(move => move.uci).join(' ')}
+                  onClick={() => setPreview(moves)}><span>{label}</span> {sanText(moves.at(-1)?.san ?? '')}</button>;
+              })}
+            </div>
+            {(answer?.kind === 'shown' || answer?.move?.uci !== stop.best) && (
+              <div className="lesson-actions"><button className="text-button" type="button" onClick={clear}>{t('mistakes.retry')}</button></div>
+            )}
           </div>
-        </> : <>
-          {verdict && <p className={`train-verdict ${answer.kind === 'found' ? 'correct' : 'missed'}`}>{verdict}</p>}
-          {answer.kind !== 'found' && <p className="train-detail"><Trans t={t} i18nKey="mistakes.revealed" values={{ best: stop.best_san }} components={strong} /></p>}
-          <div className="practice-tools">
-            {comparison.map(([label, moves]) => {
-              const key = moves.map(move => move.uci).join(' ');
-              return <button key={key} type="button" aria-pressed={key === preview.map(move => move.uci).join(' ')}
-                onClick={() => setPreview(moves)}>{label} {sanText(moves.at(-1)?.san ?? '')}</button>;
-            })}
-          </div>
-          {bestLine?.moves.length ? <p className="train-detail">{t('mistakes.bestLine', { line: lineText(bestLine.moves) })}</p> : null}
-          <ExplainMove fen={stop.fen} move={stop.played} />
-          <div className="train-actions">
-            <button className="button primary" type="button" onClick={next}>{index + 1 < stops.length ? t('mistakes.next') : t('mistakes.finish')}</button>
-            {answer.kind !== 'found' && <button className="text-button" type="button" onClick={clearAnswer}>{t('mistakes.retry')}</button>}
-          </div>
-        </>}
+        ) : stops.length > 1 && (
+          <section className="lesson-in-this">
+            <ol className="mistakes-list">
+              {stops.map((s, i) => (
+                <li key={s.ply}><KeyMove grade={s.class ?? 'miss'} title={moveTitle(s)} current={i === index} onOpen={() => go(i)}
+                  detail={outcomes[i] ? t('mistakes.right') : t(`games:game.gradeTable.${s.class ?? 'miss'}`)} /></li>
+              ))}
+            </ol>
+          </section>
+        )}
       </aside>
     </div>
-  );
+    <LessonFooter tone={answer?.kind === 'found' ? 'correct' : answer && !over ? 'wrong' : 'neutral'}
+      primary={over ? { label: index + 1 < stops.length ? t('mistakes.next') : t('mistakes.finish'), onClick: () => go(index + 1) }
+        : answer ? { label: t('mistakes.retry'), onClick: clear } : { label: tLesson('play.makeMove'), disabled: true }}
+      secondary={over ? [{ label: details ? tPuzzle('solver.less') : explains ? t('mistakes.why') : tPuzzle('solver.more'), onClick: () => setDetails(v => !v), expanded: details, controls: 'puzzle-details' }] : []}
+      hint={over ? undefined : {
+        label: hinted ? tPuzzle('solver.showSolution') : tPuzzle('solver.hintButton'), word: hinted ? tPuzzle('solver.solutionWord') : tPuzzle('solver.hintButton'),
+        used: Number(hinted), total: 2, onClick: help, disabled: replaying || busy,
+      }} />
+  </>);
 }
 
 // ---- Guess the move ----

@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { loadPlay, savePlay } from '../lib/storage';
 import { boardAfter, fakeServer, playMove, renderAt, START } from '../test/harness';
 
@@ -15,10 +15,10 @@ test('desktop suggestion counts at Start, then the first human move and response
   const { count, server, events } = hostedGame();
   server.on('api/engine', body => ({ best: (body?.moves as string[]).length ? 'g1f3' : 'e2e4' }));
   const { router } = renderAt('/play/bots');
-  fireEvent.click(await screen.findByText('Try Toby Bright'));
+  await screen.findByRole('heading', { name: 'Toby Bright' });
   fireEvent.click(await screen.findByText('Black', { selector: 'button' }));
   expect(events()).toEqual([]);
-  fireEvent.click(screen.getByText('Start game', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
   await waitFor(() => expect(loadPlay()?.moves).toHaveLength(1));
   expect(count.mock.calls).toEqual([['started', 'bot-under500', 0], ['suggested', 'bot-under500', 0]]);
   await playMove('Black pawn on e7', 'Empty e5');
@@ -36,13 +36,20 @@ test('phone coach counts requested help and undo once, excluding automatic reads
     motifs: ['fork'], material: -3, best: { uci: 'd2d4', san: 'd4' } }));
   server.on('api/engine', () => ({ best: 'e7e5' }));
   renderAt('/play/bots');
-  fireEvent.click(await screen.findByText('Practice with Rooky'));
-  fireEvent.click(await screen.findByText('Start game', { selector: 'button' }));
+  fireEvent.click(await screen.findByText('Practice with hints'));
+  fireEvent.click(await screen.findByRole('button', { name: 'Start game' }));
   await screen.findByText(/Hi, I am Rooky/);
   expect(count.mock.calls).toEqual([['started', 'bot-coach', 0], ['suggested', 'bot-coach', 0]]);
-  fireEvent.click(screen.getByText('Hint', { selector: 'button' }));
-  fireEvent.click(await screen.findByText('Which piece?'));
-  fireEvent.click(screen.getByText('What are you threatening?'));
+  // On a phone the hint and the threat are in the action bar, beside Undo.
+  const hint = screen.getByText('Hint', { selector: '.phone-actions button' });
+  fireEvent.click(hint);
+  expect(await screen.findByText('One of your pieces can attack two things at once.')).toBeInTheDocument();
+  fireEvent.click(hint);
+  expect(await screen.findByText('Move your knight.')).toBeInTheDocument();
+  fireEvent.click(hint);
+  expect(await screen.findByText('The move is knight to f3.')).toBeInTheDocument();
+  expect(hint).toBeDisabled();
+  fireEvent.click(screen.getByText('Threat?', { selector: '.phone-actions button' }));
   await playMove('White pawn on e2', 'Empty e4');
   const anyway = await screen.findByText('Play it anyway');
   expect(events()).toEqual(['started', 'suggested', 'hint']);
@@ -80,10 +87,10 @@ test.each([true, false])('finish, server recording (%s) and rematch are separate
   renderAt('/play');
   fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
-  const dialog = await screen.findByRole('dialog');
+  const again = await screen.findByRole('button', { name: 'Rematch' });
   expect(events()).toEqual(['finished']);
   await act(async () => { finish(); });
-  fireEvent.click(within(dialog).getByText('Rematch'));
+  fireEvent.click(again);
   await waitFor(() => expect(loadPlay()?.moves).toHaveLength(0));
   expect(events()).toEqual(['finished', ...(recorded ? ['saved'] : []), 'started', 'rematch']);
 });
@@ -93,7 +100,7 @@ test('a reopened, rewarded result emits no new lifecycle counts', async () => {
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }], playerColor: 'white', level: 4,
     result: '0-1', resigned: true, rewarded: true, gameId: 'already-saved' });
   renderAt('/play');
-  await screen.findByText('Rematch', { selector: 'button' });
+  await screen.findByRole('button', { name: 'Rematch' });
   expect(events()).toEqual([]);
 });
 
@@ -107,9 +114,9 @@ test('rematching after checkmate starts a clean board without counting the old r
   server.on('api/played', () => ({ recorded: true, improved: [] }));
   savePlay({ initialFen: START, moves: line.map(uci => ({ uci, san: uci })), playerColor: 'white', level: 4, result: '0-1' });
   renderAt('/play');
-  const dialog = await screen.findByRole('dialog');
+  const again = await screen.findByRole('button', { name: 'Rematch' }, { timeout: 3000 });
   await waitFor(() => expect(events()).toEqual(['finished', 'saved']));
-  await act(async () => { fireEvent.click(within(dialog).getByText('Rematch')); });
+  await act(async () => { fireEvent.click(again); });
   expect(loadPlay()).toMatchObject({ moves: [], result: null });
   expect(events()).toEqual(['finished', 'saved', 'started', 'rematch']);
 });

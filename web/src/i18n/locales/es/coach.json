@@ -1,7 +1,4 @@
 {
-  "resumeFrom": "Continuar desde el paso {{step}}",
-  "resumeLesson": "Continuar {{title}} · paso {{step}} de {{total}}",
-  "inProgress": "Todas las lecciones en curso",
   "strengths": "Lo que funciona",
   "focus": "Enfócate en",
   "drill": {
@@ -10,13 +7,12 @@
     "openings": "Repasar aperturas",
     "play": "Jugar una partida"
   },
-  "stale": "Hay actividad nueva. Tu plan guardado se mantiene hasta que lo actualices.",
-  "empty": "Importa y analiza algunas partidas y luego pide un plan a tu entrenador.",
-  "thinking": "Tu entrenador está leyendo tus partidas…",
-  "error": "El entrenador no pudo responder: {{error}}",
+  "stale": "Has jugado desde entonces.",
+  "thinking": "Rooky está leyendo tus partidas",
+  "error": "Rooky no pudo escribirlo: {{error}}",
   "model": "Modelo: {{model}}.",
-  "regenerate": "Actualizar plan",
-  "ask": "Preguntar al entrenador",
+  "regenerate": "Escribir otro",
+  "ask": "Escribir mi informe",
   "setup": {
     "off": "El coach de IA está desactivado en este Torre. Las lecciones, los problemas y el análisis de partidas funcionan sin él.",
     "prompture_missing": "El entrenador con IA lee tus partidas y te escribe un plan de entrenamiento. Necesita Prompture, una pequeña librería de Python, instalada una vez.",
@@ -37,38 +33,18 @@
     "thinking": "Tu entrenador está repasando la partida…",
     "lesson": "Para recordar:"
   },
-  "saved": "Tu plan guardado está al día. No hace falta consultar la IA de nuevo.",
-  "savedAt": "Guardado el {{date}}",
-  "onDemand": "Los consejos se generan cuando los pides.",
-  "loading": "Cargando tu plan guardado…",
-  "loadFailed": "No se pudo cargar tu plan.",
+  "saved": "Nada nuevo desde entonces.",
+  "savedAt": "Escrito el {{date}}.",
+  "loadFailed": "El informe de Rooky no se cargó.",
   "retry": "Reintentar",
   "hub": {
-    "journal": "Progreso",
     "myProgress": "Mi progreso",
-    "seeStats": "Ver estadísticas de partidas",
-    "offline": "El entrenador de IA no está disponible en este momento.",
-    "label": "Entrenador",
-    "navigation": "Secciones del entrenador",
-    "plan": "Tu plan",
-    "progress": "Estadísticas",
-    "learn": "Centros de aprendizaje",
-    "planIntro": "Un plan breve hecho a partir de tus partidas. Practica aquí y míralo crecer.",
-    "progressIntro": "Cómo cambia tu juego, partida a partida.",
-    "learnIntro": "Elige dónde aprender, practicar o repasar tus partidas.",
-    "open": "Explorar",
-    "level": "Nivel {{level}}",
-    "levelLabel": "Nivel {{level}}: {{xp}} de {{goal}} PX para el siguiente nivel",
-    "xpLevel": "{{xp}}/{{goal}} PX",
-    "coverage": "{{analyzed}} de {{total}} partidas analizadas",
-    "coverageMoves": "{{analyzed}} de {{total}} partidas analizadas · {{moves}} de tus jugadas revisadas por Stockfish"
+    "offline": "Rooky no puede escribir informes en este momento.",
+    "label": "Entrenador"
   },
   "tasks": {
-    "title": "Plan de práctica",
-    "complete": "{{count}} de {{total}} completadas",
-    "progress": "{{count}} / {{goal}} completadas",
-    "done": "Completada",
-    "again": "Practicar de nuevo",
+    "progress": "{{count}} de {{goal}} hechos",
+    "again": "Otra vez",
     "kind": {
       "puzzles": "Mejora tu táctica",
       "lessons": "Aprende una idea útil",
@@ -76,71 +52,100 @@
       "play": "Ponlo en práctica"
     },
     "goal": {
-      "puzzles": "Resuelve {{count}} problemas sin pistas ni errores.",
-      "lessons": "Completa {{count}} lección.",
-      "openings": "Responde correctamente {{count}} tarjetas de repertorio.",
-      "play": "Termina {{count}} partida en Jugar."
-    }
-  },
-  "centers": {
-    "lessons": {
-      "title": "Lecciones",
-      "body": "Ideas guiadas, ejemplos y posiciones para resolver."
-    },
-    "puzzles": {
-      "title": "Problemas",
-      "body": "Entrena una táctica o practica un conjunto variado."
-    },
-    "train": {
-      "title": "Tus errores",
-      "body": "Repasa posiciones de tus propias partidas."
-    },
-    "openings": {
-      "title": "Aperturas",
-      "body": "Construye y recuerda tu repertorio."
-    },
-    "endgames": {
-      "title": "Finales",
-      "body": "Practica cómo convertir posiciones importantes."
-    },
-    "story": {
-      "title": "Historia",
-      "body": "Sigue el recorrido guiado por el ajedrez."
+      "puzzles": "Resuelve {{count}} problemas sin pistas.",
+      "openings": "Responde {{count}} tarjetas de aperturas.",
+      "lessons_one": "Termina {{count}} lección.",
+      "lessons_other": "Termina {{count}} lecciones.",
+      "play_one": "Juega {{count}} partida hasta el final.",
+      "play_other": "Juega {{count}} partidas hasta el final."
     }
   },
   "notes": {
-    "title": "Rooky se fijó en"
+    "title": "El informe de Rooky"
   },
   "menu": {
     "local": "{{model}} · en este equipo",
     "change": "Cambiar el modelo del entrenador",
     "settings": "Ajustes de IA"
   },
-  "stats": {
-    "rangeLabel": "Mostrar",
-    "range": {
-      "month": "Últimos 30 días",
-      "half": "6 meses",
-      "all": "Todo"
+  "fix": {
+    "often": "{{count}} de tus últimas {{total}} partidas",
+    "count": "{{count}} de {{total}} partidas",
+    "choose": "Trabajar en esto: {{skill}}",
+    "choices": "Otra cosa en la que trabajar",
+    "loading": "Rooky está mirando tus partidas.",
+    "failed": "Rooky no pudo abrir tus partidas.",
+    "retry": "Reintentar",
+    "moment": "Jugada {{move}} contra {{opponent}}",
+    "momentNoName": "Jugada {{move}}",
+    "somebody": "Alguien",
+    "previous": "El momento anterior",
+    "next": "El momento siguiente",
+    "again": "Verlo otra vez",
+    "play": "Jugar una partida",
+    "import": "Traer partidas",
+    "unread_one": "Rooky aún no ha visto tu partida.",
+    "unread_other": "Rooky aún no ha visto tus {{count}} partidas."
+  },
+  "line": {
+    "label": "Tus últimas {{count}} partidas, de la más antigua a la más nueva",
+    "clean": "{{name}}, {{when}}: sin fallo",
+    "slip": "{{name}}, {{when}}: jugada {{move}}",
+    "before": "Antes: {{slips}} de {{count}} partidas",
+    "lately": "Ahora: {{slips}} de {{count}} partidas",
+    "few_one": "Con una partida más se ve si mejora.",
+    "few_other": "Con {{count}} partidas más se ve si mejora."
+  },
+  "steps": {
+    "label": "El camino para corregirlo",
+    "slips": {
+      "title": "Tus fallos",
+      "left": "{{count}} por corregir",
+      "done": "Todos corregidos",
+      "action_one": "Corregir 1 fallo",
+      "action_other": "Corregir {{count}} fallos",
+      "first": "Corregir los primeros {{number}}"
     },
-    "inRange": "Partidas analizadas en este periodo",
-    "rangeEmpty": "No hay partidas analizadas en este periodo.",
-    "read": {
-      "title": "Lo que Rooky ve en tus números",
-      "phase": "Tu fase más débil: {{phase}}",
-      "phaseText": "{{accuracy}}% de precisión ahí, frente a {{bestAccuracy}}% en tu mejor fase ({{best}}).",
-      "peakText": "El {{rate}}% de tus jugadas ahí son imprecisiones o algo peor."
+    "practice": {
+      "title": "Práctica",
+      "minutes": "{{count}} min",
+      "going": "Paso {{step}} de {{steps}}",
+      "done": "Hecho por hoy",
+      "puzzles": "Problemas",
+      "action": "Practicar {{count}} minutos",
+      "continue": "Seguir practicando",
+      "solve": "Resolver problemas"
     },
-    "peak": "Pico: jugadas {{bucket}}",
-    "heatNote": "% de tus jugadas que fueron imprecisiones o algo peor, por número de jugada",
-    "strengthNote": "% de puntos, según el rating del rival frente al tuyo",
-    "timeBlunders": "errores graves",
-    "timeErrors": "otros errores",
-    "colors": "Por color",
-    "colorGames_one": "{{color}} · {{count}} partida",
-    "colorGames_other": "{{color}} · {{count}} partidas",
-    "colorNote": "ACPL {{acpl}} · {{blunders}} errores graves/partida",
-    "opponentsAll": "Ver los {{count}}",
-    "opponentsTop": "Ver los {{count}} primeros"
+    "watched": {
+      "title": "Una partida con Rooky",
+      "todo": "Te avisa a tiempo",
+      "done": "Jugada",
+      "action": "Jugar con Rooky"
+    },
+    "alone": {
+      "title": "Sin ayuda",
+      "clean": "{{clean}} de {{count}} partidas sin fallo",
+      "action": "Jugar contra {{name}}",
+      "any": "Jugar contra un bot"
+    }
+  },
+  "about": "Rooky lee tus últimas partidas y escribe qué salió bien y en qué trabajar.",
+  "skills": {
+    "title": "Tus habilidades",
+    "loading": "Cargando tus habilidades.",
+    "failed": "Tus habilidades no se cargaron.",
+    "never": "Aún no has jugado",
+    "few": "Rooky necesita algunas partidas más",
+    "appear": "Después de una o dos partidas, tus habilidades estarán en estos escalones.",
+    "better": "Va mejorando.",
+    "worse": "Últimamente ha bajado.",
+    "fixed": "Lo arreglaste el {{date}}.",
+    "work": "Trabajar en esto",
+    "levels": {
+      "weak": "Por mejorar",
+      "fair": "En camino",
+      "good": "Bien",
+      "strong": "Fuerte"
+    }
   }
 }

@@ -2,7 +2,9 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'rea
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChessBoard } from '../components/ChessBoard';
+import { Glyph } from '../components/Glyph';
 import { NavIcon } from '../components/NavIcon';
+import { ClockButton } from '../components/StartButton';
 import { usePlanning } from '../hooks/usePlanning';
 import { useSounds } from '../hooks/useSounds';
 import { useShare } from '../hooks/useShare';
@@ -47,7 +49,7 @@ function Sheet({ title, close, children }: {title: string; close: () => void; ch
     return () => dialog.close();
   }, []);
   return <dialog ref={ref} aria-labelledby="shuffle-heading" onCancel={close}>
-    <header><h2 id="shuffle-heading">{title}</h2><button aria-label="×" onClick={close}>×</button></header>
+    <header><h2 id="shuffle-heading">{title}</h2><button aria-label="×" onClick={close}><Glyph name="cross" size={22} /></button></header>
     {children}
   </dialog>;
 }
@@ -358,7 +360,7 @@ export function Chess960Page() {
         <p>{tr('Each number from 0 to 959 fixes the starting layout. In #3, move the king from f1 onto the rook on g1 to castle immediately.',
                'Cada número del 0 al 959 fija la posición inicial. En la 3, mueve el rey de f1 sobre la torre de g1 para enrocar de inmediato.', 'Cada número de 0 a 959 define uma posição inicial. Na nº 3, leve o rei de f1 até a torre em g1 para rocar logo no primeiro lance.', 'Jede Zahl von 0 bis 959 steht für eine Startstellung. Bei Nr. 3 kannst du sofort rochieren. Zieh dazu den König von f1 auf den Turm auf g1.')}</p>
         {alert}
-        <button className="primary" disabled={busy}>{tr('Play','Jugar', 'Jogar', 'Spielen')}</button>
+        <ClockButton type="submit" disabled={busy}>{tr('Play','Jugar', 'Jogar', 'Spielen')}</ClockButton>
       </form>
     </Sheet>}
     {sheet === 'library' && <Sheet title={tr('Saved games','Partidas guardadas', 'Partidas salvas', 'Gespeicherte Partien')} close={close}>

@@ -1,6 +1,6 @@
 {
- "title": "Fischer intercambia su mejor pieza",
- "summary": "Buenos Aires, 1971: Fischer cambia un hermoso caballo por un alfil porque el final de partida que sigue es más fácil de ganar.",
+ "title": "Fischer cambia su mejor pieza",
+ "summary": "Buenos Aires, 1971: Fischer cambia un hermoso caballo por un alfil porque el final que sigue es más fácil de ganar.",
  "unit": "Bobby Fischer",
  "steps": [
   {
@@ -15,19 +15,19 @@
    "text": "Las damas desaparecen temprano. A las negras les quedan dos peones aislados en a6 y d5, y Fischer comienza a presionarlos. Observa lo simple que parece cada jugada.",
    "notes": [
     {
-     "text": "13...Qxa4: las damas desaparecen. Las negras tienen peones aislados en a6 y d5: ningún peón vecino puede protegerlos."
+     "text": "13...Qxa4: se cambian las damas. Las negras tienen peones aislados en a6 y d5: ningún peón vecino puede protegerlos."
     },
     {
-     "text": "17.Bxe7: Fischer intercambia los alfiles oscuros. Su alfil restante será mejor que el del negro."
+     "text": "17.Bxe7: Fischer cambia los alfiles de casillas oscuras. El alfil que le queda será mejor que el de las negras."
     },
     {
      "text": "19.Nc5: El caballo llega a una casilla excelente, ataca a6 y al alfil."
     },
     {
-     "text": "22.Nxd7+!: Fischer intercambia su hermoso caballo por el alfil del negro. Su alfil contra el caballo del negro, con peones en ambos flancos, es un final de partida que un alfil adora."
+     "text": "22.Nxd7+!: Fischer cambia su hermoso caballo por el alfil de las negras. Su alfil contra un caballo, con peones en los dos flancos, es un final hecho para un alfil."
     },
     {
-     "text": "24...Rd6, después de 24.Rc7, una torre blanca se encuentra en la séptima fila."
+     "text": "24...Rd6: después de 24.Rc7, una torre blanca ya está en la séptima fila."
     },
     {
      "text": "26.Kf2: en el final, el rey se une a la lucha."
@@ -39,7 +39,7 @@
      "text": "31.Ree7: ambas torres blancas están en la séptima fila, justo al lado del rey negro."
     },
     {
-     "text": "34.Bc4: el alfil se une, y el rey negro está atrapado en la última fila. Petrosian renunció."
+     "text": "34.Bc4: el alfil se suma, y el rey negro está atrapado en la última fila. Petrosian abandonó."
     }
    ],
    "narration": "Las damas se intercambiaron temprano. Observa cómo Fischer presiona sobre los débiles peones negros con movimientos sencillos.",

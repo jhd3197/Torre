@@ -1,14 +1,80 @@
 {
- "gameStats": "Estadísticas de partidas",
- "label": "Tus análisis de ajedrez",
- "sectionsLabel": "Secciones de análisis",
- "sections": {
-  "overview": "Resumen",
-  "openings": "Aperturas",
-  "learn": "Aprende",
-  "blunders": "Errores garrafales"
+ "label": "Lo que dicen tus partidas",
+ "phases": {
+  "opening": "Apertura",
+  "middlegame": "Medio juego",
+  "endgame": "Final"
  },
- "coverage": "{{analyzed}} / {{total}} partidas analizadas",
+ "range": {
+  "most": {
+   "opening": "La apertura es lo que más te cuesta",
+   "middlegame": "El medio juego es lo que más te cuesta",
+   "endgame": "El final es lo que más te cuesta"
+  },
+  "clean": "Ningún error grave",
+  "from_one": "Tu última partida",
+  "from_other": "Tus últimas {{count}} partidas",
+  "practice": {
+   "opening": "Practicar la apertura",
+   "middlegame": "Practicar el medio juego",
+   "endgame": "Practicar el final"
+  },
+  "parts": "Parte de la partida",
+  "moment": "Jugada {{number}} contra {{name}}"
+ },
+ "accuracy": {
+  "up": "Tu precisión sube",
+  "down": "Tu precisión baja",
+  "steady": "Tu precisión se mantiene",
+  "few": "Tu precisión",
+  "change": "{{now}}% en las últimas {{count}} partidas, {{before}}% antes",
+  "wait_one": "{{count}} partida más y verás hacia dónde va",
+  "wait_other": "{{count}} partidas más y verás hacia dónde va",
+  "game": {
+   "win": "Ganaste a {{name}}, {{accuracy}}%",
+   "loss": "Perdiste contra {{name}}, {{accuracy}}%",
+   "draw": "Tablas con {{name}}, {{accuracy}}%"
+  },
+  "key": {
+   "win": "Ganada",
+   "loss": "Perdida",
+   "draw": "Tablas"
+  },
+  "weakest": "Revisar tu partida más floja"
+ },
+ "kinds": {
+  "title": "{{name}} en {{games}} de {{total}} partidas",
+  "games_one": "{{count}} partida",
+  "games_other": "{{count}} partidas",
+  "practice": "Practicar esto"
+ },
+ "starts": {
+  "label": "Resultados por color y apertura",
+  "white": "Con blancas ganaste {{won}} de {{games}}",
+  "black": "Con negras ganaste {{won}} de {{games}}",
+  "first": {
+   "white": "Empiezas con {{move}}",
+   "black": "Empiezan con {{move}}"
+  },
+  "results": "{{won}} ganadas, {{drawn}} tablas, {{lost}} perdidas",
+  "learn": "Aprenderla",
+  "review": "Revisar la partida",
+  "none": {
+   "white": "Todavía no hay partidas con blancas",
+   "black": "Todavía no hay partidas con negras"
+  }
+ },
+ "early": {
+  "first_one": "Juega {{count}} partida",
+  "first_other": "Juega {{count}} partidas",
+  "title_one": "{{count}} partida más",
+  "title_other": "{{count}} partidas más",
+  "unread_one": "Falta analizar {{count}} partida",
+  "unread_other": "Falta analizar {{count}} partidas",
+  "text": "Entonces verás dónde las pierdes y qué practicar.",
+  "play": "Jugar una partida",
+  "import": "Traer partidas"
+ },
  "replay": "Reproducir",
  "result": {
   "win": "Ganar",
@@ -16,95 +82,12 @@
   "draw": "Tablas"
  },
  "status": {
-  "import": "Importar partidas",
   "retry": "Reintentar",
-  "loading": "Cargando análisis…",
-  "empty": "Importa partidas para ver tus análisis."
- },
- "metrics": {
-  "games": "Partidas",
-  "gamesNote": "{{wins}} victorias · {{draws}} tablas · {{losses}} derrotas",
-  "winRate": "Tasa de victorias",
-  "winRateNote": "Todas las partidas importadas",
-  "accuracy": "Precisión",
-  "accuracyNote": "Tus partidas analizadas",
-  "avgLoss": "Promedio de errores / jugada",
-  "avgLossNote": "Centipeones · cuanto más bajo, mejor",
-  "blunders": "Errores graves / partida",
-  "blundersNote_one": "{{count}} en partidas analizadas",
-  "blundersNote_other": "{{count}} en partidas analizadas",
-  "mistakes": "Errores",
-  "mistakesNote_one": "{{count}} imprecisiones",
-  "mistakesNote_other": "{{count}} imprecisiones"
- },
- "form": {
-  "previous": "Partida anterior",
-  "next": "Partida siguiente",
-  "title": "Desempeño en el tiempo",
-  "accuracy": "Precisión",
-  "cpl": "Pérdida de centipawn",
-  "empty": "Analiza tus partidas para ver tu progreso.",
-  "chartLabel_one": "Precisión y pérdida media de centipeones en {{count}} partidas analizadas.",
-  "chartLabel_other": "Precisión y pérdida media de centipeones en {{count}} partidas analizadas.",
-  "detail": "{{result}} · ACPL {{acpl}} · Precisión {{accuracy}} · {{blunders}} graves",
-  "explore": "Explorar historial de partidas",
-  "help": "Pasa el cursor o arrastra para explorar · Usa las flechas para cambiar de partida"
- },
- "phases": {
-  "title": "Por fase de juego",
-  "counts": "{{blunders}} graves · {{mistakes}} errores · {{moves}} jugadas",
-  "empty": "Aún no hay análisis por fase."
- },
- "table": {
-  "games": "Partidas",
-  "winRate": "Tasa de victorias",
-  "acpl": "ACPL"
+  "loading": "Cargando análisis…"
  },
  "colors": {
-  "title": "Por color",
-  "color": "Color",
-  "blundersPerGame": "Errores por partida",
   "white": "Blancas",
   "black": "Negras"
- },
- "opponents": {
-  "title": "Por oponente",
-  "opponent": "Oponente",
-  "wdl": "E / E / P"
- },
- "openings": {
-  "sort": "Ordenar aperturas",
-  "frequent": "Más partidas",
-  "weak": "Menor % de victorias",
-  "strong": "Mayor % de victorias",
-  "colorGames_one": "{{color}} · {{count}} partidas",
-  "colorGames_other": "{{color}} · {{count}} partidas",
-  "winRate": "porcentaje de victorias",
-  "wdl": "{{w}} victorias, {{d}} empates, {{l}} derrotas",
-  "analyzed_one": "ACPL {{acpl}} · {{count}} partidas analizadas",
-  "analyzed_other": "ACPL {{acpl}} · {{count}} partidas analizadas",
-  "empty": "No se encontraron aperturas."
- },
- "recurring": {
-  "title": "Posiciones recurrentes",
-  "count_one": "{{count}} apariciones · {{eco}}",
-  "count_other": "{{count}} apariciones · {{eco}}",
-  "empty": "Aún no hay posiciones recurrentes."
- },
- "learn": {
-  "empty": "Analiza algunas partidas para recibir sugerencias de práctica.",
-  "example": "Ver tu partida",
-  "takeLesson": "Toma la lección"
- },
- "blunders": {
-  "sort": "Ordenar errores",
-  "cost": "Mayor pérdida",
-  "recent": "Más recientes",
-  "chance": "Probabilidad de ganar: de {{before}}% a {{after}}%",
-  "empty": "Aún no hay errores analizados.",
-  "intro": "Tus jugadas más costosas. Prueba otra jugada o revisa lo que pasó.",
-  "before": "Posición antes de la jugada",
-  "replayMove": "Ver jugada realizada"
  },
  "browse": {
   "return": "Volver a tu jugada",
@@ -132,11 +115,6 @@
   "start": "Juegan {{side}}.",
   "gameLine": "Arrastra para repasar",
   "tunnel": "Tras {{san}}, {{reply}} ataca {{square}} en el otro flanco. Compara la posición antes de tu jugada.",
-  "badges": "Solo insignias",
-  "sort": "Ordenar jugadas",
-  "most": "Más frecuentes",
-  "rare": "Menos frecuentes",
-  "name": "A–Z",
   "review": "Revisar {{move}}",
   "before": "Antes",
   "played": "Jugaste",
@@ -157,7 +135,6 @@
  },
  "quality": {
   "title": "Tus jugadas",
-  "note": "{{moves}} jugadas analizadas",
   "devious": "Astuta",
   "tricky": "Tramposa",
   "double-edged": "De doble filo",
@@ -185,8 +162,8 @@
   "book": "De libro",
   "excellent": "Excelentes",
   "miss": "Ocasiones perdidas",
-  "forced": "Forzadas",
-  "updating": "Calificaciones actualizadas: {{current}} de {{total}} jugadas. Los recuentos de insignias se actualizarán al analizar de nuevo las partidas anteriores."
+  "forced": "Forzadas"
  },
- "loadError": "No se pudo cargar el análisis. Inténtalo de nuevo."
+ "loadError": "No se pudo cargar el análisis. Inténtalo de nuevo.",
+ "percent": "{{value}}%"
 }

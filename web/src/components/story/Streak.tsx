@@ -2,17 +2,22 @@
 // for the story map. Both read the same `streak` field of GET /api/profile.
 import { useTranslation } from 'react-i18next';
 import type { Streak } from '../../types';
+import streakFlame from '../../assets/streak-flame.webp';
 import { Glyph } from '../Glyph';
 
-/** The little flame, tinted with currentColor so its parent can light it.
- *  `lit` toggles the shared .flame styles (profile.css); chip contexts override
- *  the tint with their own CSS (.streak-chip svg). */
+export const WEEK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+
+/** Which days of this week (Mon..Sun) the streak covers, counting back from today. */
+export function streakWeek(streak: Streak, today = new Date()): boolean[] {
+  const todayIndex = (today.getDay() + 6) % 7;
+  const end = streak.doneToday ? todayIndex : todayIndex - 1;
+  const start = end - streak.count + 1;
+  return WEEK.map((_, i) => i >= start && i <= end);
+}
+
+/** The clay flame of the streak. Until the day is done it is grey (.flame in _shared-parts.scss). */
 export function FlameIcon({ lit = true, size = 12 }: { lit?: boolean; size?: number }) {
-  return (
-    <svg className={`flame${lit ? ' lit' : ''}`} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62.9-2.65 2.28-3.51-.09.9.32 1.79 1.13 2.22.6-.75 1.1-1.7 1.28-2.78 1.5 1.04 2.45 2.6 2.45 4.07 0 1.74-1.44 3.14-3.22 3.14h-.7z" />
-    </svg>
-  );
+  return <img className={`flame${lit ? ' lit' : ''}`} src={streakFlame} alt="" width={size} height={size} />;
 }
 
 /** Focus-mode header chip: the streak count beside a flame that stays unlit
@@ -21,7 +26,7 @@ export function StreakChip({ streak }: { streak: Streak }) {
   const { t } = useTranslation('story');
   return (
     <span className={`streak-chip${streak.doneToday ? ' lit' : ''}`}
-      title={[t('streak.chipTitle', { days: streak.count, xp: streak.xpToday, goal: streak.goal }),
+      title={[t('streak.chipTitle', { count: streak.count, xp: streak.xpToday, goal: streak.goal }),
         streak.freezes ? t('streak.freezes', { count: streak.freezes }) : ''].filter(Boolean).join(' ')}>
       <FlameIcon lit={streak.doneToday} />{streak.count}
       {!!streak.freezes && <span className="streak-freezes" aria-label={t('streak.freezes', { count: streak.freezes })}><Glyph name="freeze" />{streak.freezes}</span>}

@@ -26,6 +26,10 @@
   }
  },
  "practice": {
+  "retryGame": "Tente outro lance contra {{name}}",
+  "retryDetail": "Encontre um lance melhor na sua última partida.",
+  "lessonReview": "Revise um lance da lição",
+  "gameReview": "Revise um lance da sua partida",
   "remember": "Uma posição do seu treino",
   "recall": "Consegue resolver sem ajuda desta vez?",
   "reviewOne": "Tentar de novo",
@@ -36,7 +40,9 @@
   "puzzles": {
    "title": "Problemas",
    "rating": "Rating {{rating}}",
-   "text": "Táticas na medida do seu rating."
+   "text": "Táticas na medida do seu rating.",
+   "new_one": "{{count}} problema novo hoje",
+   "new_other": "{{count}} problemas novos hoje"
   },
   "review": {
    "title": "Corrija seus erros",
@@ -96,14 +102,6 @@
    "afternoon": "Boa tarde",
    "evening": "Boa noite"
   },
-  "ready": {
-   "lesson": "Vamos à lição de hoje?",
-   "gauntlet": "Vamos ao desafio?",
-   "boss": "Vamos encarar o chefe?",
-   "puzzles": "Vamos aos problemas de hoje?"
-  },
-  "continue": "Continuar a partida",
-  "versus": "contra {{name}} · lance {{move}}",
   "yourTurn": "Sua vez",
   "theirTurn": "Vez de {{name}}",
   "recent": "Partidas recentes",
@@ -122,13 +120,12 @@
   "days_other": "{{count}} dias",
   "settings": "Configurações",
   "doors": {
-   "bot": "Escolha um rival do seu nível",
-   "puzzles": "Táticas do seu rating",
-   "arenaTitle": "Arena",
-   "arena": "Suba no ranking dos bots",
-   "reviewTitle": "Análise",
-   "review": "Veja onde sua última partida virou",
-   "noGames": "Suas partidas, lance a lance"
-  }
+   "bots": "Bots",
+   "arena": "Arena",
+   "review": "Análise"
+  },
+  "chapter": "Capítulo {{number}} · {{kind}}",
+  "picked": "{{count}} escolhidos para você",
+  "move": "Lance {{move}}"
  }
 }

@@ -1,33 +1,30 @@
 // The app shell: the slimmed rail, folding, and the workspace menu.
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, renderAt } from '../test/harness';
 import { SNOOZE_KEY, STARRED_KEY } from '../lib/githubStar';
 
 const RAIL_KEY = 'chess-jd-rail-folded';
 
 describe('Layout rail', () => {
-  test('the rail lists the seven main destinations and nothing else', async () => {
+  test('the rail lists six sections, and the pages of a section only while you are in it', async () => {
     fakeServer();
     renderAt('/');
     await act(async () => {});
     const nav = screen.getByRole('navigation', { name: 'Studio sections' });
-    const links = within(nav).getAllByRole('link');
-    expect(links.map(link => link.textContent)).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Arena', 'Coach', 'Profile']);
-    // Everything else keeps its route but is re-homed: Profile carries Games,
-    // Insights, Awards, Settings, Lessons and Train.
-    for (const name of ['Games', 'Train', 'Lessons', 'Insights', 'Settings', 'Awards']) {
-      expect(within(nav).queryByRole('link', { name })).toBeNull();
-    }
+    const names = () => within(nav).getAllByRole('link').map(link => link.textContent);
+    expect(names()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'Mini-games', 'Coach']);
+    fireEvent.click(within(nav).getByRole('link', { name: 'Puzzles' }));
+    await waitFor(() => expect(names()).toEqual(['Home', 'Story', 'Play', 'Puzzles', 'My mistakes', 'Openings', 'Endgames', 'Mini-games', 'Coach']));
   });
 
-  test('Play points at the bot lobby, Arena at /arena and Profile at /profile', async () => {
+  test('Play points at the bot lobby, with Arena under it', async () => {
     fakeServer();
-    renderAt('/');
+    renderAt('/arena');
     await act(async () => {});
     const nav = screen.getByRole('navigation', { name: 'Studio sections' });
     expect(within(nav).getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play/bots');
     expect(within(nav).getByRole('link', { name: 'Arena' })).toHaveAttribute('href', '/arena');
-    expect(within(nav).getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/profile');
+    expect(within(nav).getByRole('link', { name: 'Arena' })).toHaveAttribute('aria-current', 'page');
   });
 
   test('Play is the active item on both /play and /play/bots', async () => {

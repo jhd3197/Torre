@@ -1,5 +1,5 @@
-// /settings/:section: one section at a time, picked from the index on the left, or found with the
-// search box above it. /settings opens the first; /engines lands on Engines. The bigger sections
+// /settings/:section: one section at a time, picked from the list on the left, or found with the
+// search box above it. /settings opens Board & pieces; /engines lands on Engines. The bigger sections
 // live in ./settings/, and ./settings/search.ts lists every row for the search.
 import '../styles/_engines.scss';
 import '../styles/_settings.scss';
@@ -14,10 +14,11 @@ import {
 } from '../lib/settings';
 import { gradeIcon, type Grade } from '../lib/grades';
 import { Flag } from '../components/Flag';
+import { Glyph } from '../components/Glyph';
 import { PageLoading } from '../components/PageLoading';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { settingsPath } from '../lib/routes';
-import { anchorId, ChoiceRow, Choices, FlagSwitch, Row, Switch } from './settings/controls';
+import { anchorId, ChoiceRow, FlagSwitch, Switch } from './settings/controls';
 import { BoardSection } from './settings/BoardSection';
 import { SoundSection, VoiceSection } from './settings/SoundSections';
 import { DataSection } from './settings/DataSection';
@@ -25,13 +26,18 @@ import { SidebarSection } from './settings/SidebarSection';
 import { AboutSection } from './settings/AboutSection';
 import { AiSection } from './settings/AiSection';
 import { AccountSection } from './settings/AccountSection';
-import { searchSettings, visibleSection, SETTINGS_SECTIONS, type SearchHit, type SectionId } from './settings/search';
+import { EmailsSection } from './settings/EmailsSection';
+import { SectionPicture } from './settings/SectionPicture';
+import { searchSettings, sectionTitle, visibleSection, SETTINGS_GROUPS, SETTINGS_SECTIONS, type SearchHit, type SectionId } from './settings/search';
 import { isPhoneSection, PhoneSettingsHome, PhoneSettingsSection } from './settings/PhoneSettings';
 import { usePhone } from '../hooks/usePhone';
+import { isHosted } from '../lib/studio';
 
 const isSection = (id: string | undefined): id is SectionId => SETTINGS_SECTIONS.includes(id as SectionId);
 /** Sections that were renamed or folded into another, so old links still land. */
 const MOVED: Record<string, SectionId> = { language: 'general', progress: 'data' };
+/** What a computer shows beside the list before anybody picks something. */
+const FIRST: SectionId = 'display';
 const sectionFor = (id: string | undefined): SectionId | null => (isSection(id) ? id : id && MOVED[id]) || null;
 /** How long a row found by search stays highlighted. */
 const FOUND_MS = 1600;
@@ -42,6 +48,7 @@ const EngineSettings = lazy(() => import('../components/EngineSettings').then(mo
 const PANELS: Record<SectionId, () => ReactNode> = {
   general: () => <GeneralSection />,
   account: () => <AccountSection />,
+  emails: () => <EmailsSection />,
   sidebar: () => <SidebarSection />,
   display: () => <BoardSection />,
   sound: () => <SoundSection />,
@@ -74,7 +81,14 @@ export function SettingsPage() {
     const row = document.getElementById(hash.slice(1));
     if (!row) return;
     row.scrollIntoView?.({ block: 'center', behavior: motionReduced() ? 'auto' : 'smooth' });
-    (row.matches('a') ? row : row.querySelector<HTMLElement>('input, select, summary, a, button:not(.settings-info)'))?.focus({ preventScroll: true });
+    let control = row.matches('a') ? row : row.querySelector<HTMLElement>('input, select, summary, a, button:not(.settings-info)');
+    // A disabled volume slider cannot take focus. Put the keyboard on the
+    // switch that enables it, without turning anything on during a search.
+    if (control?.matches('input[type="range"]:disabled') && row.id.startsWith('setting-sound-')) {
+      control = document.querySelector<HTMLElement>('#setting-sound-mute input:checked')
+        ?? row.previousElementSibling?.querySelector<HTMLElement>('input[role="switch"]') ?? null;
+    }
+    control?.focus({ preventScroll: true });
     row.classList.add('settings-found');
     const timer = setTimeout(() => row.classList.remove('settings-found'), FOUND_MS);
     return () => { clearTimeout(timer); row.classList.remove('settings-found'); };
@@ -84,20 +98,20 @@ export function SettingsPage() {
   const legacy = sectionFor(hash.slice(1));
   if (!param && legacy) return <Navigate to={settingsPath(legacy)} replace />;
   if (param !== undefined && !isSection(param)) return <Navigate to={settingsPath(sectionFor(param) ?? undefined)} replace />;
-  const section: SectionId = param ?? SETTINGS_SECTIONS[0];
+  const section: SectionId = param ?? FIRST;
 
-  if (!visibleSection(section)) return <Navigate to={settingsPath(section === 'account' ? undefined : 'analysis')} replace />;
+  if (!visibleSection(section)) return <Navigate to={settingsPath(section === 'engines' || section === 'ai' ? 'analysis' : undefined)} replace />;
 
   // A phone opens on the list of sections, and each section is a page of its own.
   if (phone) {
     if (param && !isPhoneSection(section)) return <Navigate to={settingsPath()} replace />;
     return (
       <section id="settings" className="settings phone-settings" aria-label={t('label')}>
-        {param && isPhoneSection(section) ? <PhoneSettingsSection id={section}>{PANELS[section]()}</PhoneSettingsSection> : (
+        {param ? <PhoneSettingsSection id={section}>{PANELS[section]()}</PhoneSettingsSection> : (
           <PhoneSettingsHome
             search={(
               <label className="phone-search">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <Glyph name="search" size={20} />
                 <input type="search" className="settings-search" value={query} aria-label={t('search.label')} placeholder={t('search.placeholder')}
                   onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }} />
               </label>
@@ -110,17 +124,22 @@ export function SettingsPage() {
 
   return (
     <section id="settings" className="settings" aria-label={t('label')}>
-      <div className="settings-head">
+      <div className="settings-side">
         <h1>{t('title')}</h1>
         <input type="search" className="settings-search" value={query} aria-label={t('search.label')} placeholder={t('search.placeholder')}
           onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }} />
+        <nav className="settings-list" aria-label={t('index')}>
+          {SETTINGS_GROUPS.map(group => group.filter(visibleSection)).filter(ids => ids.length).map(ids => (
+            <div key={ids[0]}>
+              {ids.map(id => (
+                <Link key={id} to={settingsPath(id)} aria-current={!query && id === section ? 'page' : undefined} onClick={() => setQuery('')}>
+                  <SectionPicture id={id} size={36} />{sectionTitle(t, id)}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
       </div>
-      <nav className="settings-index" aria-label={t('index')}>
-        {SETTINGS_SECTIONS.filter(visibleSection).map(id => (
-          <Link key={id} to={settingsPath(id)} aria-current={!query && id === section ? 'page' : undefined}
-            onClick={() => setQuery('')}>{t(`${id}.title`)}</Link>
-        ))}
-      </nav>
 
       <div className="settings-sections">
         {query.trim()
@@ -131,12 +150,12 @@ export function SettingsPage() {
   );
 }
 
-/** One card of the page, titled from `<id>.title`. */
+/** One section. The list beside it shows its name, so only a screen reader hears it again. */
 function Group({ id, children }: { id: SectionId; children: ReactNode }) {
   const { t } = useTranslation('settings');
   return (
     <section id={`settings-${id}`} className="settings-group" aria-labelledby={`settings-${id}-title`}>
-      <h2 id={`settings-${id}-title`}>{t(`${id}.title`)}</h2>
+      <h2 id={`settings-${id}-title`} className="sr-only">{sectionTitle(t, id)}</h2>
       {children}
     </section>
   );
@@ -145,7 +164,9 @@ function Group({ id, children }: { id: SectionId; children: ReactNode }) {
 /** What the search box found: each setting with its section, linking straight to its row. */
 function SearchResults({ query, onPick }: { query: string; onPick: () => void }) {
   const { t } = useTranslation('settings');
-  const hits = searchSettings(t, query);
+  const phone = usePhone();
+  // A phone has no sidebar and no keys to press.
+  const hits = searchSettings(t, query).filter(hit => !phone || (isPhoneSection(hit.section) && hit.labelKey !== 'about.shortcuts'));
   const where = (hit: SearchHit) => `${settingsPath(hit.section)}${hit.labelKey ? `#${anchorId(hit.labelKey)}` : ''}`;
   return (
     <section className="settings-group settings-results" aria-labelledby="settings-results-title">
@@ -157,8 +178,11 @@ function SearchResults({ query, onPick }: { query: string; onPick: () => void })
           {hits.map(hit => (
             <li key={`${hit.section}-${hit.labelKey}`}>
               <Link to={where(hit)} onClick={onPick}>
-                <strong>{hit.label}</strong>
-                <small>{hit.labelKey ? t(`${hit.section}.title`) : t('search.section')}{hit.note ? ` · ${hit.note}` : ''}</small>
+                <SectionPicture id={hit.section} size={36} />
+                <span>
+                  <strong>{hit.label}</strong>
+                  {hit.labelKey && <small>{sectionTitle(t, hit.section)}{hit.note ? `. ${hit.note}` : ''}</small>}
+                </span>
               </Link>
             </li>
           ))}
@@ -173,12 +197,17 @@ function GeneralSection() {
   const lang = language.use();
   return (
     <>
-      <Row id={anchorId('language.title')} label={t('language.title')} note={t('language.note')}>
-        <Choices label={t('language.title')} options={LANGUAGES.map(code => [code, <><Flag lang={code} size={20} /><span lang={code}>{LANGUAGE_NAMES[code]}</span></>])}
-          value={lang} onChange={code => language.set(code)} />
-      </Row>
-      <ChoiceRow setting={startPage} values={START_PAGES} text="general.startPage" group="general.start" />
-      <FlagSwitch setting={settingNotes} text="general.notes" />
+      <div id={anchorId('language.title')} className="settings-block">
+        <div className="settings-flags" role="group" aria-label={t('language.title')}>
+          {LANGUAGES.map(code => (
+            <button key={code} type="button" aria-pressed={lang === code} onClick={() => language.set(code)}>
+              <Flag lang={code} size={120} /><span lang={code}>{LANGUAGE_NAMES[code]}</span>
+            </button>
+          ))}
+        </div>
+        <p className="settings-section-note">{t('language.note')}</p>
+      </div>
+      {!isHosted() && <ChoiceRow setting={startPage} values={START_PAGES} text="general.startPage" group="general.start" />}
     </>
   );
 }
@@ -230,13 +259,11 @@ function AnalysisSection() {
         onChange={on => { setAutoAnalysis(on).catch((e: Error) => toast(e.message)); }} />}
       <FlagSwitch setting={autoAnalysis} text="analysis.auto" />
       <FlagSwitch setting={browserEngine} text="analysis.device" />
-      <small><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noreferrer">Stockfish.js 19.0.2</a> · <a href="assets/stockfish-license.txt" target="_blank" rel="noreferrer">GPL v3</a></small>
       <FlagSwitch setting={reviewBadges} text="analysis.badges" />
       <div className="settings-grade-preview" aria-live="polite">
         {examples.map(grade => <Link key={grade} to={`/coach/progress?grade=${grade}`}>
           <img src={gradeIcon(grade)} alt="" width="22" height="22" />{grades(`quality.${grade}`)}
         </Link>)}
-        <Link className="text-button" to="/coach/progress">{t('analysis.viewGrades')}</Link>
       </div>
       <AnalysisEngineChoice />
       <ChoiceRow setting={analysisDepth} values={ANALYSIS_DEPTHS} text="analysis.depth" group="analysis.depths" />
@@ -260,6 +287,7 @@ function AccessibilitySection() {
       <ChoiceRow setting={palette} values={PALETTES} text="accessibility.palette" group="accessibility.palettes" />
       <FlagSwitch setting={announceMoves} text="accessibility.announce" />
       <FlagSwitch setting={typedMoves} text="accessibility.typed" />
+      <FlagSwitch setting={settingNotes} text="accessibility.notes" />
     </>
   );
 }

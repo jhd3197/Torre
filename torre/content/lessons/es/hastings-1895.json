@@ -1,6 +1,6 @@
 {
  "title": "Hastings 1895",
- "summary": "Un joven estadounidense en su primer gran torneo, Harry Nelson Pillsbury, gana uno de los eventos más fuertes jamás celebrados. Aquí, le gana a Tarrasch.",
+ "summary": "Un joven estadounidense en su primer gran torneo, Harry Nelson Pillsbury, gana uno de los torneos más fuertes de la historia. Aquí le gana a Tarrasch.",
  "unit": "Grandes Torneos",
  "steps": [
   {
@@ -21,7 +21,7 @@
      "text": "13.Ne5: un caballo llega al centro."
     },
     {
-     "text": "14.f4: el peón de f apoya al caballo. El plan de Pillsbury es lo opuesto al de Tarrasch: atacar al rey."
+     "text": "14.f4: el peón f apoya al caballo. El plan de Pillsbury es lo contrario del de Tarrasch: atacar al rey."
     },
     {
      "text": "21.f5: más espacio en el flanco de rey, y las piezas de las negras se ven apretadas."
@@ -30,22 +30,22 @@
      "text": "27...b4: Los peones del flanco de dama de Tarrasch están avanzando. La carrera ha comenzado."
     },
     {
-     "text": "31...c3: Los peones de negro están cerca de romper la defensa."
+     "text": "31...c3: los peones negros están cerca de abrirse paso."
     },
     {
      "text": "35.g4: Los peones de Pillsbury finalmente avanzan contra el rey negro."
     },
     {
-     "text": "38...Bxb3: Tarrasch rompe en el flanco de dama y gana material."
+     "text": "38...Bxb3: Tarrasch se abre paso en el flanco de dama y gana material."
     },
     {
      "text": "40.gxf6: Se abre la columna g hacia el rey negro."
     },
     {
-     "text": "45.Kh1: Un movimiento tranquilo del rey. El rey deja la columna g para que una torre la pueda usar."
+     "text": "45.Kh1: una jugada tranquila. El rey deja la columna g para que una torre pueda usarla."
     },
     {
-     "text": "52.Qxh7#: Jaque mate, con el peón c de negro a solo un paso de coronación."
+     "text": "52.Qxh7#: jaque mate, con el peón c de las negras a un solo paso de coronar."
     }
    ],
    "narration": "Tarrasch ataca en el flanco de dama, Pillsbury en el flanco de rey. ¿Quién llega primero? Encuentra los movimientos clave de Pillsbury.",

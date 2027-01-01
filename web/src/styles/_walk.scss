@@ -1,0 +1,355 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// Going over your game (components/review/ReviewWalk.tsx), a page like the one after a game (_over.scss): the
+// board stands in the scene, and Rooky talks under it (phone) or beside it (computer).
+@function over($name) { @return map.get($over, $name); }
+
+.r-scene {
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(over(sky), over(haze) 40%, over(haze) 55%, over(ground) 55%);
+}
+.rev .o-town { inset: 0; background-position: 50% 100%; background-size: cover; mask: linear-gradient(transparent 8%, $black 30%); }
+.r-head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  text-align: center;
+  color: over(ink);
+  h1 { font-weight: 700; line-height: 1.1; text-wrap: balance; }
+}
+.r-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  i { width: 12px; height: 12px; border: 2px solid over(ink); border-radius: 50%; }
+  i.seen { background: over(ink); }
+  i.now { background: $gold-300; }
+  span { margin-left: 4px; }
+}
+// The board is as large as the room the words and the buttons leave it.
+.r-floor { position: relative; z-index: 2; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.r-stand { position: relative; width: min(100cqw - 2 * var(--rim), 100cqh - 4 * var(--rim), 860px); aspect-ratio: 1; }
+.rev { --rim: 6px; --feet: 0px; }
+.rev.pc { --rim: 13px; }
+
+// ---- the board ----
+.r-board {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: over(board-in);
+  box-shadow:
+    0 0 0 var(--rim) over(board),
+    0 calc(var(--rim) * 1.6) 0 var(--rim) over(board-edge),
+    0 calc(var(--rim) * 2.6) 0 calc(var(--rim) * .9) rgba(over(shade), .25);
+}
+.r-marks { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: 5px; overflow: hidden; }
+.over .r-sq {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--light-square, #{$board-maple-light});
+  transition: background-color .15s;
+  &.dark { background: var(--dark-square, #{$board-maple-dark}); }
+  &.from { background: over(from); }
+  &.to { background: over(to); }
+  &.bad { background: over(bad); }
+  &.good { background: over(good); }
+  &.pick { background: over(pick); }
+  &.hint { box-shadow: inset 0 0 0 4px over(learn-deep); }
+  &:is(.dot, .ring)::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: rgba(over(ink), .45); }
+  &.ring::after { inset: 5%; background: none; border: 4px solid rgba(over(ink), .45); }
+  &:focus-visible { outline: 3px solid over(ink); outline-offset: -3px; z-index: 1; }
+}
+button.r-sq { cursor: pointer; }
+.r-men, .r-top { position: absolute; inset: 0; pointer-events: none; }
+.r-men img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12.5%;
+  height: 12.5%;
+  padding: .8%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px rgba(over(ink), .25));
+  transition: transform var(--ms, 200ms) ease-in-out;
+  &.big { z-index: 2; }
+}
+.r-coin {
+  position: absolute;
+  z-index: 3;
+  width: clamp(24px, 7.4%, 46px);
+  height: auto;
+  transform: translate(-62%, -38%);
+  filter: drop-shadow(0 2px 2px rgba(over(ink), .35));
+}
+.r-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  path { stroke: over(bar-me); stroke-width: .2; stroke-linecap: round; opacity: .88; }
+  path + path { stroke: none; fill: over(bar-me); }
+}
+.r-lens {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 12.5%;
+  height: 12.5%;
+  transition: transform .11s linear;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -36%;
+    border: clamp(4px, .9vmin, 8px) solid over(lens);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba($white, .55), rgba($white, .12) 46%, rgba(over(learn), .2));
+    box-shadow: inset 0 0 0 2px rgba($white, .45), 0 4px 0 rgba(over(ink), .2);
+    transition: border-color .12s;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    left: 111%;
+    top: 99%;
+    width: 76%;
+    height: 22%;
+    border-radius: 99px;
+    background: over(handle);
+    box-shadow: 0 3px 0 over(handle-edge);
+    transform: rotate(45deg);
+    transform-origin: 0 50%;
+  }
+  &.found::before { border-color: $gold-300; }
+}
+
+// ---- Rooky's words ----
+.r-talk { display: grid; align-items: end; > img { display: block; height: auto; } }
+.r-say {
+  position: relative;
+  align-self: center;
+  border-radius: 16px;
+  background: over(say);
+  color: $ink;
+  &:focus-visible { outline: none; }
+  &::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 52%;
+    width: 12px;
+    height: 20px;
+    margin: -10px -1px 0 0;
+    background: over(say);
+    clip-path: polygon(100% 0, 0 78%, 100% 100%);
+  }
+}
+.r-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  img { flex: none; object-fit: contain; }
+  strong { min-width: 0; font-weight: 900; line-height: 1.15; color: over(ink); }
+}
+.r-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.r-acts button, .r-controls button, .r-list button { border: 0; color: $ink; font: 800 #{$fs-lg}/1.1 $font-sans; cursor: pointer; }
+.r-acts button {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: over(sheet);
+  box-shadow: 0 3px 0 over(key-edge);
+  &.main { background: over(learn); box-shadow: 0 3px 0 over(learn-edge); }
+}
+
+// ---- how the game went ----
+.r-graph {
+  position: relative;
+  border-radius: 12px;
+  background: over(graph);
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+  .up { fill: over(graph-up); }
+  .down { fill: over(graph-down); }
+  .line { fill: none; stroke: over(ink); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .even { stroke: rgba(over(ink), .25); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  input { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  input:disabled { cursor: default; }
+  &:has(input:focus-visible) { outline: 3px solid over(go); outline-offset: 2px; }
+}
+.r-here { position: absolute; z-index: 1; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: over(ink); transition: left .15s linear; }
+.r-spot {
+  position: absolute;
+  z-index: 2;
+  width: 24px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 1px rgba(over(ink), .35));
+  transition: width .15s;
+  &.now { z-index: 3; width: 34px; }
+}
+.r-list {
+  display: grid;
+  gap: 4px;
+  li:not(.found) { visibility: hidden; }
+  button {
+    display: grid;
+    grid-template-columns: 34px 1fr 20px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 4px 10px;
+    border-radius: 13px;
+    background: over(sheet);
+    text-align: left;
+    &:disabled { cursor: default; }
+  }
+  img { width: 34px; height: 34px; object-fit: contain; }
+  strong { display: block; font-weight: 800; line-height: 1.2; }
+  small { font-size: $fs-base; font-weight: 700; color: over(note); }
+  svg { color: over(go); visibility: hidden; }
+  .seen svg { visibility: visible; }
+  [aria-current] { background: over(learn-soft); }
+}
+
+// ---- the buttons ----
+.r-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 50px) 1fr;
+  gap: 8px;
+  button { min-height: 54px; border-radius: 14px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+}
+.r-controls .r-step { display: grid; place-content: center; padding: 0; background: over(key); box-shadow: 0 3px 0 over(key-edge); }
+.r-controls .r-next { background: over(go); box-shadow: 0 4px 0 over(go-edge); color: $white; font-size: $fs-2xl; }
+.rev[data-mode="scan"] .r-controls .r-next { background: over(key); box-shadow: 0 3px 0 over(key-edge); color: over(ink); }
+:is(.r-controls, .r-acts, .r-list) button:not(:disabled):hover { filter: brightness(.96); }
+:is(.r-controls, .r-acts) button:not(:disabled):active { transform: translateY(2px); }
+
+// ---- phone: the board on top, the words and the buttons under it. Nothing scrolls. ----
+.rev.phone {
+  display: flex;
+  flex-direction: column;
+  .r-scene { position: relative; flex: 1; min-height: 0; padding-bottom: 14px; }
+  .r-head { margin-top: 12px; padding: 0 60px; min-height: 44px; }
+  .r-head h1 { overflow: hidden; text-overflow: ellipsis; font-size: $fs-2xl; white-space: nowrap; }
+  .r-sub { font-size: $fs-base; }
+  .r-sheet {
+    position: relative;
+    z-index: 5;
+    flex: none;
+    display: grid;
+    gap: 10px;
+    margin-top: -14px;
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    background: over(sheet);
+    box-shadow: 0 -4px 0 rgba(over(ink), .12);
+    container-type: inline-size;
+  }
+  .r-talk { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; min-height: 132px; > img { width: 96px; margin-left: -8px; } }
+  .r-say { padding: 9px 11px; }
+  .r-line strong { font-size: $fs-xl; }
+  .r-line img { width: 26px; height: 26px; }
+  .r-say p { margin-top: 1px; font-size: $fs-base; line-height: 1.25; }
+  .r-acts { margin-top: 6px; flex-wrap: nowrap; }
+  .r-acts button { padding: 0 10px; font-size: $fs-base; white-space: nowrap; }
+  .r-graph { height: 42px; }
+  @container (max-width: 356px) {
+    .r-talk { grid-template-columns: 70px minmax(0, 1fr); > img { width: 82px; } }
+    .r-say { padding-inline: 9px; }
+    .r-acts { gap: 5px; }
+    .r-acts button { padding: 0 7px; font-size: $fs-md; }
+  }
+  // A very short phone keeps the board and the words; the buttons cover the rest.
+  @media (max-height: 600px) {
+    .r-went { display: none; }
+    .r-sheet { gap: 8px; padding-top: 8px; }
+    .r-controls button { min-height: 48px; }
+  }
+  @include up(md) {
+    .r-head { margin: 26px 0 16px; h1 { font-size: $fs-5xl; } }
+    .r-sub { font-size: $fs-xl; }
+    .r-sheet { gap: 18px; padding: 22px max(24px, calc(50% - 300px)) 34px; }
+    .r-talk { grid-template-columns: 130px minmax(0, 1fr); min-height: 168px; > img { width: 140px; } }
+    .r-say { padding: 15px 18px; p { font-size: $fs-xl; } }
+    .r-line strong { font-size: $fs-3xl; }
+    .r-graph { height: 64px; }
+  }
+}
+
+// ---- computer ----
+.rev.pc {
+  .r-scene { inset: 0 calc(var(--col) - 26px) 0 0; padding: 0 60px 20px; padding-right: 86px; }
+  .r-head { margin: 24px 0 12px; }
+  .r-head h1 { font-size: clamp(25px, min(3vw, 5vh), 40px); }
+  .r-sub { margin-top: 4px; font-size: $fs-xl; }
+  .r-sheet {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 5;
+    width: var(--col);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 3vh, 28px);
+    padding: clamp(18px, 4.2vh, 40px) clamp(20px, 2.4vw, 40px);
+    border-radius: 26px 0 0 26px;
+    background: over(sheet);
+    box-shadow: -5px 0 0 rgba(over(ink), .12);
+    overflow-y: auto;
+  }
+  h2 { font-size: $fs-2xl; font-weight: 800; line-height: 1.15; color: over(ink); }
+  .r-controls { margin-top: auto; grid-template-columns: repeat(3, 56px) 1fr; button { min-height: 60px; } }
+  .r-talk { grid-template-columns: clamp(84px, 10.5vw, 160px) minmax(0, 1fr); gap: 14px; flex: none; min-height: 246px; > img { width: 100%; align-self: center; } }
+  .r-say { padding: 15px 18px; }
+  .r-line strong { font-size: $fs-3xl; }
+  .r-say p { margin-top: 5px; font-size: $fs-xl; }
+  .r-acts { display: grid; margin-top: 14px; }
+  .r-sheet > section { flex: none; }
+  .r-sheet > .r-went { flex: 0 1 calc(17vh + 36px); min-height: 100px; display: flex; flex-direction: column; }
+  .r-graph { flex: 1; margin-top: 10px; }
+  .r-spot { width: 30px; &.now { width: 42px; } }
+  .r-list { margin: 6px -10px 0; }
+  @media (max-height: 720px) {
+    .r-talk { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; min-height: 160px; }
+    .r-say { padding: 12px 14px; p { font-size: $fs-lg; } }
+    .r-line strong { font-size: $fs-2xl; }
+    .r-acts { display: flex; margin-top: 10px; button { padding: 0 11px; } }
+    .r-list button { min-height: 44px; }
+    .r-list img { width: 28px; height: 28px; }
+  }
+  // A phone on its side keeps the board, the words and the buttons.
+  @media (max-height: 520px) {
+    .r-scene { padding: 0 20px 8px; padding-right: 46px; }
+    .r-head { margin: 12px 0 2px; padding: 0 110px; h1 { overflow: hidden; text-overflow: ellipsis; font-size: $fs-2xl; white-space: nowrap; } }
+    .r-sub { margin: 0; font-size: $fs-base; }
+    .r-sheet { padding-block: 14px; }
+    .r-sheet > :is(section, .r-went) { display: none; }
+    .r-talk { grid-template-columns: 84px minmax(0, 1fr); flex: 1; min-height: 0; }
+    .r-say p { font-size: $fs-base; }
+    .r-controls { grid-template-columns: repeat(3, 48px) 1fr; button { min-height: 50px; } }
+  }
+}
+
+@include motion-ok {
+  .rev { animation: o-in .25s ease-out both; }
+  .r-stand { animation: o-step .45s .05s cubic-bezier(.2, 1.3, .5, 1) both; }
+  .r-coin { animation: r-coin .34s cubic-bezier(.2, 1.7, .5, 1) both; }
+  .r-list li.found { animation: o-pop .3s .35s cubic-bezier(.2, 1.5, .5, 1) both; }
+  .r-arrow { animation: o-in .2s ease-out both; }
+}
+@keyframes r-coin { from { opacity: 0; transform: translate(-62%, -38%) scale(2); } }

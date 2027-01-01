@@ -4,6 +4,8 @@
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Segments } from '../../components/Segments';
+import { Glyph } from '../../components/Glyph';
+import { language } from '../../i18n';
 import { settingNotes, type Setting } from '../../lib/settings';
 
 /** The element id of a setting's row, from its label key: search results scroll to it. */
@@ -21,7 +23,7 @@ function RowText({ label, note, show, htmlFor }: { label: string; note: string; 
       <span className="settings-row-name">
         {name}
         <button type="button" className="settings-info" aria-label={t('info', { setting: label })} data-tip={note}>
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          <Glyph name="info" size={18} />
         </button>
       </span>
     </span>
@@ -81,6 +83,18 @@ export function ChoiceRow<T extends string>({ setting, values, text, group, disa
       <Choices label={t(text)} options={values.map(value => [value, t(`${group}.${value}`)])} value={setting.use()}
         disabled={disabled} onChange={setting.set} />
     </Row>
+  );
+}
+
+/** A row that opens one of the gateway's pages, in the app's language. A plain link: the app's router
+ *  does not know them. */
+export function Door({ text, to }: { text: string; to: string }) {
+  const { t } = useTranslation('settings');
+  const lang = language.use();
+  return (
+    <a id={anchorId(text)} className="settings-row settings-door" href={(lang === 'en' ? '' : `${lang}/`) + to}>
+      <span className="settings-row-text"><strong>{t(text)}</strong><small>{t(`${text}Note`)}</small></span>
+    </a>
   );
 }
 

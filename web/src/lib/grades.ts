@@ -42,8 +42,7 @@ export const marked = (grade: Grade) => grade !== 'good';
 
 /** The plain coin, for small marks: the board badge and the move list. */
 export function gradeIcon(grade: Grade) {
-  if (isBadge(grade)) return `badges/${grade}.svg`;
-  if (grade === 'forced' || grade === 'miss' || grade === 'excellent') return `icons/grades/${grade}.webp`;
+  if (isBadge(grade) || grade === 'forced' || grade === 'miss' || grade === 'excellent') return `icons/grades/${grade}.webp`;
   return `art/grades/icon/${grade}.webp`;
 }
 

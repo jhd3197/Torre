@@ -1,27 +1,30 @@
-// The boss node: the chapter finale. V1 is an intro card that starts a game
-// against the boss using the existing PlayPage machinery (the bot-stars record
-// in localStorage is what StoryPage reads to open the next chapter).
+// The boss's gate: you and the boss face each other in their land, and beyond them floats the chapter the fight
+// opens. The fight is a game on the Play board; the stars it saves are what StoryPage reads.
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Mascot, Stars } from '../Reward';
-import type { StoryChapter } from '../../data/story';
+import { PlayerFigure } from '../PlayerFace';
+import { PuzzleFrame } from '../puzzles/PuzzleStage';
+import { Stars } from '../Reward';
+import { ClockButton } from '../StartButton';
+import { STORY_CHAPTERS, type StoryChapter } from '../../data/story';
 import { chapterBoss } from '../../data/storyBoss';
+import { STORY_ART, storyChapterArt } from '../../lib/art';
 import { START_FEN } from '../../lib/format';
 import { bossStars } from '../../lib/story';
-import { loadStars } from '../../lib/stars';
 import { resumablePlay } from '../../lib/storage';
 import { startPlay } from '../../lib/botMeasures';
+import { BossFigure } from './Boss';
+import { FocusTally, useFocusExit } from './FocusMode';
+import { Place } from './Place';
 
 export function BossNode({ chapter }: { chapter: StoryChapter }) {
   const navigate = useNavigate();
   const { t } = useTranslation('story');
+  const leave = useFocusExit();
   const boss = chapterBoss(chapter);
-  if (!boss) {
-    return <p className="lessons-empty" role="alert">{t('boss.unavailable')}</p>;
-  }
-  const active = resumablePlay();
-  const stars = bossStars(chapter, loadStars());
-  const beaten = stars > 0;
+  const next = STORY_CHAPTERS[STORY_CHAPTERS.findIndex(one => one.id === chapter.id) + 1];
+  const stars = bossStars(chapter);
+  const waiting = !!boss && resumablePlay()?.botId === boss.id;
 
   function fight() {
     startPlay({ initialFen: START_FEN, moves: [], playerColor: 'white', level: 4, result: null, botId: boss!.id, elo: boss!.elo, practice: true });
@@ -29,24 +32,29 @@ export function BossNode({ chapter }: { chapter: StoryChapter }) {
   }
 
   return (
-    <div className="boss-intro">
-      <span className="boss-kicker">{t('boss.kicker', { chapter: chapter.title })}</span>
-      <img className="boss-portrait" src={boss.avatar} alt={boss.name} width="148" height="148" />
-      <h2>{boss.name}</h2>
-      <span className="lesson-meta">{t('boss.meta', { elo: boss.elo, kind: boss.kind })}</span>
-      {boss.hello && <p className="boss-quote">{t('boss.quote', { hello: boss.hello })}</p>}
-      <p className="boss-desc">{boss.desc}</p>
-      <Stars count={stars} size={30} label={t('boss.stars', { name: boss.name, stars })} />
-      <p className="boss-stakes">{beaten
-        ? t('boss.beaten', { name: boss.name })
-        : t('boss.stakes')}</p>
-      {active?.botId === boss.id && <button type="button" className="button primary squishy" onClick={() => navigate('/play')}>
-        {t('boss.resume', { name: boss.name })}
-      </button>}
-      <button type="button" className="button primary squishy boss-start" onClick={fight}>
-        {beaten ? t('boss.fightAgain') : t('boss.start')}
-      </button>
-      <p className="boss-note"><Mascot pose="determined" size={40} /><span>{t('boss.note')}</span></p>
-    </div>
+    <PuzzleFrame title={chapter.title} exit={{ label: t('focus.leave', { label: chapter.title }), onClick: leave ?? undefined }} end={<FocusTally />}>
+      {!boss ? <p className="lessons-empty" role="alert">{t('boss.unavailable')}</p> : (
+        <Place category={chapter.category} className="boss-gate">
+          <figure className="gate-prize">
+            <img src={next ? storyChapterArt(next.id) : STORY_ART.complete} alt="" width="640" height="640" />
+            {next && <figcaption>{next.title}</figcaption>}
+          </figure>
+          <PlayerFigure className="gate-hero"><img className="gate-hero" src={STORY_ART.hero} alt="" width="320" height="320" /></PlayerFigure>
+          <BossFigure greets={!stars} boss={boss} chapterId={chapter.id} left={0} mood={stars ? 'beaten' : 'ready'} eager />
+          <div className="gate-words">
+            <h2 data-tip={boss.desc}>{boss.name}</h2>
+            <p className="gate-rated">{t('boss.meta', { elo: boss.elo, kind: boss.kind })}</p>
+            <Stars count={stars} size={34} label={t('boss.stars', { name: boss.name, stars })} />
+            <p>{t(stars === 3 ? 'boss.full' : stars ? 'boss.beaten' : next ? 'boss.stakes' : 'boss.stakesLast')}</p>
+            <div className="gate-go">
+              {waiting ? <>
+                <ClockButton to="/play">{t('boss.resume')}</ClockButton>
+                <button type="button" className="text-button" onClick={fight}>{t('boss.restart')}</button>
+              </> : <ClockButton onClick={fight}>{stars ? t('boss.fightAgain') : t('boss.start')}</ClockButton>}
+            </div>
+          </div>
+        </Place>
+      )}
+    </PuzzleFrame>
   );
 }

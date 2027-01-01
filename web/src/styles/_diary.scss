@@ -1,0 +1,701 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// My games (GameLibrary, components/diary): the diary of your games. An open book with a register on its upper edge;
+// on a phone one page of it.
+$display: var(--studio-display, #{$font-sans});
+
+.diary {
+  color: $pine-deep;
+}
+// On a phone only the way back stays while the page scrolls; the tools go up with the book they belong to.
+.shell[data-rail="tabs"] > main:has(> .diary) {
+  > .page-bar {
+    display: contents;
+  }
+  .page-back {
+    position: sticky;
+    top: 16px;
+    z-index: 20;
+    margin-top: 8px;
+  }
+  .page-tools {
+    position: relative;
+    z-index: 19;
+    height: 44px;
+    margin: -36px 0 -8px 58px;
+  }
+}
+
+/* ── The register: which games are written down here ── */
+.diary-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 52px;
+  margin-bottom: -13px;
+  padding-inline: 34px;
+  > button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 18px 7px;
+    border: 0;
+    border-radius: 13px 13px 0 0;
+    background: $wheat-100;
+    color: $pine-deep;
+    font: 800 #{$fs-md} $font-sans;
+    cursor: pointer;
+    @include motion-ok {
+      transition: height 0.16s ease;
+    }
+    @include focus-ring;
+    span {
+      font-weight: 650;
+    }
+    &:hover {
+      height: 52px;
+    }
+    &[aria-pressed="true"],
+    &.diary-bot {
+      height: 52px;
+      background: $ivory;
+      font-size: $fs-lg;
+    }
+  }
+  > .diary-bot {
+    margin-left: auto;
+    .glyph {
+      font-size: $fs-sm;
+    }
+  }
+}
+.diary-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  height: 34px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: $sage-700;
+  &:focus-within {
+    background: $white;
+    box-shadow: 0 0 0 2px $pine;
+  }
+  input {
+    width: 172px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: $pine-deep;
+    font: 650 #{$fs-md} $font-sans;
+    &::placeholder {
+      color: $sage-700;
+      opacity: 1;
+    }
+  }
+}
+.diary-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  p {
+    flex: 1 1 320px;
+    margin: 0;
+  }
+}
+
+/* ── The book ── */
+.book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 13px 15px 20px;
+  border-radius: 20px;
+  background: $pine;
+  box-shadow: 0 9px 0 $pine-deep;
+  perspective: 2400px;
+  &.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.book-page {
+  position: relative;
+  min-height: 748px;
+  padding: 24px 34px 30px;
+  background: $ivory;
+  // More sheets under this one.
+  box-shadow: 0 3px 0 $wheat-200, 0 6px 0 $ivory, 0 9px 0 $wheat-200;
+  &:first-child {
+    border-radius: 11px 2px 2px 11px;
+  }
+  &:last-child {
+    border-radius: 2px 11px 11px 2px;
+  }
+  &:only-child {
+    border-radius: 6px 11px 11px 6px;
+  }
+  // Where the sheets go down into the spine.
+  &:not(:only-child)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    pointer-events: none;
+  }
+  &:first-child:not(:only-child)::after {
+    right: 0;
+    background: linear-gradient(90deg, rgba($moss-900, 0), rgba($moss-900, 0.13));
+  }
+  &:last-child:not(:only-child)::after {
+    left: 0;
+    background: linear-gradient(270deg, rgba($moss-900, 0), rgba($moss-900, 0.09));
+  }
+}
+.diary-day {
+  margin: 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid $wheat-200;
+  font: 600 #{$fs-xl}/1.2 $display;
+  .diary-entry + & {
+    margin-top: 6px;
+  }
+}
+
+/* ── One game ── */
+.diary-entry {
+  display: grid;
+  grid-template-columns: 118px 72px minmax(0, 1fr);
+  align-items: end;
+  padding: 12px 0 10px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  @include focus-ring;
+  > .figure img {
+    width: 88px;
+  }
+}
+// A photo of the last position, put in by hand.
+.diary-photo {
+  display: block;
+  padding: 5px;
+  border-radius: 4px;
+  background: $white;
+  box-shadow: 0 4px 10px rgba($moss-900, 0.18);
+  transform: rotate(-1.8deg);
+  @include motion-ok {
+    transition: transform 0.2s ease;
+  }
+  .insight-board {
+    border-radius: 2px;
+  }
+  // The last move.
+  .insight-board > span[data-highlight] {
+    background: color-mix(in srgb, $gold-400 72%, $white);
+  }
+}
+.diary-entry:nth-of-type(even) .diary-photo {
+  transform: rotate(1.4deg);
+}
+.diary-entry .figure {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -4px -22px;
+  img {
+    display: block;
+    height: auto;
+    @include motion-ok {
+      transition: transform 0.2s ease;
+    }
+  }
+}
+.diary-entry .figure-coin {
+  margin: 0 0 14px 6px;
+}
+.diary-words {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 14px;
+}
+.diary-result {
+  font: 600 #{$fs-3xl}/1.1 $display;
+  &[data-result="win"] {
+    color: $pine;
+  }
+  &[data-result="loss"] {
+    color: $red-600;
+  }
+}
+.diary-name {
+  font-size: $fs-lg;
+  font-weight: 750;
+}
+.diary-why {
+  margin-top: 3px;
+  font-size: $fs-md;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.diary-review {
+  margin-top: 4px;
+  color: $pine;
+  font-size: $fs-md;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a.diary-entry:hover,
+.diary-picture:hover {
+  .diary-photo {
+    transform: rotate(0) scale(1.05);
+  }
+  .figure img {
+    transform: translateY(-5px);
+  }
+  .diary-review {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ── The newest one ── */
+.diary-entry.is-lead {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 18px 0 16px;
+  .diary-picture {
+    display: grid;
+    grid-template-columns: 268px 104px;
+    align-items: end;
+    border-radius: 12px;
+    @include focus-ring;
+  }
+  .diary-photo {
+    padding: 8px;
+  }
+  .figure {
+    margin: 0 -14px -8px -48px;
+  }
+  .diary-words {
+    gap: 4px;
+  }
+  .diary-result {
+    font-size: $fs-6xl;
+  }
+  .diary-name {
+    font-size: $fs-xl;
+  }
+  .diary-why {
+    font-size: $fs-lg;
+  }
+}
+.diary-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+  .button {
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 22px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+}
+
+/* ── Turning a page ── */
+.page-turn {
+  position: absolute;
+  bottom: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: $wheat-100;
+  color: $pine-deep;
+  font-size: $fs-3xl;
+  cursor: pointer;
+  @include focus-ring;
+  &.is-on {
+    right: 18px;
+  }
+  &.is-back {
+    right: 78px;
+  }
+  &:hover {
+    background: $gold-400;
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+.book-leaf {
+  position: absolute;
+  z-index: 3;
+  inset: 13px 15px 20px 50%;
+  background: $ivory;
+  border-radius: 2px 11px 11px 2px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  animation: leaf-on 0.55s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+  &.is-back {
+    animation-name: leaf-back;
+  }
+  @include reduced-motion {
+    display: none;
+  }
+}
+@keyframes leaf-on {
+  to {
+    transform: rotateY(-178deg);
+    background: $sand-100;
+  }
+}
+@keyframes leaf-back {
+  from {
+    transform: rotateY(-178deg);
+    background: $sand-100;
+  }
+}
+.diary-notice {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 420px;
+  text-align: center;
+  p {
+    margin: 0;
+    max-width: 30ch;
+    font-size: $fs-xl;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+}
+.diary-more {
+  margin: 18px 0 0;
+  text-align: center;
+  .button {
+    min-height: 48px;
+    padding-inline: 26px;
+  }
+}
+
+/* ── Before the first game ── */
+.book-page.is-first {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 620px;
+  text-align: center;
+  h2 {
+    margin: 0;
+    font: 600 #{$fs-6xl}/1.12 $display;
+    text-wrap: balance;
+  }
+  > p {
+    margin: 0;
+    max-width: 34ch;
+    font-size: $fs-xl;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  > .button {
+    min-height: 54px;
+    margin-top: 10px;
+    padding-inline: 30px;
+    font-size: $fs-xl;
+    font-weight: 850;
+  }
+}
+.source-links {
+  display: grid;
+  width: min(100%, 430px);
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  li + li {
+    border-top: 2px solid $wheat-200;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 10px;
+    border-radius: 12px;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    @include focus-ring;
+    &:hover {
+      background: $wheat-100;
+      img {
+        transform: scale(1.08) rotate(-3deg);
+      }
+    }
+  }
+  img {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    @include motion-ok {
+      transition: transform 0.18s ease;
+    }
+  }
+  strong,
+  small {
+    display: block;
+  }
+  strong {
+    font-size: $fs-2xl;
+    font-weight: 850;
+  }
+  small {
+    margin-top: 2px;
+    font-size: $fs-md;
+  }
+}
+
+// Half a book is narrower there: the words of the newest game keep their room.
+@include down(xxl) {
+  .diary-entry.is-lead {
+    .diary-picture {
+      grid-template-columns: 196px 78px;
+    }
+    .figure img {
+      width: 126px;
+    }
+    .diary-result {
+      font-size: $fs-4xl;
+    }
+    .diary-actions .button {
+      padding-inline: 18px;
+    }
+  }
+}
+@include down(xl) {
+  .book-page {
+    padding-inline: 22px;
+  }
+  .diary-entry {
+    grid-template-columns: 100px 58px minmax(0, 1fr);
+    > .figure img {
+      width: 74px;
+    }
+  }
+}
+
+/* ── One page of it: tablets and phones ── */
+@include down(lg) {
+  .diary-tabs {
+    padding-inline: 24px;
+  }
+  .book-page {
+    min-height: 560px;
+  }
+  .diary-entry.is-lead {
+    .diary-picture {
+      grid-template-columns: 268px 104px;
+    }
+    .figure img {
+      width: 168px;
+    }
+  }
+}
+@include down(md) {
+  .diary-tabs {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: -10px;
+    padding-inline: 6px 0;
+    > button {
+      height: 44px;
+      padding: 0 11px 5px;
+      font-size: $fs-md;
+      &:hover {
+        height: 44px;
+      }
+      &[aria-pressed="true"],
+      &.diary-bot {
+        height: 48px;
+        font-size: $fs-md;
+      }
+    }
+  }
+  // A glass at the end of the line; it takes a line of its own while you search.
+  .diary-search {
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border-radius: 13px;
+    font-size: $fs-xl;
+    .glyph {
+      flex: none;
+    }
+    input {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      font-size: 16px;
+    }
+    &:focus-within,
+    &:has(input:not(:placeholder-shown)) {
+      order: -1;
+      flex: 1 0 100%;
+      margin: 0 0 8px;
+      background: $white;
+    }
+  }
+  .book {
+    margin-inline: calc(var(--page-gutter, 16px) * -1);
+    padding: 10px 0 0 10px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .book-page,
+  .book-page:only-child {
+    min-height: calc(var(--app-vh, 100dvh) - 170px);
+    padding: 16px 14px 26px;
+    border-radius: 8px 0 0;
+    box-shadow: none;
+    &::after {
+      display: none;
+    }
+  }
+  .diary-entry {
+    grid-template-columns: 96px 52px minmax(0, 1fr);
+    > .figure img {
+      width: 66px;
+    }
+  }
+  .diary-words {
+    padding-left: 10px;
+  }
+  .diary-result {
+    font-size: $fs-2xl;
+  }
+  .diary-entry.is-lead {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 14px;
+    .diary-picture {
+      grid-template-columns: 210px 100px;
+      justify-content: center;
+    }
+    .figure {
+      margin: 0 0 -6px -34px;
+      img {
+        width: 138px;
+      }
+    }
+    .diary-words {
+      justify-items: center;
+      padding: 14px 0 0;
+      text-align: center;
+    }
+    .diary-result {
+      font-size: $fs-5xl;
+    }
+    .diary-why {
+      font-size: $fs-base;
+    }
+  }
+  .diary-actions {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-self: stretch;
+  }
+  // Two pages above each other.
+  .book:has(> .is-first) {
+    display: block;
+    padding-top: 0;
+  }
+  .book-page.is-first {
+    min-height: 0;
+    padding-block: 22px 30px;
+    border-radius: 0;
+    & + .is-first {
+      border-top: 2px solid $wheat-200;
+    }
+    .mascot {
+      width: 150px;
+      height: 150px;
+    }
+    h2 {
+      font-size: $fs-4xl;
+    }
+    > p {
+      font-size: $fs-lg;
+    }
+  }
+}
+// The smallest phones: narrow ones, and those with the browser's own bars around the page.
+@media (max-width: 350px), (max-width: 740px) and (max-height: 600px) {
+  .diary-tabs > button {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .diary-entry.is-lead {
+    padding-top: 10px;
+    .diary-picture {
+      grid-template-columns: 160px 78px;
+    }
+    .figure img {
+      width: 104px;
+    }
+    .diary-words {
+      gap: 1px;
+      padding-top: 8px;
+    }
+    .diary-result {
+      font-size: $fs-3xl;
+    }
+    .diary-actions {
+      margin-top: 8px;
+    }
+  }
+}
+@media (max-width: 350px) {
+  .diary-tabs {
+    gap: 3px;
+    padding-left: 2px;
+    > button,
+    > button[aria-pressed="true"] {
+      padding-inline: 6px;
+      font-size: $fs-sm;
+    }
+  }
+}
+// A phone on its side: the words beside the board.
+@media (max-width: 950px) and (max-height: 480px) and (orientation: landscape) {
+  .diary-entry.is-lead {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-block: 10px;
+    .diary-words {
+      justify-items: start;
+      padding: 0 0 0 26px;
+      text-align: left;
+    }
+    .diary-actions {
+      justify-self: start;
+    }
+  }
+}

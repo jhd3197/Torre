@@ -1,9 +1,9 @@
 {
  "label": "Partien importieren",
  "link": {
-  "title": "Eine Partie per Link analysieren",
+  "title": "Link zur Partie",
   "placeholder": "https://lichess.org/… oder https://www.chess.com/game/…",
-  "open": "Analyse öffnen",
+  "open": "Diese Partie durchgehen",
   "busy": "Partie wird abgerufen…",
   "choose": "Wer warst du in dieser Partie?"
  },
@@ -18,8 +18,12 @@
    "note": "Alle Partien aus deinem Konto"
   },
   "file": {
-   "name": "PGN-Datei oder JDM-Archiv",
+   "name": "PGN- oder JDM-Datei",
    "note": "Dateien öffnen oder eine Partie einfügen"
+  },
+  "link": {
+   "name": "Ein Link",
+   "note": "Eine einzelne Partie von Chess.com oder Lichess"
   }
  },
  "account": {
@@ -84,8 +88,8 @@
   "title_other": "{{count}} Partien gefunden",
   "fresh_one": "{{count}} neu",
   "fresh_other": "{{count}} neu",
-  "have_one": "{{count}} bereits in deiner Bibliothek",
-  "have_other": "{{count}} bereits in deiner Bibliothek",
+  "have_one": "{{count}} hast du schon",
+  "have_other": "{{count}} hast du schon",
   "selectNew": "Neue auswählen",
   "selectNone": "Auswahl aufheben",
   "nothing": "Keine Partien gefunden. Versuche es mit einem längeren Zeitraum.",
@@ -98,7 +102,7 @@
    "moves": "Züge"
   },
   "pick": "Partie gegen {{opponent}} vom {{date}} importieren",
-  "inLibrary": "In der Bibliothek",
+  "inLibrary": "Hast du schon",
   "white": "Weiß",
   "black": "Schwarz",
   "results": {
@@ -117,14 +121,14 @@
  },
  "done": {
   "review": "Partie gegen {{name}} analysieren",
-  "added_one": "{{count}} Partie zur Bibliothek hinzugefügt",
-  "added_other": "{{count}} Partien zur Bibliothek hinzugefügt",
+  "added_one": "{{count}} Partie hinzugefügt",
+  "added_other": "{{count}} Partien hinzugefügt",
   "duplicates_one": "{{count}} war bereits vorhanden.",
   "duplicates_other": "{{count}} waren bereits vorhanden.",
   "analyze": "Neue Partien analysieren",
   "running": "Analyse läuft…",
   "analyzing": "Analyse gestartet. Nach jeder Partie wird deine Statistik aktualisiert.",
-  "open": "Partien öffnen",
+  "open": "Meine Partien öffnen",
   "more": "Weitere importieren"
  }
 }

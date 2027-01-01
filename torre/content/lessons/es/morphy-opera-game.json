@@ -1,5 +1,5 @@
 {
- "title": "El Juego de la Ópera",
+ "title": "La partida de la Ópera",
  "summary": "París, 1858: Paul Morphy vence a dos nobles en un palco de la ópera, con el sacrificio de dama más famoso del ajedrez.",
  "unit": "Paul Morphy",
  "steps": [
@@ -27,22 +27,22 @@
      "text": "9.Bg5: el caballo está clavado a la dama. La presión nunca cesa ni un solo movimiento."
     },
     {
-     "text": "1. 10.Nxb5!: Morphy sacrifica un caballo para abrir las líneas hacia el rey."
+     "text": "10.Nxb5!: Morphy sacrifica un caballo para abrir las líneas hacia el rey."
     },
     {
-     "text": "2. 12.O-O-O: el rey está seguro Y la torre cae en la columna abierta. ¡Dos objetivos en un movimiento!"
+     "text": "12.O-O-O: el rey está seguro Y la torre cae en la columna abierta. ¡Dos objetivos en una jugada!"
     },
     {
-     "text": "3. 13.Rxd7!: El sacrificio de la torre. Los defensores de las negras son arrastrados de sus casillas uno a uno."
+     "text": "13.Rxd7!: El sacrificio de torre. Los defensores de las negras son arrancados de sus casillas uno a uno."
     },
     {
-     "text": "4. 15.Bxd7+ Nxd7, y ahora la última fila tiene casi ningún defensor."
+     "text": "15.Bxd7+ Nxd7, y ahora a la última fila no le queda casi ningún defensor."
     },
     {
-     "text": "5. 16.Qb8+!! El sacrificio de la dama: el caballo está obligado a tomar…"
+     "text": "16.Qb8+!! El sacrificio de dama: el caballo está obligado a tomar…"
     },
     {
-     "text": "6. 17.Rd8# ¡Jaque mate! Quizás el final más famoso de todo el ajedrez: jugado entre actos en la ópera."
+     "text": "17.Rd8# ¡Jaque mate! Quizás el final más famoso de todo el ajedrez, jugado entre actos en la ópera."
     }
    ],
    "narration": "Dos oponentes, consultando cada movimiento. No ayuda. Observa la lección perfecta en desarrollo."
@@ -52,13 +52,13 @@
    "title": "El final de Morphy",
    "prompt": "El rey y la torre de las negras están alineados en la última fila. Encuentra el famoso mate en dos de Morphy.",
    "hint": "La dama puede ir donde puede ser tomada: si tomarla abre la columna d.",
-   "success": "Qb8+!! Nxb8 Rd8#: el final inmortal del Juego de la Ópera. Lo jugaste como Morphy.",
+   "success": "Qb8+!! Nxb8 Rd8#: el final inmortal de la partida de la Ópera. Lo jugaste como Morphy.",
    "narration": "Ahora estás en la ópera. Mate en dos: encuentra el final de Morphy."
   },
   {
    "id": "the-lesson",
    "title": "La gran lección",
-   "question": "Los jugadores han estudiado el Juego de la Ópera por más de 160 años. ¿Cuál es su gran lección?",
+   "question": "Los jugadores han estudiado la partida de la Ópera por más de 160 años. ¿Cuál es su gran lección?",
    "options": [
     {
      "text": "Desarrolla cada pieza rápidamente y abre líneas hacia el rey",

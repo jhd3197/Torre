@@ -1,76 +1,107 @@
 {
-  "browse": "Find an opening",
-  "find": "Name or first moves",
-  "noMatch": "No matching lines.",
-  "returnDeck": "Back to repertoire",
-  "practice": "Practice as {{color}}",
-  "show": "Show next move",
-  "wrong": "{{move}} is a different line. Try again.",
-  "complete": "Line completed",
-  "again": "Repeat",
-  "switch": "Switch sides",
-  "choose": "Select a line to practice without changing your repertoire.",
   "page": {
-    "label": "Opening repertoire trainer",
-    "modes": "Training modes",
-    "drills": "Mistake drills",
-    "endgames": "Endgame practice"
+    "label": "Openings"
   },
-  "counts": {
-    "due": "Due",
-    "newToday": "New today",
-    "learned": "Learned",
-    "ofTotal": "of {{total}}"
-  },
+  "loading": "Loading your openings…",
   "tryAgain": "Try again",
-  "loading": "Loading your repertoire…",
-  "done": {
-    "title": "Repertoire reviewed",
-    "nextReview": "Your next review is {{when}}.",
-    "comeBack": "Come back tomorrow for new positions.",
-    "newWaiting_one": " {{count}} new position is waiting; you get {{perDay}} a day.",
-    "newWaiting_other": " {{count}} new positions are waiting; you get {{perDay}} a day."
-  },
-  "empty": {
-    "title": "No repertoire yet",
-    "body": "Positions you reach again and again in your games' openings become cards here. Import more games, or add a line of your own below."
-  },
-  "source": {
-    "start": "Starting position",
-    "after": "After {{line}}"
-  },
-  "prompt": {
-    "white": "<strong>White to move.</strong> Play your repertoire move.",
-    "black": "<strong>Black to move.</strong> Play your repertoire move.",
-    "seen_one": " You reached this position in {{count}} game.",
-    "seen_other": " You reached this position in {{count}} games.",
-    "custom": " This position is from a line you added."
-  },
-  "verdict": {
-    "correct": "<strong>{{move}}</strong> That is your repertoire move.",
-    "missed": "<strong>{{move}}</strong> is not your repertoire move. You play <best>{{best}}</best> here."
-  },
-  "detail": {
-    "corrected": "You never played a sound move here, so this card asks for the engine's choice.",
-    "played": "In your games: {{moves}}.",
-    "returns": "This position returns {{when}}."
-  },
-  "actions": {
-    "next": "Next position"
-  },
   "color": {
     "white": "White",
     "black": "Black"
   },
-  "lines": {
+  "places": {
+    "label": "When you need an opening",
+    "white": "White",
+    "whiteTip": "You have White and make the first move.",
+    "e4": "Against e4",
+    "e4Tip": "You have Black, and White starts with the pawn in front of the king.",
+    "d4": "Against d4",
+    "d4Tip": "You have Black, and White starts with the pawn in front of the queen.",
+    "known": "You know an opening for this."
+  },
+  "room": {
+    "play": "Play the moves again",
+    "learn": "Learn it",
+    "goOn": "Go on learning",
+    "again": "Play it through again",
+    "known": "You know {{known}} of {{total}} moves",
+    "due_one": "{{count}} to repeat",
+    "due_other": "{{count}} to repeat",
+    "back": "Next repeat {{when}}"
+  },
+  "due": {
+    "title_one": "{{count}} move to repeat",
+    "title_other": "{{count}} moves to repeat",
+    "white": "You have White here. What do you play?",
+    "black": "You have Black here. What do you play?",
+    "start": "Repeat now"
+  },
+  "own": {
     "title": "Your own lines",
-    "body": "Add a line to practice it. Its moves win over the ones from your games.",
-    "color": "Play the line as",
-    "moves": "Moves",
-    "placeholder": "1. e4 e5 2. Nf3 Nc6",
-    "add": "Add line",
-    "added": "Line added to your repertoire.",
+    "add": "Add your own line",
+    "fresh_one": "{{count}} new move from your games and lines",
+    "fresh_other": "{{count}} new moves from your games and lines",
     "remove": "Remove",
-    "removeLabel": "Remove {{line}}"
+    "removeLabel": "Remove {{line}}",
+    "new": "Your own line",
+    "how": "Play the moves on the board, for both sides.",
+    "side": "You have",
+    "paste": "Paste the moves instead",
+    "broken": "The board stops at the first move that is not possible.",
+    "save": "Save",
+    "undo": "Take back",
+    "saved": "Your line is saved."
+  },
+  "learn": {
+    "exit": "Back to the openings",
+    "part": "Part {{number}} of {{total}}",
+    "xp": "{{count}} XP",
+    "follow": "Follow the arrow.",
+    "memory": "Now without the arrow.",
+    "otherWhite": "White can play something else, too.",
+    "otherBlack": "Black can play something else, too.",
+    "watch": "Watch the next move.",
+    "good": "Right.",
+    "play": "Play <strong>{{move}}</strong>.",
+    "ask": "The answer was <strong>{{move}}</strong>. What do you play?",
+    "askFirst": "You begin. What do you play?",
+    "notThis": "Not this one.",
+    "hint": "Hint",
+    "show": "Show it",
+    "moves": "Moves so far",
+    "shown": "That is the whole line. Can you play it without the arrow?",
+    "toMemory": "Play it from memory",
+    "right": "From memory!",
+    "clean": "Every move was right.",
+    "almost": "Almost.",
+    "slips_one": "One move was missing. It comes back today.",
+    "slips_other": "{{count}} moves were missing. They come back today.",
+    "next": "Go on",
+    "finish": "Finish",
+    "again": "Once more",
+    "unsaved": "This could not be saved. Check your connection and try again."
+  },
+  "done": {
+    "known_one": "You know this move now.",
+    "known_other": "You know all {{count}} moves now.",
+    "back": "They come back tomorrow for a short repeat.",
+    "play": "Play it against Rooky",
+    "soon_one": "The one you missed comes back today, the others tomorrow.",
+    "soon_other": "The {{count}} you missed come back today, the others tomorrow.",
+    "next": "Next opening"
+  },
+  "repeat": {
+    "title": "Repeat",
+    "again": "Once more.",
+    "best": "You play <strong>{{move}}</strong> here.",
+    "corrected": "Your games had no good move here, so this one comes from the engine.",
+    "games": "In your games: {{moves}}.",
+    "returns": "Comes back {{when}}.",
+    "move": "Play your move",
+    "done": "All repeated",
+    "nothing": "Nothing to repeat",
+    "score_one": "{{right}} of {{count}} right at the first try",
+    "score_other": "{{right}} of {{count}} right at the first try",
+    "leave": "All openings",
+    "progress": "{{done}} of {{total}} repeated"
   }
 }

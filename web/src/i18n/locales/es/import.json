@@ -1,13 +1,13 @@
 {
   "label": "Importar partidas",
   "link": {
-    "title": "Revisa una partida desde su enlace",
+    "title": "Enlace de la partida",
     "placeholder": "https://lichess.org/… o https://www.chess.com/game/…",
-    "open": "Abrir la revisión",
+    "open": "Revisar esta partida",
     "busy": "Buscando la partida…",
     "choose": "¿Qué jugador eras tú?"
   },
-  "sourceLabel": "Dónde están tus partidas",
+  "sourceLabel": "¿Dónde están tus partidas?",
   "sources": {
     "chesscom": {
       "name": "Chess.com",
@@ -20,6 +20,10 @@
     "file": {
       "name": "Archivo PGN o JDM",
       "note": "Abre archivos o pega una partida"
+    },
+    "link": {
+      "name": "Un enlace",
+      "note": "Una sola partida de Chess.com o Lichess"
     }
   },
   "account": {
@@ -84,8 +88,8 @@
     "title_other": "{{count}} partidas encontradas",
     "fresh_one": "{{count}} nueva",
     "fresh_other": "{{count}} nuevas",
-    "have_one": "{{count}} ya está en tu biblioteca",
-    "have_other": "{{count}} ya están en tu biblioteca",
+    "have_one": "ya tienes {{count}}",
+    "have_other": "ya tienes {{count}}",
     "selectNew": "Elegir nuevas",
     "selectNone": "Ninguna",
     "nothing": "No se encontraron partidas. Prueba un periodo más largo.",
@@ -98,7 +102,7 @@
       "moves": "Jugadas"
     },
     "pick": "Importar la partida contra {{opponent}} del {{date}}",
-    "inLibrary": "En la biblioteca",
+    "inLibrary": "Ya la tienes",
     "white": "Blancas",
     "black": "Negras",
     "results": {
@@ -116,15 +120,15 @@
     "import_other": "Importar {{count}} partidas"
   },
   "done": {
-  "review": "Revisar partida contra {{name}}",
-    "added_one": "{{count}} partida añadida a tu biblioteca",
-    "added_other": "{{count}} partidas añadidas a tu biblioteca",
+    "review": "Revisar partida contra {{name}}",
+    "added_one": "{{count}} partida añadida",
+    "added_other": "{{count}} partidas añadidas",
     "duplicates_one": "{{count}} ya estaba allí.",
     "duplicates_other": "{{count}} ya estaban allí.",
     "analyze": "Analizar partidas nuevas",
     "running": "Análisis en curso…",
     "analyzing": "Análisis iniciado. Tus estadísticas se actualizan al terminar cada partida.",
-    "open": "Abrir partidas",
+    "open": "Abrir mis partidas",
     "more": "Importar más"
   }
 }

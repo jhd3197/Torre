@@ -1,37 +1,34 @@
-// /profile — the header (name, level, XP, streak), the rating tiles, the archive panels, awards
-// and the doorway cards.
-import { act, fireEvent, screen, within } from '@testing-library/react';
+// /profile: name and numbers under your picture, the last games as a rank of a board, who asks for another game, and
+// the wall with your best win and awards.
+import { act, screen, waitFor, within } from '@testing-library/react';
+import { botCollections } from '../data/collections';
+import { rematchPath } from '../lib/rematch';
 import { fakeServer, renderAt } from '../test/harness';
-import xpToken from '../assets/xp-token.webp';
 
 const PROFILE = { xp: 240, level: 3, xpIntoLevel: 40, xpForLevel: 300, streak: { count: 4, doneToday: false, goal: 30, xpToday: 12 } };
 
 const GAMES = [
-  { id: 'g3', date: '2026.10.01', opponent: 'magnus', user_color: 'white', user_result: 1, user_rating: 1642, plies: 68, user_accuracy: 88.4 },
+  { id: 'g3', date: '2026.10.01', opponent: 'magnus', user_color: 'white', user_result: 1, user_rating: 1642, opp_rating: 1702, plies: 68, user_accuracy: 88.4 },
   { id: 'g2', date: '2026.09.28', opponent: 'hikaru', user_color: 'black', user_result: 0, user_rating: 1620, plies: 54 },
   { id: 'g1', date: '2026.08.01', opponent: 'magnus', user_color: 'white', user_result: 0.5, user_rating: 1584, plies: 120 },
 ];
-
-const INSIGHTS = {
-  user: 'jhd3197', games: 3, wins: 1, draws: 1, losses: 1, avgAcc: 82.3, avgCpl: 40, blPerGame: 1,
-  totalBlunders: 3, mistakes: 4, inaccuracies: 5, coverage: { analyzed: 2, total: 3 },
-  series: [], phases: [], colors: [], recurring: [], concepts: [], worstBlunders: [],
-  opponents: [{ opp: 'magnus', games: 2, w: 1, d: 1, l: 0, acpl: null }, { opp: 'hikaru', games: 1, w: 0, d: 0, l: 1, acpl: null }],
-  openings: [{ eco: 'C50', name: 'Italian Game', color: 'white', games: 2, winrate: 50, w: 1, d: 1, l: 0, fen: '', line: '', acpl: null, analyzed: 1, recent: [] }],
+const OVERVIEW = {
+  counts: { win: 1, draw: 1, loss: 1 }, form: GAMES, rated: [GAMES[0], GAMES[2]], bot_form: [],
+  rival: { opponent: 'magnus', bot_id: null, counts: { win: 1, draw: 1, loss: 0 } },
+  best_win: { id: 'g3', date: '2026.10.01', opponent: 'magnus', bot_id: null, opp_rating: 1702 },
 };
 
 const award = (id: string, title: string, level: number, tier: string, count: number, next: number | null) =>
   ({ id, family: 'milestones', title, description: '', unit: 'games', thresholds: [1, 10, 50, 100], count, level, tier, next });
 
-function fullServer() {
+function fullServer(overview: object = OVERVIEW, games: object[] = GAMES) {
   const server = fakeServer();
   server.on('api/profile', () => PROFILE);
-  server.on('api/games', () => ({ games: GAMES, engine: true }));
-  server.on('api/insights', () => INSIGHTS);
+  server.on('api/games', () => ({ games, engine: true, total: games.length, matched: games.length, overview, revision: '1' }));
+  server.on('api/insights', () => ({ user: 'jhd3197' }));
   server.on('api/puzzles', () => ({ rating: 1773, rated: 40, total: 100, missed: 2, trend: [1700, 1740, 1773], themes: [], groups: [], recent: [], problems: [] }));
   server.on('api/achievements', () => ({ awards: [
-    award('first-win', 'First win', 2, 'bronze', 12, 50),
-    award('marathon', 'Marathon', 0, 'locked', 0, 1),
+    award('scholar', 'Scholar', 1, 'color', 4, 10), award('blitz', 'Blitz', 3, 'silver', 60, 100), award('marathon', 'Marathon', 0, 'locked', 0, 1),
   ] }));
   return server;
 }
@@ -40,91 +37,107 @@ describe('Profile', () => {
   beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-10-05T12:00:00Z')); });
   afterEach(() => { vi.useRealTimers(); });
 
-  test('shows the name, level, XP progress and streak', async () => {
+  test('the name, the level, and every number with its words for whoever cannot see the picture', async () => {
     fullServer();
     renderAt('/profile');
     await act(async () => {});
     expect(screen.getByRole('heading', { level: 1, name: 'jhd3197' })).toBeInTheDocument();
-    expect(screen.getByText('3 games in your archive')).toBeInTheDocument();
     expect(screen.getByText('Level 3')).toBeInTheDocument();
-    expect(screen.getByText('240 XP').querySelector('img')).toHaveAttribute('src', xpToken);
-    expect(screen.getByText('40 of 300 XP to level 4')).toBeInTheDocument();
-    expect(screen.getByRole('progressbar', { name: 'Progress to the next level' })).toHaveAttribute('aria-valuenow', '40');
-    expect(screen.getByText('4-day streak')).toBeInTheDocument();
-    expect(screen.getByText('12 of 30 XP toward today’s goal.')).toBeInTheDocument();
-    // The shared flame icon (components/story/Streak) renders lit for an active streak.
-    expect(document.querySelector('.profile-streak .flame.lit')).not.toBeNull();
+    const bar = screen.getByRole('progressbar', { name: 'Progress to the next level' });
+    expect(bar).toHaveAttribute('aria-valuenow', '40');
+    expect(bar).toHaveAttribute('aria-valuetext', '40 of 300 XP to level 4');
+    // XP stands there once: a small picture and the number.
+    expect(screen.getAllByText('240 XP')).toHaveLength(1);
+    expect(screen.getByText('4 days in a row')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Rating in games: 1,642, +58 in 30 days' })).toHaveAttribute('href', '/coach/progress');
+    expect(screen.getByRole('link', { name: 'Puzzle rating: 1,773, +73 lately' })).toHaveAttribute('href', '/puzzles');
   });
 
-  test('rating tiles come from the archive, puzzles, insights and awards', async () => {
-    fullServer();
-    const { location } = renderAt('/profile');
-    await act(async () => {});
-    const tiles = within(screen.getByRole('navigation', { name: 'Your numbers' }));
-    const play = tiles.getByRole('link', { name: /Play rating\s*1,642\s*\+58 in 30 days/ });
-    fireEvent.click(play);
-    await act(async () => {});
-    expect(location().search).toBe('?rating=play');
-    const history = within(screen.getByRole('region', { name: 'Rating history' }));
-    expect(history.getByRole('link', { name: /Replay 2026 \/ 10/ })).toHaveAttribute('href', '/games/g3');
-    expect(history.getByRole('link', { name: /Replay 2026 \/ 08/ })).toHaveAttribute('href', '/games/g1');
-    expect(tiles.getByRole('link', { name: /Puzzle rating\s*1,773\s*\+73 over 3 rated puzzles/ })).toHaveAttribute('href', '/puzzles');
-    expect(tiles.getByRole('link', { name: /Accuracy\s*82\.3%\s*Across 2 analyzed games/ })).toHaveAttribute('href', '/coach/progress');
-    expect(tiles.getByRole('link', { name: /Awards\s*1 \/ 2\s*Next: First win/ })).toHaveAttribute('href', '/awards');
-  });
-
-  test('the record, openings, awards, recent games and opponents panels', async () => {
+  test('the record leads to its games, and the last games open one by one', async () => {
     fullServer();
     renderAt('/profile');
-    await act(async () => {});
-    const record = within(screen.getByRole('region', { name: 'Record' }));
-    expect(record.getByText('Wins').parentElement).toHaveTextContent('Wins133%');
-    expect(record.getByText('Last 3 games')).toBeInTheDocument();
-    // Oldest first: the draw, the loss, then the newest win.
-    expect([...document.querySelectorAll('.profile-form li')].map(li => li.textContent)).toEqual(['D', 'L', 'W']);
-
-    const openings = within(screen.getByRole('region', { name: 'Your openings' }));
-    expect(openings.getByText('Italian Game')).toBeInTheDocument();
-    expect(openings.getByLabelText('Score 75%')).toBeInTheDocument();
-
-    const awards = within(screen.getByRole('region', { name: 'Awards' }));
-    expect(awards.getByText('1 of 2 earned')).toBeInTheDocument();
-    expect(awards.getByText('Bronze')).toBeInTheDocument();
-    expect(awards.getByText('0 / 1 games')).toBeInTheDocument();
-
-    const games = within(screen.getByRole('region', { name: 'Recent games' }));
-    expect(games.getByRole('link', { name: 'Replay the game against hikaru' })).toHaveAttribute('href', '/games/g2');
-    expect(games.getAllByText('vs magnus', { selector: 'strong' })[0].closest('li')).toHaveTextContent('2026 / 10 / 01 · 34 moves · 88%');
-    expect(games.getAllByText('Loss')).toHaveLength(1);
-
-    const opponents = within(screen.getByRole('region', { name: 'Most played' }));
-    expect(opponents.getByText('2 games · 1–1–0')).toBeInTheDocument();
-    expect(opponents.getByLabelText('Score 75%')).toBeInTheDocument();
+    const games = within(await screen.findByRole('region', { name: 'Last games' }));
+    expect(await games.findByRole('link', { name: '1 win' })).toHaveAttribute('href', '/games?result=win');
+    expect(games.getByRole('link', { name: '1 loss' })).toHaveAttribute('href', '/games?result=loss');
+    const beaten = games.getByRole('link', { name: 'You beat magnus, Oct 1' });
+    expect(beaten).toHaveAttribute('href', '/games/g3');
+    expect(beaten.closest('li')).toHaveAttribute('data-result', 'win');
+    expect(games.getByRole('link', { name: 'hikaru beat you, Sep 28' })).toHaveAttribute('href', '/games/g2');
   });
 
-  test('a met daily goal says so', async () => {
-    const server = fakeServer();
-    server.on('api/profile', () => ({ ...PROFILE, streak: { count: 5, doneToday: true, goal: 30, xpToday: 45 } }));
+  test('a person you met most leads to your games, a bot asks for the next one', async () => {
+    fullServer();
+    const { unmount } = renderAt('/profile');
+    expect(await screen.findByText('2 games with magnus, 1 won.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See the games' })).toHaveAttribute('href', '/games?q=magnus');
+    unmount();
+    const bot = botCollections().flatMap(collection => collection.bots).find(one => rematchPath(one.id))!;
+    fullServer({ ...OVERVIEW, rival: { opponent: bot.name, bot_id: bot.id, counts: { win: 2, draw: 0, loss: 3 } } });
     renderAt('/profile');
-    await act(async () => {});
-    expect(await screen.findByText('Today’s goal is met. See you tomorrow.')).toBeInTheDocument();
+    expect(await screen.findByText('We played 5 times. You won 2.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Play / })).toHaveAttribute('href', rematchPath(bot.id));
   });
 
-  test('with an empty archive it offers a way in and keeps the doorway cards', async () => {
-    fakeServer(); // no profile, puzzles or awards fakes: those fetches fail and their parts stay hidden
+  test('the wall shows the best win, the highest metal first, and the way to all awards', async () => {
+    fullServer();
     renderAt('/profile');
-    await act(async () => {});
-    expect(screen.getByRole('heading', { level: 1, name: 'Your profile' })).toBeInTheDocument();
-    expect(screen.getByText('Loading your profile…')).toBeInTheDocument();
-    expect(screen.getByText('No games in your archive yet')).toBeInTheDocument();
-    expect(screen.queryByRole('navigation', { name: 'Your numbers' })).toBeNull();
+    const wall = within(await screen.findByRole('region', { name: 'Awards' }));
+    expect(await wall.findByRole('link', { name: /Your best win\s*magnus\s*1,702/ })).toHaveAttribute('href', '/games/g3');
+    const shelf = await wall.findAllByRole('listitem');
+    expect(shelf.map(place => place.textContent)).toEqual(['Blitz', 'Scholar', 'Marathon', '2 / 3']);
+    expect(within(shelf[0]).getByRole('link')).toHaveAttribute('href', '/awards/blitz');
+    expect(wall.getByRole('link', { name: 'All awards, 2 of 3 earned' })).toHaveAttribute('href', '/awards');
+  });
+
+  test('without a game your own pieces stand there, and somebody who suits you asks for the first', async () => {
+    fullServer({ counts: { win: 0, draw: 0, loss: 0 }, form: [], rated: [], bot_form: [], rival: null, best_win: null }, []);
+    renderAt('/profile');
+    expect(await screen.findByText('You have not played yet. Shall we?')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Play / })).toHaveAttribute('href', expect.stringMatching(/^\/play\/bots\/.+\?bot=/));
     expect(screen.getByRole('link', { name: 'Import games' })).toHaveAttribute('href', '/import');
-    expect(screen.getByRole('link', { name: 'Play a bot' })).toHaveAttribute('href', '/play/bots');
-    const cards: [RegExp, string][] = [
-      [/Games archive/, '/games'], [/Insights/, '/coach/progress'], [/^Awards/, '/awards'],
-      [/Lesson library/, '/lessons'], [/Train & review/, '/train'], [/Settings/, '/settings'],
-    ];
-    for (const [name, href] of cards) expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
-    expect(screen.getByRole('link', { name: /Lesson library/ }).querySelector('img')).toHaveAttribute('src', 'art/progress/study.webp');
+    expect(document.querySelectorAll('.profile-rank img')).toHaveLength(8);
+    expect(screen.queryByText('Your best win')).toBeNull();
+  });
+
+  test('games that do not load can be asked for again', async () => {
+    const server = fullServer();
+    let down = true;
+    server.on('api/games', () => { if (down) throw new Error('down'); return { games: GAMES, engine: true, total: 3, matched: 3, overview: OVERVIEW, revision: '1' }; });
+    renderAt('/profile');
+    const again = await screen.findByRole('button', { name: 'Try again' });
+    down = false;
+    await act(async () => { again.click(); });
+    expect(await screen.findByRole('region', { name: 'Last games' })).toBeInTheDocument();
+  });
+
+  test('awards that do not load leave the best win on the wall, and no wall when nothing hangs there', async () => {
+    const server = fullServer();
+    server.on('api/achievements', () => { throw new Error('down'); });
+    const { unmount } = renderAt('/profile');
+    const wall = () => screen.getByRole('region', { name: 'Awards' });
+    expect(await screen.findByText('Your best win')).toBeInTheDocument();
+    await waitFor(() => expect(wall()).toHaveAttribute('aria-busy', 'false'));
+    expect(wall()).not.toHaveAttribute('data-bare');
+    unmount();
+    server.on('api/games', () => { throw new Error('down'); });
+    renderAt('/profile');
+    await screen.findByRole('button', { name: 'Try again' });
+    await waitFor(() => expect(wall()).toHaveAttribute('data-bare'));
+  });
+
+  test('an old link to the name goes to Settings, where it is changed now', async () => {
+    const server = fullServer();
+    server.on('auth/me', () => ({ name: 'Ana', email: 'ana@example.com' }));
+    server.on('auth/leaderboard-profile', () => ({ joined: true, alias: 'Quiet Bishop 47', tag: null, country: null, shareProgress: false }));
+    const slot = document.createElement('meta');
+    slot.name = 'activity-links';
+    document.head.append(slot);
+    try {
+      const { location } = renderAt('/profile?edit=leaderboard');
+      await waitFor(() => expect(location().pathname).toBe('/settings/account'));
+      expect(await screen.findByRole('textbox', { name: /^Name/ })).toBeInTheDocument();
+    } finally {
+      slot.remove();
+    }
   });
 });

@@ -28,8 +28,8 @@
 }
 // Every page that isn't a board screen shares one content width and one top margin, so moving
 // between Puzzles, Profile, Coach or Settings doesn't make the page jump. Pages set no width of their own.
-$content-pages: ".home, .puzzles, .train, .lessons, .insights, .library-section, .profile-page, .coach-hub, .awards, .import-page, #arena, #settings, #bot-lobby";
-$board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .arena-live";
+$content-pages: ".home, .puzzles, .train, .lessons, .coach-hub, .awards, .import-page, #settings, .phone-lobby";
+$board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board)";
 .shell main > :is(#{$content-pages}) {
   width: 100%;
   max-width: var(--page-content);
@@ -38,9 +38,21 @@ $board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .aren
   padding-left: 0;
   padding-right: 0;
 }
-// A page holding a board (the puzzle solver, a lesson, a live Arena match) gets the whole width instead.
+// A page holding a board (the puzzle solver, a lesson) gets the whole width instead.
 .shell main > :is(#{$content-pages}):has(#{$board-layouts}) {
   max-width: none;
+}
+// The way back starts where the page's content starts.
+.shell main > .page-bar {
+  width: 100%;
+  max-width: var(--page-content);
+  margin-inline: auto;
+}
+.shell main:has(#{$board-layouts}) > .page-bar {
+  max-width: none;
+}
+.shell main:has(> .page-bar > .page-back) {
+  --page-top: 14px;
 }
 .shell
   main
@@ -48,24 +60,17 @@ $board-layouts: ".workspace, .train-layout, .lesson-layout:not(.no-board), .aren
     .puzzles,
     .train,
     .lessons,
-    .insights,
-    .profile-page,
     .coach-hub,
     .awards,
     .import-page,
-    #arena,
     #settings,
-    #bot-lobby
+    .phone-lobby
   ) {
   padding-top: var(--page-top);
 }
-.coach-hub .insights {
-  max-width: none;
-  width: 100%;
-}
 
 // One page title: every page that owns its <h1> sets it the same size, weight and colour.
-$page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profile-who h1, .coach-hub:not([data-view='progress']) .coach-head-main > h1, #settings > h1, #bot-lobby .bots-header h1";
+$page-titles: ".profile-who h1";
 .shell main :is(#{$page-titles}) {
   margin: 0;
   font: 900 #{$fs-display}/ 1 $font-sans;
@@ -114,7 +119,7 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
     height: var(--app-vh);
     padding-block: 0 10px;
 
-    > .topbar, > .workspace {
+    > .page-bar, > .workspace {
       width: var(--review-width);
       margin-inline: auto;
       flex: none;
@@ -140,7 +145,8 @@ $page-titles: "#arena .arena-header h1, .puzzles-overview .puzzles-title, .profi
       padding: 0;
       gap: 9px;
       .player-avatar { width: 30px; height: 30px; flex: none; border-radius: 7px; }
-      img { width: 26px; height: 26px; object-fit: contain; }
+      .player-avatar.portrait { border-radius: 50%; }
+      .player-avatar:not(.portrait) img { width: 26px; height: 26px; object-fit: contain; }
       > div { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
       strong, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       strong { font-size: $fs-base; }

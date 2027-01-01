@@ -4,6 +4,8 @@ import type { CoachLessonInfo, LessonCategory } from '../types';
 
 const topic = (name: string) => `art/topics/${name}.webp`;
 const badge = (name: string) => `art/badges/${name}-color.webp`;
+/** A page's own picture, the one in the menu. */
+const page = (name: string) => `art/nav/${name}.webp`;
 
 /** Progress illustrations shared by practice, lessons, and Insights. */
 export const PROGRESS_ART = {
@@ -14,12 +16,12 @@ export const PROGRESS_ART = {
 /** Page header art, by route title. */
 export const PAGE_ART: Record<string, string> = {
   Play: topic('new-game'), Bots: topic('bots'), Games: topic('games'), Train: topic('train'),
-  Puzzles: badge('tactician'), Lessons: PROGRESS_ART.study, Story: 'art/story/hero-flag.webp', Insights: topic('insights'), Awards: 'art/ui3d/achievement.webp', Settings: 'art/ui3d/settings.webp',
-  Coach: PROGRESS_ART.study, Profile: 'art/mascot/trophy.webp', Import: topic('import'), Engines: topic('analysis'), Arena: topic('middlegame'),
+  Puzzles: page('puzzles'), Lessons: PROGRESS_ART.study, Story: 'art/story/hero-flag.webp', Insights: topic('insights'), Awards: page('awards'), Settings: 'art/ui3d/settings.webp',
+  Coach: PROGRESS_ART.study, Profile: 'art/mascot/trophy.webp', Import: page('import'), Engines: topic('analysis'), Arena: page('arena'),
   Endgames: topic('endgame'), Openings: topic('opening'),
 };
 
-export const IMPORT_ART = topic('import');
+export const IMPORT_ART = page('import');
 export const ANALYSIS_ART = topic('analysis');
 
 /** The overview cards and their play screens use the same mode or theme key. */
@@ -50,7 +52,7 @@ export const HISTORY_NAMES = [
 
 const figure = (piece: string) => `art/pieces/white-${piece}.webp`;
 const opening = (name: string) => `art/openings/${name}.webp`;
-/** Story scenes cut from the video sheets (art/source/video): a trap or plan acted out by the pieces. */
+/** Scenes cut from the video sheets (art/source/video): a trap, a plan or a sacrifice acted out by the pieces. */
 const storyMoment = (name: string) => `art/video/moment-${name}.webp`;
 
 /** Lessons by slug, then by a whole word of the slug (a champion's name, a theme), then by unit, then a default. */
@@ -58,34 +60,43 @@ const LESSON_ART: Record<string, string> = {
   // Basics: the pieces themselves, then the rules.
   'the-rook': figure('rook'), 'the-bishop': figure('bishop'), 'the-queen': figure('queen'), 'the-knight': figure('knight'),
   'the-king': figure('king'), 'the-pawn': figure('pawn'), 'check-and-checkmate': badge('checkmate'), stalemate: topic('trapped-piece'),
-  castling: badge('castle'), 'promotion-basics': badge('promotion'), draws: badge('endgame'),
-  // Openings: traps sit in the opening they come from.
-  'opening-principles': topic('opening'), 'scholars-mate': opening('italian'), 'legals-mate': opening('philidor'),
-  'fried-liver': opening('italian'), 'fishing-pole': opening('ruy-lopez'), 'englund-trap': opening('queens-pawn'),
-  'lasker-trap': storyMoment('qg-lasker-trap'), 'elephant-trap': storyMoment('qg-elephant-trap'), 'noahs-ark-trap': opening('ruy-lopez'),
+  castling: badge('castle'), 'promotion-basics': badge('promotion'), draws: badge('good-sport'),
+  // Openings: what happens in the lesson, or the opening it comes from. No two lessons of a chapter share a picture.
+  'opening-principles': topic('opening'), 'scholars-mate': storyMoment('alarm-king'), 'legals-mate': storyMoment('qg-gift-queen'),
+  'fried-liver': storyMoment('lightning-knight'), 'fishing-pole': opening('ruy-lopez'), 'englund-trap': opening('queens-pawn'),
+  'lasker-trap': storyMoment('qg-lasker-trap'), 'elephant-trap': storyMoment('qg-elephant-trap'), 'noahs-ark-trap': storyMoment('hanging-bishop'),
   'blackburne-shilling-trap': opening('italian'),
+  'london-plans': storyMoment('only-move'), 'london-vs-c5-qb6': storyMoment('qg-tempted-pawn'), 'london-traps': storyMoment('qg-trapdoor'),
+  'london-model-game': historyArt('kramnik'), 'colle-attack': topic('kingside-attack'),
+  'philidor-traps': storyMoment('qg-declined-wall'), 'philidor-plans': storyMoment('qg-two-doors'), 'philidor-model-game': historyArt('morphy'),
   // Tactics.
   'knight-fork': badge('fork'), pins: badge('pin'), 'discovered-attack': badge('discovery'), 'double-check': topic('double-check'),
   'removing-the-defender': topic('capture-defender'), deflection: badge('deflection'), attraction: topic('attraction'),
-  overloading: topic('exposed-king'), zwischenzug: topic('zwischenzug'),
+  overloading: storyMoment('qg-greedy-pawn'), zwischenzug: topic('zwischenzug'),
   'hanging-pieces': topic('hanging-piece'),
   // Checkmates.
-  'back-rank-mate': badge('back-rank'), 'queen-mate': topic('queen-mate'), 'rook-mate': topic('rook-endgame'),
-  'two-bishops-mate': topic('boden-mate'), 'smothered-mate': topic('smothered-mate'), 'anastasias-mate': topic('anastasia-mate'),
+  'back-rank-mate': badge('back-rank'), 'queen-mate': storyMoment('resign'), 'rook-mate': topic('rook-endgame'),
+  'two-rook-ladder': storyMoment('checkmate-net'),
+  'two-bishops-mate': topic('mate-in-3'), 'smothered-mate': topic('smothered-mate'), 'anastasias-mate': topic('anastasia-mate'),
   'arabian-mate': topic('arabian-mate'), 'bodens-mate': topic('boden-mate'), 'hook-mate': topic('hook-mate'), 'dovetail-mate': topic('queen-mate'),
   // Endgames.
   lucena: topic('bridge'), opposition: topic('opposition'), 'square-of-the-pawn': topic('pawn-endgame'),
-  'king-and-pawn-vs-king': topic('pawn-endgame'), 'key-squares': topic('opposition'), 'outside-passed-pawn': badge('passed-pawn'),
-  'pawn-breakthrough': topic('pawn-push'), triangulation: badge('zugzwang'), 'philidor-position': topic('rook-endgame'),
+  'king-and-pawn-vs-king': topic('endgame'), 'key-squares': badge('summit'), 'outside-passed-pawn': badge('passed-pawn'),
+  'pawn-breakthrough': topic('pawn-push'), triangulation: badge('zugzwang'), 'philidor-position': storyMoment('qg-slav-shield'),
   'rook-behind-passed-pawn': topic('rook-endgame'), 'wrong-colored-bishop': topic('bishop-endgame'),
   // Strategy.
-  'passed-pawns': badge('passed-pawn'), 'isolated-pawn': storyMoment('qg-isolated-pawn'), 'doubled-and-backward-pawns': figure('pawn'),
-  'pawn-chains': figure('pawn'), outposts: badge('outpost'), 'open-files': figure('rook'), 'rook-on-the-seventh': topic('rook-endgame'),
-  'good-and-bad-bishops': figure('bishop'), 'weak-squares-and-holes': historyArt('hypermodern'), prophylaxis: historyArt('petrosian'),
+  'passed-pawns': storyMoment('qg-crowned-pawn'), 'isolated-pawn': storyMoment('qg-isolated-pawn'), 'doubled-and-backward-pawns': figure('pawn'),
+  'pawn-chains': storyMoment('qg-minority-attack'), outposts: badge('outpost'), 'open-files': figure('rook'), 'rook-on-the-seventh': topic('rook-endgame'),
+  'good-and-bad-bishops': figure('bishop'), 'weak-squares-and-holes': historyArt('hypermodern'), prophylaxis: topic('defensive-move'),
   // History.
   'morphy-opera-game': historyArt('morphy'), 'mikhail-tal': historyArt('tal'), 'the-immortal-game': historyArt('immortal-game'),
   'the-evergreen-game': historyArt('evergreen-game'),
   'carlsen-anand-2013': historyArt('carlsen'), 'botvinnik-capablanca-1938': historyArt('botvinnik'),
+  'morphy-paulsen-1857': storyMoment('queen-sacrifice'), 'morphy-vs-anderssen': storyMoment('exploding-board'),
+  'morphy-bird-1858': storyMoment('fire-rook'), 'hastings-1895': storyMoment('candidates-cup'),
+  'st-petersburg-1914': storyMoment('spotlight-board'), 'capablanca-tartakower-1924': topic('as-white'),
+  'tal-hecht-varna-1962': storyMoment('trapped-queen'), 'tal-larsen-bled-1965': storyMoment('lightning-knight'),
+  'fischer-spassky-1972': storyMoment('world-crown'), 'carlsen-ernst-2004': badge('blitz'),
 };
 const LESSON_WORDS: [RegExp, string][] = [
   ...HISTORY_NAMES.filter(name => !name.includes('-')).map(name => [new RegExp(`(^|-)${name}(-|$)`), historyArt(name)] as [RegExp, string]),
@@ -162,22 +173,31 @@ export const openingArt = (name: string, eco: string) => openingFamilyArt(openin
 /** Story map scenery (art/build_assets.py story): one biome per chapter category. Trees group into
  *  clusters, props stand alone, landmarks mark a chapter's thirds and edge scenes hug the map's sides. */
 const scene = (name: string) => `art/story/${name}.webp`;
-export interface StoryBiome { trees: string[]; props: string[]; landmarks: string[]; edges: string[] }
-const biome = (category: string, trees: string[], props: string[], landmarks: string[], edges = 2): StoryBiome => ({
-  trees: trees.map(name => scene(`${category}/${name}`)), props: props.map(name => scene(`${category}/${name}`)),
+/** What grows and stands in one chapter's land. The first edge scene opens it, the last one stands by the boss,
+ *  beside the first landmark; a second landmark stands in the first bend of the road. */
+export interface StoryBiome { trees: string[]; tufts: string[]; landmarks: string[]; edges: string[] }
+const biome = (category: string, trees: string[], tufts: string[], landmarks: string[], edges = 2): StoryBiome => ({
+  trees: trees.map(name => scene(`${category}/${name}`)), tufts: tufts.map(name => scene(`${category}/${name}`)),
   landmarks: landmarks.map(name => scene(`${category}/${name}`)),
   edges: Array.from({ length: edges }, (_, i) => scene(`${category}/edge-${i + 1}`)),
 });
 export const STORY_BIOMES: Record<string, StoryBiome> = {
-  basics: biome('basics', ['tree', 'pine'], ['flowers', 'boulder', 'fence', 'mushrooms'], ['castle', 'bridge'], 1),
-  checkmates: biome('checkmates', ['pine', 'dead-tree'], ['ferns', 'lantern', 'web', 'log'], ['tower', 'net']),
-  openings: biome('openings', ['tree', 'sunflowers'], ['haystack', 'wheelbarrow', 'signpost', 'barrels'], ['windmill', 'cottage']),
-  tactics: biome('tactics', ['cactus', 'spire'], ['tumbleweed', 'bush', 'crate', 'arch'], ['mesa', 'rope-bridge']),
-  strategy: biome('strategy', ['bamboo', 'blossom', 'bonsai'], ['lantern', 'sand', 'pond'], ['pagoda', 'red-bridge']),
-  endgames: biome('endgames', ['pine', 'ice-rock'], ['snowman', 'bush', 'sled', 'campfire'], ['peak', 'cabin']),
-  history: biome('history', ['cypress', 'column'], ['laurel', 'amphora', 'tablet', 'rubble'], ['temple', 'archway']),
+  basics: biome('basics', ['tree', 'pine'], ['flowers', 'boulder', 'mushrooms'], ['castle'], 1),
+  checkmates: biome('checkmates', ['pine', 'dead-tree'], ['ferns', 'log'], ['tower', 'net']),
+  openings: biome('openings', ['tree', 'sunflowers'], ['haystack', 'sunflowers'], ['windmill', 'cottage']),
+  tactics: biome('tactics', ['cactus', 'spire'], ['bush'], ['mesa']),
+  strategy: biome('strategy', ['bamboo', 'blossom', 'bonsai'], ['pond'], ['pagoda']),
+  endgames: biome('endgames', ['pine', 'ice-rock'], ['snowman', 'bush', 'campfire'], ['peak', 'cabin']),
+  history: biome('history', ['cypress', 'column'], ['laurel', 'rubble'], ['temple']),
 };
 export const storyChapterArt = (chapterId: string) => scene(`chapter/${chapterId}`);
+/** What a chapter's boss does on the map. */
+export type BossPose = 'waiting' | 'waving' | 'surprised' | 'beaten';
+/** The poses drawn so far, by boss: `art/story/boss/<boss>-<pose>.webp`. Their portrait stands in for the others. */
+export const BOSS_POSES: Record<string, readonly BossPose[]> = {};
+/** A costume for a holiday is drawn in one pose only, so it stays. */
+export const bossArt = (boss: { id: string; avatar?: string; outfit?: string }, pose: BossPose) =>
+  !boss.outfit && BOSS_POSES[boss.id]?.includes(pose) ? scene(`boss/${boss.id}-${pose}`) : boss.avatar;
 /** The home page's clay world (art/prompts/home.md): section islands and the pieces scattered around them. */
 const home = (name: string) => `art/home/${name}.webp`;
 export const HOME_ART = {

@@ -1,9 +1,6 @@
 {
  "findLesson": "Lektionen suchen",
- "unfinishedOnly": "Offen",
- "resumeOnly": "Angefangen",
  "noLesson": "Keine passenden Lektionen.",
- "clearFilters": "Filter zurücksetzen",
  "categories": {
   "basics": "Grundlagen",
   "openings": "Eröffnungen",
@@ -14,7 +11,6 @@
   "history": "Geschichte"
  },
  "meta": {
-  "minutes": "{{count}} Min.",
   "steps_one": "{{count}} Schritt",
   "steps_other": "{{count}} Schritte",
   "stepsAbout_one": "{{count}} Schritt · etwa {{minutes}} Min.",
@@ -37,8 +33,6 @@
  "list": {
   "tryAgain": "Noch mal versuchen",
   "loading": "Lektionen werden geladen …",
-  "completed": "{{done}} von {{total}} abgeschlossen.",
-  "followStory": "Lieber der Geschichte folgen",
   "empty": "Keine Lektionen installiert.",
   "groupDone": "{{done}} von {{total}} geschafft",
   "problems_one": "Eine Lektionsdatei konnte nicht geladen werden",
@@ -47,16 +41,13 @@
   "reviewDue_one": "Eine Übung aus einer abgeschlossenen Lektion ist zur Wiederholung fällig.",
   "reviewDue_other": "{{count}} Übungen aus abgeschlossenen Lektionen sind zur Wiederholung fällig.",
   "reviewNow": "Jetzt wiederholen",
-  "videos": "Videos",
-  "videosNote": "Schau dir die Partie an und spiel sie anschließend in der Lektion nach."
+  "topics": "Themen"
  },
  "tile": {
   "completed": "Abgeschlossen",
-  "continue": "Weiter bei Schritt {{step}} von {{total}}",
-  "start": "Start",
   "bestAfter": "Am besten nach „{{lessons}}“",
   "known": "Schon bekannt",
-  "video": "Video"
+  "step": "Schritt {{step}} von {{total}}"
  },
  "view": {
   "allLessons": "Alle Lektionen",
@@ -78,9 +69,7 @@
   "step": "Schritt {{number}}",
   "stepTitled": "Schritt {{number}} · {{title}}",
   "stepNotReached": "Schritt {{number}} (noch nicht erreicht)",
-  "complete": "Abgeschlossen",
   "stepOf": "Schritt {{number}} von {{count}}",
-  "intro": "Einführung",
   "leave": "Lektion verlassen",
   "inThisLesson": "In dieser Lektion"
  },
@@ -152,13 +141,8 @@
  },
  "finished": {
   "closing": "Gut gemacht! Du hast die Lektion „{{title}}“ abgeschlossen.",
-  "kicker": "Lektion abgeschlossen",
   "title": "Gut gemacht!",
   "youFinished": "Du hast <strong>{{title}}</strong> abgeschlossen.",
-  "xpEarned": "Verdiente XP",
-  "firstTry": "Auf Anhieb",
-  "dayStreak": "Tage in Folge",
-  "upNext": "Als Nächstes",
   "next": "Weiter mit „{{title}}“",
   "backToMap": "Zurück zur Karte",
   "backToPath": "Zurück zum Lernpfad",
@@ -166,11 +150,13 @@
   "backToGame": "Zurück zur Partie",
   "practise": "An Aufgaben üben",
   "again": "Noch mal durchgehen",
-  "reviewLater": "In ein bis zwei Tagen erscheinen die Übungen im Training zur Wiederholung. Je sicherer du sie löst, desto länger werden die Abstände.",
+  "reviewLater": "In ein, zwei Tagen kommen die Übungen wieder, damit sie sitzen.",
   "perfect": "Perfekte Lektion!",
   "xp": "XP",
-  "hints": "Tipps",
-  "time": "Zeit"
+  "noHints": "Ohne Tipp",
+  "hintsUsed_one": "{{count}} Tipp",
+  "hintsUsed_other": "{{count}} Tipps",
+  "took": "{{help}}, in {{time}}"
  },
  "intro": {
   "kinds": {
@@ -221,7 +207,7 @@
   "promotion": "Damit kann {{opponent}} einen Bauern umwandeln.",
   "material_one": "Ein paar Züge später hast du einen Bauern weniger.",
   "material_other": "Ein paar Züge später liegst du beim Material {{count}} Punkte zurück.",
-  "missedMate": "Der Zug aus der Lektion erzwingt den Sieg. Mit diesem Zug vergibst du die Gewinnchance.",
+  "missedMate": "Der richtige Zug erzwingt den Sieg. Mit diesem Zug vergibst du die Gewinnchance.",
   "worse": "Laut Stockfish ist dieser Zug um {{pawns}} Bauerneinheiten schlechter als der Zug aus der Lektion."
  },
  "placement": {

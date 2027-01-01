@@ -14,6 +14,44 @@ const card = (slug: string, completed: string | null = null): LessonCard => ({
 
 const chapter = STORY_CHAPTERS[0];
 
+describe('Story lesson focus', () => {
+  async function open(path: string, type = 'reload') {
+    history.replaceState(null, '', path);
+    vi.stubGlobal('performance', { now: performance.now.bind(performance), getEntriesByType: () => [{ type }] });
+    vi.resetModules();
+    return import('./story');
+  }
+
+  afterEach(() => {
+    history.replaceState(null, '', '/');
+    sessionStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  test('refresh keeps the map exit through the lesson and its finish, then exit clears it', async () => {
+    const entry = await open('/story', 'navigate');
+    entry.enterStoryLesson('the-rook');
+    const step = await open('/lessons/the-rook/4');
+    expect(step.storyLessonFocus('the-rook')).toBe(true);
+    const finish = await open('/lessons/the-rook/done');
+    expect(finish.storyLessonFocus('the-rook')).toBe(true);
+    finish.leaveStoryLesson();
+    expect((await open('/lessons/the-rook')).storyLessonFocus('the-rook')).toBe(false);
+  });
+
+  test.each([
+    ['/lessons/the-rook/4', 'navigate'],
+    ['/lessons/the-bishop/4', 'reload'],
+    ['/lessons', 'reload'],
+  ])('ordinary navigation or a different lesson clears focus at %s', async (path, type) => {
+    const entry = await open('/story', 'navigate');
+    entry.enterStoryLesson('the-rook');
+    const ordinary = await open(path, type);
+    expect(ordinary.storyLessonFocus('the-rook')).toBe(false);
+    expect((await open('/lessons/the-rook/4')).storyLessonFocus('the-rook')).toBe(false);
+  });
+});
+
 describe('chapterNodes', () => {
   test('the sequence is lessons in catalog order, then the gauntlet, then the boss', () => {
     const nodes = chapterNodes(chapter, [card('a'), card('b')], {});

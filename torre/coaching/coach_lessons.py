@@ -106,6 +106,18 @@ class Lines:
     def skill(self, skill, field='name'):
         return self.t(f'skills.{skill}.{field}')
 
+    def seek(self, skill, kind):
+        """A rule and a clue for a free piece you walked past, or None. The skill's own idea guards your
+        pieces. These are Rooky's words from a game, which the downloaded voices do not have."""
+        if (skill, kind) != ('hanging-piece', 'missed'):
+            return None
+        nudges = _locale(self.lang, 'play')['coach']['nudge']
+        return {'rule': nudges['general_helper'], 'clue': nudges['free']}
+
+    def rule(self, skill, kind):
+        """What to do next time after a slip of this kind."""
+        return (self.seek(skill, kind) or {}).get('rule') or self.skill(skill, 'idea')
+
     def move_words(self, board, move):
         """A move in recorded words ('knight takes on f5', 'with check'), as commentary.ts moveWords()."""
         words = []
@@ -205,6 +217,25 @@ def moments(game, analysis, scan_rows=()):
         found.append({'ply': ply, 'drop': round(drop, 1), 'skill': skill, 'kind': kind})
     found.sort(key=lambda m: -m['drop'])
     return sorted(found[:MOMENTS], key=lambda m: m['ply'])
+
+
+def slips(game, analysis, scan_rows, lines):
+    """Why each of your slips went wrong, by ply: the tactic it let go or allowed, in Rooky's recorded
+    words. Slips without a known tactic are left out (the page still has their moves and grade)."""
+    color = game.get('user_color')
+    if color not in ('white', 'black'):
+        return []
+    slipped = {m['ply'] for m in analysis.get('moves') or [] if m.get('class') in ('mistake', 'blunder') or m.get('miss')}
+    found = {}
+    for row in scan_rows:
+        ply, skill = row.get('ply'), skills.skill_for_tag(row.get('tag'))
+        # What the move allowed comes first: it is on the board, while a missed chance is not.
+        if skill and ply in slipped and (ply not in found or found[ply]['kind'] == 'missed' and row.get('kind') == 'allowed'):
+            found[ply] = {'ply': ply, 'skill': skill, 'kind': row.get('kind'), 'name': lines.skill(skill),
+                          'title': lines.skill(skill, 'title'), 'line': lines.skill(skill, row.get('kind')),
+                          'idea': lines.skill(skill, 'idea'), 'seek': lines.seek(skill, row.get('kind')),
+                          'lesson': next(iter(skills.teaching_lessons(skill)), None)}
+    return [found[ply] for ply in sorted(found)]
 
 
 # ── Plans ─────────────────────────────────────────────────────────────────────────────────────
@@ -522,14 +553,15 @@ def _render_step(step, plan, lines, cache):
                 'title': lines.text('moveTitle', move=number), 'narration': narration.strip(), 'demo': demo,
                 'marks': [[chess.square_name(played.from_square), chess.square_name(played.to_square)]], 'pose': 'magnify'}
     if kind == 'moment-play':
-        prompt = lines.t('lesson.find', seed)
+        prompt, seek = lines.t('lesson.find', seed), lines.seek(skill, step.get('kind'))
         return {'kind': 'play', 'fen': board.fen(), 'orientation': _side(board), 'prompt': prompt, 'narration': prompt,
-                'title': lines.text('findTitle'), 'hint': lines.skill(skill, 'idea') if skill else None,
+                'title': lines.text('findTitle'), 'hint': seek['clue'] if seek else lines.skill(skill, 'idea') if skill else None,
                 'success': lines.t('lesson.solved', seed), 'line': [better.uci()], 'pose': 'thinking'}
     if kind == 'moment-choose':
         others = [s for s in skills.SKILLS if s != skill and skills.SKILLS[s]['motif_tags']]
         rng = random.Random(seed)
-        options = [{'text': lines.skill(skill, 'option'), 'correct': True, 'why': lines.skill(skill, 'idea')}]
+        why = 'missed' if lines.seek(skill, step.get('kind')) else 'idea'
+        options = [{'text': lines.skill(skill, 'option'), 'correct': True, 'why': lines.skill(skill, why)}]
         options += [{'text': lines.skill(s, 'option'), 'why': lines.skill(s, 'idea')} for s in rng.sample(others, 2)]
         rng.shuffle(options)
         question = lines.t('lesson.whatWentWrong')
@@ -573,7 +605,7 @@ def render(data_dir, slug, lang='en', plan=None):
             cache['_intro_fen'] = board.fen()
             break
     cache['_last_fen'] = cache['_intro_fen']
-    steps, skill_of = [], {}
+    steps, skill_of, slips = [], {}, 0
     for step in plan['steps']:
         try:
             rendered = _render_step(step, plan, lines, cache)
@@ -585,10 +617,13 @@ def render(data_dir, slug, lang='en', plan=None):
         rendered['id'] = step['id']
         steps.append(rendered)
         skill_of[step['id']] = step.get('skill')
+        slips += step['type'].startswith('moment-')
     if not any(s['kind'] != 'explain' for s in steps):
         return None
+    # The game's own record, so a lesson saved under a bot's code is titled with its name.
+    opponent = (cache.get(plan.get('game')) or [{}])[0].get('opponent') or plan.get('opponent')
     if plan['kind'] == 'game':
-        title = lines.text('gameTitle', opponent=plan['opponent']) if plan.get('opponent') else lines.text('gameTitlePlain')
+        title = lines.text('gameTitle', opponent=opponent) if opponent else lines.text('gameTitlePlain')
         found = sorted({lines.skill(s, 'title') for s in skill_of.values() if s})
         summary = lines.text('gameSummary') + (f" ({', '.join(found)})" if found else '')
         orientation = plan.get('color') if plan.get('color') in ('white', 'black') else 'white'
@@ -599,13 +634,14 @@ def render(data_dir, slug, lang='en', plan=None):
         orientation = 'white'
     else:
         title = lines.skill(plan['skill'], 'title')
-        summary = lines.text('sessionSummary')
+        # Without a game of yours yet, there is no slip to show.
+        summary = lines.text('sessionSummary' if slips else 'sessionSummaryNew')
         orientation = 'white'
     raw = {'version': 1, 'title': title, 'summary': summary, 'category': 'tactics', 'level': 'beginner',
            'minutes': max(2, len(steps)), 'orientation': orientation, 'steps': steps}
     lesson = lessons.parse(raw, slug)
     lesson['coach'] = {'kind': plan['kind'], 'skill': plan.get('skill'), 'game': plan.get('game'),
-                       'opponent': plan.get('opponent'), 'day': plan.get('day')}
+                       'opponent': opponent, 'day': plan.get('day')}
     if plan['kind'] == 'placement':
         # Which lesson each check stands for, so passing it can mark that lesson known.
         shown = {s['id'] for s in lesson['steps']}
@@ -652,6 +688,24 @@ def briefing(lines, focus, changes, games_since, session_done, has_games, seed=0
                 out.append(lines.t('briefing.almost'))
         out.append(lines.t('briefing.sessionDone' if session_done else 'briefing.session', seed))
     return [line for line in out if line]
+
+
+def says(lines, focus, changes, has_games, seed=0, played=False):
+    """What Rooky says on the Coach page, in recorded lines: the news about the weakness when there is any, and the
+    idea that helps. The page names the weakness and counts the slips itself, so the lines do not repeat that.
+    `played`: a game of yours from the last seven days is analyzed."""
+    if not has_games or not focus:
+        return [lines.t('briefing.hello', seed), lines.t('briefing.noGames')]
+    top, fresh = focus[0], focus[0].get('fresh') or {}
+    done = next((c for c in reversed(changes) if c['kind'] == 'graduated'), None)
+    if done:
+        return [lines.t('briefing.graduated', skill=lines.skill(done['skill'])), lines.t('briefing.focus', skill=lines.skill(top['skill']))]
+    idea = lines.skill(top['skill'], 'idea')
+    if fresh.get('count', 0) >= 3 and fresh.get('pct') is not None and lines.in_domain('percent', fresh['pct']):
+        close = fresh['pct'] >= top['goal']['pct'] and fresh['count'] >= top['goal']['count'] - 2
+        return [lines.t('briefing.progress', percent=fresh['pct']), lines.t('briefing.almost') if close else idea]
+    clean = played and not top['week']['games_missed'] and skills.SKILLS[top['skill']]['motif_tags']
+    return [lines.t('briefing.cleanWeek'), idea] if clean else [idea]
 
 
 def recap_lines(lines, focus_skill, lesson_slug):

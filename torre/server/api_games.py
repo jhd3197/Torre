@@ -17,6 +17,7 @@ from torre.ai import keys
 from torre.server import appdata
 from torre.analysis import board_view
 from torre.analysis import bot_report
+from torre.analysis import turning_point
 from torre.coaching import coach_home
 from torre.analysis import engine_service
 from torre.analysis import limits
@@ -65,22 +66,43 @@ def _library():
     return jsonio.memo(('library', str(appdata.DATA_DIR)), revision, lambda: _library_snapshot(revision))
 
 
+def _full_game(game):
+    """A game against a bot that counts: no practice, no set-up position, not given up at once."""
+    return (_result(game) and game.get('user_color') in ('white', 'black') and game.get('bot_id')
+            and not game.get('coached') and game['bot_id'] != 'coach-rooky' and not game.get('phase_elo')
+            and (game.get('initialFen') or chess.STARTING_FEN) == chess.STARTING_FEN
+            and game['plies'] and not (game.get('resigned') and game['plies'] < 8))
+
+
 def _bot_form(played):
-    """Recent full games, newest first. Keep practice, custom positions and instant resignations out."""
+    """Recent full games, newest first."""
     form = []
     for game in played:
-        result = _result(game)
-        if (not result or game.get('user_color') not in ('white', 'black') or not game.get('bot_id')
-                or game.get('coached') or game['bot_id'] == 'coach-rooky' or game.get('phase_elo')
-                or (game.get('initialFen') or chess.STARTING_FEN) != chess.STARTING_FEN
-                or not game['plies'] or (game.get('resigned') and game['plies'] < 8)):
+        if not _full_game(game):
             continue
-        elo = game.get('opp_rating')
+        result, elo = _result(game), game.get('opp_rating')
         # A level-only engine loss can suggest practice but gives no rating to match.
         form.append({'result': result, 'elo': elo if type(elo) is int and 250 <= elo <= 3200 else None})
         if len(form) == 3:
             break
     return form
+
+
+def _standouts(records):
+    """The opponent met most, from two games on, and the win against the strongest one. The newest of equals."""
+    met, best = {}, None
+    for game in records:
+        result, name = _result(game), game.get('opponent')
+        if not result or not name or (game.get('type') == 'studio' and not _full_game(game)):
+            continue
+        rival = met.setdefault(game.get('bot_id') or name, {'opponent': name, 'bot_id': game.get('bot_id'),
+                                                            'counts': dict.fromkeys(RESULTS.values(), 0)})
+        rival['counts'][result] += 1
+        elo = game.get('opp_rating')
+        if result == 'win' and type(elo) is int and elo > (best['opp_rating'] if best else 0):
+            best = {k: game.get(k) for k in ('id', 'date', 'opponent', 'bot_id', 'opp_rating')}
+    rival = max(met.values(), key=lambda one: sum(one['counts'].values()), default=None)
+    return {'rival': rival if rival and sum(rival['counts'].values()) > 1 else None, 'best_win': best}
 
 
 def _library_snapshot(revision):
@@ -97,7 +119,7 @@ def _library_snapshot(revision):
         if result:
             counts[result] += 1
             if len(form) < 20:
-                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result', 'type')})
+                form.append({k: game.get(k) for k in ('id', 'date', 'opponent', 'user_result', 'type', 'bot_id')})
         if len(rated) < 2:
             try:
                 rating = int(game.get('user_rating') or 0)
@@ -111,7 +133,7 @@ def _library_snapshot(revision):
                 if not rated or (day and newest and day < newest - 30):
                     rated.append({'id': game.get('id'), 'date': game.get('date'), 'user_rating': rating})
     token = hashlib.sha256(repr(revision).encode()).hexdigest()[:20] if any(revision) else '0'
-    return records, {'counts': counts, 'form': form, 'rated': rated, 'bot_form': _bot_form(played)}, token
+    return records, {'counts': counts, 'form': form, 'rated': rated, 'bot_form': _bot_form(played), **_standouts(records)}, token
 
 
 def _plain(name):
@@ -171,13 +193,24 @@ def games(req):
     else:
         page = records[offset:offset + limit]
         matched = len(records)
-    data = {'games': [{k: g.get(k) for k in SUMMARY_FIELDS} for g in page], 'engine': engine,
-            'total': len(records), 'matched': matched, 'revision': revision}
+    listed = [{k: g.get(k) for k in SUMMARY_FIELDS} for g in page]
+    if params.get('diary'):
+        listed = [{**row, 'diary': _diary(game)} for row, game in zip(listed, page)]
+    data = {'games': listed, 'engine': engine, 'total': len(records), 'matched': matched, 'revision': revision}
     if bot:
         data['counts'] = counts  # the whole record against this bot, whatever the other filters
     elif not offset and not query and result == 'all':
         data['overview'] = overview
     return data
+
+
+def _diary(game):
+    """What the diary shows of one listed game: the last position, how it ended, and what decided it."""
+    analysis = appdata.analysis_record(game['id'])
+    def build():
+        return {**(turning_point.ending(game) or {}), 'accuracy': (analysis or {}).get('accuracy'),
+                'turn': turning_point.find(game, analysis) if analysis else None}
+    return jsonio.memo(('diary', str(appdata.DATA_DIR), game['id']), appdata.stamps('games.jsonl', 'played.jsonl', 'analysis.jsonl'), build)
 
 
 def _game(game_id):
@@ -269,6 +302,14 @@ def _phase_card(detail, game, analysis):
 def insights(req):
     # The dispatcher treats bare None as an unmatched route. An empty library is JSON null.
     return appdata.current_insights(), 200
+
+
+@ROUTES.get('/api/findings')
+def what_games_say(req):
+    """What the saved games say, for the Insights page (findings.py)."""
+    from torre.analysis import findings
+    return jsonio.memo(('findings', str(appdata.DATA_DIR), req.lang), appdata.stamps('games.jsonl', 'played.jsonl', 'analysis.jsonl'),
+                       lambda: findings.build(appdata.DATA_DIR, req.lang))
 
 
 @ROUTES.get('/api/insights/moves')

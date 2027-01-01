@@ -20,7 +20,6 @@
     "yourMove": "Sua vez. Quer uma dica?",
     "threat": "Ameaça?",
     "predict": "O que você jogaria no lugar de {{bot}}?",
-    "assist": "Treine com Rooky · sem estrelas",
     "companion": "Companhia à mesa"
   },
  "suggest": {
@@ -30,9 +29,7 @@
   "win": "Depois da vitória, que tal aumentar um pouco a dificuldade?",
   "draw": "Depois do empate, tente outra partida de dificuldade parecida.",
   "loss": "Tente de novo ou treine com o Rooky para receber dicas e voltar lances.",
-  "try": "Jogar com {{name}}",
-  "coach": "Treinar com o Rooky",
-  "stockfish": "Até o nível 1 pode ser difícil. Quer dicas e a opção de voltar lances?"
+  "coach": "Treinar com o Rooky"
  },
  "rivalry": {
   "mode": "Estilo de jogo",
@@ -133,9 +130,6 @@
    "20": "Força total · nível 20"
   },
   "earlierPosition": "Esta é uma posição anterior. Volte à posição atual para jogar.",
-  "youBadge": "VOCÊ",
-  "youWhite": "Você · Peças brancas",
-  "youBlack": "Você · Peças pretas",
   "botRated": "Rating {{elo}}",
   "botLevel": "Nível {{level}}",
   "whitePieces": "Peças brancas",
@@ -152,8 +146,6 @@
   "keepPlaying": "Continuar jogando",
   "resign": "Abandonar",
   "settings": "Configurações da partida",
-  "settingsOpponent": "Adversário e peças",
-  "settingsStrength": "Força e peças",
   "opponentStrength": "Força do adversário",
   "newGame": "Começar nova partida",
   "engineUnavailable": "Motor indisponível",
@@ -168,6 +160,13 @@
   "leaveNote": "Você ainda não fez nenhum lance, então esta partida não conta."
  },
  "result": {
+  "recap": {
+   "question": "Quer receber seus destaques por e-mail às segundas?",
+   "accept": "Receber resumo",
+   "decline": "Não, obrigado",
+   "saved": "Resumo semanal ativado.",
+   "failed": "Não foi possível confirmar. Confira as configurações de e-mail."
+  },
   "difficulty": {
    "question": "Como foi jogar com este bot?",
    "too_easy": "Muito fácil",
@@ -180,7 +179,7 @@
   "resigned": "Você abandonou",
   "botWon": "{{name}} levou esta",
   "coachWin": "É assim que se faz! A análise mostra seus melhores lances.",
-  "coachDraw": "Meio ponto também é ponto. A análise mostra onde a vitória estava escondida.",
+  "coachDraw": "Na análise, experimente outro lance e veja como a posição muda.",
   "coachResigned": "Abandonar faz parte. A análise mostra onde a partida escapou.",
   "coachLoss": "Essa foi dura. A análise mostra o momento em que o jogo virou.",
   "close": "Fechar resultado",
@@ -194,6 +193,13 @@
   "anotherOpponent": "Outro adversário",
   "eventKept": "{{name}} fica com você depois do evento {{title}}: {{count}} de {{need}} para o brasão.",
   "eventCrest": "Você ganhou o brasão do evento {{title}}!",
+  "moveGrade": "Lance {{move}} · {{grade}}",
+  "star": {
+   "last": "{{moves}} lances",
+   "quick": "Final rápido",
+   "avoid": "Não perder",
+   "win": "Vencer"
+  },
   "goals": {
    "last": "Aguente {{moves}} lances ou não perca",
    "avoid": "Não perca",
@@ -205,30 +211,14 @@
   "finished": "Último resultado",
   "playing": "Retomar partida",
   "replace": "Uma nova partida substitui a que ficou inacabada neste aparelho.",
-  "untimed": "Sem relógio",
   "label": "Escolha um bot de xadrez",
-  "title": "Bots",
-  "rosterCount": "{{total}} bots · {{shown}} na lista · {{stars}} estrelas ganhas",
-  "backToGame": "Voltar à partida",
   "surprise": "Me surpreenda",
   "trainBot": "Treinar um bot",
-  "categoriesLabel": "Categorias de bots",
-  "allCategories": "Todos",
-  "strengthLabel": "Força do bot",
-  "bands": {
-   "any": "Qualquer rating",
-   "below": "Abaixo de mim",
-   "near": "No meu nível",
-   "above": "Acima de mim"
-  },
-  "search": "Buscar bots",
   "engineLevel": "motor · nível {{level}}",
-  "kindPreview": "{{kind}} · prévia",
   "kindDesignPreview": "{{kind}} · prévia de design",
   "bestStars": "Recorde: {{count}} de 3 estrelas",
   "trainNewBot": "Treinar um novo bot",
   "trainNewBotDetail": "Com uma parte das suas próprias partidas",
-  "noMatch": "Nenhum bot encontrado. Limpe a busca ou amplie a faixa de rating.",
   "setupLabel": "Configurações do bot e da partida",
   "close": "Fechar",
   "trainingIntro": "Com uma parte das suas próprias partidas.",
@@ -237,47 +227,23 @@
   "trainingNote": "O treino de bots pessoais faz parte deste design. Ainda não há um motor de treino conectado.",
   "trainingNotConnected": "Treino indisponível",
   "playStockfishInstead": "Jogar contra o Stockfish",
-  "yourBest": "Seu recorde",
-  "stockfishInstalled": "Stockfish 18 · instalado neste computador",
-  "stockfishUnavailable": "Stockfish indisponível",
   "styles": {
-   "aggression": "Agressividade",
+   "aggression": "Ataque",
    "accuracy": "Precisão",
    "endgame": "Final"
   },
-  "notes": {
-   "engine": "Força ajustável · sem rating próprio",
-   "character": "Stockfish jogando com rating {{elo}}",
-   "characterSlips": "Nível {{elo}}. Bots iniciantes procuram lances simples e podem deixar passar ameaças.",
-   "preview": "Estilo e rating ilustrativos · ainda sem treino"
-  },
-  "gameSetup": "Opções da partida",
   "engineStrength": "Força do motor",
   "level": "Nível {{level}}",
-  "timeControl": "Ritmo de jogo",
-  "timedNotConnected": "Partidas com relógio ainda não estão disponíveis",
-  "opening": "Abertura",
-  "openings": {
-   "none": "Sem livro",
-   "repertoire": "Repertório",
-   "drill": "Treinar uma linha"
-  },
-  "openingNotConnected": "A escolha da abertura ainda não está disponível",
   "playAs": "Jogar de",
   "sides": {
    "White": "Brancas",
    "Black": "Pretas",
    "Random": "Sorteio"
   },
-  "coachCommentary": "Comentários do treinador",
-  "notConnected": "Indisponível",
-  "ladder": "Conta para a classificação",
-  "unrated": "Sem rating",
   "installStockfish": "Instale o Stockfish para começar uma partida.",
   "designPreview": "Este bot é só uma prévia. Escolha um personagem ou o Stockfish 18 para jogar.",
   "start": "Começar partida",
   "previewOnly": "Só prévia",
-  "startSummary": "∞ · sem livro · {{side}}",
   "chooseStockfish": "Escolher o Stockfish 18",
   "coachOnNote": "O Rooky dá dicas, avisa antes de um erro e deixa você voltar lances. Partidas de treino não dão estrelas.",
   "strengthByPhase": "Força",
@@ -288,16 +254,27 @@
    "middlegame": "Meio-jogo",
    "endgame": "Final"
   },
-  "perPhaseNote": "O bot joga cada fase com o rating que você definir e nunca muda isso por conta própria."
+  "perPhaseNote": "O bot joga cada fase com o rating que você definir e nunca muda isso por conta própria.",
+  "strengths": "Pontos fortes",
+  "everyone": "Todos",
+  "showAll": "Ver todos",
+  "showFewer": "Ver menos",
+  "help": {
+    "label": "A ajuda do Rooky",
+    "alone": "Por minha conta",
+    "aloneNote": "Vencer dá 3 estrelas",
+    "rooky": "Com o Rooky",
+    "rookyNote": "Dicas e voltar lances",
+    "noStars": "Vencer com a ajuda do Rooky não dá estrelas."
+  }
  },
  "legend": {
   "kind_one": "lenda · {{games}} partida",
   "kind_other": "lenda · {{games}} partidas",
-  "desc": "Abre com os lances que {{name}} jogou de verdade, tirados das próprias partidas na proporção em que apareciam. Quando o jogo sai das posições dessas partidas, o Stockfish continua com o rating do auge: {{elo}}.",
-  "descUnrated": "Abre com os lances que {{name}} jogou de verdade, tirados das próprias partidas na proporção em que apareciam. Quando o jogo sai das posições dessas partidas, o Stockfish continua com {{elo}}, já que naquela época não existia rating.",
+  "desc": "Abre como {{name}}, com lances das próprias partidas. Depois o Stockfish continua com {{elo}}, o rating do auge.",
+  "descUnrated": "Abre como {{name}}, com lances das próprias partidas. Depois o Stockfish continua com {{elo}}. Naquela época não havia rating.",
   "peak": "auge {{elo}}",
   "preRating": "antes do rating",
-  "note": "Os primeiros 20 lances de cada partida formam o livro. Depois dele, o Stockfish joga com {{elo}}.",
   "wins": "Vitórias",
   "draws": "Empates",
   "losses": "Derrotas",
@@ -339,7 +316,7 @@
   "hint": "Dica",
   "whichPiece": "Qual peça?",
   "showMove": "Mostrar o lance",
-  "threatButton_helper": "O que {{bot}} ameaça?",
+  "threatButton_helper": "Alguma ameaça?",
   "threatButton": "O que você está ameaçando?",
   "hideThreat": "Esconder a ameaça",
   "takeBack": "Voltar lance",
@@ -391,8 +368,6 @@
   "phase": "Fase",
   "you": "Você",
   "setTo": "Rating do bot",
-  "rating": "Você jogou como ~{{you}}, e {{name}} como ~{{bot}}.",
-  "ratingNote": "Uma estimativa só desta partida, arredondada de 50 em 50.",
   "accuracyTip": "{{percent}}% de precisão",
   "tooFew": "Poucos lances para avaliar",
   "slipCount": {
@@ -420,6 +395,8 @@
  "drawRule": {
   "stalemate": "Afogamento: quem tinha a vez não tinha nenhum lance legal e não estava em xeque. É empate, não vitória.",
   "insufficientMaterial": "Material insuficiente: nenhum dos lados tem peças para dar xeque-mate.",
+  "repetitionClaim": "Com {{move}}, a posição se repetiria pela terceira vez. O Torre pede o empate automaticamente.",
+  "fiftyClaim": "Com {{move}}, cada lado chegaria a 50 lances sem capturas nem movimento de peão. O Torre pede o empate automaticamente.",
   "threefoldRepetition": "A mesma posição apareceu três vezes, então a partida terminou empatada.",
   "fivefoldRepetition": "A mesma posição apareceu cinco vezes, então a partida terminou empatada.",
   "fiftyMoves": "Foram cinquenta lances de cada lado sem captura e sem mover peão, então a partida terminou empatada.",
@@ -435,27 +412,12 @@
    "spoken": "{{d}} dias, {{h}} horas, {{m}} minutos"
   },
   "groups": {
-   "season": "Eventos de temporada",
    "country": "Países",
-   "theme": "Coleções",
-   "core": "Sempre aqui"
+   "theme": "Coleções"
   },
   "home": {
    "search": "Buscar bots",
-   "results_one": "{{count}} resultado para “{{query}}”",
-   "results_other": "{{count}} resultados para “{{query}}”",
-   "clear": "Limpar busca",
    "noResults": "Ninguém com esse nome por aqui ainda.",
-   "matches": "Bons adversários para você",
-   "exact": "Exatamente no seu nível",
-   "above": "{{count}} acima de você",
-   "below": "{{count}} abaixo de você",
-   "world": "Pelo mundo",
-   "neighbour": "{{name}} veio da Venezuela",
-   "homeCrowd": "A turma da casa",
-   "themes": "Coleções",
-   "core": "Sempre aqui",
-   "tileCount": "{{count}} bots · {{won}} vencidos",
    "tileEmpty": {
     "legends": "Enfrente os grandes com as partidas deles",
     "engines": "Do Random Mover ao Stockfish",
@@ -463,78 +425,34 @@
    },
    "more_one": "Mostrar mais {{count}}",
    "more_other": "Mostrar mais {{count}}",
-   "moreCountries": "Entre em torre.sh para jogar em mais países"
+   "moreCountries": "Entre em torre.sh para jogar em mais países",
+   "atLevel_one": "{{count}} do seu nível",
+   "atLevel_other": "{{count}} do seu nível"
   },
   "events": {
-   "live": "No ar",
-   "ended": "Encerrado",
-   "inDays_one": "Em {{count}} dia",
-   "inDays_other": "Em {{count}} dias",
-   "characters_one": "{{count}} personagem",
-   "characters_other": "{{count}} personagens",
-   "keptOf": "Você ficou com {{count}} de {{total}}",
-   "liveKicker": "Evento de temporada · no ar agora",
-   "soonKicker": "Evento de temporada · em breve",
-   "endedKicker": "Evento de temporada · encerrado",
-   "blurbLive": "{{count}} personagens fantasiados, só até {{date}}. Vença {{need}} deles para ganhar o brasão.",
    "blurbSoon": "{{count}} personagens fantasiados, chegando em {{date}}.",
    "blurbEnded": "{{count}} personagens fantasiados. Os que você venceu ficam com você o ano todo.",
    "leavesIn": "Termina em",
    "arrivesIn": "Começa em",
-   "progress": "{{count}} de {{need}} vencidos para o brasão · {{total}} para jogar",
-   "lockedUntil": "{{count}} personagens · bloqueados até o evento começar",
-   "youKept": "Você ficou com {{count}} de {{total}}",
    "returnsNote_one": "De volta em {{when}}. Você venceu {{count}} bot e pode jogar contra ele o ano todo.",
    "returnsNote_other": "De volta em {{when}}. Você venceu {{count}} bots e pode jogar contra eles o ano todo.",
-   "play": "Jogar o evento",
-   "preview": "Dar uma olhada",
-   "seeAll": "Ver todos ({{count}})",
-   "liveMeta": "No ar · {{count}}/{{total}}",
-   "endedMeta": "Encerrado · {{count}} com você",
-   "arrivesMonth": "Chega em {{when}}"
+   "arrivesMonth": "Chega em {{when}}",
+   "forCrest": "para o brasão"
   },
   "collection": {
-   "navLabel": "Coleções",
    "allBots": "Todos os bots",
-   "pickerLabel": "Escolha uma coleção",
-   "pickerSearch": "Buscar uma coleção ou um país",
-   "sortLabel": "Ordem",
-   "sort": {
-    "easy": "Mais fáceis primeiro",
-    "near": "Sugestões",
-    "hard": "Mais difíceis primeiro"
-   },
-   "hideBeaten": "Ocultar vencidos",
-   "count": "Mostrando {{shown}} de {{total}}",
-   "allBeaten": "Você já venceu todo mundo aqui. Desative “Ocultar vencidos” para jogar contra eles de novo.",
-   "beatenMeta": "{{count}} / {{total}} vencidos",
    "beatenOf": "{{count}} de {{total}} vencidos",
-   "venezuelan": "Da Venezuela",
-   "kicker": {
-    "country": "Coleção de país",
-    "theme": "Coleção",
-    "core": "Sempre disponível"
-   },
    "blurb": {
-    "country": "{{title}} em {{count}} personagens.",
-    "theme": "{{count}} personagens do mesmo ramo.",
     "always": "A turma de sempre, da sua primeira partida à mais difícil. Eles nunca saem daqui.",
     "legends": "Os grandes nomes do xadrez, com as aberturas que jogavam nas próprias partidas.",
     "engines": "Puro cálculo, do Random Mover ao Stockfish.",
     "yours": "Bots treinados com suas próprias partidas."
    },
-   "neighbourNote": "{{name}} cresceu na Venezuela e hoje mora aqui: {{title}}.",
-   "from": "De {{from}}",
-   "neighbourMoved": "{{name}} saiu de {{from}}, na Venezuela, e está fazendo sucesso em {{to}}.",
    "movedFrom": "De {{from}}",
    "movedTo": "hoje em {{to}}",
    "move": "de {{from}} para {{to}}"
   },
   "panel": {
-   "plays": "Perfil",
-   "yourLevel": "Seu nível",
-   "vsYou": "{{diff}} vs. você",
-   "wearing": "Com fantasia do evento {{title}}",
    "more": "Mais opções",
    "playedBy": "{{name}} com fantasia"
   },
@@ -552,14 +470,13 @@
   "done": "Pronto",
   "review": "Analisar",
   "new": "Nova",
+  "leave": "Sair",
   "takeBack": "Desfazer",
   "home": "Início",
   "pickBot": "Escolha um bot",
-  "you": "Você · {{rating}}",
   "search": "Buscar bots",
   "collections": "Coleções",
   "all": "Todos",
-  "event": "Evento",
   "left": "Restam {{days}}d {{hours}}h",
   "eventGoal_one": "Vença {{count}} deles para ganhar o brasão.",
   "eventGoal_other": "Vença {{count}} deles para ganhar o brasão.",
@@ -570,12 +487,45 @@
    "easy": "Mais fáceis"
   },
   "beaten": "Vencido",
-  "diff": {
-   "easy": "Fácil",
-   "fair": "Parelho",
-   "hard": "Difícil",
-   "boss": "Chefe"
-  }
+  "hints": "Pratique com dicas",
+  "group": {
+   "fair": "Seu nível",
+   "hard": "Mais difíceis",
+   "easy": "Mais fáceis",
+   "boss": "Chefes"
+  },
+  "next": {
+   "start": "Um aquecimento leve",
+   "story": "Pelo seu nível na História",
+   "rating": "Perto do seu rating",
+   "win": "Um passinho acima",
+   "draw": "Um jogo parelho",
+   "loss": "Um novo começo"
+  },
+  "basics": "Já conhece as regras básicas?"
+ },
+ "over": {
+  "back": "Voltar aos adversários",
+  "opponents": "Adversários",
+  "afterMoves_one": "Depois de {{count}} lance",
+  "afterMoves_other": "Depois de {{count}} lances",
+  "mate": "Xeque-mate com {{move}}",
+  "whyDraw": "Por que é empate",
+  "again": "Tente de novo",
+  "try": "Tentar",
+  "fromGame": "Lance {{move}} desta partida",
+  "details": "Mais sobre esta partida",
+  "played": "Como você jogou",
+  "playedLike": "Nível",
+  "wholeList": "Ver a lista inteira",
+  "award": "Nova conquista: {{title}}",
+  "moreAwards_one": "E mais {{count}}",
+  "moreAwards_other": "E mais {{count}}",
+  "reviewPays_one": "{{count}} ponto pelos lances decisivos",
+  "reviewPays_other": "{{count}} pontos pelos lances decisivos",
+  "reviewed_one": "Analisada, {{count}} ponto ganho",
+  "reviewed_other": "Analisada, {{count}} pontos ganhos",
+  "reviewClimbs": "Com a análise você chega ao {{place}}º lugar"
  },
  "chess960": "Xadrez960"
 }

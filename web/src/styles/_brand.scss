@@ -67,18 +67,6 @@
 }
 
 /* Portraits */
-.bot-hello {
-  font-style: italic;
-  opacity: 0.9;
-}
-.bot-best {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: $fs-sm;
-  margin-top: 10px;
-  opacity: 0.9;
-}
 .player-avatar.portrait {
   width: 40px;
   height: 40px;
@@ -96,41 +84,6 @@
 }
 
 /* Play: opponent and actions */
-.opponent-card {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--line);
-  background: $neutral-50;
-}
-.opponent-card img {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: $sand-100;
-  object-fit: cover;
-  object-position: 50% 100%;
-  flex: none;
-}
-.opponent-card strong {
-  display: block;
-  font-size: $fs-base;
-  font-weight: 800;
-}
-.opponent-card small {
-  display: block;
-  font: #{$fs-xs} $font-mono;
-  color: $sage-600;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-.opponent-card p {
-  margin: 6px 0 0;
-  font-size: $fs-sm;
-  font-style: italic;
-  color: $sage-700;
-}
 .play-actions {
   display: flex;
   flex-wrap: wrap;
@@ -140,150 +93,6 @@
 }
 .play-actions .button {
   flex: 1;
-}
-
-/* Result dialog */
-#result-dialog {
-  max-width: 440px;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 20px;
-}
-.result-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 26px 28px 24px;
-  background: radial-gradient(circle at 50% 0, $sage-100 0, var(--cream) 62%);
-}
-.result-card[data-story-boss] {
-  color: $pine-deep;
-  background: $lesson-field;
-  .result-goals { color: $lesson-faint; }
-  .result-goals li.earned svg { color: $rail-ring; }
-  .result-quote { background: $neutral-50; border: 1px solid $line; }
-  .result-best {
-    color: $lesson-hint-ink !important;
-    background: $lesson-hint-bg;
-    border-radius: 14px;
-    padding: 5px 12px;
-  }
-  .button.result-story {
-    color: $pine-deep;
-    background: $sunlight;
-    border-color: $rail-ring;
-    @include press(3px, $rail-ring);
-    &:hover { background: $lesson-quiz-bg; }
-  }
-}
-.bot-difficulty {
-  width: 100%;
-  margin: 0 0 12px;
-  color: $forest;
-  font: 800 #{$fs-base}/1.25 $font-sans;
-
-  [role="group"] {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    margin-top: 6px;
-  }
-  button {
-    padding: 5px 3px;
-    min-height: 40px;
-    color: inherit;
-    background: $white;
-    border: 1.5px solid $lobby-line;
-    border-radius: 12px;
-    font: inherit;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-    &:hover, &:focus-visible { border-color: $forest; background: $lobby-pill; }
-  }
-}
-.result-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-}
-.result-card .mascot {
-  margin-bottom: 2px;
-}
-.result-card h2 {
-  margin: 4px 0 12px;
-  font: 850 #{$fs-4xl} $font-sans;
-  letter-spacing: -0.6px;
-}
-.result-goals {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 4px;
-  display: grid;
-  gap: 5px;
-  font-size: $fs-md;
-  color: $sage-500;
-}
-.result-goals li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-}
-.result-goals li svg {
-  flex: none;
-  color: $sand-300;
-}
-.result-goals li.earned {
-  color: var(--ink);
-  font-weight: 650;
-}
-.result-goals li.earned svg {
-  color: var(--brand-gold);
-}
-.result-best {
-  margin: 10px 0 0 !important;
-  font-weight: 800;
-  color: $gold-500 !important;
-  font-size: $fs-md !important;
-}
-.result-quote {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  text-align: left;
-  margin: 14px 0 0 !important;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba($white, 0.53);
-  color: var(--ink) !important;
-  font-size: $fs-md !important;
-}
-.result-quote img {
-  border-radius: 50%;
-  background: $sand-100;
-  object-fit: cover;
-  object-position: 50% 100%;
-  flex: none;
-}
-.result-quote small {
-  display: block;
-  font-size: $fs-xs;
-  color: $sage-600;
-  margin-top: 2px;
-}
-.result-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 18px;
-  width: 100%;
-}
-.result-actions .button {
-  flex: 1 1 auto;
 }
 
 /* Mascot in pages */
@@ -352,285 +161,12 @@
   gap: 5px;
 }
 
-/* Awards */
-.awards {
-  padding-bottom: 60px;
-}
-.awards-hero {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 22px 26px;
-  border-radius: 20px;
-  background: linear-gradient(120deg, $sage-100, var(--cream) 60%);
-  border: 1px solid var(--line);
-  margin-bottom: 28px;
-}
-.awards-hero h2 {
-  margin: 0 0 6px;
-  font: 850 #{$fs-4xl} $font-sans;
-  letter-spacing: -0.6px;
-}
-.awards-hero p {
-  margin: 0 0 12px;
-  color: $sage-700;
-  max-width: 560px;
-}
-.awards-tally {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.awards-tally span {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: $fs-sm;
-  font-weight: 700;
-  background: $white;
-  border: 1px solid var(--line);
-}
-.awards-tally b {
-  font-size: $fs-md;
-}
-.tally-gold b {
-  color: $gold-500;
-}
-.tally-silver b {
-  color: $slate-500;
-}
-.tally-bronze b {
-  color: $orange-600;
-}
-.awards-group {
-  margin-bottom: 30px;
-}
-.awards-group h3 {
-  margin: 0 0 12px;
-  font: 800 #{$fs-xl} $font-sans;
-}
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 12px;
-}
-.award-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 16px 12px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: $neutral-50;
-  text-align: center;
-  transition:
-    transform 0.18s,
-    box-shadow 0.18s;
-}
-.award-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba($forest, 0.08);
-}
-.award-card[aria-pressed="true"] {
-  border-color: var(--green);
-  box-shadow: 0 0 0 2px rgba($brand-green, 0.2);
-}
-.award-art {
-  width: 96px;
-  height: 96px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 4px;
-}
-.award-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba($black, 0.13));
-}
-.award-card.tier-locked .award-art img {
-  filter: grayscale(1) opacity(0.35);
-}
-.award-card strong {
-  font-size: $fs-md;
-  font-weight: 800;
-}
-.award-tier {
-  font: #{$fs-xs} $font-mono;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: $sage-100;
-  color: $sage-600;
-}
-.tier-unlocked .award-tier {
-  background: $sage-100;
-  color: $brand-green;
-}
-.tier-bronze .award-tier {
-  background: $sand-200;
-  color: $orange-700;
-}
-.tier-silver .award-tier {
-  background: $neutral-100;
-  color: $slate-700;
-}
-.tier-gold .award-tier {
-  background: $wheat-100;
-  color: $gold-600;
-}
-.award-progress {
-  width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: $sage-100;
-  overflow: hidden;
-  margin-top: 6px;
-}
-.award-progress i {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--brand-gold);
-}
-.tier-locked .award-progress i {
-  background: $sage-400;
-}
-.award-card small {
-  font-size: $fs-xs;
-  color: $sage-600;
-}
-.award-detail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-  margin-top: 14px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: $neutral-50;
-  border: 1px solid var(--line);
-}
-.award-detail h4 {
-  margin: 0;
-  font: 800 #{$fs-xl} $font-sans;
-}
-.award-detail p {
-  margin: 4px 0 0;
-  color: $sage-700;
-  font-size: $fs-md;
-}
-.award-steps {
-  list-style: none;
-  display: flex;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-}
-.award-steps li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: $fs-xs;
-  color: $sage-500;
-  width: 82px;
-  text-align: center;
-}
-.award-steps img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  filter: grayscale(1) opacity(0.35);
-}
-.award-steps li.done img {
-  filter: drop-shadow(0 4px 8px rgba($black, 0.13));
-}
-.award-steps li.done {
-  color: var(--ink);
-  font-weight: 700;
-}
-.award-steps small {
-  font-weight: 400;
-  color: $sage-500;
-}
-.result-awards {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-  margin-top: 14px;
-}
-.result-award {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: $white;
-  border: 1px solid var(--line);
-  text-align: left;
-  animation: star-pop 0.5s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.result-award strong {
-  display: block;
-  font-size: $fs-md;
-}
-.result-award small {
-  color: $sage-600;
-  font-size: $fs-xs;
-}
-.result-award.tier-gold {
-  border-color: $gold-300;
-  background: $sage-50;
-}
-@include down(md) {
-  .awards {
-    padding: 18px 16px 40px;
-  }
-  .awards-hero {
-    flex-direction: column;
-    text-align: center;
-  }
-  .awards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  }
-}
-.award-card {
-  position: relative;
-}
-.award-lock {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  opacity: 0.85;
-}
-
 /* Topic art */
-#page-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 .page-art {
   width: 40px;
   height: 40px;
   object-fit: contain;
   filter: drop-shadow(0 3px 5px rgba($black, 0.13));
-}
-/* A page about one item reads "Section / Item"; the section is the link back. */
-.page-crumb {
-  color: $sage-500;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.page-crumb:hover {
-  color: var(--green);
-}
-.page-crumb-sep {
-  color: $sage-300;
-  font-weight: 400;
 }
 .dialog-heading h2 {
   display: flex;
@@ -730,15 +266,6 @@
   height: 26px;
   object-fit: contain;
 }
-.result-figure {
-  object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba($black, 0.2));
-  animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.result-figure.winner {
-  filter: drop-shadow(0 0 18px rgba($gold-300, 0.6)) drop-shadow(0 8px 14px rgba($black, 0.2));
-}
-
 /* Board colours */
 :root[data-board-theme="stone"] {
   --light-square: #{$board-stone-light};
@@ -949,11 +476,6 @@
 .icon-text img {
   object-fit: contain;
 }
-.playback button.autoplay img {
-  display: block;
-  margin: auto;
-  object-fit: contain;
-}
 .bots-empty {
   display: flex;
   align-items: center;
@@ -966,27 +488,6 @@
 }
 .with-mascot .mascot {
   flex: none;
-}
-.result-awards-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 !important;
-  font-weight: 800;
-  color: var(--ink) !important;
-  font-size: $fs-md !important;
-}
-.result-award {
-  position: relative;
-}
-.result-award-unlocked {
-  position: absolute;
-  left: 44px;
-  top: 6px;
-}
-#show-help img {
-  display: block;
-  object-fit: contain;
 }
 
 /* Opening illustrations */
@@ -1022,23 +523,6 @@
   .move-verdict .verdict-coach {
     animation: none;
   }
-}
-/* The coach's word on the result: proud, relieved or consoling. */
-.result-coach {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 12px auto 0 !important;
-  max-width: 340px;
-  text-align: left;
-  font-size: $fs-sm !important;
-  color: $sage-700;
-}
-.result-coach .mascot {
-  flex: none;
-}
-#page-title > span {
-  color: inherit;
 }
 
 /* Voice packs: one row per language pack (Settings and the welcome screen). */
@@ -1111,7 +595,7 @@
   color: $sage-600;
 }
 
-/* The first-run welcome: language and voice, over whatever page opened first. */
+/* The first visit (Welcome.tsx): language, voice and one question, over whatever page opened first. */
 .welcome {
   position: fixed;
   inset: 0;
@@ -1119,106 +603,99 @@
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 24px 16px;
-  background: color-mix(in srgb, var(--paper, $neutral-50) 94%, transparent);
-  backdrop-filter: blur(6px);
+  padding: 24px 18px;
+  background: $paper;
 }
 .welcome-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(520px, 100%);
-  padding: 28px 30px 24px;
-  border-radius: 24px;
-  background: $neutral-50;
-  border: 1px solid var(--line);
-  box-shadow: 0 24px 60px -30px rgba($moss-900, 0.5);
+  width: min(560px, 100%);
+  color: $ink;
   text-align: center;
-}
-.welcome-card h1 {
-  margin: 6px 0 6px;
-  font: 800 #{$fs-4xl}/ 1.15 $font-sans;
-  letter-spacing: -1px;
-  color: $moss-900;
+
+  h1 {
+    margin: 8px 0 4px;
+    font: 900 #{$fs-5xl}/1.1 $font-sans;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    align-self: flex-start;
+    margin: 24px 0 9px;
+    font: 850 #{$fs-lg}/1.3 $font-sans;
+  }
+  .voice-packs {
+    width: 100%;
+  }
 }
 .welcome-lead {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: $fs-md;
-  line-height: 1.6;
-  color: $sage-700;
-}
-.welcome-card h2 {
-  align-self: flex-start;
-  margin: 18px 0 8px;
-  font: 700 #{$fs-xs} $font-mono;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: $moss-600;
+  line-height: 1.5;
+  color: $muted;
+  text-wrap: balance;
 }
 .welcome-languages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 9px;
   width: 100%;
+
   @include down(sm) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.welcome-voices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .welcome-language {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 16px 2px 14px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: $neutral-50;
+  min-height: 52px;
+  padding: 14px 4px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: $white;
+  color: $ink;
   font: 800 #{$fs-md} $font-sans;
-  color: $sage-900;
-  transition:
-    transform 0.12s,
-    border-color 0.12s;
-}
-@media (max-width: 360px) {
-  .welcome-language {
-    font-size: $fs-sm;
+  @include press(4px, $line);
+  @include focus-ring;
+
+  .flag-icon {
+    border-radius: 4px;
   }
-}
-.welcome-language:hover {
-  transform: translateY(-2px);
-}
-.welcome-language .flag-icon {
-  border-radius: 4px;
-  box-shadow: 0 3px 8px -3px rgba($black, 0.27);
-}
-.welcome-language.chosen {
-  border-color: var(--green);
-  background: $sage-50;
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-.welcome-voices {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  &.chosen {
+    background: $table-cream;
+    @include press(4px, $rail-ring);
+  }
 }
 .welcome-note {
   align-self: stretch;
   margin: 0 0 10px;
   font-size: $fs-sm;
-  line-height: 1.55;
-  color: $sage-600;
+  line-height: 1.5;
+  color: $muted;
   text-align: left;
 }
-.welcome-card .voice-packs {
+.welcome-starts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 18px;
   width: 100%;
-}
-.welcome-start {
-  width: 100%;
-  margin-top: 20px;
-  padding: 15px 18px;
-  font-size: $fs-base;
-}
-.welcome-skip {
-  margin-top: 10px;
-  font-size: $fs-sm;
+  padding-bottom: 12px;
+
+  /* Small enough to stand beside each other on a computer. */
+  @include up(md) {
+    .start-button {
+      --u: 0.9px;
+    }
+  }
 }
 
 /* Flags beside language names (Flag.tsx). */

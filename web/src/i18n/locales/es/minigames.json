@@ -1,0 +1,104 @@
+{
+  "title": "Minijuegos",
+  "mix": "Jugar la mezcla",
+  "today": "Hoy",
+  "todayTip": "Una mezcla igual para todos, nueva cada día.",
+  "list": "Todos los juegos",
+  "level": "Nivel {{level}}",
+  "levelStars_one": "Nivel {{level}}, {{count}} estrella",
+  "levelStars_other": "Nivel {{level}}, {{count}} estrellas",
+  "board": {
+    "star": "Estrella en {{square}}",
+    "flag": "Bandera en {{square}}",
+    "blocked": "Bloqueada, {{square}}"
+  },
+  "run": {
+    "leave": "Parar",
+    "lives_one": "Queda {{count}} vida",
+    "lives_other": "Quedan {{count}} vidas",
+    "solved_one": "{{count}} tablero resuelto",
+    "solved_other": "{{count}} tableros resueltos",
+    "time": "Tiempo",
+    "right": "Bien.",
+    "wrong": "Esa no.",
+    "next": "Siguiente tablero",
+    "faster": "¡Más rápido!",
+    "board": "Tablero {{number}}: {{pieces}}"
+  },
+  "end": {
+    "again": "Otra vez",
+    "done": "Todos los juegos",
+    "newBest": "Tu mejor marca",
+    "best": "Récord {{count}}",
+    "misses": "Aquí caíste",
+    "practise": "Practicar {{game}}",
+    "passed": "Nivel {{level}} listo",
+    "missed": "Nivel {{level}}, casi",
+    "failed": "Esta ronda no se guardó.",
+    "retry": "Intentar de nuevo"
+  },
+  "xp": {
+    "earned": "+{{xp}} XP",
+    "done": "{{xp}}/{{xp}} XP",
+    "none": "Con 5 tableros hay XP",
+    "tip": "Una ronda da {{xp}} XP, {{count}} veces al día.",
+    "full": "Ya tienes los {{xp}} XP de hoy. Sigue por gusto.",
+    "week": "Cada XP es un punto en la lista de esta semana.",
+    "paid": "{{count}} de {{limit}} rondas con XP hoy."
+  },
+  "games": {
+    "rook-race": {
+      "name": "Carrera de torre",
+      "how": "Lleva la torre a la bandera con las mínimas jugadas.",
+      "ask": "La torre a la bandera en {{left}}"
+    },
+    "knight-hops": {
+      "name": "Saltos de caballo",
+      "how": "Salta hasta la bandera con los mínimos saltos.",
+      "ask": "El caballo a la bandera en {{left}}"
+    },
+    "capture-chain": {
+      "name": "Comer en cadena",
+      "how": "Cada jugada tiene que comer una pieza. No dejes ninguna.",
+      "ask": "Cómetelas todas, una por jugada"
+    },
+    "way-out": {
+      "name": "La salida",
+      "how": "Tu rey está en jaque. Solo una jugada lo salva.",
+      "ask": "Salva a tu rey"
+    },
+    "free-piece": {
+      "name": "Pieza gratis",
+      "how": "Toca la única pieza negra que puedes comer sin perder nada.",
+      "ask": "¿Cuál te llevas gratis?"
+    },
+    "pawn-run": {
+      "name": "Peones a correr",
+      "how": "Lleva un peón hasta arriba antes de que el rey se los coma.",
+      "ask": "Corona un peón"
+    },
+    "find-square": {
+      "name": "Busca la casilla",
+      "how": "Toca la casilla que te digo. Las letras del borde pronto desaparecen.",
+      "ask": "Toca {{square}}"
+    }
+  },
+  "men": {
+    "white": {
+      "king": "Rey blanco",
+      "queen": "Dama blanca",
+      "rook": "Torre blanca",
+      "bishop": "Alfil blanco",
+      "knight": "Caballo blanco",
+      "pawn": "Peón blanco"
+    },
+    "black": {
+      "king": "Rey negro",
+      "queen": "Dama negra",
+      "rook": "Torre negra",
+      "bishop": "Alfil negro",
+      "knight": "Caballo negro",
+      "pawn": "Peón negro"
+    }
+  }
+}

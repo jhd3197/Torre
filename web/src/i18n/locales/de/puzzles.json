@@ -1,14 +1,10 @@
 {
- "personalFresh": "{{total}} neu · {{missed}} verpasst",
  "reviewKeys": "Mit den Pfeiltasten links und rechts kannst du die Variante nachspielen",
  "page": {
   "label": "Aufgaben"
  },
  "groups": {
-  "yours": "Deine Partien",
-  "checkmates": "Mattbilder",
-  "tactics": "Taktik",
-  "endgames": "Endspiele"
+  "yours": "Deine Partien"
  },
  "titles": {
   "mixed": "Gewertete Aufgaben",
@@ -58,71 +54,20 @@
   "tryAgain": "Noch mal versuchen",
   "loading": "Aufgaben werden geladen …",
   "notInstalled": "Es sind keine Aufgaben installiert. Führe <code>python import_puzzles.py</code> aus, um sie aus der Lichess-Datenbank zu erstellen.",
-  "ratingLabel": "Aufgabenwertung",
-  "provisional": "Vorläufig · löse ein paar Aufgaben, um dein Niveau zu bestimmen",
-  "solveRated": "Gewertete Aufgaben lösen",
-  "recentTitle": "Letzte Versuche",
   "problems_one": "{{count}} Aufgabe konnte nicht geladen werden",
   "problems_other": "{{count}} Aufgaben konnten nicht geladen werden",
-  "ratedCount_one": "{{count}} gewertet",
-  "ratedCount_other": "{{count}} gewertet",
   "week": "{{delta}} diese Woche",
-  "firstTry": "auf Anhieb",
-  "avgSolve": "Ø Lösungszeit",
   "modesLabel": "Trainingsarten",
-  "solveRatedSub": "Aus allen Themen, passend zur Wertung {{rating}}",
   "retry": "Wiederholen",
-  "retryDue_one": "{{count}} fällig",
-  "retryDue_other": "{{count}} fällig",
-  "retryNone": "Nichts fällig",
-  "streakSub": "Rekord {{best}}",
   "streakNew": "Ein Fehler beendet die Serie",
-  "stormSub": "3 Min. · Rekord {{best}}",
-  "stormNew": "So viele wie möglich in 3 Minuten",
-  "showRules": "So funktioniert die Wertung",
-  "hideRules": "Wertung ausblenden",
-  "rules": {
-   "firstTitle": "Der erste Versuch zählt",
-   "firstText": "Nur dein erster Versuch bei einer Aufgabe beeinflusst deine Wertung, egal in welchem Thema. Schwierige Aufgaben bringen mehr Punkte. Für schnelle, fehlerfreie Lösungen gibt es einen Bonus.",
-   "helpTitle": "Hilfe kostet Punkte",
-   "helpText": "Nach einem falschen Zug oder einem Tipp bekommst du noch Teilpunkte. Bei zwei falschen Zügen oder wenn du dir die Lösung anzeigen lässt, gilt die Aufgabe als verpasst.",
-   "missTitle": "Verpasste Aufgaben kommen wieder",
-   "missText": "Eine verpasste Aufgabe erscheint nach ein paar Minuten unter „Wiederholen“, dann nach Tagen und später nach Wochen, bis du sie fehlerfrei löst.",
-   "runsTitle": "Serie und Sprint bleiben ungewertet",
-   "runsText": "Beide haben keinen Einfluss auf deine Wertung. Nur dein Rekord wird gespeichert."
-  },
-  "filterLabel": "Themen anzeigen",
-  "filterAll": "Alle Themen",
-  "filterStarted": "Angefangen",
-  "filterNew": "Noch nicht angefangen",
-  "search": "Thema suchen …",
-  "searchLabel": "Thema suchen",
-  "themeCount_one": "{{count}} Thema",
-  "themeCount_other": "{{count}} Themen",
-  "themesShown": "{{shown}} von {{total}} Themen",
-  "noMatch": "Kein passendes Thema. Versuch ein anderes Wort oder zeig alle an.",
-  "recentSummary": "{{solved}} gelöst · {{missed}} verpasst"
- },
- "trend": {
-  "label": "Deine Wertung in den letzten {{count}} gewerteten Aufgaben ging von {{from}} auf {{to}}"
- },
- "themeCard": {
-  "status": "{{tried}} versucht · {{percent}} % auf Anhieb",
-  "statusWithMissed": "{{tried}} versucht · {{percent}} % auf Anhieb · {{missed}} verpasst",
-  "start": "Start",
-  "meta": "{{count}} Aufgaben · {{low}}–{{high}}",
-  "notStarted": "Noch nicht angefangen",
-  "continue": "Weiter"
+  "stormNew": "So viele wie möglich in 3 Minuten"
  },
  "attempt": {
-  "hint": "Tipp",
-  "solutionShown": "Lösung angezeigt",
   "solved": "Gelöst",
   "missed": "Verpasst",
   "puzzle": "Aufgabe",
   "tried": "{{moves}} versucht",
-  "seconds": "{{seconds}} s",
-  "unrated": "ungewertet"
+  "seconds": "{{seconds}} s"
  },
  "stream": {
   "allPuzzles": "Alle Aufgaben",
@@ -229,5 +174,20 @@
   "black": "Schwarz mit {{pieces}}",
   "whitePlayed": "Dann spielte Weiß {{move}}.",
   "blackPlayed": "Dann spielte Schwarz {{move}}."
+ },
+ "room": {
+  "ideas": "Such dir eine Idee zum Üben aus",
+  "practise": "Das üben",
+  "tried": "{{tried}} von {{count}} probiert, {{percent}} % beim ersten Versuch",
+  "last": "Deine letzten Aufgaben",
+  "rated": "Mit Wertung",
+  "streak": "Serie",
+  "storm": "Sturm",
+  "waiting": "{{count}} warten",
+  "left": "Noch {{count}}",
+  "ratedTip": "Aufgaben auf deinem Niveau, von jeder Art. Nur der erste Versuch ändert deine Wertung.",
+  "missedTip": "Was du verpasst hast, kommt wieder, bis du es beim ersten Versuch löst.",
+  "firstTry": "{{percent}} % beim ersten Versuch.",
+  "start": "Aufgabe {{number}}"
  }
 }

@@ -23,5 +23,5 @@ test('German browser narration uses the Germany locale', () => {
 
 test('zero takes the plural in Portuguese, and the page names Brazilian Portuguese', () => {
   expect(languageTag('pt')).toBe('pt-BR');
-  expect(i18n.t('games:library.summary', { lng: 'pt', count: 0 })).toBe('0 partidas na sua coleção');
+  expect(i18n.t('coach:fix.unread', { lng: 'pt', count: 0 })).toBe('O Rooky ainda não viu suas 0 partidas.');
 });

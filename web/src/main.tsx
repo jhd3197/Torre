@@ -5,6 +5,7 @@ import { App, preloadInitialPage } from './App';
 import { applySavedSettings } from './lib/settings';
 import { initAudio } from './lib/music';
 import { i18nReady } from './i18n';
+import './lib/keys';
 import './lib/splash';
 import './styles/main.scss';
 

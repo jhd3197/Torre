@@ -147,7 +147,8 @@ def arena_ladder(req):
 def arena_models(req):
     """The AI models the Arena offers, by provider: the ones ready to play (a key saved, a server
     running, a CLI signed in) and the cloud ones still waiting for a key (catalogue.providers), and
-    whose AI it is (policy.mode)."""
+    whose AI it is (policy.mode). A host that counts the matches with its models answers this one itself
+    and adds {"allowance": {"left", "of"}}: the page then shows what is left and plays one game at a time."""
     found = [{'id': p['id'], 'name': p['name'], 'local': p['kind'] != 'cloud', 'has_key': p['ready'], 'models': p['models']}
              for p in catalogue.providers(appdata.DATA_DIR) if p['models'] and (p['ready'] or p['kind'] == 'cloud')]
     return {'providers': found, 'policy': policy.mode()}

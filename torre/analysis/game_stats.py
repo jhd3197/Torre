@@ -102,13 +102,14 @@ def parse_control(tc):
 
 def normalize_game(rec):
     """A games.jsonl record as is; a played.jsonl (studio) record mapped onto
-    the same fields: score in `user_result`, bot as opponent."""
+    the same fields: score in `user_result`, the bot as opponent under the name you played it by."""
     if "pgn" in rec or "user_result" in rec:
         return rec
     result = rec.get("result")
     white = rec.get("user_color") == "white"
     score = {"1-0": 1 if white else 0, "0-1": 0 if white else 1, "1/2-1/2": 0.5}.get(result)
-    return {**rec, "type": rec.get("type", "studio"), "user_result": score, "opponent": rec.get("bot_id"),
+    return {**rec, "type": rec.get("type", "studio"), "user_result": score,
+            "opponent": rec.get("bot_name") or rec.get("bot_id"),
             "opp_rating": rec.get("elo"), "time_control": rec.get("time_control"),
             "end_time_unix": rec.get("end_time_unix")}
 

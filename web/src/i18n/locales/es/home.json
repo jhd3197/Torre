@@ -26,6 +26,10 @@
   }
  },
  "practice": {
+  "retryGame": "Prueba otra jugada contra {{name}}",
+  "retryDetail": "Encuentra una jugada mejor en tu última partida.",
+  "lessonReview": "Repasa una jugada de la lección",
+  "gameReview": "Repasa una jugada de tu partida",
   "remember": "Una posición de tu práctica",
   "recall": "¿Puedes resolverla sin ayuda esta vez?",
   "reviewOne": "Volver a intentarlo",
@@ -36,7 +40,9 @@
   "puzzles": {
    "title": "Problemas",
    "rating": "Puntuación {{rating}}",
-   "text": "Táctica contra el reloj de tu propia puntuación."
+   "text": "Táctica contra el reloj de tu propia puntuación.",
+   "new_one": "{{count}} problema nuevo hoy",
+   "new_other": "{{count}} problemas nuevos hoy"
   },
   "review": {
    "title": "Corrige tus errores",
@@ -96,14 +102,6 @@
    "afternoon": "Buenas tardes",
    "evening": "Buenas noches"
   },
-  "ready": {
-   "lesson": "¿Listo para la lección de hoy?",
-   "gauntlet": "¿Listo para el desafío?",
-   "boss": "¿Listo para el jefe?",
-   "puzzles": "¿Listo para los problemas de hoy?"
-  },
-  "continue": "Seguir partida",
-  "versus": "vs {{name}} · jugada {{move}}",
   "yourTurn": "Te toca",
   "theirTurn": "Le toca a {{name}}",
   "recent": "Partidas recientes",
@@ -122,13 +120,12 @@
   "days_other": "{{count}} días",
   "settings": "Ajustes",
   "doors": {
-   "bot": "Un rival cerca de tu nivel",
-   "puzzles": "Táctica a tu nivel",
-   "arenaTitle": "Arena",
-   "arena": "Sube la escalera de bots",
-   "reviewTitle": "Revisar",
-   "review": "Mira dónde cambió tu última partida",
-   "noGames": "Tus partidas, jugada a jugada"
-  }
+    "bots": "Bots",
+    "arena": "Arena",
+    "review": "Revisar"
+  },
+  "chapter": "Capítulo {{number}} · {{kind}}",
+  "picked": "{{count}} elegidos para ti",
+  "move": "Jugada {{move}}"
  }
 }

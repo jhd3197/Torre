@@ -1,8 +1,10 @@
+// Your moves by grade. A grade opens its moves on a board, one after another, with the game each comes from.
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Dialog } from './Dialog';
 import { ExampleBoard, positionLabel, replayBoard, score, type Position } from './ExampleBoard';
+import { Glyph } from './Glyph';
 import { NavIcon } from './NavIcon';
 import { VerdictText } from './workspace/VerdictText';
 import { pieceNames } from '../lib/boardTools';
@@ -10,9 +12,10 @@ import type { TFunction } from 'i18next';
 import { api } from '../lib/api';
 import { GRADES, gradeIcon, isBadge, moverWin } from '../lib/grades';
 import { gamePath } from '../lib/routes';
-import { displayDate, formatNumber } from '../lib/format';
+import { formatNumber } from '../lib/format';
+import { dayWords } from '../lib/gameDay';
 import { reviewBadges } from '../lib/settings';
-import type { BoardState, Grade, InsightsData } from '../types';
+import type { BoardState, Grade } from '../types';
 import { sanText } from '../lib/notation';
 
 type Step = 'before' | 'played' | 'actual' | 'reply' | 'best';
@@ -21,9 +24,11 @@ type Example = {
   id: string; date: string; opponent: string; color: 'white' | 'black'; ply: number; number?: number;
   san: string; taken?: boolean; piece?: 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen'; reason?: 'offer' | 'check' | 'exposed' | 'recapture' | 'development';
 } & Partial<Record<Step, Position | null>>;
+/** The finer badges only exist beside the usual grades, so those are asked for on their own. */
+const movesPath = (standard: boolean) => `api/insights/moves?standard=${standard ? 1 : 0}&days=0`;
 type Page = { counts: Partial<Record<Grade, number>>; total: number; offset: number; limit: number; examples: Example[] };
 
-function useExamples(path: string, archive: InsightsData) {
+function useExamples(path: string, fresh: unknown) {
   const [result, setResult] = useState<{ path: string; page?: Page }>();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -33,7 +38,7 @@ function useExamples(path: string, archive: InsightsData) {
       if (!controller.signal.aborted) setResult({ path, page });
     }).catch(() => { if (!controller.signal.aborted) setResult({ path }); });
     return () => controller.abort();
-  }, [path, archive, attempt]);
+  }, [path, fresh, attempt]);
   const current = result?.path === path ? result : undefined;
   return { page: current?.page, failed: !!current && !current.page, retry: () => { setResult(undefined); setAttempt(n => n + 1); } };
 }
@@ -152,9 +157,7 @@ function PositionReview({ item, grade }: { item: Example; grade: Grade }) {
   </div>;
 }
 
-function Examples({ grade, archive, query, close }: {
-  grade: Grade; archive: InsightsData; query: string; close: () => void;
-}) {
+function Examples({ grade, fresh, close }: { grade: Grade; fresh: unknown; close: () => void }) {
   const { t } = useTranslation('insights');
   const [params, setParams] = useSearchParams();
   const offset = Math.max(0, Number.parseInt(params.get('offset') ?? '', 10) || 0);
@@ -166,14 +169,14 @@ function Examples({ grade, archive, query, close }: {
     setParams(next, { replace: true, preventScrollReset: true });
     document.getElementById('move-examples')?.scrollTo?.(0, 0);
   }
-  const { page, failed, retry } = useExamples(`${query}&grade=${grade}&offset=${offset}`, archive);
+  const { page, failed, retry } = useExamples(`${movesPath(!isBadge(grade))}&grade=${grade}&offset=${offset}`, fresh);
   const current = page?.examples[selected] ?? page?.examples[0];
   const turn = (delta: number) => select(offset + delta, 0);
   return <Dialog id="move-examples" open onClose={close} label={t(`quality.${grade}`)}>
     <header>
-      <div><h2>{t('quality.title')} · {t(`quality.${grade}`)} {page && <small>{formatNumber(page.total)}</small>}</h2>
-        {current && <p>{current.opponent} · {displayDate(current.date)} · {t(`colors.${current.color}`)}</p>}</div>
-      <button type="button" className="example-close" aria-label={t('board:badgeClose')} onClick={close}>×</button>
+      <div><h2>{t(`quality.${grade}`)} {page && <small>{formatNumber(page.total)}</small>}</h2>
+        {current && <p>{current.opponent}, {dayWords(current.date)}</p>}</div>
+      <button type="button" className="example-close" aria-label={t('board:badgeClose')} onClick={close}><Glyph name="cross" /></button>
     </header>
     {failed ? <button className="button" type="button" onClick={retry}>{t('status.retry')}</button>
       : !page ? <p role="status">{t('status.loading')}</p>
@@ -191,71 +194,41 @@ function Examples({ grade, archive, query, close }: {
             <div className="example-games">
               {page.examples.map((item, i) => <button key={item.id + ':' + item.ply} type="button"
                 aria-pressed={item === current} onClick={() => select(offset, i)}>
-                <b>{notation(item)}</b><span>{item.opponent}</span><time>{displayDate(item.date)}</time>
+                <b>{notation(item)}</b><span>{item.opponent}</span><time>{dayWords(item.date)}</time>
               </button>)}
             </div>
           </>}
   </Dialog>;
 }
 
-export function MoveBrowser({ data, days }: { data: InsightsData; days: number | null }) {
-  const { t, i18n } = useTranslation('insights');
+/** From the best to the worst. Known opening moves and forced ones say nothing about how you play. */
+const SHOWN: Grade[] = ['brilliant', 'great', 'best', 'excellent', 'good', 'inaccuracy', 'mistake', 'miss', 'blunder'];
+
+export function MoveBrowser({ fresh }: { fresh?: unknown }) {
+  const { t } = useTranslation('insights');
   const contextual = reviewBadges.use();
   const [params, setParams] = useSearchParams();
-  const [sort, setSort] = useState('most');
-  const [badges, setBadges] = useState(false);
   const selected = GRADES.find(key => key === params.get('grade') && (contextual || !isBadge(key)));
   const choose = (grade?: Grade) => {
     const next = new URLSearchParams(params);
-    next.delete('offset');
-    next.delete('example');
-    if (grade) {
-      next.set('grade', grade);
-      if (days) next.set('days', String(days));
-    } else {
-      next.delete('grade');
-      next.delete('days');
-    }
+    for (const field of ['grade', 'offset', 'example']) next.delete(field);
+    if (grade) next.set('grade', grade);
     setParams(next, { replace: true, preventScrollReset: true });
   };
-  const query = `api/insights/moves?standard=${contextual ? 0 : 1}&days=${days ?? 0}`;
-  const { page, failed, retry } = useExamples(days ? query : '', data);
-  const grades = days ? page?.counts : contextual ? data.grades : data.standardGrades ?? data.grades;
-  const total = GRADES.reduce((sum, key) => sum + (grades?.[key] ?? 0), 0);
-  const coverage = days ? undefined : data.gradeCoverage;
-  const entries = GRADES.filter(key => grades?.[key]);
-  const hasBadges = contextual && entries.some(isBadge);
-  const list = entries.filter(key => !badges || !hasBadges || isBadge(key)).map(key => ({
-    key, name: t(`quality.${key}`), count: grades![key]!,
-  })).sort((a, b) => (sort === 'most' ? b.count - a.count : sort === 'rare' ? a.count - b.count : 0)
-    || a.name.localeCompare(b.name, i18n.language));
-  if (!total && !selected) return days && failed ? <button type="button" onClick={retry}>{t('status.retry')}</button> : null;
-  return <section className="coach-moves" aria-labelledby="coach-moves-title">
-    <div className="move-tools">
-      <h2 id="coach-moves-title">{t('quality.title')}</h2>
-      <span>{t('quality.note', { moves: formatNumber(total) })}</span>
-      {hasBadges && <button type="button" aria-pressed={badges} onClick={() => setBadges(!badges)}>{t('browse.badges')}</button>}
-      <select aria-label={t('browse.sort')} value={sort} onChange={event => setSort(event.target.value)}>
-        <option value="most">{t('browse.most')}</option>
-        <option value="rare">{t('browse.rare')}</option>
-        <option value="name">{t('browse.name')}</option>
-      </select>
-    </div>
-    {coverage && coverage.current < coverage.total && <p className="coach-stat-empty">
-      {t('quality.updating', { current: formatNumber(coverage.current), total: formatNumber(coverage.total) })}</p>}
-    <ol className="coach-moves-legend">
-      {list.map(({ key, name, count }) => {
-        const percent = count / total * 100;
-        const share = percent < 0.1 ? '<0.1%' : percent.toFixed(1) + '%';
-        return <li key={key}>
-          <button type="button" aria-haspopup="dialog" aria-label={`${name} ${formatNumber(count)}, ${share}`} onClick={() => choose(key)}>
-            <img src={gradeIcon(key)} width="26" height="26" alt="" />
-            <span>{name}</span><b>{formatNumber(count)}</b>
-            <small>{share}</small>
+  const { page } = useExamples(movesPath(true), fresh);
+  const list = SHOWN.filter(grade => page?.counts[grade]);
+  return <>
+    {list.length > 0 && <section className="your-moves" aria-labelledby="your-moves-title">
+      <h2 id="your-moves-title">{t('quality.title')}</h2>
+      <ol>
+        {list.map(grade => <li key={grade}>
+          <button type="button" aria-haspopup="dialog" onClick={() => choose(grade)}>
+            <img src={gradeIcon(grade)} width="56" height="56" alt="" />
+            <strong>{formatNumber(page!.counts[grade]!)}</strong> <span>{t(`quality.${grade}`)}</span>
           </button>
-        </li>;
-      })}
-    </ol>
-    {selected && <Examples key={selected + query} grade={selected} archive={data} query={query} close={() => choose()} />}
-  </section>;
+        </li>)}
+      </ol>
+    </section>}
+    {selected && <Examples key={selected} grade={selected} fresh={fresh} close={() => choose()} />}
+  </>;
 }

@@ -19,6 +19,13 @@ const START_PIECES: Record<string, string> = {};
   START_PIECES[`${file}7`] = 'p'; START_PIECES[`${file}8`] = 'rnbqkbnr'[i];
 });
 
+/** A bot's face in the lobby, by its whole name. Role queries across hundreds of them are slow in jsdom. */
+export const botCell = (name: string) => waitFor(() => {
+  const cell = document.querySelector<HTMLButtonElement>(`.bot-cell[aria-label="${name}"], .bot-cell[aria-label^="${name},"]`);
+  expect(cell, name).not.toBeNull();
+  return cell!;
+});
+
 /** A board after `moves` (pieces are moved naively; legality is whatever the test says). */
 export function boardAfter(moves: string[], legal?: string[]): BoardState {
   const pieces = { ...START_PIECES };

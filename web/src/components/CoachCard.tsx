@@ -2,7 +2,7 @@
 // headline, strengths, a week's plan and focus areas tied to saved, measurable activities. Without
 // Prompture it offers to install it; without a model it offers the AI setup (AiSetupDialog), once on
 // its own. Which model writes is Settings > AI's (lib/ai.ts). `useCoach` loads it once for the page:
-// the header's model menu, Rooky's talking points and the "Rooky noticed" card all read the same state.
+// the model menu beside the way back and Rooky's report at the end read the same state.
 import { isHosted } from '../lib/studio';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,8 +13,10 @@ import { StudioSlot } from './StudioSlot';
 import { ModelPicker } from './ai/ModelPicker';
 import { loadAi, modelName, resetAiStatus, saveAiSettings, type AiSource, type AiView } from '../lib/ai';
 import { usePoll } from '../hooks/usePoll';
+import { gameDate } from '../lib/gameDay';
 import { lessonPath, puzzlePath } from '../lib/routes';
 import { Glyph } from './Glyph';
+import { Mascot } from './Reward';
 
 export type CoachDrillKind = 'puzzles' | 'lessons' | 'openings' | 'play';
 
@@ -123,78 +125,83 @@ export function useCoach(): CoachState {
   return { coach, failed, running, load, post, chooseModel, install };
 }
 
-/** "Rooky noticed": the coach's headline, what works, what to work on, and the saved plan's status. */
+/** What Rooky says about the report while there is none, with the one thing to do about it. */
+function Note({ children, alert = false }: { children: ReactNode; alert?: boolean }) {
+  return (
+    <section className="report-note" role={alert ? 'alert' : undefined}>
+      <Mascot pose="notes" size={96} />
+      <div>{children}</div>
+    </section>
+  );
+}
+
+/** Rooky's report on your games: what he read, what goes well, and the tasks it leads to. */
 export function CoachCard({ state }: { state: CoachState }) {
-  const { t } = useTranslation('coach');
+  const { t, i18n } = useTranslation('coach');
   const { coach, failed, running, load, post, install } = state;
 
-  if (!coach) return <section className="coach-notes coach-notes-loading" role={failed ? 'alert' : 'status'}>
-    {failed ? <>{t('loadFailed')} <button type="button" className="text-button" onClick={() => load()}>{t('retry')}</button></> : t('loading')}
-  </section>;
-
-  const heading = <h2 id="coach-notes-title">{t('notes.title')}</h2>;
-  const tasks = coach.tasks ?? [];
+  if (!coach) return failed ? <Note alert><p>{t('loadFailed')}</p>
+    <button type="button" className="button" onClick={() => void load()}>{t('retry')}</button></Note> : null;
 
   // Whoever runs this Torre turned AI off: nothing to set up. A host may offer its own way in.
-  if (coach.reason === 'off') return <section className="coach-notes" aria-labelledby="coach-notes-title">
-    {heading}
-    <Tasks tasks={tasks} />
-    <p className="coach-notes-text">{t('setup.off')}</p>
-    <StudioSlot name="ai" />
-  </section>;
+  if (coach.reason === 'off') return <Note><p>{t('setup.off')}</p><StudioSlot name="ai" /></Note>;
 
   if (coach.reason === 'prompture_missing') {
-    if (isHosted()) return <section className="coach-notes">{heading}<Tasks tasks={tasks} /><p>{t('hub.offline')}</p></section>;
+    if (isHosted()) return <Note><p>{t('hub.offline')}</p></Note>;
     const progress = coach.install;
     return (
-      <section className="coach-notes" aria-labelledby="coach-notes-title" aria-busy={!!progress?.running}>
-        {heading}
-        <Tasks tasks={tasks} />
-        <p className="coach-notes-text">{t('setup.prompture_missing')}</p>
+      <Note>
+        <p>{t('setup.prompture_missing')}</p>
         {progress?.running
-          ? <p className="coach-notes-text" role="status">{t('setup.installing')}</p>
-          : <button type="button" className="button primary" onClick={() => void install()}>{t('setup.install')}</button>}
-        {(failed ?? progress?.error) && !progress?.running &&
-          <p className="coach-notes-text" role="alert">{t('setup.installFailed', { error: failed ?? progress?.error })}</p>}
-      </section>
+          ? <p role="status">{t('setup.installing')}</p>
+          : <button type="button" className="button" onClick={() => void install()}>{t('setup.install')}</button>}
+        {(failed ?? progress?.error) && !progress?.running && <p role="alert">{t('setup.installFailed', { error: failed ?? progress?.error })}</p>}
+      </Note>
     );
   }
 
-  if (!coach.available) return <NoModel coach={coach} tasks={tasks} heading={heading} failed={failed} load={load} />;
+  if (!coach.available) return <NoModel coach={coach} failed={failed} load={load} />;
 
-  const advice = coach.advice;
+  const advice = coach.advice, tasks = coach.tasks ?? [];
   const error = failed ?? coach.job.error;
+  const write = (
+    <button type="button" className="button" disabled={running || coach.fresh} aria-busy={running} onClick={() => void post('api/coach', {})}>
+      {running ? t('thinking') : advice ? t('regenerate') : t('ask')}
+    </button>
+  );
+  const trouble = error && !running && <p role="alert">{t('error', { error })}</p>;
+  if (!advice) return <Note><p>{t('about')}</p>{write}{trouble}</Note>;
+
+  const written = gameDate(coach.generated_at?.slice(0, 10));
   return (
-    <section className="coach-notes" aria-labelledby="coach-notes-title" aria-busy={running}>
-      {heading}
-      {advice?.headline && <p className="coach-notes-headline">{advice.headline}</p>}
-      {advice?.strengths.length ? <ul className="coach-notes-list" aria-label={t('strengths')}>
-        {advice.strengths.map(line => <li key={line} className="is-good"><span aria-hidden="true"><Glyph name="check" /></span><p>{line}</p></li>)}
-      </ul> : null}
-      {tasks.length ? <Tasks tasks={tasks} /> : advice?.focus.length ? <ul className="coach-notes-list" aria-label={t('focus')}>
-        {advice.focus.map(area => <li key={area.title} className="is-fix"><span aria-hidden="true">!</span>
-          <div><p><strong>{area.title}.</strong> {area.why}</p>
-            <Link className="coach-notes-act" to={drillPath(area.drill)}>{t(`drill.${area.drill.kind}`)}</Link></div>
-        </li>)}
-      </ul> : null}
-      {!advice && !running && <p className="coach-notes-text">{t('empty')}</p>}
-      <footer className="coach-notes-status">
-        <p role="status">{running ? t('thinking') : coach.fresh ? t('saved') : advice ? t('stale') : t('onDemand')}
-          {coach.generated_at && <small>{t('savedAt', { date: new Date(coach.generated_at).toLocaleDateString() })}</small>}
-        </p>
-        <button type="button" className="button" disabled={running || coach.fresh} onClick={() => post('api/coach', {})}>
-          {advice ? t('regenerate') : t('ask')}
-        </button>
-      </footer>
-      {error && !running && <p className="coach-notes-text" role="alert">{t('error', { error })}</p>}
+    <section className="coach-letter" aria-labelledby="coach-notes-title" aria-busy={running}>
+      <Mascot pose="notes" size={150} />
+      <div className="letter-sheet">
+        <h2 id="coach-notes-title">{t('notes.title')}</h2>
+        <p className="letter-headline">{advice.headline}</p>
+        <div className="letter-parts">
+          {advice.strengths.length > 0 && <ul className="letter-good" aria-label={t('strengths')}>
+            {advice.strengths.map(line => <li key={line}><Glyph name="check" />{line}</li>)}
+          </ul>}
+          <ul className="letter-tasks" aria-label={t('focus')}>
+            {tasks.length ? tasks.map(task => <Task key={task.id} task={task} />) : advice.focus.map(area => (
+              <li key={area.title}><p><strong>{area.title}</strong> {area.why}</p><Link to={drillPath(area.drill)}>{t(`drill.${area.drill.kind}`)}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div className="letter-foot">
+          {write}
+          <p role="status">{running ? '' : [written && t('savedAt', { date: written.toLocaleDateString(i18n.language || 'en', { day: 'numeric', month: 'long' }) }),
+            coach.fresh ? t('saved') : t('stale')].filter(Boolean).join(' ')}</p>
+        </div>
+        {trouble}
+      </div>
     </section>
   );
 }
 
 /** No model yet: say so and offer the setup, opening it on its own the first time (then never again). */
-function NoModel({ coach, tasks, heading, failed, load }: {
-  coach: CoachData; tasks: CoachTask[]; heading: ReactNode; failed: string | null; load: () => Promise<CoachData | null>;
-}) {
+function NoModel({ coach, failed, load }: { coach: CoachData; failed: string | null; load: () => Promise<CoachData | null> }) {
   const { t } = useTranslation('coach');
   const [open, setOpen] = useState(!coach.setup_seen);
   useEffect(() => {
@@ -202,42 +209,30 @@ function NoModel({ coach, tasks, heading, failed, load }: {
   }, [coach.setup_seen]);
   const close = (saved: boolean) => {
     setOpen(false);
-    if (saved) load();
+    if (saved) void load();
   };
   return (
-    <section className="coach-notes" aria-labelledby="coach-notes-title">
-      {heading}
-      <Tasks tasks={tasks} />
-      <p className="coach-notes-text">{t('setup.no_model')}</p>
-      <button type="button" className="button primary" onClick={() => setOpen(true)}>{t('setup.button')}</button>
-      {failed && <p className="coach-notes-text" role="alert">{failed}</p>}
+    <Note>
+      <p>{t('setup.no_model')}</p>
+      <button type="button" className="button" onClick={() => setOpen(true)}>{t('setup.button')}</button>
+      {failed && <p role="alert">{failed}</p>}
       <AiSetupDialog open={open} onClose={close} />
-    </section>
+    </Note>
   );
 }
 
-/** The coach's saved tasks, each with its progress and where it is done. */
-function Tasks({ tasks }: { tasks: CoachTask[] }) {
+/** One of the report's tasks: what to do, where, and one dot for each time it is asked. */
+function Task({ task }: { task: CoachTask }) {
   const { t } = useTranslation('coach');
-  if (!tasks.length) return null;
-  const done = tasks.filter(task => task.done).length;
-  return <div className="coach-tasks">
-    <div className="coach-tasks-head"><h3>{t('tasks.title')}</h3><span>{t('tasks.complete', { count: done, total: tasks.length })}</span></div>
-    <ul className="coach-notes-list">{tasks.map(task => {
-      const name = task.title || t(`tasks.kind.${task.kind}`);
-      return <li key={task.id} className={task.done ? 'is-good' : 'is-fix'}><span aria-hidden="true">{task.done ? <Glyph name="check" /> : '!'}</span>
-        <div>
-          <p><strong>{name}.</strong> {t(`tasks.goal.${task.kind}`, { count: task.goal })}</p>
-          {task.why && <p className="coach-notes-why">{task.why}</p>}
-          <div className="coach-task-progress">
-            <progress value={task.progress} max={task.goal} aria-label={name} />
-            <span>{task.done ? t('tasks.done') : t('tasks.progress', { count: task.progress, goal: task.goal })}</span>
-          </div>
-          <Link className="coach-notes-act" to={drillPath(task)}>{task.done ? t('tasks.again') : t(`drill.${task.kind}`)}</Link>
-        </div>
-      </li>;
-    })}</ul>
-  </div>;
+  return (
+    <li data-done={task.done || undefined}>
+      <p><strong>{task.title || t(`tasks.kind.${task.kind}`)}</strong> {t(`tasks.goal.${task.kind}`, { count: task.goal })}</p>
+      <span className="task-dots" role="img" aria-label={t('tasks.progress', { count: task.progress, goal: task.goal })}>
+        {Array.from({ length: Math.min(task.goal, 12) }, (_, i) => <i key={i} data-on={i < task.progress || undefined} />)}
+      </span>
+      <Link to={drillPath(task)}>{task.done ? t('tasks.again') : t(`drill.${task.kind}`)}</Link>
+    </li>
+  );
 }
 
 /** The header chip naming the coach's model, opening the model picker and a way to the AI settings. */

@@ -5,7 +5,7 @@
   display: contents;
 }
 
-.topbar .play-views {
+.page-tools .play-views {
   display: flex;
   align-items: center;
   padding: 3px;
@@ -98,6 +98,14 @@
     height: 100%;
     pointer-events: none;
   }
+  // Outside: nothing stands between the table and the town.
+  .scene-town {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+  }
   .scene-shade {
     inset: 0;
     transform: translateY(-102%);
@@ -166,13 +174,14 @@
       cursor: default;
     }
   }
+  // They sit behind the desk: their picture ends where it begins.
   .seat.figure {
     cursor: default;
     width: 100%;
-    height: 100%;
+    height: 90%;
     overflow: hidden;
-    bottom: 10%;
-    img {
+    bottom: 14%;
+    > img {
       height: 168%;
       object-position: center top;
     }
@@ -240,7 +249,6 @@
     left: calc(50% - 45cqh);
   }
   .seat.figure {
-    height: 103%;
     width: 100%;
     left: 0;
   }
@@ -287,6 +295,15 @@
   .scene-window {
     inset: 8% 5% 19%;
   }
+  [data-room='town'] .scene-window {
+    inset: 0;
+  }
+  // The wide picture shows the whole square: take the part with the houses.
+  @media (orientation: landscape) {
+    .scene-town {
+      object-position: 50% 40%;
+    }
+  }
   .seat {
     top: 1.2%;
     left: calc(50% - 14.5cqh);
@@ -299,7 +316,7 @@
     width: 100%;
     height: 28.5%;
   }
-  .seat.figure img {
+  .seat.figure > img {
     object-fit: contain;
     height: 165%;
   }

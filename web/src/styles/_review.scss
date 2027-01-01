@@ -10,7 +10,8 @@ $analysis: 'body[data-mode="replay"]';
 // Everything above and below the board: top bar, page padding, heading, both player strips, arrow key.
 $board-chrome: 290px;
 
-/* Board arrows: green for the engine's best move, blue for the move played. Flat ends, and a line that
+/* Board arrows: green for the engine's best move, blue for the move played, red for what the opponent
+   threatens. A light edge keeps them clear of the green squares. Flat ends, and a line that
    stops where its head begins (ChessBoard ARROW_TRIM), so no round cap shows at either end. */
 #hint-arrow,
 #next-arrow,
@@ -20,8 +21,15 @@ $board-chrome: 290px;
   stroke-linecap: butt;
   stroke-linejoin: round;
 }
+.workspace #arrows {
+  filter: drop-shadow(0 0 1px $ivory) drop-shadow(0 0 1px $ivory);
+}
 #hint-arrow {
   stroke: $green-500;
+  opacity: 0.9;
+}
+.lesson-arrow.threat {
+  stroke: $red-600;
   opacity: 0.9;
 }
 #next-arrow {
@@ -38,6 +46,9 @@ $board-chrome: 290px;
   &.lesson-arrowhead {
     fill: $green-600;
   }
+  &.threat-arrowhead {
+    fill: $red-600;
+  }
   &.plan-arrowhead {
     fill: $orange-500;
   }
@@ -51,6 +62,12 @@ $board-chrome: 290px;
   }
   #next-arrow {
     stroke: $sage-500;
+  }
+  .lesson-arrow.threat {
+    stroke: $orange-500;
+  }
+  #arrows marker path.threat-arrowhead {
+    fill: $orange-500;
   }
   #arrows marker path.arrowhead {
     fill: $blue-600;
@@ -264,16 +281,7 @@ $board-chrome: 290px;
   opacity: 0.95;
 }
 
-/* Heading: back to the games, the game's actions as buttons, drawing tools and flip on the right. */
-.board-back {
-  font: 600 #{$fs-sm} $font-sans;
-  color: $moss-700;
-  text-decoration: none;
-  margin-right: 6px;
-}
-.board-back:hover {
-  color: $moss-900;
-}
+/* The game's actions as buttons, drawing tools and flip on the right. */
 .board-actions,
 .board-tools {
   display: flex;
@@ -509,30 +517,30 @@ $board-chrome: 290px;
   li small { font: 500 #{$fs-sm}/1.35 $font-sans; color: $sage-700; }
   &__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 }
-:is(#{$analysis}, #arena) .moves-heading {
+:is(#{$analysis}, .arena-own) .moves-heading {
   padding: 12px 16px 6px;
   font: 600 #{$fs-sm} $font-sans;
   letter-spacing: 0;
   color: $sage-600;
 }
-:is(#{$analysis}, #arena) .move-list {
+:is(#{$analysis}, .arena-own) .move-list {
   padding: 0 10px 8px;
 }
 /* Moves: White's in a light box, Black's in a dark one, the current move ringed in green. */
-:is(#{$analysis}, #arena) .move-row {
+:is(#{$analysis}, .arena-own) .move-row {
   grid-template-columns: 34px 1fr 1fr;
   gap: 6px;
   min-height: 0;
   padding: 3px 4px;
   background: none;
 }
-:is(#{$analysis}, #arena) .move-row:nth-child(odd) {
+:is(#{$analysis}, .arena-own) .move-row:nth-child(odd) {
   background: none;
 }
-:is(#{$analysis}, #arena) .move-number {
+:is(#{$analysis}, .arena-own) .move-number {
   font-size: $fs-sm;
 }
-:is(#{$analysis}, #arena) .move-row button {
+:is(#{$analysis}, .arena-own) .move-row button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -541,27 +549,27 @@ $board-chrome: 290px;
   padding: 6px 10px;
   border-radius: 7px;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(2) {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(2) {
   background: $white;
   border: 1px solid $neutral-200;
   color: $neutral-950;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(3) {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(3) {
   background: $neutral-900;
   border: 1px solid $neutral-900;
   color: $neutral-50;
 }
-:is(#{$analysis}, #arena) .move-row > button:hover {
+:is(#{$analysis}, .arena-own) .move-row > button:hover {
   border-color: $green-500;
 }
-:is(#{$analysis}, #arena) .move-row button.current {
+:is(#{$analysis}, .arena-own) .move-row button.current {
   box-shadow: 0 0 0 2px $green-500;
   border-color: $green-500;
 }
-:is(#{$analysis}, #arena) .move-row > button:nth-child(2).current {
+:is(#{$analysis}, .arena-own) .move-row > button:nth-child(2).current {
   background: $sage-100;
 }
-:is(#{$analysis}, #arena) .move-row button .move-grade {
+:is(#{$analysis}, .arena-own) .move-row button .move-grade {
   width: 18px;
   height: 18px;
 } .move-row button .move-grade {
@@ -671,26 +679,21 @@ $board-chrome: 290px;
   padding: 12px 16px;
   border-top: 1px solid $neutral-100;
 }
-#{$analysis} .coach-game-review > .text-button {
-  font: 600 #{$fs-sm} $font-sans;
-  color: $moss-700;
+.coach-game-review > .button {
+  width: 100%;
+  min-height: 48px;
 }
 
-/* Play/pause: a light button, so the green icon does not sit on green. */
+/* Play/pause: a light button. */
 .playback button.autoplay {
   background: $sage-100;
+  color: $forest;
   border: 1px solid $sage-200;
   border-radius: 8px;
 }
 .playback button.autoplay:hover:not(:disabled) {
   background: $sage-200;
 }
-
-/* Saved games, now their own page at /games. */
-.library-section {
-  margin-top: 8px;
-}
-
 /* Below a desktop window the review stacks: board, then the panel at its natural height. */
 @include down(md) {
   #{$analysis} {
@@ -727,33 +730,11 @@ $board-chrome: 290px;
   }
 }
 
-/* The top bar's page slots (TopbarSlot): a back link in the title's place, tools beside Help. */
-.topbar-lead:empty,
-.topbar-tools:empty {
-  display: none;
-}
-.topbar:has(.topbar-lead:not(:empty)) #page-title {
-  display: none;
-}
-.topbar-lead {
-  margin-right: auto;
-}
-.topbar-lead .board-back {
-  font: 650 #{$fs-md} $font-sans;
-}
-.topbar-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 /* More: a menu of the page's less frequent actions. */
 .more-menu {
   position: relative;
 }
-.more-button span {
-  font-size: $fs-xs;
-  letter-spacing: 1px;
+.more-button {
   color: $moss-800;
 }
 .more-items {
@@ -797,8 +778,7 @@ $replay: 'body[data-mode="replay"]';
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  border-left: 1px solid var(--line);
-  padding-left: 16px;
+  margin-right: auto;
 }
 .review-head :is(h1, p) {
   white-space: nowrap;
@@ -817,16 +797,8 @@ $replay: 'body[data-mode="replay"]';
 }
 
 #{$replay} {
-  .topbar-lead {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    gap: 16px;
-    .board-back { flex: none; }
-    h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
-  }
-  .topbar { height: 60px; margin: 0 0 8px; gap: 14px; }
-  .header-actions { flex: none; }
+  .page-bar { height: 60px; margin: 0 0 8px; }
+  .review-head h1 { font: 850 #{$fs-lg}/1.15 $font-sans; letter-spacing: -0.02em; }
   .review-head p { font-size: $fs-xs; }
   .workspace {
     grid-template-columns: minmax(0, calc(var(--app-vh) - #{$board-chrome} - 40px + 26px)) minmax(340px, 460px);
@@ -849,7 +821,7 @@ $replay: 'body[data-mode="replay"]';
   .player-avatar.light-piece {
     background: $sage-200;
   }
-  .player-avatar img {
+  .player-avatar:not(.portrait) img {
     width: 32px;
     height: 32px;
   }
@@ -953,14 +925,6 @@ $replay: 'body[data-mode="replay"]';
   gap: 2px;
   padding: 16px;
   border-radius: 18px;
-  background: $sage-700;
-  color: $white;
-}
-.result-banner.result-won {
-  background: $lobby-green;
-}
-.result-banner.result-lost {
-  background: $sage-800;
 }
 .result-banner strong {
   font: 900 #{$fs-3xl}/ 1.1 $font-sans;
@@ -968,55 +932,6 @@ $replay: 'body[data-mode="replay"]';
 .result-banner > span {
   font: 700 #{$fs-md} $font-sans;
   color: $sage-50;
-}
-.game-story {
-  margin: 0;
-  font: 700 #{$fs-md}/ 1.4 $font-sans;
-  color: $sage-700;
-}
-.accuracy-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.accuracy-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 14px;
-  border: 1.5px solid $lobby-line;
-  border-radius: 16px;
-  background: $white;
-}
-.accuracy-card.yours {
-  border-color: $lobby-selected-line;
-  background: $lobby-selected;
-}
-.accuracy-card > span {
-  overflow: hidden;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-muted;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.accuracy-card > span:last-child {
-  font-size: $fs-xs;
-  font-weight: 700;
-}
-.accuracy-card b {
-  font: 900 #{$fs-5xl}/ 1 $font-sans;
-  font-variant-numeric: tabular-nums;
-  color: $lobby-ink;
-}
-.accuracy-card small {
-  font-size: $fs-lg;
-  color: $lobby-muted;
-}
-.accuracy-card > .game-rating {
-  margin-top: 2px;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
 }
 #{$replay} .summary-block {
   display: flex;
@@ -1117,30 +1032,33 @@ $replay: 'body[data-mode="replay"]';
   }
 }
 
+// Every grade that came up, in one card: a coin, how many, which.
 .grade-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
   margin: 0;
-  padding: 0;
+  padding: 6px 14px;
+  border: 1.5px solid $lobby-line;
+  border-radius: 16px;
+  background: $white;
   list-style: none;
-}
-.grade-chips li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 5px;
-  border-radius: 999px;
-  background: $neutral-100;
-  font: 800 #{$fs-sm} $font-sans;
-  color: $lobby-ink;
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 40px;
+    color: $lobby-ink;
+    font: 800 #{$fs-md}/1.25 $font-sans;
+  }
+  .badge-help { flex: 1; min-width: 0; min-height: 36px; gap: 9px; text-align: left; }
 }
 #{$replay} .key-moments ol {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-#{$replay} .key-moment {
+ .key-moment {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1154,14 +1072,14 @@ $replay: 'body[data-mode="replay"]';
   text-align: left;
   cursor: pointer;
 }
-#{$replay} .key-moment:is(:hover, [aria-current="step"]) {
+ .key-moment:is(:hover, [aria-current="step"]) {
   border-color: $lobby-hover-line;
   background: $neutral-50;
 }
-#{$replay} .key-moment strong {
+ .key-moment strong {
   font: 900 #{$fs-base} $font-sans;
 }
-#{$replay} .key-moment small {
+ .key-moment small {
   font-size: $fs-sm;
   color: $sage-600;
 }
@@ -1187,10 +1105,9 @@ $replay: 'body[data-mode="replay"]';
       padding: 10px 12px;
       strong { font-size: $fs-xl; }
     }
-    .accuracy-card {
-      gap: 2px;
-      padding: 8px 12px;
-      b { font-size: $fs-3xl; }
+    .versus-side {
+      padding-block: 8px;
+      b { font-size: $fs-4xl; }
     }
     .key-moment { padding-block: 7px; }
   }
@@ -1220,7 +1137,7 @@ $replay: 'body[data-mode="replay"]';
       small { font-size: $fs-xs; }
     }
   }
-  .player-avatar, .player-avatar img {
+  .player-avatar, .player-avatar:not(.portrait) img {
     width: 26px;
     height: 26px;
   }
@@ -1322,16 +1239,16 @@ $replay: 'body[data-mode="replay"]';
 .eval-strip:hover {
   box-shadow: 0 0 0 2px $green-500;
 }
-:is(.eval-strip, .eval-big) svg {
+:is(.eval-strip, .eval-big) > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-:is(.eval-strip, .eval-big) path {
+:is(.eval-strip, .eval-big) > svg path {
   fill: $neutral-50;
 }
-:is(.eval-strip, .eval-big) line {
+:is(.eval-strip, .eval-big) > svg line {
   stroke: $sage-400;
   stroke-width: 1px;
   stroke-dasharray: 2 2;
@@ -1339,6 +1256,9 @@ $replay: 'body[data-mode="replay"]';
 }
 .eval-strip-label {
   position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   top: 6px;
   right: 8px;
   z-index: 2;

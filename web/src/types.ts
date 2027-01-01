@@ -17,6 +17,8 @@ export interface BoardState {
   check: string | null;
   result: string | null;
   termination: string | null;
+  /** Intended move for a draw claimed before the final repetition or quiet move. */
+  drawMove?: string;
   plans: Record<string, string[]>;
   control: Record<string, SquareControl>;
 }
@@ -73,6 +75,12 @@ export interface GameSummary {
   type?: string;
   /** The studio bot played, for games against one. */
   bot_id?: string | null;
+  /** Asked for by the diary: the last position, how the game ended, and the move that decided it (turning_point.py). */
+  diary?: {
+    final?: string; last?: string | null; moves?: number; accuracy?: number | null;
+    end?: 'checkmate' | 'stalemate' | 'resigned' | null;
+    turn?: { ply: number; number: number; move: string; by: 'you' | 'them'; phase: string; before: number; after: number; cost: string | null } | null;
+  };
 }
 
 export interface AnalyzedMove extends MoveGrade {
@@ -226,6 +234,11 @@ export interface DrillCard {
   move_number: number;
   opponent?: string;
   date?: string;
+  /** The bot it was against. */
+  bot?: string | null;
+  /** Your move in the game, as SAN and UCI, and your chances to win before and after it, in percent. */
+  played?: string; played_uci?: string | null;
+  win_before?: number; win_after?: number;
   /** A forced mate in this many you let go in the game (drills.missed_mate_cards). */
   mate?: number;
   /** "lesson" for a lesson's exercise brought back for review (drills.add_lesson_card). */
@@ -247,6 +260,15 @@ export interface DrillDeck {
   /** Lesson exercises in today's queue (the Lessons page offers them). */
   lesson_due?: number;
   card: DrillCard | null;
+  /** The row being worked on (drill_row.py): `missed` comes again after the others, `later` waits for another day. */
+  row: { id: string; status: 'right' | 'missed' | 'fixed' | 'later' | null; opponent?: string | null; bot?: string | null;
+    date?: string | null; lesson?: string | null; lesson_title?: string | null }[];
+  /** XP the row has given so far. */
+  xp: number;
+  /** Positions of this deck whose better move you have found, and how many a further row would have today. */
+  solved: number; more: number;
+  /** The weakness this row is about. */
+  title?: string | null;
 }
 
 /** GET /api/today: the day's plan for fixing your mistakes (studio.today_view). */
@@ -259,13 +281,21 @@ export interface TodayPlan {
 
 export interface DrillAnswer {
   correct: boolean;
-  verdict: 'best' | 'mate' | 'good' | Judgment;
+  /** `line`: another move than the only one that keeps the mate. */
+  verdict: 'best' | 'mate' | 'good' | 'line' | Judgment;
   san: string;
   best_san: string;
   best: string;
-  played: string;
+  played: string | null;
   game_id: number | string;
   ply: number;
+  /** Your chances to win after the move you tried, in percent. Null for the best one. */
+  win?: number | null;
+  xp?: number;
+  /** What went wrong in the game: Rooky's words for a known tactic, the opponent's best answer, and the piece each
+   *  side could win. Null for a lesson's exercise. */
+  why?: { best_wins: string | null; reply: string | null; reply_san: string | null; reply_wins: string | null;
+    skill?: string; kind?: 'missed' | 'allowed'; title?: string; line?: string; rule?: string } | null;
   next_review: string;
   next: DrillDeck;
 }
@@ -307,7 +337,11 @@ export interface InsightsData {
 export type LessonCategory = 'basics' | 'openings' | 'tactics' | 'checkmates' | 'endgames' | 'strategy' | 'history';
 export type LessonLevel = 'beginner' | 'intermediate' | 'advanced';
 /** A circle when `from` equals `to`, otherwise an arrow. */
-export interface LessonMark { from: string; to: string }
+export interface LessonMark {
+  from: string; to: string;
+  /** The opponent's move, drawn in red. */
+  threat?: boolean;
+}
 
 interface StepBase {
   id: string; title: string | null; orientation: Color; marks: LessonMark[];
@@ -423,6 +457,8 @@ export interface Lesson extends LessonInfo {
   rules?: LessonRule[];
   /** Per-step result ledger, keyed by step id (stars and XP are derived from these). */
   stepResults?: Record<string, StepResult>;
+  /** XP for the first completion of a scored step. */
+  xpPerStep?: number;
   /** 0–3 stars for the lesson, derived server-side from the step ledger. */
   stars?: number;
   /** Set when the coach built this lesson (coach_lessons.py): from a game, or a day's session on a skill. */
@@ -451,15 +487,15 @@ export interface StoryCheckResult { score: number; total: number; band: 'starter
 export interface Profile { xp: number; level: number; xpIntoLevel: number; xpForLevel: number; streak: Streak; placement?: StoryCheckResult }
 
 // Puzzles (puzzles.py), from the Lichess puzzle database.
-export type PuzzleGroup = 'checkmates' | 'tactics' | 'endgames';
+export type PuzzleGroup = 'yours' | 'checkmates' | 'tactics' | 'endgames';
 export interface PuzzleTheme {
   slug: string; title: string; summary: string; group: PuzzleGroup; count: number;
   attempted: number; solved_first: number; missed: number; low: number | null; high: number | null;
 }
 export interface PuzzleAttempt {
   id: string; at: string; result: 'solved' | 'missed';
-  /** Wrong moves tried before finding the solution, as SAN. */
-  misses: string[]; hint: boolean; revealed: boolean; seconds: number | null;
+  /** Wrong moves tried before finding the solution, as SAN. Attempts saved long ago have no list. */
+  misses?: string[]; hint: boolean; revealed: boolean; seconds: number | null;
   puzzle_rating: number; rated: boolean; delta: number; rating: number;
   themes?: string[]; missed_left?: number; retry_id?: string | null;
   /** Graded score in [0, 1.2]: 1 is a clean solve, partial credit after wrong moves, extra for speed. */
@@ -561,6 +597,9 @@ export interface ArenaAiModel {
 
 export interface ArenaAiProvider { id: string; name: string; local: boolean; has_key: boolean; models: ArenaAiModel[] }
 
+/** Matches with its AI models that a host still has for this player this month. */
+export interface ArenaAllowance { left: number; of: number }
+
 /** An AI player (arena.AiPlayer): a model through Prompture's chess harness. */
 export interface ArenaAiSpec {
   /** Provider and model, as Prompture names them: "claude/claude-fable-5-1". */
@@ -569,6 +608,8 @@ export interface ArenaAiSpec {
   level?: number;
   effort?: ArenaAiEffort | null;
   name?: string;
+  /** listed: it can only answer with a legal move. free: it may write any move, and the match shows the ones that cannot be played. */
+  answers?: 'listed' | 'free';
 }
 
 /** One side of an Arena match, as POST /api/arena/start takes it. */
@@ -595,7 +636,18 @@ export interface ArenaPlayer {
   depth?: number | null;
   engine: string;
   rating: number | null;
-  ai?: { model: string; level: number; effort: ArenaAiEffort | null } | null;
+  /** The engine's own name for itself: "Stockfish 18". */
+  version?: string;
+  ai?: { model: string; level: number; effort: ArenaAiEffort | null; answers?: 'listed' | 'free'; tries?: number; fallback?: 'random'; thinking?: number } | null;
+}
+
+/** Why a move that a language model named cannot be played (torre/games/impossible.py). */
+export interface Impossible {
+  move: string;
+  why: 'gone' | 'theirs' | 'own' | 'there' | 'blocked' | 'king' | 'castle' | 'pawn' | 'reach' | 'unclear' | 'words';
+  piece?: 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen' | 'king';
+  from?: string;
+  to?: string;
 }
 
 /** What an AI player's turn came to: its reason, the replies the harness refused, and the cost. */
@@ -610,6 +662,8 @@ export interface ArenaAiNote {
   tokens: number;
   seconds: number;
   errors?: string[];
+  /** Moves it named that cannot be played. */
+  impossible?: Impossible[];
 }
 
 export interface ArenaMoveNote {
@@ -695,6 +749,9 @@ export interface ArenaMatch {
   cost?: [number, number];
   /** True when the cost cap ended the match. */
   capped?: boolean;
+  /** Impossible moves each AI player tried, and moves the dice picked for it. */
+  impossible?: [number, number];
+  rescued?: [number, number];
 }
 
 export interface ArenaSummary {
@@ -718,33 +775,6 @@ export interface ArenaStatus {
   match: ArenaMatch | null;
   recent: ArenaSummary[];
 }
-
-/** One row of error counts from game_stats.py (a phase, a move bucket, a think-time bucket). */
-export interface StatsRow {
-  bucket?: string; moves: number; inaccuracy: number; mistake: number; blunder: number;
-  error_rate: number | null; blunder_rate: number | null; acpl: number | null; accuracy?: number | null; games?: number;
-}
-export interface StatsWdl { games: number; wins: number; draws: number; losses: number; score_pct: number | null }
-/** /api/stats: the analytics game_stats.build_stats() makes from the archive. */
-export interface GameStatsData {
-  counts: { games: number; analyzed: number; timed_games: number };
-  accuracy: Partial<Record<'opening' | 'middlegame' | 'endgame' | 'overall', StatsRow>>;
-  heatmap: { bucket_size: number; by_move: StatsRow[]; peak: string | null };
-  time: { timed_moves: number; by_think_time: StatsRow[]; by_clock: StatsRow[] };
-  tilt: { recommendation: { break_after_losses: number | null; text: string | null } };
-  performance: { by_rating: Partial<Record<string, StatsWdl>> };
-  summary: { weaknesses: string[]; facts: string[] };
-  motifs?: MotifStats;
-}
-
-/** One tactic from motifs.py: how often, the puzzle theme that trains it, and recent games where it happened. */
-export interface MotifRow {
-  tag: string; slug: string | null; count: number;
-  /** Per 10 games, the newest analyzed games against the ones before; null with too few games. */
-  trend?: { recent: number; earlier: number; direction: 'better' | 'worse' | null } | null;
-  examples: { game_id: string | number; ply: number; fen: string; date?: string | null; opponent?: string | null }[];
-}
-export interface MotifStats { errors: number; games?: number; missed: MotifRow[]; allowed: MotifRow[] }
 
 /** /api/arena/ladder: ratings fitted over every Arena game (ladder.py). */
 export interface ArenaLadderData {

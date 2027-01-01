@@ -1,14 +1,12 @@
 {
- "remaining": "Próximo nível: {{tier}} (mais {{value}})",
- "completeTier": "Todos os níveis conquistados",
  "families": {
   "milestones": "Marcos",
   "tactics": "Tática",
   "strategy": "Estratégia"
  },
  "tiers": {
-  "locked": "Bloqueada",
-  "unlocked": "Desbloqueada",
+  "locked": "A conquistar",
+  "unlocked": "Conquistada",
   "bronze": "Bronze",
   "silver": "Prata",
   "gold": "Ouro"
@@ -17,7 +15,20 @@
  "label": "Conquistas",
  "earned_one": "{{count}} de {{total}} conquistas desbloqueadas",
  "earned_other": "{{count}} de {{total}} conquistas desbloqueadas",
- "intro": "Cada partida que você joga e cada problema que você resolve contam. Desbloqueie uma conquista e siga em frente até o bronze, a prata e o ouro.",
- "maxed": "{{value}} {{unit}} · nível máximo",
- "toNext": "{{value}} / {{next}} {{unit}}"
+ "turn": "Virar",
+ "close": "Fechar",
+ "step": "{{tier}}: {{value}} {{unit}}",
+ "way": {
+  "play": "Jogar contra um bot",
+  "puzzles": "Resolver problemas",
+  "games": "Rever uma partida",
+  "import": "Trazer suas partidas"
+ },
+ "nearly_one": "{{title}}: falta {{value}}",
+ "nearly_other": "{{title}}: faltam {{value}}",
+ "standing": "{{title}}, {{tier}}, {{value}} {{unit}}",
+ "allGold": "Aqui tudo é ouro",
+ "failed": "Suas conquistas não carregaram.",
+ "again": "Tentar de novo",
+ "colour": "Cor"
 }

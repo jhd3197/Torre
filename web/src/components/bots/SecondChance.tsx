@@ -5,6 +5,7 @@ import { usePlanning } from '../../hooks/usePlanning';
 import { useSounds } from '../../hooks/useSounds';
 import { useNarration } from '../../hooks/useNarration';
 import { api } from '../../lib/api';
+import { finishMove, rememberMove } from '../../lib/returnMove';
 import type { PlaySave } from '../../lib/storage';
 import type { Move } from '../../types';
 import { ChessBoard } from '../ChessBoard';
@@ -21,30 +22,30 @@ export interface Moment {
 // Separate from the full engine report so a long game or an unavailable engine never blocks practice.
 const cache = new WeakMap<PlaySave, { moment: Moment | null }>();
 
-export function MomentButton({ game, onOpen }: { game: PlaySave; onOpen: (moment: Moment) => void }) {
-  const { t } = useTranslation('play');
+/** The turn where mate was on the board, if the finished game had one. Asked for while `on`. */
+export function useMoment(game: PlaySave, on: boolean): Moment | null {
   const [moment, setMoment] = useState<Moment | null>(null);
   useEffect(() => {
     const saved = cache.get(game);
     setMoment(saved?.moment ?? null);
-    if (saved || !game.moves.length) return;
+    if (!on || saved || !game.moves.length) return;
     const request = new AbortController();
     api<{ moment: Moment | null }>('api/played/moment', {
       initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor,
     }, request.signal).then(result => {
       if (request.signal.aborted) return;
       cache.set(game, result);
+      if (result.moment) rememberMove(game);
+      else finishMove(game);
       setMoment(result.moment);
     }).catch(() => { /* Optional on older servers. */ });
     return () => request.abort();
-  }, [game]);
-  return moment && <button type="button" className="button primary turning-open" onClick={() => onOpen(moment)}>
-    {t(`turning.${moment.goal}`)}
-  </button>;
+  }, [game, on]);
+  return moment;
 }
 
 // A sandbox for one decision. No game writes, hints or solution views affect the original score.
-export function SecondChance({ moment, onBack }: { moment: Moment; onBack: () => void }) {
+export function SecondChance({ moment, onBack, onSolved }: { moment: Moment; onBack: () => void; onSolved?: () => void }) {
   const { t } = useTranslation('play');
   const { speak, stop } = useNarration();
   const sounds = useSounds('lesson');
@@ -69,8 +70,10 @@ export function SecondChance({ moment, onBack }: { moment: Moment; onBack: () =>
     const reply = moment.replies[uci];
     setLine([{ uci, san: moment.choices[uci] }, ...(reply ? [reply] : [])]);
     setHint(false);
-    if (moment.answers.includes(uci)) sounds.correct();
-    else sounds.wrong();
+    if (moment.answers.includes(uci)) {
+      onSolved?.();
+      sounds.correct();
+    } else sounds.wrong();
   }
 
   return <section className="turning-point" aria-labelledby="moment-title">

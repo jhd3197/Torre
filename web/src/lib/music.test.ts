@@ -54,6 +54,7 @@ beforeEach(async () => {
   music = await import('./music');
   audio = await import('./audio');
   sounds = await import('./sounds');
+  music.backgroundMusic.set('on'); // Playback tests explicitly opt in.
   dispose = music.initAudio();
 });
 afterEach(() => { dispose(); vi.restoreAllMocks(); });
@@ -102,6 +103,20 @@ test('the next tap wakes an interrupted context, even for effects alone', async 
   await contexts[0].suspend();
   window.dispatchEvent(new Event('pointerup'));
   expect(contexts[0].state).toBe('suspended');
+});
+
+test('the music waits while a film plays its own', async () => {
+  allowed = true;
+  window.dispatchEvent(new Event('click'));
+  await settle();
+  const film = {};
+  music.holdMusic(film, true);
+  expect(contexts[0].disconnected).toBe(1);
+  window.dispatchEvent(new Event('click'));
+  await settle();
+  const started = contexts[0].starts;
+  music.holdMusic(film, false);
+  expect(contexts[0].starts).toBeGreaterThan(started);
 });
 
 test('an effects-only page unlocks before an asynchronous move and respects the shared levels and style', async () => {
@@ -207,4 +222,58 @@ test('the music stays low until every voice is done', async () => {
   expect(level()).toBe(low);
   music.duckMusic(recap, false);
   expect(level()).toBe(full);
+});
+
+test('new players hear effects but music waits for an explicit choice', async () => {
+  localStorage.removeItem(music.backgroundMusic.key);
+  music.backgroundMusic.reset();
+  allowed = true;
+  window.dispatchEvent(new Event('click'));
+  await settle();
+  expect(music.backgroundMusic.get()).toBe('off');
+  expect(contexts[0].levels).toEqual([]);
+  const before = contexts[0].starts;
+  sounds.playEffect('move');
+  expect(contexts[0].starts).toBeGreaterThan(before);
+});
+
+test('a signed-in player hears no guest music while the profile loads and keeps independent effects', () => {
+  dispose();
+  const tag = document.createElement('meta');
+  tag.name = 'account-progress';
+  document.head.append(tag);
+  let profile: {profile: string; choices: Record<string, [number, string]>} | undefined;
+  const saveAudio = vi.fn((id: string, value: string) => {
+    profile!.choices[id] = [2, value];
+    window.dispatchEvent(new Event('torre-progress'));
+  });
+  vi.stubGlobal('torreProgress', { accountAudio: () => profile, saveAudio });
+  try {
+    dispose = music.initAudio(null);
+    allowed = true;
+    window.dispatchEvent(new Event('click'));
+    expect(contexts).toHaveLength(0);
+    profile = {profile: 'player-a', choices: {music: [1, 'off'], 'sound-effects': [1, 'on'], 'effects-volume': [1, '65']}};
+    window.dispatchEvent(new Event('torre-progress'));
+    expect(saveAudio).not.toHaveBeenCalled();
+    expect(music.backgroundMusic.get()).toBe('off');
+    expect(audio.effectsGain()).toBe(0.65);
+    expect(contexts[0].levels).toEqual([]);
+    music.backgroundMusic.set('on');
+    expect(contexts[0].levels.at(-1)).toBeGreaterThan(0);
+    expect(saveAudio).toHaveBeenCalledExactlyOnceWith('music', 'on');
+    audio.muteAll.set(true);
+    expect(saveAudio).toHaveBeenLastCalledWith('mute', '1');
+    music.backgroundMusic.set('off');
+    expect(localStorage.getItem('chess-jd-music')).toBe('on');
+    expect(localStorage.getItem('chess-jd-mute')).toBeNull();
+    dispose();
+    dispose = music.initAudio(null);
+    expect(audio.muteAll.get()).toBe(true);
+    expect(music.backgroundMusic.get()).toBe('off');
+    expect(saveAudio).toHaveBeenCalledTimes(3);
+  } finally {
+    tag.remove();
+    vi.unstubAllGlobals();
+  }
 });

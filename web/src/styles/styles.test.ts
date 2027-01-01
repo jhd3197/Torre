@@ -26,7 +26,7 @@ describe('stylesheets', () => {
     expect(css.length).toBeGreaterThan(10_000);
     expect(css).toContain('.legend-book-note');
     expect(css).toContain('.coach-bubble');
-    expect(css).toContain('.flame.lit');
+    expect(css).toContain('.flame:not(.lit)');
     expect(css).not.toMatch(/\.(stage-board-row|story-hero|arena-setup|settings-index|profile-ratings)\s*\{/);
   });
 

@@ -1,13 +1,13 @@
 {
- "title": "El Juego del Siglo",
+ "title": "La partida del siglo",
  "summary": "Nueva York, 1956: un niño de trece años, Bobby Fischer, sacrifica su dama y gana con una serie de jaques a la descubierta.",
  "unit": "Bobby Fischer",
  "steps": [
   {
    "id": "the-setting",
    "title": "Nueva York, 1956",
-   "text": "Bobby Fischer tenía trece años cuando se sentó frente a Donald Byrne, uno de los jugadores más fuertes de los Estados Unidos, en un torneo en Nueva York. Fischer jugaba con piezas negras. Lo que hizo en esta partida fue tan superior a su edad que los escritores de ajedrez pronto la llamaron el Juego del Siglo. Juegas del lado de Fischer.",
-   "narration": "Nueva York, 1956. Bobby Fischer tiene trece años. Juega con piezas negras contra Donald Byrne, y está a punto de jugar el Juego del Siglo. Tú eres Fischer."
+   "text": "Bobby Fischer tenía trece años cuando se sentó frente a Donald Byrne, uno de los jugadores más fuertes de los Estados Unidos, en un torneo en Nueva York. Fischer jugaba con piezas negras. Lo que hizo en esta partida fue tan superior a su edad que los escritores de ajedrez pronto la llamaron la partida del siglo. Juegas del lado de Fischer.",
+   "narration": "Nueva York, 1956. Bobby Fischer tiene trece años. Juega con piezas negras contra Donald Byrne, y está a punto de jugar la partida del siglo. Tú eres Fischer."
   },
   {
    "id": "the-game",
@@ -18,7 +18,7 @@
      "text": "6.Qb3: La dama de Byrne sale temprano para presionar el centro."
     },
     {
-     "text": "12...Nxc3 13.bxc3: el cambio de caballos debilita la defensa del peón e4 de blancas."
+     "text": "12...Nxc3 13.bxc3: el cambio de caballos debilita la defensa del peón blanco de e4."
     },
     {
      "text": "14.Bxe7: Byrne captura un peón y ataca la torre en f8. Fischer lo ignora."
@@ -33,7 +33,7 @@
      "text": "18.Bxb6: Byrne toma la dama. Ahora mira las piezas negras."
     },
     {
-     "text": "23...axb6: el molino ha terminado. Fischer ha recolectado peones y al alfil, y también tomará la torre en d1."
+     "text": "23...axb6: el molino ha terminado. Fischer se ha llevado peones y el alfil, y también tomará la torre de d1."
     },
     {
      "text": "25...Nxd1: dos torres, dos alfiles y un caballo contra dama, torre y caballo. Lo demás es una cacería."

@@ -1,84 +1,110 @@
 {
- "personal": "Tus problemas · {{total}} nuevos",
- "byTheme": "Problemas por tema",
- "reviewMove": "Revisar {{move}}",
  "page": {
-  "label": "Practica con tus errores"
+  "label": "Tus errores"
  },
- "counts": {
-  "due": "Pendiente",
-  "newToday": "Nuevo hoy",
-  "learned": "Aprendido",
-  "ofTotal": "de {{total}}",
-  "mastered": "Corregidas"
+ "loading": "Tus posiciones se están cargando.",
+ "failed": "Tus posiciones no se cargaron.",
+ "retry": "Reintentar",
+ "noEngine": "Instala Stockfish para comprobar tus jugadas.",
+ "name": {
+  "lessons": "De tus lecciones",
+  "opening": "Apertura",
+  "middlegame": "Medio juego",
+  "endgame": "Final"
  },
- "tryAgain": "Intenta de nuevo",
- "loading": "Cargando tus ejercicios…",
- "done": {
-  "title": "¡Ya estás al día!",
-  "nextReview": "Tu próxima revisión es {{when}}.",
-  "comeBack": "Vuelve mañana para nuevas posiciones.",
-  "newWaiting_one": "{{count}} nueva posición te está esperando; tienes {{perDay}} al día.",
-  "newWaiting_other": "{{count}} nuevas posiciones te están esperando; tienes {{perDay}} al día."
+ "moment": "Jugada {{move}} contra {{opponent}}",
+ "momentNoName": "Jugada {{move}}",
+ "ask": {
+  "played": "Jugaste {{move}}.",
+  "again": "Otra vez: jugaste {{move}}.",
+  "find": "Encuentra algo mejor.",
+  "mate_one": "Aquí tenías mate en una jugada.",
+  "mate_other": "Aquí tenías mate en {{count}} jugadas.",
+  "findMate_one": "Encuéntralo.",
+  "findMate_other": "Encuentra la primera jugada.",
+  "lesson": "Esta la conoces de «{{title}}».",
+  "findLesson": "Encuentra la jugada otra vez."
+ },
+ "piece": {
+  "n": "un caballo",
+  "b": "un alfil",
+  "r": "una torre",
+  "q": "la dama"
+ },
+ "said": {
+  "mate": "Correcto, es jaque mate.",
+  "bestWins": "¡Bien! {{move}} gana {{piece}}.",
+  "best": "¡Bien! {{move}} es la mejor jugada.",
+  "good": "También sirve. {{best}} es aún más fuerte.",
+  "goodLesson": "También sirve.",
+  "wasWins": "Mejor era {{best}}: gana {{piece}}.",
+  "wasMate": "Mejor era {{best}}: lleva al jaque mate.",
+  "was": "Mejor era {{best}}.",
+  "replyWins": "Después de {{played}}, juegan {{reply}} y ganan {{piece}}.",
+  "reply": "Después de {{played}}, responden {{reply}}.",
+  "drop": "Con {{played}} tus opciones bajaron de {{before}}% a {{now}}%.",
+  "checking": "Déjame ver.",
+  "no": "Esa no."
+ },
+ "chance": "Tus opciones de ganar: {{before}}% antes de tu jugada, {{now}}% después",
+ "moves": {
+  "label": "Mostrar en el tablero",
+  "better": "La jugada mejor",
+  "played": "Tu jugada en la partida"
+ },
+ "next": "Siguiente",
+ "finish": "Terminar",
+ "lesson": "Abrir la lección",
+ "row": {
+  "label": "Las posiciones de esta ronda",
+  "now": "{{number}}, {{name}}: en el tablero",
+  "next": "{{number}}, {{name}}: aún falta",
+  "right": "{{number}}, {{name}}: resuelta",
+  "missed": "{{number}}, {{name}}: vuelve al final",
+  "fixed": "{{number}}, {{name}}: resuelta al segundo intento",
+  "later": "{{number}}, {{name}}: vuelve otro día",
+  "somebody": "una partida tuya"
+ },
+ "end": {
+  "all_one": "Corregido",
+  "all_other": "Los {{count}} corregidos",
+  "some": "{{fixed}} de {{count}} corregidos",
+  "sum": "Ya corregiste {{solved}} de {{total}} errores de tus partidas.",
+  "kind": "Ya corregiste {{solved}} de {{total}} errores de este tipo.",
+  "more_one": "Uno más",
+  "more_other": "{{count}} más",
+  "coach": "Volver al entrenador",
+  "play": "Jugar una partida"
  },
  "empty": {
-  "title": "Aún no tienes ejercicios",
-  "body": "Los errores y descuidos de tus partidas analizadas se convierten en ejercicios aquí. Analiza tus partidas para construir tu mazo."
- },
- "why": {
-  "best": "La elección del motor.",
-  "mate": "Jaque mate.",
-  "good": "También es buena. El motor prefirió {{move}}."
- },
- "source": "Contra {{opponent}} · {{date}} · movimiento {{move}}",
- "unknownOpponent": "Desconocido",
- "prompt": {
-  "whiteToMove": "<strong>Juegan las blancas.</strong> Aquí jugaste un {{class}}. Busca una jugada mejor.",
-  "blackToMove": "<strong>Juegan las negras.</strong> Aquí jugaste un {{class}}. Busca una jugada mejor.",
-  "noEngine": "Instala Stockfish para verificar tus respuestas.",
-  "lessonWhite": "<strong>Juegan las blancas.</strong> Resolviste esto en una lección. Encuentra la jugada otra vez.",
-  "lessonBlack": "<strong>Juegan las negras.</strong> Resolviste esto en una lección. Encuentra la jugada otra vez.",
-  "mateWhite_one": "<strong>Juegan las blancas.</strong> Aquí tenías mate en una y no lo viste. Encuéntralo.",
-  "mateWhite_other": "<strong>Juegan las blancas.</strong> Aquí tenías un mate forzado en {{count}} y lo dejaste pasar. Encuentra la primera jugada.",
-  "mateBlack_one": "<strong>Juegan las negras.</strong> Aquí tenías mate en una y no lo viste. Encuéntralo.",
-  "mateBlack_other": "<strong>Juegan las negras.</strong> Aquí tenías un mate forzado en {{count}} y lo dejaste pasar. Encuentra la primera jugada."
- },
- "verdict": {
-  "correct": "<strong>{{move}}</strong> es correcta. {{why}}",
-  "missedAn": "<strong>{{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> fue la mejor jugada.",
-  "missedA": "<strong>{{move}}</strong> sería una {{verdict}}. <best>{{best}}</best> era la mejor jugada."
- },
- "detail": "En la partida que jugaste hiciste {{played}}. Esta posición se repite {{when}}.",
- "actions": {
-  "next": "Siguiente posición",
-  "replay": "Revivir partida",
-  "lesson": "Abrir la lección"
- },
- "modes": {
-  "label": "Modos de entrenamiento",
-  "openings": "Repertorio de aperturas",
-  "endgames": "Práctica de finales",
-  "lessonsOnly": "Repasar solo lecciones",
-  "everything": "Repasarlo todo"
- },
- "today": {
-  "title_one": "Hoy: {{count}} cosa por corregir",
-  "title_other": "Hoy: {{count}} cosas por corregir",
-  "allDone": "Los errores de hoy están corregidos",
-  "steps": {
-   "drills": "Posiciones de tus partidas",
-   "reviews": "Puzzles para reintentar",
-   "mine": "Puzzles nuevos de tus partidas"
+  "games": {
+   "title": "Nada que corregir todavía",
+   "text": "Las jugadas que salgan mal en tus partidas te esperarán aquí."
   },
-  "left_one": "Queda {{count}}",
-  "left_other": "Quedan {{count}}",
-  "go": "Empezar",
-  "drillsDone": "Listo por hoy.",
-  "drillsNone": "Aún no hay. Tus partidas analizadas lo llenan.",
-  "reviewsDone": "Nada pendiente. Los puzzles fallados vuelven aquí.",
-  "mineDone": "Listo por hoy.",
-  "mineNone": "Aún no hay. El análisis los saca de tus partidas."
+  "kind": {
+   "title": "Aquí no hay nada que corregir",
+   "text": "En tus partidas no hay errores de este tipo."
+  },
+  "lessons": {
+   "title": "Nada que repasar todavía",
+   "text": "Los ejercicios de las lecciones que termines vuelven aquí."
+  },
+  "openLessons": "Ver las lecciones",
+  "import": "Traer partidas"
  },
- "lessonSource": "Repaso de la lección {{title}}",
- "lessonDetail": "Este ejercicio vuelve {{when}}. Cada vez que lo resuelves, tarda más en volver."
+ "rest": {
+  "kind": {
+   "title": "Todos estos están corregidos"
+  },
+  "lessons": {
+   "title": "Hoy no hay nada que repasar"
+  },
+  "next": "El siguiente vuelve {{when}}.",
+  "games": {
+   "title": "Todo corregido por hoy"
+  }
+ },
+ "show": "Muéstrame",
+ "chances": "Tus opciones",
+ "percent": "{{value}}%"
 }

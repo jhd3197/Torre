@@ -84,7 +84,7 @@ export function EvalGraph({ points, marks, cursor, initialFen, sans, onGo, bookE
   return (
     <>
       <button type="button" className="eval-strip" onClick={() => setOpen(true)} aria-expanded={open} aria-label={t('graph.open')} title={t('graph.open')}>
-        <span className="eval-strip-label"><Glyph name="expand" /> {t('graph.expand')}</span>
+        <span className="eval-strip-label"><Glyph name="expand" size={13} />{t('graph.expand')}</span>
         <svg viewBox={`0 0 ${total} 100`} preserveAspectRatio="none" aria-hidden="true">
           <path d={area(values)} />
           <line x1="0" x2={total} y1="50" y2="50" />

@@ -1,24 +1,11 @@
 {
-  "skill": "Tipo de final",
-  "allSkills": "Todos los tipos",
-  "unfinished": "Sin terminar",
-  "continueDrill": "Practicar ahora",
   "lastMove": "Repetir última jugada",
-  "reply": "Stockfish jugó {{move}}",
-  "played": "Tu jugada",
-  "empty": "No quedan posiciones pendientes aquí.",
-  "showAll": "Mostrar todos",
   "page": {
-    "label": "Práctica de finales",
-    "modes": "Modos de entrenamiento",
-    "drills": "Ejercicios de errores",
-    "openings": "Repertorio de aperturas"
+    "label": "Práctica de finales"
   },
   "tryAgain": "Intentar de nuevo",
   "loading": "Cargando los finales…",
-  "notFound": "Este final no existe.",
   "noEngine": "Instala Stockfish para jugar estas posiciones.",
-  "intro": "Finales clásicos para jugar contra Stockfish. {{completed}} de {{total}} completados.",
   "groups": {
     "mates": "Mates básicos",
     "pawns": "Finales de rey y peón",
@@ -35,14 +22,8 @@
       "black": "Juegan las negras y hacen tablas"
     }
   },
-  "meta": {
-    "win_one": "en {{count}} jugada",
-    "win_other": "en {{count}} jugadas",
-    "draw_one": "aguanta {{count}} jugada",
-    "draw_other": "aguanta {{count}} jugadas"
-  },
+  "meta": {},
   "status": {
-    "new": "Sin intentar",
     "tried_one": "{{count}} intento",
     "tried_other": "{{count}} intentos",
     "done_one": "Completado en {{count}} jugada",
@@ -57,7 +38,7 @@
   "result": {
     "success": {
       "mate": "¡Jaque mate! Hecho en {{count}} jugadas.",
-      "converted": "Ganado: la posición ya es una victoria clara.",
+      "converted": "¡Ganaste! Tu ventaja ya es suficiente.",
       "held": "Tablas aguantadas durante {{count}} jugadas.",
       "drawn": "Tablas. Bien defendido."
     },
@@ -73,5 +54,28 @@
     "retry": "Intentar de nuevo",
     "next": "Siguiente final",
     "all": "Todos los finales"
+  },
+  "short": {
+    "win": "Ganar",
+    "draw": "Tablas"
+  },
+  "play": "Jugar este final",
+  "progress": "{{done}} de {{total}} finales completados",
+  "allDone": "Todos los finales completados",
+  "again": "Repite uno, quizá en menos jugadas.",
+  "moves": "Jugadas hasta ahora",
+  "task": {
+    "win": {
+      "white_one": "Tienes las blancas. Gana en {{count}} jugada como máximo.",
+      "white_other": "Tienes las blancas. Gana en {{count}} jugadas como máximo.",
+      "black_one": "Tienes las negras. Gana en {{count}} jugada como máximo.",
+      "black_other": "Tienes las negras. Gana en {{count}} jugadas como máximo."
+    },
+    "draw": {
+      "white_one": "Tienes las blancas. Mantén las tablas {{count}} jugada.",
+      "white_other": "Tienes las blancas. Mantén las tablas {{count}} jugadas.",
+      "black_one": "Tienes las negras. Mantén las tablas {{count}} jugada.",
+      "black_other": "Tienes las negras. Mantén las tablas {{count}} jugadas."
+    }
   }
 }

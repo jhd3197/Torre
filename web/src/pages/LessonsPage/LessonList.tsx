@@ -1,32 +1,28 @@
-import { useEffect, useState } from 'react';
+// /lessons: every lesson, by topic, for going straight to one. Story is the guided way through the same lessons, so
+// this shows them in its places: seven islands in the sky, and the land of the picked one below.
+import { useEffect, useState, type CSSProperties } from 'react';
 import '../../styles/_practice-browser.scss';
+import '../../styles/_places.scss';
+import '../../styles/_lesson-library.scss';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { PageTools } from '../../components/PageTools';
+import { Stuck } from '../../components/Stuck';
+import { STORY_CHAPTERS } from '../../data/story';
 import { api } from '../../lib/api';
+import { storyChapterArt } from '../../lib/art';
 import { lessonPath } from '../../lib/routes';
+import { RIDGES } from '../../lib/storyScenery';
 import { useToast } from '../../state/AppData';
 import type { DrillDeck, LessonCard, LessonCategory } from '../../types';
-import { OpeningLibrary } from '../../components/OpeningStory';
-import { LessonTile } from './LessonTile';
+import { LessonStone } from './LessonStone';
 import { useCatalog } from './useCatalog';
 
-/** The lesson library: every lesson as a card, grouped by category. Story is the guided route
- *  through them; this is the catalog for picking any lesson directly. */
 export function LessonList() {
   const { t } = useTranslation('lessons');
   const { catalog, error, load } = useCatalog();
-  const navigate = useNavigate();
-  const toast = useToast();
   const [params, setParams] = useSearchParams();
   const query = params.get('search') ?? '';
-  const mode = params.get('status');
-  const filter = (name: string, value: string) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    setParams(next, { replace: true, preventScrollReset: true });
-  };
-  const [checking, setChecking] = useState<LessonCategory | null>(null);
   // Exercises from finished lessons that are due again (spaced review in Train).
   const [due, setDue] = useState(0);
   useEffect(() => {
@@ -34,90 +30,80 @@ export function LessonList() {
     api<DrillDeck>('api/drills?only=lessons').then(deck => { if (live) setDue(deck.lesson_due ?? 0); }, () => { /* the review is a bonus */ });
     return () => { live = false; };
   }, []);
-  // A placement check over the category's lessons not taken yet: pass one and skip that lesson.
-  function placement(category: LessonCategory) {
-    setChecking(category);
-    api<{ slug: string }>('api/lessons/placement', { category })
-      .then(({ slug }) => navigate(lessonPath(slug)))
-      .catch(e => toast((e as Error).message))
-      .finally(() => setChecking(null));
-  }
-  if (error) return <p className="lessons-empty" role="alert">{error} <button type="button" className="text-button" onClick={load}>{t('list.tryAgain')}</button></p>;
-  if (!catalog) return <p className="lessons-empty" role="status">{t('list.loading')}</p>;
-  const titles = Object.fromEntries(catalog.lessons.map(l => [l.slug, l.title]));
-  const done = new Set(catalog.lessons.filter(l => l.completed).map(l => l.slug));
-  const categories = [...new Set(catalog.lessons.map(l => l.category))];
-  const firstOf = (lesson: LessonCard) => lesson.requires.filter(r => !done.has(r)).map(r => titles[r]);
+
+  if (error) return <Stuck action={{ label: t('list.tryAgain'), onClick: load }}>{error}</Stuck>;
+  if (catalog && !catalog.lessons.length) return <p className="lessons-empty">{t('list.empty')}</p>;
+  const all = catalog?.lessons ?? [];
+  const topics = STORY_CHAPTERS.map(({ id, category }) => {
+    const lessons = all.filter(l => l.category === category);
+    return { id, category, lessons, done: lessons.filter(l => l.completed).length };
+  }).filter(topic => !catalog || topic.lessons.length);
+  // The one in the address, else where there is something left to learn.
+  const picked = topics.find(topic => topic.category === params.get('topic')) ?? topics.find(topic => topic.done < topic.lessons.length) ?? topics[0];
   const search = query.trim().toLowerCase();
-  const hasFilters = !!search || !!mode;
-  const shown = catalog.lessons.filter(item => {
-    if (mode === 'unfinished' && item.completed) return false;
-    if (mode === 'started' && (item.completed || !item.step || item.step >= item.steps)) return false;
-    return !search || [item.title, item.unitTitle, item.summary, t(`categories.${item.category}`)].join(' ').toLowerCase().includes(search);
-  });
-  const videos = hasFilters ? [] : shown.filter(l => l.video);
+  const found = search ? all.filter(item => [item.title, item.unitTitle, item.summary, t(`categories.${item.category}`)].join(' ').toLowerCase().includes(search)) : null;
+  const lessons = found ?? picked.lessons;
+  const titles = Object.fromEntries(all.map(l => [l.slug, l.title]));
+  const done = new Set(all.filter(l => l.completed).map(l => l.slug));
+  const firstOf = (lesson: LessonCard) => lesson.requires.filter(r => !done.has(r)).map(r => titles[r]);
+
   return (
-    <>
-      <div className="lessons-lead">
-        <p className="lessons-intro">
-          {catalog.lessons.length > 0 && t('list.completed', { done: done.size, total: catalog.lessons.length })}
-        </p>
-        <Link className="button" to="/story">{t('list.followStory')}</Link>
-      </div>
-      <div className="practice-tools">
-        <input type="search" value={query} onChange={event => filter('search', event.target.value)}
-          aria-label={t('findLesson')} placeholder={t('findLesson')} />
-        <button type="button" aria-pressed={mode === 'unfinished'} onClick={() => filter('status', mode === 'unfinished' ? '' : 'unfinished')}>{t('unfinishedOnly')}</button>
-        <button type="button" aria-pressed={mode === 'started'} onClick={() => filter('status', mode === 'started' ? '' : 'started')}>{t('resumeOnly')}</button>
-        {hasFilters && <button type="button" onClick={() => setParams({}, { replace: true })}>{t('clearFilters')}</button>}
-      </div>
-      {hasFilters && !shown.length && <p role="status">{t('noLesson')}</p>}
+    <div className="lesson-library">
+      <PageTools>
+        <input type="search" className="lesson-search" value={query} aria-label={t('findLesson')} placeholder={t('findLesson')}
+          onChange={event => setParams(event.target.value ? { search: event.target.value } : { topic: picked.category }, { replace: true, preventScrollReset: true })} />
+      </PageTools>
       {due > 0 && (
         <p className="lessons-review" role="status">{t('list.reviewDue', { count: due })}{' '}
           <Link className="text-button" to="/train?only=lessons">{t('list.reviewNow')}</Link></p>
       )}
-      {!catalog.lessons.length && <p className="lessons-empty">{t('list.empty')}</p>}
-      {videos.length > 0 && (
-        <section className="lesson-group" aria-labelledby="lessons-videos">
-          <div className="lesson-group-head">
-            <h2 id="lessons-videos">{t('list.videos')}</h2>
-            <span>{t('list.videosNote')}</span>
-          </div>
-          <div className="lesson-cards">
-            {videos.map(lesson => <LessonTile key={lesson.slug} lesson={lesson} first={firstOf(lesson)} />)}
-          </div>
+      <div className={`lesson-land place-${found ? 'basics' : picked.category}`}>
+        <nav className="lesson-topics" aria-label={t('list.topics')}>
+          {topics.map(topic => {
+            const count = t('list.groupDone', { done: topic.done, total: topic.lessons.length });
+            return (
+              <Link key={topic.id} to={`?topic=${topic.category}`} replace preventScrollReset data-tip={catalog ? count : undefined}
+                aria-current={!found && topic === picked ? 'true' : undefined}>
+                <img src={storyChapterArt(topic.id)} alt="" width="640" height="640" />
+                <strong>{t(`categories.${topic.category}`)}</strong>
+                {topic.done > 0 && <span className="topic-bar" aria-hidden="true"><i style={{ '--done': topic.done / topic.lessons.length } as CSSProperties} /></span>}
+              </Link>
+            );
+          })}
+        </nav>
+        <svg className="lesson-ridge" viewBox="0 70 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d={RIDGES[found ? 'basics' : picked.category].near} /></svg>
+        <section className="lesson-ground" aria-labelledby="lesson-ground">
+          <h2 className="sr-only" id="lesson-ground">{found ? t('findLesson') : t(`categories.${picked.category}`)}</h2>
+          {!catalog && <p className="sr-only" role="status">{t('list.loading')}</p>}
+          {found && !found.length && <p className="lesson-nothing" role="status">{t('noLesson')}</p>}
+          <ul key={found ? 'found' : picked.category}>
+            {lessons.map(lesson => <LessonStone key={lesson.slug} lesson={lesson} first={firstOf(lesson)} topic={found ? t(`categories.${lesson.category}`) : undefined} />)}
+          </ul>
+          {!found && picked.lessons.length - picked.done >= 2 && <CheckTopic category={picked.category} />}
         </section>
-      )}
-      {categories.map(category => {
-        const lessons = shown.filter(l => l.category === category);
-        if (!lessons.length) return null;
-        const finished = lessons.filter(l => l.completed).length;
-        return (
-          <section key={category} className="lesson-group" aria-labelledby={`lessons-${category}`}>
-            <div className="lesson-group-head">
-              <h2 id={`lessons-${category}`}>{t(`categories.${category}`)}</h2>
-              {!hasFilters && <span>{t('list.groupDone', { done: finished, total: lessons.length })}</span>}
-              {!hasFilters && lessons.length - finished >= 2 && (
-                <button type="button" className="text-button" disabled={checking !== null} onClick={() => placement(category)}>
-                  {t('list.placement')}
-                </button>
-              )}
-            </div>
-            <div className="lesson-cards">
-              {lessons.map(lesson => (
-                <LessonTile key={lesson.slug} lesson={lesson} first={firstOf(lesson)} resume={mode === 'started'} />
-              ))}
-            </div>
-          </section>
-        );
-      })}
-      {!hasFilters && <OpeningLibrary />}
-      {catalog.problems.length > 0 && (
+      </div>
+      {catalog && catalog.problems.length > 0 && (
         <details className="lesson-problems">
           <summary>{t('list.problems', { count: catalog.problems.length })}</summary>
           <ul>{catalog.problems.map(p => <li key={p}>{p}</li>)}</ul>
         </details>
       )}
-    </>
+    </div>
   );
+}
+
+/** A placement check over the topic's lessons not taken yet: pass one and skip that lesson. */
+function CheckTopic({ category }: { category: LessonCategory }) {
+  const { t } = useTranslation('lessons');
+  const navigate = useNavigate();
+  const toast = useToast();
+  const [checking, setChecking] = useState(false);
+  function start() {
+    setChecking(true);
+    api<{ slug: string }>('api/lessons/placement', { category })
+      .then(({ slug }) => navigate(lessonPath(slug)))
+      .catch(e => toast((e as Error).message))
+      .finally(() => setChecking(false));
+  }
+  return <button type="button" className="text-button" disabled={checking} onClick={start}>{t('list.placement')}</button>;
 }

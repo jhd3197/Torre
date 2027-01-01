@@ -1,0 +1,27 @@
+@use "tokens" as *;
+
+/* What stands in a page's place when it could not be loaded (components/Stuck.tsx). */
+.stuck {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: auto;
+  padding: 40px 24px;
+  text-align: center;
+  img {
+    width: 128px;
+    height: auto;
+  }
+  p {
+    max-width: 34ch;
+    margin: 0;
+    color: $pine-deep;
+    font-size: $fs-xl;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .button {
+    min-width: 160px;
+    min-height: 48px;
+  }
+}

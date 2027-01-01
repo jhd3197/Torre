@@ -101,6 +101,7 @@ def update(state, ledger, today, theme_counts, events=()):
         days = _days(focus.get('since'), today)
         if row is None or skill in state['skipped']:
             continue
+        focus.setdefault('start', row['mastery'])
         if days >= 1 and row['trend'] != 'worse' and ready(skill, focus.get('since'), events):
             done = {'skill': skill, 'on': today.isoformat(), 'from': focus.get('start', row['mastery']), 'to': row['mastery']}
             state['graduated'].append(done)
@@ -131,10 +132,15 @@ def update(state, ledger, today, theme_counts, events=()):
 
 
 def act(state, action, skill, today):
-    """The player's say: pin a skill (always in focus), unpin it, or skip it for SKIP_DAYS."""
+    """The player's say: work on a skill now, pin it (always in focus), unpin it, or skip it for SKIP_DAYS."""
     if skill not in skills.SKILLS:
         raise ValueError('There is no such skill.')
-    if action == 'pin':
+    if action == 'choose':
+        # It leads from now on. What was in focus stays behind it, as far as there is room.
+        chosen = next((f for f in state['active'] if f['skill'] == skill), {'skill': skill, 'since': today.isoformat()})
+        state['active'] = [chosen, *(f for f in state['active'] if f['skill'] != skill)][:SLOTS]
+        state['skipped'].pop(skill, None)
+    elif action == 'pin':
         if skill not in state['pinned']:
             state['pinned'] = [skill] + state['pinned'][:SLOTS - 1]
         state['skipped'].pop(skill, None)
@@ -145,7 +151,7 @@ def act(state, action, skill, today):
         state['active'] = [f for f in state['active'] if f['skill'] != skill]
         state['skipped'][skill] = (today + timedelta(days=SKIP_DAYS)).isoformat()
     else:
-        raise ValueError('"action" must be pin, unpin or skip.')
+        raise ValueError('"action" must be choose, pin, unpin or skip.')
     return state
 
 

@@ -32,6 +32,7 @@ function focusVerdict() {
   const verdict = document.querySelector<HTMLElement>('.move-verdict');
   if (!verdict) return;
   verdict.focus({ preventScroll: true });
+  if (verdict.closest('.phone-workspace[data-review]')) return;
   // A full comparison can be taller than the phone. Keep the board and the
   // explanation together instead of scrolling past them to the last variation.
   const phone = verdict.closest('.phone-workspace');
@@ -47,7 +48,7 @@ function focusVerdict() {
 }
 
 export type WorkspaceMode = 'replay' | 'play';
-type PanelTab = 'moves' | 'engine' | 'summary';
+type PanelTab = 'moves' | 'engine' | 'summary' | 'ai';
 
 export interface BoardWorkspaceProps {
   mode: WorkspaceMode;
@@ -76,12 +77,16 @@ export interface BoardWorkspaceProps {
   /** If Rooky already sits at the table, omit the second animated mascot. */
   showEmptyRook?: boolean;
   panelBottom?: ReactNode;
+  /** Beside the keys under a game's moves. */
+  panelFoot?: ReactNode;
   /** The game as a whole (opening, grades, recap): its own Summary tab beside the moves and the engine. */
-  summary?: ReactNode;
+  summary?: ReactNode | ((openAI: () => void) => ReactNode);
+  ai?: ReactNode;
+  finalBoard?: BoardState | null;
   /** Open the Summary tab once for each new key (the game page does when Rooky starts its recap). */
   showSummary?: string | null;
   /** The tab a review opens on: the summary for a game opened as a whole, the moves for a link to one. */
-  startTab?: 'summary' | 'moves';
+  startTab?: 'summary' | 'moves' | 'ai';
   /** Under the review's verdict, above the moves (the game page's evaluation graph). */
   movesTop?: ReactNode;
   /** Your side in a replay: the verdict labels your moves "You" and the other side's "Played". */
@@ -143,9 +148,9 @@ function materialOf(fen: string): number {
 
 export function BoardWorkspace(props: BoardWorkspaceProps) {
   const { mode, initialFen, flipped, onFlip, players, busy = false, busyText,
-    headerActions, heading = true, panelTop, panelBottom, summary, showSummary, startTab, movesTop, boardFooter, judgments, bestMoves, resultText,
+    headerActions, heading = true, panelTop, panelBottom, panelFoot, summary, showSummary, startTab, movesTop, boardFooter, judgments, bestMoves, resultText,
     autoplay = false, onBoard, opening, thinkTimes, longThink, startClock, loading, you, verdictAction, verdictNote, coachMarks, hidePieces, phoneHead, phoneSay, phoneActions } = props;
-  const phone = usePhone() && !!phoneHead;
+  const phone = usePhone(!!props.ai) && !!phoneHead;
   const night = darkTable.use();
   const { t } = useTranslation('board');
   const { engineAvailable, engines } = useGameData();
@@ -184,7 +189,9 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const topLine = engine.result?.lines[0] ?? null;
   // A review splits the panel into tabs; Play has none.
   const [tab, setTab] = useState<PanelTab>(startTab ?? 'moves');
-  const tabs: PanelTab[] = mode === 'replay' ? [...(summary ? ['summary' as const] : []), 'moves', 'engine'] : [];
+  const review = !!props.ai;
+  const tabs: PanelTab[] = review ? ['summary', 'moves', 'ai']
+    : mode === 'replay' ? [...(summary ? ['summary' as const] : []), 'moves', 'engine'] : [];
   const tabbed = tabs.length > 1;
   const activeTab = tabs.includes(tab) ? tab : 'moves';
   useLayoutEffect(() => {
@@ -195,16 +202,17 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const choseTab = useRef(false);
   function chooseTab(name: PanelTab) {
     choseTab.current = true;
+    if (name !== 'moves') {
+      setPlaying(false);
+      setPreview(null);
+      setTrial(null);
+    }
     setTab(name);
   }
   useEffect(() => { if (showSummary && !choseTab.current) setTab('summary'); }, [showSummary]);
-  // Stepping to another move while the summary is up brings the moves forward, to see it reviewed.
-  const tabCursor = useRef(cursor);
-  useEffect(() => {
-    if (tabCursor.current === cursor) return;
-    tabCursor.current = cursor;
-    setTab(current => (current === 'summary' ? 'moves' : current));
-  }, [cursor]);
+  const overview = typeof summary === 'function' ? summary(() => chooseTab('ai')) : summary;
+  // The final position belongs to the overview. Leave the replay cursor where the player paused.
+  const finalPosition = review && activeTab === 'summary' ? props.finalBoard : null;
 
   useEffect(() => { if (board && current) onBoard?.(board); }, [board, current, onBoard]);
   useEffect(() => {
@@ -251,17 +259,29 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   }, [props.reviewFocus]);
   const voice = useReviewVoice({
     brief: playing,
-    enabled: mode === 'replay' && !busy && !loading && !trial, initialFen, moves: props.moves, cursor: props.cursor, judgments, engineId, opening, thinkTimes, longThink, startClock, result: board?.result || resultText,
+    enabled: mode === 'replay' && activeTab === 'moves' && !busy && !loading && !trial, initialFen, moves: props.moves, cursor: props.cursor, judgments, engineId, opening, thinkTimes, longThink, startClock, result: board?.result || resultText,
     before: cursor > 0 && before.current ? before.board : null, after: current ? board : null,
   });
 
   // Autoplay steps forward once a second until the end, letting the coach finish a sentence first.
   useEffect(() => { if (cursor >= moves.length) setPlaying(false); }, [cursor, moves.length]);
   useEffect(() => {
-    if (!playing || voice.speaking) return;
-    const timer = setTimeout(() => onGo(cursor + 1), 900);
+    if (!playing || activeTab !== 'moves' || !current || busy || loading || voice.speaking || cursor >= moves.length) return;
+    const timer = setTimeout(() => onGo(cursor + 1), 1050);
     return () => clearTimeout(timer);
-  }, [playing, cursor, onGo, voice.speaking]);
+  }, [playing, activeTab, current, busy, loading, cursor, moves.length, onGo, voice.speaking]);
+  useEffect(() => {
+    if (!playing) return;
+    const pause = () => { if (document.hidden) setPlaying(false); };
+    document.addEventListener('visibilitychange', pause);
+    return () => document.removeEventListener('visibilitychange', pause);
+  }, [playing]);
+
+  function playReview() {
+    chooseTab('moves');
+    if (cursor >= moves.length) goGame(0);
+    setPlaying(true);
+  }
 
   // Stepping past either end nudges the board that way instead of doing nothing.
   const [bump, setBump] = useState<'back' | 'forward' | null>(null);
@@ -273,6 +293,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   const step = (ply: number) => {
     // The Home button asks for 0, which is the line's own start while exploring.
     if ((ply < firstPly && cursor === firstPly) || ply > moves.length) { setBump(ply < firstPly ? 'back' : 'forward'); return; }
+    if (review) chooseTab('moves');
     onGo(ply);
   };
 
@@ -325,21 +346,29 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
 
   const bottom: Color = flipped ? 'black' : 'white', top: Color = flipped ? 'white' : 'black';
   // A review counts the material on the board: the side ahead shows by how much, beside its name.
-  const material = (mode === 'replay' || phone || props.journeyTable) && board ? materialOf(board.fen) : null;
+  const material = board ? materialOf(board.fen) : null;
   const lead = (color: Color) => material == null ? undefined : (color === 'white' ? material : -material) > 0 ? `+${Math.abs(material)}` : null;
   // In a reviewed game, the move just played gets its grade on the board and a verdict in the panel.
   const judged = mode === 'replay' && !trial && cursor > 0 ? judgments?.get(cursor) : undefined;
   const gradeMark = judged && moves[cursor - 1] ? { square: moves[cursor - 1].uci.slice(2, 4), grade: gradeOf(judged), onReview: showVerdict } : null;
   const status = busy ? (busyText ?? t('status.thinking'))
     : board?.result ? `${board.termination} · ${board.result}`
-    : board ? `${t(`status.${board.turn}ToMove`)}${board.check ? ` · ${t('status.check')}` : ''}` : t('status.loading');
+    : board ? `${board.turn === you && !analysisMode ? t('status.yourMove') : t(`status.${board.turn}ToMove`)}${board.check ? ` · ${t('status.check')}` : ''}` : t('status.loading');
+  // In a game, the row of whoever is to move says so.
+  const turnNote = (color: Color) => analysisMode || phone || !board || board.result || resultText || board.turn !== color ? undefined
+    : status;
   const best = engine.result?.best ?? null;
-  const bestShown = analysisMode && autoAnalysis && showBest && !finished ? best : null;
+  const bestShown = !review && analysisMode && autoAnalysis && showBest && !finished ? best : null;
   // The move actually played from here: the game's next move, or the line's after stepping back.
   const next = analysisMode && !trial && cursor < moves.length ? moves[cursor] : null;
-  const nextShown = showNext ? next?.uci ?? null : null;
-  // Under the board in Play; in review and analysis it sits under the moves it steps through.
-  const playback = (
+  const nextShown = !review && showNext ? next?.uci ?? null : null;
+  // Under the moves it steps through. A game keeps only the keys, and one to draw on the board.
+  const playback = !analysisMode ? (
+    <Playback cursor={cursor} total={moves.length} disabled={busy} onGo={step}>
+      <button type="button" id="draw-mode" aria-pressed={planning.drawMode} aria-label={t('planning.draw')} title={t('planning.drawTitle')}
+        onClick={planning.toggleDrawMode}><Glyph name="pencil" size={18} /></button>
+    </Playback>
+  ) : (
     <Playback progress={moveProgress(initialFen, cursor, moves.length)} cursor={cursor} total={moves.length} disabled={busy}
       onGo={ply => { setPlaying(false); step(ply); }} fen={board?.fen} onCopy={copyFen}
       autoplay={playing} onAutoplay={autoplay ? () => { if (!playing && cursor >= moves.length) onGo(0); setPlaying(!playing); } : undefined} />
@@ -360,14 +389,14 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   );
 
   const interactiveBoard = (
-    <ChessBoard project={table && !journey ? camera.unproject : undefined} board={previewing ?? board} flipped={flipped} planning={planning}
-      lastMove={previewing ? moves[cursor - 2]?.uci : shown.at(-1)?.uci} movable={previewing || !current ? false : movable}
+    <ChessBoard project={table && !journey ? camera.unproject : undefined} board={finalPosition ?? previewing ?? board} flipped={flipped} planning={planning}
+      lastMove={finalPosition ? props.moves.at(-1)?.uci : previewing ? moves[cursor - 2]?.uci : shown.at(-1)?.uci} movable={previewing || !current ? false : movable}
       placing={previewing ? null : placement}
-      onMove={onMove} busy={busy} gradeMark={previewing ? null : gradeMark}
+      onMove={onMove} busy={busy} gradeMark={previewing || finalPosition ? null : gradeMark}
       bestMove={previewing ? (preview === moves[cursor - 1]?.uci ? null : preview) : coachMarks?.arrow ?? bestShown}
       highlight={previewing ? [] : coachMarks?.highlight} annotations={previewing ? [] : coachMarks?.annotations} hidePieces={hidePieces}
       nextMove={previewing ? (preview === moves[cursor - 1]?.uci ? preview : null) : nextShown}
-      evalBar={analysisMode && showEvalBar ? <EvalBar board={board} line={autoAnalysis ? topLine : null} flipped={flipped} /> : undefined} />
+      evalBar={analysisMode && showEvalBar ? <EvalBar board={finalPosition ?? board} line={!finalPosition && autoAnalysis ? topLine : null} flipped={flipped} /> : undefined} />
   );
   const scene = journey ? (
     <div className="journey-mini">
@@ -396,37 +425,48 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
     focused={!!props.reviewFocus || inspected === cursor} onReviewNext={props.onReviewNext}
     bestUci={bestMoves?.[cursor - 1]} engineId={engineId} onPreview={setPreview} onExplore={explore} onGo={ply => { setPlaying(false); onGo(ply); }}
     voice={{ on: voice.on, onToggle: voice.toggle }} you={you} action={verdictAction} note={verdictNote} />
-    : mode === 'replay' && !!judgments?.size && (cursor === 0
+    : mode === 'replay' && !!judgments?.size && !(review && !cursor) && (cursor === 0
       ? <EmptyVerdict title={t('verdict.startTitle')} hint={t('verdict.startHint')} />
       : <EmptyVerdict title={t('verdict.pendingTitle')} hint={t('verdict.pendingHint')} pose="magnify" />);
 
+  const enginePanel = (
+    <EnginePanel status={engine.status} result={engine.result} auto={autoAnalysis} onToggleAuto={() => autoAnalysisSetting.set(!autoAnalysis)}
+      available={engineAvailable} finished={finished}
+      engines={installedEngines} engineId={engineId} onEngineChange={analysisEngine.set} />
+  );
+  const aiPanel = activeTab === 'ai' && (
+    <div className="panel-page review-analysis" id="panel-ai">
+      {props.ai}
+      <details className="review-engine"><summary>{t('panel.engine')}</summary>{enginePanel}</details>
+    </div>
+  );
+
   if (phone) {
-    // A review opens on its summary or its moves; there is no engine tab on a phone.
-    const phoneTab = summary && activeTab === 'summary' ? 'summary' : 'moves';
+    const phoneTab = review ? activeTab : summary && activeTab === 'summary' ? 'summary' : 'moves';
     const stepButton = (to: 'first' | 'previous' | 'next' | 'last', ply: number, off: boolean) => (
       <button type="button" id={to} aria-label={t(`playback.${to}`)} disabled={busy || off} onClick={() => { setPlaying(false); step(ply); }}><NavIcon to={to} /></button>
     );
     return (
-      <section className="workspace phone-workspace" data-mode={mode} data-dark={mode === 'play' && night || undefined} aria-label={t('workspace.label')}>
-        {!table && <PhoneHead {...phoneHead!} title={mode === 'play' ? resultText ?? status : phoneHead!.title} onFlip={onFlip} />}
+      <section className="workspace phone-workspace" data-review={review || undefined} data-tab={phoneTab} data-mode={mode} data-dark={mode === 'play' && night || undefined} aria-label={t('workspace.label')}>
+        {!table && <PhoneHead {...phoneHead!} title={phoneHead!.title ?? resultText ?? status} onFlip={onFlip} />}
         {loading ?? <>
           {summary && (
             <Segments className="bots-segments phone-tabs" role="group" aria-label={t('panel.label')}>
-              {(['summary', 'moves'] as const).map(name => (
+              {(review ? tabs : ['summary', 'moves'] as const).map(name => (
                 <button key={name} type="button" id={`tab-${name}`} aria-pressed={phoneTab === name}
                   className={phoneTab === name ? 'selected' : undefined} onClick={() => chooseTab(name)}>{t(`panel.${name}`)}</button>
               ))}
             </Segments>
           )}
           {phoneTab === 'summary' ? <>
-            <div className="phone-summary" id="panel-summary">{summary}</div>
+            <div className="phone-summary" id="panel-summary">{overview}</div>
             {autoplay && moves.length > 0 && (
               <div className="phone-dock">
                 <button type="button" className="button primary" id="step-through"
-                  onClick={() => { setTab('moves'); goGame(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
+                  onClick={playReview}>{t('panel.stepThrough')}</button>
               </div>
             )}
-          </> : <>
+          </> : phoneTab === 'ai' ? aiPanel : <>
             {props.phoneTalk !== undefined && <div className="phone-talk">{props.phoneTalk}</div>}
             {!journey && <PlayerStrip position="top" color={top} info={players[top]} lead={lead(top)} />}
             <div className="board-column phone-board" data-bump={bump ?? undefined}>{boardView}</div>
@@ -441,7 +481,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
               {mode === 'play' && stepButton('next', cursor + 1, cursor === moves.length)}
             </div>}
             {mode === 'play' && phoneSay}
-            {!table && <span className="sr-only" id="board-status" role="status">{status}</span>}
+            {!table && !(mode === 'play' && resultText) && <span className="sr-only" id="board-status" role="status">{status}</span>}
             {mode === 'replay' ? (
               <div className="phone-dock phone-playback">
                 {stepButton('first', 0, cursor === 0)}
@@ -449,7 +489,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
                 {autoplay && (
                   <button type="button" id="autoplay" className="phone-play" aria-label={playing ? t('playback.pause') : t('playback.autoplay')} disabled={!moves.length}
                     onClick={() => { if (!playing && cursor >= moves.length) onGo(0); setPlaying(!playing); }}>
-                    <img src={`art/ui3d/${playing ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" />
+                    <Glyph name={playing ? 'pause' : 'play'} size={22} />
                     <span>{moveProgress(initialFen, cursor, moves.length)}</span>
                   </button>
                 )}
@@ -465,7 +505,7 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
   }
 
   return (
-    <section className="workspace" data-mode={mode} aria-label={t('workspace.label')}>
+    <section className="workspace" data-review={review || undefined} data-mode={mode} aria-label={t('workspace.label')}>
       <div className="board-column" data-bump={bump ?? undefined}>
         {heading && (
           <div className="board-heading">
@@ -475,10 +515,10 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             </div>
           </div>
         )}
-        {!journey && <PlayerStrip position="top" color={top} info={players[top]} lead={lead(top)} />}
+        {!journey && <PlayerStrip position="top" color={top} info={players[top]} lead={lead(top)} note={turnNote(top)} />}
         {boardView}
-        {!journey && <PlayerStrip position="bottom" color={bottom} info={players[bottom]} lead={lead(bottom)} />}
-        {analysisMode && (
+        {!journey && <PlayerStrip position="bottom" color={bottom} info={players[bottom]} lead={lead(bottom)} note={turnNote(bottom)} />}
+        {analysisMode && !review && (
           <div className="arrow-legend" aria-label={t('arrows.label')}>
             <button type="button" className="arrow-key best" aria-pressed={showBest} disabled={!autoAnalysis || !engineAvailable}
               onClick={() => bestArrow.set(!showBest)} title={t('arrows.bestTitle')}>
@@ -491,11 +531,10 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {next && best && next.uci === best && bestShown && <span className="arrow-match"><Glyph name="check" /> {t('arrows.sameMove')}</span>}
           </div>
         )}
-        {!analysisMode && !table && playback}
         {boardFooter}
       </div>
       <aside className="analysis-panel" data-tab={tabbed ? activeTab : undefined}>
-        {!analysisMode && !table && <div className="board-footnote"><span><i className="online-dot" /> <span id="board-status" role="status">{resultText ?? status}</span></span></div>}
+        {!analysisMode && !table && <span className="sr-only" id="board-status" role="status">{resultText ?? status}</span>}
         {panelTop}
         {/* ←/→ stay with the board (stepping moves), so the tabs are plain buttons in the tab order. */}
         {loading ?? <>
@@ -514,32 +553,33 @@ export function BoardWorkspace(props: BoardWorkspaceProps) {
             {/* A reviewed game keeps the verdict's place on every move, so the list below never jumps. */}
             {verdict}
             {movesTop}
-            {mode !== 'replay' && <div className="moves-heading"><span>{t('moves.heading')}</span><span id="game-result">{board?.result || resultText || t('moves.inProgress')}</span></div>}
+            {!analysisMode && (board?.result || resultText) && <p className="moves-heading" id="game-result">{resultText ?? status}</p>}
             <MoveList showEmptyRook={props.showEmptyRook} initialFen={initialFen} moves={props.moves} cursor={props.cursor} onSelect={goGame} judgments={judgments} />
           </div>}
-          {!analysisMode && !table && <PlanningToolbar planning={planning} />}
-          {analysisMode && (
+          {!analysisMode && !table && <>
+            {(planning.drawMode || planning.marks.length > 0) && <PlanningToolbar planning={planning} />}
+            <div className="play-foot">{playback}{panelFoot}</div>
+          </>}
+          {review ? aiPanel : analysisMode && (
             <div className="panel-page panel-engine" id="panel-engine" hidden={!shownTab('engine')}>
-              <EnginePanel status={engine.status} result={engine.result} auto={autoAnalysis} onToggleAuto={() => autoAnalysisSetting.set(!autoAnalysis)}
-                available={engineAvailable} finished={finished}
-                engines={installedEngines} engineId={engineId} onEngineChange={analysisEngine.set} />
+              {enginePanel}
               {tabbed && engine.result && <div className="panel-mascot"><CursorRook size={150} /></div>}
             </div>
           )}
           {summary && (
             <div className="panel-page panel-summary" id="panel-summary" hidden={!shownTab('summary')}>
-              <div className="panel-summary-body">{summary}</div>
+              <div className="panel-summary-body">{overview}</div>
               {/* Back to the start and through the game, the coach saying the highlights. */}
               {autoplay && moves.length > 0 && (
                 <div className="summary-actions">
                   <button type="button" className="button primary" id="step-through"
-                    onClick={() => { setTab('moves'); goGame(0); setPlaying(true); }}>{t('panel.stepThrough')}</button>
+                    onClick={playReview}>{t('panel.stepThrough')}</button>
                 </div>
               )}
             </div>
           )}
           {panelBottom}
-          {analysisMode && playback}
+          {analysisMode && (!review || activeTab === 'moves') && playback}
         </>}
       </aside>
       {tools}

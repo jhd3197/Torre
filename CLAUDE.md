@@ -3,6 +3,18 @@
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, setup and checks, and the README's
 "Run from source" section for how the pieces fit.
 
+## What belongs in this repository
+
+Torre is public: a complete, free chess app for one person on their own computer, with no account.
+
+- Put here what helps somebody who plays alone: the board, games and their review, lessons, puzzles,
+  Story, the Arena, the coach with the player's own key.
+- Leave out what needs an account, other players, a server or a payment, and do not add opponents,
+  countries or their art. Those belong to the hosted version, torre.sh, in its own repository.
+- A page that both versions use may live here. The part that needs the site is off by default: check
+  `isHosted()` or `useHostedAccount()`, show nothing without them, and ask no `auth/` address.
+- Everything pushed here can be read by anyone, on any branch. Read what a push adds first.
+
 ## Changelog: part of finishing a change
 
 Update `CHANGELOG.md` under `## Unreleased` in the same change whenever it affects players,

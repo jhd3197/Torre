@@ -1,161 +1,189 @@
-// /play/bots on a phone: search, the collections as chips, the event that is on, every bot in a
-// two-column grid, and a sheet from the bottom that sets up the game with the one you tap.
+// /play/bots on a phone, and every collection's own page: the collections as chips, a few places to start, then
+// everyone's face and first name, by how hard they are for you, and a sheet from the bottom that sets up the
+// game with the one you tap.
 import { StudioSlot } from '../StudioSlot';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { botPicture, coachRating, moreCountriesUrl, type Bot } from '../../data/bots';
-import { keptCount, lockOf, type BotCollection } from '../../data/collections';
-import { loadEvents, isKept } from '../../lib/events';
-import { loadStars } from '../../lib/stars';
+import { moreCountriesUrl } from '../../data/bots';
+import type { BotCollection } from '../../data/collections';
+import type { useBotCollections } from '../../hooks/useBotCollections';
+import { NEAR_FIRST, useRoster, type BotPick, type Difficulty } from '../../hooks/useRoster';
+import { shortName } from '../../lib/botName';
+import { loadPlay } from '../../lib/storage';
+import { LegendHall } from '../LegendHall';
 import { BACK_ICON } from '../workspace/PhoneParts';
 import { Mascot } from '../Reward';
 import { Segments } from '../Segments';
-import { BotPlayPanel, starsKey } from './BotPlayPanel';
+import { BotCell } from './BotCell';
+import { BotFace } from './BotFace';
+import { BotPlayPanel } from './BotPlayPanel';
 import { Flag } from './Flag';
+import { Stage } from './Stage';
 import { Glyph } from '../Glyph';
-import { SuggestedGame, type BotPick } from './SuggestedGame';
-import type { BotSuggestion } from '../../lib/botSuggestion';
 
 type Sort = 'near' | 'easy';
-
-/** How hard a bot is for you, from the gap between its rating and yours. */
-function difficulty(elo: number, yours: number | null): 'easy' | 'fair' | 'hard' | 'boss' | null {
-  if (!yours || elo <= 0) return null;
-  const gap = elo - yours;
-  return gap < -250 ? 'easy' : gap < 100 ? 'fair' : gap < 400 ? 'hard' : 'boss';
-}
+const GROUPS: Record<Sort, readonly Difficulty[]> = { near: NEAR_FIRST, easy: ['easy', 'fair', 'hard', 'boss'] };
 
 const ORDER: Record<BotCollection['kind'], number> = { season: 0, core: 1, theme: 2, country: 3 };
 
-export function PhoneLobby({ collections, rating, savedLabel, suggestion, pick, coach }: {
-  collections: BotCollection[]; rating: number | null; savedLabel: string | null;
-  suggestion: BotSuggestion; pick: BotPick; coach: BotPick;
+/** Time to the end of an event, in days and hours. */
+function useTimeLeft() {
+  const { t } = useTranslation('play');
+  return (event: BotCollection) => {
+    const time = Math.max(0, (event.end ?? 0) - Date.now());
+    return t('phone.left', { days: Math.floor(time / 864e5), hours: Math.floor(time / 36e5) % 24 });
+  };
+}
+
+/** The chosen event: its crest and the time left while it is on, what it was or will be otherwise. */
+function EventNote({ event, kept }: { event: BotCollection; kept: number }) {
+  const { t, i18n } = useTranslation('play');
+  const left = useTimeLeft();
+  const live = event.status === 'live', total = live ? event.need! : event.bots.length;
+  return (
+    <div className="phone-event" data-theme={event.theme}>
+      <p>{live ? `${t('phone.eventGoal', { count: event.need })} ${left(event)}`
+        : event.status === 'ended' ? t('bots.events.blurbEnded', { count: total })
+        : t('bots.events.blurbSoon', { count: total, date: new Date(event.start!).toLocaleDateString(i18n.language, { month: 'long', day: 'numeric' }) })}</p>
+      {(live || event.status === 'ended') && <span className="phone-event-progress">
+        <span className="meter"><i style={{ width: `${Math.min(100, Math.round(kept / (total || 1) * 100))}%` }} /></span>
+        <b>{kept}/{total}</b>
+      </span>}
+    </div>
+  );
+}
+
+export function PhoneLobby({ open, ...lobby }: ReturnType<typeof useBotCollections> & {
+  /** What the address names: a collection, chosen from the start, and one bot, with its card open. */
+  open: { collection?: string; bot: string | null };
 }) {
   const { t } = useTranslation('play');
   const navigate = useNavigate();
-  const [chip, setChip] = useState('all');
+  const { collections, suggestion: { target, reason }, masters } = lobby;
+  const [chip, setChip] = useState(open.collection ?? 'all');
   const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
   const [sort, setSort] = useState<Sort>('near');
-  const [picked, setPicked] = useState<(BotPick & { suggested?: boolean }) | null>(null);
+  // undefined: nothing tapped yet, so the address decides.
+  const [tapped, setPicked] = useState<(BotPick & { suggested?: boolean }) | null | undefined>();
   const [level, setLevel] = useState(1);
-  const stars = loadStars();
-  const progress = loadEvents();
-  const { target, reason } = suggestion;
-  const ratingOf = (bot: Bot) => bot.coach ? coachRating(target) : bot.elo;
+  const roster = useRoster(lobby, level);
+  const { everyone, next, coach, event } = roster;
+  const saved = loadPlay();
 
-  // Events that are on (or about to be) come first, then the always-on sets, the themes and the countries.
+  // The always-on sets come first, then the themes and the countries. The event has its own tile, so its chip is
+  // only there while you look at it.
   const chips = useMemo(() => collections
-    .filter(c => c.bots.length && (c.kind !== 'season' || c.status === 'live' || c.status === 'soon'))
-    .sort((a, b) => ORDER[a.kind] - ORDER[b.kind]), [collections]);
-  const event = collections.filter(c => c.kind === 'season' && c.status === 'live').sort((a, b) => a.end! - b.end!)[0];
+    .filter(c => c.bots.length && (c.kind !== 'season' || c.id === chip))
+    .sort((a, b) => ORDER[a.kind] - ORDER[b.kind]), [collections, chip]);
   const collection = chips.find(c => c.id === chip);
 
-  // Everyone, each once, from where they live; or the chosen collection's own.
-  const pool: BotPick[] = useMemo(() => collection
-    ? collection.bots.map(bot => ({ bot, collection }))
-    : collections.filter(c => c.kind === 'country' || c.kind === 'theme' || c.kind === 'core')
-      .flatMap(c => c.bots.map(bot => ({ bot, collection: c })))
-      .filter((p, i, all) => all.findIndex(o => o.bot.id === p.bot.id) === i), [collection, collections]);
-  const q = query.trim().toLowerCase();
-  const list = pool.filter(({ bot }) => !q || `${bot.name} ${bot.kind} ${bot.tags.join(' ')}`.toLowerCase().includes(q))
-    .sort((a, b) => sort === 'near'
-      ? Math.abs(ratingOf(a.bot) - target) - Math.abs(ratingOf(b.bot) - target)
-      : ratingOf(a.bot) - ratingOf(b.bot));
+  // A search looks through everyone, whatever is chosen.
+  const q = query.trim();
+  const pool = q ? roster.find(q) : collection ? collection.bots.map(bot => ({ bot, collection })) : everyone.filter(p => !p.bot.coach);
+  const list = sort === 'near' ? roster.byDistance(pool) : [...pool].sort((a, b) => a.bot.elo - b.bot.elo);
+  const wanted = open.bot ? (open.collection ? collections.find(c => c.id === open.collection)!.bots.map(bot => ({ bot, collection: collections.find(c => c.id === open.collection)! })) : everyone)
+    .find(({ bot }) => bot.id === open.bot) : undefined;
+  const picked: (BotPick & { suggested?: boolean }) | null | undefined = tapped === undefined ? wanted : tapped;
 
-  const beaten = ({ bot, collection: c }: BotPick) => c.kind === 'season' ? isKept(c.id, bot.id, progress) : (stars[starsKey(bot, level, c)] ?? 0) >= 3;
+  // Hundreds of faces need headings. A collection of its own is a dozen at most.
+  const groups: { name?: Difficulty; bots: BotPick[] }[] = q || collection ? [{ bots: list }] : GROUPS[sort]
+    .map(name => ({ name, bots: list.filter(({ bot }) => roster.levelOf(bot) === name) }))
+    .filter(group => group.bots.length);
 
   // The sheet closes with Escape, like a dialog.
+  const sheet = useRef<HTMLDivElement>(null), shown = picked?.bot.id;
   useEffect(() => {
-    if (!picked) return;
+    if (!shown) return;
+    sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicked(null); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [picked]);
+  }, [shown]);
+  // Its chip can be far along the row.
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => { row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView?.({ inline: 'center', block: 'nearest' }); }, []);
 
-  const left = event?.end ? Math.max(0, event.end - Date.now()) : 0;
-  const kept = event ? keptCount(event, progress) : 0;
+  const left = useTimeLeft();
+  const hall = !q && collection?.id === 'legends';
+  const cell = (pick: BotPick) => <BotCell key={`${pick.collection.id}-${pick.bot.id}`} pick={pick} roster={roster} onPick={setPicked} />;
 
   return (
     <section id="bot-lobby" className="phone-lobby" aria-label={t('lobby.label')}>
       <header className="phone-lobby-head">
-        <Link className="phone-icon-button" to="/" aria-label={t('phone.home')}>{BACK_ICON}</Link>
-        <h1>{t('phone.pickBot')}</h1>
-        {rating && <span className="phone-pill">{t('phone.you', { rating })}</span>}
-        <StudioSlot name="play-actions" />
+        <Link className="phone-icon-button" to={open.collection ? '/play/bots' : '/'} aria-label={t(open.collection ? 'bots.collection.allBots' : 'phone.home')}>{BACK_ICON}</Link>
+        <h1 className={searching ? 'sr-only' : undefined}>{collection?.title ?? t('phone.pickBot')}</h1>
+        {searching
+          ? <label className="phone-search">
+            <input id="bot-search" type="search" autoFocus placeholder={t('phone.search')} aria-label={t('phone.search')} value={query} onChange={e => setQuery(e.target.value)} />
+          </label>
+          : <StudioSlot name="play-actions" />}
+        <button type="button" className="phone-icon-button" aria-label={t(searching ? 'lobby.close' : 'phone.search')}
+          onClick={() => { setSearching(!searching); setQuery(''); }}><Glyph name={searching ? 'cross' : 'search'} /></button>
       </header>
-      {savedLabel && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{savedLabel}</button>}
-      <label className="phone-search">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input id="bot-search" type="search" placeholder={t('phone.search')} aria-label={t('phone.search')} value={query} onChange={e => setQuery(e.target.value)} />
-      </label>
-      <div className="phone-chips" role="group" aria-label={t('phone.collections')}>
-        <Link className="phone-pill" to="/play/960">{t('chess960')}</Link>
+      {saved && <button type="button" id="resume-game" className="phone-resume-bar" onClick={() => navigate('/play')}>{t(saved.result ? 'lobby.finished' : 'lobby.playing')}</button>}
+      <div className="phone-chips" role="group" aria-label={t('phone.collections')} ref={row}>
         {[{ id: 'all', title: t('phone.all') } as BotCollection, ...chips].map(c => (
           <button key={c.id} type="button" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>
-            {c.kind === 'season' && c.status === 'live' && <i className="live-dot" />}
             {c.flag && <Flag code={c.flag} />}
             {c.title}
           </button>
         ))}
+        <Link to="/play/960">{t('chess960')}</Link>
       </div>
 
-      {!q && chip === 'all' && <SuggestedGame pick={pick} coach={coach} reason={reason}
-        onPick={choice => setPicked({ ...choice, suggested: true })} />}
+      <div className="phone-tiles">
+        {!q && chip === 'all' && ([
+          [next, `${shortName(next.bot)} · ${next.bot.elo}`, t(`phone.next.${reason}`)], [coach, coach.bot.name, t('phone.hints')],
+        ] as const).map(([choice, title, note]) => (
+          <button key={choice.bot.id} type="button" className="phone-tile" onClick={() => setPicked({ ...choice, suggested: true })}>
+            <BotFace bot={choice.bot} />
+            <span><strong>{title}</strong><small>{note}</small></span>
+          </button>
+        ))}
+        {!q && chip === 'all' && reason === 'start' && (
+          <Link className="phone-tile" to="/story/placement" state={{ fromBots: true }}>
+            <span><strong>{t('story:check.start')}</strong><small>{t('phone.basics')}</small></span>
+          </Link>
+        )}
+        {event && !q && chip === 'all' && (
+          <button type="button" className="phone-tile phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>
+            <span><strong>{event.title}</strong><small>{left(event)} · {roster.won(event)}/{event.need}</small></span>
+          </button>
+        )}
+      </div>
+
+      {!q && collection?.kind === 'season' && <EventNote event={collection} kept={roster.won(collection)} />}
+
+      <div className="phone-lobby-bar">
+        <span>{t('phone.count', { count: list.length })}</span>
+        {!hall && <Segments className="bots-segments phone-sort">
+          {(['near', 'easy'] as const).map(name => (
+            <button key={name} type="button" aria-pressed={sort === name} className={sort === name ? 'selected' : undefined} onClick={() => setSort(name)}>{t(`phone.sort.${name}`)}</button>
+          ))}
+        </Segments>}
+      </div>
+
+      {hall ? <LegendHall legends={list.map(p => p.bot)} missing={masters.missing} fill={masters.fill} onAdded={masters.replace}
+        card={bot => cell({ bot, collection: collection! })} />
+      : list.length ? groups.map(({ name, bots }) => (
+        <section key={name ?? 'all'} className="phone-bot-group" aria-label={name && t(`phone.group.${name}`)}>
+          {name && <h2>{t(`phone.group.${name}`)} <span>{bots.length}</span></h2>}
+          <div className="bot-cells">{bots.map(cell)}</div>
+        </section>
+      )) : <p className="bots-empty"><Mascot pose="shrug" size={72} />{t('bots.home.noResults')}</p>}
 
       {!q && (chip === 'all' || collection?.flag) && moreCountriesUrl &&
         <a className="phone-pill" href={moreCountriesUrl} target="_blank" rel="noopener noreferrer">{t('bots.home.moreCountries')}</a>}
 
-      {event && !q && (chip === 'all' || chip === event.id) && (
-        <button type="button" className="phone-event" data-theme={event.theme} onClick={() => setChip(event.id)}>
-          <span className="phone-event-top">
-            <span className="phone-event-tag">{t('phone.event')}</span>
-            <span className="phone-event-left">{t('phone.left', { days: Math.floor(left / 864e5), hours: Math.floor(left / 36e5) % 24 })}</span>
-          </span>
-          <strong>{event.title}</strong>
-          <small>{t('phone.eventGoal', { count: event.need })}</small>
-          <span className="phone-event-progress">
-            <span className="meter"><i style={{ width: `${Math.min(100, Math.round(kept / (event.need || 1) * 100))}%` }} /></span>
-            <b>{kept}/{event.need}</b>
-          </span>
-        </button>
-      )}
-
-      <div className="phone-lobby-bar">
-        <span>{t('phone.count', { count: list.length })}</span>
-        <Segments className="bots-segments phone-sort">
-          {(['near', 'easy'] as const).map(name => (
-            <button key={name} type="button" aria-pressed={sort === name} className={sort === name ? 'selected' : undefined} onClick={() => setSort(name)}>{t(`phone.sort.${name}`)}</button>
-          ))}
-        </Segments>
-      </div>
-
-      {list.length ? (
-        <div className="phone-bot-grid">{list.map(pick => {
-          const { bot } = pick, diff = difficulty(ratingOf(bot), rating), won = beaten(pick), locked = !!lockOf(pick.collection, bot, progress);
-          return (
-            <button key={`${pick.collection.id}-${bot.id}`} type="button" className={`phone-bot${locked ? ' locked' : ''}`} onClick={() => setPicked(pick)}>
-              <span className="phone-bot-picture">
-                <img src={botPicture(bot)} alt="" loading="lazy" />
-                <span className="phone-bot-rating">{bot.id === 'sf18' ? `L${level}` : ratingOf(bot)}</span>
-                {won && <span className="phone-bot-won" aria-label={t('phone.beaten')}><Glyph name="star" /></span>}
-              </span>
-              <span className="phone-bot-text">
-                <strong>{bot.name}</strong>
-                <small>{bot.kind.split(' · ')[0]}</small>
-                {diff && <span className={`phone-diff ${diff}`}>{t(`phone.diff.${diff}`)}</span>}
-              </span>
-            </button>
-          );
-        })}</div>
-      ) : <p className="bots-empty"><Mascot pose="shrug" size={72} />{t('bots.home.noResults')}</p>}
-
       {picked && (
         <div className="phone-sheet" role="dialog" aria-modal="true" aria-label={picked.bot.name}>
           <button type="button" className="phone-sheet-backdrop" aria-label={t('lobby.close')} onClick={() => setPicked(null)} />
-          <div className="phone-sheet-body">
+          <div className="phone-sheet-body" ref={sheet} tabIndex={-1}>
             <span className="phone-sheet-grip" aria-hidden="true" />
-            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={lockOf(picked.collection, picked.bot, progress)}
+            <Stage bot={picked.bot} collection={picked.collection} locked={!!roster.lock(picked)} small />
+            <BotPlayPanel bot={picked.bot} collection={picked.collection} lock={roster.lock(picked)}
               suggested={picked.suggested} target={target} level={level} onLevel={setLevel} />
           </div>
         </div>

@@ -6,6 +6,158 @@ the GitHub release's notes.
 
 ## Unreleased
 
+### Added
+
+- **Pick up a lesson or retry a move from your last loss.** Home offers a
+  saved game first, then a position to revisit or the next exercise due.
+  Solving a retry leaves the original game and its result intact.
+
+- **Follow Story straight into the next challenge.** The last lesson in a
+  chapter leads to its gauntlet. Earning the first boss star can open the
+  next chapter even when you lose after playing twenty moves of your own.
+
+- **Play mini-games of a few seconds each.** Open Mini-games in the menu and start the mix: a new board every time,
+  three lives, and it gets faster as you go. Today's mix is the same for everybody. Each of the seven games also has ten
+  levels of its own. A finished round gives 10 XP, three times a day.
+- **Learn an opening from the first move.** Pick one of 20 openings for White, against e4 or against d4. The board shows
+  its first moves, its idea and whom it suits. Play the main line with Rooky, then from memory, and short repeats keep it
+  fresh.
+- **The Arena opens on a match worth watching.** Ten recorded games between AI models and Stockfish play by themselves on
+  a stage, with Rooky's comments, the big moments marked and the winner hidden until you want to know. Each one says which
+  model played, on what day and by which rules.
+- **You see when an AI model tries an impossible move.** The Arena shows the attempt and counts them under the model's
+  name. The model gets three tries, then a random legal move is played for it.
+- **See yourself climb after a win on torre.sh.** When a win or a set of puzzles moves you up this week's list, you watch
+  your row pass the others. If you stay where you are, you see how far the next player is.
+
+### Changed
+
+- **All 245 opponents have new pictures.** They are soft clay figures now, in the style of the other pages, and so are their
+  outfits for the holidays. If you run Torre from source, get them with `.\dev.ps1 art fetch`.
+- **Play shows who you are about to meet.** The bot stands on a big board in front of its town, with its strengths, your
+  color and Start beside it. Everyone else waits next to it by how hard they are for you, by country or by collection, and
+  you can search. What you rarely change sits under More options. The choices for a clock, an opening book and the ladder
+  are gone, because they did nothing.
+- **Picking a bot on a phone is quicker.** Everyone shows as a face with a first name and a rating, so you see twelve at
+  once instead of four. Tap one and its whole card fits the screen: who it is, your color and Start. Countries, events and
+  legends open in the same list.
+- **The game has more room for the board and for whom you play.** On a computer your opponent stands beside a larger
+  board with their words, the moves and the keys in one calm panel, and the row under the board says when it is your move.
+  Arrows are drawn after a tap on the pencil. New games and copying the position are under the three dots.
+- **You choose before a game whether Rooky helps.** On your own, a win earns stars. With Rooky you get hints and can take
+  moves back.
+- **A start button looks like what it starts.** Hit a chess clock to begin a game against somebody. Press the key with a
+  pawn on it for puzzles, lessons, openings, endgames and mini-games. If your device asks for less motion, nothing hops.
+- **The menu has six sections, and each one opens its own pages.** Arena is under Play, your mistakes, openings and
+  endgames are under Puzzles, and your games and insights are under Coach. On a phone, More holds everything that is not a
+  tab. Every page has its own small clay picture. A sidebar that you arranged yourself stays as you left it.
+- **Pages start with what they are for.** The bar with the page's name is gone from every page. A page inside a section
+  has a round button at the top left that takes you back to where you were, also on a phone. Help is at the foot of the
+  menu.
+- **The welcome asks whether you have played chess before.** Teach me opens your first lesson, and I know how to play
+  leads to your first opponent.
+- **Story is a road through seven lands.** Each chapter has its own landscape, its name on a signpost and its boss, who
+  steps out and talks to you. The screens for a lesson's start, its end and the fights stand in the same land.
+- **Puzzles start with one button.** Today's set comes first, and the 36 ideas are squares of a chessboard. Rated, Streak
+  and Storm stand below. Home says how many new puzzles wait today.
+- **All lessons are easier to look through.** Choose one of seven topics, or search by name. The buttons for the moves,
+  for sound and for listening again are bigger on a phone.
+- **Endgames show the position you will play, and a way back.**
+- **Coach is about the one thing you work on now.** A board shows the move from your own game, a sign says how often it
+  happens, and a short path of steps fixes it: your slips, a lesson, a game with Rooky at the board, then games on your
+  own. Your last twelve opponents show whether it gets better, and another weakness is one tap away.
+- **Your mistakes come five at a time, and the board comes first.** You see the move you played and what it did to your
+  chances, look for a better one, and read in a sentence why it is better. The best move is accepted without a wait, and a
+  position you miss comes back at the end of the row. With an AI model set up, Why? opens Rooky's explanation of the move
+  you played. The last screen says how many of your mistakes are fixed.
+- **My games is a diary.** Each day shows your games with the final position, your opponent and the move that decided it.
+  Bring in games stands at the top, and exporting is behind the three dots.
+- **Insights has something to say after five games, also against bots.** Mountains show whether the opening, the
+  middlegame or the endgame costs you the most. Your accuracy, your most common mistake and your results by color and
+  opening follow, and each picture leads to one thing you can do.
+- **The end of a game has its own page.** The last move stays on the board for a moment, then the page takes the whole
+  screen: you and your opponent, how it ended, your stars and what they have to say. On a phone nothing scrolls, and there
+  is one big button for what comes next. On a computer you also see how well you both played, this week's list and a move
+  to try again. The arrow or button at the top left takes you back to the opponents. How each part of the game went,
+  copying the game and sharing it are under the three dots.
+- **Review the game has its own color, and pays 10 points.** See every key move of a game against a bot to the end and the
+  points count for this week's list. Three games a day pay, if they have at least four moves of each side.
+- **A review right after a game is a walk, not a wall of numbers.** Rooky goes over the whole game with a magnifying glass,
+  which you can skip, and the moves that mattered drop onto a graph. Next takes you from one to the other: up to three
+  slips and one move you played very well. On a slip, try a better move yourself or let Rooky show you. Every move with its
+  numbers and the coach are under the three dots, and games you open from My games look as before.
+- **A game opened from My games starts with both ratings.** Rooky's words come right under them, so you no longer scroll
+  past the tables to read how you played. The bot you played looks at you from beside the board, where a chess piece
+  stood before.
+- **Rooky's help in a game is easier to use.** On a phone, Hint and Threat sit in the bar under your thumb and Rooky's
+  words stay above the board, on the smallest screens too. Moves are said in words, such as knight takes on e4, and a
+  threat is a red arrow. When Rooky stops a move, you see what your opponent would answer. Against another bot Rooky now
+  talks as your helper, not as your opponent.
+- **Home on a phone shows what matters, all at once.** Your next step, the game you left, four places to go and a short
+  list for today fit on about one screen. Home opens on what it knew from your last visit, so nothing drops in late while
+  Torre is starting.
+- **Your awards hang on a wall, and each one opens.** The picture fills with color as you get closer, so you see at once
+  which award is next. Tap one to see it large, with how it is earned, how far you are and what brings it closer.
+- **Your profile shows you and the ones you played.** Your figure stands on top with your level, streak and ratings. Below
+  are your record, your last eight games as a row of a board, the opponent you met most, who asks for another game, your
+  best win and your best awards. Your openings and accuracy are in Insights.
+- **Settings is easier to look through.** Every section has a picture, and on a phone each one opens as its own page.
+  Board & pieces shows your choice on a large board while you pick. Show descriptions is under Accessibility now, and help
+  and licenses are under About.
+- **Your own Arena match starts with one question: who against whom?** Pick two faces and start. The number of games, the
+  time per move and the openings are under More choices. Your earlier matches and the ladder are further down.
+- **Small pictures are calmer.** Prizes, puzzle ideas and Rooky's small faces no longer have rays or a white edge around
+  them. XP and the review badges are coins, and the marks for closing, searching, sound and settings all look alike.
+- **The board is a fuller green.** The standard board has deep green and warm cream squares, so the pieces stand out more,
+  and so does the last move. The other board themes in Settings stay as they were.
+- **The daily puzzle on torre.sh has the board of the game.** It has the same squares and pieces as your games and fills
+  its card, so the pieces are larger, above all on a phone. The page of the puzzle also fits a tablet held upright and a
+  phone held sideways.
+- **The menu of torre.sh is the same on every page.** The daily puzzle stands beside it, and Coach leads to the plans.
+
+### Removed
+
+- **Torre on your own computer has no leaderboard page.** It compares the players of torre.sh, so it was always empty
+  there. An old address now opens Home. On torre.sh nothing changes.
+- **Insights no longer shows thinking time, results after a loss or results by the strength of your opponent.** The tabs
+  are gone too: everything is on one page, and old links to a tab open it.
+
+### Fixed
+
+- **Players who know the game meet today's puzzles first.** Home counted only your six newest games, so someone with
+  hundreds of games could still see a beginner's lesson on top.
+- **Your Coach page shows who you played.** Games against bots appear with the bot's picture and name, such as Owen
+  Shutter. Before, they showed a code such as 11-2. The button under a mistake also names the move the way you read it on
+  the board: Why was Qb3 a mistake?
+- **The welcome closes on the first tap.** It used to stay on screen until the server had answered, which could take a few
+  seconds for a new player.
+- **Rooky's words fit the position.** In a lesson from your own game, he now says that something is free to take. Before,
+  he told you to guard your own pieces. A king that steps out of check is no longer said to leave its shelter.
+- **The link under Rooky's words about a game has a clearer name.** It says Your training plan and opens the Coach page,
+  which is free. Your Coach plan sounded like something you pay for.
+- **You can read everything Rooky says during a game.** Long sentences were cut off on many phones, above all when he
+  stopped a move and explained why. Now they fit beside the whole board, in every view and with the phone sideways.
+- **The Journey and Immersive views fill short phones.** The table stood to the left there, with a dark strip beside it. On
+  a tablet, whose turn it is no longer slides under the view buttons.
+- **A review opened right after a game is complete.** If you pressed Review before Torre had finished checking the game,
+  your accuracy, the key moments and Rooky's words stayed away until you opened the game again.
+- **A new queen against a bare king counts as won in the endgame exercises.**
+- **The puzzles page opens again with puzzles saved by an older version.**
+- **Spanish names of famous games and players are right**, for example La Inmortal and Los sacrificios de calidad de
+  Petrosian.
+- **Torre says so when Prompture is too old for a match with an AI model.** It needs version 1.13.11 or newer. With an
+  older one the match broke off with an error nobody could read. To update, run `pip install --upgrade prompture`.
+- **Long Arena matches start.** A match of 100 games was always refused. You can now choose up to 50.
+- **Switches no longer flash blue on Android.** Tapping a row with a switch, or a line such as More options, lit up the
+  whole row in light blue for a moment.
+- **No ring around a button you did not reach with the keyboard.** When a window opened, its main button wore a colored
+  ring, also for people who only tap. Now it shows from the first key you press, and it is easier to see.
+- **The tab on a phone stays lit on the pages under it**, such as openings and endgames under Puzzles.
+- **Choosing a language on a phone no longer pushes the page to the side**, in the game and on torre.sh.
+- **The faces of the bots no longer stay empty.** In the lists on Play, most of the round pictures were never loaded.
+
+## 0.6.9 - 2026-12-28
+
 ### Fixed
 
 - **The first-try number on Puzzles is right.** Each puzzle counts once, so it no longer goes over 100%. Before,

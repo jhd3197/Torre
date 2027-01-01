@@ -1,22 +1,27 @@
-// /import — bring games into the library from chess.com, Lichess, PGN or JDM.
+// /import: bring games into the diary (GameLibrary) from chess.com, Lichess, a PGN or JDM file, or one link. The page
+// is a spread of that book: where the games are on the left, what it needs to know on the right.
 // The server fetches or reads them into a preview (api/import/*); nothing is
 // saved until you pick the games to keep. Then they are analysed like the rest.
+import '../styles/_diary.scss';
 import '../styles/_import.scss';
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { usePoll } from '../hooks/usePoll';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { dayWords } from '../lib/gameDay';
 import { gamePath } from '../lib/routes';
 import { api } from '../lib/api';
 import { combineFiles, decodeScoresheet, MAX_REQUEST, openJdm, readFiles, readMembers, type PickedFile } from '../lib/jdm';
 import type { Archive } from '#jdm-reader';
-import { IMPORT_ART, PAGE_ART } from '../lib/art';
+import { IMPORT_ART } from '../lib/art';
 import { useAnalysis, useGameData, useToast } from '../state/AppData';
 import { GameLinkForm } from '../components/GameLinkForm';
-import { LibraryTools } from '../components/LibraryTools';
+import { SOURCE_ART, SOURCES, type ImportSource } from '../components/diary/SourceLinks';
+import { Glyph } from '../components/Glyph';
+import { Mascot } from '../components/Reward';
 import type { Color } from '../types';
 
-type Source = 'chesscom' | 'lichess' | 'file';
+type Source = Exclude<ImportSource, 'link'>;
 type Range = 'month' | 'quarter' | 'year' | 'all';
 
 interface Candidate {
@@ -30,7 +35,7 @@ export interface ImportStatus {
   games: Candidate[]; failed: Failure[]; addedIds?: string[]; added: number; duplicates: number; players?: { name: string; games: number }[];
 }
 
-const SOURCES: Source[] = ['chesscom', 'lichess', 'file'];
+const NAMED = 3;
 const RANGES: Range[] = ['month', 'quarter', 'year', 'all'];
 /** A fetch reports progress per page of games, so the count moves visibly at this pace. */
 const IMPORT_POLL_MS = 700;
@@ -46,8 +51,8 @@ export function ImportPage() {
   const { t } = useTranslation('import');
   const [status, setStatus] = useState<ImportStatus | null>(null);
   const [params] = useSearchParams();
-  const openFiles = params.get('source') === 'file';
-  const [source, setSource] = useState<Source>(openFiles ? 'file' : 'chesscom');
+  const asked = SOURCES.find(name => name === params.get('source'));
+  const [source, setSource] = useState<ImportSource>(asked ?? 'chesscom');
   const [error, setError] = useState('');
   const { schedule, cancel, signal } = usePoll();
 
@@ -62,15 +67,15 @@ export function ImportPage() {
     try {
       const next = await api<ImportStatus>('api/import/status', undefined, live);
       if (live.aborted) return;
-      // Returning from Games to choose another file must not reopen the previous import's summary.
-      if (openFiles && (next.phase === 'done' || next.phase === 'error')) return;
+      // Coming from the diary to bring in more must not reopen the previous import's summary.
+      if (asked && (next.phase === 'done' || next.phase === 'error')) return;
       setStatus(next);
       if (next.source) setSource(next.source);
       if (next.phase === 'fetching') schedule(refresh, IMPORT_POLL_MS);
     } catch (e) {
       if (!live.aborted) setError((e as Error).message);
     }
-  }, [cancel, schedule, signal, openFiles]);
+  }, [cancel, schedule, signal, asked]);
   useEffect(() => { void refresh(); }, [refresh]);
 
   /** Run a request that answers with the job's status. */
@@ -90,33 +95,33 @@ export function ImportPage() {
   const startOver = () => act('api/import/cancel');
 
   const phase = status?.phase ?? 'idle';
+  const sheet = phase === 'fetching' && status ? <Fetching status={status} onCancel={startOver} />
+    : phase === 'ready' && status ? <Preview status={status} error={error} onCommit={ids => act('api/import/commit', { ids })} onStartOver={startOver} />
+      : phase === 'done' && status ? <Summary status={status} onMore={startOver} /> : null;
   return (
-    <section id="import" className="import-page" aria-label={t('label')}>
-      {phase === 'fetching' && status ? <Fetching status={status} onCancel={startOver} />
-        : phase === 'ready' && status ? <Preview status={status} error={error} onCommit={ids => act('api/import/commit', { ids })} onStartOver={startOver} />
-          : phase === 'done' && status ? <Summary status={status} onMore={startOver} />
-            : (
-              <>
-                <div className="import-panel"><GameLinkForm /></div>
-                <div className="import-sources" role="radiogroup" aria-label={t('sourceLabel')}>
-                  {SOURCES.map(key => (
-                    <button key={key} type="button" role="radio" aria-checked={source === key} className="import-source"
-                      onClick={() => { setSource(key); setError(''); }}>
-                      <span><strong>{t(`sources.${key}.name`)}</strong><small>{t(`sources.${key}.note`)}</small></span>
-                      {key === 'file' && <img src={IMPORT_ART} alt="" width="40" height="40" />}
-                    </button>
-                  ))}
-                </div>
-                <div className="import-panel">
-                  {source === 'file'
-                    ? <FileForm key="file" act={act} choose={phase === 'choose' ? status?.players ?? [] : null} />
-                    : <AccountForm key={source} source={source} act={act} />}
-                  {(error || (phase === 'error' && status?.error)) && <p className="import-error" role="alert">{error || status?.error}</p>}
-                  {phase === 'cancelled' && !error && <p className="import-hint">{t('fetching.cancelled')}</p>}
-                </div>
-                {source === 'file' && phase !== 'choose' && <LibraryTools showImport={false} />}
-              </>
-            )}
+    <section id="import" className="coach-hub diary import-page" aria-label={t('label')}>
+      {sheet ? <div className="book is-single"><div className="book-page">{sheet}</div></div> : (
+        <div className="book is-choice">
+          <div className="book-page">
+            <h2>{t('sourceLabel')}</h2>
+            <div className="source-links" role="radiogroup" aria-label={t('sourceLabel')}>
+              {SOURCES.map(key => (
+                <button key={key} type="button" role="radio" aria-checked={source === key} onClick={() => { setSource(key); setError(''); }}>
+                  <img src={SOURCE_ART[key]} alt="" width="64" height="64" />
+                  <span><strong>{t(`sources.${key}.name`)}</strong><small>{t(`sources.${key}.note`)}</small></span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="book-page is-form">
+            {source === 'link' ? <GameLinkForm />
+              : source === 'file' ? <FileForm key="file" act={act} choose={phase === 'choose' ? status?.players ?? [] : null} />
+                : <AccountForm key={source} source={source} act={act} />}
+            {(error || (phase === 'error' && status?.error)) && <p className="import-error" role="alert">{error || status?.error}</p>}
+            {phase === 'cancelled' && !error && <p className="import-hint">{t('fetching.cancelled')}</p>}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -148,6 +153,7 @@ function AccountForm({ source, act }: { source: 'chesscom' | 'lichess'; act: Act
 
   return (
     <form className="import-form" onSubmit={submit}>
+      <img className="import-mark" src={SOURCE_ART[source]} alt="" width="120" height="120" />
       <label className="import-field">
         <span>{t('account.username', { site })}</span>
         <input required value={username} onChange={e => setUsername(e.target.value)} autoComplete="off" spellCheck={false}
@@ -273,7 +279,7 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
     <form className="import-form import-local" onSubmit={submit} noValidate>
       <div className={`import-drop${dragging ? ' dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)} onDrop={drop}>
-        <img src={IMPORT_ART} alt="" width="48" height="48" />
+        <img src={IMPORT_ART} alt="" width="96" height="96" />
         <p>{t('file.drop')} <button type="button" disabled={busy} className="text-button" onClick={() => input.current?.click()}>{t('file.browse')}</button></p>
         <small>{t('file.kinds')}</small>
         <input ref={input} type="file" multiple accept=".pgn,.jdm,.json,.txt" hidden aria-label={t('file.browse')}
@@ -312,7 +318,7 @@ function FileForm({ act, choose }: { act: Act; choose: { name: string; games: nu
             <li key={f.name}>
               <span>{f.name}</span>
               <button type="button" className="icon-button" disabled={busy} aria-label={t('file.remove', { name: f.name })}
-                onClick={() => setFiles(current => current.filter(x => x.name !== f.name))}>×</button>
+                onClick={() => setFiles(current => current.filter(x => x.name !== f.name))}><Glyph name="cross" /></button>
             </li>
           ))}
         </ul>
@@ -332,7 +338,8 @@ function Fetching({ status, onCancel }: { status: ImportStatus; onCancel: () => 
   const pct = status.total ? Math.round(100 * status.done / status.total) : null;
   const site = status.source ? t(`sources.${status.source}.name`) : '';
   return (
-    <div className="import-panel import-progress">
+    <div className="import-progress">
+      <Mascot pose="magnify" size={190} />
       <h2>{t('fetching.title', { site, username: status.username })}</h2>
       <div className={`import-bar${pct === null ? ' indeterminate' : ''}`} role="progressbar" aria-label={t('fetching.label')}
         aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined}>
@@ -370,11 +377,11 @@ function Preview({ status, error, onCommit, onStartOver }: {
   }
 
   return (
-    <div className="import-panel">
+    <div className="import-preview">
       <div className="import-preview-head">
         <div>
           <h2>{t('preview.title', { count: status.games.length })}</h2>
-          <p className="import-hint">{t('preview.fresh', { count: fresh.length })} · {t('preview.have', { count: status.games.length - fresh.length })}</p>
+          <p className="import-hint">{t('preview.fresh', { count: fresh.length })}{fresh.length < status.games.length && <>, {t('preview.have', { count: status.games.length - fresh.length })}</>}</p>
         </div>
         <div className="import-preview-actions">
           <button type="button" className="text-button" onClick={() => setSelected(new Set(fresh))}>{t('preview.selectNew')}</button>
@@ -401,13 +408,13 @@ function Preview({ status, error, onCommit, onStartOver }: {
                   <tr key={g.id} className={g.exists ? 'exists' : undefined}>
                     <td><input type="checkbox" checked={selected.has(g.id)} onChange={() => toggle(g.id)}
                       aria-label={t('preview.pick', { opponent: g.opponent, date: g.date })} /></td>
-                    <td>{(g.date || '?').replaceAll('.', ' / ')}</td>
+                    <td>{dayWords(g.date)}</td>
                     <td>
                       {g.opponent}{g.opp_rating ? <small> {g.opp_rating}</small> : null}
                       {g.exists && <span className="import-badge">{t('preview.inLibrary')}</span>}
                     </td>
                     <td>{t(`preview.${g.user_color}`)}</td>
-                    <td><span className={`result-badge ${result}`}>{t(`preview.results.${result}`)}</span></td>
+                    <td><strong className="import-result" data-result={result}>{t(`preview.results.${result}`)}</strong></td>
                     <td>{Math.ceil((g.plies || 0) / 2)}</td>
                   </tr>
                 );
@@ -462,15 +469,16 @@ function Summary({ status, onMore }: { status: ImportStatus; onMore: () => void 
   }
 
   return (
-    <div className="import-panel import-done">
-      {status.added > 0 && <img src={PAGE_ART.Games} alt="" width="72" height="72" />}
+    <div className="import-progress">
+      <Mascot pose={status.added > 0 ? 'cheer' : 'shrug'} size={190} />
       <h2>{t('done.added', { count: status.added })}</h2>
       {status.duplicates > 0 && <p className="import-hint">{t('done.duplicates', { count: status.duplicates })}</p>}
       <Failures failed={status.failed} />
-      {status.addedIds?.map(id => {
+      {/* Everything is in the diary, so only the first few are named here. */}
+      {status.addedIds?.slice(0, NAMED).map(id => {
         const game = status.games.find(candidate => candidate.id === id);
         return game && <Link key={id} className="text-button imported-game" to={gamePath(id)}>
-          {t('done.review', { name: game.opponent || id })} · {game.date}
+          {t('done.review', { name: game.opponent || id })}
         </Link>;
       })}
       <div className="import-footer">

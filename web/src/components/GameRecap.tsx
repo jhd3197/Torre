@@ -47,9 +47,8 @@ export function GameRecap({ gameId, recap, analyzed, pose, autoplay = true }: {
   const said = useRef<{ id: string | number | null; lines: string[] } | null>(null);
   if (recap.length > 0 && asked && said.current?.id !== gameId) said.current = { id: gameId, lines: [...recap, ...(coach?.lines ?? [])] };
   const lines = said.current?.id === gameId ? said.current.lines : [];
-  if (!lines.length) {
-    return <div className="panel-mascot" aria-hidden="true"><Mascot pose={pose} size={150} /></div>;
-  }
+  // Rooky holds his place while the coach's part is on its way.
+  if (!lines.length) return recap.length ? <div className="game-recap-rooky" aria-hidden="true"><Mascot pose={pose} size={110} /></div> : null;
   return (
     <RookSpeaker className="game-recap-rooky" lines={lines} pose={pose} rate={REVIEW_RATE} size={110}
       autoKey={autoplay && gameId != null ? recapKey(gameId) : null}>

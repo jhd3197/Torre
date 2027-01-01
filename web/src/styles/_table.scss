@@ -8,7 +8,7 @@
   > .rail-shell,
   > .rail-backdrop,
   > .tabbar,
-  > main > .topbar,
+  > main > .page-bar,
   > main > .rail-menubar {
     display: none;
   }
@@ -186,11 +186,6 @@
     svg {
       width: 22px;
       height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linejoin: round;
-      stroke-linecap: round;
     }
     .play-view-compact {
       display: block;
@@ -211,12 +206,21 @@
     margin: 0;
   }
   .moves-empty > .cursor-rook {
+    display: none;
     width: calc(1.65 * var(--bar-height)) !important;
     height: calc(1.65 * var(--bar-height)) !important;
     bottom: calc(var(--bar-bottom) - 0.15 * var(--bar-height));
   }
-  &:has(.moves-empty .cursor-rook) .table-turn {
-    margin-left: calc(1.45 * var(--bar-height));
+  // It needs a wide bar, and a game with help already shows his face.
+  @include up(lg) {
+    &:has(.moves-empty .cursor-rook):not(:has([data-helper])) {
+      .cursor-rook {
+        display: block;
+      }
+      .table-turn {
+        margin-left: calc(1.45 * var(--bar-height));
+      }
+    }
   }
   .coach-rook {
     max-width: 28vw;
@@ -323,6 +327,7 @@
         padding: 5px 13px;
         border: none;
         border-radius: 16px;
+        box-shadow: none;
         &:hover {
           background: $board-maple-shadow;
         }
@@ -336,14 +341,34 @@
   .coach-hold > img {
     display: none;
   }
-  .play-coach[data-helper] .play-coach-head,
-  .coach-hold[data-helper] {
+  .play-coach[data-helper] .play-coach-head {
     display: flex;
     align-items: center;
     gap: 8px;
     img.mascot {
       display: block;
       flex-shrink: 0;
+    }
+  }
+  // Why he stopped a move takes more words: they run on under his face, and beside the seat the card gets more room.
+  .coach-hold[data-helper] {
+    display: block;
+    img.mascot {
+      display: block;
+      float: left;
+      margin: 0 8px 2px 0;
+    }
+    .coach-hold-actions {
+      clear: both;
+    }
+    @media (orientation: landscape) {
+      top: 2%;
+      translate: none;
+      max-height: 40%;
+      .coach-hold-actions button {
+        flex: 1 1 auto;
+        padding-inline: 8px;
+      }
     }
   }
   .coach-note {
@@ -749,9 +774,14 @@
           object-fit: contain;
           filter: drop-shadow(1px 4px 3px rgba($table-shadow, 0.44));
         }
+        // A long sentence may use the gap between the card and the board.
         p {
-          max-height: max(2.6em, calc(var(--help-height) - 56px));
+          max-height: calc(var(--help-height) - 56px + clamp(26px, 3.9dvh, 30px));
           overflow-y: auto;
+          &[data-long] {
+            font-size: $fs-sm;
+            line-height: 1.22;
+          }
         }
         .play-coach-actions,
         .coach-hold-actions {
@@ -759,18 +789,44 @@
           flex-wrap: nowrap;
           button {
             flex: 1 1 auto;
+            min-width: 0;
             min-height: clamp(34px, 5dvh, 42px);
             padding: 3px 6px;
             font-size: $fs-md;
+            line-height: 1.12;
+            white-space: normal;
           }
         }
       }
+      // The game waits while he explains a move he stopped. On a short phone his card takes the place of the bar, so
+      // that the whole board stays in view.
+      @media (max-height: 760px) {
+        &:has(.coach-hold[data-helper]) .table-bar {
+          visibility: hidden;
+        }
+      }
       .coach-hold[data-helper] {
+        --rook-size: min(18vw, 80px);
         display: block;
+        bottom: calc(var(--help-bottom) - 9px);
+        padding: 7px 10px;
         font-size: $fs-sm;
+        line-height: 1.2;
+        @media (max-height: 760px) {
+          bottom: calc(var(--bar-bottom) + 5px);
+        }
+        strong {
+          font-size: $fs-sm;
+        }
         p {
-          max-height: max(2.6em, calc(var(--help-height) - 68px));
-          margin-bottom: 4px;
+          max-height: 6em;
+          margin: 1px 0 5px;
+        }
+        @media (max-width: 340px) {
+          left: 16px;
+          > img.mascot {
+            display: none;
+          }
         }
       }
     }
@@ -852,15 +908,32 @@
       .coach-rook {
         max-width: calc(26vw - max(14px, env(safe-area-inset-left)));
       }
+      // A narrow card: his face stands at the start of his words, and they run on under it.
       .play-coach[data-helper],
       .coach-hold[data-helper] {
         left: max(var(--bar-edge), env(safe-area-inset-left));
         top: auto;
         bottom: calc(var(--bar-bottom) + var(--bar-height) + 14px);
         max-width: calc(26vw - max(14px, env(safe-area-inset-left)));
-        max-height: 62%;
+        max-height: calc(100% - var(--bar-bottom) - var(--bar-height) - 22px);
         border-radius: 16px 16px 16px 4px;
         font-size: $fs-sm;
+        line-height: 1.22;
+        .play-coach-head {
+          display: block;
+        }
+        img.mascot {
+          float: left;
+          width: 38px;
+          height: 38px;
+          margin: 0 6px 1px 0;
+        }
+        .play-coach-actions,
+        .coach-hold-actions {
+          clear: both;
+          margin-top: 6px;
+          gap: 4px;
+        }
         .play-coach-actions button,
         .coach-hold-actions button {
           min-height: 34px;

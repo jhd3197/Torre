@@ -3437,55 +3437,283 @@
  },
  "openings": {
   "bird": {
+   "aim": "Você controla e5 com o peão f e joga por esse lado.",
+   "answers": {
+    "0": {
+     "why": [
+      "Tome. As pretas dão um peão por um ataque.",
+      "Tome de novo, mas agora vigie h4.",
+      "Isto impede o mate: a dama queria dar xeque em h4."
+     ]
+    }
+   },
    "idea": "As brancas controlam e5 com o peão de f, como em uma Defesa Holandesa com um lance a mais. O rei fica um pouco mais exposto, então cuidado com a diagonal e1–h4.",
    "name": "Abertura Bird",
-   "origin": "Leva o nome de Henry Bird, mestre inglês que insistiu nela no século XIX, quando quase ninguém mais a jogava."
+   "origin": "Leva o nome de Henry Bird, mestre inglês que insistiu nela no século XIX, quando quase ninguém mais a jogava.",
+   "short": "Bird",
+   "suits": "Bom para você que quer uma partida que o rival quase nunca viu.",
+   "why": [
+    "Controle e5 pelo lado.",
+    "Vigie e5 e impeça o xeque em h4.",
+    "Abra caminho para o bispo.",
+    "Abra caminho para o roque.",
+    "Faça o roque logo: sem o peão f, seu rei precisa.",
+    "Prepare e4, seu avanço no centro."
+   ]
   },
   "caro-kann": {
+   "aim": "Você desafia e4, e seu bispo ainda consegue sair.",
+   "answers": {
+    "0": {
+     "why": [
+      "Primeiro o bispo, depois o peão em e6.",
+      "Feche o muro atrás do bispo.",
+      "Ataque d4, a base da cadeia de peões brancos."
+     ]
+    },
+    "1": {
+     "why": [
+      "Retome em direção ao centro.",
+      "O cavalo sai e ataca d4.",
+      "O outro cavalo vem em seguida."
+     ]
+    }
+   },
    "game": {
     "label": "Tal – Smyslov, 1959"
    },
    "idea": "Como na Francesa, as pretas preparam …d5, mas com o peão de c, e assim o bispo de casas claras ainda consegue sair. Sólida e difícil de furar.",
    "name": "Defesa Caro-Kann",
-   "origin": "Leva o nome de Horatio Caro e Marcus Kann, que a analisaram juntos na década de 1880."
+   "origin": "Leva o nome de Horatio Caro e Marcus Kann, que a analisaram juntos na década de 1880.",
+   "short": "Caro-Kann",
+   "suits": "Bom para você que quer uma partida sólida, sem armadilhas cedo.",
+   "why": [
+    "Prepare d5. O bispo de c8 mantém sua saída.",
+    "Desafie e4.",
+    "Tome, e assim seu bispo poderá sair atacando.",
+    "O bispo sai e ataca o cavalo.",
+    "Recue, mas fique na mesma diagonal.",
+    "Abra uma saída para o bispo, ou h5 o prende.",
+    "Não deixe o cavalo branco chegar a e5."
+   ]
   },
   "colle": {
+   "aim": "Você se arruma com calma e depois avança e4.",
+   "answers": {
+    "0": {
+     "why": [
+      "O bispo saiu da ala da dama. Ataque ali.",
+      "Ataque b7, o peão que o bispo deixou sozinho."
+     ]
+    }
+   },
    "idea": "Um esquema tranquilo, com o bispo em d3 e o cavalo em d2, em busca da ruptura e3–e4, que abre linhas na direção do rei preto.",
    "name": "Sistema Colle",
-   "origin": "Leva o nome de Edgar Colle, mestre belga dos anos 1920 que montou seu repertório em torno dele."
+   "origin": "Leva o nome de Edgar Colle, mestre belga dos anos 1920 que montou seu repertório em torno dele.",
+   "short": "Colle",
+   "suits": "Bom para você que gosta de um começo calmo e um golpe forte.",
+   "why": [
+    "Ocupe o centro. A dama protege este peão desde o início.",
+    "O cavalo sai e vigia e5.",
+    "Proteja d4 e abra caminho para o bispo.",
+    "O bispo mira h7, onde o rei preto vai morar.",
+    "Segure d4 para as pretas não romperem o centro.",
+    "Este cavalo prepara e4, o avanço que explica tudo.",
+    "Rei seguro. Seu próximo passo é e4."
+   ]
   },
   "dutch": {
+   "aim": "Você monta um muro de quatro peões e impede e4.",
+   "answers": {
+    "0": {
+     "why": [
+      "Mais um olhar para e4.",
+      "Abra caminho para o bispo.",
+      "Crave o cavalo que luta por e4."
+     ]
+    },
+    "1": {
+     "why": [
+      "Tome. As brancas dão um peão por um ataque.",
+      "Proteja e4 com o cavalo.",
+      "Não se apegue a e4. Contra-ataque em d4."
+     ]
+    }
+   },
    "idea": "As pretas brigam por e4 com o peão de f e muitas vezes atacam na ala do rei, ao preço de um rei um pouco mais exposto.",
    "name": "Defesa Holandesa",
-   "origin": "O nome vem do jogador holandês Elias Stein, que a recomendou em um livro no fim do século XVIII."
+   "origin": "O nome vem do jogador holandês Elias Stein, que a recomendou em um livro no fim do século XVIII.",
+   "short": "Holandesa",
+   "suits": "Bom para você que quer um plano claro: primeiro o muro, depois o ataque.",
+   "why": [
+    "Controle e4 desde o primeiro lance.",
+    "Mais um olhar para e4.",
+    "A primeira pedra do muro.",
+    "Agora as brancas não conseguem mais avançar e4.",
+    "O bispo mira o lado do rei branco.",
+    "O muro está pronto: c6, d5, e6, f5."
+   ]
   },
   "english": {
+   "aim": "Você controla o centro pelo lado.",
+   "answers": {
+    "0": {
+     "why": [
+      "Os mesmos primeiros passos, não importa o que as pretas joguem.",
+      "Abra espaço para o bispo.",
+      "O bispo atravessa o centro pela diagonal longa."
+     ]
+    },
+    "1": {
+     "why": [
+      "Mais um olhar para d5.",
+      "As pretas deixaram o centro livre. Ocupe."
+     ]
+    }
+   },
    "idea": "As brancas controlam d5 pelo lado e mantêm a flexibilidade: a partida pode virar uma Siciliana com as cores trocadas ou se transformar em uma abertura de 1.d4.",
    "name": "Abertura Inglesa",
-   "origin": "O nome vem do campeão inglês Howard Staunton, que a jogou em seu famoso match de 1843 contra Saint-Amant."
+   "origin": "O nome vem do campeão inglês Howard Staunton, que a jogou em seu famoso match de 1843 contra Saint-Amant.",
+   "short": "Inglesa",
+   "suits": "Bom para você que prefere planos calmos a brigas no começo.",
+   "why": [
+    "Lute por d5 pelo lado.",
+    "Mais um olhar para d5.",
+    "Abra espaço para o bispo.",
+    "Troque um peão lateral por um central.",
+    "O bispo mira o cavalo de d5 pela diagonal longa.",
+    "Ataque e5 e prepare o roque.",
+    "Rei seguro. Seu plano: avançar na ala da dama."
+   ]
   },
   "french": {
+   "aim": "Você deixa as brancas avançarem e depois ataca d4 sem parar.",
+   "answers": {
+    "0": {
+     "why": [
+      "Ataque e4 mais uma vez.",
+      "Saia da cravada.",
+      "Recue. Depois você ataca d4 com c5."
+     ]
+    },
+    "1": {
+     "why": [
+      "Retome. Agora seu bispo de c8 está livre.",
+      "O cavalo sai, e você prepara o roque.",
+      "O bispo mira o lado do rei branco."
+     ]
+    }
+   },
    "idea": "As pretas preparam …d5 para desafiar e4. A posição é sólida, mas o bispo de casas claras costuma ficar preso atrás do peão de e6.",
    "name": "Defesa Francesa",
-   "origin": "O nome vem de uma partida por correspondência entre Londres e Paris, na década de 1830, em que a equipe de Paris a usou."
+   "origin": "O nome vem de uma partida por correspondência entre Londres e Paris, na década de 1830, em que a equipe de Paris a usou.",
+   "short": "Francesa",
+   "suits": "Bom para você que gosta de segurar primeiro e contra-atacar depois.",
+   "why": [
+    "Prepare d5. Seu bispo de c8 precisa esperar um pouco.",
+    "Desafie e4.",
+    "Ataque d4, a base da cadeia de peões brancos.",
+    "Um segundo ataque a d4.",
+    "Um terceiro, e a dama também mira b2.",
+    "Troque, e nenhum peão protege mais d4.",
+    "A caminho de f5, onde ataca d4 mais uma vez."
+   ]
   },
   "italian": {
+   "aim": "Seu bispo mira f7, bem ao lado do rei preto.",
+   "answers": {
+    "0": {
+     "why": [
+      "As pretas atacam e4. Proteja e siga com seu plano.",
+      "A mesma montagem de antes. d4 vem depois."
+     ]
+    },
+    "1": {
+     "why": [
+      "As pretas perderam tempo na borda. Abra o centro já.",
+      "Retome. Você tem mais peças em jogo que as pretas."
+     ]
+    }
+   },
    "idea": "O bispo mira f7, a casa mais fraca perto do rei preto. Desenvolva rápido, faça o roque e prepare d4.",
    "name": "Abertura Italiana",
-   "origin": "O nome vem dos mestres italianos dos séculos XVI e XVII, como Gioachino Greco, que a analisaram. Sua linha principal, mais calma, se chama Giuoco Piano, “o jogo tranquilo”."
+   "origin": "O nome vem dos mestres italianos dos séculos XVI e XVII, como Gioachino Greco, que a analisaram. Sua linha principal, mais calma, se chama Giuoco Piano, “o jogo tranquilo”.",
+   "short": "Italiana",
+   "suits": "Bom para você que gosta de tirar as peças rápido.",
+   "why": [
+    "Ocupe o centro e abra caminho para o bispo e a dama.",
+    "O cavalo sai e ataca o peão de e5.",
+    "O bispo mira f7, a casa mais fraca perto do rei preto.",
+    "Prepare d4: dois peões lado a lado no centro.",
+    "Primeiro proteja e4. Não há pressa com d4.",
+    "Seu rei fica seguro e a torre entra em jogo."
+   ]
   },
   "kings-gambit": {
+   "aim": "Você dá um peão para abrir a coluna f contra o rei.",
+   "answers": {
+    "0": {
+     "why": [
+      "Ataque logo a cadeia de peões.",
+      "Salte à frente. Agora f7 e g4 são seus alvos."
+     ]
+    },
+    "1": {
+     "why": [
+      "Não tome e5: a dama daria xeque em h4.",
+      "O outro cavalo sai. Se as pretas tomarem f4 agora, jogue d4."
+     ]
+    }
+   },
    "game": {
     "label": "Partida Imortal, Londres 1851"
    },
    "idea": "As brancas oferecem o peão de f para escancarar a coluna f e o centro, e aceitam o risco para o rei em troca de um ataque rápido.",
    "name": "Gambito do Rei",
-   "origin": "O favorito da era romântica, no século XIX, quando sacrifícios e ataques mandavam no tabuleiro."
+   "origin": "O favorito da era romântica, no século XIX, quando sacrifícios e ataques mandavam no tabuleiro.",
+   "short": "Gambito do Rei",
+   "suits": "Bom para você que adora atacar e não teme o risco.",
+   "why": [
+    "Ocupe o centro e abra caminho para o bispo e a dama.",
+    "Ofereça um peão. Se as pretas tomarem, o centro é seu.",
+    "Primeiro impeça o xeque da dama em h4.",
+    "Tome. Quanto mais linhas abertas, melhor para você.",
+    "O bispo protege d5 e mira f7.",
+    "Seu rei fica seguro, e a torre fica na coluna f."
+   ]
   },
   "kings-indian": {
+   "aim": "As brancas ficam com o centro; você, com o ataque ao rei.",
+   "answers": {
+    "0": {
+     "why": [
+      "Retome.",
+      "Retome. Sua torre fica na coluna aberta.",
+      "O truque! Seu bispo agora ataca o cavalo de e5."
+     ]
+    },
+    "1": {
+     "why": [
+      "A mesma montagem também funciona aqui.",
+      "O bispo mira d4 de longe.",
+      "Rei seguro. Depois d6 e, mais tarde, e5."
+     ]
+    }
+   },
    "idea": "As pretas deixam as brancas montarem um centro grande e depois o atacam, muitas vezes com …e5 e uma avalanche de peões na ala do rei.",
    "name": "Defesa Índia do Rei",
-   "origin": "As defesas “índias” devem o nome ao jogador indiano Moheschunder Bannerjee, que no século XIX jogava esquemas com fianqueto como este. Em meados do século XX, ela virou uma arma da elite."
+   "origin": "As defesas “índias” devem o nome ao jogador indiano Moheschunder Bannerjee, que no século XIX jogava esquemas com fianqueto como este. Em meados do século XX, ela virou uma arma da elite.",
+   "short": "Índia do Rei",
+   "suits": "Bom para você que gosta de partidas afiadas e de atacar o rei.",
+   "why": [
+    "Impeça e4 por enquanto.",
+    "Abra espaço para o bispo.",
+    "O bispo mira d4 de longe.",
+    "Impeça e5 e prepare-se para jogá-lo você.",
+    "Rei seguro antes de a briga começar.",
+    "Agora ataque o centro. Era isso que você esperava.",
+    "Ataque d4, e as brancas precisam decidir."
+   ]
   },
   "kings-knight": {
    "idea": "As brancas desenvolvem e atacam o peão de e5 em um só lance. A Italiana, a Ruy López, a Escocesa e a Philidor começam todas desta posição.",
@@ -3498,27 +3726,135 @@
    "origin": "O nome vem do peão na frente do rei, o primeiro lance mais popular da história do xadrez."
   },
   "london": {
+   "aim": "Você monta a mesma pequena pirâmide em toda partida.",
+   "answers": {
+    "0": {
+     "why": [
+      "Proteja d4, como sempre.",
+      "Segure d4 pela segunda vez.",
+      "As pretas atacam b2. Responda com a sua dama."
+     ]
+    },
+    "1": {
+     "why": [
+      "O mesmo lance contra qualquer defesa.",
+      "Proteja d4, como sempre.",
+      "O cavalo sai e vigia e5.",
+      "Abra espaço em h2, para nenhum cavalo trocar seu bispo."
+     ]
+    }
+   },
    "idea": "Mais um sistema do que uma linha: d4, Bf4, e3, Cf3, c3 e Bd3 contra quase tudo. O bispo sai antes que e3 feche a passagem.",
    "name": "Sistema Londres",
-   "origin": "O nome vem do torneio de Londres de 1922, em que vários mestres usaram o esquema."
+   "origin": "O nome vem do torneio de Londres de 1922, em que vários mestres usaram o esquema.",
+   "short": "Londres",
+   "suits": "Bom para você que quer um só plano para quase toda partida.",
+   "why": [
+    "Ocupe o centro. A dama protege este peão desde o início.",
+    "O bispo sai primeiro, antes que o peão de e3 o prenda.",
+    "Proteja d4. A pirâmide começa.",
+    "A pirâmide está pronta: c3, d4, e3.",
+    "Este cavalo ajuda a avançar e4 mais tarde.",
+    "O outro cavalo mira e5, sua melhor casa.",
+    "Deixe as pretas tomarem. Aí a coluna h se abre para sua torre."
+   ]
   },
   "philidor": {
+   "aim": "Você monta um muro em volta de e5, difícil de romper.",
+   "answers": {
+    "0": {
+     "why": [
+      "Tome e4. Se tomar e5, as damas são trocadas e você perde um peão.",
+      "A dama ataca o cavalo. Aqui ele está seguro."
+     ]
+    },
+    "1": {
+     "why": [
+      "Primeiro cuide de g5, depois traga o cavalo.",
+      "Agora o cavalo sai e ataca e4."
+     ]
+    }
+   },
    "game": {
     "label": "Partida da Ópera, de Morphy, Paris 1858"
    },
    "idea": "As pretas defendem e5 com um peão em vez de uma peça: sólida, um pouco apertada, com o bispo em e7 e o peão de c pronto para apoiar d5 mais tarde.",
    "name": "Defesa Philidor",
-   "origin": "Leva o nome de François-André Danican Philidor, o jogador mais forte do século XVIII e também um célebre compositor de óperas."
+   "origin": "Leva o nome de François-André Danican Philidor, o jogador mais forte do século XVIII e também um célebre compositor de óperas.",
+   "short": "Philidor",
+   "suits": "Bom para você que não liga para pouco espaço, desde que tudo segure.",
+   "why": [
+    "Ocupe sua parte do centro.",
+    "Proteja e5 com um peão. Isso segura por muito tempo.",
+    "Ataque e4 e deixe e5 onde está.",
+    "Proteja e5 mais uma vez.",
+    "Prepare o roque.",
+    "Seu rei fica seguro e a torre entra em jogo.",
+    "O muro está pronto. Agora a dama também tem espaço."
+   ]
   },
   "pirc": {
+   "aim": "As brancas montam um grande centro, e você o ataca de longe.",
+   "answers": {
+    "0": {
+     "why": [
+      "Siga em frente. Tantos peões também precisam de proteção.",
+      "Golpeie d4 antes que os peões avancem.",
+      "Crave o cavalo. Você recupera o peão."
+     ]
+    },
+    "1": {
+     "why": [
+      "Espere para fazer o roque: as brancas miram ali.",
+      "Comece pelo outro lado do tabuleiro."
+     ]
+    }
+   },
    "idea": "As pretas deixam as brancas tomarem o centro, colocam o bispo em fianqueto em g7 e atacam o centro mais tarde.",
    "name": "Defesa Pirc",
-   "origin": "Leva o nome de Vasja Pirc, grande mestre esloveno do século XX. Sua prima próxima, 1…g6, é a Defesa Moderna."
+   "origin": "Leva o nome de Vasja Pirc, grande mestre esloveno do século XX. Sua prima próxima, 1…g6, é a Defesa Moderna.",
+   "short": "Pirc",
+   "suits": "Bom para você que gosta de esperar e depois golpear.",
+   "why": [
+    "Impeça e5 e não mostre seu plano ainda.",
+    "Ataque e4, e as brancas precisam protegê-lo.",
+    "Abra espaço para o bispo.",
+    "O bispo mira d4 de longe.",
+    "Rei seguro antes de a briga começar.",
+    "Pressione o cavalo que protege d4."
+   ]
   },
   "queens-gambit": {
+   "aim": "Você oferece o peão c para tirar o peão preto do centro.",
+   "answers": {
+    "0": {
+     "why": [
+      "Sem pressa para retomar. Primeiro impeça o avanço e5.",
+      "Agora o bispo mira c4.",
+      "Aí está seu peão de volta, e o bispo fica bem."
+     ]
+    },
+    "1": {
+     "why": [
+      "O cavalo sai e vigia e5.",
+      "Ataque d5 pela segunda vez.",
+      "Impeça b5, ou as pretas ficam com o peão."
+     ]
+    }
+   },
    "idea": "As brancas oferecem o peão de c para tirar o peão de d das pretas do centro. Não é um gambito de verdade: as brancas quase sempre conseguem recuperar o peão.",
    "name": "Gambito da Dama",
-   "origin": "Uma das aberturas mais antigas de que se tem registro, analisada desde os primórdios do xadrez moderno."
+   "origin": "Uma das aberturas mais antigas de que se tem registro, analisada desde os primórdios do xadrez moderno.",
+   "short": "Gambito da Dama",
+   "suits": "Bom para você que gosta de partidas calmas com pressão constante.",
+   "why": [
+    "Ocupe o centro. A dama protege este peão desde o início.",
+    "Ataque d5 pelo lado.",
+    "Ataque d5 pela segunda vez.",
+    "Crave o cavalo que protege d5.",
+    "Proteja d4 e abra caminho para o outro bispo.",
+    "O último cavalo sai. Depois o bispo, e então o roque."
+   ]
   },
   "queens-pawn": {
    "idea": "O peão de d4 já nasce protegido pela dama, então as brancas ocupam o centro sem oferecer um alvo. As partidas tendem a ser mais lentas e estratégicas do que depois de 1.e4.",
@@ -3526,34 +3862,199 @@
    "origin": "O nome vem do peão na frente da dama. Todas as aberturas que começam com 1.d4 nascem daqui."
   },
   "ruy-lopez": {
+   "aim": "Seu bispo pressiona o cavalo que protege e5.",
+   "answers": {
+    "0": {
+     "why": [
+      "Faça o roque. O peão de e4 é uma isca.",
+      "A torre ataca o cavalo pela coluna aberta.",
+      "Aí está seu peão de volta."
+     ]
+    },
+    "1": {
+     "why": [
+      "O cavalo de c6 está cravado. Abra o centro agora.",
+      "Traga a próxima peça. Você tem mais espaço."
+     ]
+    }
+   },
    "idea": "O bispo ataca o cavalo que defende e5. A pressão dura muitos lances, e por isso ela é uma das favoritas dos campeões mundiais há mais de um século.",
    "name": "Ruy López",
-   "origin": "Leva o nome de Ruy López de Segura, padre espanhol que escreveu sobre ela em um livro de xadrez de 1561. Também é chamada de Abertura Espanhola."
+   "origin": "Leva o nome de Ruy López de Segura, padre espanhol que escreveu sobre ela em um livro de xadrez de 1561. Também é chamada de Abertura Espanhola.",
+   "short": "Ruy López",
+   "suits": "Bom para você que gosta de uma pressão lenta e longa.",
+   "why": [
+    "Ocupe o centro e abra caminho para o bispo e a dama.",
+    "O cavalo sai e ataca o peão de e5.",
+    "Ataque o cavalo que protege e5.",
+    "Recue, mas continue de olho nesse cavalo.",
+    "Faça o roque agora. Se as pretas tomarem e4, você recupera o peão.",
+    "A torre protege e4. Agora as pretas precisam cuidar de e5.",
+    "Um lugar seguro, e daqui o bispo mira f7."
+   ]
   },
   "scandinavian": {
+   "aim": "Você ataca e4 logo no primeiro lance.",
+   "answers": {
+    "0": {
+     "why": [
+      "Primeiro o bispo, depois o peão em e6.",
+      "Feche o muro atrás do bispo.",
+      "Ataque d4, a base da cadeia de peões brancos."
+     ]
+    },
+    "1": {
+     "why": [
+      "Crave o cavalo.",
+      "O cavalo sai e mira d4.",
+      "Faça o roque grande. A torre fica atrás da sua dama."
+     ]
+    }
+   },
    "idea": "As pretas desafiam e4 logo de cara. Depois de 2.exd5 Dxd5, a dama sai cedo, então as pretas precisam estar prontas para movê-la de novo.",
    "name": "Defesa Escandinava",
-   "origin": "O nome vem dos jogadores escandinavos que a analisaram no século XIX. Costuma ser citada como a abertura da partida mais antiga já registrada, em Valência, em 1475."
+   "origin": "O nome vem dos jogadores escandinavos que a analisaram no século XIX. Costuma ser citada como a abertura da partida mais antiga já registrada, em Valência, em 1475.",
+   "short": "Escandinava",
+   "suits": "Bom para você que quer a sua abertura, seja qual for o plano das brancas.",
+   "why": [
+    "Ataque e4 de uma vez.",
+    "Retome. A dama vai ter que se mover de novo.",
+    "Saia de lado. Daqui a dama mira c3.",
+    "O cavalo sai e vigia e4.",
+    "Dê à dama um caminho para casa.",
+    "O bispo sai antes de o peão ir para e6.",
+    "Feche o muro atrás do bispo."
+   ]
   },
   "scotch": {
+   "aim": "Você abre o centro no terceiro lance.",
+   "answers": {
+    "0": {
+     "why": [
+      "As pretas atacam seu cavalo. O bispo o protege.",
+      "A dama também ataca, então some um peão.",
+      "Traga o bispo. O roque vem em seguida."
+     ]
+    },
+    "1": {
+     "why": [
+      "Retome com a dama. Não há cavalo por perto para expulsá-la.",
+      "O outro cavalo sai. Você tem mais espaço."
+     ]
+    }
+   },
    "idea": "As brancas abrem o centro de uma vez, em vez de construir aos poucos. As peças ganham liberdade, e as pretas precisam responder com precisão.",
    "name": "Abertura Escocesa",
-   "origin": "O nome vem de um match por correspondência entre Edimburgo e Londres, em 1824, em que a equipe de Edimburgo a jogou."
+   "origin": "O nome vem de um match por correspondência entre Edimburgo e Londres, em 1824, em que a equipe de Edimburgo a jogou.",
+   "short": "Escocesa",
+   "suits": "Bom para você que quer linhas abertas logo.",
+   "why": [
+    "Ocupe o centro e abra caminho para o bispo e a dama.",
+    "O cavalo sai e ataca o peão de e5.",
+    "Abra o centro de uma vez.",
+    "Retome. Seu cavalo fica forte no centro.",
+    "As pretas atacam e4. Este cavalo protege o peão.",
+    "Seu cavalo de c3 está cravado. Troque primeiro o outro; depois o bispo protege e4.",
+    "Agora o bispo protege e4 e você pode fazer o roque."
+   ]
   },
   "sicilian": {
+   "aim": "Você troca um peão lateral por um central e joga para vencer.",
+   "answers": {
+    "0": {
+     "why": [
+      "Feche a diagonal do bispo. Depois você joga d5.",
+      "Expulse o bispo e ocupe o centro.",
+      "Retome. O bispo precisa se mover de novo."
+     ]
+    },
+    "1": {
+     "why": [
+      "Ataque e4. O cavalo branco não pode mais protegê-lo de c3.",
+      "Uma casa forte no centro.",
+      "Tome e depois ataque e5 com d6."
+     ]
+    }
+   },
    "idea": "As pretas brigam por d4 pelo lado e criam um jogo desequilibrado. É a resposta mais popular a 1.e4 entre os mestres, e a mais afiada.",
    "name": "Defesa Siciliana",
-   "origin": "Autores italianos já a descreviam no fim do século XVI, e o nome vem de jogadores da Sicília."
+   "origin": "Autores italianos já a descreviam no fim do século XVI, e o nome vem de jogadores da Sicília.",
+   "short": "Siciliana",
+   "suits": "Bom para você que quer vencer de pretas, não só segurar.",
+   "why": [
+    "Lute por d4 pelo lado.",
+    "Impeça e5 e abra caminho para o bispo de c8.",
+    "Troque um peão lateral por um central.",
+    "Ataque e4, e as brancas precisam protegê-lo.",
+    "Abra espaço para o bispo. Esta forma se chama Dragão.",
+    "O bispo atravessa todo o centro.",
+    "Rei seguro. Depois sua torre vai para a coluna c."
+   ]
   },
   "slav": {
+   "aim": "Você segura d5, e seu bispo ainda consegue sair.",
+   "answers": {
+    "0": {
+     "why": [
+      "Retome em direção ao centro.",
+      "Proteja d5 mais uma vez.",
+      "Os dois cavalos saíram, e d5 está firme."
+     ]
+    },
+    "1": {
+     "why": [
+      "As brancas jogam o Londres. Ataque d4 de uma vez.",
+      "Um segundo ataque a d4.",
+      "O outro cavalo vem em seguida."
+     ]
+    }
+   },
    "idea": "As pretas defendem d5 com o peão de c em vez do peão de e, e assim o bispo de casas claras ainda pode sair para f5 ou g4.",
    "name": "Defesa Eslava",
-   "origin": "O nome vem dos muitos mestres eslavos que a desenvolveram no início do século XX."
+   "origin": "O nome vem dos muitos mestres eslavos que a desenvolveram no início do século XX.",
+   "short": "Eslava",
+   "suits": "Bom para você que quer uma partida sólida com peças ativas.",
+   "why": [
+    "Ocupe seu lugar no centro.",
+    "Proteja d5 e deixe livre a saída do bispo.",
+    "Proteja d5 mais uma vez.",
+    "Tome agora. Com b5 você poderia ficar com o peão.",
+    "Seu bispo sai, o orgulho desta abertura.",
+    "Feche o muro atrás do bispo.",
+    "Crave o cavalo e depois faça o roque."
+   ]
   },
   "trompowsky": {
+   "aim": "Seu bispo toma o cavalo e deixa as pretas com peões dobrados.",
+   "answers": {
+    "0": {
+     "why": [
+      "Recue. O cavalo de e4 vai ter que se mover de novo.",
+      "Proteja d4 e abra caminho para o bispo.",
+      "Ataque o cavalo de e4."
+     ]
+    },
+    "1": {
+     "why": [
+      "O cavalo está cravado: ocupe todo o centro.",
+      "Troque. Recuar custaria e4.",
+      "O cavalo sai. A dama preta saiu cedo; você está à frente."
+     ]
+    }
+   },
    "idea": "O bispo vai direto para g5, para cravar ou trocar o cavalo de f6 antes que as pretas cheguem a um esquema conhecido.",
    "name": "Ataque Trompowsky",
-   "origin": "Leva o nome do mestre brasileiro Octávio Trompowsky, que o jogou em meados do século XX."
+   "origin": "Leva o nome do mestre brasileiro Octávio Trompowsky, que o jogou em meados do século XX.",
+   "short": "Trompowsky",
+   "suits": "Bom para você que quer surpreender no segundo lance.",
+   "why": [
+    "Ocupe o centro. A dama protege este peão desde o início.",
+    "Vá direto ao cavalo.",
+    "Troque, e as pretas ficam com peões dobrados na coluna f.",
+    "Abra caminho para o outro bispo.",
+    "Ataque d5. As pretas não têm mais peão para e6.",
+    "Retome. Seus peões estão saudáveis; os pretos, não."
+   ]
   },
   "uncommon": {
    "idea": "Elas fogem da teoria, mas costumam dar o centro de graça ao adversário. Responda com desenvolvimento simples: ocupe o centro, tire as peças, faça o roque.",
@@ -3561,9 +4062,36 @@
    "origin": "Aqui entram os primeiros lances que fogem das aberturas principais. Alguns têm nomes bem pitorescos, mas nenhum é comum entre os mestres."
   },
   "vienna": {
+   "aim": "Você protege e4 primeiro e depois avança o peão f.",
+   "answers": {
+    "0": {
+     "why": [
+      "Avance. O cavalo não tem boa casa e volta.",
+      "O cavalo sai e impede o xeque em h4.",
+      "Segure e5 e abra caminho para o outro bispo."
+     ]
+    },
+    "1": {
+     "why": [
+      "O bispo mira f7, a casa mais fraca perto do rei preto.",
+      "Proteja e4 mais uma vez e abra caminho para o outro bispo."
+     ]
+    }
+   },
    "idea": "As brancas desenvolvem primeiro o cavalo da dama e guardam a opção de f4 para depois, como um Gambito do Rei mais bem preparado.",
    "name": "Abertura Vienense",
-   "origin": "O nome vem dos jogadores de Viena que a desenvolveram em meados do século XIX."
+   "origin": "O nome vem dos jogadores de Viena que a desenvolveram em meados do século XIX.",
+   "short": "Vienense",
+   "suits": "Bom para você que quer atacar com uma base sólida.",
+   "why": [
+    "Ocupe o centro e abra caminho para o bispo e a dama.",
+    "Primeiro proteja e4. Assim f4 fica mais forte.",
+    "Ataque e5. Se as pretas tomarem, seu peão avança para e5.",
+    "Tome, e a coluna f se abre para sua torre.",
+    "O cavalo sai e impede o xeque em h4.",
+    "Ocupe o centro e proteja e5.",
+    "Ataque o cavalo de e4 e depois faça o roque."
+   ]
   }
  }
 }
