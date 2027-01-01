@@ -115,6 +115,8 @@ the GitHub release's notes.
 
 ### Removed
 
+- **Torre on your own computer has no leaderboard page.** It compares the players of torre.sh, so it was always empty
+  there. An old address now opens Home. On torre.sh nothing changes.
 - **Insights no longer shows thinking time, results after a loss or results by the strength of your opponent.** The tabs
   are gone too: everything is on one page, and old links to a tab open it.
 

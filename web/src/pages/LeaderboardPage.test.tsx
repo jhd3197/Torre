@@ -38,7 +38,13 @@ function standings(all: Row[], top: number) {
   return { joined: !!me, alias: me?.alias ?? null, top, need, rows: rows.filter(row => Object.keys(row.places as object).length || row.following || row.me) };
 }
 
+/** The site marks its pages. Without the mark it is Torre on somebody's own computer. */
+const site = document.createElement('meta');
+site.name = 'activity-links';
+afterEach(() => { site.remove(); });
+
 function leaderboard({ joined = true, top = 20, self = {}, others = [] as Row[] } = {}) {
+  document.head.append(site);
   const server = fakeServer();
   server.on('auth/me', () => ({ name: 'Account Name', email: 'private@example.org' }));
   const players: Row[] = [
@@ -189,6 +195,7 @@ test('an empty friends ranking does not borrow the world cutoff', async () => {
 });
 
 test('a ranking that did not load can be asked for again', async () => {
+  document.head.append(site);
   const server = fakeServer();
   let down = true;
   server.on('auth/me', () => ({ name: 'Account Name', email: 'private@example.org' }));
@@ -252,6 +259,13 @@ test('the standalone lobby has no leaderboard shortcut', async () => {
   expect(screen.queryByRole('link', { name: 'Leaderboard' })).toBeNull();
 });
 
+test.each(['/leaderboard', '/play/leaderboard?metric=wins'])('Torre on your own computer has no ranking at %s', async path => {
+  const server = fakeServer();
+  const { location } = renderAt(path);
+  await waitFor(() => expect(location().pathname).toBe('/'));
+  expect(server.calls.some(call => call.path.startsWith('auth/bot-leaderboard'))).toBe(false);
+});
+
 test('the menu of the site opens the ranking as a page of its own', async () => {
   const host = document.createElement('meta');
   host.name = 'activity-links';
@@ -262,6 +276,7 @@ test('the menu of the site opens the ranking as a page of its own', async () => 
   document.head.append(host);
   try {
     leaderboard();
+    site.remove();
     const { location } = renderAt('/play/bots');
     const link = await screen.findByRole('link', { name: 'Leaderboard' });
     fireEvent.click(link);

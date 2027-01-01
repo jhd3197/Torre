@@ -85,6 +85,9 @@ function HomeEntry() {
   return start !== 'home' ? <Navigate to={START_PATHS[start]} replace /> : <HomePage />;
 }
 
+// The list compares players of one site, so there is none on your own computer.
+const Ranking = () => (isHosted() ? <LeaderboardPage /> : <Navigate to="/" replace />);
+
 function LegacyLeaderboard() {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/leaderboard', search, hash }} replace />;
@@ -107,7 +110,7 @@ export const routes: RouteObject[] = [{
     { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play'), false) },
     // One route for the whole lobby: the bot you look at keeps its place while you go from list to list.
     { path: 'play/bots/:id?', element: <BotsPage />, handle: { ...phoneHead(named('Bots')), back: false } },
-    { path: 'leaderboard', element: <LeaderboardPage />, handle: named('Leaderboard') },
+    { path: 'leaderboard', element: <Ranking />, handle: named('Leaderboard') },
     { path: 'play/leaderboard', element: <LegacyLeaderboard /> },
     { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(named('Chess960'), false) },
     { path: 'games', element: <GamesIndex />, handle: handle('Games') },
