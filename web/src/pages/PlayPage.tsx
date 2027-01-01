@@ -1,64 +1,51 @@
 // /play — your game against a bot. It is saved in this browser after every move.
 import { isHosted } from '../lib/studio';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { STORY_CHAPTERS } from '../data/story';
 import { chapterUnlocked } from '../lib/story';
 import { availableMove, finishMove } from '../lib/returnMove';
-import { useChapterAdvance } from '../components/story/useChapterAdvance';
 import { primeMoveSound } from '../hooks/useSounds';
-import { useBesideBoard, usePhone, useWidePhone } from '../hooks/usePhone';
+import { usePhone, useWidePhone } from '../hooks/usePhone';
 import { PageTools, MoreMenu } from '../components/PageTools';
 import { BoardWorkspace } from '../components/BoardWorkspace';
-import { BotDifficultyVote } from '../components/bots/BotDifficultyVote';
-import { useRecapInvitation } from '../components/bots/useRecapInvitation';
-import { Dialog } from '../components/Dialog';
 import { Glyph } from '../components/Glyph';
-import { Mascot, Stars } from '../components/Reward';
+import { Mascot } from '../components/Reward';
 import { botById, botPicture, engineFigure, inCostume, legendBots, mergeEngineBots, type Bot } from '../data/bots';
 import { useMasters } from '../hooks/useMasters';
-import { figureSrc } from '../lib/pieces';
-import { sanText } from '../lib/notation';
 import { botMove, coachCheck, playMove, type MoveJudgement } from '../hooks/useChess';
 import { sideToMove, START_FEN } from '../lib/format';
 import { api } from '../lib/api';
-import { badgeImage, TIER_NAMES, type AwardGain } from '../lib/awards';
+import type { AwardGain } from '../lib/awards';
+import { rememberPay, type ReviewPay } from '../lib/gameReview';
 import { gamePath } from '../lib/routes';
-import { FULL_GAME_MOVES, loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
+import { loadStars, outcomeFor, recordStars, starCount, starGoals } from '../lib/stars';
 import { keepEventBot } from '../lib/events';
-import { eventTitle, liveEvent } from '../data/collections';
+import { liveEvent } from '../data/collections';
 import { clearPlay, LEVELS, loadPlay, PHASES, savePlay, type PlaySave } from '../lib/storage';
 import { measureBot, startPlay } from '../lib/botMeasures';
 import { useEngines, useGameData, useToast } from '../state/AppData';
 import type { BoardState, BookHit, Color } from '../types';
 import { CoachRook } from '../components/CoachRook';
 import { moveSaid, PlayCoach, useCoachTurn } from '../components/PlayCoach';
-import { BotReport, DrawRule, reviewPoint, useBotReport } from '../components/BotReport';
-import { Ladder } from '../components/Climb';
-import { PlayerFigure } from '../components/PlayerFace';
+import { GameOver } from '../components/over/GameOver';
 import { useHostedAccount } from '../hooks/useHostedAccount';
-import { useClimb, useWeekBefore } from '../lib/week';
-import { KeyMove, MoveTally, Versus } from '../components/ReviewSummary';
-import { storyLine, storyOf } from '../lib/commentary';
+import { keepWeek, keptWeek, useClimb, useWeekBefore } from '../lib/week';
 import { whyItFails } from '../lib/whyItFails';
 import { useMoveTiming } from '../hooks/useMoveTiming';
 import { useNarration } from '../hooks/useNarration';
 import { botChatter, playBlindfold, quietCoach } from '../lib/settings';
 import { useBotMechanics } from '../hooks/useBotMechanics';
-import { chatLine } from '../data/botChatter';
 import { styleFor } from '../data/botQuirks';
 import { adaptiveRating, meetings, recordMeeting, rivalStyle, streak, type RivalMode } from '../lib/rivalry';
-import { Rivalry } from '../components/bots/Rivalry';
-import { SecondChance, useMoment, type Moment } from '../components/bots/SecondChance';
+import { SecondChance, type Moment } from '../components/bots/SecondChance';
 import { TurningPoint, type ReviewPoint } from '../components/bots/TurningPoint';
 import { exportPlay } from '../lib/gameExport';
 import { playPgn } from '../lib/playPgn';
 import { FLIP_ICON, PhoneAction, PhoneTableOptions } from '../components/workspace/PhoneParts';
-import { OpponentFace } from '../components/OpponentFace';
 import { useShare } from '../hooks/useShare';
 import { ShareButton } from '../components/ShareButton';
-import { ClockButton } from '../components/StartButton';
 import { PlayScene, ViewPicker, reaction } from '../components/immersive/PlayScene';
 import { TableContext, useTableVisit } from '../components/immersive/tableVisit';
 import { layer, people, playView, playViews, type PlayView } from '../components/immersive/views';
@@ -73,6 +60,9 @@ function yourMoveCount(game: PlaySave): number {
 }
 
 const NO_MOVES: PlaySave['moves'] = [];
+
+/** How long the last move stays on the board before the page after the game, in milliseconds. */
+const LAST_MOVE_STAYS = 1000;
 
 /** Centipawns a move must throw away for the coach to stop it (a mistake, by the coach's reckoning). */
 const COACH_STEP_IN = 150;
@@ -93,8 +83,6 @@ export function PlayPage() {
   const [placing, setPlacing] = useState<string | null>(null);
   const phone = usePhone();
   const widePhone = useWidePhone();
-  const handheld = phone || widePhone;
-  const beside = useBesideBoard() && !handheld;
   const preferredView = playView.use();
   const visit = useTableVisit(game);
   const account = useHostedAccount();
@@ -108,7 +96,10 @@ export function PlayPage() {
   const live = position && position.moves === game?.moves ? position.board : null;
   const [flipped, setFlipped] = useState(game?.playerColor === 'black');
   const [confirmResign, setConfirmResign] = useState(false);
-  const [resultOpen, setResultOpen] = useState(false);
+  /** The page after the game. The last move stays on the board for a moment before it comes. */
+  const [over, setOver] = useState(() => !!savedGameId(game));
+  /** What going over the finished game pays, as the server said when it was saved. */
+  const [pay, setPay] = useState<ReviewPay | null>(() => game?.review ?? null);
   const [resumeMove, setResumeMove] = useState(false);
   const [openedChapter, setOpenedChapter] = useState<number | null>(null);
   // Only a freshly finished game can prompt for feedback.
@@ -141,7 +132,8 @@ export function PlayPage() {
     setConfirmResign(false);
     const returning = !!availableMove(saved) && location.state?.retryGame === saved?.gameId;
     setResumeMove(returning);
-    setResultOpen(returning);
+    setOver(!!savedGameId(saved));
+    setPay(saved?.review ?? null);
     setOpenedChapter(null);
     setVoteFor(null);
     setPoint(null);
@@ -180,7 +172,11 @@ export function PlayPage() {
   const week = useWeekBefore(eligible && !result);
   const countedWin = eligible && !!result && !!recordedId && recordedId === game.gameId
     && outcomeFor(result, game.playerColor) === 'win';
-  const change = useClimb(week, countedWin, true);
+  // Back from the review the list before the game is still known, and the review may have moved it again.
+  const keptList = keptWeek(game?.gameId);
+  useEffect(() => { if (countedWin && game?.gameId) keepWeek(game.gameId, week, true); }, [countedWin, game?.gameId, week]);
+  const won = countedWin || !!keptList?.won;
+  const change = useClimb(week ?? keptList?.list ?? null, won || !!pay?.paid, won);
   const traveller = visit.traveller ?? (!game || game.botId || game.masterId || game.engineId ? undefined : people.find(person => person.name === game.botName));
   // Rooky helps you against anyone, and speaks as the opponent only when he is.
   const assisting = !!game?.coached && !bot?.coach;
@@ -223,11 +219,10 @@ export function PlayPage() {
     const gameId = game.gameId ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     if (rival) recordMeeting(rival, gameId, outcomeFor(result, game.playerColor));
     update({ ...game, result, rewarded: true, gameId });
-    // Keep the last position and the direct review action in reach on phones.
-    setResultOpen(!handheld);
+    keepWeek(gameId, week, false);
     setVoteFor(gameId);
-    // Count the game toward your awards; the dialog lists anything it unlocked.
-    api<{ improved: AwardGain[]; recorded: boolean }>('api/played', {
+    // Count the game toward your awards; the page lists anything it unlocked.
+    api<{ improved: AwardGain[]; recorded: boolean; review?: ReviewPay }>('api/played', {
       gameId, initialFen: game.initialFen, moves: game.moves.map(m => m.uci), playerColor: game.playerColor, result,
       resigned: !!game.resigned, botId: game.botId ?? 'sf18', botName: opponentName, ...(game.elo ? { elo: game.elo } : {}), ...(game.engineId ? { engineId: game.engineId } : {}),
       ...(game.modelId ? { modelId: game.modelId } : {}), ...(game.masterId ? { masterId: game.masterId } : {}),
@@ -237,11 +232,19 @@ export function PlayPage() {
     }).then(data => {
       if (data.recorded === true) measureBot('saved', game);
       setGains(data.improved ?? []);
+      if (data.review) { rememberPay(gameId, data.review); setPay(data.review); }
       if (data.recorded === true) setRecordedId(gameId);
       setSavedId(gameId);
       void reloadGames();
     }, () => { /* awards are a bonus; the game is saved locally */ });
-  }, [result, game, update, rival, opponentName, reloadGames, location.key, handheld]);
+  }, [result, game, update, rival, opponentName, reloadGames, location.key, week]);
+
+  const ended = !!result, gaveUp = !!game?.resigned;
+  useEffect(() => {
+    if (!ended || over) return;
+    const wait = window.setTimeout(() => setOver(true), gaveUp ? 100 : LAST_MOVE_STAYS);
+    return () => window.clearTimeout(wait);
+  }, [ended, over, gaveUp]);
 
   // The bot replies whenever it is its turn on the live position. Leaving the
   // page cancels the reply, so it can never land on a game started meanwhile.
@@ -374,7 +377,8 @@ export function PlayPage() {
     update({ ...game, moves, gameId: undefined, result: null, resigned: false, rewarded: false, takebacks: (game.takebacks ?? 0) + 1,
       botNotes: (game.botNotes ?? []).filter(n => n.ply <= moves.length) });
     setCursor(moves.length);
-    setResultOpen(false);
+    setOver(false);
+    setPay(null);
     setVoteFor(null);
   }
 
@@ -400,7 +404,7 @@ export function PlayPage() {
   }
 
   // Inspecting a previous position is temporary. Restore the preferred view at the live edge.
-  const livePlay = atLive && !game.result && !result;
+  const livePlay = atLive;
   const localCamera = visit.room ? { view: camera ?? (phone || widePhone ? 'journey' as const : 'immersive' as const), set: setCamera } : undefined;
   const chosen = localCamera?.view ?? preferredView;
   // Beside the board the scene stays while you look at an earlier move.
@@ -419,6 +423,15 @@ export function PlayPage() {
   if (point && result && 'goal' in point) return <SecondChance moment={point} onSolved={() => finishMove(game)}
     onBack={() => { setResumeMove(false); setPoint(null); }} />;
   if (point && result && 'line' in point) return <TurningPoint point={point} color={game.playerColor} name={botName} onBack={() => setPoint(null)} />;
+  const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
+  if (result && over) return <GameOver key={game.gameId} game={game} result={result} bot={bot} botName={botName} picture={portrait}
+    fresh={!!voteFor && voteFor === game.gameId} newlySaved={!!recordedId && recordedId === game.gameId}
+    openedChapter={openedChapter} resumeMove={resumeMove}
+    rival={rival} unlocked={unlocked} improved={improved} kept={kept} gains={gains} climb={change}
+    pay={pay} review={review} trip={undefined}
+    share={savedId && <ShareButton className="" sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
+      text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton>}
+    onTry={setPoint} onRematch={rematch} onRetry={retryFrom} onTakeBack={takeBack} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')} />;
   const info = (color: Color) => color === game.playerColor
     ? { name: phoneJourney ? (insights?.user || t('board:verdict.you')) : you, you: true }
     : { name: botName, detail: `${game.phaseElo ? t('game.botPhases', { ratings: PHASES.map(p => game.phaseElo![p]).join(' / ') }) : game.elo ? t('game.botRated', { elo: game.elo }) : game.engineId ? (bot?.kind ?? 'engine') : t('game.botLevel', { level: game.level })}${game.rivalMode ? ' · ' + t(`rivalry.names.${game.rivalMode}`) : ''}`, avatar: portrait };
@@ -458,14 +471,10 @@ export function PlayPage() {
     {!inBar && helper}
   </>;
   const leave = () => { clearPlay(); navigate(visit.returnTo ?? '/play/bots'); };
-  const review = game.gameId && total ? { to: gamePath(game.gameId), state: { returnTo: '/play', botName } } : null;
   // Keep the live game controls within thumb reach.
-  const phoneActions = result ? <>
-    {review && <PhoneAction icon="search" label={t('phone.review')} name={t('result.review')} tone="primary" {...review} />}
-    <PhoneAction icon="repeat" label={t('game.rematch')} onClick={rematch} />
-    <PhoneAction icon="trophy" label={t('game.seeResult')} tone={review ? undefined : 'primary'} onClick={() => setResultOpen(true)} />
-    <PhoneAction icon="plus" label={t('phone.new')} onClick={() => navigate('/play/bots')} />
-  </> : confirmResign ? <>
+  const phoneActions = result ? (
+    <PhoneAction icon="trophy" label={t('game.seeResult')} tone="primary" onClick={() => setOver(true)} />
+  ) : confirmResign ? <>
     <PhoneAction icon="back" label={t('game.keepPlaying')} onClick={() => setConfirmResign(false)} />
     <PhoneAction icon="flag" label={t('game.confirmResign')} tone="danger" onClick={resign} />
   </> : held ? <>
@@ -486,13 +495,12 @@ export function PlayPage() {
 
   const actions = (
     <div className="play-actions">
-      {game.coached && total >= 1 && !busy && (
+      {game.coached && total >= 1 && !busy && !result && (
         <button type="button" className="button" id="take-back" onClick={takeBack}>{t('coach.takeBack')}</button>
       )}
-      {result ? <>
-        <button type="button" className="button primary" onClick={() => setResultOpen(true)}>{t('game.seeResult')}</button>
-        <button type="button" className="button" onClick={rematch}>{t('game.rematch')}</button>
-      </> : confirmResign ? <>
+      {result ? (
+        <button type="button" className="button primary" onClick={() => setOver(true)}>{t('game.seeResult')}</button>
+      ) : confirmResign ? <>
         <Mascot pose="salute" size={40} className="resign-mascot" />
         <button type="button" className="button danger" id="confirm-resign" onClick={resign}>{t('game.confirmResign')}</button>
         <button type="button" className="button" onClick={() => setConfirmResign(false)}>{t('game.keepPlaying')}</button>
@@ -532,19 +540,6 @@ export function PlayPage() {
     <button type="button" role={atTable ? undefined : "menuitem"} id="copy-pgn" disabled={!total} onClick={copyPgn}>{t('game.copyPgn')}</button>
     {!atTable && live && <button type="button" role="menuitem" id="copy-fen" onClick={() => copyFen(live.fen)}>{t('board:playback.copyFen')}</button>}
   </>;
-  const card = result && (
-    <ResultDialog key={game.gameId} open={resultOpen} beside={beside} compact={handheld} askDifficulty={voteFor === game.gameId}
-      newlySaved={!!recordedId && recordedId === game.gameId}
-      onClose={() => { setResultOpen(false); setVoteFor(null); setResumeMove(false); }} game={game} result={result} bot={bot} botName={botName} picture={portrait}
-      resumeMove={resumeMove} openedChapter={openedChapter}
-      onReview={setPoint} unlocked={unlocked} rival={rival}
-      finalBoard={game.resigned ? null : live}
-      improved={improved} kept={kept} gains={gains} onRematch={rematch} onRetry={retryFrom} onCopyPgn={copyPgn} onLobby={() => navigate('/play/bots')}
-      share={savedId ? <ShareButton className="text-button" sharer={sharer} request={() => ({ game: savedId, ply: null, title: t('games:game.youVs', { name: botName }),
-        text: t('games:game.youVs', { name: botName }) })}>{t('common:share.game')}</ShareButton> : undefined}
-      climb={change && <Ladder change={change} compact={handheld && !resultOpen} />}
-      review={review} />
-  );
   return (
     <TableContext.Provider value={{ ...visit, camera: localCamera }}>
       {!phone && !atTable && <PageTools>
@@ -574,7 +569,7 @@ export function PlayPage() {
         tableScene={atTable ? scene : null} journeyTable={phoneJourney}
         phoneHead={{ title: game.resigned ? t('games:game.youVs', { name: botName }) : undefined,
           back: '/play/bots', tools: livePlay && <ViewPicker compact /> }}
-        phoneTalk={result ? card : game.coached ? helper && inBar ? helper : undefined : botLine && atLive ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
+        phoneTalk={result ? undefined : game.coached ? helper && inBar ? helper : undefined : botLine && atLive ? <p key={botLine} className="opponent-line" role="status">{botLine}</p> : rook}
         phoneSay={<div className="phone-say">{say}{(engineError || !engineAvailable) && (
           <p className="coach-note" role="alert">{engineAvailable ? t('game.botCouldNotReply', { name: botName }) : t(isHosted() ? 'game.engineUnavailable' : 'game.installStockfish')}
             <button type="button" className="text-button" onClick={() => setEngineError(false)}>{t('game.retry')}</button></p>
@@ -586,7 +581,6 @@ export function PlayPage() {
         </div>}
         panelTop={<>
           {widePhone && result && <div className="phone-actions">{phoneActions}</div>}
-          {(beside || widePhone) && card}
           {view === 'journey' && !phoneJourney && scene}
           <div className="play-talk" data-figure={(!atTable && view === 'classic') || undefined} data-self={bot?.coach || undefined}>
             {!atTable && view === 'classic' && <img className="play-figure" src={portrait} alt="" width="90" height="120" />}
@@ -604,148 +598,6 @@ export function PlayPage() {
               <button type="button" className="text-button icon-text" onClick={() => setEngineError(false)}><Glyph name="again" size={18} />{t('game.retry')}</button></p>
           </div></div>
         ) : undefined} />
-      {!beside && !handheld && card}
     </TableContext.Provider>
-  );
-}
-const ENDED = { win: 'won', draw: 'drew', loss: 'lost' } as const;
-
-/** How the game went: both players' strength first, then the stars, the story and the moves worth
- *  another look. The details stay folded, and the ways on are always in reach at the bottom. */
-function ResultDialog({ open, beside, compact, newlySaved, askDifficulty, onClose, game, result, bot, botName, picture, finalBoard, improved, kept, gains, onRematch, onRetry, onCopyPgn, onLobby, review, share, climb, resumeMove, openedChapter, onReview, rival, unlocked }: {
-  newlySaved: boolean;
-  resumeMove: boolean; openedChapter: number | null;
-  /** Their row climbing this week's list, after a win. */
-  climb: ReactNode;
-  onReview: (point: ReviewPoint | Moment) => void; rival: string | null; unlocked: RivalMode | null;
-  /** In the panel beside the board, which stays in view, instead of over the page. */
-  beside: boolean;
-  compact: boolean;
-  open: boolean; askDifficulty: boolean; onClose: () => void; game: PlaySave; result: string; bot?: Bot; botName: string; picture: string; finalBoard: BoardState | null;
-  improved: boolean; kept: { event: string; count: number; need: number; crest: boolean } | null; gains: AwardGain[]; onRetry: (fen: string) => void; onCopyPgn: () => void;
-  onRematch: () => void; onLobby: () => void; review: { to: string; state: { returnTo: string; botName: string } } | null;
-  /** Sharing the game, once it is saved. */
-  share?: ReactNode;
-}) {
-  const { t } = useTranslation('play');
-  const { t: story } = useTranslation('story');
-  const chapter = openedChapter === null ? undefined : STORY_CHAPTERS[openedChapter];
-  const chapterPath = useChapterAdvance(chapter);
-  const isBoss = !game.event && !game.coached && STORY_CHAPTERS.some(c => c.bossBotId === game.botId);
-  const outcome = outcomeFor(result, game.playerColor);
-  const termination = finalBoard?.termination;
-  const lastMove = game.moves.at(-1);
-  const yourMoves = yourMoveCount(game);
-  const recap = useRecapInvitation(newlySaved && yourMoves > 0 && (compact || open));
-  const goals = starGoals(result, game.playerColor, yourMoves);
-  const title = outcome === 'win' ? t('result.won') : outcome === 'draw' ? t('result.draw') : game.resigned ? t('result.resigned') : t('result.botWon', { name: botName });
-  // A draw has no line of its own: the bot says one in its voice (data/botChatter.ts).
-  const quote = outcome === 'win' ? bot?.lose : outcome === 'loss' ? bot?.win
-    : bot?.voice && !bot.coach ? chatLine(bot.voice, 'draw', game.moves.length) : undefined;
-  const coach = outcome === 'win' ? { pose: 'dancing' as const, line: t('result.coachWin') }
-    : outcome === 'draw' ? { pose: 'relieved' as const, line: t('result.coachDraw') }
-    : game.resigned ? { pose: 'sad' as const, line: t('result.coachResigned') }
-    : { pose: 'hug' as const, line: t('result.coachLoss') };
-  const report = useBotReport(game, open);
-  const checking = report === undefined;
-  const told = report?.evals && storyOf(report.evals, outcome === 'draw' ? 'draw' : result === '1-0' ? 'white' : 'black');
-  // A useful second chance can be saved for Home without opening the full report.
-  const moment = useMoment(game, open || (compact && game.rewarded === true));
-  useEffect(() => {
-    if (open && resumeMove && moment) onReview(moment);
-  }, [open, resumeMove, moment, onReview]);
-  const point = reviewPoint(report);
-  const side = (who: 'you' | 'bot') => ({ you: who === 'you', rating: report?.rating?.[who], accuracy: report?.overall[who]?.accuracy ?? null });
-  if (compact && !open) return <div className="phone-game-end">
-    <div role="status">
-      <strong>{title}</strong>
-      {!game.coached && <Stars count={starCount(goals)} size={24} />}
-    </div>
-    {climb}
-    {isBoss && <Link className="button phone-chapter" to={chapterPath} onClick={onClose}>
-      {chapter ? story('chapter.opened', { title: chapter.title }) : story('page.return')}
-    </Link>}
-    {recap}
-  </div>;
-  return (
-    <Dialog id="result-dialog" open={open} onClose={onClose} modal={!beside}>
-      <div className="result-card" tabIndex={-1} data-outcome={outcome} data-story-boss={isBoss || undefined}>
-        <header className={`result-band result-${ENDED[outcome]}`}>
-          <PlayerFigure className="result-figure" mood={outcome === 'win' ? 'yes' : outcome === 'loss' ? 'oh' : undefined}>
-            <img className="result-figure" alt="" width="64" height="64" src={outcome === 'draw' ? 'art/badges/endgame-color.webp'
-              : figureSrc(game.playerColor, outcome === 'win' ? 'winner' : game.resigned ? 'resigned' : 'king')} />
-          </PlayerFigure>
-          <div>
-            <h2>{title}</h2>
-            {termination && <p>{t(`arena:endings.${termination.replace(/ /g, '_')}`)}{termination === 'checkmate' && lastMove && ` · ${sanText(lastMove.san)}`}</p>}
-          </div>
-          <button type="button" className="icon-button result-close" aria-label={t('result.close')} onClick={onClose}><Glyph name="cross" size={22} /></button>
-        </header>
-        <div className="result-body">
-          {recap}
-          {report !== null && <Versus waiting={checking} sides={[
-            { ...side('you'), name: t('report.you'), picture: figureSrc(game.playerColor, 'king') }, { ...side('bot'), name: botName, picture },
-          ]} />}
-          {game.coached ? <p className="result-practice">{t('coach.practiceGame', { count: game.takebacks ?? 0 })}</p> : <div className="result-stars">
-            <Stars count={starCount(goals)} size={48} animate />
-            <ul className="result-goals">
-              {goals.map(goal => (
-                <li key={goal.id} className={goal.earned ? 'earned' : undefined} title={t(`result.goals.${goal.id}`, { moves: FULL_GAME_MOVES })}>
-                  {t(`result.star.${goal.id === 'last' && goal.earned && yourMoves < FULL_GAME_MOVES ? 'quick' : goal.id}`, { moves: FULL_GAME_MOVES })}
-                </li>
-              ))}
-            </ul>
-          </div>}
-          {climb}
-          {outcome === 'draw' && termination && <DrawRule termination={termination} move={finalBoard?.drawMove ? sanText(finalBoard.drawMove) : undefined} onNavigate={onClose} />}
-          <div className="result-news">
-            {rival && <Rivalry id={rival} brief />}
-            {unlocked && <p className="result-note rival-unlocked">{t('rivalry.unlocked', { mode: t(`rivalry.names.${unlocked}`) })}</p>}
-            {improved && <p className="result-note result-best">{t('result.newBest', { name: botName })}</p>}
-            {kept && <p className="result-note result-best">{kept.crest
-              ? t('result.eventCrest', { title: eventTitle(kept.event) })
-              : t('result.eventKept', { name: botName, title: eventTitle(kept.event), count: kept.count, need: kept.need })}</p>}
-          </div>
-          <p className="result-coach" aria-live="polite"><Mascot pose={checking ? 'magnify' : coach.pose} size={48} />
-            <span>{checking ? t('report.loading', { name: botName }) : told ? storyLine(told, ENDED[outcome], game.gameId ?? '') : coach.line}</span></p>
-          {report?.grades && <MoveTally counts={report.grades.you} />}
-          {moment && <KeyMove grade={moment.goal === 'defend' ? 'blunder' : 'miss'} title={t(`turning.${moment.goal}`)} onOpen={() => onReview(moment)}
-            detail={t('games:game.keyMomentMove', { move: moment.fen.split(' ')[5], san: sanText(moment.choices[moment.played]) })} />}
-          {point && point.fen !== moment?.fen && <KeyMove grade={point.class} title={t('turning.open', { san: sanText(point.san) })} onOpen={() => onReview(point)}
-            detail={t('result.moveGrade', { move: point.fen.split(' ')[5], grade: t(`games:game.gradeTable.${point.class}`) })} />}
-          {gains.length > 0 && (
-            <div className="result-awards" aria-label={t('result.awardsLabel')}>
-              <p className="result-awards-title"><img src="art/nav/awards.webp" alt="" width="26" height="26" />{t('result.newAwards')}</p>
-              {gains.map(gain => (
-                <Link key={gain.id} to={`/awards/${gain.id}`} className={`result-award tier-${gain.tier}`} onClick={onClose}>
-                  <img src={badgeImage(gain.id, gain.tier)} alt="" width="44" height="44" />
-                  {gain.tier === 'unlocked' && <img className="result-award-unlocked" src="art/ui3d/unlocked.webp" alt="" width="20" height="20" />}
-                  <span><strong>{gain.title}</strong><small>{gain.tier === 'unlocked' ? t('result.awardUnlocked') : t('result.tierReached', { tier: TIER_NAMES[gain.tier] })}</small></span>
-                </Link>
-              ))}
-            </div>
-          )}
-          {report && <BotReport report={report} botName={botName} onRetry={onRetry} />}
-          {quote && bot && (
-            <p className="result-quote"><OpponentFace bot={bot.id} size={40} /><span>“{quote}”<small>{bot.name}</small></span></p>
-          )}
-          {askDifficulty && <BotDifficultyVote game={game} />}
-          <div className="result-more">
-            {outcome === 'loss' && !game.coached &&
-              <Link className="text-button" to="/play/bots/always?bot=coach-rooky" state={{ setup: true }} onClick={onClose}>{t('suggest.coach')}</Link>}
-            {share}
-            <button type="button" className="text-button" onClick={onCopyPgn}>{t('game.copyPgn')}</button>
-          </div>
-        </div>
-        <footer className="result-actions">
-          {isBoss && <Link className="button primary result-story" to={chapterPath} onClick={onClose}>
-            {chapter ? story('chapter.opened', { title: chapter.title }) : story('page.return')}
-          </Link>}
-          {review && <Link className={isBoss ? 'button' : 'button primary'} {...review} onClick={onClose}>{t('result.review')}</Link>}
-          <ClockButton cream={isBoss} onClick={onRematch}>{t('result.rematch')}</ClockButton>
-          <button type="button" className="button" onClick={onLobby}>{t('result.anotherOpponent')}</button>
-        </footer>
-      </div>
-    </Dialog>
   );
 }

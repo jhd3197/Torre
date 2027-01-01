@@ -235,6 +235,13 @@ $game-tones: (
   "sky": (sky: #d8eef9, ground: #a3cee6, shade: #6d9fbb),
   "sand": (sky: #f7eed6, ground: #e2cb9d, shade: #b69e6d),
 );
+// The page after a game and the review of it (_over.scss, _walk.scss): the sky and the ground the players stand on, the
+// sheet with its keys, and learning, which is always sky blue. `board` is the wood around the review's board.
+$over: (sky: #6fc6e6, haze: #8bd3ea, veil: #74c8e7, dull: #8fc4d6, ground: #bd7557, far: #9fcb80, lawn: #86bb63, grass: #6da64d, shade: #3b1c0c,
+  ink: #0d3b2c, sheet: #fffef8, line: #e3e6d8, note: #4c5b50, key: #e6f0dc, key-edge: #cbdabd, go: #126344, go-edge: #0a4630, go-soft: #dff0d8,
+  learn: #bfe3f4, learn-edge: #86bdd6, learn-ink: #29505f, learn-deep: #1f7fa8, learn-soft: #e2f1f8, done: #bfe89a, mail: #ffe9ad, bar: #8a9a8d, bar-me: #1b8a57,
+  paper-red: #e2574c, paper-blue: #3f8fd0, board: #6b4430, board-in: #5d3826, board-edge: #47291b,
+  from: #f0e0a0, to: #e9d27a, bad: #ee9c8b, good: #a5d77f, pick: #8cc9e6, say: #e9f2e2, graph: #f0f1e4, graph-up: #8fcf9f, graph-down: #efa79b, lens: #17362c, handle: #c98a3c, handle-edge: #8d5a20);
 // The Arena's theatre (_arena-show.scss): the dark room behind the players, its wooden stage, the light on it, the
 // console in front with its lines, and the papers its posters are printed on.
 $theatre: (room: #4b1217, deep: #21080b, boards: #b9824e, seam: #96643a, lip: #6b3f20, lip-shade: #3d2110, light: #ffe6b0, gold: #e2a63c, refuse: #b3261e);

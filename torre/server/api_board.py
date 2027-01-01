@@ -7,7 +7,7 @@ import chess
 import chess.engine
 import chess.svg
 
-from torre.learning import achievements, second_chance
+from torre.learning import achievements, game_reviews, lessons, second_chance
 from torre.server import appdata, live_review
 from torre.analysis import board_view, analyze, review_cache
 from torre.analysis import bot_report
@@ -487,7 +487,30 @@ def played(req):
     if recorded:
         live_review.follow(board_view.position(req.payload), then=lambda: _save_review(req.payload))
     after = appdata.award_counts()
-    return {'recorded': recorded, 'improved': achievements.improvements(before, after, req.lang)}
+    return {'recorded': recorded, 'improved': achievements.improvements(before, after, req.lang),
+            'review': _review_pay(str(req.payload['gameId'])[:64], game_reviews.view)}
+
+
+def _review_pay(game_id, ask):
+    """Ask the record of reviews about one recorded game, and keep what changed."""
+    game = appdata.bot_game(game_id)
+    if game is None:
+        raise NotFound('Game not found.')
+    with game_reviews.LOCK:
+        path = appdata.DATA_DIR / game_reviews.FILE
+        state = game_reviews.load_state(path)
+        answer = ask(state, game, lessons.now_utc())
+        if ask is game_reviews.finish:
+            game_reviews.save_state(path, state)
+    return answer
+
+
+@ROUTES.post('/api/played/reviewed')
+def played_reviewed(req):
+    result, xp = _review_pay(str(need(req.payload, 'gameId'))[:64], game_reviews.finish)
+    if xp:
+        appdata.award_profile_xp(xp)
+    return result
 
 
 @ROUTES.get('/pieces/(?P<rest>.*)')

@@ -70,6 +70,12 @@ def played_games():
             if row.get('id') and isinstance(row.get('moves'), list)]
 
 
+def bot_game(game_id):
+    """One finished game against a bot as it was saved, or None."""
+    found = jsonio.cached(DATA_DIR / 'played.jsonl', _by_id).get(game_id)
+    return found[0] if found else None
+
+
 def game_record(game_id):
     """Open imported and played games through the same review and export APIs."""
     found = jsonio.cached(DATA_DIR / 'games.jsonl', _by_id).get(game_id)

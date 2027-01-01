@@ -31,7 +31,7 @@ test('adaptive play is opt-in and applies the latest result only on rematch', as
   expect(await screen.findByText(/New match style unlocked/)).toBeInTheDocument();
   expect(loadPlay()?.elo).toBe(2525);
   expect(meetings('granny-rose')).toHaveLength(2);
-  fireEvent.click(within(screen.getByRole('dialog')).getByText('Rematch'));
+  fireEvent.click(screen.getByRole('button', { name: 'Rematch' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ moves: [], elo: 2600, rivalMode: 'adaptive', result: null }));
   expect(await screen.findByText(/I remember that win/)).toBeInTheDocument();
 });
@@ -86,7 +86,7 @@ test('one-turn review accepts another verified defense and preserves the finishe
   await playMove('White pawn on d2', 'Empty d4');
   expect(await screen.findByText(/You stopped every immediate checkmate/)).toBeInTheDocument();
   fireEvent.click(screen.getByText(/Back to results/));
-  expect(await within(await screen.findByRole('dialog')).findByText('Rematch')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Rematch' })).toBeInTheDocument();
   expect(loadPlay()).toEqual(saved);
   expect(server.calls.filter(c => c.path === 'api/played')).toHaveLength(1);
 });

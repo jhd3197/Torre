@@ -143,22 +143,6 @@
   .opponent-line, .bot-speech {
     animation: rival-answer 180ms ease-out both;
   }
-  .result-band.result-won {
-    position: relative;
-    &::before {
-      content: "";
-      position: absolute;
-      top: 40px;
-      left: 46px;
-      width: 6px;
-      height: 6px;
-      pointer-events: none;
-      border-radius: 50%;
-      box-shadow: -38px -18px $sunlight, 42px 8px $sage-light, 34px -28px $sunlight,
-        -34px 22px $sage-light, 30px 30px $sunlight, -14px -34px $sage-light;
-      animation: rival-sparks 800ms 180ms ease-out both;
-    }
-  }
 }
 
 @keyframes rival-pop {
@@ -170,12 +154,6 @@
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes rival-sparks {
-  from { opacity: 0; transform: scale(.65) rotate(-15deg); }
-  40% { opacity: 1; }
-  to { opacity: 0; transform: scale(1.45) rotate(12deg); }
-}
-
 // Under the choice of the match's style: what it does, and why the others are still closed.
 .bot-option-note {
   margin: 0;

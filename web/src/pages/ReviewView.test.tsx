@@ -20,6 +20,10 @@ test.each(['desktop', 'phone'])('Review keeps the top-down board and playback af
   const review = await screen.findByRole('link', { name: 'Review the game' });
   await act(async () => { fireEvent.click(review); });
   await waitFor(() => expect(location().pathname).toBe(`/games/${gameId}`));
+  // Rooky takes you through it first. The page with every move is in the menu there.
+  await screen.findByRole('heading', { name: 'Your game with Stockfish 18' });
+  fireEvent.click(screen.getByRole('button', { name: 'More' }));
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'Every move and its numbers' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Moves' }));
   const next = await screen.findByRole('button', { name: 'Next move' });
   expect(document.querySelector('.workspace[data-mode="replay"] .board-wrap > #board')).toBeVisible();

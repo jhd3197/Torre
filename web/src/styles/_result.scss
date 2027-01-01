@@ -1,11 +1,10 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-// How a game went: the card after a game, and the pieces it shares with the top of its review
+// How a game went: the pieces that the page after a game shares with the top of its full review
 // (ReviewSummary.tsx).
 
 // Won, drawn or lost, said by the same colour everywhere.
-.result-band,
 .result-banner {
   background: $sage-700;
   color: $white;
@@ -131,7 +130,6 @@
   small { color: $sage-600; font-size: $fs-sm; }
 }
 
-.result-body > .recap-invitation { order: -2; }
 .recap-invitation {
   flex: none;
   box-sizing: border-box;
@@ -160,51 +158,7 @@
     &:disabled { cursor: wait; opacity: .7; }
   }
 }
-// The last position stays on screen. The full report opens only on request.
-.phone-game-end {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding-block: 5px;
-  color: var(--table-ink, #{$lobby-ink});
-  [role="status"] {
-    flex: 1 0 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-align: center;
-    font-size: $fs-lg;
-  }
-  .stars { flex: none; }
-  .button { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; font-size: $fs-md; white-space: normal; }
-  .start-button { --u: .64px; width: 100%; }
-}
 .shell main .workspace[data-mode="play"].phone-workspace {
-  .phone-talk:has(.phone-game-end) { order: 0; height: auto; overflow: visible; }
-  // Reserve space for the dock, player rows and variable-height result before sizing the board.
-  @media (orientation: portrait) {
-    &:has(.phone-game-end .recap-invitation):has(.phone-board .flat-table) {
-      height: var(--app-vh, 100dvh);
-      > * { flex-shrink: 0; }
-      .phone-board {
-        flex: 1 0 180px;
-        container-type: size;
-        min-height: 0;
-        width: 100%;
-        max-width: none;
-        display: grid;
-        place-items: center;
-        grid-template-columns: minmax(0, 1fr);
-        .flat-table { display: block; width: min(100cqw, 100cqh); }
-      }
-      @media (max-height: 700px) {
-        .phone-moves { display: none; }
-      }
-    }
-  }
   .phone-actions .phone-action.primary {
     color: var(--table-on-active);
     background: var(--table-active);
@@ -222,153 +176,6 @@
   }
 }
 
-// ---- the card after a game ----
-#result-dialog {
-  width: min(460px, calc(100% - 32px));
-  max-width: none;
-  max-height: 92dvh;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 22px;
-  background: var(--cream);
-  &[open] { display: flex; }
-
-  // Scroll the report between the heading and actions. On very short screens
-  // the card can still scroll if wrapped buttons leave no room for the report.
-  @media (max-width: 740px), (pointer: coarse) and (max-height: 520px) and (min-aspect-ratio: 5/3) {
-    width: 100%;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
-    border-radius: 0;
-    .result-card { overflow-y: auto; overscroll-behavior: contain; }
-    .result-body { min-height: min(8rem, 22dvh); }
-    .result-band { position: sticky; top: 0; z-index: 2; }
-    .result-close { background: $ivory; color: $pine-deep; }
-    .result-actions { margin-top: 0; }
-  }
-}
-// Beside the board it takes the panel's place, and the finished position stays in view.
-.analysis-panel:has(> #result-dialog[open]) {
-  contain: size;
-  overflow: hidden;
-  > :not(#result-dialog) { display: none; }
-  > #result-dialog {
-    position: static;
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    border-radius: inherit;
-    box-shadow: none;
-  }
-}
-.result-card {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  container-type: inline-size;
-  outline: none; // it takes the focus when it opens, so the first key press closes nothing
-  &[data-story-boss] {
-    background: $lesson-field;
-    .result-story {
-      border-color: $rail-ring;
-      background: $sunlight;
-      color: $pine-deep;
-      @include press(3px, $rail-ring);
-      &:hover { background: $lesson-quiz-bg; }
-    }
-  }
-}
-.result-band {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 12px 10px 18px;
-  > div { flex: 1; min-width: 0; }
-  h2 {
-    margin: 0;
-    font: 900 #{$fs-3xl}/1.15 $font-sans;
-    letter-spacing: -0.4px;
-    text-wrap: balance;
-  }
-  p {
-    margin: 2px 0 0;
-    color: $sage-50;
-    font: 700 #{$fs-md}/1.3 $font-sans;
-  }
-}
-.result-figure {
-  flex: none;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba($black, 0.28));
-  animation: star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-// The player from head to toe stands on the lower edge of the band.
-.result-band:has(> .player-figure) {
-  padding-bottom: 0;
-}
-.result-figure.player-figure {
-  align-self: flex-end;
-  width: auto;
-  height: 136px;
-  margin: -14px -10px -4px -16px;
-  filter: none;
-  transform-origin: 50% 96%;
-}
-.result-close {
-  align-self: flex-start;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: $white;
-  font-size: $fs-3xl;
-  &:hover { background: rgba($white, 0.16); }
-}
-.result-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 0;
-  padding: 14px 16px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  > * { flex: none; }
-}
-// Each star above its own goal.
-.result-stars {
-  .stars, .result-goals {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 8px;
-    justify-items: center;
-  }
-  .result-goals {
-    margin: 4px 0 0;
-    padding: 0;
-    color: $lobby-muted;
-    font: 700 #{$fs-sm}/1.25 $font-sans;
-    list-style: none;
-    text-align: center;
-  }
-  .earned { color: $lobby-ink; font-weight: 800; }
-}
-.result-news {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  &:empty { display: none; }
-}
 .result-note {
   margin: 0;
   padding: 6px 12px;
@@ -378,69 +185,13 @@
   font: 800 #{$fs-sm}/1.3 $font-sans;
   text-align: center;
 }
-.result-coach {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: $lobby-ink;
-  font: 700 #{$fs-base}/1.35 $font-sans;
-  text-wrap: pretty;
-  .mascot { flex: none; }
-}
-// Why the game was drawn, and practice games played with the coach.
-.result-rule,
-.result-practice {
+// Why the game was drawn.
+.result-rule {
   margin: 0;
   color: $sage-700;
   font-size: $fs-md;
   text-align: center;
   text-wrap: pretty;
-}
-.result-awards {
-  display: grid;
-  gap: 8px;
-}
-.result-awards-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: $lobby-ink;
-  font: 800 #{$fs-md} $font-sans;
-}
-.result-award {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px;
-  border: 1.5px solid $lobby-line;
-  border-radius: 14px;
-  background: $white;
-  animation: star-pop 0.5s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-  strong { display: block; font-size: $fs-md; }
-  small { color: $sage-600; font-size: $fs-sm; }
-  &.tier-gold { border-color: $gold-300; background: $sage-50; }
-}
-.result-award-unlocked {
-  position: absolute;
-  top: 4px;
-  left: 40px;
-}
-.result-quote {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  color: $lobby-ink;
-  font-size: $fs-md;
-  small {
-    display: block;
-    margin-top: 2px;
-    color: $sage-600;
-    font-size: $fs-sm;
-  }
 }
 .bot-difficulty {
   color: $forest;
@@ -465,86 +216,6 @@
     &:hover, &:focus-visible { border-color: $forest; background: $lobby-pill; }
   }
 }
-.result-more {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 20px;
-  .text-button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: $lobby-button;
-    font: 800 #{$fs-md} $font-sans;
-  }
-}
-// The ways on stay in reach while the rest scrolls.
-.result-actions {
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-  border-top: 1.5px solid $lobby-line;
-  background: $white;
-  // The clock shares its row with the plain button beside it.
-  .start-clock {
-    --u: 0.66px;
-    flex: 1.5 1 184px;
-    margin-block: -4px;
-  }
-  .button {
-    flex: 1 1 110px;
-    min-width: 0;
-    min-height: 46px;
-    padding-inline: 8px;
-    border-radius: 13px;
-    font-size: $fs-base;
-    white-space: normal;
-    text-align: center;
-    &.primary { flex-basis: 100%; }
-  }
-}
-
-// A narrow panel beside the board, or a short phone: everything a size smaller.
-@mixin result-compact {
-  .result-band {
-    gap: 10px;
-    padding: 8px 8px 8px 14px;
-    h2 { font-size: $fs-2xl; }
-    p { font-size: $fs-sm; }
-  }
-  .result-figure { width: 48px; height: 48px; }
-  .result-figure.player-figure { width: auto; height: 104px; margin: -12px -8px -3px -14px; }
-  .result-body { gap: 9px; padding: 10px 14px; }
-  .result-body .versus-side {
-    gap: 1px;
-    padding: 8px 11px;
-    b { font-size: $fs-4xl; }
-    small { font-size: $fs-sm; }
-  }
-  .result-body .versus-name :is(img, .player-face) { width: 24px; height: 24px; }
-  .result-body .versus-accuracy { font-size: $fs-xs; white-space: nowrap; }
-  .move-tally {
-    gap: 4px 8px;
-    padding: 8px 10px;
-    li { gap: 4px; font-size: $fs-md; }
-    img { width: 19px; height: 19px; }
-  }
-  .result-stars img { width: 40px; height: 40px; }
-  .result-coach { gap: 10px; font-size: $fs-md; }
-  .result-coach .mascot { width: 42px; height: 42px; }
-  .result-actions { gap: 8px; padding-top: 10px; padding-inline: 14px; }
-  .result-actions .button { min-height: 44px; font-size: $fs-md; }
-  .result-actions .start-clock {
-    --u: 0.58px;
-    flex-basis: 164px;
-    font-size: $fs-lg;
-  }
-}
-@container (max-width: 340px) { @include result-compact; }
-@media (max-height: 720px) { @include result-compact; }
 
 // The details, folded: how each phase went, and what the bot was set to.
 .bot-report {

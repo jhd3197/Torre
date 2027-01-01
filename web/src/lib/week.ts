@@ -51,6 +51,13 @@ export function useWeekBefore(under: boolean): Standings | null {
   return before;
 }
 
+/** The list from before the last game, for whoever comes back to its result from the review. */
+let kept: { game: string; list: Standings | null; won: boolean } | null = null;
+export const keptWeek = (game?: string) => (game && kept?.game === game ? kept : null);
+export function keepWeek(game: string, list: Standings | null, won: boolean) {
+  kept = { game, list: list ?? keptWeek(game)?.list ?? null, won: won || !!keptWeek(game)?.won };
+}
+
 export interface Placed { row: Player; place?: number }
 
 /** The player with the one before and the one after them: three rows, or fewer when there are no more. */

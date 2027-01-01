@@ -504,5 +504,28 @@
   },
   "basics": "Já conhece as regras básicas?"
  },
+ "over": {
+  "back": "Voltar aos adversários",
+  "opponents": "Adversários",
+  "afterMoves_one": "Depois de {{count}} lance",
+  "afterMoves_other": "Depois de {{count}} lances",
+  "mate": "Xeque-mate com {{move}}",
+  "whyDraw": "Por que é empate",
+  "again": "Tente de novo",
+  "try": "Tentar",
+  "fromGame": "Lance {{move}} desta partida",
+  "details": "Mais sobre esta partida",
+  "played": "Como você jogou",
+  "playedLike": "Nível",
+  "wholeList": "Ver a lista inteira",
+  "award": "Nova conquista: {{title}}",
+  "moreAwards_one": "E mais {{count}}",
+  "moreAwards_other": "E mais {{count}}",
+  "reviewPays_one": "{{count}} ponto pelos lances decisivos",
+  "reviewPays_other": "{{count}} pontos pelos lances decisivos",
+  "reviewed_one": "Analisada, {{count}} ponto ganho",
+  "reviewed_other": "Analisada, {{count}} pontos ganhos",
+  "reviewClimbs": "Com a análise você chega ao {{place}}º lugar"
+ },
  "chess960": "Xadrez960"
 }

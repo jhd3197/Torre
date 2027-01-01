@@ -2,6 +2,8 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { fakeServer, renderAt, START, type FakeServer } from '../test/harness';
 import type { GameSummary } from '../types';
 
+afterEach(() => { vi.useRealTimers(); });
+
 const saved = (index: number, extra: Partial<GameSummary> = {}) => ({
   id: String(index), opponent: `Rival ${index}`, user_color: 'white', user_result: 1, date: '2026.10.01',
   diary: { final: START, last: 'e2e4', end: 'checkmate', moves: 24, accuracy: 80, turn: null }, ...extra,
@@ -30,6 +32,8 @@ test('before the first game the diary asks for one, or for games from somewhere 
 });
 
 test('the newest game leads: how it went, what decided it, a review and a rematch', async () => {
+  // A date of another year says the year as well.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T12:00:00') });
   const turn = { by: 'them', move: 'Bxe4', number: 27, cost: 'n' };
   show('/games', () => part([
     saved(1, { opponent: 'Granny Rose', bot_id: 'granny-rose', diary: { ...saved(1).diary, turn } } as Partial<GameSummary>),

@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { fakeServer, playMove, renderAt, START } from '../test/harness';
 import { loadPlay, savePlay, type PlaySave } from '../lib/storage';
 import { availableMove, rememberMove } from '../lib/returnMove';
@@ -26,7 +26,7 @@ test('a one-move retry survives leaving the results and disappears once solved, 
   await playMove('White pawn on e2', 'Empty e4');
   expect(await screen.findByText(/You stopped every immediate checkmate/)).toBeInTheDocument();
   fireEvent.click(screen.getByText(/Back to results/));
-  expect(await within(await screen.findByRole('dialog')).findByText('Rematch')).toBeVisible();
+  expect(await screen.findByRole('button', { name: 'Rematch' })).toBeVisible();
   expect(availableMove(loadPlay())).toBe(0);
   expect(loadPlay()).toEqual(saved);
   expect(server.calls.filter(c => c.path === 'api/played')).toHaveLength(1);

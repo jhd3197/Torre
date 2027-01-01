@@ -73,11 +73,20 @@ the GitHub release's notes.
 - **Insights has something to say after five games, also against bots.** Mountains show whether the opening, the
   middlegame or the endgame costs you the most. Your accuracy, your most common mistake and your results by color and
   opening follow, and each picture leads to one thing you can do.
-- **The screen after a game shows how you both played.** Your rating and your opponent's stand at the top, with your
-  accuracy, then your stars, the moves you played by grade and the one mistake worth another try. The board stays in view
-  on a computer, and on a phone almost everything fits without scrolling. The stars now have Torre's own colors.
-- **A review opens on the same two ratings.** Rooky's words come right under them, so you no longer scroll past the tables
-  to read how you played. The bot you played looks at you from beside the board, where a chess piece stood before.
+- **The end of a game has its own page.** The last move stays on the board for a moment, then the page takes the whole
+  screen: you and your opponent, how it ended, your stars and what they have to say. On a phone nothing scrolls, and there
+  is one big button for what comes next. On a computer you also see how well you both played, this week's list and a move
+  to try again. The arrow or button at the top left takes you back to the opponents. How each part of the game went,
+  copying the game and sharing it are under the three dots.
+- **Review the game has its own color, and pays 10 points.** See every key move of a game against a bot to the end and the
+  points count for this week's list. Three games a day pay, if they have at least four moves of each side.
+- **A review right after a game is a walk, not a wall of numbers.** Rooky goes over the whole game with a magnifying glass,
+  which you can skip, and the moves that mattered drop onto a graph. Next takes you from one to the other: up to three
+  slips and one move you played very well. On a slip, try a better move yourself or let Rooky show you. Every move with its
+  numbers and the coach are under the three dots, and games you open from My games look as before.
+- **A game opened from My games starts with both ratings.** Rooky's words come right under them, so you no longer scroll
+  past the tables to read how you played. The bot you played looks at you from beside the board, where a chess piece
+  stood before.
 - **Rooky's help in a game is easier to use.** On a phone, Hint and Threat sit in the bar under your thumb and Rooky's
   words stay above the board, on the smallest screens too. Moves are said in words, such as knight takes on e4, and a
   threat is a red arrow. When Rooky stops a move, you see what your opponent would answer. Against another bot Rooky now

@@ -67,14 +67,14 @@ export function reviewPoint(report: BotReportData | null | undefined): (ReviewPo
 }
 
 /** The details, folded away under the result: phase by phase, and what the bot was set to. */
-export function BotReport({ report, botName, onRetry }: { report: BotReportData; botName: string; onRetry?: (fen: string) => void }) {
+export function BotReport({ report, botName, onRetry, open }: { report: BotReportData; botName: string; onRetry?: (fen: string) => void; open?: boolean }) {
   const { t } = useTranslation('play');
   const ratings = PHASES.map(phase => report.ratings[phase]?.join(' / ') ?? null);
   const set = ratings.filter(Boolean);
   const steady = new Set(set).size <= 1;
   const retry = report.retry;
   return (
-    <details className="bot-report">
+    <details className="bot-report" open={open}>
       <summary><h3>{t('report.title')}</h3></summary>
       <PhaseTable phases={report.phases} other={botName} ratings={set.length ? ratings : undefined} />
       {set.length > 0 && <p>{steady

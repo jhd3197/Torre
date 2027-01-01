@@ -56,6 +56,8 @@ export interface PlaySave {
   starsKey?: string;
   /** The character the bot is dressed as for this game (El Silbón), shown instead of its name. */
   costume?: string;
+  /** What going over this game pays, and whether it did (lib/gameReview). */
+  review?: { points: number; paid: boolean };
 }
 
 export const PHASES = ['opening', 'middlegame', 'endgame'] as const;
@@ -112,6 +114,7 @@ export function loadPlay(): PlaySave | null {
     ...(typeof saved.event === 'string' ? { event: saved.event } : {}),
     ...(typeof saved.starsKey === 'string' ? { starsKey: saved.starsKey } : {}),
     ...(typeof saved.costume === 'string' ? { costume: saved.costume } : {}),
+    ...(Number.isInteger(saved.review?.points) ? { review: { points: saved.review!.points, paid: saved.review!.paid === true } } : {}),
   };
 }
 

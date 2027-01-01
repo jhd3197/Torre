@@ -2,6 +2,8 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { fakeServer, renderAt, START } from '../test/harness';
 import { costliest, heightAt, moments, placeOf, ridge, summit, trend, type Findings, type Slip } from '../components/insights/findings';
 
+afterEach(() => { vi.useRealTimers(); });
+
 const slip = (extra: Partial<Slip> = {}): Slip => ({
   game: 'g9', date: '2026.10.09', opponent: 'Granny Rose', bot: 'granny-rose', color: 'white', result: 0,
   ply: 41, number: 21, phase: 'middlegame', class: 'blunder', lost: 40, at: 0.5, ...extra,
@@ -138,6 +140,8 @@ describe('your moves by grade', () => {
   });
 
   test('a grade opens its saved moves on a board, without asking the engine', async () => {
+    // A date of another year says the year as well.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T12:00:00') });
     const { server, location } = show(findings(), '/insights?grade=greedy');
     server.on(/^api\/insights\/moves/, () => ({
       counts: { greedy: 1 }, total: 1, offset: 0, limit: 5, examples: [{

@@ -504,5 +504,28 @@
     },
     "basics": "Already know the basics?"
   },
+  "over": {
+    "back": "Back to the opponents",
+    "opponents": "Opponents",
+    "afterMoves_one": "After {{count}} move",
+    "afterMoves_other": "After {{count}} moves",
+    "mate": "Checkmate with {{move}}",
+    "whyDraw": "Why it is a draw",
+    "again": "Try it again",
+    "try": "Try it",
+    "fromGame": "Move {{move}} from this game",
+    "details": "More about this game",
+    "played": "How you played",
+    "playedLike": "Played like",
+    "wholeList": "See the whole list",
+    "award": "New award: {{title}}",
+    "moreAwards_one": "And {{count}} more",
+    "moreAwards_other": "And {{count}} more",
+    "reviewPays_one": "{{count}} point for the key moves",
+    "reviewPays_other": "{{count}} points for the key moves",
+    "reviewed_one": "Reviewed, {{count}} point earned",
+    "reviewed_other": "Reviewed, {{count}} points earned",
+    "reviewClimbs": "The review takes you to place {{place}}"
+  },
   "chess960": "Chess960"
 }

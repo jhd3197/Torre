@@ -12,6 +12,16 @@ function serveMoves() {
   return server;
 }
 
+/** An entry of the three-dots menu on the page after a game. */
+const fromMenu = async (name: string) => {
+  await waitFor(() => expect(document.querySelector('#over-title, #review-title')).not.toBeNull(), { timeout: 3000 });
+  fireEvent.click(await screen.findByRole('button', { name: 'More' }));
+  return screen.findByRole('menuitem', { name });
+};
+const upright = () => vi.stubGlobal('matchMedia', (query: string) => ({
+  matches: query === '(max-width: 920px)' || query.startsWith('(max-width: 740px)'), addEventListener() {}, removeEventListener() {},
+}));
+
 test('/play without a saved game opens the bot lobby', async () => {
   fakeServer();
   const { location } = renderAt('/play');
@@ -102,7 +112,7 @@ test('a bot links to your games against it in the library', async () => {
   expect(screen.getByRole('link', { name: 'Your games with Granny Rose' })).toHaveAttribute('href', '/games?bot=granny-rose');
 });
 
-test('phone review opens your graded moves even before the game save succeeds', async () => {
+test('the review opens from the result even before the game save succeeds, and leads to every graded move', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
   const server = serveMoves();
   server.on('api/played', () => new Promise(() => {}));
@@ -112,14 +122,14 @@ test('phone review opens your graded moves even before the game save succeeds', 
   const review = await screen.findByRole('link', { name: 'Review the game' });
   const path = '/games/' + loadPlay()?.gameId;
   expect(review).toHaveAttribute('href', path);
-  expect(document.querySelector('#result-dialog[open]')).toBeNull();
-  expect(document.querySelector('.phone-actions > :first-child')).toBe(review);
   expect(screen.getByRole('button', { name: 'Rematch' })).toBeEnabled();
   fireEvent.click(review);
+  expect(await screen.findByRole('heading', { name: 'Your game with Granny Rose' })).toBeVisible();
+  expect(location().pathname).toBe(path);
+  fireEvent.click(await fromMenu('Every move and its numbers'));
   const row = await screen.findByRole('button', { name: /Move 1: d4/ });
   expect(document.querySelector('.phone-summary')).toContainElement(row);
   expect(document.querySelector('.phone-head a')).toHaveAttribute('href', '/play');
-  expect(screen.queryByText('Game paused')).toBeNull();
   fireEvent.click(row);
   await waitFor(() => expect(location().pathname).toBe(path + '/1'));
   expect(document.querySelector('.phone-verdict .move-verdict')).toHaveTextContent('d4');
@@ -183,34 +193,34 @@ test('resigning ends the game and shows its stars', async () => {
   fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
   expect(await screen.findByRole('heading', { name: 'You resigned' })).toBeInTheDocument();
-  expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/pieces/white-resigned.webp');
+  expect(document.querySelector('.o-person.you img')).toHaveAttribute('src', 'art/pieces/white-resigned.webp');
   expect(screen.getByRole('img', { name: '0 of 3 stars' })).toBeInTheDocument();
   expect(loadPlay()).toMatchObject({ resigned: true, result: '0-1', rewarded: true });
   expect(screen.queryByText('How did this bot feel?')).toBeNull();
 });
 
 test.each([
-  ['en', /^You vs .+/, 'You resigned', 'Rematch'],
-  ['es', /^Tú vs .+/, 'Abandonaste la partida', 'Revancha'],
-  ['pt', /^Você contra .+/, 'Você abandonou', 'Revanche'],
-  ['de', /^Du gegen .+/, 'Du hast aufgegeben', 'Revanche'],
-] as const)('a phone resignation in %s shows the matchup and a single result', async (lang, matchup, outcome, rematch) => {
+  ['en', 'You resigned', 'Rematch', 'Back to the opponents'],
+  ['es', 'Abandonaste la partida', 'Revancha', 'Volver a los oponentes'],
+  ['pt', 'Você abandonou', 'Revanche', 'Voltar aos adversários'],
+  ['de', 'Du hast aufgegeben', 'Revanche', 'Zurück zu den Gegnern'],
+] as const)('a phone resignation in %s takes the whole screen, with a way back to the opponents', async (lang, outcome, rematch, back) => {
   language.set(lang);
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query === '(max-width: 920px)' || query === '(max-width: 740px)',
-    addEventListener() {}, removeEventListener() {},
-  }));
+  upright();
   serveMoves();
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }],
     playerColor: 'white', level: 4, botId: 'baron-blunder', elo: 330, result: '0-1', resigned: true });
-  renderAt('/play');
-  expect(await screen.findByRole('heading', { name: matchup })).toBeVisible();
-  expect(screen.getByText(outcome).closest('.phone-game-end')).toBeVisible();
+  const { location } = renderAt('/play');
+  expect(await screen.findByRole('heading', { name: outcome })).toBeVisible();
   expect(screen.getByRole('button', { name: rematch })).toBeVisible();
-  expect(document.getElementById('board-status')).toBeNull();
+  expect(document.getElementById('board')).toBeNull();
+  expect(document.documentElement).toHaveClass('over-on');
+  fireEvent.click(screen.getByRole('button', { name: back }));
+  await waitFor(() => expect(location().pathname).toBe('/play/bots'));
+  expect(document.documentElement).not.toHaveClass('over-on');
 });
 
-test('a draw gets two upright kings and one relieved coach', async () => {
+test('a draw says why it is one, and your king stays upright', async () => {
   const server = serveMoves();
   server.on('api/position', () => ({ ...boardAfter(['e6b6'], []),
     fen: 'k7/2K5/1Q6/8/8/8/8/8 b - - 1 1', pieces: { a8: 'k', c7: 'K', b6: 'Q' }, result: '1/2-1/2', termination: 'stalemate' }));
@@ -218,9 +228,8 @@ test('a draw gets two upright kings and one relieved coach', async () => {
     playerColor: 'white', level: 4, result: '1/2-1/2' });
   renderAt('/play');
   await screen.findByRole('heading', { name: 'A draw. Well held.' });
-  expect(document.querySelector('.result-figure')).toHaveAttribute('src', 'art/badges/endgame-color.webp');
-  await waitFor(() => expect(document.querySelectorAll('.result-card img[src="art/mascot/small/relieved.webp"]')).toHaveLength(1));
-  expect(screen.getByText(/Stalemate: the side/)).toBeInTheDocument();
+  expect(document.querySelector('.o-person.you img')).toHaveAttribute('src', 'art/pieces/white-king.webp');
+  expect(await screen.findByText(/Stalemate: the side/)).toBeInTheDocument();
 });
 
 const MATED = ['f2f3', 'e7e5', 'g2g4', 'd8h4'].map((uci, i) => ({ uci, san: ['f3', 'e5', 'g4', 'Qh4#'][i] }));
@@ -248,18 +257,12 @@ function recapGame({ emails = true, recorded = true, weekly = true, played = tru
   return server;
 }
 
-test('a phone keeps one recap offer through the detailed report and declining never enables mail', async () => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query === '(max-width: 920px)' || query === '(max-width: 740px)',
-    addEventListener() {}, removeEventListener() {},
-  }));
+test('a phone asks about the recap once, and declining never enables mail', async () => {
+  upright();
   const server = recapGame();
   renderAt('/play');
-  expect((await screen.findByRole('button', { name: 'Email my recap' })).closest('.phone-game-end')).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Review the game' })).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'See result' }));
-  expect((await screen.findByRole('button', { name: 'Email my recap' })).closest('.result-body')).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
+  expect(await screen.findByRole('button', { name: 'Email my recap' })).toBeVisible();
+  expect(screen.getByRole('link', { name: /^Review the game/ })).toBeVisible();
   expect(mailCalls(server)).toEqual([{ invitation: 'offer' }]);
   fireEvent.click(await screen.findByRole('button', { name: 'No thanks' }));
   expect(mailCalls(server)).toEqual([{ invitation: 'offer' }, { invitation: 'decline', token: 'ticket' }]);
@@ -279,74 +282,68 @@ test.each([true, false])('a recap is only confirmed if the gateway verifies the 
 test.each([{ emails: false }, { recorded: false }, { played: false }])('no recap request for an ineligible result %o', async options => {
   const server = recapGame(options);
   renderAt('/play');
-  await screen.findByRole('button', { name: 'Share' });
+  await fromMenu('Copy PGN');
+  await screen.findByText('Share');
   expect(mailCalls(server)).toEqual([]);
 });
 
-test('an invisible result does not claim the offer when the recorded reply arrives late', async () => {
+test('leaving the result before the game is saved does not use up the recap question', async () => {
   const server = recapGame();
   let save: (value: unknown) => void = () => {};
   server.on('api/played', () => new Promise(resolve => { save = resolve; }));
-  renderAt('/play');
-  fireEvent.click(await screen.findByRole('button', { name: 'Close result' }));
+  const { location } = renderAt('/play');
+  fireEvent.click(await screen.findByRole('button', { name: 'Opponents' }));
+  await waitFor(() => expect(location().pathname).toBe('/play/bots'));
   await act(async () => save({ recorded: true, improved: [] }));
   expect(mailCalls(server)).toEqual([]);
-  fireEvent.click(await screen.findByRole('button', { name: 'See result' }));
-  expect(await screen.findByRole('button', { name: 'Email my recap' })).toBeVisible();
-  expect(mailCalls(server)).toEqual([{ invitation: 'offer' }]);
 });
 
-test.each(['portrait', 'landscape'])('on a %s phone the final board leads directly to review, with details on request', async orientation => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query === '(max-width: 920px)' || (orientation === 'portrait' ? query === '(max-width: 740px)' : query.startsWith('(pointer: coarse)')),
-    addEventListener() {}, removeEventListener() {},
-  }));
+test.each(['portrait', 'landscape'])('on a %s phone the result leads to the review and a rematch, with more behind the menu', async orientation => {
+  if (orientation === 'portrait') upright();
+  else vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 920px)' || query.startsWith('(pointer: coarse)'), addEventListener() {}, removeEventListener() {} }));
   serveMate();
   savePlay({ initialFen: START, moves: MATED, playerColor: 'white', level: 4, result: '0-1' });
   renderAt('/play');
-  const review = await screen.findByRole('link', { name: 'Review the game' });
-  expect(review).toHaveClass('primary');
+  expect(await screen.findByText('Checkmate with Qh4')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Review the game' })).toHaveClass('o-rev');
+  expect(document.querySelector('.o-won .stars')).toBeInTheDocument();
   expect(screen.queryByRole('dialog')).toBeNull();
-  expect(document.querySelector('.phone-game-end .stars')).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'See result' }));
-  expect(await screen.findByText('Checkmate · Qh4#')).toBeVisible();
+  fireEvent.click(await fromMenu('More about this game'));
+  expect(await screen.findByRole('dialog', { name: 'More about this game' })).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   fireEvent.click(screen.getByRole('button', { name: 'Rematch' }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ moves: [], result: null, playerColor: 'white', level: 4 }));
 });
 
-test.each(['white', 'black'] as const)('mate names the last move without drawing the board again, from the %s side', async playerColor => {
+test.each(['white', 'black'] as const)('mate names the last move, and your king stands as you did, from the %s side', async playerColor => {
   serveMate();
   savePlay({ initialFen: START, moves: MATED, playerColor, level: 4, result: '0-1' });
   renderAt('/play');
-  await screen.findByText('Checkmate · Qh4#');
-  const card = screen.getByRole('dialog');
-  expect(card.querySelector('.insight-board')).toBeNull();
-  expect(card.querySelector('.result-figure')).toHaveAttribute('src', `art/pieces/${playerColor}-${playerColor === 'white' ? 'king' : 'winner'}.webp`);
+  await screen.findByText('Checkmate with Qh4');
+  expect(document.getElementById('board')).toBeNull();
+  expect(document.querySelector('.o-person.you img')).toHaveAttribute('src', `art/pieces/${playerColor}-${playerColor === 'white' ? 'king' : 'winner'}.webp`);
 });
 
-test('beside the board the result takes the panel, and the page under it stays usable', async () => {
-  serveMate();
-  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 921px)', addEventListener() {}, removeEventListener() {} }));
-  // jsdom has neither way of opening a dialog.
-  const opened = (how: string) => vi.fn(function (this: HTMLDialogElement) { this.setAttribute('open', how); });
-  const ways = { show: opened('here'), showModal: opened('over the page') };
-  Object.assign(HTMLDialogElement.prototype, ways);
-  try {
-    savePlay({ initialFen: START, moves: MATED, playerColor: 'black', level: 4, result: '0-1' });
-    renderAt('/play');
-    await screen.findByText('Checkmate · Qh4#');
-    expect(screen.getByRole('dialog').parentElement).toHaveClass('analysis-panel');
-    expect(ways.show).toHaveBeenCalledOnce();
-    expect(ways.showModal).not.toHaveBeenCalled();
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(screen.getByRole('button', { name: 'See result' })).toBeInTheDocument();
-  } finally {
-    for (const way of Object.keys(ways)) Reflect.deleteProperty(HTMLDialogElement.prototype, way);
-    vi.unstubAllGlobals();
-  }
+test('the last move stays on the board for a moment before the result takes over', async () => {
+  const server = serveMate();
+  server.on('api/move', () => ({ san: 'Qh4#', uci: 'd8h4', result: '0-1' }));
+  server.on('api/engine', () => ({ best: 'd8h4', lines: [] }));
+  savePlay({ initialFen: START, moves: MATED.slice(0, 3), playerColor: 'white', level: 4, result: null });
+  renderAt('/play');
+  expect(await screen.findByRole('button', { name: 'See result' }, { timeout: 5000 })).toBeInTheDocument();
+  expect(document.getElementById('board')).toBeVisible();
+  expect(await screen.findByRole('heading', { name: 'Stockfish 18 won this one' }, { timeout: 3000 })).toBeInTheDocument();
+  expect(document.getElementById('board')).toBeNull();
+}, 12000);
+
+test.each([[false, '10 points for the key moves'], [true, 'Reviewed, 10 points earned']])('the review says what it pays (paid=%s)', async (paid, words) => {
+  const server = serveMate();
+  server.on('api/played', () => ({ recorded: true, improved: [], review: { points: 10, paid } }));
+  savePlay({ initialFen: START, moves: MATED, playerColor: 'white', level: 4, result: '0-1' });
+  renderAt('/play');
+  expect(await screen.findByRole('link', { name: `Review the game. ${words}` })).toHaveTextContent('+10');
+  expect(loadPlay()?.review).toEqual({ points: 10, paid });
 });
 
 test('a won game awards three stars once and keeps the best per bot', async () => {
@@ -370,9 +367,10 @@ test('a finished game offers a share once the server has saved it', async () => 
     result: '1-0', resigned: true, botId: 'marcus-moss', elo: 1180 });
   renderAt('/play');
   expect(await screen.findByRole('heading', { name: 'You won!' })).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
+  await fromMenu('Copy PGN');
+  expect(screen.queryByText('Share')).not.toBeInTheDocument();
   await act(async () => save({ recorded: true, improved: [] }));
-  expect(await screen.findByRole('button', { name: 'Share' })).toBeInTheDocument();
+  expect(await screen.findByText('Share')).toBeInTheDocument();
 });
 
 test('when you play Black, Stockfish moves first and the game is saved after its move', async () => {
@@ -488,12 +486,11 @@ test('the result shows how the game was played, phase by phase, and the bot keep
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'white', level: 4,
     result: '1-0', resigned: true, botId: 'marcus-moss', elo: 1180, botNotes: [{ ply: 2, slip: true, elo: 1180, phase: 'opening' }] });
   renderAt('/play');
-  expect(await screen.findByRole('heading', { name: 'How the game was played' })).toBeInTheDocument();
-  expect(screen.getByTitle('91% accuracy')).toHaveTextContent('Best');
-  expect([...document.querySelectorAll('.versus-side')].map(side => side.textContent)).toEqual([
-    'YouPlayed like1700Elo91% accuracy', 'Marcus MossPlayed like1150Elo64% accuracy']);
-  // The story of the game in a line, and only the moves that tell it.
-  expect(document.querySelector('.result-coach')).toHaveTextContent(/blunder settled it|big mistake decided/);
+  await waitFor(() => expect([...document.querySelectorAll('.o-played tbody tr')].map(side => side.textContent)).toEqual(['You91%1700', 'Marcus Moss64%1150']));
+  // The story of the game in a line; its phases and the moves that tell it are behind the menu.
+  expect(document.querySelector('.o-info')).toHaveTextContent(/blunder settled it|big mistake decided/);
+  fireEvent.click(await fromMenu('More about this game'));
+  expect(await screen.findByTitle('91% accuracy')).toHaveTextContent('Best');
   expect([...document.querySelectorAll('.move-tally li')].map(li => li.textContent)).toEqual(['3Best', '1Blunder']);
   expect(screen.getByText(/played every move at 1180/)).toBeInTheDocument();
   expect(screen.getByText(/happened to be a good move: luck, not a stronger bot/)).toBeInTheDocument();
@@ -562,6 +559,7 @@ test('the result offers your costliest mistake again, as a practice game with th
   savePlay({ initialFen: START, moves: [{ uci: 'e2e4', san: 'e4' }, { uci: 'e7e5', san: 'e5' }], playerColor: 'white', level: 4,
     result: '0-1', resigned: true, botId: 'marcus-moss', elo: 1180 });
   const { location } = renderAt('/play');
+  fireEvent.click(await fromMenu('More about this game'));
   fireEvent.click(await screen.findByRole('button', { name: /Try your mistake again \(2\. Qh5\)/ }));
   await waitFor(() => expect(loadPlay()).toMatchObject({ initialFen: fen, moves: [], coached: true, botId: 'marcus-moss', elo: 1180 }));
   expect(location().pathname).toBe('/play');
@@ -620,13 +618,14 @@ test('opted-in players can rate the bot once on a fresh result and reopen withou
     renderAt('/play');
     fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
+    await screen.findByRole('heading', { name: 'You resigned' });
+    fireEvent.click(await fromMenu('More about this game'));
     fireEvent.click(await screen.findByRole('button', { name: 'Too hard' }));
     expect(event.mock.calls.filter(([key]) => key === 'too_hard')).toEqual([['too_hard', 'bot-under500', 0]]);
     expect(screen.getByText('Thanks for the feedback!')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Just right' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Close result' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'See result' }));
-    await screen.findByRole('heading', { name: 'You resigned' });
+    fireEvent.click(await fromMenu('More about this game'));
     expect(screen.queryByText('How did this bot feel?')).toBeNull();
   } finally {
     vi.unstubAllGlobals();

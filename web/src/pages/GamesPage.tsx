@@ -16,10 +16,12 @@ import { GradeTable } from '../components/GradeTable';
 import { EvalGraph, type EvalMark, type EvalPoint } from '../components/EvalGraph';
 import { GradeChips, ReviewOverview, WorthALook, type Moment } from '../components/ReviewSummary';
 import { ClockGraph, ClockNumbers } from '../components/ClockGraph';
+import { ReviewWalk } from '../components/review/ReviewWalk';
 import { Mascot } from '../components/Reward';
 import { cachedBoard, isReviewed, reviewedEvals, reviewedResult, reviewPlies } from '../hooks/useChess';
 import { sideToMove, startPly } from '../lib/format';
 import { openingName } from '../lib/openingNames';
+import { buildWalk } from '../lib/reviewWalk';
 import { longThink, recapLines, storyLine, storyOf, swingOf, thinkTimes as clockTimes, type Outcome } from '../lib/commentary';
 import { emptyGrades, GRADE_INFO, gradeLine, gradeOf, SCORING_VERSION, type Grade } from '../lib/grades';
 import { reviewBadges, analysisEngine, autoAnalysis as autoAnalysisSetting } from '../lib/settings';
@@ -193,7 +195,7 @@ export function GamePage() {
   const analysis = game?.analysis?.scoring_version === SCORING_VERSION ? game.analysis : null;
   // The in-page review's evaluations: they grade a game with no saved analysis, and draw the graph.
   const evals = useMemo(() => (game ? reviewedEvals(game.initialFen, game.moves, analysisEngine.get()) : []),
-    [game, reviewing, saved, cursor]); // eslint-disable-line react-hooks/exhaustive-deps -- the cache fills as the review runs
+    [game, reviewing, saved, done, cursor]); // eslint-disable-line react-hooks/exhaustive-deps -- the cache fills as the review runs
   const thinkTimes = useMemo(() => (game ? clockTimes(game.moves, game.headers.TimeControl) : undefined), [game]);
   // Every move is graded, both sides', so the verdict is there on each step; the summary keeps them apart.
   const showBadges = reviewBadges.use();
@@ -223,6 +225,11 @@ export function GamePage() {
   }, [gameId, toast, t]);
   // On torre.sh a share is a public link to the game or a move; on your own computer, the PGN copied.
   const sharer = useShare(copyPgn);
+  // Straight from the result of your game, Rooky takes you through it. The page below is a tap away from there.
+  const walking = returnTo === '/play' && ply === undefined && !location.state?.all && !!game && isBotGame(game);
+  const walk = useMemo(() => (walking && game && !reviewing
+    ? buildWalk(game, game.record?.user_color === 'black' ? 'black' : 'white', reviewedMoves, analysisEngine.get()) : null),
+  [walking, game, reviewing, reviewedMoves]);
   // The brilliant and great moves already celebrated this visit, as "<game>:<ply>".
   const [seen] = useState(() => new Set<string>());
 
@@ -364,6 +371,11 @@ export function GamePage() {
       text: judged ? t('common:share.moveText', { move, grade: GRADE_INFO[gradeOf(judged)].label, game: title }) : t('common:share.plainMoveText', { move, game: title }) };
   };
   const shareGameRequest = () => ({ game: gameId, ply: null, title, text: title });
+  if (walking) {
+    return <ReviewWalk key={id} id={gameId} game={game} you={userColor} bot={oppBot} botName={oppName} walk={walk} evals={evals} reviewing={reviewing} done={done}
+      accuracy={analysis?.accuracy ?? record?.user_accuracy ?? null} sharer={sharer} share={stored ? shareGameRequest : null} onCopy={() => void copyPgn()}
+      onBack={() => navigate(returnTo)} onAll={coach => navigate(gamePath(id), { replace: true, state: { ...location.state, all: coach ? 'ai' : 'summary' } })} />;
+  }
   // A brilliant or great move of yours, once the review has graded it, gets its celebration.
   const nowJudged = !reviewing && cursor > 0 ? judgments.get(cursor) : undefined;
   const nowGrade = nowJudged ? gradeOf(nowJudged) : null;
@@ -442,7 +454,7 @@ export function GamePage() {
         ) : undefined}
         resultText={game.headers.Result} judgments={judgments} bestMoves={bestMoves} autoplay opening={opening} thinkTimes={thinkTimes} you={record?.user_color ? userColor : undefined}
         longThink={longThink(game.headers.TimeControl)} startClock={startClock}
-        heading={false} startTab={opened.current.whole ? 'summary' : 'moves'}
+        heading={false} startTab={!opened.current.whole ? 'moves' : location.state?.all ?? 'summary'}
         finalBoard={finalBoard}
         summary={openAI => <ReviewOverview sides={sides} ending={finish} highlights={picks}
           insight={storyText ?? (slip ? slip.title + ' · ' + slip.detail : null)} onMove={inspect} openAI={openAI} />}

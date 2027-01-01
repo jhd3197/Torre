@@ -504,5 +504,28 @@
     },
     "basics": "Kennst du die Grundlagen schon?"
   },
+  "over": {
+    "back": "Zurück zu den Gegnern",
+    "opponents": "Gegner",
+    "afterMoves_one": "Nach {{count}} Zug",
+    "afterMoves_other": "Nach {{count}} Zügen",
+    "mate": "Schachmatt mit {{move}}",
+    "whyDraw": "Warum es remis ist",
+    "again": "Versuch es noch einmal",
+    "try": "Versuchen",
+    "fromGame": "Zug {{move}} aus dieser Partie",
+    "details": "Mehr zu dieser Partie",
+    "played": "So hast du gespielt",
+    "playedLike": "Niveau",
+    "wholeList": "Ganze Liste ansehen",
+    "award": "Neue Auszeichnung: {{title}}",
+    "moreAwards_one": "Und {{count}} weitere",
+    "moreAwards_other": "Und {{count}} weitere",
+    "reviewPays_one": "{{count}} Punkt für die wichtigsten Züge",
+    "reviewPays_other": "{{count}} Punkte für die wichtigsten Züge",
+    "reviewed_one": "Analysiert, {{count}} Punkt verdient",
+    "reviewed_other": "Analysiert, {{count}} Punkte verdient",
+    "reviewClimbs": "Mit der Analyse kommst du auf Platz {{place}}"
+  },
   "chess960": "Schach960"
 }

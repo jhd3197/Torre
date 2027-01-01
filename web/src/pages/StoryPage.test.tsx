@@ -419,6 +419,8 @@ describe('Story focus mode', () => {
     renderAt('/play');
     const link = await screen.findByRole('link', { name: opens ? 'Chapter unlocked · The Mating Net' : 'Back to the map' });
     await waitFor(() => expect(link).toHaveAttribute('href', opens ? '/story/lesson/back-rank/2' : '/story'));
+    // An open road is the big step. A boss still standing is played again first.
+    expect(document.querySelector('.o-act')!.firstElementChild).toBe(opens ? link : screen.getByRole('button', { name: /^Rematch/ }));
     expect(loadStars()[botId] ?? 0).toBe(turns === 20 ? 1 : 0);
   });
 

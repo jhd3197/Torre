@@ -504,5 +504,28 @@
     },
     "basics": "¿Ya conoces las reglas básicas?"
   },
+  "over": {
+    "back": "Volver a los oponentes",
+    "opponents": "Oponentes",
+    "afterMoves_one": "Después de {{count}} jugada",
+    "afterMoves_other": "Después de {{count}} jugadas",
+    "mate": "Jaque mate con {{move}}",
+    "whyDraw": "Por qué son tablas",
+    "again": "Inténtalo otra vez",
+    "try": "Probar",
+    "fromGame": "Jugada {{move}} de esta partida",
+    "details": "Más sobre esta partida",
+    "played": "Cómo jugaste",
+    "playedLike": "Nivel",
+    "wholeList": "Ver toda la lista",
+    "award": "Premio nuevo: {{title}}",
+    "moreAwards_one": "Y {{count}} más",
+    "moreAwards_other": "Y {{count}} más",
+    "reviewPays_one": "{{count}} punto por las jugadas clave",
+    "reviewPays_other": "{{count}} puntos por las jugadas clave",
+    "reviewed_one": "Revisada, {{count}} punto ganado",
+    "reviewed_other": "Revisada, {{count}} puntos ganados",
+    "reviewClimbs": "Con la revisión llegas al puesto {{place}}"
+  },
   "chess960": "Ajedrez960"
 }

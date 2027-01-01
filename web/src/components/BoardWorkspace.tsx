@@ -86,7 +86,7 @@ export interface BoardWorkspaceProps {
   /** Open the Summary tab once for each new key (the game page does when Rooky starts its recap). */
   showSummary?: string | null;
   /** The tab a review opens on: the summary for a game opened as a whole, the moves for a link to one. */
-  startTab?: 'summary' | 'moves';
+  startTab?: 'summary' | 'moves' | 'ai';
   /** Under the review's verdict, above the moves (the game page's evaluation graph). */
   movesTop?: ReactNode;
   /** Your side in a replay: the verdict labels your moves "You" and the other side's "Played". */

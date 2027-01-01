@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { loadPlay, savePlay } from '../lib/storage';
 import { boardAfter, fakeServer, playMove, renderAt, START } from '../test/harness';
 
@@ -87,10 +87,10 @@ test.each([true, false])('finish, server recording (%s) and rematch are separate
   renderAt('/play');
   fireEvent.click(await screen.findByRole('button', { name: /Resign/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, resign' }));
-  const dialog = await screen.findByRole('dialog');
+  const again = await screen.findByRole('button', { name: 'Rematch' });
   expect(events()).toEqual(['finished']);
   await act(async () => { finish(); });
-  fireEvent.click(within(dialog).getByText('Rematch'));
+  fireEvent.click(again);
   await waitFor(() => expect(loadPlay()?.moves).toHaveLength(0));
   expect(events()).toEqual(['finished', ...(recorded ? ['saved'] : []), 'started', 'rematch']);
 });
@@ -114,9 +114,9 @@ test('rematching after checkmate starts a clean board without counting the old r
   server.on('api/played', () => ({ recorded: true, improved: [] }));
   savePlay({ initialFen: START, moves: line.map(uci => ({ uci, san: uci })), playerColor: 'white', level: 4, result: '0-1' });
   renderAt('/play');
-  const dialog = await screen.findByRole('dialog');
+  const again = await screen.findByRole('button', { name: 'Rematch' }, { timeout: 3000 });
   await waitFor(() => expect(events()).toEqual(['finished', 'saved']));
-  await act(async () => { fireEvent.click(within(dialog).getByText('Rematch')); });
+  await act(async () => { fireEvent.click(again); });
   expect(loadPlay()).toMatchObject({ moves: [], result: null });
   expect(events()).toEqual(['finished', 'saved', 'started', 'rematch']);
 });
