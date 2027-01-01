@@ -31,7 +31,7 @@ import chess
 import chess.engine
 import chess.pgn
 
-from torre import jsonio
+from torre import jsonio, net
 from torre.analysis import engines, opening_book, scoring
 from torre.games import arena
 
@@ -70,7 +70,7 @@ def ollama(path, body=None, timeout=30):
     """One call to this computer's own Ollama."""
     base = os.environ.get('OLLAMA_ENDPOINT', 'http://127.0.0.1:11434/api/generate').split('/api/')[0]
     data = None if body is None else json.dumps(body).encode()
-    with urllib.request.urlopen(f'{base}/api/{path}', data, timeout=timeout) as reply:  # noqa: S310 (this computer's own server)
+    with net.urlopen(urllib.request.Request(f'{base}/api/{path}', data), timeout=timeout) as reply:
         return json.load(reply)
 
 
