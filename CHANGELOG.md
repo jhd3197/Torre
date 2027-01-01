@@ -6,6 +6,8 @@ the GitHub release's notes.
 
 ## Unreleased
 
+## 0.6.10 - 2027-01-01
+
 ### Added
 
 - **Pick up a lesson or retry a move from your last loss.** Home offers a
