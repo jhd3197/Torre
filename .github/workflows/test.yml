@@ -48,6 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download art-2027-01-01 --repo "$GITHUB_REPOSITORY" --pattern art-built.zip --dir "$RUNNER_TEMP"
+          # The Docker image pins the same package by checksum.
+          grep -q "$(sha256sum "$RUNNER_TEMP/art-built.zip" | cut -d' ' -f1)" Dockerfile || { echo "Dockerfile pins another art-built.zip"; exit 1; }
           unzip -q "$RUNNER_TEMP/art-built.zip" -d web/public
       - run: npm ci --prefix web
       - name: Type-check, lint and test the interface
