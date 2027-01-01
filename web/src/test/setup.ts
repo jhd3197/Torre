@@ -16,8 +16,12 @@ beforeAll(async () => {
   await i18n.loadLanguages([...LANGUAGES]);
 });
 
-// Unmounting after the last test can read a setting back into its cache, so each test starts from storage.
-beforeEach(resetSettings);
+// The page of the last test is taken down after the cleanup below. What it still saves or reads back goes here.
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  resetSettings();
+});
 
 afterEach(() => {
   resetSounds();
