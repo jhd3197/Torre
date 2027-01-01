@@ -139,7 +139,8 @@
     "whiteToMove": "White to move",
     "blackToMove": "Black to move",
     "check": "Check",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "yourMove": "Your move"
   },
   "arrows": {
     "playedInGame": "Played in the game",
@@ -156,7 +157,6 @@
   },
   "moves": {
     "heading": "Moves",
-    "inProgress": "IN PROGRESS",
     "goTo": "Go to move {{number}}, {{san}}{{grade}}",
     "label": "Game moves",
     "empty": "No moves yet.",
@@ -192,7 +192,7 @@
       "escape": "Moves the {{piece}} out of danger.",
       "protect": "Protects the {{piece}} on {{square}}.",
       "develop": "Brings the {{piece}} into the game.",
-      "centre": "Takes space in the centre."
+      "centre": "Takes space in the center."
     }
   },
   "verdict": {
@@ -228,8 +228,6 @@
     }
   },
   "players": {
-    "white": "WHITE",
-    "black": "BLACK",
     "ahead_one": "{{count}} pawn of material ahead",
     "ahead_other": "{{count}} pawns of material ahead"
   },
@@ -256,31 +254,26 @@
     "clear": "Clear"
   },
   "analysis": {
-    "queue_one": "{{count}} game pending",
-    "queue_other": "{{count}} games pending",
-    "batch_one": "Analyze 1 game",
-    "batch_other": "Analyze next {{count}}",
-    "hosted": "The server reuses saved analysis. Start the next batch when you’re ready.",
+    "batch_one": "Analyze it",
+    "batch_other": "Analyze {{count}} games",
     "running": "Analyzing your games",
     "progress": "{{done}} of {{total}}",
-    "versus": "vs {{opponent}}",
-    "unknown": "Unknown",
+    "versus": "against {{opponent}}",
+    "unknown": "someone",
     "progressLabel": "Analysis progress",
     "stop": "Stop",
     "stopped": "Analysis stopped",
     "retry": "Try again",
-    "notAnalyzed_one": "{{count}} games not analyzed",
+    "notAnalyzed_one": "{{count}} game not analyzed",
     "notAnalyzed_other": "{{count}} games not analyzed",
     "install": "Install Stockfish to analyze them.",
-    "toAnalyze_one": "{{count}} games to analyze, {{outdated}} with older scoring",
+    "toAnalyze_one": "{{count}} game to analyze, {{outdated}} with older scoring",
     "toAnalyze_other": "{{count}} games to analyze, {{outdated}} with older scoring",
-    "notAnalyzedYet_one": "{{count}} games not analyzed yet",
+    "notAnalyzedYet_one": "{{count}} game not analyzed yet",
     "notAnalyzedYet_other": "{{count}} games not analyzed yet",
-    "estimate": "Stockfish reviews every move · about {{minutes}} min · you can keep using the studio",
+    "estimate": "About {{minutes}} min. You can keep playing meanwhile.",
     "all": "Analyze all",
-    "mining": "Turning your mistakes into puzzles",
-    "mined_one": "{{count}} puzzle from your games so far",
-    "mined_other": "{{count}} puzzles from your games so far"
+    "mining": "Turning your mistakes into puzzles"
   },
   "coachRook": {
     "reviewing": "Looking back? Return to the live position to keep playing.",
@@ -299,9 +292,7 @@
     "name": "The name.",
     "idea": "The idea.",
     "lesson": "Lesson: learn it",
-    "famousGame": "Famous game: {{label}}",
-    "library": "Opening library",
-    "libraryIntro": "Where the names come from and what each opening is trying to do."
+    "famousGame": "Famous game: {{label}}"
   },
   "stars_one": "{{count}} of 3 stars",
   "stars_other": "{{count}} of 3 stars",
@@ -338,6 +329,7 @@
     }
   },
   "panel": {
+    "ai": "AI",
     "label": "Game panel",
     "moves": "Moves",
     "engine": "Engine",

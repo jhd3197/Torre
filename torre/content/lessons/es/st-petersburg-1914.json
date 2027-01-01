@@ -1,6 +1,6 @@
 {
  "title": "San Petersburgo 1914",
- "summary": "El campeón mundial Lasker se enfrenta al ascendente Capablanca en la etapa final y gana con una apertura tranquila y un audaz avance de peón.",
+ "summary": "El campeón del mundo Lasker se enfrenta en la fase final a Capablanca, la estrella en ascenso, y gana con una apertura tranquila y un avance de peón muy audaz.",
  "unit": "Grandes Torneos",
  "steps": [
   {
@@ -15,10 +15,10 @@
    "text": "Lasker necesita ganar y elige una línea que parece tranquila donde las damas se retiran en el movimiento seis. Luego un avance de peón le da a su caballo una casilla ideal, y las piezas de Capablanca se quedan sin espacio poco a poco. El juego termina en los movimientos clave de Lasker.",
    "notes": [
     {
-     "text": "4.Bxc6: la Variante del Intercambio. Lasker sacrifica su alfil por un caballo y se dirige hacia una posición tranquila."
+     "text": "4.Bxc6: la variante del cambio. Lasker entrega su alfil por un caballo y busca una posición tranquila."
     },
     {
-     "text": "7.Nxd4: las damas ya se han retirado. El blanco tiene cuatro peones contra tres en el flanco de rey; el negro tiene peones doblados en c."
+     "text": "7.Nxd4: las damas ya no están. Las blancas tienen cuatro peones contra tres en el flanco de rey; las negras tienen peones doblados en la columna c."
     },
     {
      "text": "14.Bxd6: después de 14...cxd6 el peón negro en d6 nunca podrá ser apoyado por un peón, y e6 es un punto débil."
@@ -27,7 +27,7 @@
      "text": "23.g4: Lasker gana espacio en el flanco de rey, donde están sus peones."
     },
     {
-     "text": "25...axb4: Capablanca abre la columna 'a' para intentar hacer algo por su cuenta."
+     "text": "25...axb4: Capablanca abre la columna a para buscar su propio juego."
     },
     {
      "text": "32.Rh3: una torre blanca toma la columna h abierta."
@@ -39,7 +39,7 @@
      "text": "39.Rh7: una torre llega a la séptima fila."
     },
     {
-     "text": "42.Nc5: la posición de las negras se desmorona, y Capablanca renunció."
+     "text": "42.Nc5: la posición de las negras se desmorona, y Capablanca abandonó."
     }
    ],
    "narration": "Las damas se mueven temprano y el juego parece tranquilo. No lo es. Encuentra los movimientos clave de Lasker.",

@@ -1,12 +1,12 @@
 {
- "title": "El Juego Inmortal",
+ "title": "La Inmortal",
  "summary": "Londres, 1851: Adolf Anderssen sacrifica su dama, sus dos torres y un alfil, para luego dar jaque mate de todos modos.",
  "unit": "La Era Romántica",
  "steps": [
   {
    "id": "london-1851",
    "title": "Londres, 1851",
-   "text": "El año es 1851 y los mejores jugadores del mundo se han reunido en Londres para el primer torneo internacional de ajedrez. Durante un descanso, el maestro alemán Adolf Anderssen se sienta para una partida amistosa contra Lionel Kieseritzky. Lo que sigue se convierte en la partida más famosa de todos los tiempos: El Juego Inmortal. Presiona play y mira cómo sucede.",
+   "text": "El año es 1851 y los mejores jugadores del mundo se han reunido en Londres para el primer torneo internacional de ajedrez. Durante un descanso, el maestro alemán Adolf Anderssen se sienta para una partida amistosa contra Lionel Kieseritzky. Lo que sigue se convierte en la partida más famosa de todos los tiempos: la Inmortal. Presiona play y mira cómo sucede.",
    "narration": "Londres, 1851. El primer torneo internacional de ajedrez en la historia. En una sala lateral, Adolf Anderssen juega una partida amistosa que se convertirá en la más famosa de todas. Presiona play y mira."
   },
   {
@@ -33,7 +33,7 @@
      "text": "18...Bxg1: Las negras toman la primera torre…"
     },
     {
-     "text": "19...Qxa1+: …y luego el segundo. Pero la dama negra está ahora lejos de su propio rey."
+     "text": "19...Qxa1+: …y luego la segunda. Pero la dama negra está ahora lejos de su propio rey."
     },
     {
      "text": "21.Nxg7+ Kd8: el rey negro está atrapado en medio del tablero."
@@ -42,7 +42,7 @@
      "text": "22.Qf6+!! Un sacrificio de dama, forzando mate. Si el caballo captura, el alfil aterriza en e7."
     },
     {
-     "text": "23.Be7# ¡Jaque mate! Pierdes una dama, dos torres y un alfil, Anderssen matea con sus tres piezas pequeñas. ¡El Juego Inmortal!"
+     "text": "23.Be7# ¡Jaque mate! Con una dama, dos torres y un alfil de menos, Anderssen da mate con sus tres piezas pequeñas. La Inmortal."
     }
    ],
    "narration": "Anderssen abre con el Gambito de Rey, el arma descarada de la era romántica. Observa lo que hace con él."

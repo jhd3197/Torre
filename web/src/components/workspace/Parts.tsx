@@ -4,46 +4,52 @@ import { useTranslation } from 'react-i18next';
 import type { Planning } from '../../hooks/usePlanning';
 import type { Color } from '../../types';
 import { pieceSrc, usePieceSet } from '../../lib/pieces';
+import { Glyph } from '../Glyph';
 import { NavIcon } from '../NavIcon';
+import { PlayerFace } from '../PlayerFace';
 
-export interface PlayerInfo { name: ReactNode; detail: string; avatar?: string }
+/** `you`: this side is the player's own, and shows who they are. */
+export interface PlayerInfo { name: ReactNode; detail?: string; avatar?: string; you?: boolean }
 
-/** `lead` (a review's material count, "+3") takes the colour tag's place when given. */
-export function PlayerStrip({ position, color, info, lead }: { position: 'top' | 'bottom'; color: Color; info: PlayerInfo; lead?: string | null }) {
+/** `lead` is how much more material this side has ("+3"), and `note` says that it is to move. */
+export function PlayerStrip({ position, color, info, lead, note }: { position: 'top' | 'bottom'; color: Color; info: PlayerInfo; lead?: string | null; note?: string }) {
   const { t } = useTranslation('board');
   const pieceSet = usePieceSet();
+  const picture = info.avatar
+    ? <span className="player-avatar portrait"><img src={info.avatar} alt="" /></span>
+    : <span className={`player-avatar ${color === 'white' ? 'light' : 'dark'}-piece`}><img src={pieceSrc(color === 'white' ? 'N' : 'n', pieceSet)} alt="" /></span>;
   return (
     <div className={`player ${position}-player`}>
-      {info.avatar
-        ? <span className="player-avatar portrait"><img src={info.avatar} alt="" /></span>
-        : <span className={`player-avatar ${color === 'white' ? 'light' : 'dark'}-piece`}><img src={pieceSrc(color === 'white' ? 'N' : 'n', pieceSet)} alt="" /></span>}
-      <div><strong id={`${position}-name`}>{info.name}</strong><small id={`${position}-detail`}>{info.detail}</small></div>
-      {lead === undefined
-        ? <span className="player-tag" id={`${position}-tag`}>{t(`players.${color}`)}</span>
-        : <span className="player-lead" id={`${position}-lead`} title={lead ? t('players.ahead', { count: Number(lead.slice(1)) }) : undefined}>{lead}</span>}
+      {info.you ? <PlayerFace className="player-avatar portrait">{picture}</PlayerFace> : picture}
+      <div><strong id={`${position}-name`}>{info.name}</strong>{info.detail && <small id={`${position}-detail`}>{info.detail}</small>}</div>
+      <span className="player-lead" id={`${position}-lead`} title={lead ? t('players.ahead', { count: Number(lead.slice(1)) }) : undefined}>{lead}</span>
+      {note && <span className="player-note" data-you={info.you || undefined} aria-hidden="true">{note}</span>}
     </div>
   );
 }
 
-export function Playback({ progress, cursor, total, onGo, autoplay, onAutoplay, fen, onCopy, disabled = false }: {
-  progress: string; cursor: number; total: number; onGo: (ply: number) => void;
+export function Playback({ progress, cursor, total, onGo, autoplay, onAutoplay, fen, onCopy, disabled = false, children }: {
+  /** One more key at the end of the row. */
+  children?: ReactNode;
+  progress?: string; cursor: number; total: number; onGo: (ply: number) => void;
   autoplay?: boolean; onAutoplay?: () => void; fen?: string; onCopy?: () => void; disabled?: boolean;
 }) {
   const { t } = useTranslation('board');
   return (
     <div className="playback">
-      <span id="move-progress">{progress}</span>
+      {progress !== undefined && <span id="move-progress">{progress}</span>}
       <div className="playback-buttons">
         <button id="first" type="button" aria-label={t('playback.first')} title={t('playback.first')} disabled={disabled || cursor === 0} onClick={() => onGo(0)}><NavIcon to="first" /></button>
         <button id="previous" type="button" aria-label={t('playback.previous')} title={t('playback.previousTitle')} disabled={disabled || cursor === 0} onClick={() => onGo(cursor - 1)}><NavIcon to="previous" /></button>
         {onAutoplay && (
           <button id="autoplay" type="button" className="autoplay" aria-label={autoplay ? t('playback.pause') : t('playback.autoplay')} title={t('playback.autoplay')}
-            disabled={!total} onClick={onAutoplay}><img src={`art/ui3d/${autoplay ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" /></button>
+            disabled={!total} onClick={onAutoplay}><Glyph name={autoplay ? 'pause' : 'play'} size={20} /></button>
         )}
         <button id="next" type="button" aria-label={t('playback.next')} title={t('playback.nextTitle')} disabled={disabled || cursor === total} onClick={() => onGo(cursor + 1)}><NavIcon to="next" /></button>
         <button id="last" type="button" aria-label={t('playback.last')} title={t('playback.last')} disabled={disabled || cursor === total} onClick={() => onGo(total)}><NavIcon to="last" /></button>
       </div>
-      {fen !== undefined && <button id="copy-fen" type="button" title={t('playback.copyFen')} onClick={onCopy}>FEN <span>⧉</span></button>}
+      {fen !== undefined && <button id="copy-fen" type="button" title={t('playback.copyFen')} onClick={onCopy}>FEN <Glyph name="copy" size={16} /></button>}
+      {children}
     </div>
   );
 }
@@ -53,7 +59,6 @@ export function PlanningToolbar({ planning }: { planning: Planning }) {
   const count = planning.marks.length;
   return (
     <div className="planning-toolbar">
-      <button id="draw-mode" type="button" aria-pressed={planning.drawMode} title={t('planning.drawTitle')} onClick={planning.toggleDrawMode}>{t('planning.draw')}</button>
       <select id="arrow-mode" aria-label={t('planning.mode')} value={planning.freeform ? 'freeform' : 'legal'} onChange={e => planning.setFreeform(e.target.value === 'freeform')}>
         <option value="legal">{t('planning.legal')}</option>
         <option value="freeform">{t('planning.freeform')}</option>

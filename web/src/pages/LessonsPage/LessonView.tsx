@@ -1,14 +1,19 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNarration, setLessonSoundOn, useLessonSoundOn } from '../../hooks/useNarration';
 import { refreshProfile } from '../../hooks/useProfile';
 import { api } from '../../lib/api';
 import { lessonPath } from '../../lib/routes';
 import { useToast } from '../../state/AppData';
+import { Climb } from '../../components/Climb';
+import { Glyph } from '../../components/Glyph';
+import { useWeekBefore } from '../../lib/week';
 import { LessonIntro } from '../../components/LessonIntro';
+import { Stuck } from '../../components/Stuck';
 import type { Lesson, LessonStep, StepReport, StepScore } from '../../types';
 import type { Cinema } from './cinema';
+import { clearReceipt, reloadReceipt, saveReceipt, weeklyStart } from './receipt';
 import { Finished } from './Finished';
 import { StepView } from './kinds';
 import { Recap } from './Recap';
@@ -34,11 +39,18 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [autoplay, setAutoplay] = useState(false);
-  const [sessionXp, setSessionXp] = useState(0);
+  const [receipt] = useState(() => stepParam ? reloadReceipt() : null);
+  const continuing = useRef(!!receipt);
+  const [sessionXp, setSessionXp] = useState(receipt?.xp ?? 0);
+  const [pendingScores, setPendingScores] = useState(0);
+  const unconfirmed = useRef(new Set(receipt?.waiting));
+  const [interrupted, setInterrupted] = useState(receipt?.waiting ?? []);
+  const completed = useRef(new Set<string>());
+  const visit = useRef(0);
   // When this visit opened its first step: the finish screen shows how long the lesson took.
-  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [startedAt, setStartedAt] = useState<number | null>(receipt?.startedAt ?? null);
   // This visit's answers, by step: the recap judges each rule on them.
-  const [runs, setRuns] = useState<Record<string, StepReport>>({});
+  const [runs, setRuns] = useState<Record<string, StepReport>>(receipt?.runs ?? {});
   // On the done screen: the recap first (when the lesson lists rules), any practice it starts, then the finish.
   const [recapDone, setRecapDone] = useState(false);
   const [practice, setPractice] = useState<{ steps: LessonStep[]; at: number } | null>(null);
@@ -58,22 +70,58 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
   }, [slug]);
 
   const onStep = stepParam !== undefined && !finished;
-  useEffect(() => { if (onStep) setStartedAt(at => at ?? Date.now()); }, [onStep]);
+  const resumed = receipt && receipt.startedAt === startedAt ? receipt : null;
+  const week = useWeekBefore(onStep && !resumed?.before);
+  const before = resumed?.before ?? week;
+  useEffect(() => {
+    if (!onStep) { continuing.current = false; return; }
+    if (continuing.current) return;
+    continuing.current = true;
+    unconfirmed.current.clear();
+    setInterrupted([]);
+    visit.current++;
+    setStartedAt(Date.now());
+    setSessionXp(0);
+    setRuns({});
+    setPendingScores(0);
+  }, [onStep]);
+
+  useEffect(() => {
+    clearReceipt();
+    if (!startedAt || (!onStep && !finished)) return;
+    const save = () => saveReceipt({
+      startedAt, xp: sessionXp, runs, before: weeklyStart(before), waiting: [...unconfirmed.current],
+    });
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, [startedAt, sessionXp, runs, onStep, finished, before]);
   // Leaving the done screen (taking the lesson again) brings the recap back next time.
   useEffect(() => { if (!finished) { setRecapDone(false); setPractice(null); } }, [finished]);
 
   // A scored step was completed: post its result, bank the XP, refresh the header chip.
   const reportScore = useCallback((stepId: string, result: StepReport) => {
+    const run = visit.current;
+    if (!lesson?.stepResults?.[stepId] && !completed.current.has(stepId)) unconfirmed.current.add(stepId);
+    setPendingScores(n => n + 1);
     setRuns(r => ({ ...r, [stepId]: result }));
     api<StepScore>(`api/lessons/${encodeURIComponent(slug)}/steps/${encodeURIComponent(stepId)}`, result)
       .then(score => {
-        if (score.xpGained > 0) setSessionXp(xp => xp + score.xpGained);
+        completed.current.add(stepId);
+        if (run === visit.current) {
+          if (!interrupted.includes(stepId) || score.xpGained > 0) unconfirmed.current.delete(stepId);
+          if (score.xpGained > 0) {
+            setSessionXp(xp => xp + score.xpGained);
+            // A retry credited now cannot also earn an interrupted award.
+            if (interrupted.includes(stepId)) setInterrupted(ids => ids.filter(id => id !== stepId));
+          }
+        }
         refreshProfile();
       })
-      .catch(e => toast((e as Error).message));
-  }, [slug, toast]);
+      .catch(e => toast((e as Error).message))
+      .finally(() => { if (run === visit.current) setPendingScores(n => n - 1); });
+  }, [slug, toast, lesson?.stepResults, interrupted]);
 
-  if (error) return <LessonScreen><p className="lessons-empty" role="alert">{error} <Link className="text-button" to={lessonPath()}>{t('view.allLessons')}</Link></p></LessonScreen>;
+  if (error) return <LessonScreen><Stuck action={{ label: t('view.allLessons'), to: lessonPath() }}>{error}</Stuck></LessonScreen>;
   if (!lesson) return <LessonScreen><p className="lessons-empty" role="status">{t('view.loading')}</p></LessonScreen>;
 
   const count = lesson.steps.length;
@@ -124,12 +172,12 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
       <button type="button" className="transport-button" aria-label={autoplay ? t('view.pauseLesson') : t('view.playLesson')} aria-pressed={autoplay}
         title={autoplay ? t('view.pauseAutoplay') : t('view.autoplay')}
         onClick={() => { if (autoplay) stop(); setAutoplay(on => !on); }}>
-        <img src={`art/ui3d/${autoplay ? 'pause' : 'play'}.webp`} alt="" width="20" height="20" />
+        <Glyph name={autoplay ? 'pause' : 'play'} size={20} />
       </button>
       <button type="button" className={`transport-button${speaking ? ' speaking' : ''}`} aria-pressed={soundOn}
         aria-label={soundOn ? t('view.mute') : t('view.unmute')} title={soundOn ? t('view.mute') : t('view.unmute')}
         onClick={() => { if (soundOn) stop(); setLessonSoundOn(!soundOn); }}>
-        <img src={`art/ui3d/${soundOn ? 'sound' : 'mute'}.webp`} alt="" width="20" height="20" />
+        <Glyph name={soundOn ? 'sound' : 'mute'} size={20} />
       </button>
     </div>
   );
@@ -143,7 +191,9 @@ export function LessonView({ slug, stepParam }: { slug: string; stepParam?: stri
               onContinue={() => { stop(); setPractice(p => p && p.at + 1 < p.steps.length ? { ...p, at: p.at + 1 } : null); }} />
           : finished && lesson.rules?.length && !recapDone
             ? <Recap lesson={lesson} runs={runs} cinema={cinema} onPractise={steps => setPractice({ steps, at: 0 })} onFinish={() => setRecapDone(true)} />
-          : finished ? <Finished lesson={lesson} cinema={cinema} xp={sessionXp} startedAt={startedAt} />
+          : finished ? <Finished lesson={lesson} cinema={cinema} xp={sessionXp} startedAt={startedAt}
+              waiting={interrupted}
+              climb={(sessionXp > 0 || interrupted.length > 0) && !pendingScores && <Climb before={before} saved compact />} />
           : <StepView key={step.id} step={step} onContinue={advance} last={last} cinema={cinema} report={report} />}
       </LessonPlaceContext.Provider>
     </LessonScreen>

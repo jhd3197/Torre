@@ -186,6 +186,8 @@ describe('themeOf', () => {
     expect(themeOf('Qh5', 'd1h5', board({ d1: 'Q' }), board({ h5: 'Q' }, { h5: none }), undefined, 3)).toEqual({ kind: 'earlyQueen' });
     expect(themeOf('Qh5', 'd1h5', board({ d1: 'Q' }), board({ h5: 'Q' }, { h5: none }), undefined, 41)).toBeNull();
     expect(themeOf('Ke2', 'e1e2', board({ e1: 'K', d1: 'Q', d8: 'q' }), board({ e2: 'K', d1: 'Q', d8: 'q' }, { e2: none }))).toEqual({ kind: 'kingWalk' });
+    // A king that has to step out of check does not wander off.
+    expect(themeOf('Ke2', 'e1e2', { ...board({ e1: 'K', d1: 'Q', d8: 'q' }), check: 'e1' }, board({ e2: 'K', d1: 'Q', d8: 'q' }, { e2: none }))).toBeNull();
     expect(themeOf('a3', 'a2a3', board({ a2: 'P', e1: 'K' }), board({ a3: 'P', e1: 'K' }, { a3: none }), undefined, 23)).toEqual({ kind: 'kingCenter' });
   });
 });

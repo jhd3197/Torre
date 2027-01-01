@@ -2,8 +2,10 @@ import { TableContext } from './tableVisit';
 import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, motionReduced } from '../../lib/settings';
-import { cabin, layer, playView, playViews, scenery, shades, useRoom, type PlayView, type Room, type Traveller } from './views';
+import { cabin, layer, outside, playView, playViews, scenery, shades, useRoom, type Place, type PlayView, type Room, type Traveller } from './views';
+import { Guest } from './Guest';
 import { CursorRook } from '../CursorRook';
+import { Glyph } from '../Glyph';
 import type { mountVista } from './vista';
 import '../../styles/_play-views.scss';
 import '../../styles/_table.scss';
@@ -52,6 +54,7 @@ export function ViewPicker({ compact = false }: { compact?: boolean }) {
 
 interface RoomProps {
   room?: Room;
+  place?: Place;
   trainAvailable?: boolean;
   immersive?: boolean;
 }
@@ -120,13 +123,16 @@ function WindowView({ room, stopped, onLook }: { room: Room; stopped: boolean; o
 
 const frames = { sea: 'liner', air: 'jet', train: 'salon' };
 
-export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immersive, room: fixed, trainAvailable }: SceneProps) {
+export function PlayScene({ name, traveller: companion, rooky, avatar, pose, resting, immersive, room: fixed, place, trainAvailable }: SceneProps) {
+  const traveller = companion?.figure ? undefined : companion;
   const room = useRoom(fixed, trainAvailable);
+  const open = outside.use() === 'on' && !fixed;
+  const town = open ? place : undefined;
   const { t } = useTranslation('play');
   const paused = scenery.use() === 'pause';
   const reduced = motion.use() !== 'full' && motionReduced();
   const [gesture, setGesture] = useState('');
-  const closed = shades.use() === 'down' && !!immersive;
+  const closed = shades.use() === 'down' && !!immersive && !town;
   const stop = resting || paused || reduced;
   const idle = !stop && pose === 'sit' && !!traveller;
   useEffect(() => {
@@ -144,20 +150,25 @@ export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immer
   const face = idle && gesture ? gesture : pose;
   const portrait = traveller ? layer(traveller.prefix + face) : avatar;
   return (
-    <section className={immersive ? 'play-scene at-table' : 'play-scene at-side'} data-room={room}>
+    <section className={immersive ? 'play-scene at-table' : 'play-scene at-side'} data-room={town ? 'town' : room}>
       <div className="scene-openings" aria-hidden="true">
         <div className="scene-window">
-          <WindowView room={room} stopped={stop || closed} onLook={look} />
-          <div className="scene-shade" data-closed={closed}
-            style={room === 'train' && closed ? { backgroundImage: 'url("' + layer('curtain') + '")' } : undefined} />
+          {town ? <picture>
+            {immersive && <source media="(orientation: landscape)" srcSet={town.wide} />}
+            <img alt="" className="scene-town" src={town.picture} />
+          </picture> : <>
+            <WindowView room={room} stopped={stop || closed} onLook={look} />
+            <div className="scene-shade" data-closed={closed}
+              style={room === 'train' && closed ? { backgroundImage: 'url("' + layer('curtain') + '")' } : undefined} />
+          </>}
         </div>
-        {(immersive || room === 'train') && <img alt="" className="scene-frame" src={layer(frames[room])} />}
+        {!town && (immersive || room === 'train') && <img alt="" className="scene-frame" src={layer(frames[room])} />}
       </div>
       <div className="scene-desk" style={{ backgroundImage: `url("${layer('walnut')}")` }} aria-hidden="true">
         {immersive && (
           <>
-            <img alt="" className="table-drink" src={layer(room === 'sea' ? 'juice' : 'cacao')} />
-            <img alt="" className="table-map" src={layer(room === 'sea' ? 'compass' : 'passport')} />
+            <img alt="" className="table-drink" src={layer(room === 'sea' || town ? 'juice' : 'cacao')} />
+            <img alt="" className="table-map" src={layer(room === 'sea' && !town ? 'compass' : 'passport')} />
           </>
         )}
       </div>
@@ -177,10 +188,10 @@ export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immer
         </button>
       ) : (
         <div className="seat figure">
-          <img alt={name} src={portrait} draggable={false} />
+          <Guest picture={portrait} name={name} mood={pose} />
         </div>
       )}
-      {!immersive && <WindowControls room={fixed} trainAvailable={trainAvailable} />}
+      {!immersive && <WindowControls room={fixed} place={place} trainAvailable={trainAvailable} />}
     </section>
   );
   function look() {
@@ -188,14 +199,15 @@ export function PlayScene({ name, traveller, rooky, avatar, pose, resting, immer
   }
 }
 
-export function WindowControls({ immersive = false, room, trainAvailable }: RoomProps) {
+export function WindowControls({ immersive = false, room, place, trainAvailable }: RoomProps) {
   const visit = useContext(TableContext);
-  return <RoomControls immersive={immersive} room={room ?? visit.room} trainAvailable={trainAvailable ?? visit.trainAvailable} />;
+  return <RoomControls immersive={immersive} room={room ?? visit.room} place={place ?? visit.place} trainAvailable={trainAvailable ?? visit.trainAvailable} />;
 }
 
-function RoomControls({ immersive, room: fixed, trainAvailable }: RoomProps) {
+function RoomControls({ immersive, room: fixed, place, trainAvailable }: RoomProps) {
   const { t } = useTranslation('play');
   const room = useRoom(fixed, trainAvailable);
+  const town = outside.use() === 'on' && !fixed && !!place;
   const paused = scenery.use() === 'pause';
   const reduced = motion.use() !== 'full' && motionReduced();
   const closed = shades.use() === 'down';
@@ -205,16 +217,21 @@ function RoomControls({ immersive, room: fixed, trainAvailable }: RoomProps) {
     <div className="window-controls">
       <select
         aria-label={t('view.scenery')}
-        value={room}
+        value={town ? 'town' : room}
         disabled={!!fixed}
-        onChange={(e) => cabin.set(e.target.value as Room)}
+        onChange={(e) => {
+          const next = e.target.value as Room | 'town';
+          outside.set(next === 'town' ? 'on' : 'off');
+          if (next !== 'town') cabin.set(next);
+        }}
       >
+        {place && !fixed && <option value="town">{place.name}</option>}
         <option value="sea">{name('sea')}</option>
         <option value="air">{name('air')}</option>
         {(trainAvailable || fixed === 'train') && <option value="train">{name('train')}</option>}
       </select>
       <div>
-        {immersive && (
+        {immersive && !town && (
           <button
             type="button"
             aria-label={t('view.shade')}
@@ -222,27 +239,17 @@ function RoomControls({ immersive, room: fixed, trainAvailable }: RoomProps) {
             aria-pressed={closed}
             onClick={() => shades.set(closed ? 'up' : 'down')}
           >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path
-                d="M2 3h16M4 6h12M4 9h12M4 12h12M10 13v4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-              />
-            </svg>
+            <Glyph name="shade" size={20} />
           </button>
         )}
-        {!reduced && (
+        {!reduced && !town && (
           <button
             type="button"
             aria-label={t(paused ? 'view.resume' : 'view.pause')}
             title={t(paused ? 'view.resume' : 'view.pause')}
             onClick={() => scenery.set(paused ? 'play' : 'pause')}
           >
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d={paused ? 'M4 2L14 8 4 14Z' : 'M4 2h3v12H4zM10 2h3v12h-3z'} />
-            </svg>
+            <Glyph name={paused ? 'play' : 'pause'} size={20} />
           </button>
         )}
       </div>

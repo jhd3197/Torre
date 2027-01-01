@@ -1,14 +1,80 @@
 {
-  "gameStats": "Game stats",
-  "label": "Your chess insights",
-  "sectionsLabel": "Insight sections",
-  "sections": {
-    "overview": "Overview",
-    "openings": "Openings",
-    "learn": "Learn",
-    "blunders": "Blunders"
+  "label": "What your games say",
+  "phases": {
+    "opening": "Opening",
+    "middlegame": "Middlegame",
+    "endgame": "Endgame"
   },
-  "coverage": "{{analyzed}} / {{total}} games analyzed",
+  "range": {
+    "most": {
+      "opening": "The opening costs you the most",
+      "middlegame": "The middlegame costs you the most",
+      "endgame": "The endgame costs you the most"
+    },
+    "clean": "No big mistakes",
+    "from_one": "Your last game",
+    "from_other": "Your last {{count}} games",
+    "practice": {
+      "opening": "Practice the opening",
+      "middlegame": "Practice the middlegame",
+      "endgame": "Practice the endgame"
+    },
+    "parts": "Part of the game",
+    "moment": "Move {{number}} against {{name}}"
+  },
+  "accuracy": {
+    "up": "Your accuracy is going up",
+    "down": "Your accuracy is going down",
+    "steady": "Your accuracy is steady",
+    "few": "Your accuracy",
+    "change": "{{now}}% in the last {{count}} games, {{before}}% before",
+    "wait_one": "{{count}} more game and you will see where it is going",
+    "wait_other": "{{count}} more games and you will see where it is going",
+    "game": {
+      "win": "Won against {{name}}, {{accuracy}}%",
+      "loss": "Lost against {{name}}, {{accuracy}}%",
+      "draw": "Draw against {{name}}, {{accuracy}}%"
+    },
+    "key": {
+      "win": "Won",
+      "loss": "Lost",
+      "draw": "Draw"
+    },
+    "weakest": "Review your weakest game"
+  },
+  "kinds": {
+    "title": "{{name}} in {{games}} of {{total}} games",
+    "games_one": "{{count}} game",
+    "games_other": "{{count}} games",
+    "practice": "Practice these"
+  },
+  "starts": {
+    "label": "Results by color and opening",
+    "white": "With White you won {{won}} of {{games}}",
+    "black": "With Black you won {{won}} of {{games}}",
+    "first": {
+      "white": "You start with {{move}}",
+      "black": "They start with {{move}}"
+    },
+    "results": "{{won}} won, {{drawn}} drawn, {{lost}} lost",
+    "learn": "Learn it",
+    "review": "Review the game",
+    "none": {
+      "white": "No games with White yet",
+      "black": "No games with Black yet"
+    }
+  },
+  "early": {
+    "first_one": "Play {{count}} game",
+    "first_other": "Play {{count}} games",
+    "title_one": "{{count}} more game",
+    "title_other": "{{count}} more games",
+    "unread_one": "{{count}} game still has to be analyzed",
+    "unread_other": "{{count}} games still have to be analyzed",
+    "text": "Then you will see where you lose them, and what to practice.",
+    "play": "Play a game",
+    "import": "Bring in games"
+  },
   "replay": "Replay",
   "result": {
     "win": "Win",
@@ -16,95 +82,12 @@
     "draw": "Draw"
   },
   "status": {
-    "import": "Import games",
     "retry": "Retry",
-    "loading": "Loading insights…",
-    "empty": "Import games to see your insights."
-  },
-  "metrics": {
-    "games": "Games",
-    "gamesNote": "{{wins}} wins · {{draws}} draws · {{losses}} losses",
-    "winRate": "Win rate",
-    "winRateNote": "All imported games",
-    "accuracy": "Accuracy",
-    "accuracyNote": "Your analyzed games",
-    "avgLoss": "Avg. loss / move",
-    "avgLossNote": "Centipawns · lower is better",
-    "blunders": "Blunders / game",
-    "blundersNote_one": "{{count}} in analyzed games",
-    "blundersNote_other": "{{count}} in analyzed games",
-    "mistakes": "Mistakes",
-    "mistakesNote_one": "{{count}} inaccuracies",
-    "mistakesNote_other": "{{count}} inaccuracies"
-  },
-  "form": {
-    "previous": "Previous game",
-    "next": "Next game",
-    "title": "Form over time",
-    "accuracy": "Accuracy",
-    "cpl": "Centipawn loss",
-    "empty": "Analyze games to see your progress.",
-    "chartLabel_one": "Accuracy and average centipawn loss across {{count}} analyzed games.",
-    "chartLabel_other": "Accuracy and average centipawn loss across {{count}} analyzed games.",
-    "detail": "{{result}} · ACPL {{acpl}} · Accuracy {{accuracy}} · {{blunders}} blunders",
-    "explore": "Explore game history",
-    "help": "Hover or drag to explore · Arrow keys to step through games"
-  },
-  "phases": {
-    "title": "By game phase",
-    "counts": "{{blunders}} blunders · {{mistakes}} mistakes · {{moves}} moves",
-    "empty": "No phase analysis yet."
-  },
-  "table": {
-    "games": "Games",
-    "winRate": "Win rate",
-    "acpl": "ACPL"
+    "loading": "Loading insights…"
   },
   "colors": {
-    "title": "By color",
-    "color": "Color",
-    "blundersPerGame": "Blunders/game",
     "white": "White",
     "black": "Black"
-  },
-  "opponents": {
-    "title": "By opponent",
-    "opponent": "Opponent",
-    "wdl": "W / D / L"
-  },
-  "openings": {
-    "sort": "Sort openings",
-    "frequent": "Most games",
-    "weak": "Lowest win rate",
-    "strong": "Highest win rate",
-    "colorGames_one": "{{color}} · {{count}} games",
-    "colorGames_other": "{{color}} · {{count}} games",
-    "winRate": "win rate",
-    "wdl": "{{w}} wins, {{d}} draws, {{l}} losses",
-    "analyzed_one": "ACPL {{acpl}} · {{count}} analyzed games",
-    "analyzed_other": "ACPL {{acpl}} · {{count}} analyzed games",
-    "empty": "No openings found."
-  },
-  "recurring": {
-    "title": "Recurring positions",
-    "count_one": "{{count}} occurrences · {{eco}}",
-    "count_other": "{{count}} occurrences · {{eco}}",
-    "empty": "No recurring positions yet."
-  },
-  "learn": {
-    "empty": "Analyze some games to get practice suggestions.",
-    "example": "See your game",
-    "takeLesson": "Take the lesson"
-  },
-  "blunders": {
-    "sort": "Sort mistakes",
-    "cost": "Biggest loss",
-    "recent": "Newest first",
-    "chance": "Win chance from {{before}}% to {{after}}%",
-    "empty": "No analyzed mistakes yet.",
-    "intro": "Your costliest moves. Try the position or review what happened.",
-    "before": "Position before the move",
-    "replayMove": "Review played move"
   },
   "browse": {
     "return": "Back to your move",
@@ -132,11 +115,6 @@
     "start": "{{side}} to move.",
     "gameLine": "Drag to replay",
     "tunnel": "After {{san}}, {{reply}} hits {{square}} on the other wing. Compare the position before your move.",
-    "badges": "Badges only",
-    "sort": "Sort moves",
-    "most": "Most played",
-    "rare": "Rarest first",
-    "name": "A–Z",
     "review": "Review {{move}}",
     "before": "Before",
     "played": "You played",
@@ -157,7 +135,6 @@
   },
   "quality": {
     "title": "Your moves",
-    "note": "{{moves}} analyzed moves",
     "devious": "Devious",
     "tricky": "Tricky",
     "double-edged": "Double-Edged",
@@ -185,8 +162,8 @@
     "book": "Book",
     "excellent": "Excellent",
     "miss": "Misses",
-    "forced": "Forced",
-    "updating": "Updated ratings: {{current}} of {{total}} moves. Badge counts will update as older games are reviewed."
+    "forced": "Forced"
   },
-  "loadError": "Could not load analysis. Please try again."
+  "loadError": "Could not load analysis. Please try again.",
+  "percent": "{{value}}%"
 }

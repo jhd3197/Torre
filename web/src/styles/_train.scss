@@ -1,71 +1,82 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
+// Games the engine still has to go through (AnalysisBanner). Rooky stands out of its strip.
 .analysis-runner {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  padding: 14px 16px;
+  gap: 12px 20px;
+  min-height: 84px;
   margin: 14px 0;
-  background: $sage-100;
-  border: 1px solid $sage-200;
-  border-radius: 6px;
-  font-size: $fs-sm;
+  padding: 14px 20px 14px 128px;
+  border-radius: 18px;
+  background: $wheat-100;
+  color: $pine-deep;
+  .mascot {
+    position: absolute;
+    bottom: 4px;
+    left: 20px;
+  }
+  .button {
+    min-height: 48px;
+    padding-inline: 22px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+  &.is-plain {
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    .analysis-words {
+      flex: none;
+      justify-items: center;
+      text-align: center;
+    }
+    .button {
+      min-height: 54px;
+      padding-inline: 28px;
+      font-size: $fs-xl;
+    }
+  }
 }
-.analysis-runner > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.analysis-words {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 3px;
   min-width: 0;
-  flex: 1;
+  strong {
+    font-size: $fs-xl;
+    font-weight: 800;
+  }
+  span {
+    font-size: $fs-md;
+  }
+  progress {
+    width: min(100%, 420px);
+    height: 12px;
+    margin-top: 6px;
+    overflow: hidden;
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    background: $white;
+    &::-webkit-progress-bar {
+      background: $white;
+    }
+    &::-webkit-progress-value {
+      border-radius: 6px;
+      background: $gold-300;
+    }
+    &::-moz-progress-bar {
+      border-radius: 6px;
+      background: $gold-300;
+    }
+  }
 }
-.analysis-runner strong {
-  font: 600 #{$fs-md} $font-sans;
-  color: var(--ink);
-}
-.analysis-runner span {
-  color: $sage-600;
-}
-.analysis-runner progress {
-  flex: 0 1 220px;
-  height: 6px;
-  appearance: none;
-  border: 0;
-  border-radius: 3px;
-  background: $sage-200;
-  overflow: hidden;
-}
-.analysis-runner progress::-webkit-progress-bar {
-  background: $sage-200;
-}
-.analysis-runner progress::-webkit-progress-value {
-  background: var(--green);
-}
-.analysis-runner progress::-moz-progress-bar {
-  background: var(--green);
-}
-.analysis-runner-button {
-  border: 1px solid $sage-200;
-  background: transparent;
-  color: var(--ink);
-  border-radius: 5px;
-  padding: 8px 14px;
-  font-size: $fs-xs;
-  font-weight: 550;
-  white-space: nowrap;
-}
-.analysis-runner-button.primary {
-  background: var(--green);
-  border-color: var(--green);
-  color: $sage-50;
-}
-.analysis-runner-button:hover {
-  background: $sage-100;
-}
-.analysis-runner-button.primary:hover {
-  background: $moss-700;
-}
-.insights > [data-analysis-runner]:empty,
 .home [data-analysis-runner]:empty {
   display: none;
 }
@@ -128,39 +139,6 @@
 .train-actions .text-button {
   font-size: $fs-xs;
 }
-.train-counts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 6px 0 0;
-  padding: 14px 0;
-  border-top: 1px solid $sage-200;
-}
-.train-counts div {
-  min-width: 0;
-}
-.train-counts dt {
-  font-size: $fs-xs;
-  color: $sage-600;
-}
-.train-counts dd {
-  margin: 2px 0 0;
-  font: 650 #{$fs-3xl} $font-sans;
-  font-variant-numeric: tabular-nums;
-}
-.train-counts small {
-  font: 400 #{$fs-xs} $font-sans;
-  color: $sage-600;
-}
-.train-done {
-  max-width: 520px;
-  padding: 24px 0;
-}
-.train-done h2 {
-  margin: 0 0 6px;
-  font: 650 #{$fs-3xl} $font-sans;
-  letter-spacing: -0.6px;
-}
-.train-done p,
 .train-empty {
   margin: 0 0 8px;
   font-size: $fs-md;
@@ -175,53 +153,17 @@
 }
 
 @include down(md) {
-  .analysis-runner {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .analysis-runner progress {
-    flex-basis: 100%;
+  .analysis-runner:not(.is-plain) {
+    padding: 14px 16px 14px 104px;
+    .mascot {
+      left: 8px;
+    }
   }
   .train-layout {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 }
-
-// The day's plan (TodayPlan): drills, puzzles to retry and new puzzles from your games.
-.today-plan {
-  max-width: 520px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid $sage-200;
-  h2 {
-    margin: 0 0 8px;
-    font: 650 #{$fs-lg} $font-sans;
-  }
-  ol {
-    display: grid;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-    font-size: $fs-md;
-  }
-  li span {
-    color: $sage-600;
-    font-size: $fs-sm;
-  }
-  li.done strong {
-    color: $sage-600;
-    font-weight: 500;
-  }
-}
-
 // The coach's words on a move or a game (CoachExplain).
 .coach-explain {
   margin: 10px 0;

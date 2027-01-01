@@ -34,6 +34,8 @@ textarea {
 }
 button,
 a,
+label,
+summary,
 input,
 select,
 textarea {
@@ -176,14 +178,6 @@ main {
   max-width: 1650px;
   padding: 0 46px;
 }
-.topbar {
-  height: 76px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: $fs-xs;
-}
 h1,
 h2,
 p {
@@ -214,12 +208,6 @@ h1 > span {
   background: var(--green);
   color: $sage-50;
   border-color: var(--green);
-}
-.import-trigger {
-  margin-top: 12px;
-}
-.import-trigger > span {
-  font-size: $fs-xl;
 }
 .workspace {
   display: grid;
@@ -287,23 +275,6 @@ h1 > span {
   font-size: $fs-2xs;
   color: $sage-500;
   margin-top: 2px;
-}
-.player-tag {
-  margin-left: auto;
-  font: #{$fs-2xs} $font-sans;
-  letter-spacing: 1px;
-  border: 1px solid $sage-200;
-  padding: 5px 8px;
-  border-radius: 3px;
-  color: $sage-600;
-}
-.you-badge {
-  font: #{$fs-2xs} $font-mono;
-  background: $sage-100;
-  padding: 2px 5px;
-  border-radius: 2px;
-  margin-left: 6px;
-  color: $moss-600;
 }
 .board-wrap {
   position: relative;
@@ -379,7 +350,7 @@ h1 > span {
   pointer-events: none;
 }
 .dark .coordinate {
-  color: $sage-100;
+  color: $ivory;
 }
 .coordinate.rank {
   top: 3px;
@@ -471,32 +442,9 @@ h1 > span {
   font: #{$fs-2xs} $font-mono;
   color: $sage-500;
 }
-.playback #copy-fen span {
-  font-size: $fs-md;
+.playback #copy-fen svg {
   margin-left: 4px;
-}
-.board-footnote {
-  margin: 13px 0 0 22px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: $fs-2xs;
-  color: $sage-500;
-}
-.board-footnote > span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.board-footnote .online-dot {
-  width: 4px;
-  height: 4px;
-}
-.board-footnote kbd {
-  font: #{$fs-2xs} $font-mono;
-  border: 1px solid var(--line);
-  padding: 1px 3px;
-  margin-left: 9px;
+  vertical-align: -3px;
 }
 .analysis-panel {
   background: $neutral-50;
@@ -512,10 +460,6 @@ h1 > span {
   letter-spacing: 1px;
   padding: 17px 23px 12px;
   color: $sage-500;
-}
-.moves-heading span:last-child {
-  letter-spacing: 0;
-  color: $moss-600;
 }
 .move-list {
   height: 196px;
@@ -650,28 +594,6 @@ h1 > span {
   color: $sage-500;
   margin-top: 5px;
 }
-.library-section {
-  margin-top: 36px;
-}
-.library-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.library-heading h2 {
-  font: 650 #{$fs-3xl} $font-sans;
-  letter-spacing: -0.7px;
-  margin-top: 8px;
-}
-.library-heading h2 span {
-  font: #{$fs-xs} $font-sans;
-  color: $sage-500;
-  vertical-align: middle;
-  margin-left: 8px;
-  padding: 3px 7px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
 .search {
   display: flex;
   align-items: center;
@@ -696,66 +618,6 @@ h1 > span {
 .search input::placeholder {
   color: $sage-400;
 }
-.library-bot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  margin-top: 8px;
-  font-size: $fs-sm;
-}
-.library-filters {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin: 22px 0 15px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 10px;
-}
-.library-filters button {
-  border: 0;
-  background: none;
-  color: $sage-500;
-  padding: 3px 0;
-  font-size: $fs-xs;
-  position: relative;
-}
-.library-filters button.active {
-  color: var(--ink);
-  font-weight: 600;
-}
-.library-filters button.active:after {
-  content: "";
-  position: absolute;
-  bottom: -11px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--green);
-}
-.library-filters > span {
-  margin-left: auto;
-  color: $sage-500;
-  font-size: $fs-2xs;
-}
-.game-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-.game-card {
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: $neutral-50;
-  padding: 16px;
-  position: relative;
-  min-width: 0;
-}
-.game-card.active {
-  border-color: $moss-500;
-  box-shadow: inset 0 0 0 1px rgba($moss-500, 0.25);
-}
 .card-top {
   display: flex;
   align-items: center;
@@ -778,18 +640,6 @@ h1 > span {
 .result-badge.draw {
   color: $moss-500;
   background: $sage-100;
-}
-.game-card h3 {
-  font: 600 #{$fs-sm} $font-sans;
-  margin: 0 0 6px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.game-card h3 > span {
-  font: #{$fs-xs} $font-sans;
-  color: $sage-500;
-  margin-right: 5px;
 }
 .card-bottom {
   display: flex;
@@ -817,16 +667,6 @@ footer {
 footer > span:last-child {
   font-family: $font-sans;
   letter-spacing: 0;
-}
-#play-settings {
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  gap: 10px;
-}
-#play-settings label {
-  font-size: $fs-xs;
-  color: $sage-600;
 }
 select {
   display: block;
@@ -935,15 +775,11 @@ textarea {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-.workspace,
-.library-section {
+.workspace {
   animation: arrive 0.45s ease-out both;
 }
 .workspace {
   animation-delay: 0.07s;
-}
-.library-section {
-  animation-delay: 0.14s;
 }
 @keyframes arrive {
   from {
@@ -1001,14 +837,8 @@ textarea {
   .coach-note {
     padding: 15px;
   }
-  .board-footnote > span:last-child {
-    display: none;
-  }
   h1 {
     font-size: $fs-4xl;
-  }
-  .game-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .engine-actions .button {
     font-size: $fs-2xs;
@@ -1099,9 +929,6 @@ textarea {
     margin: 0;
     padding: 0 20px;
   }
-  .topbar {
-    height: 48px;
-  }
   .workspace {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1126,9 +953,6 @@ textarea {
   .playback #copy-fen {
     display: block;
   }
-  .board-footnote > span:last-child {
-    display: block;
-  }
   .analysis-panel {
     margin: 0;
   }
@@ -1151,17 +975,6 @@ textarea {
   .text-button {
     font-size: $fs-xs;
   }
-  .library-section {
-    margin-top: 30px;
-  }
-  .library-heading {
-    align-items: flex-start;
-    gap: 12px;
-    flex-direction: column;
-  }
-  .library-heading h2 {
-    font-size: $fs-3xl;
-  }
   .search {
     width: 100%;
     margin-top: 4px;
@@ -1169,29 +982,10 @@ textarea {
   .search input {
     width: 100%;
   }
-  .game-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .game-card {
-    padding: 12px;
-  }
-  .game-card h3 {
-    font-size: $fs-xs;
-  }
   .card-top {
     font-size: $fs-2xs;
   }
-  .library-filters {
-    gap: 20px;
-  }
-  .library-filters > span {
-    font-size: $fs-2xs;
-  }
   footer {
-    font-size: $fs-2xs;
-  }
-  .board-footnote {
     font-size: $fs-2xs;
   }
   .coordinate {
@@ -1199,9 +993,6 @@ textarea {
   }
 }
 @media (min-width: $bp-md + 1px) and (max-height: 850px) {
-  .topbar {
-    height: 48px;
-  }
   .board-column {
     max-width: calc(var(--app-vh) - 327px);
     width: 100%;
@@ -1227,9 +1018,6 @@ textarea {
   .coach-note {
     padding: 15px 20px;
   }
-  .library-section {
-    margin-top: 28px;
-  }
   .playback {
     padding: 6px 8px;
   }
@@ -1242,9 +1030,6 @@ textarea {
   }
   .playback #copy-fen {
     font-size: $fs-2xs;
-  }
-  .board-footnote > span:last-child {
-    display: none;
   }
 }
 .brand {
@@ -1334,21 +1119,6 @@ textarea {
   margin: 10px 0 0 auto;
   font-size: $fs-xs;
 }
-#play-settings {
-  display: block;
-  padding: 15px 21px;
-}
-#play-settings summary {
-  cursor: pointer;
-  font-size: $fs-xs;
-  font-weight: 550;
-}
-#play-settings summary > span {
-  float: right;
-  font-size: $fs-2xs;
-  color: $moss-500;
-  font-weight: 400;
-}
 .settings-fields {
   display: grid;
   gap: 10px;
@@ -1410,24 +1180,6 @@ body[data-mode="play"] .coach-note {
 .profile {
   margin-top: auto;
 }
-.topbar {
-  height: 76px;
-  margin-bottom: 22px;
-}
-.topbar h1 {
-  font-size: $fs-2xl;
-  letter-spacing: -0.6px;
-  margin: 0;
-  line-height: 1;
-}
-.header-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.header-actions .import-trigger {
-  margin: 0;
-}
 .workspace {
   padding-bottom: 24px;
 }
@@ -1469,16 +1221,6 @@ body[data-mode="play"] .move-list {
 .coach-note {
   margin-top: 0 !important;
 }
-.library-heading h2 {
-  font-size: $fs-xl;
-  margin-top: 0;
-}
-.library-section {
-  padding-bottom: 35px;
-}
-#play-settings summary > span {
-  display: none;
-}
 .controls-list {
   display: grid;
   grid-template-columns: 110px 1fr;
@@ -1497,10 +1239,6 @@ body[data-mode="play"] .move-list {
   width: 100%;
 }
 @media (min-width: $bp-md + 1px) and (max-height: 850px) {
-  .topbar {
-    height: 64px;
-    margin-bottom: 16px;
-  }
   .board-column {
     max-width: calc(var(--app-vh) - 252px);
   }
@@ -1520,17 +1258,6 @@ body[data-mode="play"] .move-list {
   .rail nav {
     margin-top: 0;
   }
-  .topbar {
-    height: 61px;
-    margin-bottom: 12px;
-  }
-  .topbar h1 {
-    font-size: $fs-2xl;
-  }
-  .header-actions .button {
-    padding: 7px 10px;
-    font-size: $fs-xs;
-  }
   .board-column {
     max-width: 560px;
   }
@@ -1544,9 +1271,6 @@ body[data-mode="play"] .move-list {
   .move-list,
   body[data-mode="play"] .move-list {
     height: 200px;
-  }
-  .library-heading h2 {
-    font-size: $fs-xl;
   }
 }
 /* Legal planning and live evaluation. */

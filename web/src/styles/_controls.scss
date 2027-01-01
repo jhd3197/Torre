@@ -56,7 +56,6 @@
   border-bottom-width: 1.5px;
 }
 
-.home-start-btn,
 .trail-start {
   @include press(4px, var(--unit-dark, #{$forest}));
 }
@@ -116,11 +115,8 @@
   }
 }
 
-// Pages without the shared top bar (Bots, Engine Lab, Arena) title themselves
-// the same way: one heavy 32px heading on the page's left edge.
-.bots-header h1,
-.engines-header h1,
-.arena-header h1 {
+// The Engine Lab has no shared top bar and titles itself: one heavy 32px heading on the page's left edge.
+.engines-header h1 {
   margin: 0;
   font: 850 #{$fs-5xl}/ 1.1 $font-sans;
   letter-spacing: -1px;
@@ -144,8 +140,12 @@
   .button,
   .icon-button,
   .bots-button,
-  .home-start-btn,
   .trail-start {
     transition: none;
   }
+}
+
+// The ring is for the keyboard (lib/keys.ts). A field always shows that it is waiting for words.
+html:not([data-keys]) :focus-visible:not(input, textarea, select, [contenteditable]) {
+  outline: none !important;
 }

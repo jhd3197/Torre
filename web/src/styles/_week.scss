@@ -1,0 +1,255 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+$display: var(--studio-display, #{$font-sans});
+
+/* A few rows of this week's list: beside the Story map (WeekPlace.tsx), and after a win, when your row
+   shows the points gained and players passed (Climb.tsx). */
+
+.week-place,
+.climb {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  background: $white;
+  box-shadow: 0 0 0 1.5px $line;
+  color: $pine-deep;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+  @include focus-ring;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+.week-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: $fs-lg;
+}
+.week-rows {
+  display: grid;
+  gap: 2px;
+}
+.week-row {
+  display: grid;
+  grid-template-columns: 26px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px 0 8px;
+  border-radius: 12px;
+  font-size: $fs-base;
+  .player-face {
+    --face: 32px;
+    font-size: $fs-xs;
+  }
+  bdi {
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+  &.mine {
+    background: $sage-light;
+    bdi {
+      font-weight: 900;
+    }
+  }
+}
+.week-number {
+  color: $moss-600;
+  font-weight: 900;
+  text-align: center;
+}
+.week-row.mine .week-number {
+  color: $pine-deep;
+}
+.week-note {
+  color: $moss-700;
+  font-size: $fs-md;
+  font-weight: 700;
+  &:empty {
+    display: none;
+  }
+}
+
+.climb {
+  // The climb is what a win is about: where the result is low it comes before the numbers of the game (_result.scss).
+  @media (max-width: $bp-md), (max-height: 900px) {
+    order: -1;
+  }
+  @include down(md) {
+    gap: 6px;
+    padding: 10px 12px;
+    .week-head img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  .week-head strong {
+    font-family: $display;
+    font-size: $fs-xl;
+  }
+  .week-note {
+    display: block;
+    min-height: 1.35em;
+    color: $pine-leaf;
+    font-weight: 800;
+    text-align: center;
+  }
+  min-width: 0;
+
+  .week-head {
+    justify-content: space-between;
+    line-height: 1.16;
+    strong {
+      flex: 1;
+      text-align: start;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    em {
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: $pine-leaf;
+      color: $white;
+      font-size: $fs-md;
+      font-style: normal;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      @include motion-ok {
+        animation: climb-gain 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+      }
+    }
+  }
+  .climb-pass {
+    color: $pine-deep;
+    font-size: $fs-md;
+    font-weight: 800;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .mine {
+    @include motion-ok {
+      animation: climb-arrive 0.45s ease-out both;
+    }
+  }
+  &.compact {
+    order: 0;
+    width: min(100%, 390px);
+    gap: 3px;
+    padding: 7px 10px;
+    border-radius: 14px;
+    .week-head {
+      gap: 6px;
+      strong { font-size: $fs-base; }
+      img { width: 24px; height: 24px; }
+    }
+    .week-note,
+    .climb-pass,
+    .week-head em { font-size: $fs-sm; }
+  }
+}
+@keyframes climb-arrive {
+  from {
+    transform: translateY(6px);
+    background: $sunlight;
+  }
+}
+@keyframes climb-gain {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+}
+
+// A return visit has two useful destinations: the standings and another opponent.
+.home-race {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 10px 9px 14px;
+  border-radius: 20px;
+  color: $pine-deep;
+  background: $white;
+  box-shadow: 0 0 0 1.5px $line, 0 3px 0 $line;
+  a {
+    color: inherit;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  .race-table {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    line-height: 1.22;
+    font-size: $fs-md;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    img { flex: none; }
+    strong {
+      display: block;
+      font-size: $fs-lg;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+    &:hover strong { text-decoration: underline; }
+  }
+  .race-today {
+    color: $pine;
+    background: $sage-50;
+    border-radius: 12px;
+    padding: 5px 9px;
+    font-weight: 900;
+    font-size: $fs-md;
+  }
+  .race-play {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    line-height: 1.2;
+    color: $white;
+    background: $pine-leaf;
+    min-height: 46px;
+    border-radius: 13px;
+    padding: 5px 15px;
+    font-size: $fs-xs;
+    font-weight: 700;
+    @include press(3px, $pine-deep);
+    strong { font-size: $fs-md; }
+    &:hover { background: $pine; }
+  }
+}
+.home:has(> .home-race) { padding-top: 38px; }
+.home > .home-race {
+  z-index: 3;
+  max-width: 580px;
+  margin: 0 auto 20px;
+}
+.phone-home .home-race {
+  padding: 8px;
+  gap: 6px;
+  .race-table {
+    gap: 5px;
+    font-size: $fs-sm;
+    img { width: 34px; height: 34px; }
+    strong { font-size: $fs-md; }
+  }
+  .race-play { padding-inline: 10px; }
+  .race-today { display: none; }
+  @media (max-width: 359px) {
+    .race-table img { display: none; }
+    .race-play { padding-inline: 8px; }
+  }
+}

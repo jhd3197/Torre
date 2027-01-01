@@ -210,6 +210,12 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(info["avg_seconds"], 15)
         self.assertIsNone(puzzles.catalog(self.packs, {**self.state, "history": []}, now=NOW)["avg_seconds"])
 
+    def test_catalog_shows_attempts_saved_with_fewer_fields(self):
+        self.state["history"] = [{"id": "easy", "at": NOW.isoformat(), "result": "solved", "rated": True}]
+        info = puzzles.catalog(self.packs, self.state, now=NOW)
+        self.assertEqual((info["recent"][0]["misses"], info["recent"][0]["delta"]), ([], 0))
+        self.assertEqual((info["trend"], info["week"], info["avg_seconds"]), ([], 0, None))
+
     def test_catalog_starts_runs_at_zero(self):
         info = puzzles.catalog(self.packs, self.state)
         self.assertEqual(info["runs"], {"streak": {"best": 0, "played": 0}, "storm": {"best": 0, "played": 0}})

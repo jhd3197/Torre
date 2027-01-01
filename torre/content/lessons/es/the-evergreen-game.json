@@ -1,13 +1,13 @@
 {
  "title": "La Siempreviva",
- "summary": "Berlín, 1852: Anderssen de nuevo: el Gambito Evans, una dama sacrificada, y un final tan bonito que Steinitz lo nombró él mismo.",
+ "summary": "Berlín, 1852: Anderssen otra vez: el Gambito Evans, una dama sacrificada y un final tan bonito que el propio Steinitz le puso el nombre.",
  "unit": "La Era Romántica",
  "steps": [
   {
    "id": "berlin-1852",
    "title": "Berlín, 1852",
-   "text": "Un año después del Juego Inmortal, Adolf Anderssen se sienta en Berlín contra Jean Dufresne, un jugador fuerte y un popular escritor de ajedrez. Anderssen produce otra obra maestra, tan fresca y brillante que el primer campeón del mundo, Wilhelm Steinitz, más tarde la llamó la siempreviva en la corona de laurel de Anderssen. El nombre quedó. Pulsa para empezar.",
-   "narration": "Berlín, 1852. Un año después del Juego Inmortal, Anderssen lo vuelve a hacer: una partida tan fresca que un futuro campeón del mundo la llamó la Siempreviva. Pulsa para empezar."
+   "text": "Un año después de la Inmortal, Adolf Anderssen se sienta en Berlín contra Jean Dufresne, un jugador fuerte y un popular escritor de ajedrez. Anderssen produce otra obra maestra, tan fresca y brillante que el primer campeón del mundo, Wilhelm Steinitz, más tarde la llamó la siempreviva en la corona de laurel de Anderssen. El nombre quedó. Pulsa para empezar.",
+   "narration": "Berlín, 1852. Un año después de la Inmortal, Anderssen lo vuelve a hacer: una partida tan fresca que un futuro campeón del mundo la llamó la Siempreviva. Pulsa para empezar."
   },
   {
    "id": "the-game",
@@ -18,7 +18,7 @@
      "text": "4.b4!? El Gambito Evans: un peón por velocidad y líneas abiertas. La forma favorita de Anderssen para iniciar un incendio."
     },
     {
-     "text": "7.O-O: Las blancas están por dos peones abajo, pero mira ese desarrollo. Cada pieza está lista."
+     "text": "7.O-O: Las blancas tienen dos peones de menos, pero mira ese desarrollo. Todas las piezas están listas."
     },
     {
      "text": "16.Bxd3: Las piezas de las blancas rodean a la dama negra, que no tiene casillas buenas."

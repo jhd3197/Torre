@@ -1,0 +1,308 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+/* /openings (components/openings): the shelf with all openings under the scene (_board-scene.scss), and the few
+   things the solver's screen (_lesson-screen.scss) needs for learning a line. */
+
+$display: var(--studio-display, #{$font-sans});
+$field: map.get($places, "openings");
+
+/* ── Which moment: White, against e4, against d4 ─────────────────────────── */
+
+.opening-places {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    color: $pine-deep;
+    font-size: $fs-lg;
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.15s;
+    @include focus-ring;
+    &:hover {
+      background: rgba($white, 0.55);
+    }
+    &[aria-current="true"] {
+      background: $ivory;
+      box-shadow: 0 3px 0 rgba($pine, 0.22);
+    }
+    svg {
+      box-sizing: content-box;
+      width: 11px;
+      height: 11px;
+      padding: 4px;
+      border-radius: 50%;
+      background: $sunlight;
+      color: $pine-deep;
+    }
+  }
+}
+
+.opening-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  padding: 10px 0 48px;
+}
+/* ── The shelf ───────────────────────────────────────────────────────────── */
+
+$figure: 88px;
+$row: 172px;
+.opening-shelf {
+  container: openings / inline-size;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    grid-auto-rows: $row;
+    max-width: calc(var(--count) * 128px + 20px);
+    margin: 0;
+    padding: 0 10px;
+    list-style: none;
+    // The boards everything stands on, one per row.
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 ($figure + 2px),
+      map.get($field, board) ($figure + 2px) ($figure + 14px),
+      map.get($field, rim) ($figure + 14px) ($figure + 19px),
+      transparent ($figure + 19px) $row
+    );
+  }
+  a {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    height: 100%;
+    border-radius: 14px;
+    color: $pine-deep;
+    font: 700 #{$fs-base}/1.2 $display;
+    text-align: center;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  img {
+    width: auto;
+    height: $figure;
+    margin-bottom: 27px;
+    transform-origin: 50% 100%;
+    transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  strong {
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  [aria-current="true"] strong {
+    background: $sunlight;
+  }
+  small {
+    margin-top: 3px;
+    color: $sage-600;
+    font: 700 #{$fs-sm}/1.2 $font-sans;
+    font-variant-numeric: tabular-nums;
+    &.due {
+      color: $orange-700;
+    }
+  }
+  @include motion-ok {
+    a:hover img,
+    [aria-current="true"] img {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+    a:active img {
+      transform: scale(0.94, 0.9);
+    }
+  }
+}
+.opening-meter {
+  width: 58px;
+  height: 7px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: $sand-200;
+  i {
+    display: block;
+    width: calc(var(--known) * 100%);
+    height: 100%;
+    border-radius: 4px;
+    background: $gold-500;
+  }
+}
+
+/* ── The player's own lines ──────────────────────────────────────────────── */
+
+.own-lines {
+  h2 {
+    margin: 0;
+    color: $pine-deep;
+    font: 700 #{$fs-xl}/1.2 $display;
+  }
+  ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    font-weight: 700;
+    img {
+      flex: none;
+    }
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 0;
+  }
+  .text-button {
+    min-height: 44px;
+    color: $pine;
+    font-size: $fs-base;
+  }
+}
+
+/* ── Learning and repeating, on the solver's screen ──────────────────────── */
+
+.opening-done {
+  > img:not(.mascot, .place-cloud) {
+    width: 190px;
+    height: auto;
+    @include motion-ok {
+      animation: figure-hop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+  }
+  .tally {
+    color: $pine-deep;
+    font-size: $fs-4xl;
+    font-weight: 900;
+  }
+  .done-review {
+    font-size: $fs-lg;
+  }
+}
+// The words never change here, so the board gets the room other screens keep for a longer sentence.
+.puzzle-screen .own-line .coach-row {
+  min-height: 0;
+}
+// On a small phone they go once you have shown that you know how.
+@media (orientation: portrait) and (max-height: 600px) {
+  .own-line:has(.line-moves li) .coach-row {
+    display: none;
+  }
+}
+.own-line {
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+  }
+  legend {
+    float: left;
+    padding: 0;
+    font-weight: 800;
+  }
+  fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: $pine;
+  }
+}
+.own-paste {
+  padding: 0 4px;
+  font-weight: 700;
+  summary {
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
+    @include focus-ring;
+  }
+  p {
+    margin: 8px 0 0;
+    color: $red-700;
+  }
+  input {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1.5px solid $sage-300;
+    border-radius: 12px;
+    background: $white;
+    color: $pine-deep;
+    font: 600 #{$fs-lg} $font-sans;
+    @include focus-ring;
+  }
+}
+
+/* ── Waiting ─────────────────────────────────────────────────────────────── */
+
+.opening-room.waiting {
+  .live-squares {
+    cursor: default;
+  }
+  .opening-shelf {
+    height: $row;
+  }
+}
+
+@include down(md) {
+  .opening-room {
+    gap: 26px;
+    padding: 0 0 24px;
+  }
+  .opening-places {
+    padding: 3px;
+    border-radius: 14px;
+    background: $ivory;
+    box-shadow: 0 3px 0 rgba($pine, 0.18);
+    a {
+      padding: 4px 10px;
+      border-radius: 11px;
+      font-size: $fs-md;
+      &[aria-current="true"] {
+        background: $sage-200;
+        box-shadow: none;
+      }
+    }
+    svg {
+      display: none;
+    }
+  }
+  // The boards of the shelf reach to the sides of the screen, as the scene does.
+  .opening-shelf {
+    margin-inline: calc(var(--page-gutter) * -1);
+  }
+  .opening-shelf ul {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    max-width: none;
+    padding-inline: 8px;
+  }
+}

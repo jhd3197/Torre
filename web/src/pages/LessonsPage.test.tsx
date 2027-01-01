@@ -5,7 +5,7 @@ import { setLessonSoundOn } from '../hooks/useNarration';
 import { moveLabel, narrationBeats } from './LessonsPage';
 import { namedSquares } from './LessonsPage/text';
 import { lessonHighlights } from '../lib/settings';
-import { enterStoryLesson, leaveStoryLesson } from '../lib/story';
+import { completeGauntlet, enterStoryLesson, leaveStoryLesson } from '../lib/story';
 import { makeDrill, reach, squareName } from '../lib/drills';
 import type { Lesson, LessonCatalog } from '../types';
 
@@ -57,7 +57,7 @@ const move = (from: string, to: string) => playMove(new RegExp(`on ${from}$`), n
 const glowing = () => Array.from(document.querySelectorAll<HTMLElement>('[data-square]:has(.lesson-light.lit)'), el => el.dataset.square);
 
 describe('Lessons', () => {
-  test('the list groups lessons and shows progress and suggestions', async () => {
+  test('the library shows one topic at a time and what is left in it, and finds lessons in all of them', async () => {
     fakeServer().on('api/lessons', () => ({
       lessons: [card({ completed: '2026-10-01T00:00:00Z', step: 2 }),
         card({ slug: 'lucena', title: 'Lucena', category: 'endgames', requires: ['opposition'], step: 1, steps: 4 }),
@@ -65,22 +65,33 @@ describe('Lessons', () => {
       problems: ['broken: unknown kind "video".'],
     }));
     renderAt('/lessons');
-    expect(await screen.findByRole('heading', { name: 'Openings' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Endgames' })).toBeInTheDocument();
-    expect(screen.getByText(/1 of 3 completed/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Lucena/ })).toHaveAttribute('href', '/lessons/lucena');
-    expect(screen.getByText('Continue · step 2 of 4')).toBeInTheDocument();
-    expect(screen.getByText('Best after: Opposition')).toBeInTheDocument();
+    // The opening is done, so it opens with the endgames. Topics without a lesson are left out.
+    expect(await screen.findByRole('heading', { name: 'Endgames' })).toBeInTheDocument();
+    const topics = within(screen.getByRole('navigation', { name: 'Topics' }));
+    expect(topics.getAllByRole('link').map(link => link.textContent)).toEqual(['Openings', 'Endgames']);
+    expect(topics.getByRole('link', { name: 'Endgames' })).toHaveAttribute('aria-current', 'true');
+    expect(topics.getByRole('link', { name: 'Openings' })).toHaveAttribute('data-tip', '1 of 1 done');
+    const lucena = screen.getByRole('link', { name: /Lucena/ });
+    expect(lucena).toHaveAttribute('href', '/lessons/lucena');
+    expect(lucena).toHaveTextContent('Step 2 of 4');
+    expect(lucena).toHaveAttribute('data-tip', 'Develop and castle. Best after: Opposition');
+    expect(screen.queryByRole('link', { name: /Italian basics/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Already know some? Take a quick check' })).toBeInTheDocument();
     expect(screen.getByText('One lesson file could not be loaded')).toBeInTheDocument();
-    // A plain catalog now: Story is the guided route, linked from the top.
-    expect(screen.getByRole('link', { name: 'Follow the Story instead' })).toHaveAttribute('href', '/story');
-    expect(screen.getByText('Completed')).toBeInTheDocument();
-    expect(screen.queryByText('START')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'In progress' }));
-    expect(screen.getByRole('link', { name: /Lucena/ })).toHaveAttribute('href', '/lessons/lucena/2');
-    expect(screen.queryByRole('heading', { name: 'Opposition' })).not.toBeInTheDocument();
+
+    fireEvent.click(topics.getByRole('link', { name: 'Openings' }));
+    expect(screen.getByRole('link', { name: /Italian basics/ })).toHaveTextContent('Completed');
+    // Nothing left to check here.
+    expect(screen.queryByRole('button', { name: /quick check/ })).toBeNull();
+
+    // The search looks through all topics and says which one a lesson is from.
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'oppo' } });
+    expect(screen.getByRole('link', { name: /Opposition/ })).toHaveTextContent('Endgames');
+    expect(topics.getByRole('link', { name: 'Openings' })).not.toHaveAttribute('aria-current');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'other lesson' } });
     expect(screen.getByText('No matching lessons.')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
+    expect(screen.getByRole('heading', { name: 'Endgames' })).toBeInTheDocument();
   });
 
   test('the lesson intro uses the coach skill even for a dated session', async () => {
@@ -115,27 +126,15 @@ describe('Lessons', () => {
     expect(screen.getByRole('button', { name: 'Pause the lesson' })).toBeInTheDocument();
   });
 
-  test('lessons with a video get a Videos shelf and a Watch button that plays it', async () => {
-    const server = fakeServer();
-    server.on('api/lessons', () => ({ lessons: [card({ video: { youtube: 'dQw4w9WgXcQ' } }), card({ slug: 'lucena', title: 'Lucena', category: 'endgames' })], problems: [] }));
-    server.on('api/lessons/italian', () => lesson({ video: { youtube: 'dQw4w9WgXcQ' } }));
-    renderAt('/lessons');
-    const shelf = (await screen.findByRole('heading', { name: 'Videos' })).closest('section')!;
-    expect(within(shelf).getByRole('link', { name: /Italian basics/ })).toHaveAttribute('href', '/lessons/italian');
-    expect(within(shelf).queryByRole('link', { name: /Lucena/ })).toBeNull();
-
+  test('a lesson with a video has a Watch button that plays it', async () => {
+    fakeServer().on('api/lessons/italian', () => lesson({ video: { youtube: 'dQw4w9WgXcQ' } }));
     renderAt('/lessons/italian');
     fireEvent.click(await screen.findByRole('button', { name: 'Watch the video' }));
     expect(screen.getByTitle('Italian basics, video')).toHaveAttribute('src', expect.stringContaining('youtube-nocookie.com/embed/dQw4w9WgXcQ'));
   });
 
-  test('a lesson without a video has no Videos shelf or Watch button', async () => {
-    const server = fakeServer();
-    server.on('api/lessons', () => ({ lessons: [card()], problems: [] }));
-    server.on('api/lessons/italian', () => lesson());
-    renderAt('/lessons');
-    expect(await screen.findByRole('heading', { name: 'Openings' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Videos' })).toBeNull();
+  test('a lesson without a video has no Watch button', async () => {
+    fakeServer().on('api/lessons/italian', () => lesson());
     renderAt('/lessons/italian');
     expect(await screen.findByRole('button', { name: 'Test sound' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Watch the video' })).toBeNull();
@@ -306,7 +305,7 @@ describe('Lessons', () => {
     await move('d2', 'd4');
     expect(await screen.findByText(/is not the move here/)).toBeInTheDocument();
     expect(started).toEqual([]);
-    expect(coach()).toHaveAttribute('src', 'art/mascot/confused.webp');
+    expect(coach()).toHaveAttribute('src', expect.stringContaining('/confused.webp'));
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
     // Sound on: the same miss buzzes (a low sawtooth).
@@ -323,7 +322,7 @@ describe('Lessons', () => {
     expect(await screen.findByText('Nicely developed.')).toBeInTheDocument();
     expect(started).toContain('noise');
     expect(started).toContain('sine');
-    expect(coach()).toHaveAttribute('src', 'art/mascot/excited.webp');
+    expect(coach()).toHaveAttribute('src', expect.stringContaining('/excited.webp'));
     // The committed verdict keeps its polite announcement, in the coach's bubble.
     expect(document.querySelector('.coach-bubble')).toHaveAttribute('role', 'status');
   });
@@ -422,6 +421,44 @@ describe('Lessons', () => {
     expect(screen.getByText('Black escapes.')).toBeInTheDocument();
   });
 
+  test.each([0, 10])('the finish waits for the step to confirm %i XP before checking the weekly place', async xpGained => {
+    const server = fakeServer();
+    let saved = false;
+    let finish!: () => void;
+    const posted = new Promise<void>(resolve => { finish = resolve; });
+    server.on('auth/me', () => ({ email: 'player@example.org' }));
+    server.on('auth/bot-leaderboard', () => ({
+      joined: true, weekStart: '2026-12-14', top: 20, need: {}, rows: [
+        { alias: 'Blue Bear', points: 45, places: { world: { points: saved ? 2 : 1 } } },
+        { alias: 'Red Fox', me: true, points: saved ? 50 : 40, places: { world: { points: saved ? 1 : 2 } } },
+      ],
+    }));
+    server.on('api/lessons/italian', () => lesson({ step: 1 }));
+    server.on('api/lessons/progress', body => ({ step: body?.step }));
+    server.on('api/lessons/italian/steps/quiz', async () => {
+      await posted;
+      saved = xpGained > 0;
+      return { ok: true, xpGained, xp: 40 + xpGained, level: 1 };
+    });
+    const asked = () => server.calls.filter(call => call.path === 'auth/bot-leaderboard').length;
+    renderAt('/lessons/italian/2');
+    fireEvent.click(await screen.findByRole('button', { name: 'Castled' }));
+    await waitFor(() => expect(asked()).toBe(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finish lesson/ }));
+    await waitFor(() => expect(document.querySelector('.lesson-done')).toBeInTheDocument());
+    expect(asked()).toBe(1);
+    await act(async () => finish());
+    if (xpGained) {
+      const link = await screen.findByRole('link', { name: /Up from 2 to 1 this week.*You passed Blue Bear/ });
+      expect(link).toHaveClass('compact');
+      expect(asked()).toBe(2);
+    } else {
+      expect(document.querySelector('.climb')).toBeNull();
+      expect(asked()).toBe(1);
+    }
+  });
+
   test('a choose step shuffles once, explains each answer and shows the next lesson on finish', async () => {
     const random = vi.spyOn(Math, 'random').mockReturnValue(0); // This seed swaps the two answers.
     onTestFinished(() => random.mockRestore());
@@ -442,14 +479,14 @@ describe('Lessons', () => {
     expect(screen.queryByRole('button', { name: /Finish lesson/ })).toBeNull();
     // A wrong answer: the verdict is announced and the coach looks confused.
     expect(document.querySelector('.coach-bubble')).toHaveAttribute('role', 'status');
-    expect(coach()).toHaveAttribute('src', 'art/mascot/confused.webp');
+    expect(coach()).toHaveAttribute('src', expect.stringContaining('/confused.webp'));
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(order()).toEqual(['The center', 'Castled']);
     random.mockRestore();
     fireEvent.click(screen.getByRole('button', { name: 'Castled' }));
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     // A right answer cheers the coach up.
-    expect(coach()).toHaveAttribute('src', 'art/mascot/excited.webp');
+    expect(coach()).toHaveAttribute('src', expect.stringContaining('/excited.webp'));
     fireEvent.click(screen.getByRole('button', { name: /Finish lesson/ }));
     await waitFor(() => expect(location().pathname).toBe('/lessons/italian/done'));
     // The completion moment: a confetti burst, and the celebrating coach until the stars arrive.
@@ -512,19 +549,35 @@ describe('Lessons', () => {
       }));
       renderAt('/lessons/italian/done');
       // Two hints and one shown answer across the scored steps.
-      const hints = (await screen.findByText('Hints')).closest('.done-stat')!;
-      await waitFor(() => expect(within(hints as HTMLElement).getByText('3')).toBeInTheDocument());
+      expect(await screen.findByText(/^3 hints/)).toBeInTheDocument();
       const stars = await screen.findByRole('img', { name: '2 of 3 stars' });
       expect(stars.querySelectorAll('.star-gold')).toHaveLength(2);
       expect(stars.querySelectorAll('.star-empty')).toHaveLength(1);
       // Pins is next in the library, but Story stays in the openings chapter.
       expect(await screen.findByRole('link', { name: 'Next: London System' })).toHaveAttribute('href', '/story/lesson/london');
+      // The road on the hill leads to the same stone.
+      expect(screen.getByRole('link', { name: 'London System' })).toHaveAttribute('href', '/story/lesson/london');
       expect(screen.getByRole('link', { name: 'Back to the map' })).toHaveAttribute('href', '/story');
       // Nothing left to play on the finish screen.
       expect(screen.queryByRole('button', { name: 'Play the lesson' })).toBeNull();
     } finally {
       leaveStoryLesson();
     }
+  });
+
+  test.each(['gauntlet', 'boss'])('the last lesson in a Story chapter leads to its %s', async kind => {
+    enterStoryLesson('italian');
+    onTestFinished(leaveStoryLesson);
+    if (kind === 'boss') completeGauntlet('opening-ideas');
+    const server = fakeServer();
+    server.on('api/lessons/italian', () => lesson({ step: 2, completed: '2026-10-04' }));
+    server.on('api/lessons', () => ({
+      lessons: [card({ completed: '2026-10-04' }), card({ slug: 'pins', title: 'Pins', category: 'tactics' })],
+      problems: [],
+    }));
+    const { container } = renderAt('/lessons/italian/done');
+    await waitFor(() => expect(container.querySelector(`a[href="/story/${kind}/opening-ideas"]`)).toBeVisible());
+    expect(screen.getByRole('link', { name: 'Back to the map' })).toHaveAttribute('href', '/story');
   });
 
   test('a reel step plays the game like a video: transport, seek, captions', async () => {
@@ -805,7 +858,7 @@ describe('Lessons', () => {
     tagged.stepResults = { develop: { firstTry: false, hintsUsed: 0, revealsUsed: 0, attempts: 3, completedAt: '2026-10-04' } };
     fakeServer().on('api/lessons/italian', () => tagged);
     renderAt('/lessons/italian/done');
-    fireEvent.click(await screen.findByRole('button', { name: 'Practise 1' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Practice 1' }));
     expect(await screen.findByRole('heading', { name: 'Develop' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'What you learned' })).toBeNull();
   });
@@ -824,15 +877,4 @@ test('replaying a correction reads the feedback, not the original quiz', async (
   fireEvent.click(screen.getByRole('button', { name: 'Listen to the coach' }));
   await waitFor(() => expect(said).toContain('Too exposed.'), { timeout: 3000 });
   expect(said).not.toContain('Where does the king go?');
-});
-
-test('home returns to the most recent unfinished lesson, skipping known lessons', async () => {
-  const server = fakeServer();
-  server.on('api/lessons', () => ({ problems: [], lessons: [
-    card({ step: 1, updated: '2026-12-10' }),
-    card({ slug: 'pins', title: 'Pins', steps: 5, step: 2, updated: '2026-12-16' }),
-    card({ slug: 'forks', step: 1, completed: '2026-12-17', updated: '2026-12-17', skipped: true }),
-  ] }));
-  renderAt('/');
-  expect(await screen.findByRole('link', { name: /Continue Pins/ })).toHaveAttribute('href', '/lessons/pins/3');
 });

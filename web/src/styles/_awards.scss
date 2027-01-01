@@ -1,0 +1,603 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The trophy wall: forest green to the edges of the window, three pale shelves on it. An award stands on its shelf in
+// its metal; one you are still working on is a shape on the wall that fills up from its foot.
+$across: 8;
+
+.shell[data-rail] > main:has(> .awards) {
+  max-width: none;
+  min-height: var(--app-vh);
+  margin-left: var(--rail-offset, 0px);
+  padding-inline: 0;
+  background: radial-gradient(ellipse 900px 420px at 50% 0, $pine-leaf, transparent) no-repeat, $pine;
+
+  > .page-bar {
+    padding-inline: var(--page-gutter);
+  }
+  > .rail-menubar {
+    padding-inline: var(--page-gutter);
+    border-color: rgba($ivory, 0.2);
+    color: $ivory;
+
+    .rail-burger {
+      border-color: rgba($ivory, 0.45);
+      color: $ivory;
+    }
+  }
+}
+.awards {
+  --shelf: min(1180px, 100% - 2 * var(--page-gutter));
+  padding-bottom: 44px;
+  color: $ivory;
+
+  .award-closest p {
+    margin: 0 0 14px;
+    color: $ivory;
+    font-size: $fs-lg;
+  }
+}
+
+// --- an award, standing ---
+.award {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  color: $pine-deep;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid $sunlight;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+}
+.award-picture {
+  position: relative;
+  z-index: 1;
+  top: calc(var(--sink) * var(--award));
+  display: grid;
+  width: var(--award);
+  height: var(--award);
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  > img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    &:last-child {
+      clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0);
+    }
+  }
+}
+.award-ghost {
+  filter: grayscale(1) brightness(0.75) contrast(0.8);
+  mix-blend-mode: luminosity;
+  opacity: 0.42;
+}
+@include motion-ok {
+  .award:hover .award-picture {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+  .award:active .award-picture {
+    transform: scale(0.94);
+  }
+}
+
+// --- the closest one, and how many there are ---
+.awards-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  width: var(--shelf);
+  min-height: 186px;
+  margin: 0 auto 22px;
+}
+.awards-all {
+  margin: 0;
+  font: 900 #{$fs-6xl}/ 1.1 $font-sans;
+}
+.award-closest {
+  --award: 150px;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+
+  h2 {
+    margin: 0 0 4px;
+    color: $ivory;
+    font: 900 #{$fs-6xl}/ 1.1 $font-sans;
+    letter-spacing: -0.02em;
+  }
+}
+.award-plate {
+  display: grid;
+  place-items: center;
+  min-width: 176px;
+  margin-top: -14px;
+  padding: 20px 12px 7px;
+  border-radius: 10px;
+  font: 800 #{$fs-lg} $font-sans;
+  @include shelf;
+  box-shadow: 0 5px 0 $sand-400, 0 14px 18px rgba($black, 0.24);
+
+  .tally {
+    color: $pine-deep;
+  }
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+// The player on a block of their own, with everything they have won.
+.awards-you {
+  display: grid;
+  justify-items: center;
+
+  .mascot,
+  .player-figure {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2px;
+  }
+  .player-figure {
+    width: 144px;
+    margin: -26px 0 -4px;
+  }
+}
+.button.sun {
+  min-height: 46px;
+  padding-inline: 22px;
+  border-color: $sunlight;
+  background: $sunlight;
+  color: $pine-deep;
+  font-size: $fs-lg;
+  font-weight: 800;
+  @include press(4px, $gold-400);
+
+  &:hover:not(:disabled) {
+    border-color: $gold-300;
+    background: $gold-300;
+  }
+}
+
+// --- the shelves ---
+.award-shelf {
+  width: var(--shelf);
+  margin: 0 auto 20px;
+
+  h2 {
+    margin: 0 0 2px;
+    color: $ivory;
+    font: 800 #{$fs-xl} $font-sans;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat($across, minmax(0, 1fr));
+    row-gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    // The three shelves fill the window, as long as the pictures stay sharp.
+    --award: clamp(88px, calc((var(--app-vh) - 590px) / 3), 124px);
+    position: relative;
+    min-height: calc(var(--award) + 42px);
+
+    // Every place brings its piece of the board, so a shelf is as long as the row.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto -1px 0 0;
+      height: 54px;
+      @include shelf;
+      box-shadow: 0 5px 0 $sand-400, 0 18px 16px rgba($black, 0.22);
+      clip-path: inset(0 0 -40px);
+    }
+    &:nth-child(#{$across}n + 1)::before {
+      border-radius: 10px 0 0 10px;
+    }
+    &:nth-child(#{$across}n)::before {
+      right: 0;
+      border-radius: 0 10px 10px 0;
+    }
+  }
+  strong {
+    display: grid;
+    place-items: center;
+    min-height: 34px;
+    margin-top: 4px;
+    padding: 0 4px;
+    font-size: $fs-md;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+}
+.awards-failed {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+
+  h2 {
+    margin: 0;
+    font: 900 #{$fs-3xl}/ 1.2 $font-sans;
+  }
+}
+
+// --- one award in its case ---
+#award-dialog {
+  width: min(880px, 100% - 40px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: $ivory;
+  color: $pine-deep;
+
+  &::backdrop {
+    background: rgba($pine-deep, 0.72);
+    backdrop-filter: none;
+  }
+}
+.award-case {
+  position: relative;
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+.award-stage {
+  --award: 256px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: 430px;
+  padding-bottom: 36px;
+  background: radial-gradient(circle at 50% 42%, $ivory, $sage-200 72%);
+
+  .award-plate {
+    width: 100%;
+    margin: -24px 0 0;
+    padding: 28px 12px 12px;
+    border-radius: 0;
+    font-size: $fs-xl;
+    @include shelf(20px);
+    box-shadow: 0 5px 0 $sand-400, 0 18px 16px rgba($pine-deep, 0.18);
+  }
+}
+.award-figure {
+  position: relative;
+  z-index: 1;
+  top: calc(var(--sink) * var(--award));
+  width: var(--award);
+  height: var(--award);
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 900px;
+  cursor: pointer;
+  touch-action: pan-y;
+  @include focus-ring;
+}
+.award-body,
+.award-body > span {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.award-body > span {
+  transform: rotateX(var(--tip-x, 0deg)) rotateY(var(--tip-y, 0deg));
+  transition: transform 0.18s ease-out;
+
+  > img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+  > :not(.award-ghost) {
+    clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0);
+    filter: brightness(calc(1 - 0.14 * min(1, var(--depth)) - 0.05 * var(--depth)));
+    transform: translateZ(calc(var(--depth) * -1.8px));
+  }
+}
+.award-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 36px 34px;
+
+  h2,
+  p {
+    margin: 0;
+  }
+  h2 {
+    font: 900 #{$fs-7xl}/ 1 $font-sans;
+    letter-spacing: -0.02em;
+
+    // It only takes the focus so that a screen reader starts with the name.
+    &:focus {
+      outline: 0;
+    }
+  }
+  p {
+    color: $sage-700;
+    font-size: $fs-lg;
+    line-height: 1.4;
+  }
+  .button {
+    align-self: start;
+    min-height: 48px;
+    padding-inline: 24px;
+    font-size: $fs-lg;
+  }
+}
+.award-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient($brand-green, $brand-green) no-repeat 0 / calc(var(--walked) * 100%) 100%, $sage-200;
+  }
+  li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+  button {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $pine-deep;
+    font: 800 #{$fs-md} $font-sans;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid $focus-gold;
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+  }
+  img {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    padding: 8px;
+    border: 4px solid $sage-200;
+    border-radius: 50%;
+    background: $ivory;
+    object-fit: contain;
+    transition: transform 0.15s;
+  }
+  button:hover img {
+    transform: scale(1.06);
+  }
+  [data-got] img {
+    border-color: $brand-green;
+  }
+  [aria-pressed="true"] img {
+    background: $wheat-100;
+    transform: scale(1.1);
+  }
+  // Earned: a check mark at the edge of the ring.
+  [data-got]::after {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 18px);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $brand-green;
+    @include check-mark($ivory, 15px);
+  }
+}
+.award-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: $pine-deep;
+  cursor: pointer;
+  @include focus-ring;
+
+  &:hover {
+    background: $sage-100;
+  }
+}
+@include motion-ok {
+  #award-dialog[open] {
+    animation: award-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+  #award-dialog[open] .award-figure {
+    animation: award-land 0.5s 0.08s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  }
+}
+@keyframes award-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes award-land {
+  from {
+    transform: translateY(-46px) scale(0.7) rotate(-14deg);
+  }
+}
+
+@include down(lg) {
+  .award-shelf {
+    li {
+      --award: 80px;
+      min-height: 122px;
+    }
+    strong {
+      font-size: $fs-sm;
+    }
+  }
+  .award-case {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .award-about {
+    padding: 34px 26px 28px;
+  }
+}
+// A phone: four to a board, the count moves up beside the way back, and an opened award comes up from below.
+@include down(md) {
+  .shell[data-rail] > main:has(> .awards) {
+    padding-bottom: 0;
+    background: radial-gradient(ellipse 420px 300px at 50% 0, $pine-leaf, transparent) no-repeat, $pine;
+  }
+  .page-tools .awards-total {
+    margin-left: auto;
+    color: $ivory;
+    font-size: $fs-lg;
+
+    img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  .awards {
+    padding-bottom: 24px;
+
+    .award-closest p {
+      margin-bottom: 10px;
+      font-size: $fs-base;
+      line-height: 1.3;
+    }
+  }
+  .awards-top {
+    min-height: 0;
+    margin: 10px auto 22px;
+  }
+  .award-closest {
+    --award: 104px;
+    gap: 16px;
+    width: 100%;
+
+    h2 {
+      font-size: $fs-3xl;
+    }
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .award-plate {
+    min-width: 116px;
+  }
+  .award-shelf {
+    margin-bottom: 18px;
+
+    h2 {
+      font-size: $fs-lg;
+    }
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 16px;
+    }
+    li {
+      --award: 72px;
+      min-height: 112px;
+
+      &::before {
+        height: 52px;
+      }
+      &:nth-child(4n + 1)::before {
+        border-radius: 10px 0 0 10px;
+      }
+      &:nth-child(4n)::before {
+        right: 0;
+        border-radius: 0 10px 10px 0;
+      }
+    }
+    strong {
+      padding: 0 2px;
+      font-size: $fs-sm;
+      overflow-wrap: anywhere;
+    }
+  }
+  #award-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    overflow: auto;
+  }
+  .award-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .award-stage {
+    --award: 188px;
+    min-height: 0;
+    padding: 18px 0 14px;
+
+    .award-plate {
+      margin-top: -18px;
+      padding: 26px 12px 9px;
+      font-size: $fs-lg;
+    }
+  }
+  .award-about {
+    gap: 10px;
+    padding: 18px var(--page-gutter) calc(18px + env(safe-area-inset-bottom));
+
+    h2 {
+      font-size: $fs-4xl;
+    }
+    .button {
+      align-self: stretch;
+    }
+  }
+  .award-steps img {
+    width: 66px;
+    height: 66px;
+    padding: 6px;
+  }
+  .award-steps::before {
+    top: 29px;
+  }
+}
+// Held sideways there is no room for a picture above the words.
+@include down(md) {
+  @media (orientation: landscape) {
+    .award-case {
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+    .award-stage {
+      --award: 170px;
+    }
+    .award-about {
+      justify-content: start;
+    }
+  }
+}

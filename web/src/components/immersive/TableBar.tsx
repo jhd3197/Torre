@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AudioSwitches } from '../QuickSettings';
 import { Dialog } from '../Dialog';
+import { Glyph } from '../Glyph';
 import { FLIP_ICON } from '../workspace/PhoneParts';
 import { ViewPicker, WindowControls } from './PlayScene';
 
@@ -65,9 +67,7 @@ export function TableBar({
             aria-haspopup="dialog"
             onClick={() => setPanel('moves')}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6M12 7v5l3 2" />
-            </svg>
+            <Glyph name="history" size={24} />
           </button>
           <button type="button" aria-label={flip} title={flip} id="flip" onClick={onFlip}>
             {FLIP_ICON}
@@ -80,11 +80,7 @@ export function TableBar({
             aria-haspopup="dialog"
             onClick={() => setPanel('settings')}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
-              <circle cx="8.5" cy="7" r="2.5" />
-              <circle cx="15.5" cy="17" r="2.5" />
-            </svg>
+            <Glyph name="sliders" size={24} />
           </button>
         </div>
       </div>
@@ -95,13 +91,14 @@ export function TableBar({
             <span>{name}</span>
           </div>
           <button type="button" onClick={close} aria-label={t('phone.done')}>
-            ×
+            <Glyph name="cross" size={22} />
           </button>
         </header>
         {panel === 'moves' ? (
           history
         ) : (
           <>
+            <AudioSwitches />
             <WindowControls immersive />
             {settings}
           </>

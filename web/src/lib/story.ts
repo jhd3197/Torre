@@ -111,8 +111,30 @@ export function placementOffer(rating: number, chapters: StoryChapter[], stars?:
 // lessons keys off this flag rather than the URL: set when a story node is
 // entered, cleared on exit, on the story map, or when another lesson opens.
 
-let focusSlug: string | null = null;
+const FOCUS_KEY = 'story-lesson';
 
-export const enterStoryLesson = (slug: string) => { focusSlug = slug; };
-export const leaveStoryLesson = () => { focusSlug = null; };
+// Only a reload of this tab's active lesson can restore Story. A link from
+// the lesson library, even to that same slug, starts an ordinary lesson.
+function restoredLesson() {
+  try {
+    const slug = sessionStorage.getItem(FOCUS_KEY);
+    if (!slug) return null;
+    const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const path = location.pathname.match(/\/lessons\/([^/]+)(?:\/(?:\d+|done))?\/?$/);
+    if (navigation?.type === 'reload' && path?.[1] === encodeURIComponent(slug)) return slug;
+    sessionStorage.removeItem(FOCUS_KEY);
+  } catch { /* Stay in memory when tab storage is blocked. */ }
+  return null;
+}
+
+let focusSlug: string | null = restoredLesson();
+
+export const enterStoryLesson = (slug: string) => {
+  focusSlug = slug;
+  try { sessionStorage.setItem(FOCUS_KEY, slug); } catch { /* storage unavailable */ }
+};
+export const leaveStoryLesson = () => {
+  focusSlug = null;
+  try { sessionStorage.removeItem(FOCUS_KEY); } catch { /* storage unavailable */ }
+};
 export const storyLessonFocus = (slug: string | undefined) => !!slug && slug === focusSlug;

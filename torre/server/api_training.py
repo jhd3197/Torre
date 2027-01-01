@@ -4,21 +4,30 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+import chess
+
 from torre.learning import achievements
 from torre.server import appdata
+from torre.coaching import coach_home
+from torre.coaching import coach_ledger
 from torre.coaching import coach_lessons
+from torre.coaching import skills
 from torre.learning import daily_set
+from torre.learning import drill_row
 from torre.learning import drills
 from torre.learning import endgames
 from torre.analysis import engine_service
 from torre import jsonio
 from torre.learning import lessons
+from torre.learning import minigames
 from torre.learning import openings
 from torre.learning import packs
 from torre.learning import puzzles
 from torre.learning import story
 from torre.learning import story_check
 from torre.learning import trainer
+from torre.analysis import phases
+from torre.analysis import scoring
 from torre.analysis.board_view import position
 from torre.server.routes import MEDIA_TYPES, BadRequest, Conflict, NotFound, Response, Routes, Unavailable
 
@@ -26,13 +35,35 @@ ROUTES = Routes()
 MINE_PER_DAY = 5  # new puzzles from your own games offered in a day's plan
 
 
+def _once_per_change(name, build):
+    """What is worked out by replaying every game, remembered until a game or its analysis changes."""
+    return jsonio.memo((name, str(appdata.DATA_DIR)), appdata.stamps('analysis.jsonl', 'games.jsonl', 'played.jsonl'), build)
+
+
+def _saved_games():
+    return {g['id']: g for name in ('games.jsonl', 'played.jsonl') for g in appdata.records(name) if isinstance(g, dict) and g.get('id')}
+
+
 def drill_deck():
-    """Your mistakes and blunders, then the forced mates you let go (worked out once per change of
-    the games or their analysis, since it replays every game)."""
-    analysis = appdata.records('analysis.jsonl')
-    mates = jsonio.memo('missed-mates', appdata.stamps('analysis.jsonl', 'games.jsonl'), lambda: drills.missed_mate_cards(
-        analysis, {g.get('id'): g for g in appdata.records('games.jsonl')}))
-    return {**mates, **drills.build_deck(analysis)}
+    """Your mistakes and blunders, and the forced mates you let go, in the order they are asked."""
+    def build():
+        analysis = appdata.records('analysis.jsonl')
+        return drills.spread({**drills.missed_mate_cards(analysis, _saved_games()), **drills.build_deck(analysis)})
+    return _once_per_change('drill-deck', build)
+
+
+def slip_deck(skill):
+    """The moves in your games where the coach saw this weakness."""
+    def build():
+        found = {}
+        for game_id, rows in coach_ledger.scan_games(appdata.DATA_DIR).items():
+            for row in rows:
+                owner = skills.skill_for_tag(row['tag'])
+                if owner:
+                    found.setdefault(owner, {}).setdefault(game_id, set()).add(row['ply'])
+        games = _saved_games()
+        return {owner: drills.spread(drills.slip_cards(appdata.records('analysis.jsonl'), games, plies)) for owner, plies in found.items()}
+    return _once_per_change('slip-decks', build).get(skill, {})
 
 
 def today_view(now=None):
@@ -40,7 +71,7 @@ def today_view(now=None):
     puzzles to retry (puzzles.reviews), then a few new puzzles mined from your games."""
     now = now or drills.now_utc()
     with drills.LOCK:
-        deck = drills.next_card(drill_deck(), drills.load_state(appdata.DATA_DIR / 'drills.json'), now)
+        deck = _row_view('', drill_deck(), drills.load_state(appdata.DATA_DIR / 'drills.json'), now)
     packs_ = puzzles.load_packs()
     with puzzles.LOCK:
         progress = puzzles.load_state(appdata.DATA_DIR / 'puzzles.json')
@@ -51,7 +82,7 @@ def today_view(now=None):
     plan = {'drills': {k: deck[k] for k in ('due', 'new', 'new_total', 'total', 'learned', 'mastered', 'next_due')},
             'reviews': puzzles.reviews(packs_, progress, now),
             'mine': {'total': len(mine), 'fresh': fresh, 'today': min(fresh, max(0, MINE_PER_DAY - tried_today))}}
-    plan['todo'] = plan['drills']['due'] + plan['drills']['new'] + plan['reviews']['due'] + plan['mine']['today']
+    plan['todo'] = sum(1 for p in deck['row'] if p['status'] in (None, drill_row.MISSED))  # what the Mistakes page asks
     return plan
 
 
@@ -80,30 +111,104 @@ def today(req):
     return today_view()
 
 
-def _drills_for(only):
-    """The game-mistake deck, or none at all when only lesson reviews are wanted (?only=lessons)."""
-    return {} if only == 'lessons' else drill_deck()
+def _asked(params):
+    """(the row's name, its deck) for what the page wants: the day's row, only lesson positions (only=lessons),
+    the slips of one weakness (skill=fork), or one part of the game (phase=endgame)."""
+    skill, phase = params.get('skill'), params.get('phase')
+    if params.get('only') == 'lessons':
+        return 'lessons', {}
+    if skill:
+        if skill not in skills.SKILLS:
+            raise NotFound('There is no such skill.')
+        return f'skill:{skill}', slip_deck(skill)
+    if phase:
+        if phase not in phases.PHASES:
+            raise NotFound('There is no such part of a game.')
+        return f'phase:{phase}', {cid: card for cid, card in drill_deck().items() if card.get('phase') == phase}
+    return '', drill_deck()
+
+
+def _row_cards(name, deck, progress):
+    """A scheduled row also asks for the positions of finished lessons."""
+    return drills.full_deck(deck, progress) if name in drill_row.SCHEDULED else deck
+
+
+def _row_view(name, deck, progress, now, row=None, lang='en'):
+    """The counts of a deck, its row with how each position went, and the position to answer now. A run about one
+    weakness says which."""
+    cards, bots = _row_cards(name, deck, progress), appdata.bot_ids()
+    row = row or drill_row.load(cards, progress, now, name)
+    counts = drills.next_card(deck, progress, now) if name in drill_row.SCHEDULED else drills.queue(deck, progress, now)
+    counts.pop('_queue', None)
+    asked = drill_row.current(row)
+    def place(cid):
+        card = cards[cid]
+        return {'id': cid, 'status': row['done'].get(cid), 'opponent': card.get('opponent'), 'bot': bots.get(card.get('game_id')),
+                'date': card.get('date'), 'lesson': card.get('lesson'), 'lesson_title': card.get('lesson_title')}
+    return {**counts, 'card': {**drills.card_view(cards[asked]), 'bot': bots.get(cards[asked].get('game_id'))} if asked else None,
+            'row': [place(cid) for cid in row['ids']], 'xp': row['xp'],
+            'title': coach_lessons.Lines(lang).skill(name[6:], 'title') if name.startswith('skill:') else None,
+            'solved': sum(1 for cid in cards if drills.solved(progress['cards'].get(cid))),
+            'more': drill_row.waiting(cards, progress, now, name)}
+
+
+def _why(card, lang):
+    """What went wrong with the move played in the game: the tactic in Rooky's words when there is one, the
+    opponent's best answer, and the piece each side could win."""
+    if card.get('source') == 'lesson':
+        return None
+    board = chess.Board(card['fen'])
+    why = {'best_wins': scoring.piece_won(board, chess.Move.from_uci(card['best'])), 'reply': None, 'reply_san': None, 'reply_wins': None}
+    slip = coach_home.slip(appdata.DATA_DIR, card['game_id'], card['ply'], lang)
+    if slip:
+        why.update({**{key: slip[key] for key in ('skill', 'kind', 'title', 'line')}, 'rule': (slip['seek'] or {}).get('rule') or slip['idea']})
+    best = (appdata.analysis_record(card['game_id']) or {}).get('best_moves') or []
+    if card['ply'] < len(best) and best[card['ply']]:
+        board.push_san(card['played'])
+        reply = chess.Move.from_uci(best[card['ply']])
+        if reply in board.legal_moves:
+            why.update(reply=reply.uci(), reply_san=board.san(reply), reply_wins=scoring.piece_won(board, reply))
+    return why
 
 
 @ROUTES.get('/api/drills')
 def drills_next(req):
+    name, deck = _asked({key: req.arg(key) for key in ('only', 'skill', 'phase')})
     with drills.LOCK:
-        return drills.next_card(_drills_for(req.arg('only')), drills.load_state(appdata.DATA_DIR / 'drills.json'), drills.now_utc())
+        return _row_view(name, deck, drills.load_state(appdata.DATA_DIR / 'drills.json'), drills.now_utc(), lang=req.lang)
+
+
+@ROUTES.post('/api/drills/more')
+def drills_more(req):
+    """The next row, for a player who has finished one and wants to go on."""
+    name, deck = _asked(req.payload)
+    with drills.LOCK:
+        state_path = appdata.DATA_DIR / 'drills.json'
+        progress, now = drills.load_state(state_path), drills.now_utc()
+        row = drill_row.further(_row_cards(name, deck, progress), progress, now, name)
+        if row['ids']:
+            drills.save_state(state_path, progress)
+        return _row_view(name, deck, progress, now, row, req.lang)
 
 
 @ROUTES.post('/api/drills/answer')
 def drills_answer(req):
     if not engine_service.ENGINE_PATH.exists():
         raise Unavailable('Stockfish is not installed.')
+    name, deck = _asked(req.payload)
     with drills.LOCK:
-        deck, state_path = _drills_for(req.payload.get('only')), appdata.DATA_DIR / 'drills.json'
+        state_path, card_id = appdata.DATA_DIR / 'drills.json', str(req.payload.get('id'))
         progress = drills.load_state(state_path)
         now = drills.now_utc()
-        result = drills.answer(deck, progress, str(req.payload.get('id')), str(req.payload.get('move')), engine_service.evaluate, now)
+        cards = _row_cards(name, deck, progress)
+        row = drill_row.load(cards, progress, now, name)
+        result = drills.answer(deck, progress, card_id, str(req.payload.get('move')), engine_service.evaluate, now)
+        xp = story.XP_PER_REVIEW if result['correct'] and result['reviewed'] else 0
+        row = drill_row.mark(progress, now, name, row, card_id, result['correct'], xp)
         drills.save_state(state_path, progress)
-        result = {**result, 'next': drills.next_card(deck, progress, now)}
-    if result['correct'] and result['reviewed']:
-        appdata.award_profile_xp(story.XP_PER_REVIEW)
+        result = {**result, 'xp': xp, 'why': _why(cards[card_id], req.lang), 'next': _row_view(name, deck, progress, now, row, req.lang)}
+    if xp:
+        appdata.award_profile_xp(xp)
     return result
 
 
@@ -120,18 +225,23 @@ def openings_change(req):
     with openings.LOCK:
         state_path = appdata.DATA_DIR / 'openings.json'
         progress = openings.load_state(state_path)
-        now = drills.now_utc()
+        now, xp = drills.now_utc(), 0
         if req.path == '/api/openings/answer':
             result = openings.answer(opening_deck(progress), progress, str(payload.get('id')), str(payload.get('move')), now)
+            xp = story.XP_PER_REVIEW if result['correct'] and result['reviewed'] else 0
         elif req.path == '/api/openings/lines':
-            result = {'line': openings.line_view(openings.add_line(progress, payload.get('color'), payload.get('line'), now, req.lang))}
+            line = openings.add_line(progress, payload.get('color'), payload.get('line'), now, req.lang)
+            missed = payload.get('missed')  # the plies missed when the line was just learned on the board
+            if isinstance(missed, list):
+                xp = openings.learn_line(progress, line, missed, now) * story.XP_PER_REVIEW
+            result = {'line': openings.line_view(line, progress, now)}
         else:
             openings.delete_line(progress, str(payload.get('id')))
             result = {}
         openings.save_state(state_path, progress)
-        result = {**result, 'next': openings.next_card(opening_deck(progress), progress, now)}
-    if result.get('correct') and result.get('reviewed'):
-        appdata.award_profile_xp(story.XP_PER_REVIEW)
+        result = {**result, 'xp': xp, 'next': openings.next_card(opening_deck(progress), progress, now)}
+    if xp:
+        appdata.award_profile_xp(xp)
     return result
 
 
@@ -232,6 +342,34 @@ def puzzles_run(req):  # a finished Streak or Storm: unrated, only the best scor
     return result
 
 
+@ROUTES.get('/api/minigames')
+def minigames_record(req):
+    with minigames.LOCK:
+        return minigames.view(minigames.load_state(appdata.DATA_DIR / minigames.FILE), lessons.now_utc())
+
+
+@ROUTES.post('/api/minigames/start')
+def minigames_start(req):
+    with minigames.LOCK:
+        path = appdata.DATA_DIR / minigames.FILE
+        state = minigames.load_state(path)
+        run = minigames.start(state, lessons.now_utc())
+        minigames.save_state(path, state)
+    return run
+
+
+@ROUTES.post('/api/minigames/finish')
+def minigames_finish(req):
+    with minigames.LOCK:
+        path = appdata.DATA_DIR / minigames.FILE
+        state = minigames.load_state(path)
+        result, xp = minigames.finish(state, req.payload, lessons.now_utc())
+        minigames.save_state(path, state)
+    if xp:
+        appdata.award_profile_xp(xp)
+    return result
+
+
 @ROUTES.post('/api/puzzles/attempt')
 def puzzles_attempt(req):
     payload = req.payload
@@ -310,6 +448,7 @@ def lesson(req):
         ledger = story.load(appdata.DATA_DIR / 'story.json')
     return {**found, 'step': lessons.position(found, progress), 'completed': progress.get('completed'),
             'skipped': bool(progress.get('skipped')), 'stepResults': story.step_results(found, ledger),
+            'xpPerStep': story.XP_PER_STEP,
             'stars': story.stars(found, ledger, None if progress.get('skipped') else progress.get('completed'))}
 
 

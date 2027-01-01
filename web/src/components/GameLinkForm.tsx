@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api';
 import { useGameData } from '../state/AppData';
+import { SOURCE_ART } from './diary/SourceLinks';
 
 type LinkReply = { id: string; added: boolean } | { choose: string[] };
 
@@ -42,6 +43,7 @@ export function GameLinkForm() {
 
   return (
     <form className="import-form game-link" onSubmit={submit}>
+      <img className="import-mark" src={SOURCE_ART.link} alt="" width="120" height="120" />
       <label className="import-field">
         <span>{t('link.title')}</span>
         <input type="url" required value={url} onChange={e => { setUrl(e.target.value); setChoose(null); }}

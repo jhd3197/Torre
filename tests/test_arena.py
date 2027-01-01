@@ -1,6 +1,8 @@
 """Legend books and Arena matches: .venv/Scripts/python -m unittest test_arena -v"""
 import contextlib
+import inspect
 import json
+import os
 import random
 import shutil
 import sys
@@ -349,21 +351,37 @@ class AiPlayerTests(unittest.TestCase):
     """AI players through Prompture's harness, with the model replaced by FakeHarness."""
 
     def setUp(self):
-        # The installed Prompture may predate prompture.games: the import check only needs the module.
+        # The installed Prompture may be missing or older than the Arena needs.
         harness_module = types.ModuleType('prompture.games.chess')
         harness_module.ChessHarness = object
         patcher = mock.patch.dict(sys.modules, {'prompture.games': types.ModuleType('prompture.games'),
                                                 'prompture.games.chess': harness_module})
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        from torre.ai import runtime
+        found = mock.patch.multiple(runtime, prompture_installed=lambda: True, prompture_version=lambda: '1.13.11')
+        for part in (patcher, found):
+            part.start()
+            self.addCleanup(part.stop)
 
     def ai(self, model='claude/claude-fable-5-1', **spec):
         return {'ai': {'model': model, **spec}}
 
+    def test_a_missing_or_older_prompture_is_named_before_the_match(self):
+        from torre.ai import runtime
+        for version, fine in (('1.13.9', False), ('1.9.20', False), ('1.13.11', True), ('1.19.4.dev1', True), ('2.0', True), (None, True)):
+            with self.subTest(version), mock.patch.object(runtime, 'prompture_version', return_value=version):
+                if fine:
+                    arena.make_player(self.ai())
+                else:
+                    with self.assertRaisesRegex(ValueError, 'need a newer Prompture'):
+                        arena.make_player(self.ai())
+        with mock.patch.object(runtime, 'prompture_installed', return_value=False), self.assertRaisesRegex(ValueError, 'not installed'):
+            arena.make_player(self.ai())
+
     def test_a_player_is_an_ai_when_the_request_says_so(self):
         player = arena.make_player(self.ai(effort='high', name='Fable'))
         self.assertIsInstance(player, arena.AiPlayer)
-        self.assertEqual(player.describe()['ai'], {'model': 'claude/claude-fable-5-1', 'level': 1, 'effort': 'high'})
+        self.assertEqual(player.describe()['ai'], {'model': 'claude/claude-fable-5-1', 'level': 1, 'effort': 'high',
+                                                   'answers': 'listed', 'tries': 3, 'fallback': 'random'})
         self.assertEqual(player.name, 'Fable')
         self.assertEqual(arena.make_player(self.ai('openai/gpt-6-astra')).name, 'gpt-6-astra')
 
@@ -385,7 +403,9 @@ class AiPlayerTests(unittest.TestCase):
 
     def test_bad_ai_players_are_refused(self):
         for spec in ({'model': 'gpt-6-astra'}, {'model': 'openai/gpt-6-astra', 'level': 6},
-                     {'model': 'openai/gpt-6-astra', 'level': True}, {'model': 'openai/gpt-6-astra', 'effort': 'huge'}):
+                     {'model': 'openai/gpt-6-astra', 'level': True}, {'model': 'openai/gpt-6-astra', 'effort': 'huge'},
+                     {'model': 'openai/gpt-6-astra', 'answers': 'any'}, {'model': 'openai/gpt-6-astra', 'maxTokens': 50},
+                     {'model': 'openai/gpt-6-astra', 'maxTokens': arena.AI_MAX_TOKENS + 1}, {'model': 'openai/gpt-6-astra', 'maxTokens': True}):
             with self.assertRaises(ValueError):
                 arena.make_player({'ai': spec})
 
@@ -395,6 +415,25 @@ class AiPlayerTests(unittest.TestCase):
         self.assertEqual(arena.make_player(self.ai('openai/gpt-6-astra', effort='high')).options(), {**base, 'reasoning_effort': 'high'})
         self.assertEqual(arena.make_player(self.ai()).options(), {**base, 'effort': 'high'})
         self.assertNotIn('effort', arena.make_player(self.ai(effort=None)).options())
+        self.assertEqual(arena.make_player(self.ai(maxTokens=2000)).options()['max_tokens'], 2000)
+
+    def test_a_turn_has_three_tries_and_then_a_random_legal_move(self):
+        with mock.patch('prompture.games.chess.ChessHarness') as harness, arena.make_player(self.ai()).process():
+            pass
+        self.assertEqual((harness.call_args.kwargs['max_retries'], harness.call_args.kwargs['failure_policy']), (2, 'rescue'))
+        self.assertEqual((arena.AI_TRIES, arena.AI_FALLBACK), (3, 'random'))
+
+    def test_a_free_answer_may_name_any_move_and_a_listed_one_only_those_on_the_list(self):
+        class Harness:
+            @staticmethod
+            def schema(moves):
+                return {'properties': {'reason': {'type': 'string'}, 'move': {'type': 'string', 'enum': moves}}}
+        with mock.patch.object(sys.modules['prompture.games.chess'], 'ChessHarness', Harness):
+            self.assertIs(arena.chess_harness('listed'), Harness)
+            free = arena.chess_harness('free')
+            self.assertTrue(issubclass(free, Harness))
+            self.assertEqual(free.schema(['e4', 'd4'])['properties']['move'], {'type': 'string'})
+        self.assertEqual(arena.make_player(self.ai(answers='free')).describe()['ai']['answers'], 'free')
 
     def test_help_enables_concepts_and_streams_without_an_engine(self):
         for level in (0, 1):
@@ -450,6 +489,14 @@ class AiPlayerTests(unittest.TestCase):
         saved = job.saved(match['id'])
         self.assertEqual((saved['cost'], saved['capped'], len(saved['games'][0]['ai'])), (match['cost'], False, plies))
 
+    def test_what_a_host_pays_is_not_shown_to_its_player(self):
+        models = f"{self.ai()['ai']['model']},openai/gpt-6-astra"
+        with mock.patch.dict(os.environ, TORRE_AI='host', TORRE_AI_HOST_URL='http://127.0.0.1:9/v1', TORRE_AI_HOST_KEY='key',
+                             TORRE_AI_HOST_MODELS=models):
+            _, match = self.play()
+        self.assertIsNone(match['error'])
+        self.assertEqual((match['cost'], match['games'][0]['ai'][0]['cost'], match['games'][0]['ai'][0]['tokens']), ([0.0, 0.0], 0.0, 1200))
+
     def test_the_cost_cap_ends_the_match_and_keeps_the_unfinished_game(self):
         job, match = self.play(cost_cap=1.0)
         self.assertTrue(match['capped'])
@@ -479,6 +526,38 @@ class AiPlayerTests(unittest.TestCase):
             attempts=[types.SimpleNamespace(reply='Qh9', error='"Qh9" is not one of the moves offered')] * 3))
         move, note = player.choose(sloppy, chess.Board(), 0.1, random.Random(1))
         self.assertTrue(note['ai']['rescued'])
+        self.assertEqual([tried['why'] for tried in note['ai']['impossible']], ['words'] * 3)
+
+    def test_the_impossible_moves_a_model_names_are_kept_with_the_reason(self):
+        tries = [types.SimpleNamespace(reply='Qh5', error='Qh5 is not a legal move in this position'),
+                 types.SimpleNamespace(reply=None, error='the reply was not valid JSON'),
+                 types.SimpleNamespace(reply='e4', error=None)]
+        honest = types.SimpleNamespace(choose=lambda board: types.SimpleNamespace(
+            move=board.parse_san('e4'), reason='The centre', plan='', rescued=False, usage={}, attempts=tries))
+        move, note = arena.make_player(self.ai()).choose(honest, chess.Board(), 0.1, random.Random(1))
+        self.assertEqual(move.uci(), 'e2e4')
+        self.assertEqual(note['ai']['impossible'], [{'move': 'Qh5', 'why': 'blocked', 'piece': 'queen', 'to': 'h5', 'from': 'd1'}])
+        self.assertEqual((note['ai']['tries'], len(note['ai']['errors'])), (3, 2))  # a reply that is no move at all is only an error
+
+    def test_a_match_counts_impossible_and_random_moves_for_each_player(self):
+        class Wild(FakeHarness):
+            def choose(self, board):
+                decision = super().choose(board)
+                white = board.turn == chess.WHITE
+                tried = 3 if white else 1
+                decision.attempts = [types.SimpleNamespace(reply='Kh9', error='no')] * tried + ([] if white else [types.SimpleNamespace(reply='x', error=None)])
+                decision.rescued = white
+                return decision
+        job, match = self.play(harness=Wild())
+        plies = match['games'][0]['plies']
+        self.assertEqual(match['impossible'], [3 * ((plies + 1) // 2), plies // 2])
+        self.assertEqual(match['rescued'], [(plies + 1) // 2, 0])
+        board = chess.Board()
+        for uci in match['games'][0]['moves']:
+            self.assertIn(chess.Move.from_uci(uci), board.legal_moves)
+            board.push_uci(uci)
+        self.assertEqual(job.recent()[0]['impossible'], match['impossible'])
+        self.assertEqual(job.saved(match['id'])['rescued'], match['rescued'])
 
     def test_a_game_continues_from_the_moves_it_was_cut_short_at(self):
         line = ['e2e4', 'c7c5', 'g1f3']
@@ -510,6 +589,64 @@ class AiPlayerTests(unittest.TestCase):
         for cap in (0, -1, 'ten', True):
             with self.assertRaises(ValueError):
                 arena.ArenaJob().start({'players': [self.ai(), self.ai()], 'games': 1, 'costCap': cap}, tempfile.gettempdir())
+
+
+def harness_installed():
+    try:
+        from prompture.games.chess import ChessHarness
+    except ImportError:
+        return False
+    return 'stream' in inspect.signature(ChessHarness).parameters
+
+
+def replies(*moves):
+    """A model that gives one prepared answer after another, for Prompture's real harness."""
+    from prompture.drivers.base import Driver
+
+    class Replies(Driver):
+        supports_json_mode = supports_json_schema = True
+        model = 'test/replies'
+        prompts = []
+
+        def generate(self, prompt, options):
+            self.prompts.append(prompt)
+            return {'text': json.dumps({'reason': 'It looks good', 'plan': 'Win', 'move': self.moves.pop(0)}),
+                    'meta': {'prompt_tokens': 10, 'completion_tokens': 5, 'total_tokens': 15, 'cost': 0.0, 'raw_response': {}}}
+    driver = Replies()
+    driver.moves, driver.prompts = list(moves), []
+    return driver
+
+
+@unittest.skipUnless(harness_installed(), 'needs Prompture 1.13.11 or newer')
+class TurnRulesTests(unittest.TestCase):
+    """The rules of a turn with Prompture's own harness: what the model reads and what gets played."""
+
+    def turn(self, *answered, answers='free'):
+        driver = replies(*answered)
+        player = arena.make_player({'ai': {'model': 'ollama/llama3.1:8b', 'level': 0, 'effort': None, 'answers': answers}})
+        board = chess.Board()
+        with mock.patch('prompture.drivers.get_driver_for_model', return_value=driver), player.process() as harness:
+            harness.stream = False
+            move, note = player.choose(harness, board, 0.1, random.Random(1))
+        self.assertIn(move, board.legal_moves)
+        return move, note['ai'], driver
+
+    def test_the_prompt_lists_every_legal_move(self):
+        _, _, driver = self.turn('e4')
+        for move in chess.Board().legal_moves:
+            self.assertRegex(driver.prompts[0], rf'\b{chess.Board().san(move)}\b')
+
+    def test_an_impossible_move_is_refused_with_the_reason_and_asked_again(self):
+        move, note, driver = self.turn('Qh5', 'Nf3')
+        self.assertEqual(move.uci(), 'g1f3')
+        self.assertIn('Qh5 is not a legal move', driver.prompts[1])
+        self.assertEqual((note['tries'], note['rescued'], [t['move'] for t in note['impossible']]), (2, False, ['Qh5']))
+
+    def test_after_the_third_impossible_move_a_random_legal_one_is_played(self):
+        move, note, driver = self.turn('Qh5', 'Bc4', 'O-O', 'never asked')
+        self.assertEqual((len(driver.prompts), driver.moves), (arena.AI_TRIES, ['never asked']))
+        self.assertTrue(note['rescued'])
+        self.assertEqual([t['why'] for t in note['impossible']], ['blocked', 'blocked', 'castle'])
 
 
 if __name__ == '__main__':

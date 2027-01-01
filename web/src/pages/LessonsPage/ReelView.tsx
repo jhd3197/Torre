@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LessonBoard } from './LessonBoard';
+import { Glyph } from '../../components/Glyph';
 import { NavIcon } from '../../components/NavIcon';
 import type { MascotPose } from '../../components/Reward';
 import { usePosition } from '../../hooks/useChess';
@@ -58,7 +59,7 @@ export function ReelView({ step, onContinue, last, cinema }: StepProps<ReelStep>
         <div className="reel-transport" role="group" aria-label={t('reel.playback')}>
           <button type="button" className="transport-button" aria-label={playing ? t('reel.pause') : t('reel.play')} title={playing ? t('reel.pause') : t('reel.play')}
             onClick={() => { if (!playing && atEnd) setPly(0); setPlaying(p => !p); }}>
-            <img src={`art/ui3d/${playing ? 'pause' : 'play'}.webp`} alt="" width="18" height="18" />
+            <Glyph name={playing ? 'pause' : 'play'} size={20} />
           </button>
           <button type="button" className="icon-button" aria-label={t('step.previousMove')} disabled={ply === 0}
             onClick={() => { setPlaying(false); seek(ply - 1); }}><NavIcon to="previous" /></button>

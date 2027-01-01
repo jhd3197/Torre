@@ -1,0 +1,542 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// The page after a game (components/over/GameOver.tsx). A phone and a computer each have their own layout; the
+// scene, the two players and the buttons are shared.
+@function over($name) { @return map.get($over, $name); }
+
+// Everything under it is out of reach. What opens from it stays visible: it lives inside the page itself.
+:root.over-on {
+  overflow: hidden;
+  #root > * { visibility: hidden; }
+  #toast { visibility: visible; z-index: 100; }
+}
+.over {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: over(haze);
+  color: $ink;
+  font: 600 #{$fs-lg}/1.35 $font-sans;
+  * { box-sizing: border-box; }
+  :is(h1, h2, p, ol, ul) { margin: 0; padding: 0; max-width: none; list-style: none; }
+  :is(h1, h2) { font-family: "Torre Rounded", $font-sans; letter-spacing: 0; text-transform: none; }
+  :focus-visible { outline: 3px solid over(go); outline-offset: 2px; }
+  h1:focus-visible { outline: none; }
+  [hidden] { display: none; }
+}
+
+// ---- the scene ----
+.o-scene {
+  position: absolute;
+  overflow: hidden;
+  background: linear-gradient(over(sky), over(haze) 40%, over(haze) 55%, over(ground) 55%);
+  // A clear sky behind the words, whatever the town looks like.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: calc(var(--head, 100px) * 1.15);
+    background: linear-gradient(over(veil) 25%, rgba(over(veil), .72) 62%, rgba(over(veil), 0));
+  }
+}
+.over[data-mood="low"] .o-scene::before { background: linear-gradient(over(dull) 25%, rgba(over(dull), .72) 62%, rgba(over(dull), 0)); }
+.o-town {
+  position: absolute;
+  background-size: 100% 100%;
+  mask: linear-gradient(transparent 12%, $black 27%);
+}
+.over[data-mood="low"] :is(.o-town, .o-hills) { filter: saturate(.72) brightness(.94); }
+.o-hills {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(over(sky), over(haze) 60%);
+  i {
+    position: absolute;
+    left: 42%;
+    bottom: calc(var(--feet, 30px) - 20px);
+    width: 90%;
+    height: 30%;
+    border-radius: 50% 50% 0 0;
+    background: over(far);
+    & + i { left: -22%; width: 84%; height: 22%; background: over(lawn); }
+  }
+}
+.o-cloud {
+  position: absolute;
+  left: 4%;
+  top: 26%;
+  width: clamp(84px, 24%, 220px);
+  height: auto;
+  opacity: .9;
+  &.two { left: auto; right: 3%; top: 8%; width: clamp(60px, 15%, 150px); }
+}
+.o-grass {
+  position: absolute;
+  z-index: 3;
+  left: -12%;
+  right: -12%;
+  bottom: -40px;
+  height: calc(var(--feet, 30px) + 52px);
+  border-radius: 50% 50% 0 0 / 46px 46px 0 0;
+  background: over(grass);
+}
+.o-head {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: over(ink);
+  h1 { font-weight: 800; line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
+}
+.o-how { font-weight: 800; }
+.o-won {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  justify-content: center;
+  .stars { display: inline-flex; align-items: center; }
+  .stars img { display: block; filter: drop-shadow(0 3px 2px rgba(over(ink), .25)); }
+}
+.o-person {
+  position: absolute;
+  z-index: 2;
+  img { position: relative; display: block; width: 100%; height: auto; }
+  &::before {
+    content: "";
+    position: absolute;
+    left: 24%;
+    right: 22%;
+    bottom: 2.5%;
+    height: 6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(over(shade), .6), rgba(over(shade), 0));
+  }
+}
+.o-bubble {
+  position: absolute;
+  z-index: 5;
+  border-radius: 16px;
+  background: over(sheet);
+  box-shadow: 0 3px 0 rgba(over(ink), .15);
+  strong { display: block; color: over(go); font-weight: 900; }
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: var(--tail);
+    margin-top: -1px;
+    width: 20px;
+    height: 13px;
+    background: over(sheet);
+    clip-path: polygon(0 0, 100% 0, 78% 100%);
+  }
+  &.beside::after { top: 50%; right: -12px; width: 13px; height: 20px; margin: -10px 0 0; clip-path: polygon(0 0, 100% 78%, 0 100%); }
+}
+.over.solo .o-person.you { display: none; }
+
+// ---- the way back and the menu ----
+.o-back, .o-more .more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: over(sheet);
+  box-shadow: 0 3px 0 rgba(over(ink), .15);
+  color: $ink;
+  font: 800 #{$fs-lg} $font-sans;
+  cursor: pointer;
+}
+.o-back { position: absolute; z-index: 7; left: 12px; top: 12px; }
+.o-more {
+  position: absolute;
+  z-index: 8;
+  right: 12px;
+  top: 12px;
+  .more-items {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    display: grid;
+    min-width: 230px;
+    padding: 6px;
+    border: 0;
+    border-radius: 16px;
+    background: over(sheet);
+    box-shadow: 0 4px 0 rgba(over(ink), .2);
+    > * {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 11px;
+      background: over(sheet);
+      color: $ink;
+      font: 800 #{$fs-lg}/1.2 $font-sans;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      &:hover { background: over(key); }
+      &:disabled { opacity: .5; cursor: not-allowed; }
+    }
+  }
+}
+
+// ---- the sheet ----
+.o-sheet { background: over(sheet); }
+.o-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  > img { flex: none; width: 38px; height: 38px; object-fit: contain; }
+  > span { flex: 1; min-width: 0; }
+  strong { display: block; font-weight: 800; line-height: 1.2; }
+}
+:is(a, button).o-row { cursor: pointer; &:hover strong { text-decoration: underline; text-underline-offset: 3px; } }
+.over :is(.o-row, .o-act) small { display: block; color: over(note); font-size: $fs-md; font-weight: 700; line-height: 1.2; }
+.o-try {
+  flex: none;
+  display: grid;
+  place-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: over(key);
+  color: over(ink);
+  font-weight: 800;
+}
+.o-act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  > .start-button { width: 100%; margin: 0; }
+}
+.o-go {
+  display: grid;
+  place-content: center;
+  min-height: 60px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: over(go);
+  box-shadow: 0 4px 0 over(go-edge);
+  color: $white;
+  font-size: $fs-xl;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.o-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
+.o-one { display: grid; }
+:is(.o-two, .o-one) > * {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: over(key);
+  box-shadow: 0 3px 0 over(key-edge);
+  color: $ink;
+  font: 800 #{$fs-lg}/1.15 $font-sans;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+// Learning has its own colour, so it never looks like one more way to play.
+.o-two.with-rev { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.over .o-rev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 60px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 14px;
+  background: over(learn);
+  box-shadow: 0 3px 0 over(learn-edge);
+  color: $ink;
+  font: 800 #{$fs-lg}/1.15 $font-sans;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: normal;
+  > img { flex: none; width: 50px; height: 50px; object-fit: contain; }
+  > span:not(.o-gift) { min-width: 0; }
+  small { margin-top: 2px; color: over(learn-ink); font-size: $fs-md; font-weight: 700; }
+  &.big {
+    justify-content: center;
+    min-height: 72px;
+    margin-top: 14px;
+    border-radius: 16px;
+    font-size: $fs-xl;
+    > img { width: 60px; height: 60px; }
+  }
+}
+.o-gift {
+  position: absolute;
+  right: 8px;
+  top: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: over(ink);
+  color: $white;
+  font-size: $fs-base;
+  b { font-weight: 900; }
+  .glyph, svg { color: over(done); }
+}
+.over :is(.o-back, .more-button, .o-two > *, .o-one > *, .o-go, .o-rev) {
+  &:hover { filter: brightness(.965); }
+  &:active { transform: translateY(2px); }
+}
+.over .result-rule {
+  text-align: left;
+  font-size: $fs-base;
+  color: $ink;
+  a { color: over(go); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+}
+.over .recap-invitation { background: over(mail); text-align: left; padding: 10px 14px; > div { justify-content: flex-start; } }
+
+// ---- phone: the scene on top, one short sheet under it. Nothing scrolls. ----
+.over.phone {
+  display: flex;
+  flex-direction: column;
+  background: over(ground);
+  .o-scene { position: relative; flex: 1; min-height: 0; }
+  .o-head { top: 14px; }
+  .o-head h1 { display: grid; place-content: center; min-height: 40px; padding: 0 62px; font-size: $fs-6xl; }
+  .o-head h1.long { font-size: $fs-3xl; }
+  .o-how { font-size: $fs-base; }
+  .o-won { margin-top: 2px; gap: 12px; }
+  .o-bubble { right: 12px; max-width: min(300px, 78%); padding: 9px 13px; font-size: $fs-base; line-height: 1.28; }
+  .o-bubble.small { padding: 7px 10px; font-size: $fs-sm; line-height: 1.25; }
+  .o-sheet {
+    position: relative;
+    z-index: 6;
+    flex: none;
+    margin-top: -18px;
+    padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -4px 0 rgba(over(ink), .12);
+  }
+  .o-rows { margin-bottom: 8px; li + li { border-top: 1px solid over(line); } }
+  .o-act:first-child { margin-top: 8px; }
+  .o-two .o-rev { font-size: $fs-base; }
+  .result-rule { padding: 8px 2px; }
+  .recap-invitation { margin: 4px 0; }
+  // A very short phone keeps the players and the buttons.
+  @media (max-height: 600px) { .result-rule, .o-rows li + li { display: none; } }
+  // A tablet held upright: the same page, with its words and buttons in the middle.
+  @include up(md) {
+    .o-head { top: 30px; h1, h1.long { font-size: $fs-display; } }
+    .o-how { font-size: $fs-2xl; }
+    .o-won .stars img { width: 84px; height: 84px; }
+    .o-bubble { max-width: 380px; font-size: $fs-xl; }
+    .o-sheet { padding: 24px max(24px, calc(50% - 280px)) 34px; }
+  }
+}
+// The two buttons side by side stop fitting here.
+.over.phone .o-act { container-type: inline-size; }
+@container (max-width: 300px) { .over.phone .o-act .start-button .start-word { font-size: $fs-3xl; } }
+@container (max-width: 356px) {
+  .over.phone .o-two .o-rev { gap: 3px; padding-right: 6px; > img { width: 42px; height: 42px; } }
+}
+
+// ---- computer: the scene keeps the left side, and everything worth reading stands in one column on the right ----
+.over.pc {
+  --col: clamp(360px, 35vw, 540px);
+  .o-scene { inset: 0 calc(var(--col) - 26px) 0 0; }
+  .o-sheet {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    width: var(--col);
+    padding: clamp(18px, 4.2vh, 40px) clamp(20px, 2.4vw, 40px);
+    border-radius: 26px 0 0 26px;
+    box-shadow: -5px 0 0 rgba(over(ink), .12);
+    overflow-y: auto;
+  }
+  .o-back { left: 24px; top: 22px; padding: 0 18px; }
+  .o-more { right: calc(var(--col) + 12px); top: 22px; }
+  .o-head { top: clamp(66px, 9vh, 96px); right: 26px; }
+  .o-head h1 { padding: 0 24px; font-size: clamp(44px, min(6.4vw, 11vh), 96px); }
+  .o-head h1.long { font-size: clamp(32px, min(4.4vw, 8vh), 64px); }
+  .o-how { margin-top: 4px; font-size: $fs-xl; }
+  .o-won { margin-top: 6px; gap: 18px; }
+  .o-bubble { max-width: 340px; padding: 13px 18px; font-size: $fs-xl; line-height: 1.3; }
+  .o-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(14px, 3.2vh, 30px); }
+  h2 { font-size: $fs-2xl; font-weight: 800; line-height: 1.15; color: over(ink); }
+  .o-row { min-height: 50px; }
+  .o-rows { margin-top: 4px; }
+  .o-act { gap: 20px; }
+  .o-two { gap: 10px; }
+  @media (max-height: 720px) {
+    .o-info { gap: 12px; }
+    .o-week li { height: 36px; }
+    .o-row { min-height: 44px; }
+    h2 { font-size: $fs-xl; }
+  }
+  // A phone on its side.
+  @media (max-height: 520px) {
+    .o-head { top: 14px; h1, h1.long { padding: 0 76px; font-size: $fs-4xl; } }
+    .o-how { font-size: $fs-base; }
+    .o-won .stars img { width: 40px; height: 40px; }
+    .o-bubble { padding: 9px 13px; font-size: $fs-base; }
+    .o-sheet { gap: 6px; padding-block: 10px; }
+    .o-info { gap: 6px; }
+    .o-act { gap: 10px; }
+  }
+}
+.o-played {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  :is(td, th) { padding: 0 0 0 12px; text-align: right; }
+  thead th { color: over(note); font-size: $fs-md; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  tbody th { max-width: 130px; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+  .o-face { width: 36px; padding: 0; line-height: 0; }
+  .o-face img { object-fit: contain; }
+  .o-bar { width: 50%; }
+  .o-bar::before, .o-bar i { content: ""; display: block; height: 12px; border-radius: 6px; }
+  .o-bar::before { background: over(line); }
+  .o-bar i { margin-top: -12px; background: over(bar); }
+  .o-bar[data-me] i { background: over(bar-me); }
+}
+.o-wait { display: inline-block; width: 34px; height: 14px; border-radius: 7px; background: over(line); }
+.o-week {
+  li {
+    display: grid;
+    grid-template-columns: 22px 32px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    &.me { background: over(done); font-weight: 900; }
+  }
+  .over & { margin-top: 8px; }
+  bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  b { font-weight: inherit; }
+}
+.o-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+  font-size: $fs-base;
+  a { display: inline-flex; align-items: center; min-height: 44px; color: over(go); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+}
+.o-tip {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; background: over(key); }
+  strong { display: block; color: over(go); font-weight: 900; }
+}
+
+// ---- more about this game ----
+#over-details {
+  width: min(460px, calc(100% - 28px));
+  max-width: none;
+  max-height: 88dvh;
+  padding: 18px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 22px;
+  background: over(sheet);
+  color: $ink;
+  font: 600 #{$fs-lg}/1.35 $font-sans;
+  &[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h2 { font-size: $fs-2xl; font-weight: 800; }
+  header .icon-button { width: 44px; height: 44px; border: 0; background: transparent; box-shadow: none; }
+  .result-goals { display: grid; gap: 4px; li { display: flex; align-items: center; gap: 10px; color: over(note); } .earned { color: $ink; font-weight: 800; } }
+}
+
+// It plays once: the page comes in, the two step up, the stars land, the list moves.
+.o-bit { display: none; }
+@include motion-ok {
+  .over.fresh {
+    animation: o-in .28s ease-out both;
+    .o-head h1 { animation: o-drop .5s .12s cubic-bezier(.2, 1.5, .5, 1) both; }
+    .o-person { animation: o-step .5s .2s cubic-bezier(.2, 1.3, .5, 1) both; }
+    .o-person.them { animation-delay: .34s; }
+    .o-bubble { animation: o-pop .3s .95s cubic-bezier(.2, 1.5, .5, 1) both; transform-origin: 75% 100%; }
+    .o-won .stars img { animation: o-star .42s .45s cubic-bezier(.2, 1.6, .5, 1) both; }
+    .o-won .stars img:nth-child(2) { animation-delay: .62s; }
+    .o-won .stars img:nth-child(3) { animation-delay: .79s; }
+    .o-bar i { animation: o-grow .7s ease-out both; }
+    &.phone .o-sheet { animation: o-up .4s .3s ease-out both; }
+    &.pc .o-sheet { animation: o-side .4s .2s ease-out both; }
+    .o-week :is(.me, .passed) { animation: o-climb .55s 1.1s ease-in-out both; }
+  }
+  .over.gained {
+    .o-week :is(.me, .passed) { animation: o-climb .6s .5s ease-in-out both; }
+    .o-gift { animation: o-pop .35s .4s cubic-bezier(.2, 1.5, .5, 1) both; }
+  }
+  .o-week .me { position: relative; z-index: 1; }
+  .o-week .passed { --from: -100%; }
+  .o-bit {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: -14px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    background: $sunlight;
+    animation: o-fall var(--t) var(--d) linear both;
+    &[data-paper="red"] { background: over(paper-red); }
+    &[data-paper="green"] { background: over(bar-me); }
+    &[data-paper="cream"] { background: over(sheet); }
+    &[data-paper="blue"] { background: over(paper-blue); }
+  }
+}
+@keyframes o-in { from { opacity: 0; } }
+@keyframes o-drop { from { opacity: 0; transform: translateY(-24px) scale(.8); } }
+@keyframes o-step { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+@keyframes o-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes o-star { from { opacity: 0; transform: scale(2.2) rotate(-25deg); } }
+@keyframes o-up { from { transform: translateY(60%); } }
+@keyframes o-side { from { transform: translateX(30%); } }
+@keyframes o-grow { from { width: 0; } }
+@keyframes o-climb { from { transform: translateY(var(--from, 100%)); } }
+@keyframes o-fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); } }

@@ -7,6 +7,7 @@ import { CONTENT_REGISTRY } from './content';
 import '../data/bots';
 import '../data/botMechanics';
 import '../data/openings';
+import '../data/openingLines';
 import i18n, { language } from './index';
 import { botById } from '../data/bots';
 

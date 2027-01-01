@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Dialog } from '../Dialog';
 import { Mascot } from '../Reward';
 
-/** "You already solve tactics like a <rating> player. Skip ahead?" */
+/** "Your puzzle rating is <rating>. Skip ahead?" */
 export function PlacementModal({ rating, through, onAccept, onDecline }: {
   rating: number;
   /** Chapters 1..through open when the offer is accepted. */

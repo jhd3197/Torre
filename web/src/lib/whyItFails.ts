@@ -15,3 +15,7 @@ export function whyItFails(t: TFunction<'lessons'>, judged: MoveJudgement, oppon
   if ((judged.expected_cp ?? 0) >= 9000) return t('why.missedMate');
   return t('why.worse', { pawns: (judged.loss / 100).toFixed(1) });
 }
+
+/** Whether the engine found a reason a player can see on the board. "So many pawns worse" is none. */
+export const saysWhy = ({ motifs = [], material = 0, expected_cp = 0 }: MoveJudgement) => material <= -2 || expected_cp >= 9000
+  || motifs.some(tag => tag.startsWith('mateIn') || ['backRankMate', 'fork', 'hangingPiece', 'promotion'].includes(tag));

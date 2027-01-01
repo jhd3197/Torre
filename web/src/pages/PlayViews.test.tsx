@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { playView } from '../components/immersive/views';
 import { PHONE_QUERY } from '../hooks/usePhone';
 import { loadPlay, savePlay } from '../lib/storage';
-import { fakeServer, renderAt, START } from '../test/harness';
+import { botCell, fakeServer, renderAt, START } from '../test/harness';
 
 beforeEach(() => {
   playView.set('classic');
@@ -15,12 +15,13 @@ test('a travel companion only starts a coached practice game when requested', as
   const server = fakeServer();
   server.on('api/coach/hint', () => ({ best: null, threat: null }));
   const { location } = renderAt('/play/bots/engines');
-  fireEvent.click((await screen.findByText('Stockfish 18', { selector: '.bot-card strong' })).closest('button')!);
+  fireEvent.click(await botCell('Stockfish 18'));
+  fireEvent.click(screen.getByRole('button', { name: 'More options' }));
   fireEvent.change(screen.getByLabelText('Table companion'), { target: { value: 'Luisito' } });
-  const coach = screen.getByLabelText('Practice with Rooky · no stars');
+  const coach = screen.getByLabelText(/With Rooky/);
   expect(coach).not.toBeChecked();
   fireEvent.click(coach);
-  fireEvent.click(screen.getByText(/Start game/, { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start game/ }));
   await waitFor(() => expect(location().pathname).toBe('/play'));
   expect(loadPlay()).toMatchObject({ botName: 'Luisito', level: 1, coached: true, practice: true });
   expect(loadPlay()?.botId).toBeUndefined();
@@ -44,7 +45,7 @@ test('Rooky coaches the player while Luisito stays opposite on the phone', async
   expect(document.querySelector('.play-table .seat')).toHaveAccessibleName(/Luisito/);
   expect(document.querySelectorAll('.play-coach[data-helper] .mascot')).toHaveLength(1);
   expect(document.querySelector('.seat-rook, .coach-rook')).toBeNull();
-  const ask = screen.getByRole('button', { name: 'What is Luisito threatening?' });
+  const ask = screen.getByRole('button', { name: 'Any threats?' });
   await waitFor(() => expect(ask).toBeEnabled());
   fireEvent.click(ask);
   expect(screen.getByText('No immediate threat from Luisito.')).toBeVisible();
@@ -54,7 +55,8 @@ test('Rooky coaches the player while Luisito stays opposite on the phone', async
   for (const value of ['classic', 'journey', 'immersive']) {
     fireEvent.change(screen.getByRole('combobox', { name: 'Board view' }), { target: { value } });
     expect(document.querySelector('#board')).toBe(board);
-    expect(screen.getByRole('button', { name: 'Show the move' })).toBeEnabled();
+    // In the plain view the phone's action bar asks; at a table Rooky's own buttons do.
+    expect(screen.getByRole('button', { name: value === 'classic' ? 'Hint' : 'Show the move' })).toBeEnabled();
     if (value === 'journey') {
       expect(document.querySelector('.journey-table .seat')).toHaveAccessibleName(/Luisito/);
       expect(document.querySelector('.phone-head, .phone-moves, .player-avatar, .phone-dock, .play-table')).toBeNull();
@@ -79,13 +81,13 @@ test('Rooky coaches the player while Luisito stays opposite on the phone', async
       listeners.forEach(fn => fn());
     });
     expect(!!document.querySelector('.play-view-compact')).toBe(phone);
-    expect(screen.getByText('The move is e4.')).toBeVisible();
+    expect(screen.getByText('The move is pawn to e4.')).toBeVisible();
   }
   expect(hint).toHaveBeenCalledOnce();
   expect(loadPlay()?.moves).toHaveLength(0);
 });
 
-test('Rooky keeps the current hint and appears once as the animated opponent', async () => {
+test('Rooky keeps the current hint and appears once as the opponent', async () => {
   const server = fakeServer();
   const hint = vi.fn(() => ({ best: { uci: 'g1f3', san: 'Nf3', piece: 'knight', motifs: [] }, threat: null }));
   server.on('api/coach/hint', hint);
@@ -96,13 +98,13 @@ test('Rooky keeps the current hint and appears once as the animated opponent', a
   for (const name of ['Journey', 'Immersive', 'Classic']) {
     fireEvent.click(screen.getByRole('button', { name }));
     expect(screen.getByRole('button', { name: 'Which piece?' })).toBeEnabled();
-    expect(document.querySelectorAll('.cursor-rook')).toHaveLength(1);
-    expect(document.querySelector(name === 'Classic' ? '.moves-empty .cursor-rook' : '.seat-rook .cursor-rook')).toBeInTheDocument();
+    expect(document.querySelectorAll('.cursor-rook, .play-figure')).toHaveLength(1);
+    expect(document.querySelector(name === 'Classic' ? '.play-talk .play-figure' : '.seat-rook .cursor-rook')).toBeInTheDocument();
   }
   expect(hint).toHaveBeenCalledOnce();
 });
 
-test('switching the view keeps the selected square, engine request, Rooky and review cursor', async () => {
+test('switching the view keeps the selected square, engine request and review cursor', async () => {
   const server = fakeServer();
   let reply!: () => void;
   const engine = vi.fn(() => new Promise(resolve => { reply = () => resolve({ best: 'e7e5' }); }));
@@ -112,8 +114,6 @@ test('switching the view keeps the selected square, engine request, Rooky and re
   renderAt('/play');
   const pawn = await screen.findByRole('button', { name: 'White pawn on e2' });
   const view = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
-  const rook = document.querySelector('.cursor-rook');
-  expect(rook).toBeInTheDocument();
   await waitFor(() => {
     if (pawn.getAttribute('aria-pressed') !== 'true') fireEvent.click(pawn);
     expect(pawn).toHaveAttribute('aria-pressed', 'true');
@@ -123,7 +123,6 @@ test('switching the view keeps the selected square, engine request, Rooky and re
   view('Immersive');
   expect(document.querySelector('.play-table [data-square="e2"]')).toBe(pawn);
   expect(pawn).toHaveAttribute('aria-pressed', 'true');
-  expect(document.querySelector('.cursor-rook')).toBe(rook);
   fireEvent.click(screen.getByRole('button', { name: 'Empty e4' }));
   await waitFor(() => expect(engine).toHaveBeenCalledOnce());
   view('Classic');

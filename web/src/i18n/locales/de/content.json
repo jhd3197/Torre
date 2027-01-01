@@ -3437,55 +3437,283 @@
  },
  "openings": {
   "bird": {
+   "aim": "Du hältst e5 mit dem f-Bauern und spielst auf dieser Seite.",
+   "answers": {
+    "0": {
+     "why": [
+      "Nimm ihn. Schwarz gibt einen Bauern für Angriff.",
+      "Nimm noch einmal, aber pass jetzt auf h4 auf.",
+      "Das verhindert Matt: Die Dame wollte auf h4 Schach geben."
+     ]
+    }
+   },
    "idea": "Weiß kontrolliert mit dem f-Bauern das Feld e5, wie in der Holländischen Verteidigung mit einem Tempo mehr. Der König steht etwas offener. Achte auf die Diagonale e1–h4.",
    "name": "Bird-Eröffnung",
-   "origin": "Der englische Meister Henry Bird spielte diese Eröffnung im 19. Jahrhundert beharrlich weiter, als sie kaum noch jemand anrührte."
+   "origin": "Der englische Meister Henry Bird spielte diese Eröffnung im 19. Jahrhundert beharrlich weiter, als sie kaum noch jemand anrührte.",
+   "short": "Bird",
+   "suits": "Gut, wenn du Partien willst, die dein Gegner kaum kennt.",
+   "why": [
+    "Nimm e5 von der Seite in den Griff.",
+    "Bewache e5 und verhindere das Schach auf h4.",
+    "Lass den Läufer heraus.",
+    "Mach den Weg zur Rochade frei.",
+    "Rochiere bald: Ohne den f-Bauern braucht dein König das.",
+    "Bereite e4 vor, deinen Vorstoß im Zentrum."
+   ]
   },
   "caro-kann": {
+   "aim": "Du forderst e4 heraus, und dein Läufer kommt trotzdem ins Spiel.",
+   "answers": {
+    "0": {
+     "why": [
+      "Erst der Läufer, dann der Bauer nach e6.",
+      "Schließ die Mauer hinter dem Läufer.",
+      "Greif d4 an, den Fuß der weißen Bauernkette."
+     ]
+    },
+    "1": {
+     "why": [
+      "Nimm zum Zentrum hin zurück.",
+      "Der Springer kommt heraus und greift d4 an.",
+      "Der andere Springer folgt."
+     ]
+    }
+   },
    "game": {
     "label": "Tal – Smyslow, 1959"
    },
    "idea": "Wie in der Französischen Verteidigung bereitet Schwarz …d5 vor. Hier übernimmt das der c-Bauer, sodass der weißfeldrige Läufer herauskommt. Solide und schwer zu knacken.",
    "name": "Caro-Kann-Verteidigung",
-   "origin": "Benannt nach Horatio Caro und Marcus Kann, die diese Verteidigung in den 1880er-Jahren gemeinsam analysierten."
+   "origin": "Benannt nach Horatio Caro und Marcus Kann, die diese Verteidigung in den 1880er-Jahren gemeinsam analysierten.",
+   "short": "Caro-Kann",
+   "suits": "Gut, wenn du solide spielen willst, ohne frühe Fallen.",
+   "why": [
+    "Bereite d5 vor. Der Läufer auf c8 behält seinen Weg ins Freie.",
+    "Fordere e4 heraus.",
+    "Nimm. So kommt dein Läufer gleich mit Angriff heraus.",
+    "Der Läufer kommt heraus und greift den Springer an.",
+    "Geh zurück, aber bleib auf derselben Diagonale.",
+    "Schaff dem Läufer ein Schlupfloch, sonst fängt ihn h5.",
+    "Halte den weißen Springer von e5 fern."
+   ]
   },
   "colle": {
+   "aim": "Du stellst dich ruhig auf und schiebst dann e4 vor.",
+   "answers": {
+    "0": {
+     "why": [
+      "Der Läufer hat den Damenflügel verlassen. Greif dort an.",
+      "Greif b7 an, den Bauern, den der Läufer allein ließ."
+     ]
+    }
+   },
    "idea": "Ein ruhiger Aufbau mit dem Läufer auf d3 und dem Springer auf d2. Der Vorstoß e3–e4 soll Linien zum schwarzen König öffnen.",
    "name": "Colle-System",
-   "origin": "Das System trägt den Namen des belgischen Meisters Edgar Colle, der in den 1920er-Jahren sein Repertoire darauf aufbaute."
+   "origin": "Das System trägt den Namen des belgischen Meisters Edgar Colle, der in den 1920er-Jahren sein Repertoire darauf aufbaute.",
+   "short": "Colle",
+   "suits": "Gut, wenn du einen ruhigen Start und einen starken Vorstoß magst.",
+   "why": [
+    "Nimm das Zentrum. Die Dame deckt diesen Bauern von Anfang an.",
+    "Der Springer kommt heraus und bewacht e5.",
+    "Decke d4 und lass den Läufer heraus.",
+    "Der Läufer schaut auf h7, wo der schwarze König wohnen wird.",
+    "Halte d4, damit Schwarz das Zentrum nicht aufbricht.",
+    "Dieser Springer bereitet e4 vor. Dafür ist der ganze Aufbau da.",
+    "König sicher. Dein nächster Schritt ist e4."
+   ]
   },
   "dutch": {
+   "aim": "Du baust eine Mauer aus vier Bauern und stoppst e4.",
+   "answers": {
+    "0": {
+     "why": [
+      "Ein zweiter Blick auf e4.",
+      "Lass den Läufer heraus.",
+      "Fessle den Springer, der um e4 kämpft."
+     ]
+    },
+    "1": {
+     "why": [
+      "Nimm ihn. Weiß gibt einen Bauern für Angriff.",
+      "Decke e4 mit dem Springer.",
+      "Klammere dich nicht an e4. Greif lieber d4 an."
+     ]
+    }
+   },
    "idea": "Schwarz kämpft mit dem f-Bauern um e4 und greift oft am Königsflügel an. Dafür steht der eigene König etwas offener.",
    "name": "Holländische Verteidigung",
-   "origin": "Der niederländische Spieler Elias Stein empfahl diese Verteidigung Ende des 18. Jahrhunderts in einem Buch."
+   "origin": "Der niederländische Spieler Elias Stein empfahl diese Verteidigung Ende des 18. Jahrhunderts in einem Buch.",
+   "short": "Holländisch",
+   "suits": "Gut, wenn du einen klaren Plan willst: erst die Mauer, dann der Angriff.",
+   "why": [
+    "Halte e4 vom ersten Zug an.",
+    "Ein zweiter Blick auf e4.",
+    "Der erste Stein der Mauer.",
+    "Jetzt kommt Weiß nicht mehr zu e4.",
+    "Der Läufer schaut zum weißen König.",
+    "Die Mauer steht: c6, d5, e6, f5."
+   ]
   },
   "english": {
+   "aim": "Du kontrollierst das Zentrum von der Seite.",
+   "answers": {
+    "0": {
+     "why": [
+      "Dieselben ersten Schritte, egal was Schwarz spielt.",
+      "Mach Platz für den Läufer.",
+      "Der Läufer schaut auf der langen Diagonale durchs Zentrum."
+     ]
+    },
+    "1": {
+     "why": [
+      "Ein zweiter Blick auf d5.",
+      "Schwarz hat das Zentrum freigelassen. Nimm es dir."
+     ]
+    }
+   },
    "idea": "Weiß kontrolliert d5 vom Flügel aus und bleibt flexibel. Es kann ein Sizilianer mit vertauschten Farben oder durch Zugumstellung eine Eröffnung mit 1.d4 entstehen.",
    "name": "Englische Eröffnung",
-   "origin": "Der englische Meister Howard Staunton spielte sie 1843 in seinem berühmten Wettkampf gegen Saint-Amant."
+   "origin": "Der englische Meister Howard Staunton spielte sie 1843 in seinem berühmten Wettkampf gegen Saint-Amant.",
+   "short": "Englisch",
+   "suits": "Gut, wenn du ruhige Pläne lieber magst als frühe Kämpfe.",
+   "why": [
+    "Kämpfe von der Seite um d5.",
+    "Ein zweiter Blick auf d5.",
+    "Mach Platz für den Läufer.",
+    "Tausch einen Seitenbauern gegen einen Zentrumsbauern.",
+    "Der Läufer schaut auf der langen Diagonale zum Springer auf d5.",
+    "Greif e5 an und mach dich bereit zur Rochade.",
+    "König sicher. Dein Plan: Vormarsch am Damenflügel."
+   ]
   },
   "french": {
+   "aim": "Du lässt Weiß vorrücken und greifst dann immer wieder d4 an.",
+   "answers": {
+    "0": {
+     "why": [
+      "Greif e4 noch einmal an.",
+      "Löse die Fesselung.",
+      "Geh zurück. Als Nächstes greifst du d4 mit c5 an."
+     ]
+    },
+    "1": {
+     "why": [
+      "Nimm zurück. Jetzt ist dein Läufer auf c8 frei.",
+      "Der Springer kommt heraus, und du bereitest die Rochade vor.",
+      "Der Läufer schaut zum weißen König."
+     ]
+    }
+   },
    "idea": "Schwarz bereitet …d5 vor, um e4 anzugreifen. Die Stellung ist solide, doch der weißfeldrige Läufer steckt oft hinter dem Bauern auf e6 fest.",
    "name": "Französische Verteidigung",
-   "origin": "Der Name geht auf einen Fernschachwettkampf zwischen London und Paris in den 1830er-Jahren zurück. Die Pariser Mannschaft wählte diese Verteidigung."
+   "origin": "Der Name geht auf einen Fernschachwettkampf zwischen London und Paris in den 1830er-Jahren zurück. Die Pariser Mannschaft wählte diese Verteidigung.",
+   "short": "Französisch",
+   "suits": "Gut, wenn du gern erst hältst und dann zurückschlägst.",
+   "why": [
+    "Bereite d5 vor. Dein Läufer auf c8 muss etwas warten.",
+    "Fordere e4 heraus.",
+    "Greif d4 an, den Fuß der weißen Bauernkette.",
+    "Ein zweiter Angriff auf d4.",
+    "Ein dritter, und die Dame schaut auch auf b2.",
+    "Tausch, dann deckt kein Bauer mehr d4.",
+    "Auf dem Weg nach f5, wo er d4 noch einmal angreift."
+   ]
   },
   "italian": {
+   "aim": "Dein Läufer zielt auf f7, direkt neben dem schwarzen König.",
+   "answers": {
+    "0": {
+     "why": [
+      "Schwarz greift e4 an. Decke ihn und bleib bei deinem Plan.",
+      "Derselbe Aufbau wie vorhin. d4 kommt später."
+     ]
+    },
+    "1": {
+     "why": [
+      "Schwarz hat am Rand Zeit verloren. Öffne sofort das Zentrum.",
+      "Nimm zurück. Du hast mehr Figuren draußen als Schwarz."
+     ]
+    }
+   },
    "idea": "Der Läufer zielt auf f7, das schwächste Feld neben dem schwarzen König. Entwickle deine Figuren schnell, rochiere und bereite d4 vor.",
    "name": "Italienische Partie",
-   "origin": "Italienische Meister des 16. und 17. Jahrhunderts wie Gioachino Greco analysierten diese Eröffnung. Die ruhige Hauptvariante heißt Giuoco Piano, auf Deutsch „ruhiges Spiel“."
+   "origin": "Italienische Meister des 16. und 17. Jahrhunderts wie Gioachino Greco analysierten diese Eröffnung. Die ruhige Hauptvariante heißt Giuoco Piano, auf Deutsch „ruhiges Spiel“.",
+   "short": "Italienisch",
+   "suits": "Gut, wenn du deine Figuren gern schnell herausbringst.",
+   "why": [
+    "Nimm das Zentrum und lass Läufer und Dame heraus.",
+    "Der Springer kommt heraus und greift den Bauern auf e5 an.",
+    "Der Läufer schaut auf f7, das schwächste Feld beim schwarzen König.",
+    "Bereite d4 vor: zwei Bauern nebeneinander im Zentrum.",
+    "Decke erst e4. Mit d4 hat es keine Eile.",
+    "Dein König steht sicher, und der Turm spielt mit."
+   ]
   },
   "kings-gambit": {
+   "aim": "Du gibst einen Bauern und öffnest die f-Linie gegen den König.",
+   "answers": {
+    "0": {
+     "why": [
+      "Greif die Bauernkette sofort an.",
+      "Spring nach vorn. Jetzt sind f7 und g4 deine Ziele."
+     ]
+    },
+    "1": {
+     "why": [
+      "Nimm e5 nicht: Die Dame gäbe Schach auf h4.",
+      "Der nächste Springer kommt. Nimmt Schwarz jetzt f4, spielst du d4."
+     ]
+    }
+   },
    "game": {
     "label": "Die Unsterbliche, London 1851"
    },
    "idea": "Weiß opfert den f-Bauern, um die f-Linie und das Zentrum aufzureißen. Für einen schnellen Angriff nimmt Weiß Risiken für den eigenen König in Kauf.",
    "name": "Königsgambit",
-   "origin": "Die Lieblingseröffnung der Romantik im 19. Jahrhundert, als Opfer und Angriffe das Schach prägten."
+   "origin": "Die Lieblingseröffnung der Romantik im 19. Jahrhundert, als Opfer und Angriffe das Schach prägten.",
+   "short": "Königsgambit",
+   "suits": "Gut, wenn du gern angreifst und Risiko magst.",
+   "why": [
+    "Nimm das Zentrum und lass Läufer und Dame heraus.",
+    "Biete einen Bauern an. Nimmt Schwarz, gehört dir das Zentrum.",
+    "Verhindere erst das Schach der Dame auf h4.",
+    "Nimm. Je mehr offene Linien, desto besser für dich.",
+    "Der Läufer deckt d5 und schaut auf f7.",
+    "Dein König ist sicher, und der Turm steht auf der f-Linie."
+   ]
   },
   "kings-indian": {
+   "aim": "Weiß bekommt das Zentrum, du den Angriff auf den König.",
+   "answers": {
+    "0": {
+     "why": [
+      "Nimm zurück.",
+      "Nimm zurück. Dein Turm steht auf der offenen Linie.",
+      "Der Trick! Dein Läufer greift jetzt den Springer auf e5 an."
+     ]
+    },
+    "1": {
+     "why": [
+      "Derselbe Aufbau klappt auch hier.",
+      "Der Läufer schaut von weitem auf d4.",
+      "König sicher. Dann d6 und später e5."
+     ]
+    }
+   },
    "idea": "Schwarz lässt Weiß ein großes Zentrum aufbauen und greift es dann an, oft mit …e5 und einem Bauernsturm am Königsflügel.",
    "name": "Königsindische Verteidigung",
-   "origin": "Die indischen Verteidigungen verdanken ihren Namen dem indischen Spieler Moheschunder Bannerjee, der im 19. Jahrhundert solche Fianchetto-Aufbauten spielte. Mitte des 20. Jahrhunderts setzte sich Königsindisch auch an der Weltspitze durch."
+   "origin": "Die indischen Verteidigungen verdanken ihren Namen dem indischen Spieler Moheschunder Bannerjee, der im 19. Jahrhundert solche Fianchetto-Aufbauten spielte. Mitte des 20. Jahrhunderts setzte sich Königsindisch auch an der Weltspitze durch.",
+   "short": "Königsindisch",
+   "suits": "Gut, wenn du scharfe Partien und Königsangriffe magst.",
+   "why": [
+    "Verhindere e4 fürs Erste.",
+    "Mach Platz für den Läufer.",
+    "Der Läufer schaut von weitem auf d4.",
+    "Verhindere e5 und bereite es selbst vor.",
+    "König sicher, bevor der Kampf beginnt.",
+    "Jetzt greif das Zentrum an. Darauf hast du gewartet.",
+    "Greif d4 an, dann muss Weiß sich entscheiden."
+   ]
   },
   "kings-knight": {
    "idea": "Weiß entwickelt eine Figur und greift zugleich den Bauern auf e5 an. Aus dieser Stellung können die Italienische, die Spanische und die Schottische Partie sowie die Philidor-Verteidigung entstehen.",
@@ -3498,27 +3726,135 @@
    "origin": "Namensgeber ist der Bauer vor dem König. Sein Doppelschritt ist der beliebteste erste Zug der Schachgeschichte."
   },
   "london": {
+   "aim": "Du baust in jeder Partie dieselbe kleine Pyramide.",
+   "answers": {
+    "0": {
+     "why": [
+      "Decke d4, wie immer.",
+      "Halte d4 ein zweites Mal.",
+      "Schwarz greift b2 an. Stell deine Dame dagegen."
+     ]
+    },
+    "1": {
+     "why": [
+      "Derselbe Zug gegen jeden Aufbau.",
+      "Decke d4, wie immer.",
+      "Der Springer kommt heraus und bewacht e5.",
+      "Mach h2 frei, damit kein Springer deinen Läufer abtauscht."
+     ]
+    }
+   },
    "idea": "Den Aufbau mit d4, Lf4, e3, Sf3, c3 und Ld3 kannst du gegen fast alles spielen. Der Läufer kommt heraus, bevor e3 ihm den Weg versperrt.",
    "name": "Londoner System",
-   "origin": "Beim Londoner Turnier von 1922 wählten mehrere Meister diesen Aufbau. Daher kommt der Name."
+   "origin": "Beim Londoner Turnier von 1922 wählten mehrere Meister diesen Aufbau. Daher kommt der Name.",
+   "short": "London",
+   "suits": "Gut, wenn du einen Plan für fast jede Partie willst.",
+   "why": [
+    "Nimm das Zentrum. Die Dame deckt diesen Bauern von Anfang an.",
+    "Erst kommt der Läufer heraus, bevor der Bauer auf e3 ihn einsperrt.",
+    "Decke d4. Die Pyramide beginnt.",
+    "Die Pyramide steht: c3, d4, e3.",
+    "Dieser Springer hilft später bei e4.",
+    "Der andere Springer schaut auf e5, dein bestes Feld.",
+    "Lass Schwarz nehmen. Dann öffnet sich die h-Linie für deinen Turm."
+   ]
   },
   "philidor": {
+   "aim": "Du baust um e5 eine Mauer, die schwer zu brechen ist.",
+   "answers": {
+    "0": {
+     "why": [
+      "Nimm e4. Nimmst du e5, kommen die Damen vom Brett und du verlierst einen Bauern.",
+      "Die Dame greift den Springer an. Hier steht er sicher."
+     ]
+    },
+    "1": {
+     "why": [
+      "Bewache erst g5, dann hol den Springer.",
+      "Jetzt kommt der Springer heraus und greift e4 an."
+     ]
+    }
+   },
    "game": {
     "label": "Morphys Opernpartie, Paris 1858"
    },
    "idea": "Schwarz deckt e5 mit einem Bauern. Die Stellung ist solide, aber etwas beengt. Der Läufer geht nach e7 und der c-Bauer kann später d5 unterstützen.",
    "name": "Philidor-Verteidigung",
-   "origin": "Benannt nach François-André Danican Philidor, dem stärksten Schachspieler des 18. Jahrhunderts und einem gefeierten Opernkomponisten."
+   "origin": "Benannt nach François-André Danican Philidor, dem stärksten Schachspieler des 18. Jahrhunderts und einem gefeierten Opernkomponisten.",
+   "short": "Philidor",
+   "suits": "Gut, wenn dir wenig Platz nichts ausmacht, solange alles hält.",
+   "why": [
+    "Nimm dir deinen Teil vom Zentrum.",
+    "Decke e5 mit einem Bauern. Das hält lange.",
+    "Greif e4 an und lass e5 stehen.",
+    "Decke e5 noch einmal.",
+    "Mach dich bereit zur Rochade.",
+    "Dein König steht sicher, und der Turm spielt mit.",
+    "Die Mauer steht. Jetzt hat auch die Dame Platz."
+   ]
   },
   "pirc": {
+   "aim": "Weiß baut ein großes Zentrum, und du greifst es von weitem an.",
+   "answers": {
+    "0": {
+     "why": [
+      "Mach weiter. So viele Bauern brauchen auch Schutz.",
+      "Schlag gegen d4, bevor die Bauern losrollen.",
+      "Fessle den Springer. Den Bauern bekommst du zurück."
+     ]
+    },
+    "1": {
+     "why": [
+      "Warte mit der Rochade: Weiß zielt genau dorthin.",
+      "Leg auf der anderen Seite des Bretts los."
+     ]
+    }
+   },
    "idea": "Schwarz überlässt Weiß das Zentrum, stellt den Läufer im Fianchetto auf g7 und greift das Zentrum später an.",
    "name": "Pirc-Verteidigung",
-   "origin": "Benannt nach dem slowenischen Großmeister Vasja Pirc aus dem 20. Jahrhundert. Eng verwandt ist die Moderne Verteidigung mit 1…g6."
+   "origin": "Benannt nach dem slowenischen Großmeister Vasja Pirc aus dem 20. Jahrhundert. Eng verwandt ist die Moderne Verteidigung mit 1…g6.",
+   "short": "Pirc",
+   "suits": "Gut, wenn du gern wartest und dann zuschlägst.",
+   "why": [
+    "Verhindere e5 und halte dir alles offen.",
+    "Greif e4 an, dann muss Weiß ihn decken.",
+    "Mach Platz für den Läufer.",
+    "Der Läufer schaut von weitem auf d4.",
+    "König sicher, bevor der Kampf beginnt.",
+    "Setz den Springer unter Druck, der d4 deckt."
+   ]
   },
   "queens-gambit": {
+   "aim": "Du bietest den c-Bauern an und lockst den schwarzen Bauern aus dem Zentrum.",
+   "answers": {
+    "0": {
+     "why": [
+      "Keine Eile mit dem Zurücknehmen. Verhindere erst e5.",
+      "Jetzt schaut der Läufer auf c4.",
+      "Da ist dein Bauer wieder, und der Läufer steht gut."
+     ]
+    },
+    "1": {
+     "why": [
+      "Der Springer kommt heraus und bewacht e5.",
+      "Greif d5 ein zweites Mal an.",
+      "Verhindere b5, sonst behält Schwarz den Bauern."
+     ]
+    }
+   },
    "idea": "Weiß bietet den c-Bauern an, um den schwarzen d-Bauern aus dem Zentrum zu locken. Ein echtes Gambit ist es kaum, denn Weiß kann den Bauern fast immer zurückgewinnen.",
    "name": "Damengambit",
-   "origin": "Eine der ältesten überlieferten Eröffnungen. Schon in der Frühzeit des modernen Schachs wurde sie analysiert."
+   "origin": "Eine der ältesten überlieferten Eröffnungen. Schon in der Frühzeit des modernen Schachs wurde sie analysiert.",
+   "short": "Damengambit",
+   "suits": "Gut, wenn du ruhige Partien mit dauerndem Druck magst.",
+   "why": [
+    "Nimm das Zentrum. Die Dame deckt diesen Bauern von Anfang an.",
+    "Greif d5 von der Seite an.",
+    "Greif d5 ein zweites Mal an.",
+    "Fessle den Springer, der d5 deckt.",
+    "Decke d4 und lass den anderen Läufer heraus.",
+    "Der letzte Springer kommt. Dann der Läufer, dann rochierst du."
+   ]
   },
   "queens-pawn": {
    "idea": "Die Dame deckt den Bauern auf d4 von Anfang an. So besetzt Weiß das Zentrum, ohne ein Angriffsziel zu bieten. Die Partien verlaufen oft ruhiger und strategischer als nach 1.e4.",
@@ -3526,34 +3862,199 @@
    "origin": "Der Name bezieht sich auf den Bauern vor der Dame. Alle Eröffnungen mit 1.d4 gehen aus dieser Stellung hervor."
   },
   "ruy-lopez": {
+   "aim": "Dein Läufer drückt auf den Springer, der e5 deckt.",
+   "answers": {
+    "0": {
+     "why": [
+      "Rochiere. Der Bauer auf e4 ist ein Köder.",
+      "Der Turm greift den Springer auf der offenen Linie an.",
+      "Da ist dein Bauer wieder."
+     ]
+    },
+    "1": {
+     "why": [
+      "Der Springer auf c6 ist gefesselt. Öffne jetzt das Zentrum.",
+      "Bring die nächste Figur heraus. Du hast mehr Raum."
+     ]
+    }
+   },
    "idea": "Der Läufer greift den Springer an, der e5 deckt. Der Druck hält viele Züge lang an. Deshalb ist die Eröffnung seit über einem Jahrhundert bei Weltmeistern beliebt.",
    "name": "Spanische Partie",
-   "origin": "Die Eröffnung heißt auch Ruy López, nach dem spanischen Priester Ruy López de Segura. Er beschrieb sie 1561 in einem Schachbuch."
+   "origin": "Die Eröffnung heißt auch Ruy López, nach dem spanischen Priester Ruy López de Segura. Er beschrieb sie 1561 in einem Schachbuch.",
+   "short": "Spanisch",
+   "suits": "Gut, wenn du langen, ruhigen Druck magst.",
+   "why": [
+    "Nimm das Zentrum und lass Läufer und Dame heraus.",
+    "Der Springer kommt heraus und greift den Bauern auf e5 an.",
+    "Greif den Springer an, der e5 deckt.",
+    "Geh zurück, aber behalte den Springer im Blick.",
+    "Rochiere jetzt. Nimmt Schwarz auf e4, bekommst du den Bauern zurück.",
+    "Der Turm deckt e4. Jetzt muss Schwarz auf e5 aufpassen.",
+    "Ein sicherer Platz, und von hier schaut der Läufer auf f7."
+   ]
   },
   "scandinavian": {
+   "aim": "Du greifst e4 gleich im ersten Zug an.",
+   "answers": {
+    "0": {
+     "why": [
+      "Erst der Läufer, dann der Bauer nach e6.",
+      "Schließ die Mauer hinter dem Läufer.",
+      "Greif d4 an, den Fuß der weißen Bauernkette."
+     ]
+    },
+    "1": {
+     "why": [
+      "Fessle den Springer.",
+      "Der Springer kommt heraus und schaut auf d4.",
+      "Rochiere lang. Der Turm steht hinter deiner Dame."
+     ]
+    }
+   },
    "idea": "Schwarz greift e4 sofort an. Nach 2.exd5 Dxd5 kommt die Dame früh ins Spiel und muss womöglich gleich noch einmal ziehen.",
    "name": "Skandinavische Verteidigung",
-   "origin": "Skandinavische Spieler analysierten sie im 19. Jahrhundert. Oft wird sie als Eröffnung der ältesten überlieferten Schachpartie genannt, die 1475 in Valencia gespielt wurde."
+   "origin": "Skandinavische Spieler analysierten sie im 19. Jahrhundert. Oft wird sie als Eröffnung der ältesten überlieferten Schachpartie genannt, die 1475 in Valencia gespielt wurde.",
+   "short": "Skandinavisch",
+   "suits": "Gut, wenn du deine Eröffnung willst, egal was Weiß vorhatte.",
+   "why": [
+    "Greif e4 sofort an.",
+    "Nimm zurück. Die Dame muss gleich noch einmal ziehen.",
+    "Geh zur Seite. Von hier schaut die Dame auf c3.",
+    "Der Springer kommt heraus und bewacht e4.",
+    "Gib der Dame einen Weg nach Hause.",
+    "Der Läufer kommt heraus, bevor der Bauer nach e6 geht.",
+    "Schließ die Mauer hinter dem Läufer."
+   ]
   },
   "scotch": {
+   "aim": "Du öffnest das Zentrum schon im dritten Zug.",
+   "answers": {
+    "0": {
+     "why": [
+      "Schwarz greift deinen Springer an. Der Läufer deckt ihn.",
+      "Die Dame greift ihn auch an, also hilft ein Bauer mit.",
+      "Bring den Läufer heraus. Als Nächstes rochierst du."
+     ]
+    },
+    "1": {
+     "why": [
+      "Nimm mit der Dame zurück. Kein Springer ist nah genug, um sie zu vertreiben.",
+      "Der andere Springer kommt heraus. Du hast mehr Raum."
+     ]
+    }
+   },
    "idea": "Weiß öffnet sofort das Zentrum. Die Figuren haben freie Bahn und Schwarz muss genau reagieren.",
    "name": "Schottische Partie",
-   "origin": "Die Mannschaft aus Edinburgh spielte diese Eröffnung 1824 im Fernschachwettkampf gegen London. Daher kommt der Name."
+   "origin": "Die Mannschaft aus Edinburgh spielte diese Eröffnung 1824 im Fernschachwettkampf gegen London. Daher kommt der Name.",
+   "short": "Schottisch",
+   "suits": "Gut, wenn du sofort offene Linien willst.",
+   "why": [
+    "Nimm das Zentrum und lass Läufer und Dame heraus.",
+    "Der Springer kommt heraus und greift den Bauern auf e5 an.",
+    "Öffne sofort das Zentrum.",
+    "Nimm zurück. Dein Springer steht stark im Zentrum.",
+    "Schwarz greift e4 an. Dieser Springer deckt ihn.",
+    "Dein Springer auf c3 ist gefesselt. Tausch erst den anderen, dann kann der Läufer e4 decken.",
+    "Jetzt deckt der Läufer e4, und du kannst rochieren."
+   ]
   },
   "sicilian": {
+   "aim": "Du tauschst einen Seitenbauern gegen einen Zentrumsbauern und spielst auf Sieg.",
+   "answers": {
+    "0": {
+     "why": [
+      "Versperr dem Läufer die Diagonale. Als Nächstes spielst du d5.",
+      "Verjag den Läufer und nimm das Zentrum.",
+      "Nimm zurück. Der Läufer muss noch einmal ziehen."
+     ]
+    },
+    "1": {
+     "why": [
+      "Greif e4 an. Der weiße Springer kann ihn nicht mehr von c3 decken.",
+      "Ein starkes Feld im Zentrum.",
+      "Nimm, dann greif e5 mit d6 an."
+     ]
+    }
+   },
    "idea": "Schwarz kämpft vom Flügel aus um d4. So entsteht eine Stellung mit ungleichen Chancen für beide Seiten. Auf Meisterniveau ist dies die beliebteste und schärfste Antwort auf 1.e4.",
    "name": "Sizilianische Verteidigung",
-   "origin": "Italienische Autoren beschrieben die Eröffnung schon Ende des 16. Jahrhunderts. Ihren Namen verdankt sie Spielern aus Sizilien."
+   "origin": "Italienische Autoren beschrieben die Eröffnung schon Ende des 16. Jahrhunderts. Ihren Namen verdankt sie Spielern aus Sizilien.",
+   "short": "Sizilianisch",
+   "suits": "Gut, wenn du mit Schwarz gewinnen willst, nicht nur halten.",
+   "why": [
+    "Kämpfe von der Seite um d4.",
+    "Verhindere e5 und lass den Läufer auf c8 heraus.",
+    "Tausch einen Seitenbauern gegen einen Zentrumsbauern.",
+    "Greif e4 an, dann muss Weiß ihn decken.",
+    "Mach Platz für den Läufer. Diese Form heißt Drache.",
+    "Der Läufer schaut durchs ganze Zentrum.",
+    "König sicher. Später geht dein Turm auf die c-Linie."
+   ]
   },
   "slav": {
+   "aim": "Du hältst d5, und dein Läufer kommt trotzdem ins Spiel.",
+   "answers": {
+    "0": {
+     "why": [
+      "Nimm zum Zentrum hin zurück.",
+      "Decke d5 noch einmal.",
+      "Beide Springer sind draußen, und d5 steht fest."
+     ]
+    },
+    "1": {
+     "why": [
+      "Weiß spielt das Londoner System. Greif sofort d4 an.",
+      "Ein zweiter Angriff auf d4.",
+      "Der andere Springer folgt."
+     ]
+    }
+   },
    "idea": "Schwarz deckt d5 mit dem c-Bauern. Da der e-Bauer noch zu Hause bleibt, kann der weißfeldrige Läufer nach f5 oder g4 ziehen.",
    "name": "Slawische Verteidigung",
-   "origin": "Viele slawische Meister entwickelten diese Verteidigung Anfang des 20. Jahrhunderts weiter und gaben ihr damit ihren Namen."
+   "origin": "Viele slawische Meister entwickelten diese Verteidigung Anfang des 20. Jahrhunderts weiter und gaben ihr damit ihren Namen.",
+   "short": "Slawisch",
+   "suits": "Gut, wenn du solide stehen und trotzdem aktive Figuren willst.",
+   "why": [
+    "Nimm deinen Platz im Zentrum ein.",
+    "Decke d5 und lass dem Läufer seinen Weg.",
+    "Decke d5 noch einmal.",
+    "Nimm jetzt. Mit b5 könntest du den Bauern behalten.",
+    "Dein Läufer kommt heraus, der Stolz dieser Eröffnung.",
+    "Schließ die Mauer hinter dem Läufer.",
+    "Fessle den Springer, dann rochiere."
+   ]
   },
   "trompowsky": {
+   "aim": "Dein Läufer nimmt den Springer, und Schwarz bekommt Doppelbauern.",
+   "answers": {
+    "0": {
+     "why": [
+      "Geh zurück. Der Springer auf e4 muss noch einmal ziehen.",
+      "Decke d4 und lass den Läufer heraus.",
+      "Greif den Springer auf e4 an."
+     ]
+    },
+    "1": {
+     "why": [
+      "Der Springer ist gefesselt, also nimm das ganze Zentrum.",
+      "Tausch. Ein Rückzug würde dich e4 kosten.",
+      "Der Springer kommt heraus. Die schwarze Dame ist früh dran, du bist voraus."
+     ]
+    }
+   },
    "idea": "Der Läufer zieht sofort nach g5, um den Springer auf f6 zu fesseln oder abzutauschen, bevor Schwarz den gewohnten Aufbau erreicht.",
    "name": "Trompowsky-Angriff",
-   "origin": "Benannt nach dem brasilianischen Meister Octávio Trompowsky, der diesen Angriff Mitte des 20. Jahrhunderts spielte."
+   "origin": "Benannt nach dem brasilianischen Meister Octávio Trompowsky, der diesen Angriff Mitte des 20. Jahrhunderts spielte.",
+   "short": "Trompowsky",
+   "suits": "Gut, wenn du Schwarz im zweiten Zug überraschen willst.",
+   "why": [
+    "Nimm das Zentrum. Die Dame deckt diesen Bauern von Anfang an.",
+    "Geh direkt auf den Springer los.",
+    "Tausch, und Schwarz hat Doppelbauern auf der f-Linie.",
+    "Lass den anderen Läufer heraus.",
+    "Greif d5 an. Schwarz hat keinen Bauern mehr für e6.",
+    "Nimm zurück. Deine Bauern sind gesund, die schwarzen nicht."
+   ]
   },
   "uncommon": {
    "idea": "Mit diesen Zügen umgehst du die Theorie, überlässt der Gegenseite aber oft kampflos das Zentrum. Als Antwort genügt eine einfache Entwicklung. Besetze das Zentrum, bring deine Figuren heraus und rochiere.",
@@ -3561,9 +4062,36 @@
    "origin": "Hier findest du erste Züge abseits der gängigen Eröffnungen. Manche tragen fantasievolle Namen, auf Meisterniveau begegnen sie dir nur selten."
   },
   "vienna": {
+   "aim": "Du deckst erst e4 und schiebst dann den f-Bauern vor.",
+   "answers": {
+    "0": {
+     "why": [
+      "Zieh vor. Der Springer hat kein gutes Feld und geht nach Hause.",
+      "Der Springer kommt heraus und verhindert das Schach auf h4.",
+      "Halte e5 und lass den anderen Läufer heraus."
+     ]
+    },
+    "1": {
+     "why": [
+      "Der Läufer schaut auf f7, das schwächste Feld beim schwarzen König.",
+      "Decke e4 noch einmal und lass den anderen Läufer heraus."
+     ]
+    }
+   },
    "idea": "Weiß entwickelt zuerst den Damenspringer und hält sich f4 offen. So kann später eine Art besser vorbereitetes Königsgambit entstehen.",
    "name": "Wiener Partie",
-   "origin": "Wiener Schachspieler entwickelten diese Eröffnung Mitte des 19. Jahrhunderts und gaben ihr ihren Namen."
+   "origin": "Wiener Schachspieler entwickelten diese Eröffnung Mitte des 19. Jahrhunderts und gaben ihr ihren Namen.",
+   "short": "Wienerisch",
+   "suits": "Gut, wenn du von einem sicheren Stand aus angreifen willst.",
+   "why": [
+    "Nimm das Zentrum und lass Läufer und Dame heraus.",
+    "Decke erst e4. Das macht f4 stärker.",
+    "Greif e5 an. Nimmt Schwarz, läuft dein Bauer nach e5.",
+    "Nimm, dann öffnet sich die f-Linie für deinen Turm.",
+    "Der Springer kommt heraus und verhindert das Schach auf h4.",
+    "Nimm das Zentrum und decke e5.",
+    "Greif den Springer auf e4 an, dann rochiere."
+   ]
   }
  }
 }

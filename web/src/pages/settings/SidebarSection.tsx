@@ -2,6 +2,7 @@
 // added, and whether the rail starts folded. Settings stays in the account menu, so any link can go.
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Glyph } from '../../components/Glyph';
 import { assetUrl } from '../../lib/base';
 import { DEFAULT_NAV, hiddenNavItems, moveNavItem, NAV_ITEMS, navKeys, navOrder, placeNavItem } from '../../lib/nav';
 import { railFolded } from '../../lib/settings';
@@ -10,13 +11,6 @@ import { anchorId, Choices, Row, Subheading } from './controls';
 const RAIL_CHOICES = ['', '0', '1'] as const;
 const RAIL_LABELS = { '': 'auto', 0: 'open', 1: 'folded' } as const;
 const iconOf = (key: string) => ({ '--icon': `url(${assetUrl(NAV_ITEMS.find(item => item.key === key)!.icon)})` } as CSSProperties);
-
-const arrow = (d: string) => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
-const grip = (
-  <svg className="settings-nav-grip" aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="currentColor">
-    {[3, 8, 13].flatMap(y => [<circle key={`a${y}`} cx="3.5" cy={y} r="1.4" />, <circle key={`b${y}`} cx="8.5" cy={y} r="1.4" />])}
-  </svg>
-);
 
 export function SidebarSection() {
   const { t } = useTranslation('settings');
@@ -46,14 +40,14 @@ export function SidebarSection() {
               onDragEnd={() => setDragging(null)}
               onDragOver={e => e.preventDefault()}
               onDrop={e => { e.preventDefault(); e.stopPropagation(); drop(key); }}>
-              {grip}
+              <Glyph className="settings-nav-grip" name="grip" size={20} />
               <span className="settings-nav-icon" style={iconOf(key)} aria-hidden="true" />
               <span className="settings-nav-name">{name}</span>
               <span className="settings-nav-actions">
                 <button type="button" className="icon-button" aria-label={t('sidebar.up', { name })} disabled={i === 0}
-                  onClick={() => save(moveNavItem(order, key, -1))}>{arrow('m6 15 6-6 6 6')}</button>
+                  onClick={() => save(moveNavItem(order, key, -1))}><Glyph name="up" size={18} /></button>
                 <button type="button" className="icon-button" aria-label={t('sidebar.down', { name })} disabled={i === order.length - 1}
-                  onClick={() => save(moveNavItem(order, key, 1))}>{arrow('m6 9 6 6 6-6')}</button>
+                  onClick={() => save(moveNavItem(order, key, 1))}><Glyph name="down" size={18} /></button>
                 <button type="button" className="text-button" aria-label={t('sidebar.hideNamed', { name })} disabled={order.length === 1}
                   onClick={() => save(order.filter(k => k !== key))}>{t('sidebar.hide')}</button>
               </span>

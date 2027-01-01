@@ -2,6 +2,7 @@ import { isValidElement, lazy, Suspense, type ComponentType, type ReactElement, 
 import { createBrowserRouter, matchRoutes, Navigate, RouterProvider, useLocation, type RouteObject } from 'react-router-dom';
 import { appBasename } from './lib/base';
 import { startPage, type StartPage } from './lib/settings';
+import { isHosted } from './lib/studio';
 import { Layout, type RouteHandle } from './components/Layout';
 import { contentSettled } from './i18n';
 import { PageLoading } from './components/PageLoading';
@@ -38,11 +39,11 @@ function page<M, K extends keyof M>(load: () => Promise<M>, name: K) {
 export const preloadPages = () => Promise.all(Array.from(pageLoaders.values(), load => load()));
 
 const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
+const ArenaOwnPage = page(() => import('./pages/ArenaOwnPage'), 'ArenaOwnPage');
 const Chess960Page = page(() => import('./pages/Chess960Page'), 'Chess960Page');
 const AwardsPage = page(() => import('./pages/AwardsPage'), 'AwardsPage');
-const BotsHomePage = page(() => import('./pages/BotsHomePage'), 'BotsHomePage');
+const BotsPage = page(() => import('./pages/BotsPage'), 'BotsPage');
 const LeaderboardPage = page(() => import('./pages/LeaderboardPage'), 'LeaderboardPage');
-const BotCollectionPage = page(() => import('./pages/BotCollectionPage'), 'BotCollectionPage');
 const ArenaReplayPage = page(() => import('./pages/ArenaReplayPage'), 'ArenaReplayPage');
 const GamePage = page(() => import('./pages/GamesPage'), 'GamePage');
 const GamesIndex = page(() => import('./pages/GamesPage'), 'GamesIndex');
@@ -50,12 +51,14 @@ const HomePage = page(() => import('./pages/HomePage'), 'HomePage');
 const ImportPage = page(() => import('./pages/ImportPage'), 'ImportPage');
 const CoachPage = page(() => import('./pages/CoachPage'), 'CoachPage');
 const InsightsPage = page(() => import('./pages/InsightsPage'), 'InsightsPage');
+const ProgressPage = page(() => import('./pages/ProgressPage'), 'ProgressPage');
 const LessonFocusGate = page(() => import('./pages/StoryPage'), 'LessonFocusGate');
 const StoryBossPage = page(() => import('./pages/StoryPage'), 'StoryBossPage');
 const StoryCheckPage = page(() => import('./pages/StoryPage'), 'StoryCheckPage');
 const StoryGauntletPage = page(() => import('./pages/StoryPage'), 'StoryGauntletPage');
 const StoryLessonEntry = page(() => import('./pages/StoryPage'), 'StoryLessonEntry');
 const StoryPage = page(() => import('./pages/StoryPage'), 'StoryPage');
+const MiniGamesPage = page(() => import('./pages/MiniGamesPage'), 'MiniGamesPage');
 const PlayPage = page(() => import('./pages/PlayPage'), 'PlayPage');
 const ProfilePage = page(() => import('./pages/ProfilePage'), 'ProfilePage');
 const PuzzlesPage = page(() => import('./pages/PuzzlesPage'), 'PuzzlesPage');
@@ -73,7 +76,7 @@ const bareLoading = (element: ReactNode) => <Suspense fallback={<PageLoading />}
 /** Where each start page choice opens. */
 const START_PATHS: Record<Exclude<StartPage, 'home'>, string> = { story: '/story', play: '/play', puzzles: '/puzzles', coach: '/coach' };
 let launched = false;
-const initialPage = () => !launched && ((window.history.state as { idx?: number } | null)?.idx ?? 0) === 0
+const initialPage = () => !launched && !isHosted() && ((window.history.state as { idx?: number } | null)?.idx ?? 0) === 0
   ? startPage.get() : 'home';
 /** Home, unless the app was just opened and Settings names another start page: then that page, once. */
 function HomeEntry() {
@@ -82,54 +85,62 @@ function HomeEntry() {
   return start !== 'home' ? <Navigate to={START_PATHS[start]} replace /> : <HomePage />;
 }
 
+// The list compares players of one site, so there is none on your own computer.
+const Ranking = () => (isHosted() ? <LeaderboardPage /> : <Navigate to="/" replace />);
+
 function LegacyLeaderboard() {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/leaderboard', search, hash }} replace />;
 }
 
-const handle = (title: string, actions: RouteHandle['actions'] = []): RouteHandle => ({ title, actions });
-// Pages whose own hero or header already names them: no shared top bar.
-const bare = (title: string): RouteHandle => ({ title, topbar: false });
+const handle = (title: string): RouteHandle => ({ title });
+// Pages that show their name themselves.
+const named = (title: string): RouteHandle => ({ title, heading: true });
 // Board screens with a phone header of their own. A game or a review also gives the tab bar's room to its controls.
-const phoneBoard = (base: RouteHandle, tabbar = true): RouteHandle => ({ ...base, phone: { topbar: false, tabbar } });
+const phoneBoard = (base: RouteHandle, tabbar = true): RouteHandle => ({ ...base, phone: { heading: true, back: false, tabbar } });
+// Pages whose phone version brings its own header.
+const phoneHead = (base: RouteHandle): RouteHandle => ({ ...base, phone: { heading: true, back: false } });
 // A lesson in progress keeps the whole phone screen: no tab bar to tap away by accident.
 const noTabbar = (base: RouteHandle): RouteHandle => ({ ...base, phone: { tabbar: false } });
 
 export const routes: RouteObject[] = [{
   element: <Layout />,
   children: [
-    { index: true, element: <HomeEntry />, handle: bare('Home') },
-    { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play', ['new-game']), false) },
-    { path: 'play/bots', element: <BotsHomePage />, handle: bare('Bots') },
-    { path: 'leaderboard', element: <LeaderboardPage />, handle: bare('Leaderboard') },
+    { index: true, element: <HomeEntry />, handle: named('Home') },
+    { path: 'play', element: <PlayPage />, handle: phoneBoard(handle('Play'), false) },
+    // One route for the whole lobby: the bot you look at keeps its place while you go from list to list.
+    { path: 'play/bots/:id?', element: <BotsPage />, handle: { ...phoneHead(named('Bots')), back: false } },
+    { path: 'leaderboard', element: <Ranking />, handle: named('Leaderboard') },
     { path: 'play/leaderboard', element: <LegacyLeaderboard /> },
-    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(bare('Chess960'), false) },
-    { path: 'play/bots/:id', element: <BotCollectionPage />, handle: bare('Bots') },
-    { path: 'games', element: <GamesIndex />, handle: handle('Games', ['import']) },
-    { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(handle('Games', ['import']), false) },
+    { path: 'play/960', element: <Chess960Page />, handle: phoneBoard(named('Chess960'), false) },
+    { path: 'games', element: <GamesIndex />, handle: handle('Games') },
+    { path: 'games/:id/:ply?', element: <GamePage />, handle: phoneBoard(named('Games'), false) },
     { path: 'import', element: <ImportPage />, handle: handle('Import') },
-    { path: 'train', element: <TrainPage />, handle: handle('Train') },
-    { path: 'openings', element: <OpeningsPage />, handle: handle('Openings') },
+    { path: 'train', element: <TrainPage />, handle: noTabbar(handle('Train')) },
+    { path: 'openings/:opening?/:step?', element: <OpeningsPage />, handle: handle('Openings') },
     { path: 'endgames/:id?', element: <EndgamesPage />, handle: handle('Endgames') },
     { path: 'train/mistakes/:id', element: <MistakesPage />, handle: handle('Train') },
     { path: 'train/guess/:master?/:game?', element: <GuessMovePage />, handle: handle('Train') },
-    { path: 'puzzles', element: <PuzzlesPage />, handle: bare('Puzzles') },
+    { path: 'puzzles', element: <PuzzlesPage />, handle: named('Puzzles') },
     { path: 'puzzles/:theme/:id?', element: <PuzzlesPage />, handle: handle('Puzzles') },
-    { path: 'arena', element: <ArenaPage />, handle: bare('Arena') },
-    { path: 'arena/:match/:game', element: <ArenaReplayPage />, handle: phoneBoard(bare('Arena'), false) },
+    { path: 'minigames/:game?/:level?', element: <MiniGamesPage />, handle: named('Minigames') },
+    { path: 'arena', element: <ArenaPage />, handle: named('Arena') },
+    { path: 'arena/watch/:slug', element: <ArenaPage />, handle: named('Arena') },
+    { path: 'arena/own', element: <ArenaOwnPage />, handle: named('Arena') },
+    { path: 'arena/:match/:game', element: <ArenaReplayPage />, handle: phoneBoard(handle('Arena'), false) },
     // The Engine Lab became the Engines section of Settings; the Arena moved to /arena.
     { path: 'engines', element: <Navigate to="/settings/engines" replace /> },
-    { path: 'engines/arena', element: <Navigate to="/arena" replace /> },
-    { path: 'story', element: <StoryPage />, handle: bare('Story') },
-    { path: 'profile', element: <ProfilePage />, handle: bare('Profile') },
+    { path: 'engines/arena', element: <Navigate to="/arena/own" replace /> },
+    { path: 'story', element: <StoryPage />, handle: named('Story') },
+    { path: 'profile', element: <ProfilePage />, handle: named('Profile') },
     // The gate keeps story lessons at their /lessons URLs but swaps in focus mode.
     { path: 'lessons', element: <LessonFocusGate />, handle: handle('Lessons') },
     { path: 'lessons/:slug/:step?', element: <LessonFocusGate />, handle: noTabbar(handle('Lessons')) },
-    { path: 'awards', element: <AwardsPage />, handle: handle('Awards') },
-    { path: 'settings/:section?', element: <SettingsPage />, handle: bare('Settings') },
-    { path: 'coach', element: <CoachPage />, handle: bare('Coach') },
-    { path: 'coach/progress/:section?', element: <CoachPage mode="progress" />, handle: bare('Coach') },
-    { path: 'coach/learn', element: <CoachPage mode="learn" />, handle: bare('Coach') },
+    { path: 'awards/:id?', element: <AwardsPage />, handle: named('Awards') },
+    { path: 'settings/:section?', element: <SettingsPage />, handle: phoneHead(named('Settings')) },
+    { path: 'coach', element: <CoachPage />, handle: handle('Coach') },
+    { path: 'coach/progress/:section?', element: <ProgressPage />, handle: handle('Progress') },
+    { path: 'coach/learn', element: <Navigate to="/lessons" replace /> },
     { path: 'insights/:section?', element: <InsightsPage />, handle: handle('Insights') },
     { path: '*', element: <Navigate to="/" replace /> },
   ],
@@ -169,8 +180,9 @@ export function App() {
   return (
     <AppDataProvider>
       <PromotionProvider>
-        <RouterProvider router={router} />
-        <FirstRun />
+        <FirstRun go={to => void router.navigate(to)}>
+          <RouterProvider router={router} />
+        </FirstRun>
         <Captions />
       </PromotionProvider>
     </AppDataProvider>

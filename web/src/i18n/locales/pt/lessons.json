@@ -1,9 +1,6 @@
 {
  "findLesson": "Buscar lições",
- "unfinishedOnly": "Não concluídas",
- "resumeOnly": "Em andamento",
  "noLesson": "Nenhuma lição encontrada.",
- "clearFilters": "Limpar filtros",
  "categories": {
   "basics": "Básico",
   "openings": "Aberturas",
@@ -14,7 +11,6 @@
   "history": "História"
  },
  "meta": {
-  "minutes": "{{count}} min",
   "steps_one": "{{count}} etapa",
   "steps_other": "{{count}} etapas",
   "stepsAbout_one": "{{count}} etapa · cerca de {{minutes}} min",
@@ -37,8 +33,6 @@
  "list": {
   "tryAgain": "Tentar de novo",
   "loading": "Carregando lições…",
-  "completed": "{{done}} de {{total}} concluídas.",
-  "followStory": "Seguir a História",
   "empty": "Nenhuma lição instalada.",
   "groupDone": "{{done}} de {{total}} concluídas",
   "problems_one": "Não foi possível carregar um arquivo de lição",
@@ -47,16 +41,13 @@
   "reviewDue_one": "Está na hora de revisar um exercício de uma lição que você concluiu.",
   "reviewDue_other": "Está na hora de revisar {{count}} exercícios de lições que você concluiu.",
   "reviewNow": "Revisar agora",
-  "videos": "Vídeos",
-  "videosNote": "Assista à partida e depois jogue cada lance na lição."
+  "topics": "Temas"
  },
  "tile": {
   "completed": "Concluída",
-  "continue": "Continuar · etapa {{step}} de {{total}}",
-  "start": "Começar",
   "bestAfter": "Melhor depois de: {{lessons}}",
   "known": "Já sei",
-  "video": "Vídeo"
+  "step": "Passo {{step}} de {{total}}"
  },
  "view": {
   "allLessons": "Todas as lições",
@@ -78,9 +69,7 @@
   "step": "Etapa {{number}}",
   "stepTitled": "Etapa {{number}}: {{title}}",
   "stepNotReached": "Etapa {{number}} (você ainda não chegou aqui)",
-  "complete": "Concluída",
   "stepOf": "Etapa {{number}} de {{count}}",
-  "intro": "Introdução",
   "leave": "Sair da lição",
   "inThisLesson": "Nesta lição"
  },
@@ -152,13 +141,8 @@
  },
  "finished": {
   "closing": "Muito bem! Você concluiu {{title}}.",
-  "kicker": "Lição concluída",
   "title": "Muito bem!",
   "youFinished": "Você concluiu <strong>{{title}}</strong>.",
-  "xpEarned": "XP ganho",
-  "firstTry": "De primeira",
-  "dayStreak": "Dias seguidos",
-  "upNext": "A seguir",
   "next": "Próxima: {{title}}",
   "backToMap": "Voltar ao mapa",
   "backToPath": "Voltar à trilha",
@@ -166,11 +150,13 @@
   "backToGame": "Voltar à partida",
   "practise": "Praticar com problemas",
   "again": "Refazer a lição",
-  "reviewLater": "Os exercícios voltam para revisão em Treinar depois de um ou dois dias, e cada vez menos à medida que você os resolve.",
+  "reviewLater": "Em um ou dois dias os exercícios voltam, para você não esquecer.",
   "perfect": "Lição perfeita!",
   "xp": "XP",
-  "hints": "Dicas",
-  "time": "Tempo"
+  "noHints": "Sem dicas",
+  "hintsUsed_one": "{{count}} dica",
+  "hintsUsed_other": "{{count}} dicas",
+  "took": "{{help}}, em {{time}}"
  },
  "intro": {
   "kinds": {
@@ -221,7 +207,7 @@
   "promotion": "Isso entrega uma promoção de peão para {{opponent}}.",
   "material_one": "Alguns lances depois, você fica com um peão a menos.",
   "material_other": "Alguns lances depois, você fica com {{count}} pontos de material a menos.",
-  "missedMate": "O lance da lição ganha à força; este deixa a vitória escapar.",
+  "missedMate": "O lance certo ganha à força; este deixa a vitória escapar.",
   "worse": "Para o Stockfish, este lance é {{pawns}} peões pior que o da lição."
  },
  "placement": {

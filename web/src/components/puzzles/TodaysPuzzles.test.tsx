@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { forgetAccount } from '../../hooks/useHostedAccount';
 import { boardAfter, fakeServer, playMove, renderAt, START } from '../../test/harness';
 import type { LessonCatalog, Puzzle, PuzzleCatalog, TodaySet } from '../../types';
@@ -182,9 +182,9 @@ describe('on torre.sh', () => {
 test('the puzzles page starts with today’s set', async () => {
   serve().on('api/puzzles', () => catalog({ today: { done: 3, total: 8, set: 1 } }));
   renderAt('/puzzles');
-  const card = await screen.findByRole('link', { name: /Today’s puzzles\s*3 of 8 done\s*Continue/ });
-  expect(card).toHaveAttribute('href', '/puzzles/today');
-  expect(card.querySelectorAll('.today-bars .done')).toHaveLength(3);
+  const scene = within(await screen.findByRole('region', { name: 'Today’s puzzles' }));
+  expect(scene.getByRole('link', { name: 'Puzzle 4' })).toHaveAttribute('href', '/puzzles/today');
+  expect(scene.getByRole('img', { name: '3 of 8 done' }).querySelectorAll('.in')).toHaveLength(3);
 });
 
 describe('Home', () => {
@@ -199,17 +199,18 @@ describe('Home', () => {
     return renderAt('/');
   };
 
-  test('someone who solves puzzles meets today’s first, and the next lesson after them', async () => {
+  test('someone who solves puzzles meets today’s first', async () => {
     home({ rated: 12 });
     expect(await screen.findByRole('heading', { name: 'Today’s puzzles' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/puzzles/today');
-    expect(await screen.findByRole('link', { name: /The rook\s*Chapter 1.*Start/ })).toHaveAttribute('href', expect.stringContaining('the-rook'));
+    // They are the hero, so the island below keeps to your rating.
+    expect(screen.getByRole('link', { name: /^Puzzles\s*Rating 1489/ })).toHaveAttribute('href', '/puzzles');
   });
 
-  test('a newcomer meets the lesson first, and today’s puzzles after it', async () => {
+  test('a newcomer meets the lesson first, and today’s puzzles under their island', async () => {
     home({ rated: 2 });
     expect(await screen.findByRole('heading', { name: 'The rook' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Start the lesson' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Today’s puzzles.*8 puzzles picked for you.*Start/ })).toHaveAttribute('href', '/puzzles/today');
+    expect(screen.getByRole('link', { name: /^Puzzles\s*8 new puzzles today$/ })).toHaveAttribute('href', '/puzzles');
   });
 });

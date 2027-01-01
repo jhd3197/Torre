@@ -6,7 +6,7 @@ from functools import lru_cache
 import chess
 
 from torre import jsonio
-from torre.analysis import analyze, badges, review_cache, scoring
+from torre.analysis import analyze, badges, game_stats, review_cache, scoring
 from torre.analysis.game_moves import parse_game
 
 PAGE_SIZE = 5
@@ -20,9 +20,10 @@ def _day(game):
 
 
 @lru_cache(maxsize=2)
-def _index(folder, days, contextual, games_stamp, analysis_stamp):
-    """Same exclusive grade and player moves as insights, with the newest games first."""
-    games = jsonio.read_jsonl(folder / 'games.jsonl')
+def _index(folder, days, contextual, *stamps):
+    """Same exclusive grade and player moves as insights, with the newest games first. Games against bots count too."""
+    games = [*jsonio.read_jsonl(folder / 'games.jsonl'),
+             *map(game_stats.normalize_game, reversed(jsonio.read_records(folder / 'played.jsonl')))]
     rows = analyze.latest(folder / 'analysis.jsonl')
     ordered = sorted((g for g in games if isinstance(g, dict) and g.get('id') in rows),
                      key=_day, reverse=True)
@@ -168,8 +169,8 @@ def _example(game, record, ply, san, grade, contextual=True):
 
 
 def page(folder, grade, days, contextual, offset):
-    index = _index(folder, days, contextual, jsonio.stamp(folder / 'games.jsonl'),
-                   jsonio.stamp(folder / 'analysis.jsonl'))
+    index = _index(folder, days, contextual,
+                   *(jsonio.stamp(folder / name) for name in ('games.jsonl', 'played.jsonl', 'analysis.jsonl')))
     matches = index.get(grade, [])
     return {'counts': {key: len(rows) for key, rows in index.items()}, 'total': len(matches),
             'offset': offset, 'limit': PAGE_SIZE,

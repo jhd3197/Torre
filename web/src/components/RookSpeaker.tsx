@@ -6,6 +6,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mascot, type MascotPose } from './Reward';
+import { Glyph } from './Glyph';
 import { useNarration } from '../hooks/useNarration';
 import { createSetting } from '../lib/settings';
 
@@ -74,7 +75,6 @@ export function RookSpeaker({ lines, pose = 'wave', autoKey, rate, size = 120, c
         {figure ?? <Mascot pose={shownPose} size={size} />}
       </button>
       <div className="rook-speaker-bubble">
-        <span className="rook-speaker-name">Rooky</span>
         <p aria-live="polite">
           {lines.map((line, i) => (
             <span key={`${i}:${line}`} className={talking && part! >= 0 ? (i === part ? 'now' : i < part! ? 'said' : 'later') : undefined}>{line} </span>
@@ -83,10 +83,8 @@ export function RookSpeaker({ lines, pose = 'wave', autoKey, rate, size = 120, c
         <div className="rook-speaker-actions">
           <button type="button" className={`text-button icon-text rook-speaker-listen${blocked ? ' is-waiting' : ''}`} aria-pressed={speaking}
             onClick={() => (speaking ? stop() : play())}>
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              {speaking ? <rect x="3" y="3" width="10" height="10" rx="2" /> : <path d="M4 2.7a.8.8 0 0 1 1.2-.7l9 5.3a.8.8 0 0 1 0 1.4l-9 5.3a.8.8 0 0 1-1.2-.7z" />}
-            </svg>
-            {t(speaking ? 'speaker.stop' : blocked ? 'speaker.tap' : 'speaker.listen')}
+            <Glyph name={speaking ? 'stop' : 'play'} size={16} />
+            <span>{t(speaking ? 'speaker.stop' : blocked ? 'speaker.tap' : 'speaker.listen')}</span>
           </button>
           {children}
         </div>

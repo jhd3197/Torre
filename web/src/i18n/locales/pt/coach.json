@@ -1,7 +1,4 @@
 {
- "resumeFrom": "Continuar do passo {{step}}",
- "resumeLesson": "Continuar {{title}} · passo {{step}} de {{total}}",
- "inProgress": "Todas as lições em andamento",
  "strengths": "O que está funcionando",
  "focus": "Onde focar",
  "drill": {
@@ -10,13 +7,12 @@
   "openings": "Revisar aberturas",
   "play": "Jogar uma partida"
  },
- "stale": "Há atividade nova. Seu plano salvo fica aqui até você atualizar.",
- "empty": "Importe e analise algumas partidas e depois peça um plano ao seu treinador.",
- "thinking": "Seu treinador está lendo suas partidas…",
- "error": "O treinador não conseguiu responder: {{error}}",
+ "stale": "Você jogou desde então.",
+ "thinking": "O Rooky está lendo suas partidas",
+ "error": "O Rooky não conseguiu escrever: {{error}}",
  "model": "Modelo: {{model}}.",
- "regenerate": "Atualizar plano",
- "ask": "Perguntar ao treinador",
+ "regenerate": "Escrever outro",
+ "ask": "Escrever meu relatório",
  "setup": {
   "off": "O treinador com IA está desativado neste Torre. As lições, os problemas e a análise de partidas funcionam sem ele.",
   "prompture_missing": "O treinador com IA lê suas partidas e monta um plano de treino para você. Ele precisa do Prompture, uma pequena biblioteca Python que se instala uma única vez.",
@@ -37,38 +33,18 @@
   "thinking": "Seu treinador está repassando a partida…",
   "lesson": "O que levar daqui:"
  },
- "saved": "Seu plano salvo está em dia. Não é preciso consultar a IA de novo.",
- "savedAt": "Salvo em {{date}}",
- "onDemand": "Os conselhos são gerados quando você pede.",
- "loading": "Carregando seu plano salvo…",
- "loadFailed": "Não foi possível carregar seu plano.",
+ "saved": "Nada de novo desde então.",
+ "savedAt": "Escrito em {{date}}.",
+ "loadFailed": "O relatório do Rooky não carregou.",
  "retry": "Tentar de novo",
  "hub": {
-  "journal": "Progresso",
   "myProgress": "Meu progresso",
-  "seeStats": "Ver estatísticas das partidas",
-  "offline": "O treinador de IA está indisponível no momento.",
-  "label": "Treinador",
-  "navigation": "Seções do treinador",
-  "plan": "Seu plano",
-  "progress": "Estatísticas",
-  "learn": "Centros de estudo",
-  "planIntro": "Um pequeno plano feito a partir das suas partidas. Treine aqui e veja seu jogo crescer.",
-  "progressIntro": "Como o seu jogo está mudando, partida a partida.",
-  "learnIntro": "Escolha onde aprender, treinar ou rever as suas próprias partidas.",
-  "open": "Explorar",
-  "level": "Nível {{level}}",
-  "levelLabel": "Nível {{level}}: {{xp}} de {{goal}} XP para o próximo nível",
-  "xpLevel": "{{xp}}/{{goal}} XP",
-  "coverage": "{{analyzed}} de {{total}} partidas analisadas",
-  "coverageMoves": "{{analyzed}} de {{total}} partidas analisadas · {{moves}} dos seus lances verificados pelo Stockfish"
+  "offline": "O Rooky não pode escrever relatórios agora.",
+  "label": "Treinador"
  },
  "tasks": {
-  "title": "Plano de treino",
-  "complete": "{{count}} de {{total}} concluídas",
-  "progress": "Feito: {{count}} / {{goal}}",
-  "done": "Concluída",
-  "again": "Treinar de novo",
+  "progress": "{{count}} de {{goal}} feitos",
+  "again": "Mais uma vez",
   "kind": {
    "puzzles": "Afie sua tática",
    "lessons": "Aprenda uma ideia útil",
@@ -76,71 +52,100 @@
    "play": "Coloque em prática"
   },
   "goal": {
-   "puzzles": "Resolva {{count}} problemas sem dicas nem erros.",
-   "lessons": "Complete {{count}} lição.",
-   "openings": "Acerte {{count}} cartões do seu repertório.",
-   "play": "Termine {{count}} partida em Jogar."
-  }
- },
- "centers": {
-  "lessons": {
-   "title": "Lições",
-   "body": "Ideias guiadas, exemplos e posições para resolver."
-  },
-  "puzzles": {
-   "title": "Problemas",
-   "body": "Treine uma tática específica ou um conjunto variado."
-  },
-  "train": {
-   "title": "Seus erros",
-   "body": "Volte a posições das suas próprias partidas."
-  },
-  "openings": {
-   "title": "Aberturas",
-   "body": "Monte e memorize o seu próprio repertório."
-  },
-  "endgames": {
-   "title": "Finais",
-   "body": "Treine como vencer as posições que importam."
-  },
-  "story": {
-   "title": "História",
-   "body": "Siga o caminho guiado pelo xadrez."
+   "puzzles": "Resolva {{count}} problemas sem dicas.",
+   "openings": "Responda {{count}} cartões de abertura.",
+   "lessons_one": "Termine {{count}} lição.",
+   "lessons_other": "Termine {{count}} lições.",
+   "play_one": "Jogue {{count}} partida até o fim.",
+   "play_other": "Jogue {{count}} partidas até o fim."
   }
  },
  "notes": {
-  "title": "O Rooky reparou"
+  "title": "O relatório do Rooky"
  },
  "menu": {
   "local": "{{model}} · neste computador",
   "change": "Trocar o modelo do treinador",
   "settings": "Configurações de IA"
  },
- "stats": {
-  "rangeLabel": "Mostrar",
-  "range": {
-   "month": "Últimos 30 dias",
-   "half": "6 meses",
-   "all": "Desde o início"
+ "fix": {
+  "often": "{{count}} das suas últimas {{total}} partidas",
+  "count": "{{count}} de {{total}} partidas",
+  "choose": "Treinar isto: {{skill}}",
+  "choices": "Outra coisa para treinar",
+  "loading": "O Rooky está olhando suas partidas.",
+  "failed": "O Rooky não conseguiu abrir suas partidas.",
+  "retry": "Tentar de novo",
+  "moment": "Lance {{move}} contra {{opponent}}",
+  "momentNoName": "Lance {{move}}",
+  "somebody": "Alguém",
+  "previous": "O momento anterior",
+  "next": "O próximo momento",
+  "again": "Ver de novo",
+  "play": "Jogar uma partida",
+  "import": "Trazer partidas",
+  "unread_one": "O Rooky ainda não viu sua partida.",
+  "unread_other": "O Rooky ainda não viu suas {{count}} partidas."
+ },
+ "line": {
+  "label": "Suas últimas {{count}} partidas, da mais antiga à mais nova",
+  "clean": "{{name}}, {{when}}: sem deslize",
+  "slip": "{{name}}, {{when}}: lance {{move}}",
+  "before": "Antes: {{slips}} de {{count}} partidas",
+  "lately": "Agora: {{slips}} de {{count}} partidas",
+  "few_one": "Com mais uma partida dá para ver se melhora.",
+  "few_other": "Com mais {{count}} partidas dá para ver se melhora."
+ },
+ "steps": {
+  "label": "O caminho para corrigir",
+  "slips": {
+   "title": "Seus deslizes",
+   "left": "{{count}} para corrigir",
+   "done": "Todos corrigidos",
+   "action_one": "Corrigir 1 deslize",
+   "action_other": "Corrigir {{count}} deslizes",
+   "first": "Corrigir os primeiros {{number}}"
   },
-  "inRange": "Partidas analisadas neste período",
-  "rangeEmpty": "Nenhuma partida analisada neste período.",
-  "read": {
-   "title": "O que o Rooky vê nos seus números",
-   "phase": "Sua fase mais fraca: {{phase}}",
-   "phaseText": "{{accuracy}}% de precisão ali, contra {{bestAccuracy}}% na sua melhor fase ({{best}}).",
-   "peakText": "{{rate}}% dos seus lances ali são imprecisões ou coisa pior."
+  "practice": {
+   "title": "Prática",
+   "minutes": "{{count}} min",
+   "going": "Etapa {{step}} de {{steps}}",
+   "done": "Feito por hoje",
+   "puzzles": "Problemas",
+   "action": "Praticar {{count}} minutos",
+   "continue": "Continuar praticando",
+   "solve": "Resolver problemas"
   },
-  "peak": "Pico: lances {{bucket}}",
-  "heatNote": "% dos seus lances que foram imprecisões ou coisa pior, por número do lance",
-  "strengthNote": "% dos pontos, pelo rating do adversário em relação ao seu",
-  "timeBlunders": "erros graves",
-  "timeErrors": "outros erros",
-  "colors": "Por cor",
-  "colorGames_one": "{{color}} · {{count}} partida",
-  "colorGames_other": "{{color}} · {{count}} partidas",
-  "colorNote": "ACPL {{acpl}} · {{blunders}} erros graves por partida",
-  "opponentsAll": "Mostrar todos ({{count}})",
-  "opponentsTop": "Mostrar os {{count}} primeiros"
+  "watched": {
+   "title": "Uma partida com o Rooky",
+   "todo": "Ele avisa a tempo",
+   "done": "Jogada",
+   "action": "Jogar com o Rooky"
+  },
+  "alone": {
+   "title": "Sem ajuda",
+   "clean": "{{clean}} de {{count}} partidas sem deslize",
+   "action": "Jogar contra {{name}}",
+   "any": "Jogar contra um bot"
+  }
+ },
+ "about": "O Rooky lê suas últimas partidas e escreve o que deu certo e o que treinar.",
+ "skills": {
+  "title": "Suas habilidades",
+  "loading": "Carregando suas habilidades.",
+  "failed": "Suas habilidades não carregaram.",
+  "never": "Você ainda não jogou",
+  "few": "Rooky precisa de mais algumas partidas",
+  "appear": "Depois de uma ou duas partidas, suas habilidades ficam nestes degraus.",
+  "better": "Está melhorando.",
+  "worse": "Caiu nos últimos dias.",
+  "fixed": "Você corrigiu isso em {{date}}.",
+  "work": "Trabalhar nisso",
+  "levels": {
+   "weak": "A melhorar",
+   "fair": "No caminho",
+   "good": "Bom",
+   "strong": "Forte"
+  }
  }
 }

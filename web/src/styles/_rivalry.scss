@@ -61,47 +61,6 @@
   }
 }
 
-.result-mate {
-  margin: 0 0 4px;
-  width: min(176px, 76%);
-  .insight-board {
-    border-radius: 9px;
-    box-shadow: 0 3px 0 rgba($black, 0.12);
-  }
-  .insight-board > span[data-highlight] {
-    background: $red-400;
-    box-shadow: inset 0 0 0 2px $red-600;
-  }
-  figcaption {
-    margin-top: 8px;
-    color: $moss-800;
-    font: 800 #{$fs-sm} $font-sans;
-  }
-}
-
-// The extra rows of the report must remain reachable on short screens.
-#result-dialog[open] {
-  overflow-y: auto;
-  max-height: 92dvh;
-  overscroll-behavior: contain;
-  .rival-unlocked {
-    color: $moss-800;
-    font-weight: 800;
-    margin: 4px 0 10px;
-  }
-  .bot-report {
-    box-sizing: border-box;
-    width: 100%;
-    overflow-x: auto;
-  }
-  .turning-open {
-    width: 100%;
-    min-height: 44px;
-    margin: 4px 0 12px;
-    white-space: normal;
-  }
-}
-
 .turning-point {
   display: grid;
   gap: 18px;
@@ -181,24 +140,8 @@
 }
 
 @include motion-ok {
-  .rival-unlocked, .result-card .rivalry-form li:last-child {
-    animation: rival-pop 380ms 180ms both;
-  }
   .opponent-line, .bot-speech {
     animation: rival-answer 180ms ease-out both;
-  }
-  .result-card[data-outcome="win"]::before {
-    content: "";
-    position: absolute;
-    top: 90px;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    pointer-events: none;
-    border-radius: 50%;
-    box-shadow: -82px -28px $brand-gold, 90px 12px $moss-400, 66px -52px $brand-gold,
-      -64px 48px $moss-400, 54px 56px $brand-gold, -34px -60px $moss-400;
-    animation: rival-sparks 800ms 180ms ease-out both;
   }
 }
 
@@ -211,8 +154,16 @@
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes rival-sparks {
-  from { opacity: 0; transform: scale(.65) rotate(-15deg); }
-  40% { opacity: 1; }
-  to { opacity: 0; transform: scale(1.45) rotate(12deg); }
+// Under the choice of the match's style: what it does, and why the others are still closed.
+.bot-option-note {
+  margin: 0;
+  color: $lobby-muted;
+  font-size: $fs-md;
+  font-weight: 650;
+  line-height: 1.4;
+  a.text-button {
+    color: $forest;
+    font-size: inherit;
+    font-weight: 850;
+  }
 }

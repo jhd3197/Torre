@@ -1,0 +1,283 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+// Your skills on My progress (components/progress/SkillStairs): four steps from sand to forest, with a clay figure for
+// each skill on the step it has reached. A narrower window shows the same steps as a hill, the strongest on top.
+$display: var(--studio-display, #{$font-sans});
+
+.skills {
+  margin-block: 44px 52px;
+  color: $pine-deep;
+
+  h2 {
+    margin: 0 0 14px;
+    font: 600 #{$fs-5xl}/1.15 $display;
+  }
+}
+.skills-say {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 164px;
+
+  .mascot,
+  > img {
+    flex: none;
+  }
+  h3 {
+    margin: 0;
+    font: 600 #{$fs-3xl}/1.2 $display;
+  }
+  p {
+    max-width: 400px;
+    margin: 4px 0 14px;
+    font-size: $fs-lg;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .button {
+    min-height: 48px;
+    padding-inline: 22px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+}
+.skills-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── The steps ── */
+.stairs,
+.stair ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stair {
+  --front: #{$wheat-100};
+  --top: #{$table-cream};
+  position: relative;
+  color: $pine-deep;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(var(--top) 14px, var(--front) 14px);
+  }
+  &.is-fair {
+    --front: #{$moss-200};
+    --top: #{$sage-50};
+  }
+  &.is-good {
+    --front: #{$sage-shade};
+    --top: #{$sage-light};
+  }
+  &.is-strong {
+    --front: #{$pine};
+    --top: #{$pine-leaf};
+    color: $ivory;
+  }
+  ul {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  ul li {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+}
+.stair-name {
+  position: relative;
+  font: 600 #{$fs-2xl}/1.2 $display;
+}
+.skill {
+  --figure: 96px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  img {
+    width: var(--figure);
+    max-width: 100%;
+    height: var(--figure);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  span {
+    padding: 3px 8px 4px;
+    border-radius: 9px;
+    font-size: $fs-sm;
+    font-weight: 800;
+    line-height: 1.2;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  &[aria-pressed="true"] span {
+    background: $ivory;
+    box-shadow: 0 2px 0 rgba($pine-deep, 0.24);
+    color: $pine-deep;
+  }
+  &.is-fixed::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 16px;
+    background: $gold-300;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  @include focus-ring;
+  @include motion-ok {
+    img {
+      transition: transform 0.18s ease;
+    }
+    &:hover img {
+      transform: translateY(-5px);
+    }
+    &[aria-pressed="true"] img {
+      transform: translateY(-3px) scale(1.08);
+    }
+  }
+}
+
+@include up(xl) {
+  .stairs {
+    display: flex;
+    align-items: flex-end;
+  }
+  .stair {
+    --rise: 88px;
+    display: flex;
+    flex: var(--many) 1 0;
+    flex-direction: column;
+    min-width: 0;
+    height: calc(var(--rise) + 86px);
+
+    &::before {
+      top: 86px;
+      border-radius: 0;
+    }
+    &:first-child::before {
+      border-radius: 14px 0 0 14px;
+    }
+    &:last-child::before {
+      border-radius: 14px 14px 14px 0;
+    }
+    &.is-fair {
+      --rise: 130px;
+    }
+    &.is-good {
+      --rise: 172px;
+    }
+    &.is-strong {
+      --rise: 214px;
+    }
+    ul {
+      gap: 4px;
+      padding-inline: 6px;
+    }
+    ul li {
+      flex: 0 1 132px;
+    }
+  }
+  .stair-name {
+    margin-top: auto;
+    padding: 0 18px 14px;
+  }
+  // Low steps leave the sky above them free: the words go there.
+  .skills.is-open {
+    .skills-say {
+      max-width: var(--sky);
+      margin-bottom: -112px;
+    }
+  }
+}
+@include down(xl) {
+  .stairs {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 18px;
+  }
+  .stair {
+    --in: 0px;
+    min-height: 54px;
+    margin: -14px var(--in) 0;
+    padding: 24px 12px 26px;
+
+    &.is-fair {
+      --in: 14px;
+    }
+    &.is-good {
+      --in: 28px;
+    }
+    &.is-strong {
+      --in: 42px;
+      margin-top: 0;
+    }
+    ul {
+      flex-wrap: wrap;
+      gap: 10px 6px;
+      margin-top: 8px;
+    }
+    // Three beside each other on a phone, fewer when a name needs the room.
+    ul li {
+      flex: 1 1 calc((100% - 12px) / 3);
+      min-width: min-content;
+      max-width: 150px;
+    }
+  }
+  .stair-name {
+    display: block;
+    text-align: center;
+  }
+  .skill {
+    --figure: 76px;
+  }
+}
+@include down(xl) {
+  @include up(sm) {
+    .stair ul li {
+      flex-basis: 110px;
+    }
+  }
+}
+@include down(lg) {
+  .skills {
+    margin-block: 32px 36px;
+
+    h2 {
+      font-size: $fs-4xl;
+    }
+  }
+}
+@include down(sm) {
+  .skill {
+    --figure: 64px;
+  }
+  .skills-say {
+    align-items: flex-start;
+    gap: 12px;
+
+    .mascot,
+    > img {
+      width: 92px;
+      height: auto;
+    }
+    .button {
+      width: 100%;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
- "title": "“Tal regala su dama”",
- "summary": "“Varna, 1962: Tal deja que su dama sea atrapada y gana con las piezas que recibe a cambio.”",
+ "title": "Tal regala su dama",
+ "summary": "Varna, 1962: Tal deja que atrapen su dama y gana con las piezas que recibe a cambio.",
  "unit": "Mikhail Tal",
  "steps": [
   {
@@ -15,19 +15,19 @@
    "text": "“El blanco obtiene peones doblados temprano pero un centro grande. Luego Tal saca su dama a a4, donde puede ser atrapada. No le importa: está contando piezas y líneas abiertas, no puntos.”",
    "notes": [
     {
-     "text": "“8.bxc3: El blanco tiene peones doblados en el archivo c, pero la masa de peones en el centro es fuerte.”"
+     "text": "8.bxc3: las blancas tienen peones doblados en la columna c, pero su masa de peones en el centro es fuerte."
     },
     {
-     "text": "“15.Qa4+: La dama sale con jaque. En a4 está cerca de problemas.”"
+     "text": "15.Qa4+: la dama sale con jaque. En a4 está cerca de meterse en problemas."
     },
     {
-     "text": "“17.Nc4: El caballo se dirige a d6. Tal ignora que su alfil en h4 puede ser tomado.”"
+     "text": "17.Nc4: el caballo se dirige a d6. Tal ignora que pueden tomar su alfil de h4."
     },
     {
-     "text": "“18...b5: Hecht atrapa a la dama. No le queda ningún casillero seguro.”"
+     "text": "18...b5: Hecht atrapa la dama. No le queda ninguna casilla segura."
     },
     {
-     "text": "“19...bxa4: La dama se ha ido. Tal tiene un caballo y un peón monstruoso en f6 a cambio.”"
+     "text": "19...bxa4: la dama se ha ido. A cambio, Tal tiene un caballo y un peón monstruoso en f6."
     },
     {
      "text": "21.Bf5: el alfil ataca a la dama de las negras en e6. Hecht toma primero al alfil de h4."
@@ -36,7 +36,7 @@
      "text": "26.Bxa6: el humo se disipa. El material está más o menos igualado, pero las piezas de Tal son las más activas."
     },
     {
-     "text": "49.Rg5, después de un largo final, la actividad extra de Tal demuestra su valía. Las negras renunciaron."
+     "text": "49.Rg5: tras un largo final, decide la actividad de las piezas de Tal. Las negras abandonaron."
     }
    ],
    "narration": "Tal lleva su dama al borde del tablero, donde puede quedar atrapada. Él lo sabe. Encuentra sus movimientos.",

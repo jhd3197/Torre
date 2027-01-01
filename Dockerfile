@@ -17,7 +17,7 @@ COPY torre/ torre/
 RUN apt-get update && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/*
 ADD --checksum=sha256:fc49eea1e09ac7be3b132389a0475d99926c63441d67ec31da05818e5457cbe1 \
-    https://github.com/jhd3197/Torre/releases/download/art-2026-12-25/art-built.zip /tmp/art-built.zip
+    https://github.com/jhd3197/Torre/releases/download/art-2027-01-01/art-built.zip /tmp/art-built.zip
 RUN unzip -q /tmp/art-built.zip -d web/public \
     && test -f web/public/art/logo/app-icon-64.png \
     && npm --prefix web run build

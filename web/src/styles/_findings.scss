@@ -1,0 +1,746 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "mixins" as *;
+
+// Insights (InsightsPage, components/insights): a mountain range, a line of faces, a podium, a panel in two colours
+// and a row of grades. Every part has its own shape.
+$display: var(--studio-display, #{$font-sans});
+$meadow: map.get($places, "basics");
+
+.findings {
+  display: grid;
+  gap: 52px;
+  color: $pine-deep;
+  h2 {
+    margin: 0;
+    font: 600 #{$fs-5xl}/1.15 $display;
+    text-wrap: balance;
+  }
+  .button {
+    min-height: 48px;
+    padding-inline: 22px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+  > [data-analysis-runner]:empty {
+    display: none;
+  }
+}
+
+/* ── Where games are lost: mountains along the game ── */
+.mountains {
+  position: relative;
+  border-radius: 24px;
+  background: $ranking-sky;
+  &.is-waiting {
+    height: 494px;
+  }
+}
+.mountains-words {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: 38px;
+  max-width: min(400px, 33%);
+  h2 {
+    font-size: $fs-6xl;
+  }
+  p {
+    margin: 8px 0 18px;
+    font-size: $fs-lg;
+    font-weight: 650;
+  }
+  .start-button {
+    --u: 0.86px;
+    font-size: $fs-2xl;
+  }
+}
+.mountains.is-left .mountains-words {
+  right: 38px;
+  left: auto;
+}
+.mountains-scene {
+  position: relative;
+  height: 430px;
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+.mountains-cloud {
+  position: absolute;
+  top: 42px;
+  right: 74px;
+}
+.mountains.is-left .mountains-cloud {
+  right: auto;
+  left: 42%;
+}
+.mountain {
+  fill: map.get($meadow, "far");
+  cursor: pointer;
+  @include motion-ok {
+    transition: fill 0.25s ease;
+  }
+  &:hover {
+    fill: $moss-400;
+  }
+  &.is-chosen {
+    fill: $pine;
+  }
+}
+.mountain-snow {
+  fill: $white;
+  pointer-events: none;
+}
+.mountains-rook {
+  position: absolute;
+  z-index: 1;
+  margin-bottom: -10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  .mascot {
+    display: block;
+  }
+}
+// A face on a short pole, planted where it happened.
+.mountain-moment {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  padding-bottom: 14px;
+  transform: translateX(-50%);
+  @include focus-ring;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 16px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: $white;
+  }
+  .face {
+    box-shadow: 0 0 0 4px $white;
+    @include motion-ok {
+      transition: transform 0.18s ease;
+    }
+  }
+  &:hover .face {
+    transform: scale(1.18);
+  }
+}
+.mountains-road {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+  background: map.get($meadow, "far");
+  button {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    min-height: 66px;
+    padding: 5px 8px 10px;
+    border: 0;
+    background: transparent;
+    color: $pine-deep;
+    font: 750 #{$fs-xl} $font-sans;
+    cursor: pointer;
+    @include focus-ring;
+    outline-offset: -6px;
+    strong {
+      font: 600 #{$fs-3xl}/42px $display;
+    }
+    &:hover {
+      background: $moss-400;
+    }
+    &[aria-pressed="true"] {
+      background: $pine;
+      color: $white;
+      // Its bigger number stands on the same line as the others.
+      padding-top: 0;
+      strong {
+        font-size: $fs-6xl;
+      }
+    }
+  }
+}
+
+.findings-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 64px;
+}
+
+/* ── The accuracy: a line of faces ── */
+.accuracy {
+  > p {
+    margin: 6px 0 0;
+    font-size: $fs-lg;
+  }
+}
+.accuracy-chart {
+  position: relative;
+  height: 250px;
+  margin: 34px 0 30px;
+}
+.accuracy-line {
+  position: absolute;
+  inset-inline: 0;
+  border-bottom: 2px solid $sand-100;
+  color: $sage-700;
+  font-size: $fs-sm;
+  font-weight: 700;
+}
+.accuracy-games {
+  position: absolute;
+  inset: 0 0 0 44px;
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  polyline {
+    fill: none;
+    stroke: $moss-400;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: absolute;
+    transform: translate(-50%, 50%);
+  }
+  a {
+    display: block;
+    border-radius: 50%;
+    @include focus-ring;
+  }
+  .face {
+    box-shadow: 0 0 0 4px var(--ring);
+    @include motion-ok {
+      transition: transform 0.18s ease;
+    }
+  }
+  a:hover .face {
+    transform: scale(1.18);
+  }
+}
+.accuracy [data-result="win"] {
+  --ring: #{$pine};
+}
+.accuracy [data-result="loss"] {
+  --ring: #{$red-600};
+}
+.accuracy [data-result="draw"] {
+  --ring: #{$sand-400};
+}
+.accuracy-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.accuracy-key {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  font-size: $fs-md;
+  font-weight: 700;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 4px solid var(--ring);
+      border-radius: 50%;
+    }
+  }
+}
+
+/* ── The mistakes that cost most: a podium ── */
+.kinds {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  text-align: center;
+  ol {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-self: end;
+    width: 100%;
+    margin: 18px 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+  // The steps stand on one line, however many lines a name takes.
+  li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    justify-items: center;
+  }
+  img {
+    position: relative;
+    z-index: 1;
+    width: 84px;
+    height: 84px;
+    margin-bottom: -10px;
+    object-fit: contain;
+  }
+  li:first-child img {
+    width: 116px;
+    height: 116px;
+  }
+}
+.kinds-place {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 100%;
+}
+.kinds-step {
+  width: 100%;
+  height: calc(var(--step) * 1.3px);
+  border-radius: 10px 10px 0 0;
+  background: $wheat-200;
+  li:first-child & {
+    background: $gold-300;
+  }
+}
+.kinds-name {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 4px 0;
+  border-top: 5px solid $pine;
+  font-size: $fs-md;
+  line-height: 1.3;
+  strong {
+    font-weight: 800;
+  }
+  small {
+    font-size: $fs-md;
+  }
+}
+
+/* ── Results by colour: a white side and a black side ── */
+.starts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 24px;
+  scroll-margin-top: 20px;
+}
+.side {
+  --won: #{$pine};
+  --lost: #{$red-600};
+  --drawn: #{$sand-400};
+  --pick: #{$wheat-100};
+  display: grid;
+  grid-template: "head head" auto "shown list" 1fr / 232px minmax(0, 1fr);
+  gap: 22px 28px;
+  padding: 32px 34px 34px;
+  background: $white;
+  &.is-black {
+    --won: #{$moss-300};
+    --lost: #{$peach-400};
+    --drawn: #{$sand-300};
+    --pick: #{$pine};
+    background: $pine-deep;
+    color: $white;
+  }
+  h2 {
+    grid-area: head;
+    font-size: $fs-4xl;
+  }
+  &.is-empty {
+    display: grid;
+    grid-template: none;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: 340px;
+    text-align: center;
+    img {
+      object-fit: contain;
+    }
+    p {
+      margin: 0;
+      font-size: $fs-xl;
+      font-weight: 700;
+    }
+  }
+}
+.side-shown {
+  grid-area: shown;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  .insight-board {
+    width: 100%;
+    border-radius: 8px;
+  }
+  strong {
+    font-size: $fs-xl;
+    line-height: 1.25;
+  }
+}
+.side-starts {
+  grid-area: list;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  &,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    margin: 0 0 4px;
+    padding-inline: 10px;
+    font-size: $fs-xl;
+    strong {
+      font-weight: 800;
+    }
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 40px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: 600 #{$fs-md} $font-sans;
+    text-align: left;
+    cursor: pointer;
+    @include focus-ring;
+    &:hover,
+    &[aria-pressed="true"] {
+      background: var(--pick);
+    }
+    span:first-child {
+      min-width: 0;
+    }
+  }
+}
+// One stone for a game: full when it was won, a ring when it was lost.
+.stones {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  i {
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--won);
+    border-radius: 50%;
+    background: var(--won);
+  }
+  [data-result="loss"] {
+    border-color: var(--lost);
+    background: transparent;
+  }
+  [data-result="draw"] {
+    border-color: var(--drawn);
+    background: var(--drawn);
+  }
+  &.is-bar {
+    gap: 2px;
+    width: 104px;
+    i {
+      flex: 1 1 0;
+      width: auto;
+      border-radius: 4px;
+    }
+    [data-result="loss"] {
+      background: var(--lost);
+    }
+  }
+}
+
+/* ── Your moves by grade ── */
+.your-moves {
+  ol {
+    display: grid;
+    grid-auto-columns: minmax(min-content, 1fr);
+    grid-auto-flow: column;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 4px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: inherit;
+    font: 700 #{$fs-md} $font-sans;
+    cursor: pointer;
+    @include focus-ring;
+    img {
+      @include motion-ok {
+        transition: transform 0.18s ease;
+      }
+    }
+    strong {
+      margin-top: 4px;
+      font: 600 #{$fs-3xl} $display;
+    }
+    &:hover {
+      background: $wheat-100;
+      img {
+        transform: translateY(-4px) scale(1.08);
+      }
+    }
+  }
+}
+
+/* ── Before there is a pattern ── */
+.too-early,
+.findings-note {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 0 12px;
+  text-align: center;
+  h2 {
+    font-size: $fs-6xl;
+  }
+  p {
+    margin: 0;
+    max-width: 40ch;
+    font-size: $fs-xl;
+    text-wrap: balance;
+  }
+}
+.too-early-seats {
+  display: flex;
+  gap: 14px;
+  margin: 18px 0 20px;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    &:empty {
+      border: 3px dashed $sand-400;
+    }
+  }
+}
+.too-early-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  .button {
+    min-height: 54px;
+    padding-inline: 28px;
+    font-size: $fs-xl;
+  }
+}
+
+@include down(xxl) {
+  .side {
+    grid-template-columns: 196px minmax(0, 1fr);
+    column-gap: 20px;
+    padding-inline: 26px;
+    h2 {
+      font-size: $fs-3xl;
+    }
+  }
+}
+@include down(xl) {
+  .findings-pair {
+    gap: 40px;
+  }
+  .side {
+    grid-template-columns: 180px minmax(0, 1fr);
+    padding-inline: 24px;
+  }
+  // Too narrow for words beside the summit: they stand above the mountains.
+  .mountains-words,
+  .mountains.is-left .mountains-words {
+    position: static;
+    max-width: none;
+    padding: 24px 28px 4px;
+  }
+  .mountains-scene {
+    height: 360px;
+  }
+  .mountains-cloud {
+    top: 104px;
+  }
+}
+@include down(lg) {
+  .findings-pair,
+  .starts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kinds {
+    width: min(100%, 460px);
+    margin-inline: auto;
+  }
+}
+@include down(md) {
+  .findings {
+    gap: 40px;
+    h2 {
+      font-size: $fs-3xl;
+    }
+  }
+  .mountains {
+    display: grid;
+    margin-inline: calc(var(--page-gutter, 16px) * -1);
+    border-radius: 0;
+    .mountains-road {
+      border-radius: 0;
+    }
+    .mountains-cloud {
+      display: none;
+    }
+    &.is-waiting {
+      height: 440px;
+    }
+  }
+  .mountains-words,
+  .mountains.is-left .mountains-words {
+    display: contents;
+    h2 {
+      margin: 18px var(--page-gutter, 16px) 0;
+      font-size: $fs-4xl;
+    }
+    p {
+      margin: 2px var(--page-gutter, 16px) 0;
+      font-size: $fs-base;
+    }
+    .start-button {
+      order: 3;
+      font-size: $fs-xl;
+      margin: 14px var(--page-gutter, 16px) 20px;
+    }
+  }
+  // Rooky stands on the summit, below the words.
+  .mountains-scene {
+    order: 1;
+    height: 230px;
+    margin-top: 28px;
+  }
+  .mountains-road {
+    order: 2;
+    button {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      min-height: 66px;
+      padding: 4px 4px 8px;
+      font-size: $fs-base;
+      &[aria-pressed="true"] strong,
+      strong {
+        font-size: $fs-3xl;
+      }
+    }
+  }
+  .accuracy-chart {
+    height: 210px;
+    margin-block: 26px;
+  }
+  .accuracy-games {
+    inset-inline: 34px 4px;
+  }
+  .accuracy-foot .button,
+  .kinds > .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .starts {
+    margin-inline: calc(var(--page-gutter, 16px) * -1);
+    border-radius: 0;
+  }
+  .side {
+    grid-template: "head" auto "shown" auto "list" auto / minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px var(--page-gutter, 16px) 26px;
+    h2 {
+      font-size: $fs-3xl;
+    }
+  }
+  .side-shown {
+    grid-template-columns: 148px minmax(0, 1fr);
+    justify-items: start;
+    align-content: center;
+    gap: 4px 16px;
+    text-align: left;
+    .insight-board {
+      grid-row: 1 / 3;
+    }
+    strong {
+      align-self: end;
+    }
+    .button {
+      align-self: start;
+    }
+  }
+  .side-starts button {
+    min-height: 44px;
+  }
+  .your-moves ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .too-early .mascot {
+    width: 150px;
+    height: 150px;
+  }
+  .too-early-seats {
+    gap: 8px;
+    li {
+      width: 54px;
+      height: 54px;
+    }
+    .face {
+      scale: 0.84;
+    }
+  }
+}

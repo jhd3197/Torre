@@ -146,6 +146,7 @@ class GameMovesTests(unittest.TestCase):
         self.assertEqual((rec["user_result"], rec["opponent"], rec["opp_rating"]), (1, "kwame", 380))
         moves = gs.game_moves(rec, {"evals": [[20, None], [40, None], [30, None]]})
         self.assertEqual([m["ply"] for m in moves], [2])
+        self.assertEqual(gs.normalize_game({**played, "bot_name": "Kwame Boateng"})["opponent"], "Kwame Boateng")
 
 
 class BreakdownTests(unittest.TestCase):

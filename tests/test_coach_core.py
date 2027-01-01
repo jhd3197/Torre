@@ -218,6 +218,29 @@ class GeneratedLessonTests(unittest.TestCase):
                 self.assertEqual([p for p in home['briefing'] if p not in recorded], [])
                 self.assertEqual([p for p in coach_home.game(self.data, '1', lang)['lines'] if p not in recorded], [])
 
+    def test_each_slip_says_why_it_went_wrong_in_recorded_words(self):
+        analysis = {**record(), 'moves': [{'ply': w['ply'], 'class': w['class']} for w in record()['worst_moves']]}
+        (self.data / 'analysis.jsonl').write_text(json.dumps(analysis) + '\n', encoding='utf-8')
+        for lang in translations.LANGS:
+            with self.subTest(lang=lang):
+                slips = coach_home.game(self.data, '1', lang)['slips']
+                self.assertEqual([(s['ply'], s['skill'], s['kind']) for s in slips], [(6, 'mate-in-one', 'allowed')])
+                recorded = set(narrate.all_lines(lang))
+                self.assertLessEqual({slips[0]['line'], slips[0]['idea']}, recorded)
+        slip = coach_home.game(self.data, '1', 'en')['slips'][0]
+        self.assertEqual(slip['line'], 'This move allowed checkmate in one.')
+        self.assertIn(slip['lesson'], skills.teaching_lessons('mate-in-one'))
+
+    def test_a_free_piece_you_walked_past_is_not_explained_as_one_you_left_behind(self):
+        for lang in translations.LANGS:
+            with self.subTest(lang=lang):
+                lines = coach_lessons.Lines(lang)
+                self.assertIsNone(lines.seek('hanging-piece', 'allowed'))
+                self.assertIsNone(lines.seek('fork', 'missed'))
+                seek = lines.seek('hanging-piece', 'missed')
+                self.assertTrue(seek['rule'] and seek['clue'])
+                self.assertNotIn(lines.skill('hanging-piece', 'idea'), seek.values())
+
     def test_a_clean_game_has_no_lesson(self):
         clean = {**record(), 'worst_moves': [w for w in record()['worst_moves'] if w['class'] != 'blunder']}
         (self.data / 'analysis.jsonl').write_text(json.dumps(clean) + '\n', encoding='utf-8')
@@ -266,6 +289,7 @@ class HomeTests(unittest.TestCase):
             self.assertEqual(home['focus'][0]['skill'], 'mate-in-one')
             self.assertIn(lines.t('briefing.focus', skill=lines.skill('mate-in-one')), home['briefing'])
             self.assertEqual(home['session']['skill'], 'mate-in-one')
+            self.assertEqual(home['session']['summary'], lines.text('sessionSummary'))
             self.assertEqual(home['games'][0]['slug'], 'game-1')
             coach_home.act(data, {'action': 'skip', 'skill': 'mate-in-one'}, NOW)
             self.assertNotIn('mate-in-one', [f['skill'] for f in coach_home.home(data, 'en', NOW)['focus']])
@@ -273,8 +297,11 @@ class HomeTests(unittest.TestCase):
     def test_without_games_rooky_asks_for_some(self):
         with tempfile.TemporaryDirectory() as folder:
             home = coach_home.home(Path(folder), 'en', NOW)
+            lines = coach_lessons.Lines('en')
             self.assertFalse(home['hasGames'])
-            self.assertEqual(home['briefing'][-1], coach_lessons.Lines('en').t('briefing.noGames'))
+            self.assertEqual(home['briefing'][-1], lines.t('briefing.noGames'))
+            # The session cannot open with a slip of yours yet, and does not promise one.
+            self.assertEqual(home['session']['summary'], lines.text('sessionSummaryNew'))
 
 
 class ServerTests(unittest.TestCase):

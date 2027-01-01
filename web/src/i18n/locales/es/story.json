@@ -1,23 +1,17 @@
 {
  "page": {
-  "jump": "Ir a la siguiente actividad",
   "return": "Volver al mapa",
   "label": "Historia",
-  "loading": "Cargando tu aventura…",
+  "loading": "Abriendo la historia…",
   "title": "Historia",
-  "lead": "Aprende ajedrez paso a paso. Cada capítulo termina con un desafío de problemas y un jefe para vencer. ¡Gana, y el siguiente se abre!",
-  "library": "¿Solo quieres explorar? <library>Abre la biblioteca de lecciones</library>."
+  "library": "Todas las lecciones",
+  "find": "Tu próximo paso"
  },
  "check": {
-  "title": "¿Ya conoces las reglas básicas?",
-  "review": "¿Qué tanto dominas las reglas básicas?",
-  "reviewIntro": "Juega ocho posiciones para conocer tu nivel de Historia. Conservarás tu progreso.",
   "intro": "Prueba ocho posiciones. Si resuelves una al primer intento y sin pistas, podrás saltarte esa lección.",
   "start": "Medir mi nivel",
-  "again": "Volver a intentarlo",
   "pass": "Practicar más tarde",
   "level": "Nivel de Historia · {{level}} · {{score}}/{{total}}",
-  "private": "Tu nivel es privado. Puedes repetir la prueba con posiciones nuevas o volver a las lecciones que te saltaste.",
   "starter": "Conociendo las piezas",
   "learning": "Descubriendo tácticas",
   "ready": "Bases sólidas",
@@ -61,124 +55,69 @@
   }
  },
  "chapter": {
+  "opened": "Capítulo desbloqueado · {{title}}",
   "lockedLabel": "Capítulo {{number}}, bloqueado",
-  "kicker": "Capítulo {{number}}",
   "steps": "{{done}} / {{total}} pasos",
   "stars": "{{earned}} de {{available}} estrellas",
-  "locked": "Bloqueado",
-  "beatBoss": "Derrota a {{boss}} para abrir este capítulo.",
-  "finishPrevious": "Termina el capítulo antes de abrir este.",
-  "boss": "Jefe: {{name}}"
+  "beatBoss": "Consigue una estrella contra {{boss}} para abrir este capítulo.",
+  "finishPrevious": "Termina el capítulo antes de abrir este."
  },
  "node": {
   "resume": "Continuar",
   "resumeStep": "Paso {{step}} de {{total}}",
   "gauntlet": "Desafío de problemas",
-  "boss": "Jefe: {{name}}",
   "minutes": "{{count}} min",
   "puzzles_one": "{{count}} problema",
   "puzzles_other": "{{count}} problemas",
-  "rated": "Con {{elo}} de clasificación",
+  "rated": "Clasificación {{elo}}",
   "stars": "{{stars}} de 3 estrellas",
   "start": "Empezar",
-  "locked": "{{title}} (bloqueado)"
+  "locked": "{{title}} (bloqueado)",
+  "fight": "Desafiar",
+  "first": "Primero termina «{{title}}»."
  },
  "focus": {
-  "lesson": "lección",
-  "gauntlet": "{{chapter}} desafío",
-  "boss": "{{chapter}} jefe",
-  "leave": "Salir {{label}}",
-  "progress": "{{label}} progreso",
-  "xpTitle": "Nivel {{level}} · {{into}} de {{total}} XP para el siguiente nivel",
-  "xp": "{{xp}} XP"
+  "leave": "Salir de {{label}}",
+  "xpTitle": "{{xp}} XP. Nivel {{level}}, {{into}} de {{total}} para el siguiente."
  },
  "exit": {
   "title": "¡Espera, no te vayas!",
   "body": "Perderás el impulso de esta partida. El camino te esperará, pero al entrenador le gustaría que terminases.",
-  "streak": "Tu racha de {{days}} días sigue en juego hoy.",
   "stay": "Sigue aprendiendo",
-  "leave": "Salir"
+  "leave": "Salir",
+  "streak_one": "Tu racha de 1 día sigue en juego hoy.",
+  "streak_other": "Tu racha de {{count}} días sigue en juego hoy."
  },
  "boss": {
-  "resume": "Continuar contra {{name}}",
+  "resume": "Seguir jugando",
   "unavailable": "El jefe de este capítulo aún no está disponible. El desafío de arriba sí cuenta.",
-  "kicker": "{{chapter}} · Jefe",
   "meta": "{{elo}} de valoración · {{kind}}",
-  "quote": "“{{hello}}”",
   "stars": "Mejor contra {{name}}: {{stars}} de 3 estrellas",
-  "beaten": "{{name}} ya ha caído ante ti, así que el siguiente capítulo está abierto. Lucha de nuevo para obtener las estrellas restantes.",
-  "stakes": "Gana, o al menos sobrevive veinte movimientos, para abrir el siguiente capítulo. Perder no te cuesta nada, así que intenta de nuevo tantas veces como quieras.",
-  "fightAgain": "Lucha de nuevo",
-  "start": "Comienza el desafío",
-  "note": "La partida se abre en el tablero de Juego. Tu resultado se registra en el momento en que termina, así que regresa aquí después."
+  "beaten": "El camino está abierto. Si ganas, te llevas las tres estrellas.",
+  "stakes": "Aguanta veinte jugadas y se abre el siguiente capítulo. Si ganas, te llevas las tres estrellas.",
+  "fightAgain": "Luchar de nuevo",
+  "start": "¡Al combate!",
+  "stakesLast": "El jefe final. Aguanta veinte jugadas y habrás terminado la Historia. Si ganas, te llevas las tres estrellas.",
+  "full": "Ya tienes las tres estrellas.",
+  "restart": "Empezar de nuevo"
  },
  "gauntlet": {
   "boss": "Desafiar a {{name}}",
-  "retries": "Puedes intentarlo tantas veces como quieras.",
   "noFresh": "No hay más problemas nuevos en los temas de este capítulo. Inténtalo de nuevo más tarde.",
   "cleared": "Desafío superado",
-  "clearedBody": "Ya resolviste tres problemas. El jefe de {{chapter}} te espera al final del camino.",
-  "continue": "Continuar",
   "loading": "Cargando problema {{number}} de {{total}}...",
   "progress": "Problema {{number}} de {{total}}",
-  "nicelyDone": "¡Muy bien!",
-  "withHelp": "Resuelto, con ayuda.",
   "finish": "Termina el desafío",
   "next": "Siguiente problema",
-  "tryAgain": "Inténtalo de nuevo.",
-  "notTheMove": "Falso, <strong>{{san}}</strong> no es la jugada en este caso.",
-  "retry": "Reintentar",
-  "check": "Jaque",
-  "showHint": "Muestra una pista",
-  "showMove": "Muestra el movimiento",
-  "clean": "Primer intento, sin pistas. El jefe debería preocuparse.",
-  "helped": "Resuelto. La solución limpia cuenta doble en tu mente.",
-  "toMove": {
-   "white": "Juegan blancas.",
-   "black": "Juegan negras."
-  },
-  "findBest": "Encuentra la mejor jugada.",
-  "hint": "<strong>Pista:</strong> la pieza marcada hace la jugada.",
-  "arrow": "La flecha te muestra la jugada: <strong>{{san}}</strong>. Juega esa jugada en el tablero.",
-  "movesSoFar": "Movimientos hasta ahora"
+  "retry": "Reintentar"
  },
  "placement": {
   "title": "¿Saltar adelante?",
-  "body": "Ya resuelves tácticas como un jugador de nivel {{rating}}. Los primeros capítulos serían un calentamiento. Empieza más cerca de tu nivel en cambio.",
-  "accept": "Desbloquea hasta el capítulo {{through}}",
-  "decline": "Comienza desde el principio."
+  "body": "Resuelves problemas como alguien de nivel {{rating}}: los primeros capítulos te resultarían fáciles.",
+  "accept": "Abrir los primeros {{through}} capítulos",
+  "decline": "Empezar desde el principio"
  },
  "sidebar": {
-  "lines": [
-   [
-    "Todos los expertos alguna vez fueron principiantes.",
-    "¡Sigue adelante!"
-   ],
-   [
-    "Pequeños movimientos llevan a grandes victorias.",
-    "Una lección a la vez."
-   ],
-   [
-    "El tablero recompensa la paciencia.",
-    "Tómate tu tiempo."
-   ],
-   [
-    "Los errores son solo lecciones disfrazadas.",
-    "¡Inténtalo de nuevo!"
-   ],
-   [
-    "Los jugadores fuertes se construyen un juego a la vez.",
-    "Estás en el camino correcto."
-   ],
-   [
-    "Observa cada jaque y cada captura.",
-    "Respira."
-   ],
-   [
-    "Un plan es mejor que una conjetura.",
-    "Piensa un movimiento más adelante."
-   ]
-  ],
   "days": {
    "mon": "Lun",
    "tue": "Mar",
@@ -189,23 +128,25 @@
    "sun": "Dom"
   },
   "label": "Tu progreso",
-  "title": "Tu progreso",
-  "lessons": "{{done}} / {{total}} lecciones",
-  "xpEarned": "XP obtenida",
-  "stars": "Estrellas",
-  "chapters": "Capítulos",
-  "streak": "¡Racha de {{days}} días!",
+  "lessons": "{{done}} de {{total}} lecciones",
   "startStreak": "Empieza una racha",
-  "doneToday": "¡Listo por hoy! Nos vemos mañana!",
-  "meetGoal": "Alcanza la meta de hoy para que siga creciendo."
+  "doneToday": "¡Listo por hoy! ¡Nos vemos mañana!",
+  "meetGoal": "Alcanza la meta de hoy para que siga creciendo.",
+  "xp": "{{xp}} XP",
+  "starCount_one": "{{count}} estrella",
+  "starCount_other": "{{count}} estrellas",
+  "chapterCount": "{{done}} de {{total}} capítulos",
+  "streak_one": "Racha de 1 día",
+  "streak_other": "Racha de {{count}} días"
  },
  "streak": {
-  "chipTitle": "Racha de {{days}} días · {{xp}}/{{goal}} XP hoy",
   "goalTitle": "Meta del día {{xp}}/{{goal}} XP",
   "goalLabel": "Meta de hoy: {{xp}} de {{goal}} XP",
   "goal": "Meta de hoy {{xp}}/{{goal}} XP",
   "freezes_one": "1 protector de racha: un día perdido no la rompe.",
-  "freezes_other": "{{count}} protectores de racha: cada uno cubre un día perdido."
+  "freezes_other": "{{count}} protectores de racha: cada uno cubre un día perdido.",
+  "chipTitle_one": "Racha de 1 día · {{xp}}/{{goal}} XP hoy",
+  "chipTitle_other": "Racha de {{count}} días · {{xp}}/{{goal}} XP hoy"
  },
  "chapters": {
   "first-moves": {
@@ -236,5 +177,71 @@
    "title": "Los Inmortales",
    "tagline": "Camina por las partidas que hicieron del ajedrez lo que es, y luego crea las tuyas propias."
   }
+ },
+ "says": {
+  "name": "{{name}}: {{line}}",
+  "wait": "Te espero al final.",
+  "locked": "Primero consigue una estrella contra {{boss}}. Después me toca a mí.",
+  "near_one": "Un paso más y llegas a mi puerta.",
+  "near_other": "{{count}} pasos más y llegas a mi puerta.",
+  "ready": "Aquí estoy. Te toca mover.",
+  "back": "¿Otra vez por aquí? Yo no me he movido.",
+  "first-moves": {
+   "wait": "Te espero al final del camino.",
+   "beaten": "Te ganaste mi insignia. ¿Revancha?"
+  },
+  "the-mating-net": {
+   "wait": "Mi rey está al final de este camino. Ven a atraparlo.",
+   "beaten": "Atrapaste a mi rey. Todavía pienso en ese mate."
+  },
+  "opening-ideas": {
+   "wait": "He leído todas las aperturas. Nos vemos en la última página.",
+   "beaten": "Necesito un libro nuevo. El viejo ya lo venciste."
+  },
+  "tricks-of-the-trade": {
+   "wait": "¡Sonríe! Al final te tomo una foto.",
+   "beaten": "Guardé la foto de tu última jugada."
+  },
+  "the-quiet-board": {
+   "wait": "Sin prisa. Estaré detrás de mi escudo.",
+   "beaten": "Encontraste el hueco en mi escudo. Bien jugado."
+  },
+  "the-last-twenty-moves": {
+   "wait": "Mi mapa termina en la cima. Voy a llegar antes que tú.",
+   "beaten": "Llegaste a la cima. Bonita vista, ¿no?"
+  },
+  "the-immortals": {
+   "wait": "La última escena es mía. No llegues tarde.",
+   "beaten": "Bravo. Me robaste la última escena."
+  }
+ },
+ "week": {
+  "title": "Esta semana",
+  "open": "Abrir la lista de esta semana",
+  "you": "Tú",
+  "hidden": "No apareces en la lista. Únete para tener un puesto.",
+  "need_one": "{{count}} punto más para entrar en los {{top}} primeros",
+  "need_other": "{{count}} puntos más para entrar en los {{top}} primeros"
+ },
+ "race": {
+  "rank": "Puesto {{place}} esta semana",
+  "score_one": "{{score}} punto",
+  "score_other": "{{score}} puntos",
+  "ahead_one": "{{count}} punto por delante de {{name}}",
+  "ahead_other": "{{count}} puntos por delante de {{name}}",
+  "chase_one": "A {{count}} punto de {{name}}",
+  "chase_other": "A {{count}} puntos de {{name}}",
+  "tie": "Empate con {{name}}",
+  "today": "+{{score}} hoy",
+  "play": "Jugar con bot",
+  "win": "+{{count}} por victoria"
+ },
+ "climb": {
+  "passed": "Adelantaste a {{names}}",
+  "group": "Adelantaste a {{name}} y a {{others}} más",
+  "up": "Del {{from}} al {{to}} esta semana",
+  "entered": "Ya estás en la lista: número {{to}}",
+  "same": "Número {{to}} esta semana",
+  "lead": "No tienes a nadie por delante."
  }
 }

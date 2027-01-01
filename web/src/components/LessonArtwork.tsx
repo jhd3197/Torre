@@ -9,13 +9,23 @@ export function LessonArtwork({ lesson, size, className, lazy }: {
   lesson: Cover; size: number; className?: string; lazy?: boolean;
 }) {
   const { slug, unit, coach } = lesson;
-  if (slug !== 'en-passant' && slug !== 'two-rook-ladder') {
+  const ladder = slug === 'two-rook-ladder', passing = slug === 'en-passant';
+  // The diagrams need a large cover to be read. On a small one the two pawns simply meet.
+  if (passing && size < 160) {
+    return (
+      <svg className={className} aria-hidden="true" width={size} height={size} viewBox="0 0 100 100">
+        <path d="M74 32C68 10 44 4 27 17M41 5L25 18L43 28" stroke="#f2ab35" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <image href={figureSrc('black', 'pawn')} x="-1" y="34" width="66" height="66" />
+        <image href={figureSrc('white', 'pawn')} x="36" y="34" width="66" height="66" />
+      </svg>
+    );
+  }
+  if (!passing && !(ladder && size >= 160)) {
     return <img className={className} src={lessonArt(slug, unit, coach)} alt="" width={size} height={size} loading={lazy ? 'lazy' : undefined} />;
   }
 
-  // One square is 40 units. On small covers, crop the ladder to the two rooks.
-  const ladder = slug === 'two-rook-ladder';
-  const columns = ladder && size >= 160 ? 8 : 3;
+  // One square is 40 units.
+  const columns = ladder ? 8 : 3;
   const width = columns * 40, height = ladder ? 120 : 80;
   return (
     <svg className={className} aria-hidden="true" width={size} height={size * height / width} viewBox={`0 0 ${width} ${height}`}>
@@ -28,11 +38,9 @@ export function LessonArtwork({ lesson, size, className, lazy }: {
         <>
           <image href={figureSrc('white', 'rook')} x="1" y="41" width="38" height="38" />
           <image href={figureSrc('white', 'rook')} x="41" y="81" width="38" height="38" />
-          {columns === 8 && <>
-            <image href={figureSrc('black', 'king')} x="281" y="1" width="38" height="38" />
-            <image href={figureSrc('white', 'rook')} x="41" y="1" width="38" height="38" opacity=".35" />
-            <path d="M80 20H280" stroke="#b64d2d" strokeWidth="4" strokeDasharray="6 6" />
-          </>}
+          <image href={figureSrc('black', 'king')} x="281" y="1" width="38" height="38" />
+          <image href={figureSrc('white', 'rook')} x="41" y="1" width="38" height="38" opacity=".35" />
+          <path d="M80 20H280" stroke="#b64d2d" strokeWidth="4" strokeDasharray="6 6" />
           <path d={`M40 60H${width}`} stroke="#174936" strokeWidth="3" strokeDasharray="6 6" />
         </>
       ) : (

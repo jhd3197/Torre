@@ -3,37 +3,27 @@
  "title": "Arena",
  "enginesLink": "Motores",
  "vs": "vs",
- "start": "Começar o match",
+ "start": "Começar a partida",
  "starting": "Começando…",
- "stop": "Parar o match",
- "close": "Voltar ao match ao vivo",
+ "stop": "Parar a partida",
+ "close": "Voltar à partida ao vivo",
  "eloGap": "{{name}} ≈ +{{elo}} Elo",
  "setup": {
-  "label": "Preparar o match",
-  "title": "Preparar o match",
-  "player1": "Jogador 1",
-  "player2": "Jogador 2",
   "choose": "Escolha um jogador",
-  "change": "Trocar jogador",
-  "pickerLabel": "Opções para {{seat}}",
   "legendEra": "Lendas · {{era}}",
-  "anyStrength": "qualquer força",
-  "legends": "Lendas",
   "engines": "Motores",
   "humanLike": "Estilo humano",
-  "strength": "Força",
   "fullStrength": "Força máxima",
   "rating": "Joga no nível {{elo}}",
-  "ccrl": "CCRL {{elo}}",
-  "modelNote": "Treinado com partidas humanas para jogar como alguém de rating {{elo}}.",
+  "modelNote": "{{name}} aprendeu com partidas humanas e joga como alguém de {{elo}}.",
   "ratings": "Rating",
   "nodeLimit": "Limite de nós (mais gradual)",
   "nodes": "{{nodes}} nós",
   "nodesRated": "{{nodes}} nós (~{{elo}})",
-  "legendNote_one": "Abre com os lances de {{games}} partida da lenda; depois o Stockfish joga no nível {{elo}}.",
-  "legendNote_other": "Abre com os lances de {{games}} partidas da lenda; depois o Stockfish joga no nível {{elo}}.",
-  "legendNoteUnrated_one": "Abre com os lances de {{games}} partida da lenda; depois o Stockfish joga no nível {{elo}} (naquela época não existia rating).",
-  "legendNoteUnrated_other": "Abre com os lances de {{games}} partidas da lenda; depois o Stockfish joga no nível {{elo}} (naquela época não existia rating).",
+  "legendNote_one": "{{name}} abre com lances de {{games}} partida real. Depois o Stockfish continua com {{elo}}.",
+  "legendNote_other": "{{name}} abre com lances de {{games}} partidas reais. Depois o Stockfish continua com {{elo}}.",
+  "legendNoteUnrated_one": "{{name}} abre com lances de {{games}} partida real. Depois o Stockfish continua. Naquela época não havia rating, então ele joga com {{elo}}.",
+  "legendNoteUnrated_other": "{{name}} abre com lances de {{games}} partidas reais. Depois o Stockfish continua. Naquela época não havia rating, então ele joga com {{elo}}.",
   "games": "Partidas",
   "movetime": "Tempo por lance",
   "seconds": "{{seconds}} s",
@@ -64,8 +54,7 @@
   "aiModelLabel": "Qualquer modelo de IA",
   "aiModelPlaceholder": "provedor/modelo, ex.: ollama/llama3.2:3b",
   "aiSeat": "Escalar",
-  "aiNote": "Escolhe entre os lances legais que recebe, então nunca faz um lance ilegal. Ajuda: {{level}}.",
-  "aiLevel": "Ajuda",
+  "aiNote": "{{name}} recebe a posição e todos os lances legais, e escolhe um.",
   "aiLevels": {
    "0": "Nenhuma: todos os lances legais",
    "1": "Dados dos lances e alertas táticos (sem motor)",
@@ -74,7 +63,6 @@
    "4": "Os 3 melhores do Stockfish, com avaliação",
    "5": "Só o melhor lance do Stockfish"
   },
-  "aiEffort": "Raciocínio",
   "aiEffortDefault": "O padrão do modelo",
   "aiEfforts": {
    "low": "Baixo",
@@ -85,20 +73,18 @@
   },
   "costCap": "Limite de gasto",
   "costCapNone": "Sem limite",
-  "aiHint": "Os jogadores de IA usam suas chaves de API e podem levar minutos por lance; o match para quando eles gastam o valor do limite."
+  "aiHint": "Os jogadores de IA usam suas chaves de API e podem levar minutos por lance; o match para quando eles gastam o valor do limite.",
+  "engineNote": "{{name}} é um motor de xadrez. Você pode mudar a força dele em Mais opções."
  },
  "kinds": {
-  "legend": "Lenda",
-  "engine": "Motor",
   "model": "Estilo humano",
   "ai": "Modelo de IA"
  },
  "predict": {
-  "title": "Placar esperado",
   "label": "Placar esperado: {{first}} {{a}}, {{second}} {{b}}",
-  "even": "Equilibrado no papel",
+  "even": "Está muito equilibrado",
   "gap": "{{name}} tem {{points}} pontos de rating a mais",
-  "unknown": "Ainda não há rating para comparar"
+  "unknown": "Ninguém sabe quem vai ganhar."
  },
  "legends": {
   "more_one": "Adicionar mais {{count}} lenda",
@@ -106,13 +92,9 @@
   "source": "Baixa as partidas de uma lenda do PGN Mentor. Só os lances são usados.",
   "downloading": "Baixando…"
  },
- "player": {
-  "legend": "partidas da lenda, depois {{engine}} {{elo}}",
-  "evalTitle": "A avaliação deste próprio motor (do lado das brancas)"
- },
  "score": {
   "label": "Placar do match",
-  "preparing": "Lendo as partidas das lendas…",
+  "preparing": "As lendas revisam suas partidas.",
   "game": "Partida {{number}} de {{total}}",
   "finished_one": "Match encerrado após {{count}} partida",
   "finished_other": "Match encerrado após {{count}} partidas",
@@ -123,8 +105,7 @@
   "capped_other": "Parou no limite de gasto após {{count}} partidas"
  },
  "book": {
-  "line": "{{name}} jogou isto em {{count}} de {{total}} partidas a partir daqui, uma delas contra {{opponent}} ({{year}}).",
-  "opening": "Ainda na linha de abertura que os dois jogadores receberam."
+  "line": "{{name}} jogou isto em {{count}} de {{total}} partidas."
  },
  "replay": {
   "back": "Voltar ao match",
@@ -169,7 +150,6 @@
   "london": "Sistema Londres"
  },
  "recent": {
-  "title": "Matches recentes",
   "games_one": "{{count}} partida",
   "games_other": "{{count}} partidas",
   "stopped": "parado antes do fim",
@@ -182,7 +162,7 @@
   "open": "SPRT: LLR {{llr}}, de {{lower}} a {{upper}}"
  },
  "ladder": {
-  "title": "Classificação",
+  "title": "Ratings das suas partidas",
   "rankLabel": "{{rank}}º lugar",
   "rangeText": "faixa de 95%: {{low}}–{{high}}",
   "scoreText": "{{score}}% dos pontos",
@@ -192,21 +172,18 @@
   "hint_other": "Calculada com {{count}} partidas da Arena. Os motores com rating fixo servem de referência para a escala; mais partidas deixam a faixa mais estreita.",
   "groups_one": "",
   "groups_other": "{{count}} grupos nunca se enfrentaram, então compare os ratings só dentro de cada grupo.",
-  "aiTitle": "Classificação das IAs",
+  "aiTitle": "Modelos de IA",
   "aiLevel": "nível {{level}}",
   "aiCost": "{{cost}} por partida",
   "aiHint": "Cada modelo recebe um rating próprio para cada nível de ajuda e de raciocínio. Os matches contra o Stockfish com rating fixo colocam os modelos na escala do xadrez.",
-  "aiRelative": "Estes modelos só jogaram entre si, então os ratings só servem para compará-los. Coloque um deles contra o Stockfish com rating fixo para levá-los à escala do xadrez."
- },
- "chance": {
-  "label": "{{first}} {{firstChance}}% · {{second}} {{secondChance}}%",
-  "pending": "Avaliando a posição…"
+  "aiRelative": "Estes modelos só jogaram entre si, então os ratings só servem para compará-los. Coloque um deles contra o Stockfish com rating fixo para levá-los à escala do xadrez.",
+  "chessTitle": "Motores e lendas"
  },
  "result": {
   "wins": "Vitória de {{name}}",
-  "draw": "Match empatado",
+  "draw": "Empate",
   "rematch": "Revanche",
-  "newMatch": "Novo match",
+  "newMatch": "Nova partida",
   "back": "Voltar"
  },
  "tally": {
@@ -245,11 +222,122 @@
  "moves": "Lances",
  "ai": {
   "thinking": "pensando…",
-  "noReason": "(nenhum motivo informado)",
-  "turn": "{{seconds}} s · {{cost}}",
-  "rescued": "o sistema escolheu por ele",
-  "retried_one": "{{count}} resposta recusada",
-  "retried_other": "{{count}} respostas recusadas",
   "spent": "Gasto: {{first}} {{a}} · {{second}} {{b}}"
+ },
+ "show": {
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "again": "Ver de novo",
+  "fast": "Duas vezes mais rápido",
+  "sound": "Voz e sons",
+  "timeline": "Ir para um lance",
+  "moveOf": "Lance {{move}} de {{moves}}",
+  "nextMoment": "Próximo momento",
+  "nextMatch": "Próxima partida",
+  "versus": "{{white}} contra {{black}}",
+  "won": "{{name}} venceu. {{ending}}.",
+  "drawn": "Ninguém venceu. {{ending}}.",
+  "whiteAhead": "As brancas estão na frente",
+  "blackAhead": "As pretas estão na frente",
+  "level": "Ninguém está na frente",
+  "boardStart": "O tabuleiro antes do primeiro lance",
+  "boardAfter": "O tabuleiro depois de {{move}}",
+  "impossible_one": "{{count}} lance impossível",
+  "impossible_other": "{{count}} lances impossíveis",
+  "randomNote": "Três respostas impossíveis. Os dados escolhem este lance.",
+  "loading": "Os jogadores estão se sentando.",
+  "failed": "A partida não carregou.",
+  "retry": "Tentar de novo",
+  "moments": {
+   "random": "Lance nos dados",
+   "promotion": "Um peão vira {{piece}}",
+   "impossible": "Lance impossível",
+   "blunder": "Erro grave",
+   "brilliant": "Lance brilhante",
+   "great": "Grande lance",
+   "mate": "Xeque-mate",
+   "draw": "Empate"
+  },
+  "pieces": {
+   "pawn": "peão",
+   "knight": "cavalo",
+   "bishop": "bispo",
+   "rook": "torre",
+   "queen": "dama",
+   "king": "rei"
+  },
+  "why": {
+   "gone": "Não tem mais {{piece}}.",
+   "empty": "Não há peça ali.",
+   "theirs": "Essa peça é do outro lado.",
+   "own": "Uma peça sua já está ali.",
+   "there": "A peça já está ali.",
+   "blocked": "Tem algo no caminho.",
+   "king": "O rei ficaria em xeque.",
+   "castle": "Aqui não dá para rocar.",
+   "pawn": "Peões não andam assim.",
+   "reach": "Essa peça não chega ali.",
+   "unclear": "Duas peças poderiam ir para lá.",
+   "words": "Isso não é um lance."
+  },
+  "engine": "Motor de xadrez",
+  "model": "Modelo de IA"
+ },
+ "shows": {
+  "more": "Mais partidas",
+  "ask": "Quem venceu?",
+  "askFor": "Quem venceu \"{{title}}\"?",
+  "won": "{{name}} venceu",
+  "drawn": "Ninguém venceu",
+  "the-mate-that-was-not-there": "O mate que não existia",
+  "the-queen-was-gone": "Moveu uma dama já capturada",
+  "called-one-move-early": "Claude viu chegando",
+  "seventy-one-impossible-moves": "71 lances impossíveis",
+  "saved-by-checks": "Salvo pelos xeques",
+  "the-pawn-that-became-a-knight": "O peão que virou cavalo",
+  "one-pawn-traps-a-queen": "Um peão ganha uma dama",
+  "seven-knight-moves": "Sete lances de cavalo seguidos",
+  "the-patient-bishop": "O bispo que esperou",
+  "already-there": "O cavalo já estava lá"
+ },
+ "made": {
+  "title": "Como esta partida foi feita",
+  "real": "Uma partida real de {{date}}, mostrada lance por lance.",
+  "engine": "é um motor de xadrez. Teve {{seconds}} segundos por lance.",
+  "model": "é um modelo de IA ({{model}}).",
+  "here": "Rodou em um computador comum ({{build}}).",
+  "helpList": "Recebeu a posição e uma lista de todos os lances legais.",
+  "helpFacts": "Recebeu a posição e todos os lances legais, com o que cada um captura ou ataca.",
+  "effort": "Raciocínio: {{effort}}.",
+  "thinking": "Podia pensar por {{tokens}} tokens; depois precisava responder.",
+  "listed": "Só podia responder com um lance da lista.",
+  "free": "Podia escrever qualquer lance. Depois de {{count}} respostas impossíveis seguidas, os dados escolhiam um lance legal.",
+  "judge": "{{judge}} julgou cada posição depois. É daí que vêm a barra e os grandes momentos.",
+  "words": "O que os modelos dizem é o que escreveram, em inglês e encurtado."
+ },
+ "own": {
+  "title": "Sua própria partida",
+  "open": "Escolher dois jogadores",
+  "running": "Sua partida está em andamento: {{first}} contra {{second}}.",
+  "watch": "Assistir",
+  "who": "Quem contra quem?",
+  "pickWhite": "Quem joga de brancas?",
+  "pickBlack": "Quem joga de pretas?",
+  "everyone": "Ver todos",
+  "fewer": "Ver menos",
+  "more": "Mais opções",
+  "strengthOf": "{{side}}: qual é a força de {{name}}?",
+  "helpOf": "{{side}}: ajuda para {{name}}",
+  "thinkingOf": "{{side}}: quanto {{name}} pensa",
+  "live": "Sua partida",
+  "soon": "Os jogadores estão a caminho",
+  "numbers": "Todos os lances e os números",
+  "past": "Suas partidas",
+  "answersOf": "{{side}}: o que {{name}} pode responder?",
+  "answersListed": "Só lances que podem ser jogados",
+  "answersFree": "Qualquer lance; os impossíveis são contados",
+  "left_one": "Resta {{count}} partida com um modelo de IA neste mês",
+  "left_other": "Restam {{count}} partidas com um modelo de IA neste mês",
+  "leftNone": "Neste mês não restam partidas com um modelo de IA. No dia 1 você ganha novas."
  }
 }

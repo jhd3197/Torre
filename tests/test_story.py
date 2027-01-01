@@ -276,6 +276,7 @@ class ServerTests(unittest.TestCase):
                                    "streak": {"count": 0, "doneToday": False, "goal": 30, "xpToday": 0, "freezes": 0}})
         fork = self.get("/api/lessons/knight-fork")
         self.assertEqual((fork["stepResults"], fork["stars"]), ({}, 0))
+        self.assertEqual(fork["xpPerStep"], story.XP_PER_STEP)
         result = self.post("/api/lessons/knight-fork/steps/win-the-queen",
                            {"firstTry": True, "hintsUsed": 0, "revealsUsed": 0, "attempts": 1})
         self.assertEqual(result, {"ok": True, "xpGained": 10, "xp": 10, "level": 1})

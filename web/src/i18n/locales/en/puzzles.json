@@ -1,14 +1,10 @@
 {
-  "personalFresh": "{{total}} untried · {{missed}} missed",
   "reviewKeys": "Use the left and right arrow keys to review the line",
   "page": {
     "label": "Puzzles"
   },
   "groups": {
-    "yours": "Your games",
-    "checkmates": "Checkmates",
-    "tactics": "Tactics",
-    "endgames": "Endgames"
+    "yours": "Your games"
   },
   "titles": {
     "mixed": "Rated puzzles",
@@ -58,71 +54,20 @@
     "tryAgain": "Try again",
     "loading": "Loading puzzles…",
     "notInstalled": "No puzzles are installed. Run <code>python import_puzzles.py</code> to build them from the Lichess database.",
-    "ratingLabel": "Puzzle rating",
-    "provisional": "Provisional · solve a few to find your level",
-    "solveRated": "Solve rated puzzles",
-    "recentTitle": "Recent attempts",
     "problems_one": "{{count}} puzzle could not be loaded",
     "problems_other": "{{count}} puzzles could not be loaded",
-    "ratedCount_one": "{{count}} rated",
-    "ratedCount_other": "{{count}} rated",
     "week": "{{delta}} this week",
-    "firstTry": "first try",
-    "avgSolve": "avg. solve",
-    "modesLabel": "Ways to practise",
-    "solveRatedSub": "Picked near {{rating}} from all themes",
+    "modesLabel": "Ways to practice",
     "retry": "Retry",
-    "retryDue_one": "{{count}} due",
-    "retryDue_other": "{{count}} due",
-    "retryNone": "Nothing due",
-    "streakSub": "Best: {{best}}",
     "streakNew": "One mistake ends it",
-    "stormSub": "3 min · best {{best}}",
-    "stormNew": "3 minutes, as many as you can",
-    "showRules": "How scoring works",
-    "hideRules": "Hide scoring",
-    "rules": {
-      "firstTitle": "Your first try counts",
-      "firstText": "Only your first try at a puzzle moves your rating, in any theme. Harder puzzles pay more, and fast clean solves earn a bonus.",
-      "helpTitle": "Help costs points",
-      "helpText": "One wrong move or a hint still earns partial credit. Two wrong moves or showing the solution counts as a miss.",
-      "missTitle": "Misses come back",
-      "missText": "A missed puzzle returns in Retry minutes later, then after days, then weeks, until you solve it clean.",
-      "runsTitle": "Streak and Storm are unrated",
-      "runsText": "They never touch your rating. Only your best score is kept."
-    },
-    "filterLabel": "Show themes",
-    "filterAll": "All themes",
-    "filterStarted": "Started",
-    "filterNew": "Not started",
-    "search": "Find a theme…",
-    "searchLabel": "Find a theme",
-    "themeCount_one": "{{count}} theme",
-    "themeCount_other": "{{count}} themes",
-    "themesShown": "{{shown}} of {{total}} themes",
-    "noMatch": "No themes match. Try another word or show all.",
-    "recentSummary": "{{solved}} solved · {{missed}} missed"
-  },
-  "trend": {
-    "label": "Rating over the last {{count}} rated puzzles: {{from}} to {{to}}"
-  },
-  "themeCard": {
-    "status": "{{tried}} tried · {{percent}}% first try",
-    "statusWithMissed": "{{tried}} tried · {{percent}}% first try · {{missed}} missed",
-    "start": "Start",
-    "meta": "{{count}} puzzles · {{low}}–{{high}}",
-    "notStarted": "Not started",
-    "continue": "Continue"
+    "stormNew": "3 minutes, as many as you can"
   },
   "attempt": {
-    "hint": "hint",
-    "solutionShown": "solution shown",
     "solved": "Solved",
     "missed": "Missed",
     "puzzle": "Puzzle",
     "tried": "tried {{moves}}",
-    "seconds": "{{seconds}}s",
-    "unrated": "unrated"
+    "seconds": "{{seconds}}s"
   },
   "stream": {
     "allPuzzles": "All puzzles",
@@ -225,5 +170,20 @@
     "black": "Black: {{pieces}}",
     "whitePlayed": "Then White played {{move}}.",
     "blackPlayed": "Then Black played {{move}}."
+  },
+  "room": {
+    "ideas": "Pick an idea to practice",
+    "practise": "Practice this",
+    "tried": "{{tried}} of {{count}} tried, {{percent}}% at the first try",
+    "last": "Your last puzzles",
+    "rated": "Rated",
+    "streak": "Streak",
+    "storm": "Storm",
+    "waiting": "{{count}} waiting",
+    "left": "{{count}} left",
+    "ratedTip": "Puzzles near your level, of every kind. Only your first try moves your rating.",
+    "missedTip": "What you missed comes back until you solve it at the first try.",
+    "firstTry": "{{percent}}% at the first try.",
+    "start": "Puzzle {{number}}"
   }
 }

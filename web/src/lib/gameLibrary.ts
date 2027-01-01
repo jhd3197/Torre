@@ -6,12 +6,16 @@ export const FIRST_PAGE = 6;
 export type GameResult = 'win' | 'loss' | 'draw';
 export type GameFilter = 'all' | GameResult;
 export interface BotResult { result: GameResult; elo: number | null }
+export interface Rival { opponent: string; bot_id?: string | null; counts: Record<GameResult, number> }
 
 export interface ArchiveOverview {
   counts: Record<GameResult, number>;
   form: GameSummary[];
   rated: GameSummary[];
   bot_form?: BotResult[];
+  /** The opponent met most, and the win against the strongest one. Older servers send neither. */
+  rival?: Rival | null;
+  best_win?: GameSummary | null;
 }
 
 export interface GamePage {
@@ -77,5 +81,6 @@ export function overviewOf(page: GamePage) {
   const total = page.total ?? games.length;
   if (overview) return { ...overview, total, revision };
   const form = games.filter(resultOf).slice(0, 20);
-  return { total, counts: countResults(games), form, rated: games.filter(game => Number(game.user_rating) > 0), bot_form: undefined, revision };
+  return { total, counts: countResults(games), form, rated: games.filter(game => Number(game.user_rating) > 0), bot_form: undefined,
+    rival: undefined, best_win: undefined, revision };
 }

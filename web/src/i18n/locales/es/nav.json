@@ -9,8 +9,8 @@
     "Play": "Jugar",
     "Leaderboard": "Clasificación",
     "Bots": "Bots",
-    "Games": "Partidas",
-    "Train": "Entrenar",
+    "Games": "Mis partidas",
+    "Train": "Mis errores",
     "Puzzles": "Problemas",
     "Story": "Historia",
     "Profile": "Perfil",
@@ -22,7 +22,18 @@
     "Arena": "Arena",
     "Openings": "Aperturas",
     "Endgames": "Finales",
-    "Coach": "Entrenador"
+    "Coach": "Entrenador",
+    "Minigames": "Minijuegos",
+    "Progress": "Mi progreso"
+  },
+  "quick": {
+    "title": "Ajustes rápidos",
+    "sound": "Audio",
+    "music": "Música de fondo",
+    "effects": "Efectos de sonido",
+    "mute": "Silenciar todo",
+    "all": "Todos los ajustes",
+    "close": "Cerrar"
   },
   "rail": {
     "home": "Inicio",
@@ -42,15 +53,22 @@
     "closeNavigation": "Cerrar navegación",
     "openMenu": "Abrir menú",
     "coach": "Entrenador",
-    "games": "Partidas",
-    "train": "Entrenar",
+    "games": "Mis partidas",
+    "train": "Mis errores",
     "openings": "Aperturas",
     "endgames": "Finales",
     "insights": "Conocimientos",
     "awards": "Premios",
     "import": "Importar",
     "signOut": "Cerrar sesión",
-    "admin": "Administración"
+    "admin": "Administración",
+    "help": "Ayuda",
+    "more": "Más",
+    "minigames": "Minijuegos"
+  },
+  "back": {
+    "where": "Volver a donde estabas",
+    "to": "Volver a {{page}}"
   },
   "workspace": {
     "label": "Espacio de trabajo",
@@ -60,15 +78,14 @@
     "title": "Nivel {{level}} · {{xp}} de {{goal}} XP para el siguiente nivel",
     "total": "{{xp}} XP"
   },
-  "actions": {
-    "newGame": "Nueva partida"
-  },
   "import": {
     "title": "Importar partidas"
   },
   "help": {
-    "title": "Controles del tablero",
+    "title": "Ayuda",
     "close": "Cerrar ayuda",
+    "write": "¿Algo falla o tienes una idea?",
+    "send": "Escríbenos",
     "items": {
       "move": {
         "term": "Mover",

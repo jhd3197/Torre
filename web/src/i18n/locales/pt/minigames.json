@@ -1,0 +1,104 @@
+{
+  "title": "Minijogos",
+  "mix": "Jogar a mistura",
+  "today": "Hoje",
+  "todayTip": "Uma mistura igual para todos, nova todo dia.",
+  "list": "Todos os jogos",
+  "level": "Nível {{level}}",
+  "levelStars_one": "Nível {{level}}, {{count}} estrela",
+  "levelStars_other": "Nível {{level}}, {{count}} estrelas",
+  "board": {
+    "star": "Estrela em {{square}}",
+    "flag": "Bandeira em {{square}}",
+    "blocked": "Bloqueada, {{square}}"
+  },
+  "run": {
+    "leave": "Parar",
+    "lives_one": "Resta {{count}} vida",
+    "lives_other": "Restam {{count}} vidas",
+    "solved_one": "{{count}} tabuleiro resolvido",
+    "solved_other": "{{count}} tabuleiros resolvidos",
+    "time": "Tempo",
+    "right": "Certo.",
+    "wrong": "Essa não.",
+    "next": "Próximo tabuleiro",
+    "faster": "Mais rápido!",
+    "board": "Tabuleiro {{number}}: {{pieces}}"
+  },
+  "end": {
+    "again": "De novo",
+    "done": "Todos os jogos",
+    "newBest": "Seu melhor até agora",
+    "best": "Recorde {{count}}",
+    "misses": "Aqui você caiu",
+    "practise": "Praticar {{game}}",
+    "passed": "Nível {{level}} feito",
+    "missed": "Nível {{level}}, quase",
+    "failed": "Esta rodada não foi salva.",
+    "retry": "Tentar de novo"
+  },
+  "xp": {
+    "earned": "+{{xp}} XP",
+    "done": "{{xp}}/{{xp}} XP",
+    "none": "Com 5 tabuleiros tem XP",
+    "tip": "Uma rodada dá {{xp}} XP, {{count}} vezes por dia.",
+    "full": "Você já tem os {{xp}} XP de hoje. Continue por diversão.",
+    "week": "Cada XP é um ponto na lista desta semana.",
+    "paid": "{{count}} de {{limit}} rodadas com XP hoje."
+  },
+  "games": {
+    "rook-race": {
+      "name": "Corrida da torre",
+      "how": "Leve a torre até a bandeira com o mínimo de lances.",
+      "ask": "Torre até a bandeira em {{left}}"
+    },
+    "knight-hops": {
+      "name": "Saltos do cavalo",
+      "how": "Salte até a bandeira com o mínimo de saltos.",
+      "ask": "Cavalo até a bandeira em {{left}}"
+    },
+    "capture-chain": {
+      "name": "Captura em cadeia",
+      "how": "Cada lance precisa capturar uma peça. Não deixe nenhuma.",
+      "ask": "Capture todas, uma por lance"
+    },
+    "way-out": {
+      "name": "A saída",
+      "how": "Seu rei está em xeque. Só um lance salva.",
+      "ask": "Salve o seu rei"
+    },
+    "free-piece": {
+      "name": "Peça de graça",
+      "how": "Toque na única peça preta que você pode capturar sem perder nada.",
+      "ask": "Qual você leva de graça?"
+    },
+    "pawn-run": {
+      "name": "Corrida de peões",
+      "how": "Leve um peão até o topo antes que o rei pegue todos.",
+      "ask": "Promova um peão"
+    },
+    "find-square": {
+      "name": "Ache a casa",
+      "how": "Toque na casa que eu disser. As letras da borda somem logo.",
+      "ask": "Toque em {{square}}"
+    }
+  },
+  "men": {
+    "white": {
+      "king": "Rei branco",
+      "queen": "Dama branca",
+      "rook": "Torre branca",
+      "bishop": "Bispo branco",
+      "knight": "Cavalo branco",
+      "pawn": "Peão branco"
+    },
+    "black": {
+      "king": "Rei preto",
+      "queen": "Dama preta",
+      "rook": "Torre preta",
+      "bishop": "Bispo preto",
+      "knight": "Cavalo preto",
+      "pawn": "Peão preto"
+    }
+  }
+}

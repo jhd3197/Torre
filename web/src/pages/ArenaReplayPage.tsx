@@ -7,6 +7,7 @@ import { BoardWorkspace } from '../components/BoardWorkspace';
 import { arenaFigure } from '../data/bots';
 import { api } from '../lib/api';
 import { START_FEN } from '../lib/format';
+import { arenaOwnPath } from '../lib/routes';
 import type { ArenaMatch, ArenaStatus, Move } from '../types';
 
 /** A saved match, or the one being played now, which is only saved when it ends. */
@@ -22,7 +23,7 @@ export function ArenaReplayPage() {
   const [failed, setFailed] = useState(false);
   const [cursor, setCursor] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const back = `/arena?${new URLSearchParams({ match: id })}`;
+  const back = arenaOwnPath(id);
 
   useEffect(() => {
     const controller = new AbortController();

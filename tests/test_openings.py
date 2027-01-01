@@ -119,6 +119,32 @@ class LineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             openings.delete_line(state, line["id"])
 
+    def test_a_learned_line_starts_its_repeats_tomorrow(self):
+        state = openings.load_state(_missing())
+        line = openings.add_line(state, "white", "1. e4 e5 2. Nf3 Nc6 3. Bc4", NOW)
+        self.assertEqual(set(openings.line_view(line, state, NOW)["cards"].values()), {"new"})
+        self.assertEqual(openings.learn_line(state, line, [2], NOW), 2)  # the knight move was missed
+        cards = openings.line_view(line, state, NOW)["cards"]
+        self.assertEqual([cards[key("white")], cards[key("white", "e4", "e5")]], ["known", "due"])
+        deck = openings.full_deck({}, state)
+        self.assertEqual(openings.next_card(deck, state, NOW + timedelta(minutes=5))["due"], 1)
+        tomorrow = openings.next_card(deck, state, NOW + timedelta(hours=19))
+        self.assertEqual((tomorrow["due"], tomorrow["new"]), (3, 0))
+        # Learning it again changes nothing on the schedule and pays nothing.
+        before = {k: dict(v) for k, v in state["cards"].items()}
+        self.assertEqual(openings.learn_line(state, line, [], NOW + timedelta(hours=1)), 0)
+        self.assertEqual(state["cards"], before)
+
+    def test_both_moves_are_right_where_two_own_lines_part(self):
+        state = openings.load_state(_missing())
+        openings.add_line(state, "white", "1. e4 e5 2. Nf3 Nc6 3. Bc4", NOW)
+        openings.add_line(state, "white", "1. e4 e5 2. Nf3 Nc6 3. Bb5", NOW)
+        deck = openings.full_deck({}, state)
+        here = key("white", "e4", "e5", "Nf3", "Nc6")
+        for move, right in (("f1b5", True), ("f1c4", True), ("d2d4", False)):
+            result = openings.answer(deck, state, here, move, NOW)
+            self.assertEqual((result["correct"], result["best"]), (right, move if right else "f1c4"))
+
     def test_bad_lines(self):
         state = openings.load_state(_missing())
         for color, text in (("white", "1. e4 e4"), ("white", ""), ("black", "1. e4"), ("red", "1. e4")):
@@ -187,10 +213,14 @@ class ServerTests(StudioServer):
         self.assertEqual(self.get("/api/openings/next")["total"], 3)
         result = self.post("/api/openings/answer", {"id": key("white"), "move": "e2e4"})
         self.assertTrue(result["correct"])
-        self.assertEqual(result["next"]["learned"], 1)
+        self.assertEqual((result["next"]["learned"], result["xp"]), (1, 5))
         added = self.post("/api/openings/lines", {"color": "black", "line": "1. d4 Nf6 2. c4 e6"})
         self.assertEqual(added["line"]["text"], "1. d4 Nf6 2. c4 e6")
-        self.assertEqual(added["next"]["total"], 5)
+        self.assertEqual((added["next"]["total"], added["xp"]), (5, 0))
+        self.assertEqual(set(added["line"]["cards"].values()), {"new"})
+        learned = self.post("/api/openings/lines", {"color": "black", "line": "1. d4 Nf6 2. c4 e6", "missed": [3]})
+        self.assertEqual((learned["line"]["id"], learned["xp"]), (added["line"]["id"], 5))
+        self.assertEqual(sorted(learned["line"]["cards"].values()), ["due", "known"])
         self.assertEqual(self.post("/api/openings/lines", {"color": "black", "line": "1. d4 Ke2"})["status"], 400)
         left = self.post("/api/openings/lines/delete", {"id": added["line"]["id"]})
         self.assertEqual((left["next"]["total"], left["next"]["lines"]), (3, []))

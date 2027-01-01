@@ -41,6 +41,27 @@ export function syncSettings(...settings: { key: string }[]) {
   };
 }
 
+interface PreferenceSource {
+  read(key: string): string | null;
+  write(key: string, value: string): void;
+}
+
+const sources = new Map<string, PreferenceSource>();
+
+/** Use account values in place of browser storage for just these settings.
+ * Reading a changed value notifies listeners without writing it back. */
+export function bindSettings(settings: readonly { key: string }[], source: PreferenceSource) {
+  const keys = new Set(settings.map(setting => setting.key));
+  const group = created.filter(setting => keys.has(setting.key));
+  const refresh = () => group.forEach(setting => setting.refresh());
+  for (const key of keys) sources.set(key, source);
+  refresh();
+  return { refresh, release() {
+    for (const key of keys) if (sources.get(key) === source) sources.delete(key);
+    refresh();
+  } };
+}
+
 function storedValue(key: string, legacyKeys: readonly string[]): string | null {
   try {
     const stored = localStorage.getItem(key);
@@ -66,7 +87,8 @@ export function createSetting<T extends string>(
   const valid = typeof allowed === 'function' ? allowed : (value: string) => (allowed as readonly string[]).includes(value);
   const get = () => {
     if (current === null) {
-      const stored = storedValue(key, legacyKeys);
+      const source = sources.get(key);
+      const stored = source ? source.read(key) : storedValue(key, legacyKeys);
       current = stored !== null && valid(stored) ? stored as T : fallback;
     }
     return current;
@@ -77,7 +99,9 @@ export function createSetting<T extends string>(
   };
   const set = (value: T) => {
     current = value;
-    try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+    const source = sources.get(key);
+    if (source) source.write(key, value);
+    else try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
     notify(value);
   };
   const refresh = () => {

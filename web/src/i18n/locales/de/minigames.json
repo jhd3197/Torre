@@ -1,0 +1,104 @@
+{
+  "title": "Minispiele",
+  "mix": "Mix spielen",
+  "today": "Heute",
+  "todayTip": "Ein Mix für alle, jeden Tag neu.",
+  "list": "Alle Spiele",
+  "level": "Level {{level}}",
+  "levelStars_one": "Level {{level}}, {{count}} Stern",
+  "levelStars_other": "Level {{level}}, {{count}} Sterne",
+  "board": {
+    "star": "Stern auf {{square}}",
+    "flag": "Fahne auf {{square}}",
+    "blocked": "Versperrt, {{square}}"
+  },
+  "run": {
+    "leave": "Aufhören",
+    "lives_one": "Noch {{count}} Leben",
+    "lives_other": "Noch {{count}} Leben",
+    "solved_one": "{{count}} Brett gelöst",
+    "solved_other": "{{count}} Bretter gelöst",
+    "time": "Zeit",
+    "right": "Richtig.",
+    "wrong": "Die nicht.",
+    "next": "Nächstes Brett",
+    "faster": "Schneller!",
+    "board": "Brett {{number}}: {{pieces}}"
+  },
+  "end": {
+    "again": "Nochmal",
+    "done": "Alle Spiele",
+    "newBest": "Dein Rekord",
+    "best": "Rekord {{count}}",
+    "misses": "Hier ging es schief",
+    "practise": "{{game}} üben",
+    "passed": "Level {{level}} geschafft",
+    "missed": "Level {{level}}, fast",
+    "failed": "Diese Runde wurde nicht gespeichert.",
+    "retry": "Nochmal versuchen"
+  },
+  "xp": {
+    "earned": "+{{xp}} XP",
+    "done": "{{xp}}/{{xp}} XP",
+    "none": "Ab 5 Brettern gibt es XP",
+    "tip": "Eine Runde gibt {{xp}} XP, {{count}}-mal am Tag.",
+    "full": "Du hast die {{xp}} XP von heute. Spiel einfach zum Spaß weiter.",
+    "week": "Jeder XP ist ein Punkt in der Liste dieser Woche.",
+    "paid": "{{count}} von {{limit}} Runden mit XP heute."
+  },
+  "games": {
+    "rook-race": {
+      "name": "Turmrennen",
+      "how": "Bring den Turm mit so wenigen Zügen wie möglich zur Fahne.",
+      "ask": "Turm zur Fahne in {{left}}"
+    },
+    "knight-hops": {
+      "name": "Rössel\u00adsprung",
+      "how": "Hüpf mit so wenigen Sprüngen wie möglich zur Fahne.",
+      "ask": "Springer zur Fahne in {{left}}"
+    },
+    "capture-chain": {
+      "name": "Schlagkette",
+      "how": "Jeder Zug muss eine Figur schlagen. Lass keine übrig.",
+      "ask": "Schlag alle, eine pro Zug"
+    },
+    "way-out": {
+      "name": "Der Ausweg",
+      "how": "Dein König steht im Schach. Nur ein Zug rettet ihn.",
+      "ask": "Rette deinen König"
+    },
+    "free-piece": {
+      "name": "Gratisfigur",
+      "how": "Tippe auf die einzige schwarze Figur, die du ohne Verlust schlagen kannst.",
+      "ask": "Welche bekommst du gratis?"
+    },
+    "pawn-run": {
+      "name": "Bauernlauf",
+      "how": "Bring einen Bauern nach oben, bevor der König alle holt.",
+      "ask": "Hol dir eine Dame"
+    },
+    "find-square": {
+      "name": "Feld finden",
+      "how": "Tippe auf das Feld, das ich nenne. Die Buchstaben am Rand verschwinden bald.",
+      "ask": "Tippe auf {{square}}"
+    }
+  },
+  "men": {
+    "white": {
+      "king": "Weißer König",
+      "queen": "Weiße Dame",
+      "rook": "Weißer Turm",
+      "bishop": "Weißer Läufer",
+      "knight": "Weißer Springer",
+      "pawn": "Weißer Bauer"
+    },
+    "black": {
+      "king": "Schwarzer König",
+      "queen": "Schwarze Dame",
+      "rook": "Schwarzer Turm",
+      "bishop": "Schwarzer Läufer",
+      "knight": "Schwarzer Springer",
+      "pawn": "Schwarzer Bauer"
+    }
+  }
+}

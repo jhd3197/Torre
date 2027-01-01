@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LessonBoard } from './LessonBoard';
+import { Glyph } from '../../components/Glyph';
 import { NavIcon } from '../../components/NavIcon';
 import type { MascotPose } from '../../components/Reward';
 import { usePosition } from '../../hooks/useChess';
@@ -103,7 +104,7 @@ export function ExplainView({ step, onContinue, last, cinema }: StepProps<Explai
           </ol>
           <button type="button" className="icon-button" aria-label={t('step.nextMove')} disabled={ply === step.demo.length} onClick={() => stepTo(ply + 1)}><NavIcon to="next" /></button>
           <button type="button" className="icon-button lesson-replay" aria-label={t('step.replay')} title={t('step.replayTitle')} onClick={replay}>
-            <img src="art/ui3d/play.webp" alt="" width="15" height="15" />
+            <Glyph name="again" size={18} />
           </button>
         </div>
       )}

@@ -1,5 +1,6 @@
 // Sound (the main volume, effects and music) and Coach & voice (who speaks, how, and the voice packs).
 import { useTranslation } from 'react-i18next';
+import { Glyph } from '../../components/Glyph';
 import { effectsVolume, masterVolume, MOVE_SOUNDS, moveSoundStyle, MUSIC_DIPS, musicDip, muteAll, quietWhenHidden, SPEECH_SPEEDS, speechSpeed, voiceVolume } from '../../lib/audio';
 import { backgroundMusic, musicLevel } from '../../lib/music';
 import { soundEffects, useSounds } from '../../hooks/useSounds';
@@ -16,7 +17,7 @@ import { anchorId, ChoiceRow, Choices, FlagSwitch, LevelRow, Row, Subheading, Sw
 function SampleButton({ label, disabled, onClick }: { label: string; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" className="button settings-sample" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
-      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+      <Glyph name="play" size={18} />
     </button>
   );
 }

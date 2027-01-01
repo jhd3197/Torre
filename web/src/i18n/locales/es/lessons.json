@@ -1,9 +1,6 @@
 {
  "findLesson": "Buscar lecciones",
- "unfinishedOnly": "Sin terminar",
- "resumeOnly": "En curso",
  "noLesson": "No hay lecciones que coincidan.",
- "clearFilters": "Borrar filtros",
  "categories": {
   "basics": "Fundamentos",
   "openings": "Aperturas",
@@ -14,7 +11,6 @@
   "history": "Historia"
  },
  "meta": {
-  "minutes": "{{count}} min",
   "steps_one": "{{count}} paso",
   "steps_other": "{{count}} pasos",
   "stepsAbout_one": "{{count}} paso · unos {{minutes}} min",
@@ -37,8 +33,6 @@
  "list": {
   "tryAgain": "Intenta de nuevo",
   "loading": "Cargando lecciones…",
-  "completed": "{{done}} de {{total}} completadas.",
-  "followStory": "Sigue la historia en cambio",
   "empty": "No hay lecciones instaladas.",
   "groupDone": "{{done}} de {{total}} hechas",
   "problems_one": "No se pudo cargar un archivo de lección",
@@ -47,16 +41,13 @@
   "reviewDue_one": "Toca repasar un ejercicio de una lección que terminaste.",
   "reviewDue_other": "Toca repasar {{count}} ejercicios de lecciones que terminaste.",
   "reviewNow": "Repasar ahora",
-  "videos": "Videos",
-  "videosNote": "Mira la partida y luego recórrela en la lección."
+  "topics": "Temas"
  },
  "tile": {
   "completed": "Completado",
-  "continue": "Continuar · paso {{step}} de {{total}}",
-  "start": "Empezar",
   "bestAfter": "Mejor después: {{lessons}}",
   "known": "Sabida",
-  "video": "Video"
+  "step": "Paso {{step}} de {{total}}"
  },
  "view": {
   "allLessons": "Todas las lecciones",
@@ -78,9 +69,7 @@
   "step": "Paso {{number}}",
   "stepTitled": "Paso {{number}}: {{title}}",
   "stepNotReached": "Paso {{number}} (aún no alcanzado)",
-  "complete": "Completado",
   "stepOf": "Paso {{number}} de {{count}}",
-  "intro": "Intro",
   "leave": "Salir de la lección",
   "inThisLesson": "En esta lección"
  },
@@ -152,13 +141,8 @@
  },
  "finished": {
   "closing": "¡Muy bien! Terminaste {{title}}.",
-  "kicker": "Lección completada",
   "title": "¡Muy bien!",
   "youFinished": "Terminaste <strong>{{title}}</strong>.",
-  "xpEarned": "XP obtenida",
-  "firstTry": "Primer intento",
-  "dayStreak": "Racha diaria",
-  "upNext": "A continuación",
   "next": "Siguiente: {{title}}",
   "backToMap": "Volver al mapa",
   "backToPath": "Volver al camino",
@@ -166,11 +150,13 @@
   "backToGame": "Volver a la partida",
   "practise": "Practícalo con problemas",
   "again": "Repásalo de nuevo",
-  "reviewLater": "Sus ejercicios vuelven para repasar en Entrenar en uno o dos días, y luego cada vez con menos frecuencia mientras los sigas resolviendo.",
+  "reviewLater": "En uno o dos días te vuelven a salir sus ejercicios, para que no se te olviden.",
   "perfect": "¡Lección perfecta!",
   "xp": "XP",
-  "hints": "Pistas",
-  "time": "Tiempo"
+  "noHints": "Sin pistas",
+  "hintsUsed_one": "{{count}} pista",
+  "hintsUsed_other": "{{count}} pistas",
+  "took": "{{help}}, en {{time}}"
  },
  "intro": {
   "kinds": {
@@ -221,7 +207,7 @@
   "promotion": "Eso le permite a {{opponent}} coronar un peón.",
   "material_one": "Unas jugadas después tienes un peón menos.",
   "material_other": "Unas jugadas después tienes {{count}} puntos de material menos.",
-  "missedMate": "La jugada de la lección gana por la fuerza; esta deja escapar la victoria.",
+  "missedMate": "La jugada correcta gana por la fuerza; esta deja escapar la victoria.",
   "worse": "Stockfish la valora {{pawns}} peones peor que la jugada de la lección."
  },
  "placement": {

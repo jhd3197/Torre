@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { Glyph } from '../../components/Glyph';
 import { api } from '../../lib/api';
+import { usePhone } from '../../hooks/usePhone';
+import { isHosted } from '../../lib/studio';
 import { useGameData, useToast } from '../../state/AppData';
-import { anchorId, Row, Subheading } from './controls';
+import { anchorId, Door, Row, Subheading } from './controls';
 
 /** GET /api/about (api_games.about). */
 interface About {
@@ -21,6 +23,7 @@ const SHORTCUTS = [['[', 'rail'], ['arrows', 'step'], ['F', 'flip'], ['Esc', 'cl
 
 /** What Torre is built on; installed engines are credited from their own entries below these. */
 const CREDITS = [
+  { name: 'Stockfish.js 19.0.2', license: 'GPL-3.0', url: 'https://github.com/nmrugg/stockfish.js/tree/v19.0.2', key: 'stockfish' },
   { name: 'python-chess', license: 'GPL-3.0', url: 'https://github.com/niklasf/python-chess', key: 'pythonChess' },
   { name: 'Lichess puzzle database', license: 'CC0', url: 'https://database.lichess.org/#puzzles', key: 'puzzles' },
   { name: 'Kokoro', license: 'Apache-2.0', url: 'https://github.com/hexgrad/kokoro', key: 'kokoro' },
@@ -30,7 +33,7 @@ const CREDITS = [
 export function AboutSection() {
   const { t } = useTranslation('settings');
   const { hash } = useLocation();
-  const id = anchorId('about.support');
+  const id = anchorId('about.support'), hosted = isHosted();
   const source = location.hostname === 'torre.sh' ? 'studio' : 'desktop';
 
   return (
@@ -45,28 +48,27 @@ export function AboutSection() {
           <p>{t('about.supportNote')}</p>
           <div className="torre-support-links">
             <a href={`https://github.com/sponsors/jhd3197?metadata_project=torre&metadata_source=${source}`} target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                <path d="M12 21 3.7 12.5a5.6 5.6 0 0 1 7.9-8L12 5l.4-.5a5.6 5.6 0 0 1 7.9 8Z" />
-              </svg>
+              <Glyph name="heart" size={18} />
               GitHub Sponsors
             </a>
             <a href="https://buymeacoffee.com/jhd3197" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2" />
-              </svg>
+              <Glyph name="cup" size={18} />
               {t('about.coffee')}
             </a>
           </div>
         </div>
       </details>
-      <StudioDetails />
+      {hosted && <Door text="about.help" to="feedback" />}
+      <StudioDetails hosted={hosted} />
     </>
   );
 }
 
-function StudioDetails() {
+/** A player of torre.sh has no data folder and no engines to look after. */
+function StudioDetails({ hosted }: { hosted: boolean }) {
   const { t } = useTranslation('settings');
   const toast = useToast();
+  const phone = usePhone();
   const { engines } = useGameData();
   const [about, setAbout] = useState<About | null>(null);
   const [failed, setFailed] = useState(false);
@@ -94,31 +96,35 @@ function StudioDetails() {
           <p className="settings-release"><strong>{release.title}</strong> {release.summary}</p>
         </div>
       )}
-      <Row id={anchorId('about.data')} label={t('about.data')} note={t('about.dataNote')} keepNote>
-        <button type="button" className="button" onClick={() => void copyPath()}>{t('about.copy')}</button>
-      </Row>
-      <code className="settings-path">{about.dataDir}</code>
+      {!hosted && <>
+        <Row id={anchorId('about.data')} label={t('about.data')} note={t('about.dataNote')} keepNote>
+          <button type="button" className="button" onClick={() => void copyPath()}>{t('about.copy')}</button>
+        </Row>
+        <code className="settings-path">{about.dataDir}</code>
 
-      <Subheading id={anchorId('about.engines')}>{t('about.engines')}</Subheading>
-      {installed.length ? (
-        <ul className="settings-about-list">
-          {installed.map(engine => (
-            <li key={engine.id}>
-              <strong>{engine.name}</strong>
-              <span>{engine.version ?? t('about.noVersion')}</span>
-              <a href={engine.repo_url} target="_blank" rel="noreferrer">{engine.license}</a>
-            </li>
-          ))}
-        </ul>
-      ) : <p className="settings-section-note">{t('about.noEngines')}</p>}
+        <Subheading id={anchorId('about.engines')}>{t('about.engines')}</Subheading>
+        {installed.length ? (
+          <ul className="settings-about-list">
+            {installed.map(engine => (
+              <li key={engine.id}>
+                <strong>{engine.name}</strong>
+                <span>{engine.version ?? t('about.noVersion')}</span>
+                <a href={engine.repo_url} target="_blank" rel="noreferrer">{engine.license}</a>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="settings-section-note">{t('about.noEngines')}</p>}
+      </>}
 
-      <Subheading id={anchorId('about.shortcuts')}>{t('about.shortcuts')}</Subheading>
-      <dl className="settings-shortcuts">
-        {SHORTCUTS.map(([key, what]) => [
-          <dt key={what}><kbd>{key === 'arrows' ? t('about.keys.arrows') : key}</kbd></dt>,
-          <dd key={`${what}-d`}>{t(`about.keys.${what}`)}</dd>,
-        ])}
-      </dl>
+      {!phone && <>
+        <Subheading id={anchorId('about.shortcuts')}>{t('about.shortcuts')}</Subheading>
+        <dl className="settings-shortcuts">
+          {SHORTCUTS.map(([key, what]) => [
+            <dt key={what}><kbd>{key === 'arrows' ? t('about.keys.arrows') : key}</kbd></dt>,
+            <dd key={`${what}-d`}>{t(`about.keys.${what}`)}</dd>,
+          ])}
+        </dl>
+      </>}
 
       <Subheading id={anchorId('about.credits')}>{t('about.credits')}</Subheading>
       <ul className="settings-about-list">

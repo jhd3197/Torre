@@ -17,7 +17,7 @@
   small { font-size: $fs-sm; }
   p { line-height: 1.45; font-weight: 600; }
   a { color: inherit; text-decoration: none; }
-  :is(input, select, textarea, button):not(.square) {
+  :is(input, select, textarea, button):not(.square, .start-button) {
     min-height: 44px;
     color: inherit;
     font: inherit;
@@ -27,8 +27,8 @@
     padding: 8px 12px;
   }
   button:not(.square), a { cursor: pointer; touch-action: manipulation; }
-  button:not(.square):disabled { opacity: .54; cursor: default; }
-  button:not(.square):enabled:active { transform: translateY(1px); }
+  button:not(.square, .start-button):disabled { opacity: .54; cursor: default; }
+  button:not(.square, .start-button):enabled:active { transform: translateY(1px); }
   button.primary, button[aria-current=true] { color: $white; background: $brand-green; border-color: transparent; }
   // The shared board controls the size, focus, and palette of each square.
   .board-wrap { padding: 0; width: 100%; }

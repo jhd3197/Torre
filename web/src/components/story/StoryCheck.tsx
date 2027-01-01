@@ -6,6 +6,8 @@ import { api } from '../../lib/api';
 import { PlayView } from '../../pages/LessonsPage/PlayView';
 import type { PlayStep, StoryCheckResult } from '../../types';
 import { Mascot } from '../Reward';
+import { Stuck } from '../Stuck';
+import { Place } from './Place';
 import { Glyph } from '../Glyph';
 import { Toast } from '../Toast';
 
@@ -31,14 +33,16 @@ export function StoryCheckPage() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tries, setTries] = useState(0);
   const frame = useRef<HTMLElement>(null);
   useEffect(() => {
     const controller = new AbortController();
+    setError(null);
     api<{ exercises: Exercise[] }>('api/story/placement', undefined, controller.signal)
       .then(data => setExercises(data.exercises))
       .catch(e => { if (!controller.signal.aborted) setError((e as Error).message); });
     return () => controller.abort();
-  }, []);
+  }, [tries]);
   useEffect(() => {
     if (frame.current) {
       frame.current.focus({ preventScroll: true });
@@ -80,61 +84,64 @@ export function StoryCheckPage() {
   const back = <Link className="text-button" to={exitPath} replace>{exitLabel}</Link>;
   const level = outcome && t(`check.${outcome.placement.band}`);
   return (
-    <section ref={frame} className="lesson-screen story-check" tabIndex={-1} aria-label={t('check.start')}>
-      {!step || (!outcome && (busy || error)) ? (
-        <div className="lessons-empty">
-          {error ? <p role="alert">{error}</p> : <p role="status">{t('page.loading')}</p>}
-          {exercise && error && <button type="button" className="button" onClick={next}>{t('gauntlet.retry')}</button>}
-          {back}
-        </div>
-      ) : outcome ? (
-        <div className="lesson-done">
-          <Mascot pose={outcome.placement.band === 'ready' ? 'clap' : 'salute'} size={96} />
-          <h2>{level}</h2>
-          <p className="done-sub">{t(outcome.placement.score ? 'check.score' : 'check.encourage', { ...outcome.placement })}</p>
-          {outcome.eligible.length > 0 && (
-            <div className="story-check-lessons">
-              <strong>{t('check.canSkip')}</strong>
-              <ul>
-                {exercises.filter(item => outcome.eligible.includes(item.slug)).map(item =>
-                  <li key={item.slug}><Glyph name="check" /> {item.title}</li>)}
-              </ul>
-              <p>{t('check.replay')}</p>
-            </div>
-          )}
-          {outcome.next && <strong>{t('check.next', { title: outcome.next })}</strong>}
-          {error && <p role="alert">{error}</p>}
-          {outcome.eligible.length > 0 ? (
-            <>
-              <button type="button" className="button primary squishy" disabled={busy} onClick={() => skip(outcome.eligible)}>
-                {t('check.skip', { count: outcome.eligible.length })}
-              </button>
-              {back}
-            </>
-          ) : (
-            <Link className="button primary squishy" to={exitPath} replace state={{ jumpToNext: !fromBots }}>{exitLabel}</Link>
-          )}
-        </div>
-      ) : (
-        <>
-          <header className="lesson-top">
-            <Link className="lesson-exit" to={exitPath} replace aria-label={exitLabel}><Glyph name="cross" /></Link>
-            <div className="lesson-top-name">
-              <span>{t('check.start')}</span>
-              <strong>{exercise.title}</strong>
-            </div>
-            <div className="lesson-bars" role="progressbar" aria-label={t('check.start')}
-              aria-valuenow={at} aria-valuemin={0} aria-valuemax={exercises.length}>
-              {exercises.map((item, i) => <span key={item.slug} className={i < at ? 'done' : i === at ? 'current' : ''} />)}
-            </div>
-            <span className="lesson-top-count">{at + 1} / {exercises.length}</span>
-          </header>
-          <PlayView key={exercise.slug} step={step} cinema={{ ...voice, autoplay: false, slug: exercise.slug }}
-            report={run => setResults(prev => ({ ...prev, [exercise.slug]: run.firstTry && !run.hintsUsed && !run.revealsUsed }))}
-            onContinue={next} pass={{ label: t('check.pass'), onClick: next }} last={last} />
-        </>
-      )}
-      <Toast />
-    </section>
+    <main>
+      <h1 className="sr-only">{t('check.start')}</h1>
+      <section ref={frame} className="lesson-screen story-check" tabIndex={-1} aria-label={t('check.start')}>
+        {!step || (!outcome && (busy || error)) ? (
+          <div className="lessons-empty">
+            {error ? <Stuck action={{ label: t('gauntlet.retry'), onClick: exercise ? next : () => setTries(n => n + 1) }}>{error}</Stuck>
+              : <p role="status">{t('page.loading')}</p>}
+            {back}
+          </div>
+        ) : outcome ? (
+          <Place category="basics" className="lesson-done check-done">
+            <Mascot pose={outcome.placement.band === 'ready' ? 'clap' : 'salute'} size={150} />
+            <h2>{level}</h2>
+            <p className="done-sub">{t(outcome.placement.score ? 'check.score' : 'check.encourage', { ...outcome.placement })}</p>
+            {outcome.eligible.length > 0 && (
+              <div className="story-check-lessons">
+                <strong>{t('check.canSkip')}</strong>
+                <ul>
+                  {exercises.filter(item => outcome.eligible.includes(item.slug)).map(item =>
+                    <li key={item.slug}><Glyph name="check" /> {item.title}</li>)}
+                </ul>
+                <p>{t('check.replay')}</p>
+              </div>
+            )}
+            {outcome.next && <strong>{t('check.next', { title: outcome.next })}</strong>}
+            {error && <p role="alert">{error}</p>}
+            {outcome.eligible.length > 0 ? (
+              <>
+                <button type="button" className="button primary squishy" disabled={busy} onClick={() => skip(outcome.eligible)}>
+                  {t('check.skip', { count: outcome.eligible.length })}
+                </button>
+                {back}
+              </>
+            ) : (
+              <Link className="button primary squishy" to={exitPath} replace state={{ jumpToNext: !fromBots }}>{exitLabel}</Link>
+            )}
+          </Place>
+        ) : (
+          <>
+            <header className="lesson-top">
+              <Link className="lesson-exit" to={exitPath} replace aria-label={exitLabel}><Glyph name="cross" /></Link>
+              <div className="lesson-top-name">
+                <span>{t('check.start')}</span>
+                <strong>{exercise.title}</strong>
+              </div>
+              <div className="lesson-bars" role="progressbar" aria-label={t('check.start')}
+                aria-valuenow={at} aria-valuemin={0} aria-valuemax={exercises.length}>
+                {exercises.map((item, i) => <span key={item.slug} className={i < at ? 'done' : i === at ? 'current' : ''} />)}
+              </div>
+              <span className="lesson-top-count">{at + 1} / {exercises.length}</span>
+            </header>
+            <PlayView key={exercise.slug} step={step} cinema={{ ...voice, autoplay: false, slug: exercise.slug }}
+              report={run => setResults(prev => ({ ...prev, [exercise.slug]: run.firstTry && !run.hintsUsed && !run.revealsUsed }))}
+              onContinue={next} pass={{ label: t('check.pass'), onClick: next }} last={last} />
+          </>
+        )}
+        <Toast />
+      </section>
+    </main>
   );
 }

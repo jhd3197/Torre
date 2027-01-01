@@ -1,10 +1,9 @@
-// Shared styles load with the shell. Each lazy page imports its own partials.
+// Shared styles load with the shell. Each page that loads on its own imports its own partials.
 // Keep cross-page controls here so their appearance never depends on visit order.
 @use "fonts";
 @use "studio";
 @use "insights";
-@use "bot-lobby";
-@use "bot-collections";
+@use "bots";
 @use "train";
 @use "lessons";
 @use "play-coach";
@@ -12,8 +11,11 @@
 @use "brand";
 @use "legends";
 @use "rail";
+@use "player-face";
 @use "controls";
+@use "start";
 @use "motion";
+@use "result";
 // Game review: last, so it settles the older workspace layers for that mode.
 @use "review";
 
@@ -24,3 +26,4 @@
 @use "phone";
 @use "shared-parts";
 @use "board";
+@use "game";

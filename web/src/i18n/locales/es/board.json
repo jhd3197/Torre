@@ -139,7 +139,8 @@
   "whiteToMove": "Blancas al movimiento",
   "blackToMove": "Negras al movimiento",
   "check": "Jaque",
-  "loading": "Cargando…"
+  "loading": "Cargando…",
+  "yourMove": "Te toca"
  },
  "arrows": {
   "playedInGame": "Jugada en la partida",
@@ -156,7 +157,6 @@
  },
  "moves": {
   "heading": "Jugadas",
-  "inProgress": "EN CURSO",
   "goTo": "Ir a la jugada {{number}}, {{san}}{{grade}}",
   "label": "Jugadas de la partida",
   "empty": "Aún no hay jugadas.",
@@ -228,8 +228,6 @@
   }
  },
  "players": {
-  "white": "BLANCAS",
-  "black": "NEGRO",
   "ahead_one": "{{count}} peón de material de ventaja",
   "ahead_other": "{{count}} peones de material de ventaja"
  },
@@ -256,15 +254,12 @@
   "clear": "Borrar"
  },
  "analysis": {
-  "queue_one": "{{count}} partida pendiente",
-  "queue_other": "{{count}} partidas pendientes",
-  "batch_one": "Analizar 1 partida",
-  "batch_other": "Analizar {{count}} más",
-  "hosted": "El servidor reutiliza los análisis guardados. Tú decides cuándo continuar.",
+  "batch_one": "Analizarla",
+  "batch_other": "Analizar {{count}} partidas",
   "running": "Analizando tus partidas",
   "progress": "{{done}} de {{total}}",
   "versus": "contra {{opponent}}",
-  "unknown": "Desconocido",
+  "unknown": "alguien",
   "progressLabel": "Progreso del análisis",
   "stop": "Detente",
   "stopped": "Análisis detenido",
@@ -276,11 +271,9 @@
   "toAnalyze_other": "{{count}} partidas por analizar, {{outdated}} con puntuación antigua",
   "notAnalyzedYet_one": "{{count}} partidas sin analizar aún",
   "notAnalyzedYet_other": "{{count}} partidas sin analizar aún",
-  "estimate": "Stockfish revisa cada jugada · unos {{minutes}} min · puedes seguir usando el estudio",
+  "estimate": "Unos {{minutes}} min. Mientras tanto puedes seguir jugando.",
   "all": "Analizar todo",
-  "mining": "Convirtiendo tus errores en puzzles",
-  "mined_one": "{{count}} puzzle de tus partidas hasta ahora",
-  "mined_other": "{{count}} puzzles de tus partidas hasta ahora"
+  "mining": "Convirtiendo tus errores en puzzles"
  },
  "coachRook": {
   "reviewing": "¿Mirando hacia atrás? Vuelve a la posición en vivo para seguir jugando.",
@@ -299,9 +292,7 @@
   "name": "El nombre.",
   "idea": "La idea.",
   "lesson": "Lección: apréndela",
-  "famousGame": "Partida famosa: {{label}}",
-  "library": "Biblioteca de aperturas",
-  "libraryIntro": "De dónde vienen los nombres y qué busca lograr cada apertura."
+  "famousGame": "Partida famosa: {{label}}"
  },
  "stars_one": "{{count}} de 3 estrellas",
  "stars_other": "{{count}} de 3 estrellas",
@@ -338,6 +329,7 @@
   }
  },
  "panel": {
+  "ai": "IA",
   "label": "Panel de la partida",
   "moves": "Jugadas",
   "engine": "Motor",

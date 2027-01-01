@@ -13,6 +13,7 @@ import { api } from '../../lib/api';
 import { GRADE_INFO, gradeIcon, gradeOf, isBadge } from '../../lib/grades';
 import { describeEval, scoreLabel, startPly } from '../../lib/format';
 import { VerdictText } from './VerdictText';
+import { Glyph } from '../Glyph';
 import type { ExploredLine } from './ExploreLine';
 import type { AnalyzedMove, Color, EngineLine, Move } from '../../types';
 import { sanText } from '../../lib/notation';
@@ -166,11 +167,7 @@ export function MoveVerdict({ initialFen, moves, cursor, judged, bestUci, engine
         {voice && (
           <button type="button" className="icon-button verdict-voice" aria-pressed={voice.on} onClick={voice.onToggle}
             title={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')} aria-label={t(voice.on ? 'verdict.voiceOff' : 'verdict.voiceOn')}>
-            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 9h4l5-4v14l-5-4H3z" />
-              <path d={voice.on ? 'M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12' : 'm16 10 5 5m0-5-5 5'} />
-            </svg>
+            <Glyph name={voice.on ? 'sound' : 'mute'} size={20} />
           </button>
         )}
         {action}

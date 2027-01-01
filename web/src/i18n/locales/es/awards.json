@@ -1,14 +1,12 @@
 {
- "remaining": "Faltan {{value}} para {{tier}}",
- "completeTier": "Todos los niveles conseguidos",
  "families": {
   "milestones": "Hitos",
   "tactics": "Tácticas",
   "strategy": "Estrategia"
  },
  "tiers": {
-  "locked": "Bloqueado",
-  "unlocked": "Desbloqueado",
+  "locked": "Por ganar",
+  "unlocked": "Ganado",
   "bronze": "Bronce",
   "silver": "Plata",
   "gold": "Oro"
@@ -17,7 +15,20 @@
  "label": "Premios",
  "earned_one": "{{count}} de {{total}} premios ganados",
  "earned_other": "{{count}} de {{total}} premios ganados",
- "intro": "Cada partida que juegas y cada problema que resuelven cuentan. Desbloquea un premio y sigue para ganar bronce, plata y oro.",
- "maxed": "{{value}} {{unit}} · al máximo",
- "toNext": "{{value}} / {{next}} {{unit}}"
+ "turn": "Darle la vuelta",
+ "close": "Cerrar",
+ "step": "{{tier}}: {{value}} {{unit}}",
+ "way": {
+  "play": "Jugar contra un bot",
+  "puzzles": "Resolver problemas",
+  "games": "Repasar una partida",
+  "import": "Traer tus partidas"
+ },
+ "nearly_one": "{{title}}: falta {{value}}",
+ "nearly_other": "{{title}}: faltan {{value}}",
+ "standing": "{{title}}, {{tier}}, {{value}} {{unit}}",
+ "allGold": "Aquí todo es oro",
+ "failed": "Tus premios no se cargaron.",
+ "again": "Intentar de nuevo",
+ "colour": "Color"
 }

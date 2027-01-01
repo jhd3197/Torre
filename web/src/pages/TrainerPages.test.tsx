@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { fakeServer, renderAt, START, playMove } from '../test/harness';
+import { resetAiStatus } from '../lib/ai';
 import { SCORING_VERSION } from '../lib/grades';
 import type { GameDetail } from '../types';
 
@@ -14,29 +15,153 @@ const WALK = {
 };
 
 const move = (from: string, to: string) => playMove(from, to);
+/** The first press circles the piece, the second plays the move. */
+const reveal = async () => {
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Hint' })).toBeEnabled(), SLOW);
+  fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Show the solution' }));
+};
 
 test('the walkthrough replays to an error and accepts a better move', async () => {
   const server = fakeServer();
   server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/games/1/coach', () => ({ slips: [{ ply: 3, line: 'This move left a piece with no defender.',
+    idea: 'Before every move, check what your opponent can take for free.' }] }));
   server.on('api/judge', () => ({ verdict: 'good', loss: 0, cp: 40, expected_cp: 40, line: ['Nf3', 'Nc6'], uci: ['g1f3', 'b8c6'] }));
   server.on('api/trainer/mistakes/result', body => ({ best: body?.found, total: body?.total, runs: 1 }));
   renderAt('/train/mistakes/1');
-  expect(await screen.findByText(/Find a better move/, undefined, SLOW)).toHaveTextContent('You played d4 here, a mistake.');
+  expect(await screen.findByText(/Find a better move/, undefined, SLOW)).toHaveTextContent('You played d4. This move left a piece with no defender. Find a better move.');
+  // The grade shows as it does in the review: its coin, its word and the move.
+  expect(document.querySelector('.grade-tag')).toHaveTextContent('MistakeMove 2');
+  expect(document.querySelector('.grade-tag img')).toHaveAttribute('src', expect.stringContaining('mistake'));
   await move('White knight on g1', 'Empty f3');
-  expect(await screen.findByText(/The engine’s choice/, undefined, SLOW)).toHaveTextContent('Nf3');
+  expect(await screen.findByText(/is the best move/, undefined, SLOW)).toHaveTextContent('Nf3 is the best move. Before every move, check what your opponent can take for free.');
   expect(server.calls.find(c => c.path === 'api/judge')?.body).toMatchObject({ moves: ['e2e4', 'e7e5'], move: 'g1f3', expected: 'g1f3' });
   fireEvent.click(screen.getByRole('button', { name: 'In the game d4' }));
   expect(await screen.findByRole('button', { name: 'White pawn on d4' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Reply Nc6' }));
   expect(await screen.findByRole('button', { name: 'Black knight on c6' })).toBeInTheDocument();
   expect(server.calls.some(c => c.path === 'api/engine')).toBe(false);
-  fireEvent.click(screen.getByRole('button', { name: 'See summary' }));
+  fireEvent.click(screen.getByRole('button', { name: /See how it went/ }));
   expect(await screen.findByText('You found 1 of 1.')).toBeInTheDocument();
   await waitFor(() => expect(server.calls.find(c => c.path === 'api/trainer/mistakes/result')?.body).toEqual({ gameId: 1, found: 1, total: 1 }));
-  expect(await screen.findByText('Your best: 1 of 1 (1 runs).')).toBeInTheDocument();
+  // A first run has no best to beat.
+  expect(screen.queryByText(/Your best/)).toBeNull();
+  for (const way of screen.getAllByRole('link', { name: 'Back to the game' })) expect(way).toHaveAttribute('href', '/games/1');
 });
 
-test('repeating the game move is a miss; the answer and engine line are revealed', async () => {
+test('a free piece you walked past has its own rule, not the one that guards your pieces', async () => {
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/games/1/coach', () => ({ slips: [{ ply: 3, line: 'There was a free piece to take here.',
+    idea: 'Before every move, check what your opponent can take for free.', seek: { rule: 'Look for checks, captures and threats.', clue: 'Something is free to take.' } }] }));
+  server.on('api/judge', () => ({ verdict: 'good', loss: 0, line: ['Nf3', 'Nc6'], uci: ['g1f3', 'b8c6'] }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText(/is the best move/, undefined, SLOW)).toHaveTextContent('Nf3 is the best move. Look for checks, captures and threats.');
+});
+
+test('a move that fails shows what answers it, and can be tried again', async () => {
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], best: 'b1c3', best_san: 'Nc3' }] }));
+  server.on('api/judge', () => ({ verdict: 'worse', loss: 320, line: ['Nf3', 'Nf6'], uci: ['g1f3', 'g8f6'], motifs: ['hangingPiece'], material: -3 }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText(/doesn’t fix it/)).toHaveTextContent('Nf3 doesn’t fix it. That leaves a piece Black can take for free.');
+  expect(await screen.findByRole('button', { name: 'Black knight on f6' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+  expect(await screen.findByText(/Find a better move/)).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on g1' })).toBeInTheDocument();
+});
+
+test('the best move is accepted before the engine has answered', async () => {
+  const server = fakeServer();
+  let answer = (_: object) => {};
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/judge', () => new Promise(resolve => { answer = resolve; }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText(/is the best move/)).toHaveTextContent('Nf3');
+  expect(screen.getByRole('button', { name: /See how it went/ })).toBeEnabled();
+  // What the opponent answers joins the moves to look back at when it is known.
+  expect(screen.queryByRole('button', { name: /^Reply/ })).toBeNull();
+  answer({ verdict: 'good', loss: 0, line: ['Nf3', 'Nc6'], uci: ['g1f3', 'b8c6'] });
+  expect(await screen.findByRole('button', { name: 'Reply Nc6' })).toBeInTheDocument();
+});
+
+test('another move is on the board while it is checked, and goes back when that fails', async () => {
+  const server = fakeServer();
+  let fail = (_: Error) => {};
+  server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], best: 'b1c3', best_san: 'Nc3' }] }));
+  server.on('api/judge', () => new Promise((_, reject) => { fail = reject; }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await move('White knight on g1', 'Empty f3');
+  expect(await screen.findByText('Checking your move…')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on f3' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Hint' })).toBeDisabled();
+  fail(new Error('The engine stopped.'));
+  expect(await screen.findByText('The engine stopped.')).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'White knight on g1' })).toBeInTheDocument();
+  expect(await screen.findByText(/Find a better move/)).toBeInTheDocument();
+});
+
+test('the inaccuracies are a second round, offered at the end', async () => {
+  const server = fakeServer();
+  const small = { ...WALK.mistakes[0], ply: 1, move_number: 1, class: 'inaccuracy', played: 'e2e4', played_san: 'e4' };
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/trainer/mistakes/1?inaccuracies=1', () => ({ ...WALK, mistakes: [small, ...WALK.mistakes] }));
+  server.on('api/trainer/mistakes/result', body => ({ best: body?.found, total: body?.total, runs: 1 }));
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  expect(screen.queryByText(/inaccurac/)).toBeNull();
+  await reveal();
+  fireEvent.click(screen.getByRole('button', { name: /See how it went/ }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Look at 1 inaccuracy too' }));
+  expect(await screen.findByText(/Find a better move/, undefined, SLOW)).toHaveTextContent('You played e4.');
+  expect(document.querySelector('.grade-tag')).toHaveTextContent('InaccuracyMove 1');
+});
+
+test('the coach names the mistake the way the page writes moves', async () => {
+  resetAiStatus();
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [{ ...WALK.mistakes[0], played: 'd1b3', played_san: 'Qb3' }] }));
+  server.on('api/ai/status?feature=explain', () => ({ available: true }));
+  server.on('api/explain', body => (body as { cachedOnly?: boolean }).cachedOnly ? { answer: null } : { answer: { text: 'Qb3 leaves a knight on e4.' } });
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await reveal();
+  fireEvent.click(await screen.findByRole('button', { name: 'Why was Qb3 a mistake?' }, SLOW));
+  expect(await screen.findByText('Qb3 leaves a knight on e4.', {}, SLOW)).toBeInTheDocument();
+  // The page may look for a saved answer again at any time. The question itself goes out once.
+  expect(server.calls.filter(c => c.path === 'api/explain' && !(c.body as { cachedOnly?: boolean }).cachedOnly).map(c => c.body)).toEqual([{ fen: 'x', move: 'Qb3' }]);
+  resetAiStatus();
+});
+
+test('Why? opens the explanation without a second tap, in Rooky’s bubble', async () => {
+  resetAiStatus();
+  const server = fakeServer();
+  server.on('api/trainer/mistakes/1', () => WALK);
+  server.on('api/ai/status?feature=explain', () => ({ available: true }));
+  server.on('api/explain', body => (body as { cachedOnly?: boolean }).cachedOnly ? { answer: null } : { answer: { text: 'Your pawn on d4 can be taken.' } });
+  renderAt('/train/mistakes/1');
+  await screen.findByText(/Find a better move/, undefined, SLOW);
+  await reveal();
+  expect(screen.queryByText('Your pawn on d4 can be taken.')).toBeNull();
+  fireEvent.click(await screen.findByRole('button', { name: 'Why?' }, SLOW));
+  const said = await screen.findByText('Your pawn on d4 can be taken.', {}, SLOW);
+  expect(said.closest('.coach-bubble')).toHaveTextContent('MistakeMove 2');
+  // Asked once, and hiding it keeps the answer.
+  expect(server.calls.filter(c => c.path === 'api/explain' && !c.body?.cachedOnly)).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Hide' }));
+  expect(screen.getByRole('button', { name: 'Why?' })).toBeInTheDocument();
+  resetAiStatus();
+});
+
+test('repeating the game move is a miss; the answer waits until it is asked for', async () => {
   const server = fakeServer();
   server.on('api/trainer/mistakes/1', () => WALK);
   server.on('api/trainer/mistakes/result', body => ({ best: body?.found, total: body?.total, runs: 1 }));
@@ -44,13 +169,13 @@ test('repeating the game move is a miss; the answer and engine line are revealed
   await screen.findByText(/Find a better move/, undefined, SLOW);
   await move('White pawn on d2', 'Empty d4');
   expect(await screen.findByText(/is the move you played/)).toBeInTheDocument();
-  expect(screen.getByText(/The answer was/)).toHaveTextContent('Nf3');
-  expect(await screen.findByText('Engine line: e4 e5')).toBeInTheDocument();
+  expect(screen.queryByText(/Nf3/)).toBeNull();
   expect(server.calls.some(c => c.path === 'api/judge')).toBe(false);
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-  expect(screen.getByText(/Find a better move/)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Show the answer' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'See summary' }));
+  fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+  expect(await screen.findByText(/Find a better move/)).toBeInTheDocument();
+  await reveal();
+  expect(await screen.findByText(/is the best move/)).toHaveTextContent('Nf3');
+  fireEvent.click(await screen.findByRole('button', { name: /See how it went/ }));
   expect(await screen.findByText('You found 0 of 1.')).toBeInTheDocument();
 });
 
@@ -59,7 +184,7 @@ test('a game without errors says so', async () => {
   server.on('api/trainer/mistakes/1', () => ({ ...WALK, mistakes: [] }));
   renderAt('/train/mistakes/1');
   expect(await screen.findByText(/No mistakes or blunders/)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Back to the game' })).toHaveAttribute('href', '/games/1');
+  for (const way of screen.getAllByRole('link', { name: 'Back to the game' })) expect(way).toHaveAttribute('href', '/games/1');
 });
 
 test('an analyzed game with errors links to the walkthrough', async () => {

@@ -1,0 +1,266 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// A game on a computer: the board, and beside it whoever sits across from you, what they say, the moves and the keys.
+@include up(md) {
+  .shell main .workspace[data-mode='play']:not(.phone-workspace):not(:has(.play-table, .journey-table)) {
+    .player {
+      gap: 10px;
+      padding: 0;
+      > div {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+      }
+      small {
+        margin: 0;
+        font-size: $fs-sm;
+        font-weight: 600;
+      }
+    }
+    .player-avatar {
+      width: 34px;
+      height: 34px;
+    }
+    .player-lead {
+      margin: 0;
+      font: 700 #{$fs-sm} $font-sans;
+      color: $sage-600;
+    }
+    .player-note {
+      margin-left: auto;
+      flex: none;
+      font-size: $fs-md;
+      font-weight: 650;
+      color: $sage-600;
+      &[data-you] {
+        padding: 5px 12px;
+        border-radius: 10px;
+        background: $sunlight;
+        color: $ink;
+        font-weight: 800;
+      }
+    }
+
+    .play-scene.at-side {
+      height: clamp(132px, 32dvh, 340px);
+    }
+    .window-controls :is(button, select) {
+      border: 0;
+      background-color: rgba($ivory, .92);
+      color: $ink;
+      font-size: $fs-sm;
+      &:hover {
+        background-color: $white;
+      }
+    }
+    .play-talk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px 6px;
+      > div {
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        gap: 8px;
+      }
+      &:not(:has(p, div > div)) {
+        display: none;
+      }
+    }
+    .play-figure {
+      flex: none;
+      width: 78px;
+      height: 104px;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+    .bot-speech, .coach-bubble {
+      border: 0;
+      margin: 0;
+      font-size: $fs-base;
+      font-weight: 700;
+      font-style: normal;
+      line-height: 1.35;
+      min-height: 0;
+      color: $ink;
+      background: $table-cream;
+    }
+    .coach-bubble {
+      padding: 10px 16px;
+      border-radius: 16px;
+      &::before {
+        border: 0;
+        background: inherit;
+      }
+    }
+    .bot-speech {
+      @include bubble(top);
+      background: $table-cream;
+      justify-self: center;
+      text-align: center;
+    }
+    .play-talk[data-figure] .bot-speech {
+      @include bubble(left);
+      background: $table-cream;
+      justify-self: start;
+      text-align: left;
+    }
+    .coach-rook {
+      padding: 0;
+      border: 0;
+      gap: 12px;
+      .mascot {
+        width: 46px;
+        height: 46px;
+      }
+    }
+    // Rooky as the opponent already sits across from you, so his words need no second picture of him.
+    .play-talk[data-self] :is(.coach-rook, .play-coach-head) {
+      display: flex;
+      justify-content: center;
+      .mascot {
+        display: none;
+      }
+    }
+    .play-talk[data-self]:not([data-figure]) .coach-bubble {
+      @include bubble(top);
+      background: $table-cream;
+      flex: 0 1 auto;
+      text-align: center;
+      &::before {
+        content: none;
+      }
+    }
+    .play-about {
+      margin: 0;
+      font-size: $fs-sm;
+      font-weight: 600;
+      color: $sage-600;
+      text-align: center;
+      text-wrap: balance;
+      &::first-letter {
+        text-transform: uppercase;
+      }
+      span + span::before {
+        content: ' · ';
+      }
+    }
+    .play-talk[data-figure] .play-about {
+      text-align: left;
+      span {
+        display: block;
+        &::before {
+          content: none;
+        }
+      }
+    }
+    .settings-fields {
+      margin: 0;
+      padding: 6px 18px;
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: $fs-md;
+        font-weight: 700;
+      }
+    }
+
+    // With a coach there is more to read. The moves give way first, and the keys stay in view.
+    .analysis-panel .panel-moves {
+      flex-basis: 84px;
+    }
+    .play-foot {
+      position: sticky;
+      z-index: 1;
+      bottom: 0;
+      margin-top: auto;
+      background: $white;
+    }
+    .moves-heading {
+      margin: 0;
+      padding: 8px 18px 4px;
+      font: 800 #{$fs-md} $font-sans;
+      letter-spacing: 0;
+      color: $ink;
+    }
+    .move-list {
+      padding: 6px 12px;
+    }
+    .move-row {
+      grid-template-columns: 34px 1fr 1fr;
+      gap: 6px;
+      min-height: 0;
+      padding: 1px 4px;
+      background: none;
+      button {
+        min-height: 36px;
+        padding: 4px 12px;
+        border-radius: 9px;
+        font: 700 #{$fs-base} $font-sans;
+        color: $ink;
+        &:hover {
+          background: $sage-50;
+        }
+        &.current {
+          background: $sage-100;
+        }
+      }
+    }
+    .move-number {
+      font: 600 #{$fs-sm} $font-sans;
+      color: $sage-600;
+    }
+    .play-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .playback {
+      margin: 0;
+      padding: 0;
+      gap: 2px;
+      border: 0;
+      background: none;
+      button {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        width: 40px;
+        height: 44px;
+        border-radius: 10px;
+        &:hover:not(:disabled) {
+          background: $sage-100;
+        }
+        &[aria-pressed='true'] {
+          background: $sunlight;
+        }
+      }
+    }
+    .play-actions {
+      flex: 0 1 auto;
+      flex-wrap: nowrap;
+      align-items: center;
+      margin-left: auto;
+      padding: 0;
+      border: 0;
+      gap: 8px;
+      .button {
+        margin: 0;
+        min-height: 44px;
+        padding-inline: 16px;
+        white-space: nowrap;
+      }
+      &:has(.button + .button) {
+        flex: 1 0 auto;
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
  "title": "Mikhail Tal, el Mago de Riga",
- "summary": "Yugoslavia, 1959: el joven Tal de 22 años sacrifica su dama contra un ex campeón del mundo, y gana el premio a la mejor partida.",
+ "summary": "Yugoslavia, 1959: con 22 años, Tal sacrifica su dama contra un excampeón del mundo y gana el premio de belleza.",
  "unit": "Mikhail Tal",
  "steps": [
   {
@@ -15,7 +15,7 @@
    "text": "Smyslov responde a 1.e4 con la sólida Defensa Caro-Kann. Tal responde la única forma que él conoce: líneas abiertas, piezas hacia adelante y un sacrificio de dama que el mundo del ajedrez todavía comenta.",
    "notes": [
     {
-     "text": "5.d4! Tal abre el centro de inmediato: contra Smyslov, maniobrar silenciosamente sería jugar su partida."
+     "text": "5.d4! Tal abre el centro de inmediato: contra Smyslov, maniobrar con calma sería jugar a su juego."
     },
     {
      "text": "9.O-O-O: Tal enroca largo. Los reyes se miran fijamente a través de un tablero abierto."
@@ -27,31 +27,31 @@
      "text": "13.Nf5! El caballo apunta a h6 y e7. Las nubes de tormenta se acumulan sobre el rey negro."
     },
     {
-     "text": "14. Qh4! La dama se desliza hacia el flanco de rey. Algo se está gestando: Smyslov lo puede sentir."
+     "text": "14.Qh4! La dama se desliza hacia el flanco de rey. Algo se está gestando, y Smyslov lo presiente."
     },
     {
-     "text": "15. Qg5! Cada pieza blanca apunta ahora al rey. El caballo negro salta a h5 para bloquear."
+     "text": "15.Qg5! Todas las piezas blancas apuntan ahora al rey. El caballo negro salta a h5 para bloquear."
     },
     {
-     "text": "16. Nh6+! Un jaque impactante: tomar el caballo abriría el archivo g."
+     "text": "16.Nh6+! Un jaque impactante: tomar el caballo abriría la columna g."
     },
     {
-     "text": "17. Qxh5! Tal toma el caballo. Smyslov captura el peón de a2 y contraataca…"
+     "text": "17.Qxh5! Tal toma el caballo. Smyslov captura el peón de a2 y contraataca…"
     },
     {
-     "text": "19. Qxf7!! LA JUGADA. Tal sacrifica su dama en el acto: el rayo que hizo famosa a este juego."
+     "text": "19.Qxf7!! LA JUGADA. Tal sacrifica su dama en el acto: el rayo que hizo famosa a esta partida."
     },
     {
-     "text": "20. Kd2! El rey avanza con calma. Las negras deben tomar la dama, y caer en lo que Tal preparó."
+     "text": "20.Kd2! El rey avanza con calma. Las negras deben tomar la dama y caer en lo que Tal preparó."
     },
     {
-     "text": "21. Nxf7+! Jaque, y ahora la dama negra en a1 está perdida. Esta era la idea de Tal desde el principio."
+     "text": "21.Nxf7+! Jaque, y ahora la dama negra de a1 está perdida. Esa era la idea de Tal desde el principio."
     },
     {
-     "text": "22. Rxa1: La dama es recapturada. Cuando el humo se disipa, Tal ha ganado material con una posición aplastante."
+     "text": "22.Rxa1: Tal recupera la dama. Cuando el humo se disipa, ha ganado material y tiene una posición aplastante."
     },
     {
-     "text": "26. Bd4! y Smyslov renunció. Los jueces le dieron a Tal el premio a la mejor jugada del torneo."
+     "text": "26.Bd4! y Smyslov abandonó. Los jueces le dieron a Tal el premio de belleza del torneo."
     }
    ],
    "narration": "Smyslov elige la sólida Defensa Caro-Kann. Tal responde de la única manera que conoce: líneas abiertas, piezas hacia adelante, y luego el rayo."

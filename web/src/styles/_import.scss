@@ -1,497 +1,453 @@
 @use "tokens" as *;
 @use "mixins" as *;
 
-/* /import — source choice, account and file forms, fetch progress, preview table, summary. */
+// /import (ImportPage): a spread of the diary (_diary.scss). Where the games are on the left, the form on the right,
+// and one wide page while they are read, picked and added.
+$display: var(--studio-display, #{$font-sans});
 
 .import-page {
-  padding: 4px 0 40px;
-  animation: arrive 0.35s ease-out both;
+  h2 {
+    margin: 0;
+    font: 600 #{$fs-5xl}/1.15 $display;
+    text-wrap: balance;
+  }
+  .book.is-choice > .book-page {
+    min-height: 640px;
+    padding-block: 40px;
+  }
+  .source-links {
+    width: 100%;
+    margin-top: 18px;
+    > button {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 12px;
+      border: 0;
+      border-top: 2px solid $wheat-200;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font-family: $font-sans;
+      text-align: left;
+      cursor: pointer;
+      @include focus-ring;
+      &:first-child {
+        border-top-color: transparent;
+      }
+      &:hover img {
+        transform: scale(1.08) rotate(-3deg);
+      }
+      // The one whose form is open.
+      &[aria-checked="true"] {
+        border-top-color: transparent;
+        border-radius: 14px;
+        background: $wheat-100;
+        + button {
+          border-top-color: transparent;
+        }
+      }
+    }
+  }
 }
 
-.import-sources {
+/* ── What the form asks ── */
+.book-page.is-form {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-block: 16px;
-}
-.import-source {
-  display: flex;
-  align-items: center;
+  align-content: center;
   gap: 14px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: $neutral-50;
-  text-align: left;
-  color: var(--ink);
-}
-.import-source img {
-  margin-left: auto;
-  flex: none;
-  object-fit: contain;
-}
-.import-source strong {
-  display: block;
-  font: 650 #{$fs-base} $font-sans;
-  letter-spacing: -0.3px;
-}
-.import-source small {
-  display: block;
-  font-size: $fs-xs;
-  color: $sage-600;
-  margin-top: 2px;
-  line-height: 1.5;
-}
-.import-source[aria-checked="true"] {
-  border-color: var(--green);
-  background: $sage-100;
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-
-.import-panel {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: $neutral-50;
-  padding: 24px 26px;
-}
-.import-panel h2 {
-  font: 650 #{$fs-2xl} $font-sans;
-  letter-spacing: -0.5px;
-  margin: 0 0 6px;
 }
 .import-form {
   display: grid;
-  gap: 18px;
-  max-width: 560px;
+  gap: 20px;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  &.import-local {
+    width: 100%;
+  }
+  > .button {
+    justify-self: start;
+    min-height: 54px;
+    padding-inline: 28px;
+    font-size: $fs-xl;
+    font-weight: 850;
+  }
+}
+.import-mark {
+  justify-self: center;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
 }
 .import-field {
   display: grid;
-  gap: 7px;
-  border: 0;
-  padding: 0;
+  gap: 8px;
+  min-width: 0;
   margin: 0;
-  min-width: 0;
-}
-.import-field > span,
-.import-field legend {
-  font-size: $fs-sm;
-  font-weight: 600;
   padding: 0;
-  margin-bottom: 7px;
-}
-.import-field input {
-  background: $neutral-50;
-  border: 1px solid $sage-200;
-  border-radius: 5px;
-  padding: 10px 12px;
-  font-size: $fs-md;
-  color: var(--ink);
-}
-.import-field select {
-  min-width: 0;
-  max-width: 100%;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: $neutral-50;
-  color: var(--ink);
-}
-.import-local {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: none;
-}
-.import-selection {
-  gap: 12px;
+  border: 0;
+  > span,
   legend {
+    padding: 0;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+  legend {
+    margin-bottom: 8px;
     overflow-wrap: anywhere;
   }
-}
-@include up(md) {
-  .import-page .game-link {
-    max-width: none;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    .import-players,
-    .import-error {
-      grid-column: 1 / -1;
-    }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 2px solid $wheat-200;
+    border-radius: 12px;
+    background: $white;
+    color: $pine-deep;
+    font: 600 #{$fs-lg} $font-sans;
+    @include focus-ring;
   }
-  .import-local {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 26px;
-    > * {
-      grid-column: 1 / -1;
-      min-width: 0;
-    }
-    > .import-drop {
-      grid-area: 1 / 1;
-      align-content: center;
-    }
-    > label {
-      grid-area: 1 / 2;
-    }
-    &:has(.import-selection) {
-      > * {
-        grid-column: 2;
-      }
-      > .import-drop {
-        grid-area: 1 / 1;
-      }
-      > label {
-        grid-area: 2 / 1 / span 4;
-      }
-    }
+  textarea {
+    min-height: 118px;
+    font: #{$fs-md} / 1.5 $font-mono;
+    resize: vertical;
   }
-}
-.library-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  justify-content: space-between;
-  margin-block: 16px;
-  padding: 16px 18px;
-  background: $neutral-50;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  font-size: $fs-sm;
-  color: var(--ink);
-
-  > div:first-child {
-    flex: 1 1 250px;
-  }
-  p {
-    margin: 3px 0 0;
-    line-height: 1.5;
-    color: $sage-600;
-  }
-  > p,
-  .library-confirm {
-    flex-basis: 100%;
-  }
-  p[role="alert"] {
-    color: $red-600;
-  }
-  .library-confirm {
-    border-top: 1px solid var(--line);
-    padding-top: 8px;
-    overflow-wrap: anywhere;
-    p {
-      margin-bottom: 8px;
-    }
-  }
-  .library-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .text-button {
-    min-height: 40px;
-    padding: 0 8px;
-    color: var(--green);
-    font-size: $fs-sm;
-  }
-}
-.import-field textarea {
-  min-height: 150px;
-}
-.import-form > .button {
-  justify-self: start;
 }
 .import-ranges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 .import-ranges button,
 .import-players button {
-  border: 1px solid var(--line);
-  background: $neutral-50;
-  border-radius: 5px;
-  padding: 8px 13px;
-  font-size: $fs-sm;
-  color: $sage-700;
+  min-height: 46px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 12px;
+  background: $wheat-100;
+  color: $pine-deep;
+  font: 750 #{$fs-md} $font-sans;
+  cursor: pointer;
+  @include focus-ring;
+  &:hover {
+    background: $wheat-200;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
 }
 .import-ranges button[aria-pressed="true"],
 .import-players button[aria-checked="true"] {
-  background: var(--green);
-  border-color: var(--green);
-  color: $sage-50;
+  background: $pine;
+  color: $white;
 }
 .import-players {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 8px;
-}
-.import-players button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-.import-players small {
-  font-size: $fs-xs;
-  opacity: 0.75;
+  button {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
 }
 .import-hint {
-  font-size: $fs-sm;
-  color: $sage-600;
-  line-height: 1.6;
   margin: 0;
+  font-size: $fs-md;
+  line-height: 1.5;
 }
 .import-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: $sand-50;
   color: $red-600;
-  font-size: $fs-sm;
-  margin: 14px 0 0;
+  font-size: $fs-md;
+  font-weight: 700;
 }
-
 .import-drop {
   display: grid;
   justify-items: center;
-  gap: 6px;
-  padding: 26px 18px;
-  border: 1.5px dashed $sage-300;
-  border-radius: 7px;
-  background: $neutral-50;
+  gap: 8px;
+  padding: 20px;
+  border: 3px dashed $wheat-200;
+  border-radius: 16px;
   text-align: center;
-}
-.import-drop.dragging {
-  border-color: var(--green);
-  background: $sage-100;
-}
-.import-drop p {
-  font-size: $fs-md;
-  margin: 4px 0 0;
-}
-.import-drop .text-button {
-  font-size: $fs-md;
-  color: var(--green);
-  text-decoration: underline;
-  padding: 0;
-}
-.import-drop small {
-  font-size: $fs-xs;
-  color: $sage-500;
+  &.dragging {
+    border-color: $pine;
+    background: $wheat-100;
+  }
+  p {
+    margin: 0;
+    font-size: $fs-lg;
+    font-weight: 750;
+  }
+  .text-button {
+    min-height: 44px;
+    color: $pine;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  small {
+    max-width: 44ch;
+    font-size: $fs-sm;
+  }
 }
 .import-files {
-  list-style: none;
-  margin: -6px 0 0;
-  padding: 0;
   display: grid;
-  gap: 6px;
-}
-.import-files li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 6px 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font: #{$fs-xs} $font-mono;
-  background: $neutral-50;
-}
-.import-files li span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.import-files .icon-button {
-  width: 26px;
-  height: 26px;
-  font-size: $fs-lg;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    border-bottom: 2px solid $wheat-200;
+    font-size: $fs-md;
+    font-weight: 700;
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
 }
 
+/* ── While they are read, and when they are in ── */
 .import-progress {
   display: grid;
+  justify-items: center;
+  align-content: center;
   gap: 14px;
-  justify-items: start;
+  min-height: 560px;
+  text-align: center;
 }
 .import-bar {
-  width: 100%;
-  height: 10px;
-  border-radius: 6px;
-  background: $sage-100;
-  overflow: hidden;
   position: relative;
-}
-.import-bar i {
-  display: block;
-  height: 100%;
-  background: var(--green);
-  border-radius: 6px;
-  transition: width 0.3s ease;
-}
-.import-bar.indeterminate i {
-  position: absolute;
-  width: 30%;
-  animation: import-slide 1.2s ease-in-out infinite;
+  width: min(100%, 420px);
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: $wheat-100;
+  i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 8px;
+    background: $gold-400;
+    @include motion-ok {
+      transition: width 0.4s ease;
+    }
+  }
+  &.indeterminate i {
+    width: 34%;
+    @include motion-ok {
+      animation: import-slide 1.3s ease-in-out infinite alternate;
+    }
+  }
 }
 @keyframes import-slide {
-  from {
-    left: -30%;
-  }
   to {
-    left: 100%;
+    left: 66%;
   }
 }
+.import-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  .button {
+    min-height: 50px;
+    padding-inline: 24px;
+    font-size: $fs-lg;
+    font-weight: 800;
+  }
+}
+.imported-game {
+  color: $pine;
+  font-size: $fs-lg;
+  font-weight: 750;
+}
 
+/* ── Which of them to keep ── */
+.import-preview {
+  display: grid;
+  gap: 18px;
+  > .import-footer {
+    justify-content: flex-end;
+  }
+}
 .import-preview-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 14px;
   flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 20px;
 }
 .import-preview-actions {
   display: flex;
-  gap: 16px;
-}
-.import-preview-actions .text-button {
-  font-size: $fs-sm;
-  color: var(--green);
+  gap: 18px;
+  .text-button {
+    min-height: 44px;
+    color: $pine;
+    font-size: $fs-md;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .import-table-wrap {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  max-height: 460px;
+  max-height: 520px;
   overflow: auto;
-  background: $neutral-50;
 }
 .import-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: $fs-sm;
+  font-size: $fs-md;
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 8px 12px;
+    background: $ivory;
+    box-shadow: 0 2px 0 $wheat-200;
+    font-size: $fs-sm;
+    text-align: left;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid $wheat-200;
+    white-space: nowrap;
+    &:nth-child(3) {
+      width: 50%;
+      font-size: $fs-lg;
+      font-weight: 750;
+      white-space: normal;
+    }
+    small {
+      font-weight: 600;
+    }
+  }
+  .exists td {
+    color: $sage-700;
+  }
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: $pine;
+  }
 }
-.import-table th {
-  position: sticky;
-  top: 0;
-  background: $sage-50;
-  text-align: left;
-  font-weight: 600;
-  font-size: $fs-xs;
-  color: $sage-700;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
-  z-index: 1;
-}
-.import-table td {
-  padding: 8px 12px;
-  border-bottom: 1px solid $sage-100;
-  white-space: nowrap;
-}
-.import-table td:nth-child(2),
-.import-table td:last-child {
-  font-family: $font-mono;
-  font-size: $fs-xs;
-  color: $sage-600;
-}
-.import-table td small {
-  color: $sage-500;
-  font-size: $fs-xs;
-}
-.import-table tr.exists td {
-  color: $sage-400;
-}
-.import-table input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--green);
+.import-result {
+  &[data-result="win"] {
+    color: $pine;
+  }
+  &[data-result="loss"] {
+    color: $red-600;
+  }
 }
 .import-badge {
-  margin-left: 8px;
-  font: #{$fs-2xs} $font-mono;
-  background: $sage-100;
-  color: $sage-600;
-  padding: 2px 6px;
-  border-radius: 3px;
-}
-.result-badge.unknown {
-  color: $sage-500;
-  background: $neutral-100;
+  margin-left: 10px;
+  font-size: $fs-sm;
+  font-weight: 650;
 }
 .import-more {
-  display: block;
-  margin: 10px auto;
-  font-size: $fs-sm;
-  color: var(--green);
+  margin: 14px 12px;
 }
 .import-empty {
-  padding: 30px 0;
+  margin: 0;
+  padding: 60px 0;
+  font-size: $fs-xl;
+  font-weight: 700;
   text-align: center;
-  color: $sage-500;
-  font-size: $fs-md;
 }
 .import-failures {
-  margin-top: 14px;
-  font-size: $fs-sm;
-  color: $sand-600;
-}
-.import-failures summary {
-  cursor: pointer;
-  color: $orange-600;
-}
-.import-failures ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 4px;
-  max-height: 200px;
-  overflow: auto;
-}
-.import-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.import-done {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  padding: 34px 26px;
-}
-.import-done h2 {
-  margin-top: 10px;
-}
-.import-done .import-footer {
-  justify-content: center;
-}
-.import-done .import-failures {
+  font-size: $fs-md;
   text-align: left;
+  summary {
+    cursor: pointer;
+    font-weight: 750;
+  }
+  ul {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
 }
 
+/* ── A phone: the places stand in a row, the form under them ── */
 @include down(md) {
-  .import-sources {
-    grid-template-columns: 1fr;
-  }
-  .import-panel {
-    padding: 18px 16px;
-  }
-  .import-footer {
-    justify-content: stretch;
-  }
-  .import-footer .button {
-    flex: 1;
-  }
-}
-@include reduced-motion {
   .import-page {
-    animation: none;
+    .book.is-choice {
+      display: block;
+      > .book-page {
+        min-height: 0;
+        padding-block: 18px 20px;
+        + .book-page {
+          min-height: calc(var(--app-vh, 100dvh) - 330px);
+          border-top: 2px solid $wheat-200;
+        }
+      }
+    }
+    h2 {
+      font-size: $fs-4xl;
+    }
+    .source-links {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 10px;
+      > button {
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 2px;
+        border: 0;
+        border-radius: 14px;
+        text-align: center;
+        img {
+          width: 50px;
+          height: 50px;
+        }
+        strong {
+          font-size: $fs-sm;
+          line-height: 1.2;
+        }
+        small {
+          display: none;
+        }
+      }
+    }
   }
-  .import-bar.indeterminate i {
-    animation: none;
-    left: 35%;
+  .book-page.is-form {
+    align-content: start;
   }
-}
-
-.import-done .imported-game {
-  display: block;
-  padding-block: 12px;
-  overflow-wrap: anywhere;
-  border-top: 1px solid var(--line);
+  .import-mark {
+    display: none;
+  }
+  .import-form > .button,
+  .import-footer .button {
+    justify-self: stretch;
+    justify-content: center;
+    flex: 1 1 auto;
+  }
+  .import-field input {
+    font-size: 16px;
+  }
+  .import-table {
+    th,
+    td {
+      padding-inline: 6px;
+    }
+    // The colour and the number of moves are in the review.
+    :is(th, td):is(:nth-child(4), :nth-child(6)) {
+      display: none;
+    }
+  }
 }
