@@ -51,6 +51,8 @@ jobs:
           # The Docker image pins the same package by checksum.
           grep -q "$(sha256sum "$RUNNER_TEMP/art-built.zip" | cut -d' ' -f1)" Dockerfile || { echo "Dockerfile pins another art-built.zip"; exit 1; }
           unzip -q "$RUNNER_TEMP/art-built.zip" -d web/public
+          # The image and the Linux installers serve these files as another user.
+          test -z "$(find web/public/art -type f ! -perm -o=r | head -3)" || { echo "art-built.zip holds files only their owner can read"; exit 1; }
       - run: npm ci --prefix web
       - name: Type-check, lint and test the interface
         run: |
