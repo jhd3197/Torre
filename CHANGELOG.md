@@ -32,6 +32,8 @@ the GitHub release's notes.
 
 ### Changed
 
+- **All 245 opponents have new pictures.** They are soft clay figures now, in the style of the other pages, and so are their
+  outfits for the holidays. If you run Torre from source, get them with `.\dev.ps1 art fetch`.
 - **Play shows who you are about to meet.** The bot stands on a big board in front of its town, with its strengths, your
   color and Start beside it. Everyone else waits next to it by how hard they are for you, by country or by collection, and
   you can search. What you rarely change sits under More options. The choices for a clock, an opening book and the ladder
